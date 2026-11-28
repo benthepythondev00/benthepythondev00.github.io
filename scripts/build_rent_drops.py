@@ -242,12 +242,13 @@ def hub_summary(snap: dict) -> str:
     base = sum(m["concessions"]["n_properties"] for m in ms)
     shares.sort()
     med = shares[len(shares) // 2] if len(shares) % 2 else (shares[len(shares) // 2 - 1] + shares[len(shares) // 2]) / 2
+    top_str = ", ".join(f"{m['label']} ({pct(m['concessions']['share_pct'])})" for m in top)
     text = (
         f"The {fmt_date(snap['snapshot_date'])} snapshot covers {len(ms)} US metros, {n_props:,} Apartments.com "
         f"properties and {n_z:,} Zumper listings with an advertised price. Across all metros, {ver:,} of "
         f"{base:,} Apartments.com properties ({pct(ver / base * 100)}) advertised a concrete move-in concession "
         f"such as weeks free, a dollar amount off or look-and-lease; generic taglines were not counted. The median "
-        f"metro sat at {pct(med)}. The highest shares were in {', '.join(f'{m['label']} ({pct(m['concessions']['share_pct'])})' for m in top)}; "
+        f"metro sat at {pct(med)}. The highest shares were in {top_str}; "
         f"the lowest was {low['label']} at {pct(low['concessions']['share_pct'])}. Each metro page shows Studio to "
         f"3BR headline and net-effective asking rents (published only from 20 or more floor plans), the "
         f"Zumper-to-Apartments.com price gap, a 25-row CSV sample with no login, and a calculator for any special. "
@@ -290,29 +291,36 @@ def metro_faq(m: dict, snap_date: str) -> list[tuple[str, str]]:
                    f"each property's advertised special over a 12-month lease gives a median net-effective rent of "
                    f"{usd(one['net_effective_median'])}, from {one['n']} floor plans. Specials marked 'up to' or "
                    f"'select units' are taken at their largest value, so this is the most a renter could save."))
-    qa.append(("How is net-effective rent calculated?",
-               "Net-effective rent spreads the value of the concession over the lease: asking rent times (1 minus "
-               "free months divided by lease months). Weeks free convert to months at 52/12 weeks a month, and a "
-               "dollar amount off is divided by the lease length. Waived fees are a one-time saving and do not "
-               "change the monthly rent."))
+    if one.get("published") and c.get("median_free_weeks"):
+        ex_ask = int(half_up(one["headline_median"]))
+        ex_wk = float(c["median_free_weeks"])
+        ex_net = int(half_up(ex_ask * (1 - (ex_wk / (52.0 / 12.0)) / 12.0)))
+        qa.append((f"How is net-effective rent calculated in {city}?",
+                   f"For {city}, net-effective rent spreads each move-in special over a 12-month lease using 52/12 weeks "
+                   f"per month. At the {city} 1BR median of {usd(ex_ask)} with {wk(ex_wk)} weeks free, the effective "
+                   f"monthly rate works out to {usd(ex_net)} before one-time waived fees."))
+    else:
+        qa.append((f"How is net-effective rent calculated in {city}?",
+                   f"For {city} listings, net-effective rent amortizes weeks free (at 52/12 weeks per month), months free, "
+                   f"or dollar credits across a 12-month lease; one-time waived fees stay separate from the monthly rate."))
     if rc.get("unlocked") and rc.get("count") is not None:
         qa.append((f"Are {city} landlords cutting asking rents?",
-                   f"Over the 30 days to {fmt_date(snap_date)}, {rc['count']} of {rc['n_matched']} listings seen in "
+                   f"Over the 30 days to {fmt_date(snap_date)}, {rc['count']} of {rc['n_matched']} {city} listings seen in "
                    f"earlier snapshots advertised a lower asking rent than their 30-day high."))
     else:
         qa.append((f"Are {city} landlords cutting asking rents?",
-                   f"We report 30-day asking-rent cuts only after four weekly snapshots of the same listing ids exist. "
+                   f"We track {m['n_apartments_com']} Apartments.com properties and {m['n_zumper']} Zumper listings in "
+                   f"{city} by listing id, and publish 30-day asking-rent cuts once four weekly snapshots exist. "
                    f"{rc.get('weeks_collected', 1)} of {rc.get('weeks_needed', 4)} weeks are collected, so the first "
-                   f"count appears with the snapshot of {fmt_date(unlock_date(snap_date, rc))}. Until then this page "
-                   f"shows no rent-cut figure."))
-    qa.append(("Are these signed lease rents?",
-               "No. Every figure is a publicly advertised asking rent or move-in special on Apartments.com or Zumper "
-               "on the snapshot date. It is not a signed lease, not private rent-roll data and not pricing or legal "
-               "advice."))
+                   f"{city} count unlocks on {fmt_date(unlock_date(snap_date, rc))}."))
+    qa.append((f"Are {city} figures signed lease rents?",
+               f"No. All {m['n_priced']:,} {city} rows from {fmt_date(snap_date)} are publicly advertised asking rents "
+               f"and move-in specials on Apartments.com and Zumper, not signed lease transactions, private rent-roll "
+               f"data, or pricing advice."))
     qa.append((f"Can I download the {city} data?",
-               f"Yes. A 25-row CSV sample of {city} floor plans and listings is free with no login. The full weekly "
-               f"feed for this metro is available through the Listingrail API (free tier 250 listings a month, paid "
-               f"plans $10 to $149 a month) or as a managed CSV, JSON or webhook feed from $199 a month."))
+               f"Yes. A 25-row CSV sample of {city} floor plans and listings ({m['slug']}.csv) is free with no login. "
+               f"Full weekly {city} exports are available through the Listingrail API (250 listings/mo free; $10-$149/mo "
+               f"paid) or managed feeds from $199/mo."))
     return qa
 
 
@@ -721,6 +729,69 @@ def neighbours(m: dict, metros: list[dict], k: int = 6) -> list[dict]:
     return (same + rest)[:k]
 
 
+def highlights_section(m: dict, snap: dict) -> str:
+    ms = snap["metros"]
+    city = m["label"]
+    c = m["concessions"]
+    bullets = []
+    # 1. Concession rank among tracked metros
+    with_share = sorted([x for x in ms if x["concessions"].get("share_pct") is not None],
+                        key=lambda x: (-x["concessions"]["share_pct"], x["slug"]))
+    if c.get("share_pct") is not None and with_share:
+        rank = next((i + 1 for i, x in enumerate(with_share) if x["slug"] == m["slug"]), None)
+        shares = sorted(x["concessions"]["share_pct"] for x in with_share)
+        med = shares[len(shares) // 2]
+        diff = c["share_pct"] - med
+        rel = f"{abs(diff):.1f} points above" if diff > 0.05 else (f"{abs(diff):.1f} points below" if diff < -0.05 else "right at")
+        if rank is not None:
+            bullets.append(
+                f"<strong>National concession rank:</strong> {esc(city)} ranks #{rank} of {len(with_share)} tracked "
+                f"US metros at {pct(c['share_pct'])} ({c['n_verified']} of {c['n_properties']} properties), {rel} "
+                f"the {len(with_share)}-metro median of {pct(med)}."
+            )
+    # 2. 1BR net-effective rank
+    one = m["bedrooms"].get("1", {})
+    with_1br = sorted([x for x in ms if x["bedrooms"].get("1", {}).get("published")],
+                      key=lambda x: (-x["bedrooms"]["1"]["net_effective_median"], x["slug"]))
+    if one.get("published") and with_1br:
+        r1 = next((i + 1 for i, x in enumerate(with_1br) if x["slug"] == m["slug"]), None)
+        if r1 is not None:
+            gap = one["headline_median"] - one["net_effective_median"]
+            bullets.append(
+                f"<strong>1BR pricing position:</strong> {esc(city)} sits #{r1} of {len(with_1br)} metros by 1BR "
+                f"net-effective rent ({usd(one['net_effective_median'])}/mo vs {usd(one['headline_median'])}/mo "
+                f"asking, a {usd(gap)}/mo concession discount across {one['n']} floor plans)."
+            )
+    # 3. ZIP spread and top advertised specials from sample_rows (whitelisted fields only)
+    zips = sorted({str(r.get("zip") or "").strip() for r in m["sample_rows"] if str(r.get("zip") or "").strip()})
+    rents = [r["asking_rent"] for r in m["sample_rows"] if r.get("asking_rent")]
+    if zips and rents:
+        bullets.append(
+            f"<strong>Sampled ZIP coverage:</strong> the 25-row {esc(city)} sample spans {len(zips)} ZIP codes "
+            f"({esc(', '.join(zips[:6]))}{'...' if len(zips) > 6 else ''}) with asking rents from "
+            f"{usd(min(rents))} to {usd(max(rents))}."
+        )
+    deals = [r for r in m["sample_rows"] if r.get("concession_verified") == "yes" and r.get("property_name") and r.get("asking_rent")]
+    deals.sort(key=lambda r: (-(float(r["free_weeks"]) if r.get("free_weeks") not in ("", None) else 0.0), -float(r["asking_rent"])))
+    for r in deals[:3]:
+        beds_lbl = {0: "Studio", "0": "Studio"}.get(r.get("beds"), f"{r.get('beds')}BR" if r.get("beds") != "" else "unit")
+        fw_txt = f"{wk(r['free_weeks'])} weeks free" if r.get("free_weeks") not in ("", None) else (r.get("concession_type") or "verified special").replace("_", " ")
+        net_txt = f" ({usd(r['net_effective_rent'])} net-effective)" if r.get("net_effective_rent") not in ("", None) else ""
+        zip_txt = f" in ZIP {esc(r['zip'])}" if r.get("zip") else ""
+        bullets.append(
+            f"<strong>Observed {esc(city)} special:</strong> {esc(r['property_name'])}{zip_txt} listed a {esc(beds_lbl)} "
+            f"at {usd(r['asking_rent'])} asking with {esc(fw_txt)}{net_txt}."
+        )
+    if not bullets:
+        return ""
+    items = "".join(f"<li>{b}</li>" for b in bullets)
+    return f"""<section id="highlights" aria-labelledby="hi-h">
+  <h2 id="hi-h">{esc(city)} market highlights</h2>
+  <ul class="highlights">{items}</ul>
+</section>
+"""
+
+
 def metro_page(m: dict, snap: dict) -> str:
     d = snap["snapshot_date"]
     city = m["label"]
@@ -777,26 +848,27 @@ def metro_page(m: dict, snap: dict) -> str:
         + masthead([("All metros", BASE), (city, None)], d)
         + f"""<main id="main" class="wrap">
 <article>
-<header class="lead">
+<div class="lead">
   <h1>{esc(city)} apartment concessions and net-effective rents</h1>
   <p class="dateline">Snapshot <time datetime="{d}">{fmt_date(d)}</time> · {m['n_apartments_com']} Apartments.com properties ({m.get('n_floor_plans', 0):,} floor plans) and {m['n_zumper']} Zumper listings · publicly advertised asking rents</p>
   <div class="lead-grid">
     <p class="answer" id="summary">{esc(summary)}</p>
     <dl class="lead-facts">{''.join(lead_facts)}</dl>
   </div>
-</header>
+</div>
 {bedroom_section(m)}
 {concession_section(m)}
-{calculator(preset, presets, f'Net-effective rent calculator for {city}', 'Type the advertised rent and special from any listing. Prefilled with this metro’s 1BR median asking rent and the median free time among properties that offer one, so it shows a typical deal rather than the metro-wide median above.')}
+{highlights_section(m, snap)}
 {cuts_section(m, d)}
 {spread_section(m)}
 {sample_section(m)}
+{faq_html(qa)}
+</article>
+{calculator(preset, presets, f'Net-effective rent calculator for {city}', 'Type the advertised rent and special from any listing. Prefilled with this metro’s 1BR median asking rent and the median free time among properties that offer one, so it shows a typical deal rather than the metro-wide median above.')}
 {cta_section(m['slug'])}
 {reproduce_section(m)}
 {method_html(snap['method'])}
-{faq_html(qa)}
 <nav class="near" aria-labelledby="near-h"><h2 id="near-h">Nearby and similar metros</h2><ul>{near_html}</ul><p><a href="{BASE}">All {len(snap['metros'])} metros</a></p></nav>
-</article>
 </main>
 """
         + footer(snap)
@@ -838,11 +910,11 @@ def hub_page(snap: dict) -> str:
         head(title, desc, BASE, jsonld, d)
         + masthead([("All metros", None)], d)
         + f"""<main id="main" class="wrap">
-<header class="lead">
+<div class="lead">
   <h1>Apartment concessions and net-effective rents in {len(ms)} US metros</h1>
   <p class="dateline">Snapshot <time datetime="{d}">{fmt_date(d)}</time> · {sum(m['n_apartments_com'] for m in ms):,} Apartments.com properties and {sum(m['n_zumper'] for m in ms):,} Zumper listings · publicly advertised asking rents · updated weekly</p>
   <p class="answer" id="summary">{esc(summary)}</p>
-</header>
+</div>
 <section id="metros" aria-labelledby="metros-h">
   <h2 id="metros-h">All metros</h2>
   <p>Sorted by concession share. Select a column heading to re-sort. 1BR figures are medians of Apartments.com floor plans; n/a means fewer than 20 plans.</p>
@@ -885,7 +957,17 @@ def check_page(page: str) -> None:
         raise SnapshotError(f"contact-like text in page: {hit.group(0)!r}")
 
 
-def build(snap: dict, out: Path) -> list[Path]:
+def sitemap_xml(snap: dict) -> str:
+    d = snap["snapshot_date"]
+    urls = [f"{SITE}{BASE}"] + [f"{SITE}{BASE}{m['slug']}/" for m in snap["metros"]]
+    items = "\n".join(
+        f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{esc(d)}</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>"
+        for u in urls
+    )
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "\n</urlset>\n"
+
+
+def build(snap: dict, out: Path, sitemap_path: Path | None = None) -> list[Path]:
     validate(snap)
     pages = {out / "index.html": hub_page(snap)}
     for m in snap["metros"]:
@@ -902,6 +984,8 @@ def build(snap: dict, out: Path) -> list[Path]:
             (d / "index.html").unlink()
             if not any(d.iterdir()):
                 d.rmdir()
+    if sitemap_path is not None and INDEX:
+        sitemap_path.write_text(sitemap_xml(snap))
     return list(pages)
 
 
@@ -909,6 +993,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--sitemap", type=Path, default=ROOT / "sitemap-rent-drops.xml")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     try:
@@ -919,7 +1004,7 @@ def main(argv: list[str] | None = None) -> int:
             hub_summary(snap)
             print(f"Dry run: {len(snap['metros']) + 1} pages from {a.snapshot} ({snap['snapshot_date']}), noindex={not INDEX}")
             return 0
-        paths = build(snap, a.out)
+        paths = build(snap, a.out, sitemap_path=a.sitemap)
     except SnapshotError as exc:
         print(f"ERROR: {exc}. Nothing written.", file=sys.stderr)
         return 1

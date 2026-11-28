@@ -29,12 +29,14 @@ jobs:
         run: python scripts/fetch_rent_drops.py
       - run: python -m unittest tests.test_rent_drops
       - name: Build /rent-drops/ pages from the new snapshot
+        env:
+          RENT_DROPS_INDEX: "1"
         run: python scripts/build_rent_drops.py
       - run: python -m unittest tests.test_build_rent_drops
       - name: Commit snapshot
         run: |
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
-          git add data/rent-drops rent-drops
+          git add data/rent-drops rent-drops sitemap-rent-drops.xml
           git diff --staged --quiet || git commit -m "chore: weekly US metro rent-drop snapshot"
           git pull --rebase && git push

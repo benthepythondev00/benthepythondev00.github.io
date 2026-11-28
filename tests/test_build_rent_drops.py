@@ -260,6 +260,32 @@ class Schema(unittest.TestCase):
         s = snap()
         self.assertIn('<meta name="robots" content="noindex,follow"', B.metro_page(s["metros"][0], s))
 
+    def test_indexable_when_enabled(self):
+        s = snap()
+        old = B.INDEX
+        try:
+            B.INDEX = True
+            self.assertIn('<meta name="robots" content="index,follow"', B.metro_page(s["metros"][0], s))
+            self.assertIn('<meta name="robots" content="index,follow"', B.hub_page(s))
+        finally:
+            B.INDEX = old
+
+    def test_article_has_no_nested_header(self):
+        s = snap()
+        page = B.metro_page(s["metros"][0], s)
+        article = re.search(r"<article>.*?</article>", page, re.S).group(0)
+        self.assertNotIn("<header", article)
+        self.assertIn('id="summary"', article)
+        self.assertIn('id="highlights"', article)
+
+    def test_sitemap_xml_lists_hub_and_metros(self):
+        s = snap()
+        xml = B.sitemap_xml(s)
+        self.assertIn("<loc>https://benthepythondev00.github.io/rent-drops/</loc>", xml)
+        self.assertIn("<loc>https://benthepythondev00.github.io/rent-drops/testville-tx/</loc>", xml)
+        self.assertIn("<loc>https://benthepythondev00.github.io/rent-drops/smallton-oh/</loc>", xml)
+        self.assertIn(f"<lastmod>{D}</lastmod>", xml)
+
     def test_title_length(self):
         s = snap()
         for m in s["metros"]:
