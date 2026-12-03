@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Managed B2B Data Feeds ($199–$999/mo) — Real Estate, Social, E-Commerce &amp; Jobs</title>
-  <meta name="description" content="Scheduled JSON, CSV, Webhook, S3, and Snowflake data feeds built on our Top 15 production Apify scrapers: Zumper, Craigslist, Redfin, Reddit, Threads, Best Buy, App Store, Tech Stack, Remote Jobs, Google Maps, and Yahoo Finance." />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <title>Managed data feeds: free 25-row samples in CSV and JSON</title>
+  <meta name="description" content="Daily JSON, CSV, webhook, S3 or Snowflake feeds built on 15 production scrapers: real estate, Reddit, Threads, LinkedIn, retail prices, jobs and finance. Download a free 25-row sample, no form, and see the price per month." />
   <link rel="canonical" href="https://benthepythondev00.github.io/feeds/" />
   <meta name="robots" content="index,follow" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://benthepythondev00.github.io/feeds/" />
-  <meta property="og:title" content="Managed B2B Data Feeds ($199–$999/mo) — Built on Proven Apify Actors" />
-  <meta property="og:description" content="Turn per-run scrapers into monitored, deduplicated B2B data feeds delivered to JSON, CSV, Webhooks, S3, or Snowflake with clear SLAs." />
+  <meta property="og:title" content="Managed data feeds: free 25-row samples" />
+  <meta property="og:description" content="Monitored, deduplicated feeds delivered as JSON, CSV, webhook, S3 or Snowflake, with 25 real sample rows you can download before you talk to anyone." />
   <style>
     :root {
       --bg: #0a101d;
@@ -93,14 +94,12 @@
     .banner.show { display: block; }
     .eyebrow {
       color: var(--good);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
+      font-size: 0.82rem;
+      font-weight: 600;
       margin: 0 0 10px;
     }
     h1 {
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-size: clamp(1.65rem, 4.4vw, 3.1rem);
       line-height: 1.08;
       letter-spacing: -0.03em;
       margin: 0 0 16px;
@@ -290,10 +289,8 @@
     }
     .tier-badge {
       display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      font-weight: 650;
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
@@ -351,6 +348,16 @@
     .panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 0.92rem; }
     .panel li { margin-bottom: 6px; }
     .note { color: var(--muted); font-size: 0.86rem; }
+    .feed-table { margin-top: 16px; }
+    .feed-table table { font-size: 0.9rem; }
+    .feed-table caption { caption-side: top; text-align: left; color: var(--muted); font-size: 0.84rem; padding: 0 0 8px; }
+    .feed-table th[scope="row"] { white-space: nowrap; }
+    .feed-table .fine { display: block; color: var(--muted); font-weight: 500; font-size: 0.78rem; }
+    .feed-date { color: var(--muted); white-space: nowrap; }
+    .feed-dl a { font-weight: 650; margin-right: 10px; }
+    .faq { margin-top: 14px; display: grid; gap: 14px; max-width: 78ch; }
+    .faq h3 { margin: 0 0 4px; }
+    .faq p { margin: 0; color: var(--muted); font-size: 0.94rem; }
     footer {
       margin-top: 56px;
       padding-top: 22px;
@@ -361,6 +368,23 @@
       gap: 12px;
       font-size: 0.86rem;
       color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      .nav-links { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { white-space: nowrap; }
+    }
+    @media (max-width: 700px) {
+      .feed-table table { border: none; background: none; }
+      .feed-table caption { padding-bottom: 10px; }
+      .feed-table thead { display: none; }
+      .feed-table tbody, .feed-table tr, .feed-table th, .feed-table td { display: block; width: auto; }
+      .feed-table tr { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 12px; background: var(--surface); }
+      .feed-table th[scope="row"] { background: var(--surface-2); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+      .feed-table td { border-bottom: none; padding: 7px 14px; }
+      .feed-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.76rem; font-weight: 600; }
+      .feed-table td.feed-dl { padding-bottom: 12px; }
+      .wrap > table { display: block; overflow-x: auto; }
     }
     @media (max-width: 900px) {
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -391,16 +415,161 @@
     ]
   }
   </script>
+  <!-- feed-datasets:start -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "@id": "https://benthepythondev00.github.io/feeds/#reddit",
+      "name": "Reddit: 25-row sample",
+      "description": "25 real Reddit rows from benthepythondev/reddit-scraper production runs: r/python, r/AskReddit, read on 2026-12-03 and normalized to an 11-column feed format. Public sample: avatars, emails and LinkedIn member names are dropped; text is cut at 300 characters.",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-03T22:33:43Z",
+      "temporalCoverage": "2026-12-03",
+      "creator": {
+        "@type": "Organization",
+        "name": "benthepythondev",
+        "url": "https://benthepythondev00.github.io"
+      },
+      "variableMeasured": [
+        "id",
+        "platform",
+        "community",
+        "author",
+        "title",
+        "body",
+        "score",
+        "comments",
+        "url",
+        "published_at",
+        "captured_at"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://benthepythondev00.github.io/feeds/samples/reddit.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://benthepythondev00.github.io/feeds/samples/reddit.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://benthepythondev00.github.io/feeds/#threads",
+      "name": "Meta Threads: 25-row sample",
+      "description": "25 real Meta Threads rows from benthepythondev/threads-keyword-search-scraper production runs: keyword openai, read on 2026-12-03 and normalized to an 11-column feed format. Public sample: avatars, emails and LinkedIn member names are dropped; text is cut at 300 characters.",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-03T04:04:06Z",
+      "temporalCoverage": "2026-12-03",
+      "creator": {
+        "@type": "Organization",
+        "name": "benthepythondev",
+        "url": "https://benthepythondev00.github.io"
+      },
+      "variableMeasured": [
+        "id",
+        "platform",
+        "community",
+        "author",
+        "title",
+        "body",
+        "score",
+        "comments",
+        "url",
+        "published_at",
+        "captured_at"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://benthepythondev00.github.io/feeds/samples/threads.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://benthepythondev00.github.io/feeds/samples/threads.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://benthepythondev00.github.io/feeds/#linkedin",
+      "name": "LinkedIn: 25-row sample",
+      "description": "25 real LinkedIn rows from benthepythondev/linkedin-posts-scraper production runs: google, microsoft, read on 2026-12-03 and normalized to an 11-column feed format. Public sample: avatars, emails and LinkedIn member names are dropped; text is cut at 300 characters.",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-03T23:15:29Z",
+      "temporalCoverage": "2026-12-03",
+      "creator": {
+        "@type": "Organization",
+        "name": "benthepythondev",
+        "url": "https://benthepythondev00.github.io"
+      },
+      "variableMeasured": [
+        "id",
+        "platform",
+        "community",
+        "author",
+        "title",
+        "body",
+        "score",
+        "comments",
+        "url",
+        "published_at",
+        "captured_at"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://benthepythondev00.github.io/feeds/samples/linkedin.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://benthepythondev00.github.io/feeds/samples/linkedin.json"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- feed-datasets:end -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is in a free sample?",
+        "acceptedAnswer": { "@type": "Answer", "text": "25 real rows from one of our production runs, in CSV and JSON, with the same 11 columns the feed delivers: id, platform, community, author, title, body, score, comments, url, published_at and captured_at. Open the file before you talk to us." } },
+      { "@type": "Question", "name": "Do you ask for an email before the sample?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The sample files download straight from this page. Email is only for a different keyword, subreddit, city or date range, which we run on our own account before you pay." } },
+      { "@type": "Question", "name": "How fresh are the samples?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Each table row names the day the run finished and the run is linked in the JSON file as apifyRuns, so you can see the exact source. The page is rebuilt when the samples are refreshed." } },
+      { "@type": "Question", "name": "Which personal data is removed?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Avatars, emails, phone numbers and LinkedIn member names are dropped. Reddit and Threads handles stay because they are the public pseudonym a row is found by. Post text is cut at 300 characters and removed or deleted posts are excluded." } },
+      { "@type": "Question", "name": "Can I get a sample for another source or filter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Send the source, the filters and the delivery target and we run that search once on our account and send the rows. Real estate has 10 portals with 25-row samples on Listingrail." } }
+    ]
+  }
+  </script>
 </head>
 <body>
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
       <a class="brand" href="../"><span class="brand-dot" aria-hidden="true"></span> benthepythondev · Managed Feeds</a>
       <div class="nav-links">
+        <a href="#samples">Free samples</a>
         <a href="#catalog">Feed Catalog</a>
         <a href="#schemas">JSON Schemas</a>
         <a href="#pricing">Pricing ($199–$999)</a>
-        <a href="#sla">SLA &amp; Scope</a>
+        <a href="#faq">Questions</a>
         <a href="../">All Apify Actors</a>
       </div>
     </div>
@@ -412,13 +581,13 @@
     </div>
 
     <header>
-      <p class="eyebrow">Managed B2B Data Feeds · Top 15 Production Sources</p>
-      <h1>Scheduled JSON, Webhook, S3 &amp; Snowflake feeds — without babysitting scrapers.</h1>
-      <p class="lead">Already paying per-run on Apify or RapidAPI? Upgrade any of our Top 15 battle-tested engines into a monitored, deduplicated B2B feed with change detection, normalized schemas, and clear run-success SLAs. Self-serve Stripe checkout or start with a free 10-row sample on your exact filters.</p>
+      <p class="eyebrow">Managed B2B data feeds from 15 production sources</p>
+      <h1>Scheduled data feeds without babysitting scrapers.</h1>
+      <p class="lead">Already paying per run on Apify or RapidAPI? Upgrade a battle-tested engine into a monitored, deduplicated feed with change detection, normalized schemas and a written run-success target. Download a sample now or start with Stripe checkout.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#pricing">See Plans ($199–$999/mo)</a>
-        <a class="btn btn-ghost" data-track-pilot="hero" data-vertical="general" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-PILOT%5D%20Managed%20B2B%20Data%20Feed%20Sample&amp;body=Vertical%20%2F%20Source%20(e.g.%20Zumper%2C%20Reddit%2C%20Best%20Buy%2C%20Remote%20Jobs)%3A%0AFilters%20%2F%20Markets%20%2F%20Keywords%3A%0ARefresh%20Frequency%20(daily%2C%204x%2Fday%2C%20hourly)%3A%0ADelivery%20Destination%20(JSON%2C%20CSV%2C%20Webhook%2C%20S3%2C%20Snowflake%2C%20Sheets)%3A%0AExpected%20Monthly%20Rows%3A">Request Free 10-Row Sample</a>
-        <a class="btn btn-ghost" href="#catalog">Browse 15 Proven Sources</a>
+        <a class="btn btn-primary" href="#samples">Download 25-row samples</a>
+        <a class="btn btn-ghost" href="#pricing">See plans ($199–$999/mo)</a>
+        <a class="btn btn-ghost" href="#catalog">Browse 15 sources</a>
       </div>
       <div class="badges" aria-label="Supported delivery destinations">
         <span class="badge">JSON / JSONL</span>
@@ -429,6 +598,50 @@
         <span class="badge">Google Sheets</span>
       </div>
     </header>
+
+    <section id="samples" aria-labelledby="samples-h">
+      <h2 id="samples-h">Download 25 real rows, no form</h2>
+      <p class="sub">Each file is one of our production runs, passed through the same normalizer the feed uses. Open the CSV or JSON and check the columns before you talk to anyone. Avatars, emails, phone numbers and LinkedIn member names are dropped; post text is cut at 300 characters.</p>
+      <!-- feed-samples:start -->
+      <div class="feed-table">
+        <table>
+          <caption>75 real rows from our own runs, no form</caption>
+          <thead><tr><th scope="col">Source</th><th scope="col">What a row is</th><th scope="col">Search</th><th scope="col">Read on</th><th scope="col">Download</th></tr></thead>
+          <tbody>
+          <tr>
+            <th scope="row">Reddit<span class="fine"> 25 rows</span></th>
+            <td data-label="What a row is">Public subreddit posts with score and comment count</td>
+            <td data-label="Search">r/python, r/AskReddit</td>
+            <td data-label="Read on" class="feed-date">2026-12-03</td>
+            <td data-label="Download" class="feed-dl"><a href="https://benthepythondev00.github.io/feeds/samples/reddit.csv" download data-qa-skip>CSV</a> <a href="https://benthepythondev00.github.io/feeds/samples/reddit.json" data-qa-skip>JSON</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Meta Threads<span class="fine"> 25 rows</span></th>
+            <td data-label="What a row is">Posts matching a keyword or hashtag, with likes, replies and reposts</td>
+            <td data-label="Search">keyword openai</td>
+            <td data-label="Read on" class="feed-date">2026-12-03</td>
+            <td data-label="Download" class="feed-dl"><a href="https://benthepythondev00.github.io/feeds/samples/threads.csv" download data-qa-skip>CSV</a> <a href="https://benthepythondev00.github.io/feeds/samples/threads.json" data-qa-skip>JSON</a></td>
+          </tr>
+          <tr>
+            <th scope="row">LinkedIn<span class="fine"> 25 rows</span></th>
+            <td data-label="What a row is">Company and public-figure posts with reactions and comment count</td>
+            <td data-label="Search">google, microsoft</td>
+            <td data-label="Read on" class="feed-date">2026-12-03</td>
+            <td data-label="Download" class="feed-dl"><a href="https://benthepythondev00.github.io/feeds/samples/linkedin.csv" download data-qa-skip>CSV</a> <a href="https://benthepythondev00.github.io/feeds/samples/linkedin.json" data-qa-skip>JSON</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Real estate<span class="fine"> Listingrail</span></th>
+            <td data-label="What a row is">Daily listing changes from the portals we cover (Zumper, Zillow, Craigslist, Redfin, Realtor.com, Apartments.com, Rightmove, Zoopla, Idealista, Funda, Leboncoin, Immobiliare)</td>
+            <td data-label="Search">One search per portal</td>
+            <td data-label="Read on" class="feed-date">refreshed monthly</td>
+            <td data-label="Download" class="feed-dl"><a href="https://listingrail.com/feeds/">Open</a></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- feed-samples:end -->
+      <p class="note">Need a different keyword, subreddit or date range? Send the search and we run it once on our account, then send the rows (<a data-track-pilot="hero" data-vertical="general" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-SAMPLE%5D%2025-row%20sample%20for%20a%20custom%20search&amp;body=Source%3A%0AKeyword%2C%20subreddit%20or%20pages%3A%0ADate%20range%3A%0ADelivery%20(CSV%2C%20JSON%2C%20webhook)%3A">email the search</a>).</p>
+    </section>
 
     <section class="metrics" aria-label="Operational highlights">
       <div class="metric"><strong>Top 15 Engines</strong><span>Our highest-volume, highest-reliability Apify &amp; RapidAPI actors</span></div>
@@ -442,7 +655,7 @@
 
     <section class="vertical-grid" aria-label="Vertical feed catalog">
       <article class="card" id="real-estate">
-        <p class="eyebrow">Vertical 01 · Real Estate &amp; Rentals</p>
+        <p class="eyebrow">Real estate and rentals</p>
         <h3>Real Estate &amp; Rent-Change Monitoring Feeds</h3>
         <p>Built for multifamily yield desks, acquisitions teams, relocation firms, and proptech pipelines tracking asking rents, FSBO inventory, and price cuts.</p>
         <ul class="actor-list">
@@ -455,12 +668,12 @@
         <p class="note">Need multi-portal REST API access across 20+ portals including Zillow &amp; Rightmove? See <a href="https://listingrail.com/?utm_source=feeds_page&amp;utm_campaign=real-estate" target="_blank" rel="noopener">Listingrail</a>, our <a href="../sf-rental-price-drops.html">live SF rent-cut proof</a>, or the <a href="../how-to-get-craigslist-real-estate-listings-data.html">Craigslist real estate scraper guide</a>.</p>
         <div class="card-foot">
           <a class="btn btn-primary btn-sm" href="#pricing" data-select-vertical="real-estate">Start Real Estate Feed</a>
-          <a class="btn btn-ghost btn-sm" data-track-pilot="card" data-vertical="real-estate" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-REAL-ESTATE%5D%20Real%20Estate%20Feed%20Sample&amp;body=Portals%20(Zumper%2C%20Craigslist%2C%20Redfin%2C%20PadMapper%2C%20HotPads)%3A%0ACities%20%2F%20ZIPs%3A%0AFilters%20(price%2C%20beds%2C%20onlyChanges)%3A%0ADelivery%20(Webhook%2C%20S3%2C%20Snowflake%2C%20CSV)%3A">Free Sample</a>
+          <a class="btn btn-ghost btn-sm" data-track-pilot="card" data-vertical="real-estate" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-REAL-ESTATE%5D%20Real%20Estate%20Feed%20Sample&amp;body=Portals%20(Zumper%2C%20Craigslist%2C%20Redfin%2C%20PadMapper%2C%20HotPads)%3A%0ACities%20%2F%20ZIPs%3A%0AFilters%20(price%2C%20beds%2C%20onlyChanges)%3A%0ADelivery%20(Webhook%2C%20S3%2C%20Snowflake%2C%20CSV)%3A">Ask about a custom sample</a>
         </div>
       </article>
 
       <article class="card" id="social-reddit">
-        <p class="eyebrow">Vertical 02 · Social, Reddit &amp; Threads</p>
+        <p class="eyebrow">Social, Reddit and Threads</p>
         <h3>Reddit &amp; Meta Threads Intelligence Feeds</h3>
         <p>Built for brand monitoring, market research, customer-voice pipelines, and scheduled community tracking — replacing discontinued Reddit RSS feeds without login or OAuth hassles.</p>
         <ul class="actor-list">
@@ -471,12 +684,12 @@
         <p class="note">Need a bounded one-off historical Reddit dataset (up to 1M rows)? See our fixed-price <a href="../reddit-rag-dump.html">Reddit Archive Dump packages</a>.</p>
         <div class="card-foot">
           <a class="btn btn-primary btn-sm" href="#pricing" data-select-vertical="social-reddit">Start Social / Reddit Feed</a>
-          <a class="btn btn-ghost btn-sm" data-track-pilot="card" data-vertical="social-reddit" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-SOCIAL%5D%20Reddit%20%2F%20Threads%20Feed%20Sample&amp;body=Sources%20(Reddit%20Live%2C%20Reddit%20Archive%2C%20Meta%20Threads)%3A%0ASubreddits%2C%20Keywords%2C%20or%20Handles%3A%0ARefresh%20Frequency%3A%0ADelivery%20(Webhook%2C%20S3%2C%20Snowflake%2C%20JSONL)%3A">Free Sample</a>
+          <a class="btn btn-ghost btn-sm" data-track-pilot="card" data-vertical="social-reddit" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-SOCIAL%5D%20Reddit%20%2F%20Threads%20Feed%20Sample&amp;body=Sources%20(Reddit%20Live%2C%20Reddit%20Archive%2C%20Meta%20Threads)%3A%0ASubreddits%2C%20Keywords%2C%20or%20Handles%3A%0ARefresh%20Frequency%3A%0ADelivery%20(Webhook%2C%20S3%2C%20Snowflake%2C%20JSONL)%3A">Ask about a custom sample</a>
         </div>
       </article>
 
       <article class="card" id="ecommerce-reviews">
-        <p class="eyebrow">Vertical 03 · E-Commerce &amp; App Reviews</p>
+        <p class="eyebrow">Retail pricing and app reviews</p>
         <h3>Retail Pricing &amp; App Store Review Feeds</h3>
         <p>Built for e-commerce repricing, deal trackers, and mobile product teams monitoring SKU prices, open-box inventory, and 1-star review spikes across countries.</p>
         <ul class="actor-list">
@@ -487,12 +700,12 @@
         <p class="note">Includes SKU + condition deduplication keys for Best Buy (<a href="../how-to-get-best-buy-product-prices-and-deals-data.html">see Best Buy fields &amp; sample rows</a>) and incremental review-ID watermarking for App Store &amp; Google Play.</p>
         <div class="card-foot">
           <a class="btn btn-primary btn-sm" href="#pricing" data-select-vertical="ecommerce-reviews">Start E-Commerce Feed</a>
-          <a class="btn btn-ghost btn-sm" data-track-pilot="card" data-vertical="ecommerce-reviews" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-ECOMMERCE%5D%20Pricing%20%2F%20Reviews%20Feed%20Sample&amp;body=Sources%20(Best%20Buy%2C%20App%20Store%2C%20Google%20Play)%3A%0ASKUs%2C%20Categories%2C%20or%20App%20IDs%3A%0ARefresh%20Frequency%3A%0ADelivery%20(Webhook%2C%20S3%2C%20Snowflake%2C%20CSV)%3A">Free Sample</a>
+          <a class="btn btn-ghost btn-sm" data-track-pilot="card" data-vertical="ecommerce-reviews" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-ECOMMERCE%5D%20Pricing%20%2F%20Reviews%20Feed%20Sample&amp;body=Sources%20(Best%20Buy%2C%20App%20Store%2C%20Google%20Play)%3A%0ASKUs%2C%20Categories%2C%20or%20App%20IDs%3A%0ARefresh%20Frequency%3A%0ADelivery%20(Webhook%2C%20S3%2C%20Snowflake%2C%20CSV)%3A">Ask about a custom sample</a>
         </div>
       </article>
 
       <article class="card" id="jobs-b2b">
-        <p class="eyebrow">Vertical 04 · Jobs, B2B Leads &amp; Market Data</p>
+        <p class="eyebrow">Jobs, business leads and market data</p>
         <h3>Technographics, Hiring Signals &amp; B2B Lead Feeds</h3>
         <p>Built for B2B sales ops, recruiting platforms, agencies, and quant/research desks needing clean company technographics, remote job feeds, local business leads, and market fundamentals.</p>
         <ul class="actor-list">
@@ -504,7 +717,7 @@
         <p class="note">See live <a href="../maps-berlin-contacts.html">Berlin Maps contact proof</a> and our <a href="../how-to-get-remote-job-listings-from-six-job-boards.html">Remote Jobs field guide</a>.</p>
         <div class="card-foot">
           <a class="btn btn-primary btn-sm" href="#pricing" data-select-vertical="jobs-b2b">Start Jobs / B2B Feed</a>
-          <a class="btn btn-ghost btn-sm" data-track-pilot="card" data-vertical="jobs-b2b" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-B2B%5D%20Jobs%20%2F%20Leads%20%2F%20Finance%20Feed%20Sample&amp;body=Sources%20(Tech%20Stack%2C%20Remote%20Jobs%2C%20Google%20Maps%2C%20Yahoo%20Finance)%3A%0ADomains%2C%20Niches%2C%20Roles%2C%20or%20Tickers%3A%0ARefresh%20Frequency%3A%0ADelivery%20(Webhook%2C%20S3%2C%20Snowflake%2C%20CSV)%3A">Free Sample</a>
+          <a class="btn btn-ghost btn-sm" data-track-pilot="card" data-vertical="jobs-b2b" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-B2B%5D%20Jobs%20%2F%20Leads%20%2F%20Finance%20Feed%20Sample&amp;body=Sources%20(Tech%20Stack%2C%20Remote%20Jobs%2C%20Google%20Maps%2C%20Yahoo%20Finance)%3A%0ADomains%2C%20Niches%2C%20Roles%2C%20or%20Tickers%3A%0ARefresh%20Frequency%3A%0ADelivery%20(Webhook%2C%20S3%2C%20Snowflake%2C%20CSV)%3A">Ask about a custom sample</a>
         </div>
       </article>
     </section>
@@ -598,7 +811,7 @@
     </div>
 
     <h2 id="pricing">Simple Monthly Pricing</h2>
-    <p class="sub">Start directly via Stripe Checkout (enter your target source and delivery destination at checkout) or request a free 10-row sample first. Cancel anytime with zero setup fees on standard Top 15 sources.</p>
+    <p class="sub">Start directly via Stripe Checkout (enter your target source and delivery destination at checkout) or download a 25-row sample first. Cancel anytime with zero setup fees on standard Top 15 sources.</p>
 
     <section class="pricing-grid" aria-label="Managed data feed pricing tiers">
       <article class="card">
@@ -616,12 +829,12 @@
         </ul>
         <div class="tier-actions">
           <a class="btn btn-primary" data-track-checkout="starter" data-price="199" href="https://buy.stripe.com/4gM5kF65udwt4yqcaI9AA0l">Start Starter Feed — $199/mo</a>
-          <a class="btn btn-ghost btn-sm" data-track-pilot="starter" data-vertical="selected" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-STARTER-199%5D%20Free%2010-Row%20Sample%20Request&amp;body=Tier%3A%20Starter%20(%24199%2Fmo)%0ASource%20from%20Top%2015%3A%0AFilters%20%2F%20Markets%3A%0ADelivery%20Destination%3A">Request Free Sample First</a>
+          <a class="btn btn-ghost btn-sm" data-track-pilot="starter" data-vertical="selected" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-STARTER-199%5D%20Free%2010-Row%20Sample%20Request&amp;body=Tier%3A%20Starter%20(%24199%2Fmo)%0ASource%20from%20Top%2015%3A%0AFilters%20%2F%20Markets%3A%0ADelivery%20Destination%3A">Ask about a custom sample</a>
         </div>
       </article>
 
       <article class="card highlight">
-        <span class="tier-badge">Most Popular · Pro Feed</span>
+        <span class="tier-badge">Pro Feed (most popular)</span>
         <h3>Multi-Source Normalized Feed</h3>
         <div class="price-line"><strong>$499</strong><span>/ month</span></div>
         <p>For product, analytics, and ops teams feeding webhooks, S3 buckets, or BI warehouses.</p>
@@ -635,7 +848,7 @@
         </ul>
         <div class="tier-actions">
           <a class="btn btn-primary" data-track-checkout="pro" data-price="499" href="https://buy.stripe.com/dRmcN7ctSakhaWO2A89AA0m">Start Pro Feed — $499/mo</a>
-          <a class="btn btn-ghost btn-sm" data-track-pilot="pro" data-vertical="selected" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-PRO-499%5D%20Free%2010-Row%20Sample%20Request&amp;body=Tier%3A%20Pro%20(%24499%2Fmo)%0ASources%20(up%20to%203)%3A%0AFilters%20%2F%20Markets%3A%0ADelivery%20Destination%20(S3%2C%20Webhook%2C%20Snowflake%2C%20CSV)%3A">Request Free Sample First</a>
+          <a class="btn btn-ghost btn-sm" data-track-pilot="pro" data-vertical="selected" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-PRO-499%5D%20Free%2010-Row%20Sample%20Request&amp;body=Tier%3A%20Pro%20(%24499%2Fmo)%0ASources%20(up%20to%203)%3A%0AFilters%20%2F%20Markets%3A%0ADelivery%20Destination%20(S3%2C%20Webhook%2C%20Snowflake%2C%20CSV)%3A">Ask about a custom sample</a>
         </div>
       </article>
 
@@ -654,7 +867,7 @@
         </ul>
         <div class="tier-actions">
           <a class="btn btn-primary" data-track-checkout="dedicated" data-price="999" href="https://buy.stripe.com/aFacN7eC0gIF0ia4Ig9AA0n">Start Dedicated Feed — $999/mo</a>
-          <a class="btn btn-ghost btn-sm" data-track-pilot="dedicated" data-vertical="selected" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-DEDICATED-999%5D%20Dedicated%20SLA%20Feed%20Scoping&amp;body=Tier%3A%20Dedicated%20SLA%20(%24999%2Fmo)%0ASources%20%2F%20Regions%3A%0ARefresh%20Frequency%3A%0ADelivery%20Destination%20(Snowflake%2C%20BigQuery%2C%20S3%2C%20Webhook)%3A%0AExpected%20Monthly%20Rows%3A">Book Scoping / Sample</a>
+          <a class="btn btn-ghost btn-sm" data-track-pilot="dedicated" data-vertical="selected" href="mailto:benthepythondev0@gmail.com?subject=%5BFEED-DEDICATED-999%5D%20Dedicated%20SLA%20Feed%20Scoping&amp;body=Tier%3A%20Dedicated%20SLA%20(%24999%2Fmo)%0ASources%20%2F%20Regions%3A%0ARefresh%20Frequency%3A%0ADelivery%20Destination%20(Snowflake%2C%20BigQuery%2C%20S3%2C%20Webhook)%3A%0AExpected%20Monthly%20Rows%3A">Book scoping</a>
         </div>
       </article>
     </section>
@@ -684,9 +897,18 @@
 
     <p class="note">New to Apify? Sign up at <a href="https://apify.com/?fpr=qolupv" target="_blank" rel="sponsored noopener">apify.com/?fpr=qolupv</a> (affiliate link: I may earn a commission; the price you pay does not change).</p>
 
+    <h2 id="faq">Questions buyers ask before a feed</h2>
+    <div class="faq">
+      <div><h3>What is in a free sample?</h3><p>25 real rows from one of our production runs, in CSV and JSON, with the same 11 columns the feed delivers: id, platform, community, author, title, body, score, comments, url, published_at and captured_at. Open the file before you talk to us.</p></div>
+      <div><h3>Do you ask for an email before the sample?</h3><p>No. The sample files download straight from this page. Email is only for a different keyword, subreddit, city or date range, which we run on our own account before you pay.</p></div>
+      <div><h3>How fresh are the samples?</h3><p>Each table row names the day the run finished and the JSON file lists the exact <code>apifyRuns</code>, so you can see the source. The page is rebuilt when the samples are refreshed.</p></div>
+      <div><h3>Which personal data is removed?</h3><p>Avatars, emails, phone numbers and LinkedIn member names are dropped. Reddit and Threads handles stay because they are the public pseudonym a row is found by. Post text is cut at 300 characters and removed or deleted posts are excluded.</p></div>
+      <div><h3>Can I get a sample for another source or filter?</h3><p>Yes. Send the source, the filters and the delivery target and we run that search once on our account and send the rows. Real estate has 10 portals with 25-row samples on Listingrail.</p></div>
+    </div>
+
     <footer>
       <span>© benthepythondev · Questions? <a href="mailto:benthepythondev0@gmail.com?subject=Managed%20Data%20Feeds%20Question">benthepythondev0@gmail.com</a></span>
-      <span><a href="../">Actor Catalog</a> · <a href="../custom.html">Custom Pilots</a> · <a href="../reddit-rag-dump.html">Reddit Archive Dumps</a> · <a href="https://apify.com/benthepythondev" target="_blank" rel="noopener">Apify Store</a></span>
+      <span><a href="#samples">Free samples</a> · <a href="llms.txt">llms.txt</a> · <a href="index.md">This page as Markdown</a> · <a href="../">Actor Catalog</a> · <a href="../custom.html">Custom Pilots</a> · <a href="../reddit-rag-dump.html">Reddit Archive Dumps</a> · <a href="https://apify.com/benthepythondev" target="_blank" rel="noopener">Apify Store</a></span>
     </footer>
   </main>
 
