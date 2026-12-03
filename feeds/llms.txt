@@ -1,0 +1,43 @@
+# Managed data feeds (benthepythondev)
+
+> Scheduled, deduplicated data feeds from 15 production scrapers, delivered as JSON, CSV, webhook POST, S3, Snowflake or BigQuery. Free 25-row samples in CSV and JSON, no form, before you talk to anyone. $199 to $999 a month.
+
+Page: https://benthepythondev00.github.io/feeds/
+Markdown twin: https://benthepythondev00.github.io/feeds/index.md
+
+## Free samples
+
+<!-- feed-samples:start -->
+- Reddit: 25 real rows from benthepythondev/reddit-scraper (r/python, r/AskReddit), read 2026-12-03. CSV https://benthepythondev00.github.io/feeds/samples/reddit.csv · JSON https://benthepythondev00.github.io/feeds/samples/reddit.json
+- Meta Threads: 25 real rows from benthepythondev/threads-keyword-search-scraper (keyword openai), read 2026-12-03. CSV https://benthepythondev00.github.io/feeds/samples/threads.csv · JSON https://benthepythondev00.github.io/feeds/samples/threads.json
+- LinkedIn: 25 real rows from benthepythondev/linkedin-posts-scraper (google, microsoft), read 2026-12-03. CSV https://benthepythondev00.github.io/feeds/samples/linkedin.csv · JSON https://benthepythondev00.github.io/feeds/samples/linkedin.json
+- Real estate: 25-row samples for every portal we cover (Zumper, Zillow, Craigslist, Redfin, Realtor.com, Apartments.com, Rightmove, Zoopla, Idealista, Funda, Leboncoin, Immobiliare) at https://listingrail.com/feeds/
+<!-- feed-samples:end -->
+
+Each sample is 25 rows from a finished run, normalized to 11 columns: id, platform, community, author, title, body, score, comments, url, published_at, captured_at. Avatars, emails, phone numbers and LinkedIn member names are dropped; post text is cut at 300 characters.
+
+## What you can buy
+
+- Starter, $199 a month: 1 source, daily delivery, up to 15,000 deduplicated rows a month.
+- Pro, $499 a month: up to 3 sources in one normalized feed, up to 4 refreshes a day.
+- Dedicated, $999 a month: up to 8 sources, hourly refresh, warehouse delivery, priority support.
+
+Delivery: JSON, JSONL, CSV, webhook POST, AWS S3, Google Cloud Storage, Snowflake, BigQuery, Google Sheets.
+Checkout: Stripe, cancel any time, no setup fee on the 15 standard sources.
+
+## Questions
+
+- What is in a free sample? 25 real rows from one of our production runs, in CSV and JSON, with the same columns the feed delivers.
+- Do you ask for an email before the sample? No. The files download straight from the page.
+- Which personal data is removed? Avatars, emails, phone numbers and LinkedIn member names. Reddit and Threads handles stay as the public pseudonym.
+- Can I get a sample for another source or filter? Yes. Send the source, filters and delivery target; we run that search once on our account.
+
+## Canonical pages
+
+- HTML page: https://benthepythondev00.github.io/feeds/
+- Markdown twin: https://benthepythondev00.github.io/feeds/index.md
+- Real estate feeds, 10 portals with 25-row samples: https://listingrail.com/feeds/
+- Site index for assistants: https://benthepythondev00.github.io/llms.txt
+- Custom Apify Actor development: https://benthepythondev00.github.io/custom-apify-actor.html
+- Apify Store: https://apify.com/benthepythondev
+- Contact: mailto:benthepythondev0@gmail.com
