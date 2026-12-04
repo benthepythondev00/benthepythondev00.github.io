@@ -260,6 +260,9 @@ class Schema(unittest.TestCase):
         s = snap()
         self.assertIn('<meta name="robots" content="noindex,follow"', B.metro_page(s["metros"][0], s))
 
+    def test_hub_links_the_real_estate_mcp_server(self):
+        self.assertIn('href="https://mcpize.com/mcp/real-estate-listings"', B.hub_page(snap()))
+
     def test_indexable_when_enabled(self):
         s = snap()
         old = B.INDEX

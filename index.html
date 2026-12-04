@@ -64,6 +64,11 @@
     .links li:last-child { border-bottom:0; }
     .facts { font-family:var(--mono); font-size:.82rem; color:var(--faint); margin:0 0 14px; }
     .markets { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:4px 28px; }
+    .mcp-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px 24px; }
+    .mcp-card { border:1px solid var(--line); border-radius:8px; padding:14px 16px; background:var(--card); }
+    .mcp-card h3 { font-size:1rem; margin:0 0 8px; }
+    .mcp-card p { margin:0 0 10px; font-size:.92rem; }
+    .mcp-card pre { margin:0; white-space:pre-wrap; word-break:break-word; font-size:.78rem; line-height:1.45; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:10px; color:var(--muted); }
     .markets h3 { grid-column:1 / -1; }
     .markets ul { list-style:none; margin:0; padding:0; }
     .mk { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); font-size:.92rem; }
@@ -103,7 +108,7 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://benthepythondev00.github.io/#site", "url": "https://benthepythondev00.github.io/", "name": "benthepythondev", "description": "Apify Actors, managed data feeds and Reddit RAG dumps, with how-to guides for each data source."}, {"@type": "Person", "@id": "https://benthepythondev00.github.io/#owner", "name": "benthepythondev", "url": "https://benthepythondev00.github.io/", "sameAs": ["https://apify.com/benthepythondev", "https://github.com/benthepythondev00"]}, {"@type": "ItemList", "@id": "https://benthepythondev00.github.io/#hubs", "name": "benthepythondev data products", "itemListOrder": "https://schema.org/ItemListOrderAscending", "numberOfItems": 6, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Managed B2B Data Feeds", "url": "https://benthepythondev00.github.io/feeds/"}, {"@type": "ListItem", "position": 2, "name": "EU & US Rental Yield & Price-Cut Benchmarks", "url": "https://benthepythondev00.github.io/yield/"}, {"@type": "ListItem", "position": 3, "name": "Reddit Archive Data Samples", "url": "https://benthepythondev00.github.io/data/reddit-archive-scraper/"}, {"@type": "ListItem", "position": 4, "name": "Memberwall: paid Telegram memberships", "url": "https://benthepythondev00.github.io/memberwall/"}, {"@type": "ListItem", "position": 5, "name": "RapidAPI Developer Integration Kits", "url": "https://benthepythondev00.github.io/api-kits/"}, {"@type": "ListItem", "position": 6, "name": "Custom Apify Actor development", "url": "https://benthepythondev00.github.io/custom-apify-actor.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://benthepythondev00.github.io/#site", "url": "https://benthepythondev00.github.io/", "name": "benthepythondev", "description": "Apify Actors, managed data feeds and Reddit RAG dumps, with how-to guides for each data source."}, {"@type": "Person", "@id": "https://benthepythondev00.github.io/#owner", "name": "benthepythondev", "url": "https://benthepythondev00.github.io/", "sameAs": ["https://apify.com/benthepythondev", "https://github.com/benthepythondev00"]}, {"@type": "ItemList", "@id": "https://benthepythondev00.github.io/#hubs", "name": "benthepythondev data products", "itemListOrder": "https://schema.org/ItemListOrderAscending", "numberOfItems": 7, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Managed B2B Data Feeds", "url": "https://benthepythondev00.github.io/feeds/"}, {"@type": "ListItem", "position": 2, "name": "EU & US Rental Yield & Price-Cut Benchmarks", "url": "https://benthepythondev00.github.io/yield/"}, {"@type": "ListItem", "position": 3, "name": "Reddit Archive Data Samples", "url": "https://benthepythondev00.github.io/data/reddit-archive-scraper/"}, {"@type": "ListItem", "position": 4, "name": "Memberwall: paid Telegram memberships", "url": "https://benthepythondev00.github.io/memberwall/"}, {"@type": "ListItem", "position": 5, "name": "RapidAPI Developer Integration Kits", "url": "https://benthepythondev00.github.io/api-kits/"}, {"@type": "ListItem", "position": 6, "name": "Custom Apify Actor development", "url": "https://benthepythondev00.github.io/custom-apify-actor.html"}, {"@type": "ListItem", "position": 7, "name": "MCP servers for Claude, Cursor and VS Code", "url": "https://benthepythondev00.github.io/#mcp"}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -116,6 +121,7 @@
         <a href="#reddit">Reddit archive</a>
         <a href="#memberwall">Telegram memberships</a>
         <a href="#scrapers">Scrapers</a>
+        <a href="#mcp">MCP servers</a>
       </nav>
     </div>
   </div>
@@ -141,6 +147,7 @@
       <li><a href="./data/reddit-archive-scraper/">Reddit Archive Data Samples</a><span>Real archived Reddit rows with every field listed, plus fixed-price historical dumps.</span></li>
       <li><a href="https://benthepythondev00.github.io/memberwall/">Paid Telegram Memberships</a><span>Memberwall sells access to a Telegram channel or group for a flat fee, no revenue share.</span></li>
       <li><a href="./api-kits/">Apify &amp; RapidAPI Scrapers</a><span>Integration kits, step-by-step data guides and the full public Actor catalog.</span></li>
+      <li><a href="#mcp">MCP Servers for Claude, Cursor &amp; VS Code</a><span>Eight hosted data servers your AI client calls as tools, each with a free tier and a one-line install.</span></li>
     </ol>
 
     <section class="hub" id="feeds" aria-labelledby="h-feeds">
@@ -266,7 +273,7 @@
           <li>Creator analytics in your AI assistant: <a href="./socialblade-mcp.html">SocialBlade data in Claude and other MCP clients</a>.</li>
           <li>Property listings in your AI assistant: <a href="./real-estate-mcp.html">Zillow, Realtor.com and rental listings as MCP tools, compared with RentCast</a>.</li>
           <li>Business leads in your AI assistant: <a href="./leads-google-maps-mcp.html">Google Maps businesses and website tech stacks as MCP tools, compared with LeadPipe and Bright Data</a>.</li>
-          <li>Meta Threads in your AI assistant: <a href="./threads-mcp.html">Threads user posts, replies and reposts as MCP tools, compared with the official Threads API</a>.</li>
+          <li>Meta Threads in your AI assistant: <a href="./threads-mcp.html">Threads user posts, replies and reposts as MCP tools, compared with the official Threads API</a>, or <a href="https://mcpize.com/mcp/threads-user-posts-history">add the threads-user-posts-history server to Claude or Cursor</a>.</li>
         </ul>
       </div>
     </section>
@@ -355,6 +362,30 @@
           <li>Want Yahoo Finance quotes, fundamentals, financials, history and news as one record per ticker? <a href="./how-to-get-yahoo-finance-stock-data.html">See the fields, a real AAPL record and the pricing per ticker</a>.</li>
           <li>Want NHTSA vehicle safety recalls and complaints by make, model, year, VIN or campaign number? <a href="./how-to-get-nhtsa-vehicle-recall-data.html">See the fields, real 2023 Ford F-150 output and the five lookup modes</a>.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="hub" id="mcp" aria-labelledby="h-mcp">
+      <div class="hub-head">
+        <h2 id="h-mcp">MCP Servers for Claude, Cursor &amp; VS Code</h2>
+        <p>Eight hosted data servers your AI assistant calls as tools: listings, jobs, Reddit, creator stats, leads and ads, with a free monthly allowance on each.</p>
+        <a class="go" href="https://mcpize.com/marketplace">Browse the MCPize marketplace</a>
+      </div>
+      <div class="hub-body">
+        <p><strong>What is an MCP server?</strong> Model Context Protocol (MCP) lets Claude Code, Claude Desktop, Cursor, VS Code and other clients call outside tools in a conversation. Ask for "2-bedroom rentals in Austin under $1,800" and the client sends that request to the server, which returns live rows instead of a summary from training data. Each server below runs on MCPize under one API key, needs no portal login or scrape code, and keeps its own free monthly calls; paid plans start at $9 for 1,000 calls.</p>
+        <!-- gen:mcp:start -->
+<p class="facts">Live on MCPize, checked 2026-12-04 · each server keeps its own free monthly allowance</p>
+<div class="mcp-grid">
+<article class="mcp-card"><h3><a href="https://mcpize.com/mcp/real-estate-listings" target="_blank" rel="noopener">Real Estate Listings</a></h3><p>Zillow, Realtor.com and rental listings from 17 portals in 10 countries, plus Airbnb stays.</p><p class="facts">Free 50 calls/mo · <a href="https://mcpize.com/mcp/real-estate-listings" target="_blank" rel="noopener">server page</a></p><pre>claude mcp add --transport http --scope user real-estate-listings https://real-estate-listings.mcpize.run --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</pre></article>
+<article class="mcp-card"><h3><a href="https://mcpize.com/mcp/leads-company-data" target="_blank" rel="noopener">Leads &amp; Company Data</a></h3><p>Google Maps places with phone and website, plus tech stacks, DACH directories, LinkedIn companies and geocoding.</p><p class="facts">Free 50 calls/mo · <a href="https://mcpize.com/mcp/leads-company-data" target="_blank" rel="noopener">server page</a></p><pre>claude mcp add --transport http --scope user leads-company-data https://leads-company-data.mcpize.run --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</pre></article>
+<article class="mcp-card"><h3><a href="https://mcpize.com/mcp/reddit-posts-search-comments" target="_blank" rel="noopener">Reddit Comments &amp; Search</a></h3><p>Reddit posts with full nested comment trees, keyword search and exact date ranges, without a Reddit login.</p><p class="facts">Free 100 calls/mo · <a href="https://mcpize.com/mcp/reddit-posts-search-comments" target="_blank" rel="noopener">server page</a></p><pre>claude mcp add --transport http --scope user reddit-posts-search-comments https://reddit-posts-search-comments.mcpize.run --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</pre></article>
+<article class="mcp-card"><h3><a href="https://mcpize.com/mcp/reddit-archive-history" target="_blank" rel="noopener">Reddit Archive History</a></h3><p>Historical Reddit posts and comments by subreddit, author or keyword from the PullPush and Arctic Shift archives, back to 2008.</p><p class="facts">Free 50 calls/mo · <a href="https://mcpize.com/mcp/reddit-archive-history" target="_blank" rel="noopener">server page</a></p><pre>claude mcp add --transport http --scope user reddit-archive-history https://reddit-archive-history.mcpize.run --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</pre></article>
+<article class="mcp-card"><h3><a href="https://mcpize.com/mcp/jobs-data-intelligence" target="_blank" rel="noopener">Remote Jobs</a></h3><p>Live job listings from 18 sources, with worldwide, US-only or region eligibility read from the job text.</p><p class="facts">Free 50 calls/mo · <a href="https://mcpize.com/mcp/jobs-data-intelligence" target="_blank" rel="noopener">server page</a></p><pre>claude mcp add --transport http --scope user jobs-data-intelligence https://jobs-data-intelligence.mcpize.run --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</pre></article>
+<article class="mcp-card"><h3><a href="https://mcpize.com/mcp/threads-user-posts-history" target="_blank" rel="noopener">Threads User Posts History</a></h3><p>A public Threads account&#x27;s posts, replies and reposts with UTC date filters and unwrapped links.</p><p class="facts">Free 100 calls/mo · <a href="https://mcpize.com/mcp/threads-user-posts-history" target="_blank" rel="noopener">server page</a></p><pre>claude mcp add --transport http --scope user threads-user-posts-history https://threads-user-posts-history.mcpize.run --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</pre></article>
+<article class="mcp-card"><h3><a href="https://mcpize.com/mcp/socialblade-creator-stats" target="_blank" rel="noopener">Influencer Vetting (SocialBlade)</a></h3><p>SocialBlade grades, ranks and about 15 days of daily history for YouTube, TikTok, Instagram and Twitch creators.</p><p class="facts">Free 100 calls/mo · <a href="https://mcpize.com/mcp/socialblade-creator-stats" target="_blank" rel="noopener">server page</a></p><pre>claude mcp add --transport http --scope user socialblade-creator-stats https://socialblade-creator-stats.mcpize.run --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</pre></article>
+<article class="mcp-card"><h3><a href="https://mcpize.com/mcp/ad-library-intelligence" target="_blank" rel="noopener">Ad Library Intelligence</a></h3><p>Competitor ads from the Meta, Google and LinkedIn ad libraries, with copy, creative and run dates.</p><p class="facts">Free 100 calls/mo · <a href="https://mcpize.com/mcp/ad-library-intelligence" target="_blank" rel="noopener">server page</a></p><pre>claude mcp add --transport http --scope user ad-library-intelligence https://ad-library-intelligence.mcpize.run --header &quot;Authorization: Bearer YOUR_API_KEY&quot;</pre></article>
+</div>
+        <!-- gen:mcp:end -->
       </div>
     </section>
 

@@ -915,6 +915,7 @@ def hub_page(snap: dict) -> str:
   <p class="dateline">Snapshot <time datetime="{d}">{fmt_date(d)}</time> · {sum(m['n_apartments_com'] for m in ms):,} Apartments.com properties and {sum(m['n_zumper'] for m in ms):,} Zumper listings · publicly advertised asking rents · updated weekly</p>
   <p class="answer" id="summary">{esc(summary)}</p>
 </div>
+<aside style="margin:24px 0;padding:12px 16px;border-left:3px solid currentColor;background:rgba(127,127,127,.08);border-radius:8px"><strong>Query live listings in Claude or Cursor via MCP.</strong> The <a href="https://mcpize.com/mcp/real-estate-listings">Real Estate Listings MCP server</a> answers listing questions inside your assistant from Zillow, Realtor.com, Zumper, Apartments.com and 13 more portals, free for 50 calls a month and with no portal login.</aside>
 <section id="metros" aria-labelledby="metros-h">
   <h2 id="metros-h">All metros</h2>
   <p>Sorted by concession share. Select a column heading to re-sort. 1BR figures are medians of Apartments.com floor plans; n/a means fewer than 20 plans.</p>

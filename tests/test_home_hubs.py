@@ -1,4 +1,5 @@
 import csv
+import json
 import re
 import subprocess
 import sys
@@ -18,6 +19,16 @@ class HomeHubsTest(unittest.TestCase):
         r = subprocess.run([sys.executable, "scripts/check_reachability.py", "--max-depth", "2"], cwd=ROOT,
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_mcp_hub_lists_every_live_server_with_its_install_line(self):
+        html = (ROOT / "index.html").read_text()
+        self.assertIn("MCP Servers for Claude, Cursor &amp; VS Code", html)
+        data = json.loads((ROOT / "data" / "mcp-servers.json").read_text())
+        self.assertEqual(len(data["servers"]), 8)
+        for s in data["servers"]:
+            self.assertIn(f'href="https://mcpize.com/mcp/{s["slug"]}"', html)
+            self.assertIn(f"claude mcp add --transport http --scope user {s['slug']} https://{s['slug']}.mcpize.run", html)
+            self.assertIn(s["free"], html)
 
     def test_static_hubs_and_yield_markets(self):
         html = (ROOT / "index.html").read_text()
