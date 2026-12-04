@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google Maps MCP server: business leads and tech stack vs LeadPipe and Bright Data</title>
+  <meta name="description" content="Compare a Google Maps and tech-stack MCP server with LeadPipe MCP and Bright Data's MCP: real JSON from 2026-12-04, sourced prices, and setup for Claude Code, Cursor and VS Code." />
+  <link rel="canonical" href="https://benthepythondev00.github.io/leads-google-maps-mcp.html" />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="benthepythondev" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://benthepythondev00.github.io/leads-google-maps-mcp.html" />
+  <meta property="og:title" content="Google Maps MCP server: business leads and tech stack vs LeadPipe and Bright Data" />
+  <meta property="og:description" content="Compare a Google Maps and tech-stack MCP server with LeadPipe MCP and Bright Data's MCP: real JSON from 2026-12-04, sourced prices, and setup for Claude Code, Cursor and VS Code." />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root { --bg:#0b1220; --card:#121a2b; --ink:#e8eefc; --muted:#9db0d0; --accent:#6ea8ff; --line:#243149; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:760px; margin:0 auto; padding:28px 18px 72px; }
+    a { color:var(--accent); }
+    h1 { font-size:1.7rem; margin:0 0 12px; line-height:1.25; }
+    h2 { font-size:1.15rem; margin:30px 0 10px; }
+    p, li, td, th { line-height:1.6; }
+    .sub, .note { color:var(--muted); }
+    .note { font-size:.88rem; }
+    .kicker { font-size:.82rem; color:var(--muted); margin:0 0 10px; letter-spacing:.03em; text-transform:uppercase; }
+    .answer { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:14px 16px; font-size:1.03rem; }
+    pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; font-size:.82rem; line-height:1.45; }
+    code { font-size:.9em; }
+    .tablewrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; font-size:.86rem; margin:6px 0 4px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--card); font-weight:600; }
+    ol, ul { padding-left:1.2rem; }
+    footer { margin-top:42px; border-top:1px solid var(--line); padding-top:16px; font-size:.85rem; color:var(--muted); }
+    footer a { color:var(--accent); }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Google Maps MCP server: business leads and tech stack vs LeadPipe and Bright Data", "description": "Compare a Google Maps and tech-stack MCP server with LeadPipe MCP and Bright Data's MCP: real JSON from 2026-12-04, sourced prices, and setup for Claude Code, Cursor and VS Code.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "benthepythondev"}, "mainEntityOfPage": "https://benthepythondev00.github.io/leads-google-maps-mcp.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which MCP server finds businesses on Google Maps with a phone and website?", "acceptedAnswer": {"@type": "Answer", "text": "This one. search_google_maps_places takes a query and a place, for example dentist in Austin, TX, and returns name, category, address, phone, website, rating, review count, coordinates, opening hours and a lead score, with up to 50 places per call."}}, {"@type": "Question", "name": "Can an agent read the tech stack of a website from the same server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. detect_tech_stack takes up to 50 URLs and returns technologies with category, confidence and the signal that found each one, for example WordPress, jQuery, Nginx, PHP, Crisp and Google Workspace. In the call below it also returned DNS records."}}, {"@type": "Question", "name": "Does it need a Google Places API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. One MCPize key covers all 20 tools, and the free tier is 50 calls a month with no card. There is no Google Cloud project, no Places billing account and no login at the source."}}, {"@type": "Question", "name": "How does this compare with LeadPipe MCP and Bright Data?", "acceptedAnswer": {"@type": "Answer", "text": "LeadPipe MCP scores and enriches leads you already have, with Hunter.io enrichment and CRM export, at $20 a month for 500 calls. Bright Data's MCP is a general web access layer: 5,000 free requests, then $1.50 per 1,000, for search, Markdown extraction and structured data from 100+ domains. This server returns business records on the Maps schema, and adds the tech stack of each business's website in the same server."}}, {"@type": "Question", "name": "What does a leads MCP call cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free is 50 calls a month, Pro is $9 for 1,063 calls and Business is $29 for 3,427, which is about $0.0085 a call. A Maps call takes 10 to 90 seconds because it runs the scraper live, and a tech-stack call returns as fast as the site answers."}}]}</script>
+</head>
+<body><div class="wrap">
+<p class="kicker"><a href="./index.html">benthepythondev</a> / MCP servers</p>
+<h1>Google Maps MCP: find business leads and read their tech stack</h1>
+<p class="answer">A Google Maps MCP server finds businesses by search and city with phone, website, rating and coordinates, and the same server reads a website's tech stack. 20 tools, no Google Places key or login. Free is 50 calls a month, then $9 for 1,063 calls or $29 for 3,427, with up to 50 places per call.</p>
+
+<h2>What it returns</h2>
+<p>20 tools in four groups:</p>
+<ul>
+  <li><strong>Find businesses:</strong> <code>search_google_maps_places</code>, <code>search_gelbe_seiten</code> (Germany), <code>search_localch_businesses</code> (Switzerland), <code>get_linkedin_companies</code>.</li>
+  <li><strong>Research a website:</strong> <code>detect_tech_stack</code>, <code>check_mx_records</code>, <code>lookup_uk_postcodes</code>, <code>geocode_place</code>, <code>search_geonames_places</code>.</li>
+  <li><strong>Public records:</strong> <code>search_nonprofits</code>, <code>search_npi_providers</code>, <code>search_product_recalls</code>, <code>search_universities</code>, <code>search_atlassian_marketplace_apps</code>, <code>search_dribbble_designers</code>.</li>
+  <li><strong>Small lookups:</strong> <code>predict_name_gender</code>, <code>predict_name_nationality</code>, <code>list_country_capitals</code>, <code>list_public_holidays</code>, <code>generate_random_users</code>.</li>
+</ul>
+<p class="note">A Maps row carries name, category, categories, address and parts, phone, phone_international, website, domain, rating, review_count, coordinates, opening_hours, place_id, url and lead_score.</p>
+
+<h2>Two real calls, 2026-12-04</h2>
+<p class="note">MCPize gateway. First <code>search_google_maps_places</code> with <code>{"query":"dentist","location":"Austin, TX","limit":2}</code>, 11.1 seconds and 2 rows; the opening hours are cut to two days here. Then <code>detect_tech_stack</code> on the website of the first result, 8.7 seconds, 5 of its technologies shown.</p>
+<pre>{
+  "result": [
+    {
+      "name": "ATX Family Dental",
+      "rating": 4.9,
+      "review_count": 931,
+      "address": "1700 S 1st St, Austin, TX 78704",
+      "phone": "(512) 717-3147",
+      "website": "https://www.atxfamilydental.com/",
+      "categories": [
+        "Dentist",
+        "Cosmetic dentist",
+        "Dental clinic",
+        "Emergency dental service",
+        "Pediatric dentist",
+        "Teeth whitening service"
+      ],
+      "has_hours": true,
+      "plus_code": "66XV+7J Austin, TX",
+      "url": "https://www.google.com/maps/place/ATX+Family+Dental/data=!4m7!3m6!1s0x8644b4eb0b01986f:0x6b241d4769ed491e!8m2!3d30.2482229!4d-97.75597049999999!16s%2Fg%2F11cn2mvqwc!19sChIJb5gBC-u0RIYRHkntaUcdJGs",
+      "lead_score": 90,
+      "place_id": "ChIJb5gBC-u0RIYRHkntaUcdJGs",
+      "cid": "7720327853776914718",
+      "feature_id": "0x8644b4eb0b01986f:0x6b241d4769ed491e",
+      "kgmid": "/g/11cn2mvqwc",
+      "category": "Dentist",
+      "description": null,
+      "price": null,
+      "latitude": 30.2482229,
+      "longitude": -97.75597049999999,
+      "neighborhood": "Bouldin Creek",
+      "street": "1700 S 1st St",
+      "city": "Austin",
+      "state": "Texas",
+      "postal_code": "78704",
+      "country_code": "US",
+      "phone_international": "+1 512-717-3147",
+      "domain": "atxfamilydental.com",
+      "opening_hours": [
+        {
+          "day": "Monday",
+          "hours": "8 AM–5 PM"
+        },
+        {
+          "day": "Tuesday",
+          "hours": "8 AM–5 PM"
+        },
+        {
+          "day": "…",
+          "hours": "…"
+        }
+      ],
+      "timezone": "America/Chicago",
+      "permanently_closed": false,
+      "image_url": "https://lh3.googleusercontent.com/grass-cs/AABkmLfs3FuVkO6fcCog7T-590dZBzRwfacbjlrk88wzTs0Ie-IpQnFuyQ9BnR5-39Avn1nc8uK9WrnV-wi1uGGuHp5lAKoNUlgHo3YJPCqWWidx9nNax25bUp6vDgjG5lyCy8p0AsAV=w1200-h900-k-no",
+      "photo_count": 127,
+      "attributes": {
+        "Accessibility": [
+          "Wheelchair accessible entrance",
+          "Wheelchair accessible parking lot",
+          "Wheelchair accessible restroom",
+          "Wheelchair accessible seating"
+        ]
+      },
+      "query": "dentist Austin, TX",
+      "rank": 1,
+      "scraped_at": "2026-12-04T12:30:57.049119+00:00"
+    }
+  ],
+  "count_returned": 2
+}</pre>
+<pre>{
+  "result": [
+    {
+      "url": "https://www.atxfamilydental.com/",
+      "domain": "www.atxfamilydental.com",
+      "success": true,
+      "technologies": [
+        {
+          "name": "WordPress",
+          "category": "CMS",
+          "confidence": "high",
+          "version": null,
+          "detectedBy": "html"
+        },
+        {
+          "name": "jQuery",
+          "category": "JavaScript Library",
+          "confidence": "high",
+          "version": null,
+          "detectedBy": "script"
+        },
+        {
+          "name": "Nginx",
+          "category": "Web Server",
+          "confidence": "high",
+          "version": null,
+          "detectedBy": "header"
+        },
+        {
+          "name": "PHP",
+          "category": "Backend",
+          "confidence": "high",
+          "version": null,
+          "detectedBy": "html"
+        },
+        {
+          "name": "Google Cloud",
+          "category": "Hosting",
+          "confidence": "medium",
+          "version": null,
+          "detectedBy": "html"
+        },
+        {
+          "name": "…",
+          "category": "…",
+          "confidence": "…"
+        }
+      ],
+      "technology_count": 9,
+      "categories": {
+        "CMS": [
+          "WordPress"
+        ],
+        "JavaScript Library": [
+          "jQuery"
+        ],
+        "Web Server": [
+          "Nginx"
+        ],
+        "Backend": [
+          "PHP"
+        ],
+        "Hosting": [
+          "Google Cloud"
+        ],
+        "Customer Support": [
+          "Crisp"
+        ],
+        "Security": [
+          "reCAPTCHA"
+        ],
+        "Fonts": [
+          "Google Fonts"
+        ],
+        "Email": [
+          "Google Workspace"
+        ]
+      },
+      "server": "nginx",
+      "powered_by": null,
+      "meta_generator": null,
+      "title": "Home - Atx family dental",
+      "description": null,
+      "status_code": 200,
+      "redirect_url": null,
+      "ssl": true,
+      "error": null,
+      "error_type": null,
+      "analyzed_at": "2026-12-04T12:31:37.800308",
+      "analysis_time_ms": 130
+    }
+  ]
+}</pre>
+
+<h2>How it compares</h2>
+<div class="tablewrap"><table>
+<tr><th>Option</th><th>Job</th><th>What it returns</th><th>Price, read 2026-12-04</th></tr>
+<tr><td><strong>Leads &amp; Company Data</strong> (this page)</td><td>Find businesses, then research them</td><td>Google Maps places with phone and website, tech stack, DACH directories, LinkedIn companies, MX, geocoding</td><td>Free 50 calls/mo; $9 for 1,063; $29 for 3,427</td></tr>
+<tr><td><a href="https://mcpize.com/mcp/leadpipe-mcp">LeadPipe MCP</a></td><td>Score and enrich leads you already have</td><td>Lead qualification and scoring with Hunter.io enrichment and CRM export</td><td>Free 50 calls; Pro $20 for 500 ($0.04/call); Business $40 for 5,000</td></tr>
+<tr><td><a href="https://brightdata.com/pricing/mcp-server">Bright Data MCP</a></td><td>General web access</td><td>Web search, Markdown extraction and structured data from 100+ domains</td><td>Free 5,000 requests; $1.50 per 1,000; Scale $499 a month for 383K results</td></tr>
+<tr><td><a href="https://apify.com/benthepythondev/google-maps-business-scraper">google-maps-business-scraper</a> (Apify)</td><td>Bulk Maps exports and schedules</td><td>The same places in large runs, kept in an Apify dataset</td><td>$0.0015 per place plus $0.00005 Actor start</td></tr>
+</table></div>
+<p class="note">Prices are read from each vendor's own page on 2026-12-04. LeadPipe and Bright Data are good at what they do and answer different questions: scoring a list you own, and reaching arbitrary pages. The gap here is finding a business and reading its website in one server with one key.</p>
+
+<h2>Connect it</h2>
+<p>Get a key on <a href="https://mcpize.com/mcp/leads-company-data">the MCPize server page</a> (the free tier needs no card), then add the remote server once per client.</p>
+<p><strong>Claude Code</strong></p>
+<pre>claude mcp add --transport http leads https://leads-company-data.mcpize.run/mcp \
+  --header "Authorization: Bearer $MCPIZE_KEY"</pre>
+<p><strong>Cursor</strong> (<code>.cursor/mcp.json</code>)</p>
+<pre>{"mcpServers": {"leads": {
+  "url": "https://leads-company-data.mcpize.run/mcp",
+  "headers": {"Authorization": "Bearer ${env:MCPIZE_KEY}"}
+}}}</pre>
+<p><strong>VS Code</strong> (<code>.vscode/mcp.json</code>)</p>
+<pre>{"servers": {"leads": {
+  "type": "http",
+  "url": "https://leads-company-data.mcpize.run/mcp",
+  "headers": {"Authorization": "Bearer ${input:mcpize-key}"}
+}},
+ "inputs": [{"id": "mcpize-key", "type": "promptString", "description": "MCPize API key", "password": true}]}</pre>
+<p class="note">Then ask something concrete, for example: "Find the top 10 dentists in Austin with a website, then tell me which ones run WordPress."</p>
+
+<h2>Limits to know</h2>
+<ul>
+  <li>A Maps call takes 10 to 90 seconds and returns 1 to 50 places. Minimum rating and review filters are applied before the limit.</li>
+  <li>Tech stack takes a list of URLs, up to 50 per call, and reads only what the page and its response headers expose.</li>
+  <li>Geocoding is one free-form address per call, and the geocoder returns no state or district field.</li>
+  <li>No CRM export and no contact discovery beyond what the source page publishes. An assistant can score and export the rows itself.</li>
+  <li>Google Maps is read as a public page. Places that a logged-out search does not show can come back empty.</li>
+</ul>
+
+<h2>Questions this answers</h2>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Which MCP server finds businesses on Google Maps with a phone and website?</h3><p>This one. search_google_maps_places takes a query and a place, for example dentist in Austin, TX, and returns name, category, address, phone, website, rating, review count, coordinates, opening hours and a lead score, with up to 50 places per call.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Can an agent read the tech stack of a website from the same server?</h3><p>Yes. detect_tech_stack takes up to 50 URLs and returns technologies with category, confidence and the signal that found each one, for example WordPress, jQuery, Nginx, PHP, Crisp and Google Workspace. In the call below it also returned DNS records.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Does it need a Google Places API key?</h3><p>No. One MCPize key covers all 20 tools, and the free tier is 50 calls a month with no card. There is no Google Cloud project, no Places billing account and no login at the source.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">How does this compare with LeadPipe MCP and Bright Data?</h3><p>LeadPipe MCP scores and enriches leads you already have, with Hunter.io enrichment and CRM export, at $20 a month for 500 calls. Bright Data's MCP is a general web access layer: 5,000 free requests, then $1.50 per 1,000, for search, Markdown extraction and structured data from 100+ domains. This server returns business records on the Maps schema, and adds the tech stack of each business's website in the same server.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">What does a leads MCP call cost?</h3><p>Free is 50 calls a month, Pro is $9 for 1,063 calls and Business is $29 for 3,427, which is about $0.0085 a call. A Maps call takes 10 to 90 seconds because it runs the scraper live, and a tech-stack call returns as fast as the site answers.</p></section>
+
+<footer>
+<p><strong>Start here:</strong> <a href="https://mcpize.com/mcp/leads-company-data">the server page on MCPize</a>: free tier, plans and the key the snippets below use.</p>
+<p>Not affiliated with Google. Independent server by benthepythondev, not affiliated with or endorsed by any portal named on this page.</p>
+<p><a href="./index.html">All scrapers and guides</a>.</p>
+</footer>
+</div></body></html>

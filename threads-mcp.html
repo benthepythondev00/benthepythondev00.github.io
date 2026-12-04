@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Threads MCP server: read Threads posts, replies and reposts as JSON</title>
+  <meta name="description" content="Compare a Meta Threads MCP server with Meta's official Threads API and pomlabs-social-data: what each reads, a real JSON response from 2026-12-04, sourced prices and Claude Code, Cursor and VS Code setup." />
+  <link rel="canonical" href="https://benthepythondev00.github.io/threads-mcp.html" />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="benthepythondev" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://benthepythondev00.github.io/threads-mcp.html" />
+  <meta property="og:title" content="Threads MCP server: read Threads posts, replies and reposts as JSON" />
+  <meta property="og:description" content="Compare a Meta Threads MCP server with Meta's official Threads API and pomlabs-social-data: what each reads, a real JSON response from 2026-12-04, sourced prices and Claude Code, Cursor and VS Code setup." />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root { --bg:#0b1220; --card:#121a2b; --ink:#e8eefc; --muted:#9db0d0; --accent:#6ea8ff; --line:#243149; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:760px; margin:0 auto; padding:28px 18px 72px; }
+    a { color:var(--accent); }
+    h1 { font-size:1.7rem; margin:0 0 12px; line-height:1.25; }
+    h2 { font-size:1.15rem; margin:30px 0 10px; }
+    p, li, td, th { line-height:1.6; }
+    .sub, .note { color:var(--muted); }
+    .note { font-size:.88rem; }
+    .kicker { font-size:.82rem; color:var(--muted); margin:0 0 10px; letter-spacing:.03em; text-transform:uppercase; }
+    .answer { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:14px 16px; font-size:1.03rem; }
+    pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; font-size:.82rem; line-height:1.45; }
+    code { font-size:.9em; }
+    .tablewrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; font-size:.86rem; margin:6px 0 4px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--card); font-weight:600; }
+    ol, ul { padding-left:1.2rem; }
+    footer { margin-top:42px; border-top:1px solid var(--line); padding-top:16px; font-size:.85rem; color:var(--muted); }
+    footer a { color:var(--accent); }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Threads MCP server: read Threads posts, replies and reposts as JSON", "description": "Compare a Meta Threads MCP server with Meta's official Threads API and pomlabs-social-data: what each reads, a real JSON response from 2026-12-04, sourced prices and Claude Code, Cursor and VS Code setup.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "benthepythondev"}, "mainEntityOfPage": "https://benthepythondev00.github.io/threads-mcp.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an MCP client read Meta Threads posts without a login?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This server reads public Threads pages and returns them as JSON rows, so the client needs no Threads account, no cookies and no Meta app. A free MCPize key covers 100 calls a month, and one call returns up to 20 posts."}}, {"@type": "Question", "name": "How far back can an agent read a Threads account's history?", "acceptedAnswer": {"@type": "Answer", "text": "Back to the account's first public post, since Threads launched in July 2023. Pass posted_after and posted_before as UTC dates, then use the oldest_posted_at value from the response as the next posted_before to keep paging backwards."}}, {"@type": "Question", "name": "Does it return replies and reposts, or only posts?", "acceptedAnswer": {"@type": "Answer", "text": "All three. get_threads_user_posts returns posts, get_threads_user_replies returns replies with the reply_to_author, reply_to_url and reply_to_text of the post each one answers, and get_threads_user_reposts returns reposts with reposted_by and reposted_at."}}, {"@type": "Question", "name": "What does the Threads MCP server cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free is 100 calls a month. Pay-as-you-go is $0.01 a call with no monthly fee, Starter is $9 a month for 1,000 calls and Business is $29 a month for 5,000. One call returns up to 20 posts, replies or reposts."}}, {"@type": "Question", "name": "Why not use Meta's official Threads API instead?", "acceptedAnswer": {"@type": "Answer", "text": "The official API works on behalf of accounts that authorize your app: you create a Meta app with the Threads use case, users approve threads_basic through an Authorization Window, permissions need App Review once testers are passed, and user tokens last 90 days. It is first-party and free, and it cannot read an arbitrary public account. This server reads public pages instead, which suits research on accounts that have not authorized anything."}}]}</script>
+</head>
+<body><div class="wrap">
+<p class="kicker"><a href="./index.html">benthepythondev</a> / MCP servers</p>
+<h1>Threads MCP: read Meta Threads posts, replies and reposts without a login</h1>
+<p class="answer">You can read a public Meta Threads account's posts, replies and reposts from an MCP client with no Threads login, no Meta app and no OAuth review. The server returns JSON, 20 posts per call, with UTC date filters back to July 2023. Free is 100 calls a month, then $0.01 a call or $9 for 1,000.</p>
+
+<h2>What it returns</h2>
+<p>Three tools, each returning a <code>posts</code> array plus <code>count</code>, <code>mode</code> and <code>oldest_posted_at</code>:</p>
+<ul>
+  <li><code>get_threads_user_posts</code>: public posts, newest first, 1 to 5 accounts, up to 20 per call.</li>
+  <li><code>get_threads_user_replies</code>: replies an account wrote, with <code>reply_to_author</code>, <code>reply_to_url</code> and <code>reply_to_text</code> of the post each one answers.</li>
+  <li><code>get_threads_user_reposts</code>: posts an account reposted, with <code>reposted_by</code> and <code>reposted_at</code>.</li>
+</ul>
+<p class="note">Every row carries id, code, url, username, author_id, full_name, is_verified, text, attachment_text, posted_at, likes, replies, reposts, quotes, shares, is_pinned, is_edited, mentions, links, link_title, quoted_post_url, image_urls and video_urls.</p>
+
+<h2>One real call, 2026-12-04</h2>
+<p class="note">MCPize gateway, <code>get_threads_user_posts</code> with <code>{"usernames":["natgeo"],"max_results":3}</code>, 16.0 seconds, 3 rows. The video URL is cut to its first 52 characters; no other value is changed.</p>
+<pre>{
+  "count": 3,
+  "mode": "posts",
+  "oldest_posted_at": "2026-12-03T11:00:19+00:00",
+  "posts": [
+    {
+      "record_type": "post",
+      "id": "4044064599065842446",
+      "code": "DgfZ1OUDVMO",
+      "url": "https://www.threads.com/@natgeo/post/DgfZ1OUDVMO",
+      "username": "natgeo",
+      "author_id": "63269174602",
+      "full_name": "National Geographic",
+      "is_verified": true,
+      "text": "These animals are weird... in a really good way.\n\nAnimal Oddballs, narrated by Ryan Reynolds, premieres Saturday, December 26 at 9/8c on @natgeotv. Streaming on @DisneyPlus and @hulu.",
+      "attachment_text": null,
+      "posted_at": "2026-12-03T15:01:44+00:00",
+      "likes": 1019,
+      "replies": 5,
+      "reposts": 40,
+      "quotes": 2,
+      "shares": 7,
+      "is_reply": false,
+      "reply_to_author": null,
+      "is_pinned": false,
+      "is_edited": false,
+      "mentions": [
+        "natgeotv",
+        "disneyplus",
+        "hulu"
+      ],
+      "links": [],
+      "link_title": null,
+      "quoted_post_url": null,
+      "image_urls": [],
+      "video_urls": [
+        "https://scontent-bos5-1.cdninstagram.com/o1/v/t16/f2..."
+      ],
+      "scraped_at": "2026-12-04T12:30:16.160495+00:00"
+    }
+  ]
+}</pre>
+
+<h2>How it compares</h2>
+<div class="tablewrap"><table>
+<tr><th>Option</th><th>What it reads</th><th>Access</th><th>Price, read 2026-12-04</th></tr>
+<tr><td><strong>Threads User Posts History</strong> (this page)</td><td>Posts, replies and reposts of any public account, with UTC date windows back to July 2023</td><td>One MCPize key, no Threads login</td><td>Free 100 calls/mo; $0.01/call; $9 for 1,000; $29 for 5,000</td></tr>
+<tr><td><a href="https://mcpize.com/mcp/pomlabs-social-data">pomlabs-social-data</a></td><td>Six social networks with profile and post endpoints; its page does not document date-window history</td><td>One MCPize key</td><td>Free 50 calls/mo; Pro $9 for 1,000</td></tr>
+<tr><td><a href="https://developers.facebook.com/documentation/threads/get-started">Meta Threads API</a> (official)</td><td>Accounts that authorize your app through the Authorization Window</td><td>Meta app, App Review, 90-day user tokens</td><td>$0 for the API</td></tr>
+<tr><td><a href="https://apify.com/benthepythondev/threads-user-posts-scraper">threads-user-posts-scraper</a> (Apify)</td><td>The same public pages, in bulk runs with kept history</td><td>Apify token</td><td>$0.003 per post plus $0.00005 Actor start</td></tr>
+</table></div>
+<p class="note">Prices are read from each vendor's own page on 2026-12-04. The MCPize plans are rows on the server page, the Apify price is the Actor's pay-per-event pricing, and the Meta API costs nothing to call.</p>
+
+<h2>Connect it</h2>
+<p>Get a key on <a href="https://mcpize.com/mcp/threads-user-posts-history">the MCPize server page</a> (the free tier needs no card), then add the remote server once per client.</p>
+<p><strong>Claude Code</strong></p>
+<pre>claude mcp add --transport http threads https://threads-user-posts-history.mcpize.run/mcp \
+  --header "Authorization: Bearer $MCPIZE_KEY"</pre>
+<p><strong>Cursor</strong> (<code>.cursor/mcp.json</code>)</p>
+<pre>{"mcpServers": {"threads": {
+  "url": "https://threads-user-posts-history.mcpize.run/mcp",
+  "headers": {"Authorization": "Bearer ${env:MCPIZE_KEY}"}
+}}}</pre>
+<p><strong>VS Code</strong> (<code>.vscode/mcp.json</code>)</p>
+<pre>{"servers": {"threads": {
+  "type": "http",
+  "url": "https://threads-user-posts-history.mcpize.run/mcp",
+  "headers": {"Authorization": "Bearer ${input:mcpize-key}"}
+}},
+ "inputs": [{"id": "mcpize-key", "type": "promptString", "description": "MCPize API key", "password": true}]}</pre>
+<p class="note">Then ask the client for something concrete, for example: "Read the last 20 posts from @natgeo and tell me which one got the most likes."</p>
+
+<h2>Limits to know</h2>
+<ul>
+  <li>Public accounts only. Private or misspelled handles are skipped, not guessed.</li>
+  <li>Up to 20 posts, replies or reposts per call across up to 5 accounts. Page further back with <code>posted_before</code>.</li>
+  <li>No keyword search: Threads limits logged-out search to roughly 20 results with no pagination, so this server does not pretend to search.</li>
+  <li>Media links point at Meta's CDN and expire after a window Meta sets. Download anything you need to keep.</li>
+  <li>A call takes about 6 to 20 seconds because it reads the live pages, not a cache.</li>
+</ul>
+
+<h2>Questions this answers</h2>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Can an MCP client read Meta Threads posts without a login?</h3><p>Yes. This server reads public Threads pages and returns them as JSON rows, so the client needs no Threads account, no cookies and no Meta app. A free MCPize key covers 100 calls a month, and one call returns up to 20 posts.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">How far back can an agent read a Threads account's history?</h3><p>Back to the account's first public post, since Threads launched in July 2023. Pass posted_after and posted_before as UTC dates, then use the oldest_posted_at value from the response as the next posted_before to keep paging backwards.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Does it return replies and reposts, or only posts?</h3><p>All three. get_threads_user_posts returns posts, get_threads_user_replies returns replies with the reply_to_author, reply_to_url and reply_to_text of the post each one answers, and get_threads_user_reposts returns reposts with reposted_by and reposted_at.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">What does the Threads MCP server cost?</h3><p>Free is 100 calls a month. Pay-as-you-go is $0.01 a call with no monthly fee, Starter is $9 a month for 1,000 calls and Business is $29 a month for 5,000. One call returns up to 20 posts, replies or reposts.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Why not use Meta's official Threads API instead?</h3><p>The official API works on behalf of accounts that authorize your app: you create a Meta app with the Threads use case, users approve threads_basic through an Authorization Window, permissions need App Review once testers are passed, and user tokens last 90 days. It is first-party and free, and it cannot read an arbitrary public account. This server reads public pages instead, which suits research on accounts that have not authorized anything.</p></section>
+
+<footer>
+<p><strong>Start here:</strong> <a href="https://mcpize.com/mcp/threads-user-posts-history">the server page on MCPize</a>: free tier, plans and the key the snippets below use.</p>
+<p>Not affiliated with Meta or Threads. Independent server by benthepythondev, not affiliated with or endorsed by any portal named on this page.</p>
+<p><a href="./index.html">All scrapers and guides</a>.</p>
+</footer>
+</div></body></html>

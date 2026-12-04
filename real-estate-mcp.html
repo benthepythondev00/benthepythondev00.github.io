@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real estate MCP server: Zillow, Realtor.com and Zumper listings vs RentCast</title>
+  <meta name="description" content="Compare a real estate MCP server with Property Intel MCP and the RentCast API: 17 portal tools, a real Zumper JSON row from 2026-12-04, sourced prices and install snippets for Claude Code, Cursor and VS Code." />
+  <link rel="canonical" href="https://benthepythondev00.github.io/real-estate-mcp.html" />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="benthepythondev" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://benthepythondev00.github.io/real-estate-mcp.html" />
+  <meta property="og:title" content="Real estate MCP server: Zillow, Realtor.com and Zumper listings vs RentCast" />
+  <meta property="og:description" content="Compare a real estate MCP server with Property Intel MCP and the RentCast API: 17 portal tools, a real Zumper JSON row from 2026-12-04, sourced prices and install snippets for Claude Code, Cursor and VS Code." />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root { --bg:#0b1220; --card:#121a2b; --ink:#e8eefc; --muted:#9db0d0; --accent:#6ea8ff; --line:#243149; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:760px; margin:0 auto; padding:28px 18px 72px; }
+    a { color:var(--accent); }
+    h1 { font-size:1.7rem; margin:0 0 12px; line-height:1.25; }
+    h2 { font-size:1.15rem; margin:30px 0 10px; }
+    p, li, td, th { line-height:1.6; }
+    .sub, .note { color:var(--muted); }
+    .note { font-size:.88rem; }
+    .kicker { font-size:.82rem; color:var(--muted); margin:0 0 10px; letter-spacing:.03em; text-transform:uppercase; }
+    .answer { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:14px 16px; font-size:1.03rem; }
+    pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; font-size:.82rem; line-height:1.45; }
+    code { font-size:.9em; }
+    .tablewrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; font-size:.86rem; margin:6px 0 4px; }
+    th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--card); font-weight:600; }
+    ol, ul { padding-left:1.2rem; }
+    footer { margin-top:42px; border-top:1px solid var(--line); padding-top:16px; font-size:.85rem; color:var(--muted); }
+    footer a { color:var(--accent); }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Real estate MCP server: Zillow, Realtor.com and Zumper listings vs RentCast", "description": "Compare a real estate MCP server with Property Intel MCP and the RentCast API: 17 portal tools, a real Zumper JSON row from 2026-12-04, sourced prices and install snippets for Claude Code, Cursor and VS Code.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "benthepythondev"}, "mainEntityOfPage": "https://benthepythondev00.github.io/real-estate-mcp.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which MCP server returns live Zillow and Realtor.com listings?", "acceptedAnswer": {"@type": "Answer", "text": "This one. search_zillow_homes returns Zillow homes for sale and sold, and search_realtor_com returns Realtor.com listings, both by city or by a search URL you paste from the portal. No portal account or API key is needed on your side."}}, {"@type": "Question", "name": "Can an agent pull apartment rentals from Zumper, Apartments.com or Craigslist?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, one tool per source: search_zumper_rentals, search_padmapper_rentals, search_hotpads_rentals, search_apartments_com, search_zillow_rentals and search_craigslist_housing. Each returns price range, beds, baths, address, amenities, pets, phone and a lead score where the portal shows them."}}, {"@type": "Question", "name": "Do I need a Zillow API key or a RentCast key?", "acceptedAnswer": {"@type": "Answer", "text": "No. One MCPize key covers all 17 tools, and the free tier is 50 calls a month. RentCast is a separate first-party API that needs its own key and subscription, and it covers the US only."}}, {"@type": "Question", "name": "How does this compare with RentCast and Property Intel MCP?", "acceptedAnswer": {"@type": "Answer", "text": "RentCast sells first-party US property records, value and rent estimates and market statistics, from $0 for 50 requests to $74 a month for 1,000. Property Intel MCP on MCPize sells US assessed values, tax records and rental yield at $100 a month for 500 requests. This server reads live listings from 17 portals in 10 countries, which is a different job: what is on the market right now, with the agent contact where the portal publishes it."}}, {"@type": "Question", "name": "What does a real estate MCP call cost and how long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Free is 50 calls a month, Pro is $9 for 1,000 calls and Business is $29 for 5,000, so a call costs about $0.009 or less. A call takes 4 to 90 seconds because it runs the portal scraper live, and it returns up to 20 listings."}}]}</script>
+</head>
+<body><div class="wrap">
+<p class="kicker"><a href="./index.html">benthepythondev</a> / MCP servers</p>
+<h1>Real estate MCP: live Zillow, Realtor.com and rental listings</h1>
+<p class="answer">A real estate MCP server returns live Zillow, Realtor.com, Zumper, Apartments.com, HotPads, Craigslist and Airbnb listings as JSON, plus portals in Germany, Poland, Portugal, Denmark, the UAE and Argentina. 17 tools, no portal login, no API key of your own. Free is 50 calls a month, $9 buys 1,000, and one call returns up to 20 listings.</p>
+
+<h2>What it returns</h2>
+<p>17 tools, one per portal or job, each returning listing rows:</p>
+<ul>
+  <li><strong>US sale and sold:</strong> <code>search_zillow_homes</code>, <code>search_realtor_com</code>.</li>
+  <li><strong>US rentals:</strong> <code>search_zumper_rentals</code>, <code>search_padmapper_rentals</code>, <code>search_hotpads_rentals</code>, <code>search_zillow_rentals</code>, <code>search_apartments_com</code>, <code>search_craigslist_housing</code>, <code>search_kijiji</code>.</li>
+  <li><strong>Stays:</strong> <code>search_airbnb</code>.</li>
+  <li><strong>Europe and beyond:</strong> <code>search_immobilienscout24</code>, <code>search_immowelt</code> (Germany), <code>search_otodom</code> (Poland), <code>search_imovirtual</code> (Portugal), <code>search_immoweb</code> (Belgium), <code>search_boligsiden</code> (Denmark), <code>search_propertyfinder</code> (UAE), <code>search_zonaprop</code> (Argentina).</li>
+</ul>
+<p class="note">A row carries listing_id, url, name, address and address parts, coordinates, price_min and price_max, beds, baths, property_type, amenities, pets_allowed, phone, agent_name, brokerage_name and lead_score, with the exact set depending on the portal.</p>
+
+<h2>One real call, 2026-12-04</h2>
+<p class="note">MCPize gateway, <code>search_zumper_rentals</code> with <code>{"locations":["austin-tx"],"limit":2}</code>, 8.3 seconds, 2 rows. One row is shown here in full.</p>
+<pre>{
+  "result": [
+    {
+      "source": "zumper.com",
+      "scraped_at": "2026-12-04T12:30:39.637393+00:00",
+      "listing_id": 62077382,
+      "url": "https://www.zumper.com/apartment-buildings/p519832/the-rail-chestnut-austin-tx",
+      "name": "The Rail",
+      "address": "2921 E 17th St, Austin, TX 78702",
+      "street": "2921 E 17th St",
+      "city": "Austin",
+      "state": "TX",
+      "zipcode": "78702",
+      "neighborhood": "Chestnut",
+      "latitude": 30.279084,
+      "longitude": -97.710042,
+      "price_min": 950,
+      "price_max": 1250,
+      "beds_min": 0,
+      "beds_max": 0,
+      "baths_min": 1,
+      "baths_max": 1,
+      "rating": 9.3,
+      "property_type": "Apartment",
+      "amenities": [
+        "Air Conditioning",
+        "4th Floor",
+        "Balcony",
+        "Housing"
+      ],
+      "pets_allowed": [
+        "Cats",
+        "Dogs"
+      ],
+      "phone": "(737) 316-4168",
+      "agent_name": "The Rail",
+      "brokerage_name": "LDG Development",
+      "feed_name": "realpage",
+      "date_available": "2027-01-02",
+      "has_fees": true,
+      "lead_score": 67
+    }
+  ],
+  "count_returned": 2
+}</pre>
+
+<h2>How it compares</h2>
+<div class="tablewrap"><table>
+<tr><th>Option</th><th>Coverage and job</th><th>What it returns</th><th>Price, read 2026-12-04</th></tr>
+<tr><td><strong>Real Estate Listings</strong> (this page)</td><td>17 portals, 10 countries, live listings</td><td>Sale, sold and rental listings, agent contact where the portal publishes it</td><td>Free 50 calls/mo; $9 for 1,000; $29 for 5,000</td></tr>
+<tr><td><a href="https://mcpize.com/mcp/property-intel-mcp">Property Intel MCP</a></td><td>US property search and analytics</td><td>Assessed values, tax records, sale history, rental yield analysis</td><td>Free tier; Pro $100 a month for 500 requests ($0.20 per request)</td></tr>
+<tr><td><a href="https://www.rentcast.io/api">RentCast API</a> (it also ships an MCP server)</td><td>US, 150M+ property records</td><td>Value and rent estimates, sale and rental listings, market statistics</td><td>Developer $0 for 50 requests; Foundation $74 a month for 1,000, extra requests $0.06</td></tr>
+<tr><td><a href="https://apify.com/benthepythondev">Apify Actors</a> (Zumper, Zillow, Craigslist)</td><td>Per portal, scheduled bulk runs</td><td>Large exports and kept history across runs</td><td>Priced per listing on each Actor page</td></tr>
+</table></div>
+<p class="note">Prices are read from each vendor's own page on 2026-12-04. RentCast and Property Intel are first-party value and record products; this server is a live listing reader. Pick by the question: "what is on the market" is a listing read, "what is this house worth" is an estimate.</p>
+
+<h2>Connect it</h2>
+<p>Get a key on <a href="https://mcpize.com/mcp/real-estate-listings">the MCPize server page</a> (the free tier needs no card), then add the remote server once per client.</p>
+<p><strong>Claude Code</strong></p>
+<pre>claude mcp add --transport http real-estate https://real-estate-listings.mcpize.run/mcp \
+  --header "Authorization: Bearer $MCPIZE_KEY"</pre>
+<p><strong>Cursor</strong> (<code>.cursor/mcp.json</code>)</p>
+<pre>{"mcpServers": {"real-estate": {
+  "url": "https://real-estate-listings.mcpize.run/mcp",
+  "headers": {"Authorization": "Bearer ${env:MCPIZE_KEY}"}
+}}}</pre>
+<p><strong>VS Code</strong> (<code>.vscode/mcp.json</code>)</p>
+<pre>{"servers": {"real-estate": {
+  "type": "http",
+  "url": "https://real-estate-listings.mcpize.run/mcp",
+  "headers": {"Authorization": "Bearer ${input:mcpize-key}"}
+}},
+ "inputs": [{"id": "mcpize-key", "type": "promptString", "description": "MCPize API key", "password": true}]}</pre>
+<p class="note">Then ask something concrete, for example: "Find 2-bedroom Zumper rentals in Austin under $1,400 and list the building names and phone numbers."</p>
+
+<h2>Limits to know</h2>
+<ul>
+  <li>Up to 20 listings per call, and 10 on Zumper, HotPads, Craigslist and Immowelt. Up to 5 locations or search links per call.</li>
+  <li>A call takes 4 to 90 seconds because it runs the portal scraper live. Use the Apify Actors for large exports.</li>
+  <li>No valuation maths and no mortgage calculators: a language model does that from the rows.</li>
+  <li>No MLS login. Fields a portal hides come back empty, not invented.</li>
+  <li>Contact details appear only where the portal publishes the agent or leasing office.</li>
+</ul>
+
+<h2>Questions this answers</h2>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Which MCP server returns live Zillow and Realtor.com listings?</h3><p>This one. search_zillow_homes returns Zillow homes for sale and sold, and search_realtor_com returns Realtor.com listings, both by city or by a search URL you paste from the portal. No portal account or API key is needed on your side.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Can an agent pull apartment rentals from Zumper, Apartments.com or Craigslist?</h3><p>Yes, one tool per source: search_zumper_rentals, search_padmapper_rentals, search_hotpads_rentals, search_apartments_com, search_zillow_rentals and search_craigslist_housing. Each returns price range, beds, baths, address, amenities, pets, phone and a lead score where the portal shows them.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">Do I need a Zillow API key or a RentCast key?</h3><p>No. One MCPize key covers all 17 tools, and the free tier is 50 calls a month. RentCast is a separate first-party API that needs its own key and subscription, and it covers the US only.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">How does this compare with RentCast and Property Intel MCP?</h3><p>RentCast sells first-party US property records, value and rent estimates and market statistics, from $0 for 50 requests to $74 a month for 1,000. Property Intel MCP on MCPize sells US assessed values, tax records and rental yield at $100 a month for 500 requests. This server reads live listings from 17 portals in 10 countries, which is a different job: what is on the market right now, with the agent contact where the portal publishes it.</p></section>
+<section><h3 style="font-size:1rem;margin:18px 0 4px">What does a real estate MCP call cost and how long does it take?</h3><p>Free is 50 calls a month, Pro is $9 for 1,000 calls and Business is $29 for 5,000, so a call costs about $0.009 or less. A call takes 4 to 90 seconds because it runs the portal scraper live, and it returns up to 20 listings.</p></section>
+
+<footer>
+<p><strong>Start here:</strong> <a href="https://mcpize.com/mcp/real-estate-listings">the server page on MCPize</a>: free tier, plans and the key the snippets below use.</p>
+<p>Not affiliated with Zillow, Realtor.com, Zumper or any portal it reads. Independent server by benthepythondev, not affiliated with or endorsed by any portal named on this page.</p>
+<p><a href="./index.html">All scrapers and guides</a>.</p>
+</footer>
+</div></body></html>
