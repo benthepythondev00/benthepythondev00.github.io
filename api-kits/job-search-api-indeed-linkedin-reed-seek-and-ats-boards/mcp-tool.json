@@ -7,6 +7,7 @@
       "properties": {
         "queries": {
           "title": "Job titles or keywords",
+          "maxItems": 20,
           "type": "array",
           "description": "What to search for: job titles, skills or company names. Each entry is searched in each location. Indeed's operators work: title:(data analyst) matches the job title only, company:Siemens one employer, quotes an exact phrase.",
           "items": {
@@ -15,6 +16,7 @@
         },
         "locations": {
           "title": "Locations",
+          "maxItems": 20,
           "type": "array",
           "description": "Cities, regions or postcodes in the chosen country, for example Austin, TX or Manchester or 10115 Berlin. Leave empty to search the whole country.",
           "items": {
@@ -106,8 +108,16 @@
           "type": "integer",
           "description": "Keeps jobs Indeed listed within this many days. Any number works, and it works together with the job type and remote filters."
         },
+        "posted_within_hours": {
+          "title": "Only jobs listed in the last … hours",
+          "minimum": 1,
+          "maximum": 8760,
+          "type": "integer",
+          "description": "Freshness filter: keeps jobs Indeed listed within this many hours (1 to 8760). Takes precedence over postedWithinDays when both are set, and works together with job type and remote filters."
+        },
         "jobTypes": {
           "title": "Job types",
+          "maxItems": 9,
           "uniqueItems": true,
           "type": "array",
           "description": "Keeps jobs Indeed marks with this type. Several types are searched one after the other, and a job that carries two of them is saved once.",
@@ -173,6 +183,7 @@
         },
         "links": {
           "title": "Indeed links",
+          "maxItems": 20,
           "type": "array",
           "description": "Search links from any Indeed country site (the words, place, age, distance, job type and remote filter of the link are used) and links of single jobs, which are looked up directly.",
           "items": {
