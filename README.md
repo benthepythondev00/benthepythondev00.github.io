@@ -26,6 +26,7 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - Denmark Fast-Track jobs: `jobs-in-denmark/` (built daily by `scripts/build_denmark_jobs.py` from `jobs-in-denmark/template.html`; SIRI certified companies mapped to public job boards in `data/denmark-ats.json`)
 - Listingrail Rental Yield & Weekly Price-Cut Benchmark Directory: `yield/` (built from live Listingrail ES/IT/PT/US snapshots via `scripts/fetch_yield_snapshots.py` and `scripts/build_yield_directory.py`, gated under income-engine `pseo.py`)
 - US metro apartment concession & rent-drop snapshot (data for `/rent-drops/`): `data/rent-drops/` (weekly via `scripts/fetch_rent_drops.py`, see `docs/rent-drops-pipeline.md`)
+- Monthly 50-metro concession and net-effective rent dataset package for Hugging Face and Kaggle: `datasets/rent-drops/` (built by `scripts/build_rent_drops_dataset.py`, published by `scripts/publish_rent_drops_dataset.py`)
 - Reddit Archive Scraper free-sample pages: `data/reddit-archive-scraper/` (built by `scripts/build_reddit_archive_pages.py` from `data/reddit-archive-sample-2026-11-21.json`; pSEO batch 1 live)
 - `sitemap.xml` + `robots.txt`
 - CI: hourly GitHub Action + manual dispatch
