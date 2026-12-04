@@ -1376,6 +1376,8 @@ def build_hub_page(markets: list[dict], country_meta: dict, snap_date: str) -> t
         in {esc(top_m['label'])}. Open any market below for quartiles, bedroom yields, an interactive net-yield calculator, and a free 25-row CSV sample.
       </p>
 
+      <aside style="margin:24px 0;padding:12px 16px;border-left:3px solid currentColor;background:rgba(127,127,127,.08);border-radius:8px"><strong>Query live listings in Claude or Cursor via MCP.</strong> The <a href="https://mcpize.com/mcp/real-estate-listings">Real Estate Listings MCP server</a> answers listing questions inside your assistant from Zillow, Realtor.com, Zumper, Apartments.com and 13 more portals, free for 50 calls a month and with no portal login.</aside>
+
       <div class="ledger-grid" role="region" aria-label="Directory summary metrics">
         <div class="ledger-cell">
           <span class="ledger-label">Verified markets</span>

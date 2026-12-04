@@ -41,6 +41,9 @@ class TestYieldDirectory(unittest.TestCase):
                 self.assertNotIn("agent", r)
                 self.assertTrue(float(r["price"]) > 0)
 
+    def test_hub_links_the_real_estate_mcp_server(self):
+        self.assertIn('href="https://mcpize.com/mcp/real-estate-listings"', (YIELD_DIR / "index.html").read_text())
+
     def test_sitemap_includes_approved_yield_pages(self):
         sm = (ROOT / "sitemap.xml").read_text()
         self.assertIn("https://benthepythondev00.github.io/yield/", sm)

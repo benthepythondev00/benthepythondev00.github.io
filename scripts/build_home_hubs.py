@@ -6,6 +6,7 @@ Fills the regions between <!-- gen:NAME:start --> and <!-- gen:NAME:end --> mark
   reddit         every sample page under data/reddit-archive-scraper/ (title from its <title>)
   catalog-intro  actor count and sync date from data/actors.json
   catalog        the 48 most used actors from data/actors.json as plain cards (JS replaces them on load)
+  mcp            every hosted MCP server in data/mcp-servers.json with its free tier and `claude mcp add` line
 
 Usage: python scripts/build_home_hubs.py [--dry-run]
 """
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 SUMMARY = ROOT / "yield" / "summary.csv"
 ACTORS = ROOT / "data" / "actors.json"
+MCP = ROOT / "data" / "mcp-servers.json"
 REDDIT = ROOT / "data" / "reddit-archive-scraper"
 BASE = "https://benthepythondev00.github.io/"
 TOP = 48
@@ -84,6 +86,22 @@ def block_catalog_intro(d: dict) -> str:
             if chips else f'<p>{n} public scrapers on the Apify Store.</p>')
 
 
+def block_mcp() -> str:
+    d = json.loads(MCP.read_text(encoding="utf-8"))
+    cards = []
+    for s in d.get("servers", []):
+        slug = s["slug"]
+        cmd = (f"claude mcp add --transport http --scope user {slug} https://{slug}.mcpize.run "
+               f'--header "Authorization: Bearer YOUR_API_KEY"')
+        cards.append('<article class="mcp-card">'
+                     f'<h3><a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">{esc(s["name"])}</a></h3>'
+                     f'<p>{esc(s["use"])}</p>'
+                     f'<p class="facts">{esc(s["free"])} · <a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">server page</a></p>'
+                     f'<pre>{esc(cmd)}</pre></article>')
+    return (f'<p class="facts">Live on MCPize, checked {esc(d.get("updated", ""))} · each server keeps its own free monthly allowance</p>\n'
+            '<div class="mcp-grid">\n' + "\n".join(cards) + '\n</div>')
+
+
 def block_catalog(d: dict) -> str:
     actors = sorted(d.get("actors", []), key=lambda a: (-(a.get("users30d") or 0), a.get("name", "")))[:TOP]
     cards = []
@@ -113,7 +131,7 @@ def main() -> int:
     d = load_actors()
     src = INDEX.read_text(encoding="utf-8")
     new = src
-    for name, body in [("yield", block_yield()), ("reddit", block_reddit()),
+    for name, body in [("yield", block_yield()), ("reddit", block_reddit()), ("mcp", block_mcp()),
                        ("catalog-intro", block_catalog_intro(d)), ("catalog", block_catalog(d))]:
         new = fill(new, name, body)
         print(f"gen:{name}: {body.count('<a ')} links, {len(body):,} bytes")
