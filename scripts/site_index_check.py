@@ -28,7 +28,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from audit_store_listing import _link_hrefs, _text, body_text, http_get, robots_rules
+from audit_store_listing import (
+    _link_hrefs,
+    _text,
+    body_text,
+    http_get,
+    listing_in_sitemaps,
+    robots_rules,
+)
 
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 MIN_BODY_TEXT = 200
@@ -74,7 +81,8 @@ def inbound_links(url: str, sources: list[str], fetch) -> dict:
         if status != 200:
             continue
         hrefs = [urllib.parse.urljoin(src, h) for h in re.findall(r"""\bhref\s*=\s*["']([^"']+)["']""", _text(body, headers), re.I)]
-        n = sum(1 for h in hrefs if h.split("#")[0].rstrip("/") == target)
+        # A profile grid links /l/dkonga?layout=profile: the query string is not a different page.
+        n = sum(1 for h in hrefs if h.split("#")[0].split("?")[0].rstrip("/") == target)
         if n:
             pages[src] = n
             total += n
@@ -123,9 +131,21 @@ def check(url: str, key: str | None = None, fetch=http_get, link_sources: list[s
 
     robots_status, _, robots_body = fetch(f"{origin}/robots.txt")
     disallow, sitemaps = robots_rules(_text(robots_body, {})) if robots_status == 200 else ([], [])
+    # Storefronts declare their product sitemaps on the apex domain, not on the seller subdomain:
+    # benthepythondev.gumroad.com/robots.txt names none of the 385 that gumroad.com names.
+    labels = parts.netloc.split(".")
+    if not sitemaps and len(labels) > 2:
+        apex_status, _, apex_body = fetch(f"{parts.scheme}://{'.'.join(labels[-2:])}/robots.txt")
+        if apex_status == 200:
+            sitemaps = robots_rules(_text(apex_body, {}))[1]
     blocked_by = next((d for d in disallow if path.startswith(d)), None)
 
-    sitemap = url_in_sitemaps(url, sitemaps, fetch)
+    # A dated product sitemap (Gumroad's YYYY/MM/sitemapN.xml.gz shards) needs the newest months first;
+    # reading the 385 declared sitemaps in declared order never reaches the current products.
+    if any("/sitemap/products/monthly/" in s for s in sitemaps):
+        sitemap = listing_in_sitemaps(url, sitemaps, fetch, 2, MAX_SITEMAPS)
+    else:
+        sitemap = url_in_sitemaps(url, sitemaps, fetch)
 
     # A site root has no enclosing page, so the pages that can link to it are the site's own other
     # pages: read them from the sitemap that lists it. A deeper page is read from its parent directory.
