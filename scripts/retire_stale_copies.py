@@ -20,12 +20,14 @@ maps-berlin-contacts.html and sf-rental-price-drops.html (case studies), austin-
 noindex), jobs-in-germany/ and jobs-in-denmark/ (daily-rebuilt boards, the jobs product's only web surface; moving
 them needs its own domain, so they stay until that exists).
 
-Every retired URL leaves sitemap.xml. Nothing is deleted: no page 404s and no inbound link breaks.
+Every retired URL leaves sitemap.xml. Nothing is deleted: no page 404s and no inbound link breaks. The kept pages
+are asserted too, so a pSEO batch that drops one of them from sitemap.xml fails the check instead of the index.
 
 Usage:
   python scripts/retire_stale_copies.py            # dry run: what would change
   python scripts/retire_stale_copies.py --apply    # write it
-  python scripts/retire_stale_copies.py --check    # exit 1 while a retired page is still indexable or in the sitemap
+  python scripts/retire_stale_copies.py --check    # exit 1 while a retired page is indexable or in the sitemap,
+                                                   # or a kept page is missing from it
 """
 from __future__ import annotations
 
@@ -90,6 +92,9 @@ NOINDEX = (
     "/socialblade-mcp.html",
 )
 
+# Not retired: the jobs product's only web surface, rebuilt daily by the germany/denmark jobs workflows
+KEPT = ("/jobs-in-germany/", "/jobs-in-denmark/")
+
 CANONICAL_RE = re.compile(r'(<link rel="canonical" href=")[^"]*(")')
 CANONICAL_TAG_RE = re.compile(r'(<link rel="canonical" href="[^"]*"\s*/?>)')
 ROBOTS_RE = re.compile(r'(<meta name="robots" content=")[^"]*(")')
@@ -117,8 +122,21 @@ def prune_sitemap(xml: str) -> str:
     return URL_RE.sub(lambda m: "" if m.group(1) in gone else m.group(0), xml)
 
 
+def sitemap_problems(xml: str) -> list[str]:
+    """A retired URL back in the sitemap, or a kept page that fell out of it."""
+    locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+    out = []
+    listed = [u for u in locs if u in {f"{BASE}{p}" for p in RETIRED}]
+    if listed:
+        out.append(f"sitemap.xml still lists {len(listed)}: {', '.join(listed[:3])}...")
+    lost = [p for p in KEPT if f"{BASE}{p}" not in locs]
+    if lost:
+        out.append(f"sitemap.xml lost the kept {', '.join(lost)}")
+    return out
+
+
 def problems() -> list[str]:
-    """Every retired page still claiming the index, and every retired URL still in the sitemap."""
+    """Every retired page still claiming the index, every retired URL still in the sitemap, and every kept page gone."""
     out = []
     for path in RETIRED:
         f = page_of(path)
@@ -133,11 +151,10 @@ def problems() -> list[str]:
                 out.append(f"{path}: canonical {canonical} / robots {robots} is not {CANONICAL[path]} alone")
         elif any("noindex" not in r.lower() for r in robots) or not robots:
             out.append(f"{path}: still indexable ({robots or 'no robots meta'})")
-    xml = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    listed = [u for u in re.findall(r"<loc>([^<]+)</loc>", xml) if u in {f"{BASE}{p}" for p in RETIRED}]
-    if listed:
-        out.append(f"sitemap.xml still lists {len(listed)}: {', '.join(listed[:3])}...")
-    return out
+    for path in KEPT:
+        if not page_of(path).is_file():
+            out.append(f"{path}: kept page file is missing")
+    return out + sitemap_problems((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
 
 
 def main(argv: list[str]) -> int:
