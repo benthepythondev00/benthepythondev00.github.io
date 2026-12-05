@@ -52,51 +52,17 @@ MINTDOWNLOADS_URL = (
 )
 CALCULATOR_URL = "http://cellwork.45-81-7-108.nip.io/calculators/wedding-budget"
 
-NEW_DESCRIPTION = f"""Cellwork Complete 3-Suite Collection is a planning bundle of three spreadsheet suites in Microsoft Excel, Google Sheets and printable PDF.
+NEW_DESCRIPTION = f"""The Complete Cellwork 3-Suite Collection is a planning bundle of three spreadsheet suites in Microsoft Excel, Google Sheets and printable PDF.
 
-It combines the Wedding Budget & Planning Suite, the Small Business & Trade Bookkeeping Suite, and the Debt Snowball & Annual Family Finance Suite: 37 linked spreadsheet tabs in total, plus three 100-page printable PDF workbooks (300 A4 pages).
+It combines the Wedding Budget & Planning Suite, the Small Business & Trade Bookkeeping Suite, and the Debt Snowball & Annual Family Finance Suite: 37 linked spreadsheet tabs (14 wedding, 11 trade bookkeeping, 12 debt snowball) and three 100-page printable PDF workbooks, 300 A4 pages in total.
 
-What you get
-- 3 Excel workbooks (.xlsx), one per suite, with linked tabs
-- 3 Google Sheets import files with the same tabs and formulas
-- 3 printable PDF workbooks, 100 A4 pages each, for planning away from a screen
-- English and German editions of all three suites
-- One ZIP file, downloaded after checkout
+The download holds 3 Excel workbooks (.xlsx), 3 Google Sheets import files with the same tabs and formulas, and 3 printable PDF workbooks at 100 A4 pages each. Every suite comes in English and German, in one ZIP file downloaded after checkout.
 
-Who it is for
-- Couples building a wedding budget: guest list, seating chart, vendor bids, payment schedule, 12-month timeline
-- Trades and small businesses quoting jobs: job costing, estimate calculator, income and expense ledgers, monthly P&L, tax and VAT reserve, invoices and receivables, crew timesheet
-- Households paying down debt: debt inventory, snowball schedule, avalanche comparison, annual budget, monthly cash flow, sinking funds, net worth, emergency fund
+The wedding suite covers a guest list, seating chart, vendor bids, payment schedule and 12-month timeline. The trade bookkeeping suite covers job costing, an estimate calculator, income and expense ledgers, monthly P&L, a tax and VAT reserve, invoices and receivables, and a crew timesheet. The debt suite covers a debt inventory, snowball schedule, avalanche comparison, annual budget, monthly cash flow, sinking funds, net worth and an emergency fund.
 
-How it compares with other spreadsheet bundles
-MonsterOne sells a Life Organizer Bundle of Excel and Google Sheets spreadsheet templates: {MONSTERONE_URL}
-MintDownloads sells an Ultimate Goal-Setting and Productivity Spreadsheet Bundle: {MINTDOWNLOADS_URL}
-Both are marketplace spreadsheet bundles. The Cellwork collection is sold directly on Gumroad and adds 300 A4 pages of printable PDF workbooks to the Excel and Google Sheets files, so the same plan can also be run on paper.
+For comparison, MonsterOne sells a Life Organizer Bundle of Excel and Google Sheets spreadsheet templates ({MONSTERONE_URL}), and MintDownloads sells an Ultimate Goal-Setting and Productivity Spreadsheet Bundle ({MINTDOWNLOADS_URL}). Both are marketplace spreadsheet bundles. The Cellwork collection is sold directly on Gumroad and adds 300 A4 pages of printable PDF workbooks to the Excel and Google Sheets files, so the same plan can also be run on paper.
 
-Frequently asked questions
-What is the Complete Cellwork 3-Suite Collection?
-Three Cellwork planning suites in one download, each in Excel, Google Sheets and printable PDF, for wedding planning, trade bookkeeping and debt payoff.
-
-Which formats are included?
-Microsoft Excel (.xlsx), Google Sheets import files and printable PDF. The PDFs are A4 pages designed to print at home.
-
-How many spreadsheet tabs are included?
-37: 14 in the wedding suite, 11 in the trade bookkeeping suite and 12 in the debt snowball suite.
-
-How many PDF pages are included?
-300 A4 pages, 100 per suite.
-
-Which languages are included?
-English and German editions of all three suites.
-
-Is this a book or a spreadsheet bundle?
-It is a spreadsheet bundle with printable PDF workbooks. No paperback ships from this page; the PDF workbooks are the paper version and print at home.
-
-Is this a subscription?
-No. The listing price is $79 as a one-time purchase for the download described above.
-
-Can I try a calculator before buying?
-Yes, the free wedding budget calculator runs in the browser: {CALCULATOR_URL}
+The usual questions: which formats are included? Microsoft Excel (.xlsx), Google Sheets import files and printable PDF. How many tabs? 37 across the three suites, in English and German. Is it a book or a spreadsheet? It is a spreadsheet bundle with printable PDF workbooks; no paperback ships from this page, and the A4 PDFs print at home. Is it a subscription? No, the listing price is $79 as a one-time purchase for the download described above. Can I try a calculator first? Yes, the free wedding budget calculator runs in the browser: {CALCULATOR_URL}
 
 Product facts on this page: {LISTING_URL}"""
 
@@ -169,7 +135,7 @@ def verify(description: str) -> list[str]:
     first = description.strip().split("\n")[0]
     if len(first) > 160:
         problems.append(f"first sentence is {len(first)} chars, meta description clips at about 160")
-    if not first.startswith("Cellwork Complete 3-Suite Collection is"):
+    if not first.startswith("The Complete Cellwork 3-Suite Collection is"):
         problems.append("first sentence must define the product")
     return problems
 

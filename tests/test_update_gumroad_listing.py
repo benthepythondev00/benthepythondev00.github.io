@@ -21,20 +21,20 @@ class VerifyNewDescription(unittest.TestCase):
     def test_first_sentence_is_the_meta_description(self):
         first = u.NEW_DESCRIPTION.split("\n")[0]
         self.assertLessEqual(len(first), 160)
-        self.assertEqual(first, "Cellwork Complete 3-Suite Collection is a planning bundle of three spreadsheet suites in Microsoft Excel, Google Sheets and printable PDF.")
+        self.assertEqual(first, "The Complete Cellwork 3-Suite Collection is a planning bundle of three spreadsheet suites in Microsoft Excel, Google Sheets and printable PDF.")
 
     def test_no_em_dash_in_prose(self):
         self.assertNotIn("\u2014", u.NEW_DESCRIPTION)
 
     def test_tab_counts_add_up(self):
-        self.assertIn("14 in the wedding suite, 11 in the trade bookkeeping suite and 12 in the debt snowball suite", u.NEW_DESCRIPTION)
+        self.assertIn("14 wedding, 11 trade bookkeeping, 12 debt snowball", u.NEW_DESCRIPTION)
         self.assertEqual(14 + 11 + 12, 37)
 
     def test_accepts_gumroads_ampersand_escaping(self):
         self.assertEqual(u.verify(u.NEW_DESCRIPTION.replace("&", "&amp;")), [])
 
     def test_both_bundle_languages_named(self):
-        self.assertIn("English and German editions of all three suites", u.NEW_DESCRIPTION)
+        self.assertIn("Every suite comes in English and German", u.NEW_DESCRIPTION)
 
     def test_carries_both_sourcing_urls(self):
         for url in (u.MONSTERONE_URL, u.MINTDOWNLOADS_URL):
