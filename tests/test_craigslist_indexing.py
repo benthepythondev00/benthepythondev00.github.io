@@ -1,3 +1,8 @@
+"""The Craigslist guide is retired from the index: 0 of 162 sitemap URLs are indexed on this host (2026-W49).
+
+It keeps working for anyone holding a link (noindex,follow, nothing deleted) and it left sitemap.xml, so the host no
+longer asks Google to crawl a page it will not rank. No owned page is this same page, so it is not canonicalised away.
+"""
 import sys
 import unittest
 from pathlib import Path
@@ -8,23 +13,30 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import request_indexing as ri  # noqa: E402
 
 
-class TestCraigslistIndexing(unittest.TestCase):
-    def test_craigslist_guide_indexing_readiness(self):
-        audit = ri.audit_local()
-        self.assertFalse(audit["has_noindex"], "Target page must not have noindex")
-        self.assertTrue(audit["canonical_ok"], f"Unexpected canonical: {audit['canonical_matches']}")
-        self.assertTrue(audit["robots_has_sitemap"], "robots.txt must declare sitemap.xml")
-        self.assertFalse(audit["robots_blocks_target"], "robots.txt must not block target page")
-        self.assertIsNotNone(audit["sitemap_entry"], "Target page must be listed in sitemap.xml")
-        self.assertEqual(audit["sitemap_entry"]["lastmod"], "2026-12-05")
-        self.assertTrue(audit["indexnow_key_ok"], "IndexNow key file must match host key")
-        self.assertTrue(audit["bing_auth_ok"], "BingSiteAuth.xml must exist at site root")
-        self.assertTrue(audit["llms_has_target"], "llms.txt must list target guide")
-        self.assertGreaterEqual(
-            audit["internal_linker_count"],
-            9,
-            f"Expected >=9 internal linkers, got {audit['internal_linkers']}",
-        )
+class TestCraigslistGuideRetired(unittest.TestCase):
+    def setUp(self):
+        self.audit = ri.audit_local()
+        self.assertEqual(self.audit["target_url"], "https://benthepythondev00.github.io/" + ri.TARGET_REL)
+
+    def test_it_is_noindex_follow(self):
+        self.assertTrue(self.audit["has_noindex"], "the guide is retired from the index")
+        self.assertTrue(any("nofollow" not in m.lower() for m in self.audit["robots_meta"]),
+                        f"retired with noindex,follow, not noindex,nofollow: {self.audit['robots_meta']}")
+
+    def test_it_keeps_its_own_canonical(self):
+        self.assertEqual(self.audit["canonical_matches"], [self.audit["target_url"]])
+
+    def test_it_left_the_sitemap(self):
+        self.assertIsNone(self.audit["sitemap_entry"])
+
+    def test_the_host_still_serves_crawl_files(self):
+        self.assertTrue(self.audit["robots_has_sitemap"])
+        self.assertFalse(self.audit["robots_blocks_target"])
+        self.assertTrue(self.audit["indexnow_key_ok"])
+        self.assertTrue(self.audit["bing_auth_ok"])
+
+    def test_inbound_links_are_untouched(self):
+        self.assertGreaterEqual(self.audit["internal_linker_count"], 9, "the retirement deletes nothing, links stay")
 
 
 if __name__ == "__main__":
