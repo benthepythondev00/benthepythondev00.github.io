@@ -174,5 +174,46 @@ class TestSiteIndexCheck(unittest.TestCase):
         self.assertEqual(len(sent), 1)
 
 
+SHOP = "https://benthepythondev.gumroad.com"
+LISTING = f"{SHOP}/l/dkonga"
+NOV_INDEX = "https://public-files.gumroad.com/sitemap/products/monthly/2026/11/sitemap.xml.gz"
+NOV_SHARD = "https://public-files.gumroad.com/sitemap/products/monthly/2026/11/sitemap9.xml.gz"
+
+
+def shop_fetch(**overrides):
+    """A seller subdomain whose robots.txt names no sitemap, and an apex that names a dated product sitemap."""
+    pages = {
+        LISTING: (200, {"Content-Type": "text/html; charset=utf-8"},
+                  page(head=f'<link rel="canonical" href="{LISTING}">').encode()),
+        f"{SHOP}/robots.txt": (200, {}, b"User-agent: *\nDisallow: /purchases/\n"),
+        "https://gumroad.com/robots.txt": (200, {}, f"User-agent: *\nDisallow: /purchases/\n\nSitemap: {NOV_INDEX}\n".encode()),
+        NOV_INDEX: (200, {}, f"<sitemapindex><sitemap><loc>{NOV_SHARD}</loc></sitemap></sitemapindex>".encode()),
+        NOV_SHARD: (200, {}, f"<urlset><url><loc>{LISTING}</loc></url></urlset>".encode()),
+        f"{SHOP}/l/": (404, {}, b"nope"),
+        f"{SHOP}/": (200, {}, f'<a href="{LISTING}?layout=profile">book</a>'.encode()),
+    }
+    pages.update(overrides)
+
+    def fetch(url):
+        if url not in pages:
+            raise AssertionError(f"unexpected request: {url}")
+        return pages[url]
+
+    return fetch
+
+
+class TestSellerSubdomainStore(unittest.TestCase):
+    def test_seller_subdomain_reads_the_apex_robots_sitemaps(self):
+        audit = sic.check(LISTING, fetch=shop_fetch())
+        self.assertTrue(audit["sitemap"]["found"], audit["sitemap"])
+        self.assertEqual(audit["sitemap"]["sitemap"], NOV_SHARD)
+        self.assertNotIn("in_sitemap", audit["failing_checks"])
+
+    def test_profile_link_with_a_query_string_counts_as_internal(self):
+        audit = sic.check(LISTING, fetch=shop_fetch())
+        self.assertEqual(audit["inbound_links"]["pages"], {f"{SHOP}/": 1})
+        self.assertTrue(audit["audit_passed"], audit["failing_checks"])
+
+
 if __name__ == "__main__":
     unittest.main()
