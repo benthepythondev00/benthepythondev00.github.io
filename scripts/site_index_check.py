@@ -121,9 +121,12 @@ def check(url: str, key: str | None = None, fetch=http_get, link_sources: list[s
     disallow, sitemaps = robots_rules(_text(robots_body, {})) if robots_status == 200 else ([], [])
     blocked_by = next((d for d in disallow if path.startswith(d)), None)
 
-    parent = path.rsplit("/", 1)[0] + "/" if "/" in path else "/"
+    # A directory-style page (/monitors/alerts/) must look for links in its parent (/monitors/),
+    # not in itself: the page's own self-links are not an internal link to it.
+    parent = path.rstrip("/").rsplit("/", 1)[0] + "/" if "/" in path.rstrip("/") else "/"
     sources = link_sources or [f"{origin}{parent}", origin + "/"]
-    links = inbound_links(url, list(dict.fromkeys(sources)), fetch)
+    sources = [s for s in dict.fromkeys(sources) if s.rstrip("/") != url.rstrip("/")]
+    links = inbound_links(url, sources, fetch)
     sitemap = url_in_sitemaps(url, sitemaps, fetch)
 
     text = body_text(html)

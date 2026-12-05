@@ -83,6 +83,33 @@ class TestSiteIndexCheck(unittest.TestCase):
         audit = sic.check(URL, fetch=fetch)
         self.assertEqual(audit["sitemap"], {"found": True, "sitemap": f"{ORIGIN}/reads-sitemap.xml", "sitemaps_read": 2})
 
+    def test_directory_page_counts_links_from_its_parent_not_itself(self):
+        dir_url = f"{ORIGIN}/monitors/alerts/"
+        sitemap = f"<urlset><url><loc>{dir_url}</loc></url></urlset>"
+        fetch = healthy_fetch(**{
+            dir_url: (200, {}, page(head=f'<link rel="canonical" href="{dir_url}">').encode()),
+            f"{ORIGIN}/sitemap.xml": (200, {}, sitemap.encode()),
+            f"{ORIGIN}/monitors/": (200, {}, b'<a href="/monitors/alerts/">alerts</a>'),
+            f"{ORIGIN}/": (200, {}, b'<a href="/monitors/alerts/">one</a><a href="/monitors/alerts/">two</a>'),
+        })
+        audit = sic.check(dir_url, fetch=fetch)
+        self.assertTrue(audit["audit_passed"], audit["failing_checks"])
+        self.assertEqual(audit["inbound_links"]["pages"], {f"{ORIGIN}/monitors/": 1, f"{ORIGIN}/": 2})
+
+    def test_directory_page_with_only_self_links_fails(self):
+        dir_url = f"{ORIGIN}/monitors/alerts/"
+        sitemap = f"<urlset><url><loc>{dir_url}</loc></url></urlset>"
+        fetch = healthy_fetch(**{
+            dir_url: (200, {}, page(head=f'<link rel="canonical" href="{dir_url}">'
+                                          f'<a href="{dir_url}">self</a>').encode()),
+            f"{ORIGIN}/sitemap.xml": (200, {}, sitemap.encode()),
+            f"{ORIGIN}/monitors/": (404, {}, b"nope"),
+            f"{ORIGIN}/": (200, {}, b"<p>home</p>"),
+        })
+        audit = sic.check(dir_url, fetch=fetch)
+        self.assertEqual(audit["inbound_links"]["count"], 0)
+        self.assertIn("internal_links", audit["failing_checks"])
+
     def test_no_inbound_links_fails(self):
         fetch = healthy_fetch(**{f"{ORIGIN}/reads/": (200, {}, b"<p>nothing here</p>")})
         audit = sic.check(URL, fetch=fetch)
