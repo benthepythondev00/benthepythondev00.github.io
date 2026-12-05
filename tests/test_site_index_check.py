@@ -81,7 +81,9 @@ class TestSiteIndexCheck(unittest.TestCase):
         fetch = healthy_fetch(**{f"{ORIGIN}/sitemap.xml": (200, {}, index.encode()),
                                  f"{ORIGIN}/reads-sitemap.xml": (200, {}, SITEMAP.encode())})
         audit = sic.check(URL, fetch=fetch)
-        self.assertEqual(audit["sitemap"], {"found": True, "sitemap": f"{ORIGIN}/reads-sitemap.xml", "sitemaps_read": 2})
+        self.assertEqual(audit["sitemap"]["found"], True)
+        self.assertEqual(audit["sitemap"]["sitemap"], f"{ORIGIN}/reads-sitemap.xml")
+        self.assertEqual(audit["sitemap"]["sitemaps_read"], 2)
 
     def test_directory_page_counts_links_from_its_parent_not_itself(self):
         dir_url = f"{ORIGIN}/monitors/alerts/"
@@ -113,6 +115,32 @@ class TestSiteIndexCheck(unittest.TestCase):
     def test_no_inbound_links_fails(self):
         fetch = healthy_fetch(**{f"{ORIGIN}/reads/": (200, {}, b"<p>nothing here</p>")})
         audit = sic.check(URL, fetch=fetch)
+        self.assertEqual(audit["inbound_links"]["count"], 0)
+        self.assertIn("internal_links", audit["failing_checks"])
+
+    def test_site_root_counts_links_from_its_other_sitemap_pages(self):
+        root = f"{ORIGIN}/"
+        sub = f"{ORIGIN}/monitors/rent-drops/"
+        sitemap = f"<urlset><url><loc>{root}</loc></url><url><loc>{sub}</loc></url></urlset>"
+        fetch = healthy_fetch(**{
+            root: (200, {}, page(head=f'<link rel="canonical" href="{root}">').encode()),
+            f"{ORIGIN}/sitemap.xml": (200, {}, sitemap.encode()),
+            sub: (200, {}, f'<a href="/">home</a><a href="/">pricing</a>'.encode()),
+        })
+        audit = sic.check(root, fetch=fetch)
+        self.assertTrue(audit["audit_passed"], audit["failing_checks"])
+        self.assertEqual(audit["inbound_links"]["pages"], {sub: 2})
+
+    def test_site_root_without_links_from_its_pages_fails(self):
+        root = f"{ORIGIN}/"
+        sub = f"{ORIGIN}/monitors/rent-drops/"
+        sitemap = f"<urlset><url><loc>{root}</loc></url><url><loc>{sub}</loc></url></urlset>"
+        fetch = healthy_fetch(**{
+            root: (200, {}, page(head=f'<link rel="canonical" href="{root}">').encode()),
+            f"{ORIGIN}/sitemap.xml": (200, {}, sitemap.encode()),
+            sub: (200, {}, b"<p>no link home</p>"),
+        })
+        audit = sic.check(root, fetch=fetch)
         self.assertEqual(audit["inbound_links"]["count"], 0)
         self.assertIn("internal_links", audit["failing_checks"])
 
