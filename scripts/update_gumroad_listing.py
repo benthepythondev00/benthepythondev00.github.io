@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import html
 import json
 import os
 import sys
@@ -155,8 +156,14 @@ def put_description(tok: str, description: str) -> dict:
     return body["product"]
 
 
+def normalize(description: str) -> str:
+    """Gumroad stores an ampersand as &amp;, so compare and check the decoded text, not the stored bytes."""
+    return html.unescape(description or "").strip()
+
+
 def verify(description: str) -> list[str]:
     """Problems with a description: missing facts, banned claims, or a weak opening for the meta tag."""
+    description = normalize(description)
     problems = [f"missing: {s}" for s in MUST_HAVE if s not in description]
     problems += [f"banned claim: {s}" for s in MUST_NOT_HAVE if s in description]
     first = description.strip().split("\n")[0]
@@ -200,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print(summary(live, NEW_DESCRIPTION))
-    if live.strip() == NEW_DESCRIPTION.strip():
+    if normalize(live) == normalize(NEW_DESCRIPTION):
         print("live description already matches; nothing to write")
         return 0
     if not args.execute:
@@ -212,8 +219,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     product = put_description(tok, NEW_DESCRIPTION)
-    read_back = (product.get("description") or "").strip()
-    ok = read_back == NEW_DESCRIPTION.strip()
+    read_back = product.get("description") or ""
+    ok = normalize(read_back) == normalize(NEW_DESCRIPTION)
     print(json.dumps({"wrote": LISTING_URL, "read_back_matches": ok, "problems": verify(read_back)}, indent=2))
     return 0 if ok else 1
 
