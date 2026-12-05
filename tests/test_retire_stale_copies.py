@@ -36,6 +36,22 @@ class PruneSitemap(unittest.TestCase):
         self.assertIn("https://benthepythondev00.github.io/custom.html", out)
 
 
+class KeptBoards(unittest.TestCase):
+    XML = ('<urlset><url>\n<loc>https://benthepythondev00.github.io/jobs-in-germany/</loc>\n</url>'
+           '<url>\n<loc>https://benthepythondev00.github.io/jobs-in-denmark/</loc>\n</url></urlset>')
+
+    def test_both_kept_jobs_boards_stay_in_the_sitemap(self):
+        self.assertEqual(R.sitemap_problems(self.XML), [])
+
+    def test_a_batch_that_drops_a_kept_jobs_board_fails(self):
+        dropped = self.XML.replace("https://benthepythondev00.github.io/jobs-in-denmark/", "")
+        self.assertIn("/jobs-in-denmark/", " ".join(R.sitemap_problems(dropped)))
+
+    def test_kept_jobs_board_pages_exist(self):
+        for path in R.KEPT:
+            self.assertTrue(R.page_of(path).is_file(), path)
+
+
 class Rule(unittest.TestCase):
     def test_every_retired_page_exists_and_has_one_action(self):
         self.assertEqual(set(R.CANONICAL) & set(R.NOINDEX), set())
