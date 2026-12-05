@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>How to Get Craigslist Real Estate Listings as Structured Data (FSBO, Rentals, Rooms)</title>
-  <meta name="description" content="Turn a Craigslist housing search into one row per listing: fields, a real sample row, FSBO and rental inputs, a lead score you can check by hand, and honest limits." />
+  <title>Best Craigslist real estate scraper in 2026 (5 compared)</title>
+  <meta name="description" content="Five ways to get Craigslist real estate listings, compared on fields, by-owner filtering, run limits and the cost of 10,000 rows. A real SF Bay sample row." />
   <link rel="canonical" href="https://benthepythondev00.github.io/how-to-get-craigslist-real-estate-listings-data.html" />
   <meta name="robots" content="index,follow" />
   <meta name="author" content="benthepythondev" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://benthepythondev00.github.io/how-to-get-craigslist-real-estate-listings-data.html" />
-  <meta property="og:title" content="How to Get Craigslist Real Estate Listings as Structured Data (FSBO, Rentals, Rooms)" />
-  <meta property="og:description" content="Fields, a real sample row, inputs, use cases and honest limits of the Craigslist Real Estate Scraper." />
+  <meta property="og:title" content="Best Craigslist real estate scraper in 2026 (5 compared)" />
+  <meta property="og:description" content="Fields, prices per 10,000 rows, by-owner filtering and honest limits: this actor vs PyPI, generic Apify actors, proxy APIs and a custom Playwright script." />
   <meta name="twitter:card" content="summary" />
   <style>
     :root { --bg:#0b1220; --card:#121a2b; --ink:#e8eefc; --muted:#9db0d0; --accent:#6ea8ff; --line:#243149; }
@@ -29,27 +29,124 @@
     .btn { display:inline-block; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:600; background:var(--accent); color:#061018; margin:8px 8px 0 0; }
     .btn-ghost { background:transparent; border:1px solid var(--line); color:var(--ink); }
     ol, ul { padding-left:1.2rem; }
+    .compare { margin:18px 0 8px; }
+    .table-wrap { border:1px solid var(--line); border-radius:12px; background:var(--card); overflow:hidden; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+    thead th { background:rgba(110,168,255,.09); color:var(--muted); font-size:.8rem; font-weight:600; }
+    thead th:nth-child(1) { width:19%; }
+    thead th:nth-child(2) { width:30%; }
+    thead th:nth-child(3) { width:12%; }
+    thead th:nth-child(4) { width:20%; }
+    thead th:nth-child(5) { width:19%; }
+    tbody th { font-weight:600; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:0; }
+    .num { font-variant-numeric:tabular-nums; }
+    @media (min-width:760px) {
+      .compare { width:92vw; max-width:940px; margin-left:50%; transform:translateX(-50%); }
+    }
+    @media (max-width:759px) {
+      .table-wrap { border:0; border-radius:0; background:transparent; overflow:visible; }
+      table, thead, tbody, tr, th, td { display:block; }
+      thead { display:none; }
+      tbody tr { border:1px solid var(--line); border-radius:12px; background:var(--card); margin:0 0 10px; padding:4px 0; }
+      th, td { border:0; padding:4px 14px; }
+      tbody th { padding-top:11px; }
+      td::before { content:attr(data-label) ": "; color:var(--muted); }
+    }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "How to Get Craigslist Real Estate Listings as Structured Data (FSBO, Rentals, Rooms)",
+    "headline": "Best Craigslist real estate scraper in 2026 (5 compared)",
     "datePublished": "2026-10-29",
+    "dateModified": "2026-12-05",
     "author": { "@type": "Person", "name": "benthepythondev", "url": "https://apify.com/benthepythondev" },
     "mainEntityOfPage": "https://benthepythondev00.github.io/how-to-get-craigslist-real-estate-listings-data.html",
-    "description": "Turn a Craigslist housing search into one structured row per listing: fields, a real sample row, FSBO and rental inputs and honest limits."
+    "description": "Five ways to get Craigslist real estate listings, compared on fields, by-owner filtering, run limits and the cost of 10,000 rows."
   }
   </script>
 </head>
 <body>
   <article class="wrap">
     <p class="note"><a href="./">← Catalog</a> · <a href="./how-to-get-zumper-rental-listing-data.html">Zumper rental data</a> · <a href="./custom.html">Managed feeds</a> · <a href="https://apify.com/benthepythondev/craigslist-real-estate-scraper">Actor</a></p>
-    <h1>How to Get Craigslist Real Estate Listings as Structured Data (FSBO, Rentals, Rooms)</h1>
-    <p class="note">29 Oct 2026 · benthepythondev</p>
+    <h1>Best Craigslist real estate scraper in 2026</h1>
+    <p class="note">29 Oct 2026 · updated 5 Dec 2026 · benthepythondev</p>
 
-    <p>Craigslist carries a lot of housing listings that never show up on the big portals: homes sold by their owners, rentals posted by landlords and property managers, rooms and sublets. Reading them one at a time in a browser is slow, and the pages aren't built for export. The <a href="https://apify.com/benthepythondev/craigslist-real-estate-scraper">Craigslist Real Estate Scraper</a> turns a Craigslist housing search into one structured row per listing. You can download the results as JSON, CSV or Excel, or call it as an API.</p>
-    <p>Looking for rentals from a portal instead? See the <a href="./how-to-get-zumper-rental-listing-data.html">Zumper rental data guide</a>.</p>
+    <p>Craigslist carries a lot of housing listings that never show up on the big portals: homes sold by their owners, rentals posted by landlords and property managers, rooms and sublets. Reading them one at a time in a browser is slow, and the pages aren't built for export. The <a href="https://apify.com/benthepythondev/craigslist-real-estate-scraper">Craigslist Real Estate Scraper</a> turns a Craigslist housing search into one structured row per listing. You can download the results as JSON, CSV or Excel, or call it as an API. It is one of five routes below, compared on the fields you get, by-owner filtering and what 10,000 rows cost.</p>
+
+    <section class="compare" aria-labelledby="options">
+      <h2 id="options">Best Craigslist real estate scraper options in 2026</h2>
+      <p>Five ways to get housing listings out of Craigslist. The cost is for 10,000 rows at each vendor's published rate. Where a vendor does not publish a per-row price, the cell says so instead of guessing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">What you get</th>
+              <th scope="col">Output</th>
+              <th scope="col">Cost to get 10,000 rows</th>
+              <th scope="col">Deal-breaker</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://apify.com/benthepythondev/craigslist-real-estate-scraper">Craigslist Real Estate Scraper</a><br /><span class="note">this actor, on Apify</span></th>
+              <td data-label="What you get">One row per listing with the housing fields: price, bedrooms, bathrooms, sqft, street location, coordinates, posting date, up to 20 photo URLs, Craigslist attribute tags, by_owner, reply link and a 0 to 100 lead_score.</td>
+              <td data-label="Output">JSON, CSV or Excel from the Apify dataset. API, scheduled runs, Make, Zapier or n8n.</td>
+              <td data-label="Cost for 10,000 rows" class="num">$100 on the free Apify tier ($0.01 per returned listing), or $70 on Gold and above ($0.007). A $0.00005 start event per GB is added. A run stops at 500 listings, so that is 20 runs.</td>
+              <td data-label="Deal-breaker">No phone numbers. Craigslist hides them behind "show contact info", so you get contact_available and a reply_link instead. lead_score is tuned for homes for sale, so rents sit in its lowest price band.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://pypi.org/project/craigslistscraper/">PyPI craigslistscraper</a><br /><span class="note">Python library</span></th>
+              <td data-label="What you get">An MIT package of about 200 lines that fetches a search page and parses each ad into a dict: title, price, location, posting date, body and images. Its README says personal use and data science only.</td>
+              <td data-label="Output">Python dicts. JSON is one call away; CSV, dedupe and scheduling are your code.</td>
+              <td data-label="Cost for 10,000 rows">Free software. You pay your own proxies, and the repair work when Craigslist changes its markup, which broke version 1.0 and forced a rewrite.</td>
+              <td data-label="Deal-breaker">No by_owner flag, no lead_score, no run limit or queue, one city and category per search, and the last commit was June 2024.</td>
+            </tr>
+            <tr>
+              <th scope="row">Apify's generic Craigslist Scraper<br /><span class="note">ivanvs/craigslist-scraper, the one Apify's tutorial links to</span></th>
+              <td data-label="What you get">Ad records with id, url, title, datetime, location, category, price as text, coordinates, the post body, and phone numbers when the post exposes them. It takes any Craigslist search URL, housing included.</td>
+              <td data-label="Output">Apify dataset with JSON, CSV, XML or Excel export.</td>
+              <td data-label="Cost for 10,000 rows" class="num">From $4 per 1,000 ads on a paid Apify plan, so $40 for 10,000, and $60 on the free tier. A $0.003 start event per run is added.</td>
+              <td data-label="Deal-breaker">Rows have no by_owner flag, no lead_score, no photo URLs and no beds, baths or sqft fields. You build the by-owner search URL and parse the housing details yourself.</td>
+            </tr>
+            <tr>
+              <th scope="row">Oxylabs, ScrapingBee and ScrapingAnt<br /><span class="note">managed scraping APIs</span></th>
+              <td data-label="What you get">A managed browser and proxy. Oxylabs returns the HTML of any Craigslist page. ScrapingBee's Craigslist Ad Scraper returns one JSON object per ad URL with title, price, body, photos, location, posting time and category attributes. ScrapingAnt has no Craigslist template, so you write the selectors.</td>
+              <td data-label="Output">HTML for Oxylabs and ScrapingAnt, one JSON object per ad for ScrapingBee.</td>
+              <td data-label="Cost for 10,000 rows">Their per-request rate. ScrapingBee charges 1 credit per request, 5 with JavaScript rendering and 10 or 25 for premium proxies, with plans from $19 a month. Oxylabs bills per delivered result. 10,000 rows means at least 10,000 requests.</td>
+              <td data-label="Deal-breaker">No search job that returns rows. ScrapingBee takes one ad URL per call, so the URLs must come from somewhere else, and Oxylabs hands back HTML you still have to parse, dedupe and store.</td>
+            </tr>
+            <tr>
+              <th scope="row">Custom Playwright script<br /><span class="note">your own code</span></th>
+              <td data-label="What you get">The fields you write selectors for, on your own schedule, with your own proxy account.</td>
+              <td data-label="Output">Your files, your database, your format.</td>
+              <td data-label="Cost for 10,000 rows">$0 in licences. Residential proxies are the real cost, plus the build days and the repair every time the result card or ad layout changes.</td>
+              <td data-label="Deal-breaker">Slowest to a first row and the most maintenance. A plain HTTP request from a server IP returned Craigslist's block page in our 5 Dec 2026 test, before we saw a single listing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Vendor rates read 5 Dec 2026. A 10,000-row estimate applies the vendor's own published rate to 10,000 rows.</p>
+
+      <p>Renting instead of buying? <a href="./how-to-get-zumper-rental-listing-data.html">The Zumper rental listing data guide</a> covers portal rentals with the same one-row-per-listing shape and a real San Francisco row. If you want the rows delivered on a schedule instead of running an actor, <a href="./feeds/">managed rental data feeds</a> start at $199 a month with a free 25-row sample.</p>
+
+      <h2 id="official-api">Is there an official Craigslist API for real estate listings?</h2>
+      <p><strong>No. Craigslist publishes no public listings API.</strong> There is no API key, no developer documentation, no documented search endpoint for housing and no application process. The "Craigslist APIs" with signup forms are third-party wrappers around the public site.</p>
+      <p>The closest thing to an official feed is the <a href="https://www.craigslist.org/sitemap-index-categories-and-hubs.xml">sitemap index linked in Craigslist's robots.txt</a>, which lists posting URLs rather than listing fields, so it cannot replace an API. Craigslist's <a href="https://www.craigslist.org/about/terms.of.use">terms of use</a> also say: "You agree not to copy/collect CL content via robots, spiders, scripts, scrapers, crawlers, or any automated or manual equivalent..." Read them and decide for yourself. Nothing in the table above is endorsed by Craigslist.</p>
+
+      <h2 id="cost">How much does 10,000 Craigslist FSBO listings cost?</h2>
+      <p><strong>Between $70 and $100: 10,000 × $0.01 = $100 on the free Apify tier, and 10,000 × $0.007 = $70 on Gold and above.</strong> Bronze pays $0.009 and Silver $0.0085 per listing. The start event adds $0.00005 per GB on the free tier, which is $0.000025 on a 512 MB run, so even 20 runs add well under a cent.</p>
+      <p>The run cap decides how many runs that takes. <code>maxListings</code> accepts 1 to 500, so 10,000 rows is 20 runs at 500 each, or 100 runs at 100 each. The result fee depends on rows, not runs; only the start total changes.</p>
+      <p>A lower price per row is not a lower cost per lead. The generic Apify actor is about $40 for 10,000 ads at its paid tier, but its rows carry no <code>by_owner</code> flag, so you pull the whole housing feed and filter owners yourself. If by-owner posts are a small slice of that feed, the price per owner ends up higher than the price per ad.</p>
+
+      <h2 id="method">How we compared</h2>
+      <p><strong>Criteria:</strong> field coverage (price, beds, baths, sqft, coordinates, photos, attributes, by-owner flag), by-owner filtering, rows per run, price per 1,000 rows, and how contact details are handled.</p>
+      <p><strong>Sources:</strong> this actor's live pricing and a 24 Oct 2026 SF Bay Area apartments run, the same run as the sample row below. Rival prices and fields were read from each vendor's own page on 5 Dec 2026: <a href="https://pypi.org/project/craigslistscraper/">PyPI</a>, the <a href="https://apify.com/ivanvs/craigslist-scraper">generic actor page</a>, the <a href="https://blog.apify.com/how-to-scrape-craigslist/">Apify Craigslist tutorial</a>, <a href="https://oxylabs.io/products/web-api/scrape/targets/craigslist">Oxylabs</a>, <a href="https://www.scrapingbee.com/scrapers/craigslist-ad-api/">ScrapingBee</a> and <a href="https://scrapingant.com/">ScrapingAnt</a>. Craigslist's robots.txt and terms were read the same day.</p>
+      <p><strong>Disclosure:</strong> we sell the actor in the first row. The other four are described from their public pages and documentation, not from a hands-on trial, and their prices can change without notice. <strong>Last updated 5 Dec 2026.</strong></p>
+    </section>
 
     <aside style="margin:24px 0;padding:12px 16px;border-left:3px solid currentColor;background:rgba(127,127,127,.08);border-radius:8px"><strong>Query live listings in Claude or Cursor via MCP.</strong> The <a href="https://mcpize.com/mcp/real-estate-listings">Real Estate Listings MCP server</a> answers listing questions inside your assistant from Zillow, Realtor.com, Zumper, Apartments.com and 13 more portals, free for 50 calls a month and with no portal login.</aside>
 
@@ -121,7 +218,7 @@
   "includeLeadScore": true
 }</code></pre>
     <p>Once a run finishes, you can view the dataset as a table or export it. Runs can also go on a schedule or feed Make, Zapier or n8n.</p>
-    <p><strong>Pricing:</strong> $0.02 per returned listing, plus a $0.00005 actor-start event per GB of run memory. At the standard 512 MB setting, 10 listings cost about $0.20005 before account discounts.</p>
+    <p><strong>Pricing:</strong> $0.01 per returned listing on the free Apify tier, $0.009 on Bronze, $0.0085 on Silver and $0.007 on Gold and above. A $0.00005 actor-start event per GB of run memory is added. At the standard 512 MB setting, 10 listings cost about $0.10005 on the free tier.</p>
     <p>
       <a class="btn" href="https://apify.com/benthepythondev/craigslist-real-estate-scraper">Open the actor</a>
     </p>
