@@ -4,7 +4,8 @@
 The checks run against the live page, not a local checkout, so they also work for a site published from
 another repo (gettideline.app, flockpetcare.com): noindex (meta robots or X-Robots-Tag), a self-referencing
 canonical, robots.txt allowing the path, the URL listed in a sitemap robots.txt declares (following one level
-of sitemap index), and the pages that link to it (the directory index and the site root by default).
+of sitemap index), and the pages that link to it (the directory index and the site root by default, or for a
+site root itself the other pages listed in the sitemap).
 
 IndexNow only accepts a URL whose host serves the sender's key at https://<host>/<key>.txt, so --key is the
 site's own key and the key file is probed before the POST.
@@ -32,6 +33,7 @@ from audit_store_listing import _link_hrefs, _text, body_text, http_get, robots_
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 MIN_BODY_TEXT = 200
 MAX_SITEMAPS = 20
+MAX_LINK_SOURCES = 8
 
 
 def _sitemap_locs(body: bytes, headers: dict) -> list[str]:
@@ -49,15 +51,17 @@ def url_in_sitemaps(url: str, sitemaps: list[str], fetch) -> dict:
         if status != 200:
             continue
         text = _text(body, headers)
+        locs = _sitemap_locs(body, headers)
         if "<sitemapindex" in text:
-            children += _sitemap_locs(body, headers)
-        elif any(u.rstrip("/") == url.rstrip("/") for u in _sitemap_locs(body, headers)):
-            return {"found": True, "sitemap": sm, "sitemaps_read": read}
+            children += locs
+        elif any(u.rstrip("/") == url.rstrip("/") for u in locs):
+            return {"found": True, "sitemap": sm, "sitemaps_read": read, "urls": locs[:MAX_LINK_SOURCES]}
     for sm in children[:MAX_SITEMAPS]:
         status, headers, body = fetch(sm)
         read += 1
-        if status == 200 and any(u.rstrip("/") == url.rstrip("/") for u in _sitemap_locs(body, headers)):
-            return {"found": True, "sitemap": sm, "sitemaps_read": read}
+        locs = _sitemap_locs(body, headers) if status == 200 else []
+        if any(u.rstrip("/") == url.rstrip("/") for u in locs):
+            return {"found": True, "sitemap": sm, "sitemaps_read": read, "urls": locs[:MAX_LINK_SOURCES]}
     return {"found": False, "declared": sitemaps, "sitemaps_read": read}
 
 
@@ -121,13 +125,17 @@ def check(url: str, key: str | None = None, fetch=http_get, link_sources: list[s
     disallow, sitemaps = robots_rules(_text(robots_body, {})) if robots_status == 200 else ([], [])
     blocked_by = next((d for d in disallow if path.startswith(d)), None)
 
-    # A directory-style page (/monitors/alerts/) must look for links in its parent (/monitors/),
-    # not in itself: the page's own self-links are not an internal link to it.
-    parent = path.rstrip("/").rsplit("/", 1)[0] + "/" if "/" in path.rstrip("/") else "/"
-    sources = link_sources or [f"{origin}{parent}", origin + "/"]
+    sitemap = url_in_sitemaps(url, sitemaps, fetch)
+
+    # A site root has no enclosing page, so the pages that can link to it are the site's own other
+    # pages: read them from the sitemap that lists it. A deeper page is read from its parent directory.
+    if path in ("", "/"):
+        sources = link_sources or sitemap.get("urls", [])
+    else:
+        parent = path.rstrip("/").rsplit("/", 1)[0] + "/"
+        sources = link_sources or [f"{origin}{parent}", origin + "/"]
     sources = [s for s in dict.fromkeys(sources) if s.rstrip("/") != url.rstrip("/")]
     links = inbound_links(url, sources, fetch)
-    sitemap = url_in_sitemaps(url, sitemaps, fetch)
 
     text = body_text(html)
     checks = {
