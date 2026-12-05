@@ -30,6 +30,9 @@ class VerifyNewDescription(unittest.TestCase):
         self.assertIn("14 in the wedding suite, 11 in the trade bookkeeping suite and 12 in the debt snowball suite", u.NEW_DESCRIPTION)
         self.assertEqual(14 + 11 + 12, 37)
 
+    def test_accepts_gumroads_ampersand_escaping(self):
+        self.assertEqual(u.verify(u.NEW_DESCRIPTION.replace("&", "&amp;")), [])
+
     def test_both_bundle_languages_named(self):
         self.assertIn("English and German editions of all three suites", u.NEW_DESCRIPTION)
 
