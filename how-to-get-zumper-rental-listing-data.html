@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How to get Zumper rental listing data (and track rent changes)</title>
-  <meta name="description" content="Export Zumper rental listings by city, property type, price and bedrooms as JSON, CSV or Excel, and watch a saved search for new listings and asking-rent changes." />
+  <meta name="description" content="Export Zumper rental listings as JSON, CSV or Excel, watch a saved search for new listings and rent changes, and compare Zumper scraper costs for a weekly monitor." />
   <link rel="canonical" href="https://benthepythondev00.github.io/how-to-get-zumper-rental-listing-data.html" />
   <meta name="robots" content="index,follow" />
   <meta name="author" content="benthepythondev" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://benthepythondev00.github.io/how-to-get-zumper-rental-listing-data.html" />
   <meta property="og:title" content="How to get Zumper rental listing data (and track rent changes)" />
-  <meta property="og:description" content="Fields, a real sample row, inputs, use cases and honest limits of the Zumper Rental Scraper." />
+  <meta property="og:description" content="Fields, a real sample row, inputs, use cases, a dated cost comparison against $2 per 1,000 actors, and the honest limits of the Zumper Rental Scraper." />
   <meta name="twitter:card" content="summary" />
   <style>
     :root { --bg:#0b1220; --card:#121a2b; --ink:#e8eefc; --muted:#9db0d0; --accent:#6ea8ff; --line:#243149; }
@@ -29,6 +29,20 @@
     .btn { display:inline-block; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:600; background:var(--accent); color:#061018; margin:8px 8px 0 0; }
     .btn-ghost { background:transparent; border:1px solid var(--line); color:var(--ink); }
     ol, ul { padding-left:1.2rem; }
+    .table-scroll { overflow-x:auto; margin:16px 0 8px; -webkit-overflow-scrolling:touch; }
+    table.cmp { width:100%; min-width:620px; border-collapse:collapse; font-size:.84rem; background:var(--card); border:1px solid var(--line); }
+    table.cmp th:first-child { width:22%; }
+    table.cmp th:nth-child(2) { width:11%; }
+    table.cmp th:nth-child(3) { width:20%; }
+    table.cmp th, table.cmp td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line); }
+    table.cmp thead th { color:var(--muted); font-weight:600; font-size:.78rem; }
+    table.cmp tbody th { font-weight:600; }
+    table.cmp td { font-variant-numeric:tabular-nums; }
+    table.cmp tr:last-child th, table.cmp tr:last-child td { border-bottom:0; }
+    table.cmp tr[data-own] { background:rgba(110,168,255,.08); }
+    .cell-note { display:block; margin-top:4px; color:var(--muted); font-size:.78rem; font-weight:400; line-height:1.45; }
+    .swipe-hint { display:none; }
+    @media (max-width:640px) { .swipe-hint { display:inline; } }
   </style>
   <script type="application/ld+json">
   {
@@ -36,9 +50,34 @@
     "@type": "TechArticle",
     "headline": "How to get Zumper rental listing data (and track rent changes)",
     "datePublished": "2026-10-26",
+    "dateModified": "2026-12-05",
     "author": { "@type": "Person", "name": "benthepythondev", "url": "https://apify.com/benthepythondev" },
     "mainEntityOfPage": "https://benthepythondev00.github.io/how-to-get-zumper-rental-listing-data.html",
     "description": "Export Zumper rental listings by city, property type, price and bedrooms, and watch a saved search for new listings and asking-rent changes."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which Zumper scraper is cheapest for a weekly monitor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a one-off export, Apify actors charging about $2 per 1,000 listings cost less than this actor at $0.015 per row: 10,000 rows is $20 against $150. For a weekly multi-city monitor they cost more, because each run re-bills every listing. At $2 per 1,000, 10,000 tracked rows cost $20 a run and $86.67 a month; on this actor an unchanged city costs only the $0.00005 start event, so 50 cities cost $0.0025 a run and each changed row is $0.015."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do Zumper scrapers fail most runs and return stale listings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A repeated Zumper scrape breaks in two places. The run has no stored baseline to compare against, so listings you already have look new every time, and a capped search window reshuffles between runs, so a listing can drop out of one run and return in the next. This actor compares each listing by listing_id plus a fingerprint of rent range, bedroom and bathroom range and canonical URL, kept under a stable monitorId in your own Apify account. An unchanged run returns an empty dataset, and a changed listing returns with its previous asking rent."
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -46,7 +85,7 @@
   <article class="wrap">
     <p class="note"><a href="./">← Catalog</a> · <a href="./austin-rental-monitoring.html">Austin case study</a> · <a href="./sf-rental-price-drops.html">SF rent drops</a> · <a href="./how-to-get-redfin-rental-listing-data.html">Redfin rental guide</a> · <a href="./how-to-get-craigslist-real-estate-listings-data.html">Craigslist real estate guide</a> · <a href="https://apify.com/benthepythondev/zumper-rental-scraper">Actor</a></p>
     <h1>How to get Zumper rental listing data (and track rent changes)</h1>
-    <p class="note">26 Oct 2026 · benthepythondev</p>
+    <p class="note">26 Oct 2026 · updated 5 Dec 2026 · benthepythondev</p>
 
     <p>If you need rental listings from Zumper in a spreadsheet or a database, the <a href="https://apify.com/benthepythondev/zumper-rental-scraper">Zumper Rental Scraper on Apify</a> exports them by city, property type, price and bedroom count. It can also watch a saved search and return only listings that are new or whose asking rent changed. Output comes as JSON, CSV or Excel.</p>
 
@@ -109,6 +148,71 @@
       <li><strong>Automated workflows.</strong> Connect the dataset to n8n, Make or Zapier. The README links an <a href="https://gist.github.com/benthepythondev00/e28968a940fe4195ffb5a997fe309503">n8n rental alert template</a> you can start from.</li>
     </ul>
     <p>Two write-ups show change mode on real runs: the <a href="./austin-rental-monitoring.html">Austin change-only feed</a> (baseline, duplicate suppression and n8n delivery over six runs) and the <a href="./sf-rental-price-drops.html">San Francisco rent drop</a> it caught overnight.</p>
+
+    <h2>Which Zumper scraper is cheapest for a weekly monitor? (December 2026)</h2>
+    <p>For a one-off export, Apify actors charging about $2 per 1,000 listings cost less than ours. For a weekly multi-city monitor they do not, because each run re-bills every listing: this actor bills $0.015 per returned row and in <code>onlyChanges</code> mode returns only new or changed rows, so an unchanged city costs the $0.00005 start event and nothing else.</p>
+    <p class="note" id="cmp-intro">The same 10,000 Zumper listings, bought once against bought again every week across 50 cities. <span class="swipe-hint">Scroll the table sideways to see all six columns.</span></p>
+    <div class="table-scroll">
+      <table class="cmp" aria-describedby="cmp-intro">
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">One-off 10k export</th>
+            <th scope="col">Weekly 50-city monitor</th>
+            <th scope="col">Free sample</th>
+            <th scope="col">Change-only billing</th>
+            <th scope="col">No-code client</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">agenscrape Zumper Property Scraper
+              <span class="cell-note">$2.00 per 1,000 results, $0.005 start a run. Read Dec 2026, re-check.</span>
+            </th>
+            <td>$20.00</td>
+            <td>$86.67/mo
+              <span class="cell-note">10,000 rows re-bill weekly: $20.00 a run</span>
+            </td>
+            <td>Free-plan trial only</td>
+            <td>No</td>
+            <td>Apify console or API</td>
+          </tr>
+          <tr>
+            <th scope="row">lentic_clockss US real estate scraper
+              <span class="cell-note">$2.10 per 1,000 rows on paid plans, $0.003 on Free, $0.005 start a run. Read Dec 2026, re-check.</span>
+            </th>
+            <td>$21.00
+              <span class="cell-note">$30.00 on Free</span>
+            </td>
+            <td>$91.00/mo
+              <span class="cell-note">10,000 rows re-bill weekly: $21.00 a run</span>
+            </td>
+            <td>200 rows a run on Free</td>
+            <td>No</td>
+            <td>Apify console or API</td>
+          </tr>
+          <tr data-own>
+            <th scope="row">This Zumper actor
+              <span class="cell-note">$0.015 per row, $0.01 if a phone is present, $0.00005 start. Read Dec 2026, re-check.</span>
+            </th>
+            <td>$150.00
+              <span class="cell-note">$0.01 more per phone row</span>
+            </td>
+            <td>$0.0025 a run
+              <span class="cell-note">50 start events, then $0.015 a changed row</span>
+            </td>
+            <td>25-row CSV and example run</td>
+            <td>Yes, <code>onlyChanges</code></td>
+            <td>n8n template or managed feed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The monitor column uses the change share I measured, not a projection: the six Austin runs include an identical repeat that returned 0 of 3 rows, so 50 unchanged cities cost 50 × $0.00005 = $0.0025 a weekly run, while the same 10,000 rows re-billed at $2 per 1,000 cost $20 a run and $86.67 a month. Three rows in one city over a short window is a small sample. A live market returns some changed rows each week at $0.015 each, which is about $32.50 a month at a 5% weekly change share, still less than half the $86.67 full re-bill.</p>
+
+    <h2>Why do Zumper scrapers fail most runs and return stale listings?</h2>
+    <p>A repeated Zumper scrape breaks in two places. The run has no stored baseline to compare against, so listings you already have look new on every run, and a capped search window reshuffles between runs, so a listing can drop out of one run and come back in the next. This actor compares each listing by <code>listing_id</code> plus a fingerprint of its rent range, bedroom and bathroom range and canonical URL. The fingerprints live under a <code>monitorId</code> you choose, in the <code>zumper-rental-monitor-state</code> store inside your own Apify account (90 days, capped at 5,000 listings per monitor). An unchanged run returns an empty dataset, and a changed listing comes back with its previous asking rent and the size of the change. The <a href="./austin-rental-monitoring.html">six Austin runs</a> show the baseline, the empty repeat and the scoped reset.</p>
+    <p>The live proof sits in the rent-drops snapshot too: <a href="./rent-drops/new-york-ny/">100 real Zumper New York listings with median asking rents</a>, collected December 4, 2026, with a free 25-row CSV sample of the same snapshot.</p>
 
     <h2>How to run it on Apify</h2>
     <p>Open the <a href="https://apify.com/benthepythondev/zumper-rental-scraper">actor page</a> and set the input. A small one-off export looks like this:</p>
