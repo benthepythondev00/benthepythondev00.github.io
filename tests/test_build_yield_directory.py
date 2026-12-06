@@ -28,11 +28,11 @@ class TestYieldDirectory(unittest.TestCase):
             self.assertTrue(csv_path.is_file(), f"missing {csv_path}")
 
             html_text = html_path.read_text()
-            self.assertIn('content="index,follow"', html_text)
+            self.assertIn('content="noindex,follow"', html_text)
             self.assertIn('"@type": "Dataset"', html_text)
             self.assertIn('"@type": "FAQPage"', html_text)
             self.assertNotIn('"@type": "Product"', html_text)
-            self.assertIn(f'href="https://benthepythondev00.github.io/yield/{m["country"]}/{m["slug"]}/"', html_text)
+            self.assertIn(f'href="https://listingrail.com/yield/{m["country"]}/{m["slug"]}/"', html_text)
             self.assertIn("calc-panel", html_text)
 
             rows = list(csv.DictReader(io.StringIO(csv_path.read_text())))
@@ -44,10 +44,9 @@ class TestYieldDirectory(unittest.TestCase):
     def test_hub_links_the_real_estate_mcp_server(self):
         self.assertIn('href="https://mcpize.com/mcp/real-estate-listings"', (YIELD_DIR / "index.html").read_text())
 
-    def test_sitemap_includes_approved_yield_pages(self):
+    def test_sitemap_excludes_retired_yield_pages(self):
         sm = (ROOT / "sitemap.xml").read_text()
-        self.assertIn("https://benthepythondev00.github.io/yield/", sm)
-        self.assertIn("https://benthepythondev00.github.io/yield/es/madrid-salamanca/", sm)
+        self.assertNotIn("https://benthepythondev00.github.io/yield/", sm)
 
 
 if __name__ == "__main__":

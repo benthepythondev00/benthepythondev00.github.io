@@ -24,9 +24,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SNAP_PATH = ROOT / "data" / "yield-snapshots" / "latest.json"
 OUT_DIR = ROOT / "yield"
-BASE = "https://benthepythondev00.github.io"
+RETIRED = True  # 2026-12-06 job_759f6be91ade4f90: moved to https://listingrail.com/yield/
+BASE = "https://listingrail.com" if RETIRED else "https://benthepythondev00.github.io"
 HUB_PATH = "/yield/"
-INDEX = True  # approved as benthepythondev00.github.io pSEO batch 2 (55/55 passed pseo.audit)
+INDEX = not RETIRED
 
 
 def esc(s: object) -> str:
