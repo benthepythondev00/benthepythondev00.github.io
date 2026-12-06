@@ -1,0 +1,51 @@
+{
+  "year": 2026,
+  "effective_from": "2026-01-01",
+  "effective_to": "2026-12-31",
+  "currency": "EUR",
+  "basis": "Gross monthly SV salary excluding 8% statutory holiday allowance (vakantiegeld)",
+  "holiday_allowance_rate": 0.08,
+  "annual_divisor_incl_holiday": 12.96,
+  "annual_divisor_excl_holiday": 12.0,
+  "source_name": "Immigration and Naturalisation Service (IND)",
+  "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+  "register_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-regular-labour-and-highly-skilled-migrants",
+  "bands": [
+    {
+      "id": "hsm_30_plus",
+      "label": "30 or older",
+      "short_label": "30+",
+      "monthly_eur": 5942,
+      "annual_excl_holiday_eur": 71304,
+      "annual_incl_holiday_eur": 77008,
+      "note": "Standard Highly Skilled Migrant (Kennismigrant) threshold for applicants aged 30 and older."
+    },
+    {
+      "id": "hsm_under_30",
+      "label": "Under 30",
+      "short_label": "<30",
+      "monthly_eur": 4357,
+      "annual_excl_holiday_eur": 52284,
+      "annual_incl_holiday_eur": 56467,
+      "note": "Highly Skilled Migrant threshold for applicants younger than 30 at the time of application."
+    },
+    {
+      "id": "hsm_reduced",
+      "label": "Zoekjaar / Reduced",
+      "short_label": "Zoekjaar",
+      "monthly_eur": 3122,
+      "annual_excl_holiday_eur": 37464,
+      "annual_incl_holiday_eur": 40461,
+      "note": "Reduced salary criterion for Orientation Year (zoekjaar) permit holders and recent qualifying graduates within 3 years."
+    },
+    {
+      "id": "eu_blue_card",
+      "label": "EU Blue Card",
+      "short_label": "Blue Card",
+      "monthly_eur": 5942,
+      "annual_excl_holiday_eur": 71304,
+      "annual_incl_holiday_eur": 77008,
+      "note": "Standard European Blue Card threshold in the Netherlands (reduced graduate Blue Card criterion is EUR 4,754/mo)."
+    }
+  ]
+}
