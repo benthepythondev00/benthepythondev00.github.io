@@ -117,6 +117,20 @@ class GeneratedPageTest(unittest.TestCase):
             self.assertRegex(j["kvk"], r"^\d{8}$", j["kvk"])
             self.assertIn(j["kvk"], self.html)
 
+    def test_sitemap_page_is_reachable_within_two_clicks(self):
+        import subprocess
+        import sys
+        self.assertIn("./jobs-in-netherlands/", (bnj.ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("https://benthepythondev00.github.io/jobs-in-netherlands/", (bnj.ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+        res = subprocess.run(
+            [sys.executable, str(bnj.ROOT / "scripts" / "check_reachability.py"), "--max-depth", "2"],
+            capture_output=True,
+            text=True,
+            cwd=str(bnj.ROOT),
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("unreachable: 0", res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

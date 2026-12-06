@@ -492,6 +492,16 @@
       .wl-row { grid-template-columns: 1fr; }
       .faq-list { grid-template-columns: 1fr; }
     }
+    @media (max-width: 600px) {
+      table.ref-table thead { display: none; }
+      table.ref-table, table.ref-table tbody, table.ref-table tr, table.ref-table td { display: block; width: 100%; }
+      table.ref-table tr { padding: 14px 14px 10px; border-bottom: 1px solid var(--border); }
+      table.ref-table tr:last-child { border-bottom: 0; }
+      table.ref-table td { padding: 4px 0; border: 0; }
+      table.ref-table td.cat-cell { padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--border); }
+      table.ref-table td.num { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: right; white-space: normal; font-weight: 600; }
+      table.ref-table td.num::before { content: attr(data-label); color: var(--muted); font-weight: 500; text-align: left; }
+    }
   </style>
 </head>
 <body>
@@ -549,7 +559,7 @@
       <div class="band-sub">
         <label class="hol-toggle">
           <input type="checkbox" id="annual-incl-hol" checked />
-          <span>Assume annual salaries include 8% <em>vakantiegeld</em> (÷ 12.96)</span>
+          <span>Assume annual salaries include 8% <em>vakantiegeld</em>&nbsp;(÷ 12.96)</span>
         </label>
         <span class="active-summary" id="active-summary" aria-live="polite">Showing 30 or older threshold: €5,942/mo gross excl. 8% holiday allowance</span>
       </div>
@@ -667,7 +677,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>30 or older</strong><div class="td-note">Standard Highly Skilled Migrant (Kennismigrant) threshold for applicants aged 30 and older.</div></td><td class="num">€5,942</td><td class="num">€71,304</td><td class="num">€77,008</td></tr><tr><td><strong>Under 30</strong><div class="td-note">Highly Skilled Migrant threshold for applicants younger than 30 at the time of application.</div></td><td class="num">€4,357</td><td class="num">€52,284</td><td class="num">€56,467</td></tr><tr><td><strong>Zoekjaar / Reduced</strong><div class="td-note">Reduced salary criterion for Orientation Year (zoekjaar) permit holders and recent qualifying graduates within 3 years.</div></td><td class="num">€3,122</td><td class="num">€37,464</td><td class="num">€40,461</td></tr><tr><td><strong>EU Blue Card</strong><div class="td-note">Standard European Blue Card threshold in the Netherlands (reduced graduate Blue Card criterion is EUR 4,754/mo).</div></td><td class="num">€5,942</td><td class="num">€71,304</td><td class="num">€77,008</td></tr>
+            <tr><td class="cat-cell"><strong>30 or older</strong><div class="td-note">Standard Highly Skilled Migrant (Kennismigrant) threshold for applicants aged 30 and older.</div></td><td class="num" data-label="Monthly excl. 8%">€5,942</td><td class="num" data-label="Annual (×12)">€71,304</td><td class="num" data-label="Annual incl. 8% (×12.96)">€77,008</td></tr><tr><td class="cat-cell"><strong>Under 30</strong><div class="td-note">Highly Skilled Migrant threshold for applicants younger than 30 at the time of application.</div></td><td class="num" data-label="Monthly excl. 8%">€4,357</td><td class="num" data-label="Annual (×12)">€52,284</td><td class="num" data-label="Annual incl. 8% (×12.96)">€56,467</td></tr><tr><td class="cat-cell"><strong>Zoekjaar / Reduced</strong><div class="td-note">Reduced salary criterion for Orientation Year (zoekjaar) permit holders and recent qualifying graduates within 3 years.</div></td><td class="num" data-label="Monthly excl. 8%">€3,122</td><td class="num" data-label="Annual (×12)">€37,464</td><td class="num" data-label="Annual incl. 8% (×12.96)">€40,461</td></tr><tr><td class="cat-cell"><strong>EU Blue Card</strong><div class="td-note">Standard European Blue Card threshold in the Netherlands (reduced graduate Blue Card criterion is EUR 4,754/mo).</div></td><td class="num" data-label="Monthly excl. 8%">€5,942</td><td class="num" data-label="Annual (×12)">€71,304</td><td class="num" data-label="Annual incl. 8% (×12.96)">€77,008</td></tr>
           </tbody>
         </table>
       </div>

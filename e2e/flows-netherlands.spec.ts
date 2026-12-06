@@ -105,3 +105,13 @@ test('waitlist form validates email, persists across reload, and carries gclid/u
   await expect(page.locator('#wl-email')).toHaveValue('applicant@example.com')
   await expect(page.locator('#wl-done')).toBeVisible()
 })
+
+test('2026 IND threshold table stacks cleanly on 390px mobile without horizontal scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(ROUTE)
+  const wrap = page.locator('#thresholds .table-wrap')
+  await wrap.scrollIntoViewIfNeeded()
+  const overflow = await wrap.evaluate((el) => el.scrollWidth - el.clientWidth)
+  expect(overflow, 'mobile threshold table should not overflow horizontally').toBeLessThanOrEqual(1)
+  await page.screenshot({ path: path.join(shots, 'nl-thresholds-mobile-390.png'), fullPage: false })
+})

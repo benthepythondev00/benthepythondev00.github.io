@@ -372,10 +372,10 @@ def build_page(thresholds: dict[str, Any], sample_data: dict[str, Any]) -> str:
     for b in thresholds["bands"]:
         threshold_rows.append(
             f"<tr>"
-            f"<td><strong>{esc(b['label'])}</strong><div class=\"td-note\">{esc(b['note'])}</div></td>"
-            f"<td class=\"num\">€{b['monthly_eur']:,}</td>"
-            f"<td class=\"num\">€{b['annual_excl_holiday_eur']:,}</td>"
-            f"<td class=\"num\">€{b['annual_incl_holiday_eur']:,}</td>"
+            f"<td class=\"cat-cell\"><strong>{esc(b['label'])}</strong><div class=\"td-note\">{esc(b['note'])}</div></td>"
+            f"<td class=\"num\" data-label=\"Monthly excl. 8%\">€{b['monthly_eur']:,}</td>"
+            f"<td class=\"num\" data-label=\"Annual (×12)\">€{b['annual_excl_holiday_eur']:,}</td>"
+            f"<td class=\"num\" data-label=\"Annual incl. 8% (×12.96)\">€{b['annual_incl_holiday_eur']:,}</td>"
             f"</tr>"
         )
 
@@ -878,6 +878,16 @@ def build_page(thresholds: dict[str, Any], sample_data: dict[str, Any]) -> str:
       .wl-row {{ grid-template-columns: 1fr; }}
       .faq-list {{ grid-template-columns: 1fr; }}
     }}
+    @media (max-width: 600px) {{
+      table.ref-table thead {{ display: none; }}
+      table.ref-table, table.ref-table tbody, table.ref-table tr, table.ref-table td {{ display: block; width: 100%; }}
+      table.ref-table tr {{ padding: 14px 14px 10px; border-bottom: 1px solid var(--border); }}
+      table.ref-table tr:last-child {{ border-bottom: 0; }}
+      table.ref-table td {{ padding: 4px 0; border: 0; }}
+      table.ref-table td.cat-cell {{ padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--border); }}
+      table.ref-table td.num {{ display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: right; white-space: normal; font-weight: 600; }}
+      table.ref-table td.num::before {{ content: attr(data-label); color: var(--muted); font-weight: 500; text-align: left; }}
+    }}
   </style>
 </head>
 <body>
@@ -935,7 +945,7 @@ def build_page(thresholds: dict[str, Any], sample_data: dict[str, Any]) -> str:
       <div class="band-sub">
         <label class="hol-toggle">
           <input type="checkbox" id="annual-incl-hol" checked />
-          <span>Assume annual salaries include 8% <em>vakantiegeld</em> (÷ 12.96)</span>
+          <span>Assume annual salaries include 8% <em>vakantiegeld</em>&nbsp;(÷ 12.96)</span>
         </label>
         <span class="active-summary" id="active-summary" aria-live="polite">Showing 30 or older threshold: €5,942/mo gross excl. 8% holiday allowance</span>
       </div>
