@@ -38,10 +38,13 @@ jobs:
       - name: Build the monthly dataset package (CSV, Hugging Face card, Kaggle metadata)
         run: python scripts/build_rent_drops_dataset.py
       - run: python -m unittest tests.test_build_rent_drops_dataset
+      - name: Build the monthly Southeast Sunbelt Tier-2 ZIP dataset package
+        run: python scripts/build_sunbelt_tier2_dataset.py
+      - run: python -m unittest tests.test_sunbelt_tier2_distribution
       - name: Commit snapshot
         run: |
           git config user.name "catalog-bot"
           git config user.email "catalog-bot@users.noreply.github.com"
-          git add data/rent-drops rent-drops sitemap-rent-drops.xml datasets/rent-drops
+          git add data/rent-drops rent-drops sitemap-rent-drops.xml datasets/rent-drops datasets/sunbelt-tier2-zips
           git diff --staged --quiet || git commit -m "chore: weekly US metro rent-drop snapshot"
           git pull --rebase && git push
