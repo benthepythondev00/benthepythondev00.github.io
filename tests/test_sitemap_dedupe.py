@@ -1,13 +1,16 @@
-"""Each URL in exactly one sitemap: sitemap.xml must not repeat sitemap-rent-drops.xml.
+"""Each URL sits in exactly one sitemap, and every sitemap robots.txt declares exists.
 
-The rent-drops pipeline rewrites sitemap-rent-drops.xml with every hub and metro page, so the same
-entries must not creep back into sitemap.xml (they were 51 of its 162 URLs).
+The rent-drops pipeline used to rewrite sitemap-rent-drops.xml with every hub and metro page; that batch is
+retired (tests/test_pseo_batches.py), so what is left is sitemap.xml and any per-batch sitemap a future batch
+adds. A URL in two sitemaps splits the crawl signal, and a declared sitemap that 404s is a Search Console error.
 """
+import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+HOST = "https://benthepythondev00.github.io"
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -17,13 +20,17 @@ def locs(path: Path) -> list[str]:
 
 class SitemapDedupeTest(unittest.TestCase):
     def test_no_url_appears_in_two_sitemaps(self):
-        root, rent = locs(ROOT / "sitemap.xml"), locs(ROOT / "sitemap-rent-drops.xml")
-        self.assertEqual(len(root), len(set(root)), "duplicate <loc> in sitemap.xml")
-        self.assertTrue(rent, "sitemap-rent-drops.xml lists no URL")
-        self.assertFalse(set(root) & set(rent), "a URL is listed in both sitemaps")
+        seen: dict[str, str] = {}
+        for f in sorted(ROOT.glob("sitemap*.xml")):
+            for url in locs(f):
+                self.assertNotIn(url, seen, f"{url} is in both {seen.get(url)} and {f.name}")
+                seen[url] = f.name
+        self.assertTrue(seen, "no sitemap lists a URL")
 
-    def test_rent_drops_urls_live_only_in_their_own_sitemap(self):
-        self.assertFalse([u for u in locs(ROOT / "sitemap.xml") if "/rent-drops/" in u])
+    def test_robots_declares_every_sitemap_and_no_other(self):
+        declared = {u.replace(HOST + "/", "") for u in
+                    re.findall(r"^Sitemap: (\S+)$", (ROOT / "robots.txt").read_text(encoding="utf-8"), re.M)}
+        self.assertEqual(declared, {f.name for f in ROOT.glob("sitemap*.xml")})
 
 
 if __name__ == "__main__":

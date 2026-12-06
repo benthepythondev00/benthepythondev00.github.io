@@ -14,11 +14,11 @@ listingrail.com. Two kinds of page are left:
               for anyone holding a link, never again a search result on a host the engine has left.
 
 Not retired, on purpose: index.html, custom.html, custom-apify-actor.html (live offer), feeds/, yield/, data/,
-datasets/, rent-drops/, creator-stats-feed/, api-market/, memberwall/, roofsquare/, welcome-path/, forge-cve-watch/
-(product pages with live data), reddit-rag-dump.html and historical-reddit-rag-pack.html (money pages),
+datasets/, creator-stats-feed/, api-market/, memberwall/, roofsquare/, welcome-path/, forge-cve-watch/ (product
+pages with live data), reddit-rag-dump.html and historical-reddit-rag-pack.html (money pages),
 maps-berlin-contacts.html and sf-rental-price-drops.html (case studies), austin-rental-monitoring.html (already
-noindex), jobs-in-germany/ and jobs-in-denmark/ (daily-rebuilt boards, the jobs product's only web surface; moving
-them needs its own domain, so they stay until that exists).
+noindex). The generated batches (/rent-drops/, the two jobs boards, /data/reddit-archive-scraper/) are retired by
+their builders and guarded in tests/test_pseo_batches.py.
 
 Every retired URL leaves sitemap.xml. Nothing is deleted: no page 404s and no inbound link breaks. The kept pages
 are asserted too, so a pSEO batch that drops one of them from sitemap.xml fails the check instead of the index.
@@ -92,8 +92,9 @@ NOINDEX = (
     "/socialblade-mcp.html",
 )
 
-# Not retired: the jobs product's only web surface, rebuilt daily by the germany/denmark jobs workflows
-KEPT = ("/jobs-in-germany/", "/jobs-in-denmark/")
+# The jobs boards were kept while the jobs product had no other web surface; the host has 0 of 162 pages in
+# the index, so they are retired with the other generated batches (tests/test_pseo_batches.py) and stay live.
+KEPT = ()
 
 CANONICAL_RE = re.compile(r'(<link rel="canonical" href=")[^"]*(")')
 CANONICAL_TAG_RE = re.compile(r'(<link rel="canonical" href="[^"]*"\s*/?>)')

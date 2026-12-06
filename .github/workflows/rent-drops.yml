@@ -33,8 +33,6 @@ jobs:
         run: python scripts/fetch_sunbelt_zips.py --batch 2 --workers 3
       - run: python -m unittest tests.test_rent_drops tests.test_fetch_sunbelt_zips
       - name: Build /rent-drops/ pages from the new snapshot
-        env:
-          RENT_DROPS_INDEX: "1"
         run: python scripts/build_rent_drops.py
       - run: python -m unittest tests.test_build_rent_drops
       - name: Build the monthly dataset package (CSV, Hugging Face card, Kaggle metadata)
