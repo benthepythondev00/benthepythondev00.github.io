@@ -140,3 +140,77 @@ test('@live CTAs carry UTM tags to feeds, Listingrail and Apify', async ({ page 
   await expect(page).toHaveURL(/\/feeds\//)
   await expect(page.locator('#real-estate')).toBeVisible()
 })
+
+async function zipSnapshot(page: Page) {
+  const res = await page.request.get('/data/rent-drops/zips/latest.json')
+  expect(res.ok()).toBeTruthy()
+  return res.json()
+}
+
+test('@live Tier-2 Sunbelt parent metro hub links submarkets and ZIP pages enforce Batch-1 noindex gate', async ({ page }) => {
+  const zdata = await zipSnapshot(page)
+  const charlotteSubs = zdata.submarkets.filter((s: any) => s.metro_slug === 'charlotte-nc')
+  expect(charlotteSubs.length).toBeGreaterThanOrEqual(9)
+
+  await page.goto('/rent-drops/charlotte-nc/')
+  await expect(page.locator('#submarkets h2')).toContainText('Top Submarkets & ZIPs in Charlotte, NC')
+  await expect(page.locator('#submarkets table.subhub tbody tr')).toHaveCount(charlotteSubs.length)
+  await snap(page, 'charlotte-hub', 1)
+
+  // Single-ZIP page: Nashville 37203 (The Gulch / Midtown)
+  const gulch = zdata.submarkets.find((s: any) => s.metro_slug === 'nashville-tn' && s.slug === '37203-gulch-midtown')
+  expect(gulch).toBeTruthy()
+  await page.goto('/rent-drops/nashville-tn/37203-gulch-midtown/')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('37203')
+  await expect(page.locator('.share-num')).toHaveText(`${Math.round(gulch.concessions.share_pct)}%`)
+  await expect(page.locator('#metro-spread')).toContainText('Nashville, TN')
+  if (!gulch.rent_cuts_30d.unlocked) {
+    await expect(page.locator('#rent-cuts .cuts-num')).toHaveCount(0)
+  }
+  await snap(page, 'zip-nashville-37203', 1)
+
+  // Explicit 2-ZIP cluster page: Raleigh North Hills / Crabtree (27609 + 27612)
+  const northHills = zdata.submarkets.find((s: any) => s.metro_slug === 'raleigh-nc' && s.slug === 'north-hills-27609-27612')
+  expect(northHills).toBeTruthy()
+  await page.goto('/rent-drops/raleigh-nc/north-hills-27609-27612/')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow')
+  await expect(page.locator('.cluster-note')).toContainText('Explicit 2-ZIP submarket cluster (27609 + 27612)')
+  await snap(page, 'zip-raleigh-cluster', 1)
+})
+
+test('@live Tier-2 ZIP underwriting burn-off calculator, 25-row Excel CSV, and UTM CTAs', async ({ page }) => {
+  await page.goto('/rent-drops/charlotte-nc/28203-south-end/')
+  const form = page.locator('form[data-ner]')
+  await form.locator('[name=asking]').fill('2000')
+  await form.locator('[name=lease]').fill('12')
+  await form.locator('[name=units]').fill('100')
+  await form.locator('[name=kind]').selectOption('months')
+  await form.locator('[name=amount]').fill('1')
+  await form.locator('[name=fees]').fill('0')
+  // 1 month free on $2,000 over 12 months across 100 units: $1,833 net, $200,000/yr GPR loss, $2,200,000/yr eff GPR
+  await expect(form.locator('[data-out=net]')).toHaveText('$1,833')
+  await expect(form.locator('[data-out=gpr-loss]')).toContainText('$200,000 / yr')
+  await expect(form.locator('[data-out=gpr-effective]')).toContainText('$2,200,000 / yr across 100 units')
+
+  // Zero-login 25-row Excel-ready ZIP CSV sample
+  const link = page.getByRole('link', { name: /Download charlotte-nc__28203-south-end\.csv/ })
+  const href = await link.getAttribute('href')
+  const res = await page.request.get(href!)
+  expect(res.status()).toBe(200)
+  const lines = (await res.text()).trim().split(/\r?\n/)
+  expect(lines.length).toBe(26)
+  expect(lines[0]).toContain('zip,property_name,beds,sqft,asking_rent,concession_text,free_weeks,net_effective_rent,rent_per_sqft,snapshot_date')
+  expect(lines[0]).not.toMatch(/email|phone|agent/i)
+
+  // UTM-tagged CTAs + 2-months-free annual prepaid mention
+  await expect(page.locator('#get-data')).toContainText('2 months free')
+  await expect(page.getByRole('link', { name: 'See feed plans' })).toHaveAttribute(
+    'href',
+    '/feeds/?utm_source=rent_drops&utm_medium=cta&utm_campaign=charlotte-nc-28203-south-end#real-estate',
+  )
+  await expect(page.getByRole('link', { name: 'Listingrail pricing' })).toHaveAttribute(
+    'href',
+    'https://listingrail.com/pricing/?utm_source=rent_drops&utm_medium=cta&utm_campaign=charlotte-nc-28203-south-end',
+  )
+})

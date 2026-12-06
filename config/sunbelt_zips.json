@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "min_exact_properties": 60,
+  "batches": {
+    "1": {
+      "label": "Sunbelt Tier-1 Submarkets (Austin, Phoenix, Denver, Dallas, Atlanta)",
+      "metros": ["austin-tx", "phoenix-az", "denver-co", "dallas-tx", "atlanta-ga"],
+      "indexable": false,
+      "live_date": null,
+      "gsc_indexed_count": 0,
+      "gsc_total_pages": 0,
+      "kill_switch_triggered": false
+    },
+    "2": {
+      "label": "Sunbelt Tier-2 Submarkets (Charlotte, Nashville, Tampa, Orlando, Raleigh)",
+      "metros": ["charlotte-nc", "nashville-tn", "tampa-fl", "orlando-fl", "raleigh-nc"],
+      "depends_on_batch": 1,
+      "min_parent_days_live": 14,
+      "min_parent_gsc_indexed_pct": 50,
+      "indexable": false,
+      "kill_switch_triggered": false,
+      "sitemap": "sitemap-sunbelt-tier2-submarkets.xml"
+    }
+  },
+  "submarkets": [
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28203-south-end",
+      "name": "South End / Dilworth",
+      "zips": ["28203"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28202-uptown",
+      "name": "Uptown Charlotte",
+      "zips": ["28202"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28262-university-city",
+      "name": "University City / Mallard Creek",
+      "zips": ["28262"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28206-optimist-park",
+      "name": "Optimist Park / Lockwood",
+      "zips": ["28206"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28217-lower-south-end",
+      "name": "Lower South End (LoSo)",
+      "zips": ["28217"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28277-ballantyne",
+      "name": "Ballantyne / Blakeney",
+      "zips": ["28277"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28209-montford-park-road",
+      "name": "Montford / Park Road",
+      "zips": ["28209"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28273-steele-creek",
+      "name": "Steele Creek / Ayrsley",
+      "zips": ["28273"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "28269-north-charlotte",
+      "name": "North Charlotte / Highland Creek",
+      "zips": ["28269"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "charlotte-nc",
+      "city": "Charlotte",
+      "state": "NC",
+      "slug": "plaza-midwood-noda-28204-28205",
+      "name": "Plaza Midwood / NoDa / Elizabeth",
+      "zips": ["28205", "28204"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent Plaza Midwood / NoDa (28205) and Elizabeth (28204) so exact-ZIP inventory clears the 60-property floor without silent blending."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37203-gulch-midtown",
+      "name": "The Gulch / Midtown",
+      "zips": ["37203"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37013-antioch-cane-ridge",
+      "name": "Antioch / Cane Ridge",
+      "zips": ["37013"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37209-the-nations-sylvan-park",
+      "name": "The Nations / Sylvan Park",
+      "zips": ["37209"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37211-nolensville-pike",
+      "name": "Nolensville Pike / South Nashville",
+      "zips": ["37211"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37207-east-trinity",
+      "name": "East Trinity / Brick Church",
+      "zips": ["37207"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37208-germantown",
+      "name": "Germantown / Salemtown",
+      "zips": ["37208"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37214-donelson",
+      "name": "Donelson / Airport",
+      "zips": ["37214"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37212-hillsboro-village",
+      "name": "Hillsboro Village / Vanderbilt",
+      "zips": ["37212"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "37206-east-nashville",
+      "name": "East Nashville / Five Points",
+      "zips": ["37206"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "nashville-tn",
+      "city": "Nashville",
+      "state": "TN",
+      "slug": "wedgewood-priest-lake-37210-37217",
+      "name": "Wedgewood-Houston East / Priest Lake",
+      "zips": ["37210", "37217"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent Southeast Nashville corridors (37210 and 37217) so exact-ZIP inventory clears the 60-property floor."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33602-downtown-channelside",
+      "name": "Downtown / Channelside",
+      "zips": ["33602"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33607-westshore-midtown",
+      "name": "Westshore / Midtown Tampa",
+      "zips": ["33607"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33617-temple-terrace",
+      "name": "Temple Terrace",
+      "zips": ["33617"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33606-hyde-park-soho",
+      "name": "Hyde Park / SoHo",
+      "zips": ["33606"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33619-palm-river-brandon-west",
+      "name": "Palm River / Brandon West",
+      "zips": ["33619"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33612-university-area",
+      "name": "University Area / Busch",
+      "zips": ["33612"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33613-usf-north-tampa",
+      "name": "USF / North Tampa",
+      "zips": ["33613"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33611-south-tampa-gandy",
+      "name": "South Tampa / Gandy",
+      "zips": ["33611"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "33615-town-n-country",
+      "name": "Town 'n' Country / Rocky Point",
+      "zips": ["33615"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "tampa-fl",
+      "city": "Tampa",
+      "state": "FL",
+      "slug": "seminole-heights-ybor-33603-33605",
+      "name": "Seminole Heights / Ybor City",
+      "zips": ["33603", "33605"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent Seminole Heights (33603) and Ybor City (33605) so exact-ZIP inventory clears the 60-property floor."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32801-downtown",
+      "name": "Downtown Orlando / South Eola",
+      "zips": ["32801"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32839-millenia",
+      "name": "Millenia / Holden Heights",
+      "zips": ["32839"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32826-ucf-alafaya",
+      "name": "UCF / Alafaya",
+      "zips": ["32826"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32837-hunters-creek",
+      "name": "Hunters Creek",
+      "zips": ["32837"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32824-meadow-woods",
+      "name": "Meadow Woods / Southchase",
+      "zips": ["32824"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32835-metrowest-south",
+      "name": "MetroWest / Veranda Park",
+      "zips": ["32835"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32810-maitland-west",
+      "name": "Maitland West / Lockhart",
+      "zips": ["32810"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32822-semoran-airport-north",
+      "name": "Semoran / Airport North",
+      "zips": ["32822"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "32827-lake-nona",
+      "name": "Lake Nona",
+      "zips": ["32827"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "orlando-fl",
+      "city": "Orlando",
+      "state": "FL",
+      "slug": "mills-50-college-park-32803-32804",
+      "name": "Mills 50 / College Park",
+      "zips": ["32803", "32804"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent Mills 50 (32803) and College Park (32804) so exact-ZIP inventory clears the 60-property floor."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "27610-southeast-raleigh",
+      "name": "Southeast Raleigh",
+      "zips": ["27610"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "27616-triangle-town-center",
+      "name": "Triangle Town Center / Capital North",
+      "zips": ["27616"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "27603-south-raleigh",
+      "name": "South Raleigh / Lake Wheeler",
+      "zips": ["27603"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "27587-wake-forest",
+      "name": "Wake Forest",
+      "zips": ["27587"],
+      "cluster_reason": null
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "north-hills-27609-27612",
+      "name": "North Hills / Crabtree",
+      "zips": ["27609", "27612"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent North Hills (27609) and Crabtree (27612) so exact-ZIP inventory clears the 60-property floor."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "west-cary-morrisville-27519-27560",
+      "name": "West Cary / Morrisville / RTP",
+      "zips": ["27519", "27560"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent West Cary (27519) and Morrisville / RTP (27560) so exact-ZIP inventory clears the 60-property floor."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "central-cary-27511-27513",
+      "name": "Central Cary",
+      "zips": ["27511", "27513"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent Central Cary ZIPs (27511 and 27513) so exact-ZIP inventory clears the 60-property floor."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "nc-state-west-raleigh-27606-27607",
+      "name": "NC State / West Raleigh",
+      "zips": ["27606", "27607"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent NC State (27606) and Hillsborough / West Raleigh (27607) so exact-ZIP inventory clears the 60-property floor."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "brier-creek-rtp-27613-27617",
+      "name": "Brier Creek / Leesville",
+      "zips": ["27613", "27617"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent Leesville (27613) and Brier Creek (27617) so exact-ZIP inventory clears the 60-property floor."
+    },
+    {
+      "batch": 2,
+      "metro_slug": "raleigh-nc",
+      "city": "Raleigh",
+      "state": "NC",
+      "slug": "north-raleigh-six-forks-27614-27615",
+      "name": "North Raleigh / Six Forks",
+      "zips": ["27614", "27615"],
+      "cluster_reason": "Explicit 2-ZIP cluster combining adjacent Falls River (27614) and Six Forks (27615) so exact-ZIP inventory clears the 60-property floor."
+    }
+  ]
+}

@@ -12,3 +12,15 @@
 - Rent cuts: locked (`count: null`) until 4 distinct ISO weeks exist in the last 30 days; same-week reruns overwrite.
 - Schedule: `.github/workflows/rent-drops.yml`, Thursdays, needs repo secret `LISTINGRAIL_API_KEY` (fails loudly without it). About 13k credits a run, ~40 min with 6 workers.
 - Local: `python3 scripts/fetch_rent_drops.py --cache-dir $TMPDIR/rd-cache` (reuses raw responses outside the repo).
+
+## Sunbelt Tier-2 Submarket & ZIP tier (`/rent-drops/<metro>/<zip-slug>/`)
+
+`scripts/fetch_sunbelt_zips.py` configured by `config/sunbelt_zips.json` (unit tests in `tests/test_fetch_sunbelt_zips.py` and `tests/test_build_rent_drops.py`).
+
+- Source: Listingrail API, `source=apartments-com`, `type=rent`, `limit=100`, using bare 5-digit ZIP codes across Charlotte (`charlotte-nc`), Nashville (`nashville-tn`), Tampa (`tampa-fl`), Orlando (`orlando-fl`), and Raleigh (`raleigh-nc`).
+- Exact-ZIP rule: strict `postal_code == target_zip` matching; adjacent ZIPs returned by the portal are dropped and never silently blended. Core ZIPs below 60 exact properties (such as Raleigh `27609 + 27612`) are paired into explicitly labeled 2-ZIP submarket clusters so every kept page clears `>= 60` priced Apartments.com properties.
+- Output (whitelisted fields only; no raw portal blobs, agent names, emails, or phone numbers):
+  - `data/rent-drops/zips/latest.json`: per-submarket concession share, Submarket-vs-Metro spreads against `data/rent-drops/latest.json`, Studio-3BR headline vs net-effective medians (`n >= 20`, co-living filtered), Week-4 30-day rent-cut diffs, and 25-row samples.
+  - `data/rent-drops/zips/history/<date>.json`: listing id -> asking rent plus plan-level `rentMin`.
+  - `data/rent-drops/zips/samples/<metro-slug>__<zip-slug>.csv`: zero-login 25-row Excel-ready ZIP CSV sample.
+- Rollout gate (`docs/pseo-rules.md`): Batch 2 stays `<meta name="robots" content="noindex,follow">` and stays out of sitemaps until Batch 1 (Austin, Phoenix, Denver, Dallas, Atlanta) has been live `>= 14` days, cleared `>= 50%` Google Search Console indexing, has zero kill-switch triggers, and `RENT_DROPS_BATCH2_INDEX=1` is enabled alongside `config/sunbelt_zips.json` `batches.2.indexable=true`.

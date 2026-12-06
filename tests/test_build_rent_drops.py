@@ -336,5 +336,174 @@ class Build(unittest.TestCase):
         self.assertEqual([x["slug"] for x in B.neighbours(a, [a, c, b])][:1], ["other-tx"])
 
 
+def zip_row(i, z="28203", fw=8.0, asking=1900, net=1608, name="South End Flats"):
+    return {
+        "zip": z, "property_name": f"{name} {i}", "beds": 1, "sqft": 740,
+        "asking_rent": asking, "concession_text": "8 weeks free" if fw else "",
+        "free_weeks": fw if fw else "", "net_effective_rent": net, "rent_per_sqft": 2.57,
+        "snapshot_date": "2026-12-06", "concession_verified": "yes" if fw else "no",
+        "concession_type": "free_time" if fw else "", "already_net": "no" if fw else "",
+        "listing_id": f"z{i}", "listing_url": f"https://www.apartments.com/z-{i}/abc{i}/",
+    }
+
+
+def zip_submarket(slug="28203-south-end", name="South End / Dilworth", zips=("28203",), is_cluster=False):
+    zips_list = list(zips)
+    zd = " + ".join(zips_list)
+    return {
+        "batch": 2,
+        "metro_slug": "testville-tx",
+        "metro_label": "Testville, TX",
+        "city": "Testville",
+        "state": "TX",
+        "slug": slug,
+        "name": name,
+        "label": f"{name} ({zd})",
+        "zips": zips_list,
+        "zip_display": zd,
+        "is_cluster": is_cluster,
+        "cluster_reason": "Explicit 2-ZIP cluster clearing 60-property floor." if is_cluster else None,
+        "snapshot_date": "2026-12-06",
+        "n_apartments_com": 85,
+        "n_priced": 85,
+        "n_floor_plans": 420,
+        "n_plans_removed_per_bed": 3,
+        "exact_zip_filter": {
+            "strict_postal_match": True,
+            "per_zip_counts": {z: 45 if is_cluster else 85 for z in zips_list},
+            "n_raw_returned": 100,
+            "n_cleaned_in_state": 98,
+            "n_neighbor_dropped": 13,
+            "exact_purity_pct": 86.7,
+            "per_zip_stats": [{"zip": zips_list[0], "top_neighbor_zips_dropped": {"28209": 6, "28204": 4}}],
+        },
+        "concessions": {
+            "basis": "apartments-com properties", "n_properties": 85, "n_with_specials_text": 30,
+            "n_verified": 26, "share_pct": 30.6, "kinds": {"free_time": 24, "dollar_off": 2},
+            "median_free_weeks": 8.0, "max_free_weeks": 12.0, "median_effective_discount_pct": 15.38,
+            "n_already_net": 0,
+        },
+        "bedrooms": {
+            "0": bucket("Studio", 15),
+            "1": bucket("1BR", 180, 2000, 1780),
+            "2": bucket("2BR", 140, 2800, 2490),
+            "3": bucket("3BR", 8),
+        },
+        "rent_per_sqft_median": 2.42,
+        "metro_spread": {
+            "metro_slug": "testville-tx",
+            "metro_label": "Testville, TX",
+            "metro_snapshot_date": D,
+            "metro_concession_share_pct": 70.7,
+            "submarket_concession_share_pct": 30.6,
+            "concession_share_spread_pp": -40.1,
+            "metro_median_free_weeks": 8.0,
+            "submarket_median_free_weeks": 8.0,
+            "free_weeks_spread": 0.0,
+            "metro_rent_per_sqft": 2.0,
+            "submarket_rent_per_sqft": 2.42,
+            "rent_per_sqft_spread": 0.42,
+            "bedrooms": {
+                "0": None,
+                "1": {"label": "1BR", "submarket_headline": 2000, "metro_headline": 1500, "headline_diff_usd": 500,
+                      "headline_diff_pct": 33.3, "submarket_net_effective": 1780, "metro_net_effective": 1320,
+                      "net_effective_diff_usd": 460, "net_effective_diff_pct": 34.8},
+                "2": {"label": "2BR", "submarket_headline": 2800, "metro_headline": 1900, "headline_diff_usd": 900,
+                      "headline_diff_pct": 47.4, "submarket_net_effective": 2490, "metro_net_effective": 1700,
+                      "net_effective_diff_usd": 790, "net_effective_diff_pct": 46.5},
+                "3": None,
+            },
+        },
+        "rent_cuts_30d": locked(),
+        "sample_rows": [zip_row(i, z=zips_list[i % len(zips_list)], fw=8.0 if i < 10 else None) for i in range(25)],
+        "sample_csv": f"/data/rent-drops/zips/samples/testville-tx__{slug}.csv",
+    }
+
+
+def zip_snap_fixture():
+    return {
+        "snapshot_date": "2026-12-06",
+        "metro_snapshot_date": D,
+        "min_exact_properties": 60,
+        "batches": {
+            "1": {"live_date": None, "gsc_indexed_count": 0, "gsc_total_pages": 0, "kill_switch_triggered": False},
+            "2": {"depends_on_batch": 1, "min_parent_days_live": 14, "min_parent_gsc_indexed_pct": 50,
+                  "indexable": False, "kill_switch_triggered": False, "sitemap": "sitemap-sunbelt-tier2-submarkets.xml"},
+        },
+        "method": METHOD,
+        "submarkets": [
+            zip_submarket(),
+            zip_submarket(slug="north-hills-27609-27612", name="North Hills / Crabtree",
+                          zips=("27609", "27612"), is_cluster=True),
+        ],
+    }
+
+
+class BatchGateAndZipPages(unittest.TestCase):
+    def test_batch2_gate_blocks_until_batch1_clears_14d_and_50pct_gsc(self):
+        cfg = zip_snap_fixture()["batches"]
+        # Default: Batch 1 not live, env disabled -> blocked
+        ok, _ = B.batch_indexing_allowed(2, cfg, "2026-12-06", env_enabled=False)
+        self.assertFalse(ok)
+        # Even with env_enabled=True and config indexable=True, Batch 1 not live -> blocked
+        cfg["2"]["indexable"] = True
+        self.assertFalse(B.batch_indexing_allowed(2, cfg, "2026-12-06", env_enabled=True)[0])
+        # Batch 1 live 13 days (< 14) -> blocked
+        cfg["1"].update({"live_date": "2026-11-23", "gsc_indexed_count": 30, "gsc_total_pages": 50})
+        self.assertFalse(B.batch_indexing_allowed(2, cfg, "2026-12-06", env_enabled=True)[0])
+        # Batch 1 live 14 days, 24/50 indexed (48% < 50%) -> blocked
+        cfg["1"].update({"live_date": "2026-11-22", "gsc_indexed_count": 24, "gsc_total_pages": 50})
+        self.assertFalse(B.batch_indexing_allowed(2, cfg, "2026-12-06", env_enabled=True)[0])
+        # Batch 1 live 14 days, 25/50 indexed (50%), kill switch triggered -> blocked
+        cfg["1"].update({"gsc_indexed_count": 25, "kill_switch_triggered": True})
+        self.assertFalse(B.batch_indexing_allowed(2, cfg, "2026-12-06", env_enabled=True)[0])
+        # All conditions met -> allowed
+        cfg["1"]["kill_switch_triggered"] = False
+        self.assertTrue(B.batch_indexing_allowed(2, cfg, "2026-12-06", env_enabled=True)[0])
+
+    def test_zip_page_schema_gtm_noindex_and_cluster_label(self):
+        s = snap()
+        zs = zip_snap_fixture()
+        pm = s["metros"][0]
+        cluster = zs["submarkets"][1]
+        page = B.zip_page(cluster, zs, pm, zs["submarkets"], indexable=False)
+        self.assertIn('<meta name="robots" content="noindex,follow"', page)
+        self.assertIn("GTM-PQG7BMFT", page)
+        self.assertIn("rent_drops_attrib", page)
+        self.assertIn("Explicit 2-ZIP submarket cluster (27609 + 27612)", page)
+        self.assertIn("2 months free", page)
+        self.assertIn('name="units"', page)
+        self.assertIn('data-out="gpr-loss"', page)
+        # 3-level BreadcrumbList + Dataset + visible FAQPage
+        lds = jsonld(page)
+        bc = next(o for o in lds if o["@type"] == "BreadcrumbList")
+        self.assertEqual(len(bc["itemListElement"]), 3)
+        ds = next(o for o in lds if o["@type"] == "Dataset")
+        self.assertTrue(ds["distribution"][0]["contentUrl"].endswith(".csv"))
+        faq = next(o for o in lds if o["@type"] == "FAQPage")
+        vis = [(B.html.unescape(q), B.html.unescape(a))
+               for q, a in re.findall(r"<details><summary>(.*?)</summary><p>(.*?)</p></details>", page, re.S)]
+        self.assertEqual(vis, [(q["name"], q["acceptedAnswer"]["text"]) for q in faq["mainEntity"]])
+        # Summary 130-170 words in first 30%
+        n_words = B.words(B.zip_summary_text(cluster, zs["snapshot_date"]))
+        self.assertTrue(130 <= n_words <= 170, n_words)
+
+    def test_build_writes_zip_pages_and_parent_hub_without_batch2_sitemap(self):
+        s = snap()
+        zs = zip_snap_fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "rent-drops"
+            sm_dir = Path(tmp)
+            paths = B.build(s, out, zip_snap=zs, zip_sitemap_dir=sm_dir)
+            self.assertEqual(len(paths), 5)  # hub + 2 metros + 2 ZIPs
+            parent_html = (out / "testville-tx" / "index.html").read_text()
+            self.assertIn("Top Submarkets &amp; ZIPs in Testville, TX", parent_html)
+            self.assertIn("/rent-drops/testville-tx/north-hills-27609-27612/", parent_html)
+            zip_html = (out / "testville-tx" / "28203-south-end" / "index.html").read_text()
+            self.assertIn('<meta name="robots" content="noindex,follow"', zip_html)
+            # Batch 2 sitemap MUST NOT be emitted while Batch 1 gate is closed
+            self.assertFalse((sm_dir / "sitemap-sunbelt-tier2-submarkets.xml").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

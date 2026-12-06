@@ -11,13 +11,14 @@ const num = (v) => {
 }
 
 /**
- * @param {{asking:number|string, leaseMonths:number|string, kind:'weeks'|'months'|'dollars'|'none', amount:number|string, waivedFees:number|string}} input
+ * @param {{asking:number|string, leaseMonths:number|string, kind:'weeks'|'months'|'dollars'|'none', amount:number|string, waivedFees:number|string, units?:number|string}} input
  */
 export function netEffective(input) {
   const asking = num(input.asking)
   const lease = num(input.leaseMonths)
   const amount = num(input.amount)
   const fees = num(input.waivedFees)
+  const units = input.units === undefined || input.units === '' || input.units === null ? 1 : num(input.units)
   const kind = input.kind || 'none'
 
   if (!(asking > 0)) return { ok: false, field: 'asking', error: 'Enter the advertised monthly rent, for example 1,450.' }
@@ -25,6 +26,7 @@ export function netEffective(input) {
   if (!(lease >= 1 && lease <= 36) || !Number.isInteger(lease)) return { ok: false, field: 'lease', error: 'Lease term must be a whole number of months from 1 to 36.' }
   if (!(amount >= 0)) return { ok: false, field: 'amount', error: 'The concession amount cannot be negative.' }
   if (!(fees >= 0)) return { ok: false, field: 'fees', error: 'Waived fees cannot be negative.' }
+  if (!(units >= 1 && units <= 5000) || !Number.isInteger(units)) return { ok: false, field: 'units', error: 'Units must be a whole number from 1 to 5,000.' }
 
   let freeMonths = 0
   if (kind === 'weeks') freeMonths = amount / WEEKS_PER_MONTH
@@ -36,10 +38,14 @@ export function netEffective(input) {
   const rentSaving = asking * freeMonths
   const net = asking - rentSaving / lease
   const monthlyDiscount = asking - net
+  const gprAnnual = asking * 12 * units
+  const gprEffectiveAnnual = net * 12 * units
+  const gprConcessionLoss = gprAnnual - gprEffectiveAnnual
   return {
     ok: true,
     asking,
     lease,
+    units,
     freeMonths: round(freeMonths, 2),
     net: round(net, 2),
     monthlyDiscount: round(monthlyDiscount, 2),
@@ -50,6 +56,10 @@ export function netEffective(input) {
     leaseTotal: round(asking * lease - rentSaving, 2),
     // Rent rise at renewal if the landlord keeps the same asking rent and drops the special.
     renewalJumpPct: round(((asking - net) / net) * 100, 1),
+    // Underwriting Year-1 Gross Potential Rent (GPR) concession burn-off figures across `units`.
+    gprAnnual: round(gprAnnual, 2),
+    gprEffectiveAnnual: round(gprEffectiveAnnual, 2),
+    gprConcessionLoss: round(gprConcessionLoss, 2),
   }
 }
 
@@ -72,7 +82,15 @@ if (typeof document !== 'undefined') {
       const kind = String(fd.get('kind'))
       if (unit) unit.textContent = { weeks: 'weeks free', months: 'months free', dollars: 'dollars off', none: '' }[kind] || ''
       if (amountField) amountField.disabled = kind === 'none'
-      const r = netEffective({ asking: fd.get('asking'), leaseMonths: fd.get('lease'), kind, amount: fd.get('amount'), waivedFees: fd.get('fees') })
+      const unitsField = form.querySelector('[name="units"]')
+      const r = netEffective({
+        asking: fd.get('asking'),
+        leaseMonths: fd.get('lease'),
+        kind,
+        amount: fd.get('amount'),
+        waivedFees: fd.get('fees'),
+        units: unitsField ? fd.get('units') : 1,
+      })
       form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'))
       if (!r.ok) {
         err.textContent = r.error
@@ -84,13 +102,16 @@ if (typeof document !== 'undefined') {
       }
       err.hidden = true
       form.dataset.state = 'ok'
-      out('net').textContent = usd(r.net)
-      out('discount').textContent = `${usd(r.monthlyDiscount)} a month (${r.discountPct.toFixed(1)}%)`
-      out('free').textContent = `${r.freeMonths.toFixed(2)} months`
-      out('rent-saving').textContent = usd(r.rentSaving)
-      out('total-saving').textContent = usd(r.totalSaving)
-      out('lease-total').textContent = usd(r.leaseTotal)
-      out('renewal').textContent = `+${r.renewalJumpPct.toFixed(1)}% (${usd(r.asking)} a month)`
+      const setOut = (k, v) => { const el = out(k); if (el) el.textContent = v }
+      setOut('net', usd(r.net))
+      setOut('discount', `${usd(r.monthlyDiscount)} a month (${r.discountPct.toFixed(1)}%)`)
+      setOut('free', `${r.freeMonths.toFixed(2)} months`)
+      setOut('rent-saving', usd(r.rentSaving))
+      setOut('total-saving', usd(r.totalSaving))
+      setOut('lease-total', usd(r.leaseTotal))
+      setOut('renewal', `+${r.renewalJumpPct.toFixed(1)}% (${usd(r.asking)} a month)`)
+      setOut('gpr-loss', `${usd(r.gprConcessionLoss)} / yr (${r.discountPct.toFixed(1)}% of GPR)`)
+      setOut('gpr-effective', `${usd(r.gprEffectiveAnnual)} / yr across ${r.units.toLocaleString('en-US')} unit${r.units === 1 ? '' : 's'}`)
       const bar = form.querySelector('[data-bar]')
       if (bar) bar.style.setProperty('--net', String(Math.max(0, Math.min(1, r.net / r.asking))))
     }
