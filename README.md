@@ -22,8 +22,7 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - Best Buy product prices, deals and open-box tutorial: `how-to-get-best-buy-product-prices-and-deals-data.html`
 - Austin rental-monitoring case study: `austin-rental-monitoring.html`
 - Sanitized case-study sample: `data/austin-rental-monitor-sample-2026-08-20.json`
-- Germany jobs for foreign skilled workers: `jobs-in-germany/` (built daily by `scripts/build_germany_jobs.py` from `jobs-in-germany/template.html`; tests: `python -m unittest discover -s tests`, `npx playwright test`)
-- Denmark Fast-Track jobs: `jobs-in-denmark/` (built daily by `scripts/build_denmark_jobs.py` from `jobs-in-denmark/template.html`; SIRI certified companies mapped to public job boards in `data/denmark-ats.json`)
+- Germany and Denmark jobs boards: moved to https://listingrail.com/jobs/ (built daily by `rental-api/app/jobs/build_germany.py` and `build_denmark.py` in benthepythondev00/api-selling)
 - Listingrail Rental Yield & Weekly Price-Cut Benchmark Directory: `yield/` (built from live Listingrail ES/IT/PT/US snapshots via `scripts/fetch_yield_snapshots.py` and `scripts/build_yield_directory.py`, gated under income-engine `pseo.py`)
 - US metro apartment concession & rent-drop snapshot (data for `/rent-drops/`): `data/rent-drops/` (weekly via `scripts/fetch_rent_drops.py`, see `docs/rent-drops-pipeline.md`)
 - Sunbelt Tier-2 submarket & ZIP concession pages (`/rent-drops/<metro>/<zip-slug>/`): `data/rent-drops/zips/` (weekly via `scripts/fetch_sunbelt_zips.py` + `config/sunbelt_zips.json`, built by `scripts/build_rent_drops.py`, Batch 2 gated `noindex` behind Batch 1 14d/50% GSC gate)

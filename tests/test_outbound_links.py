@@ -7,8 +7,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["jobs-in-germany/index.html", "jobs-in-denmark/index.html", "jobs-in-germany/template.html",
-         "jobs-in-denmark/template.html", "custom-apify-actor.html", "how-to-get-reddit-posts-and-comments-data.html"]
+PAGES = ["jobs-in-germany/index.html", "jobs-in-denmark/index.html",
+         "custom-apify-actor.html", "how-to-get-reddit-posts-and-comments-data.html"]
 OWN = ("https://benthepythondev00.github.io",)
 
 
@@ -52,11 +52,6 @@ class TestOutboundLinks(unittest.TestCase):
                 self.assertEqual(p.mail_unskipped, [], "mailto link without data-qa-skip")
                 self.assertEqual(p.same_tab_external, [], "off-site link that does not open a new tab")
         self.assertGreater(total, 400)
-
-    def test_builders_emit_the_skip_marker(self):
-        for rel in ("scripts/build_germany_jobs.py", "scripts/build_denmark_jobs.py"):
-            src = (ROOT / rel).read_text()
-            self.assertRegex(src, r'class="orig" href="\{e\(j\["url"\]\)\}" target="_blank" rel="noopener" data-qa-skip')
 
 
 class TestDynamicStoreLinks(unittest.TestCase):
