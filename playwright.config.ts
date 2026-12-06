@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test'
 
 // Test mode: the static site served as-is from this checkout. No keys, no backend, nothing live.
-const PORT = 4317
+const PORT = Number(process.env.PW_PORT || 4317)
 
 export default defineConfig({
   testDir: 'e2e',

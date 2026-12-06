@@ -74,3 +74,16 @@ test('renewal jump: 6 weeks free on $2,000 jumps 13.0% when the special ends (ma
   assert.equal(r.net, 1769.23)
   assert.equal(r.renewalJumpPct, 13)
 })
+
+test('underwriting GPR concession burn-off scales across unit count', () => {
+  // 1 month free on $2,000 over 12 months across 100 units: $2,000 * 100 = $200,000 Year-1 GPR loss
+  const r = netEffective({ asking: 2000, leaseMonths: 12, kind: 'months', amount: 1, units: 100 })
+  assert.equal(r.ok, true)
+  assert.equal(r.units, 100)
+  assert.equal(r.gprAnnual, 2400000)
+  assert.equal(r.gprConcessionLoss, 200000)
+  assert.equal(r.gprEffectiveAnnual, 2200000)
+  const bad = netEffective({ asking: 2000, leaseMonths: 12, kind: 'months', amount: 1, units: 0 })
+  assert.equal(bad.ok, false)
+  assert.equal(bad.field, 'units')
+})
