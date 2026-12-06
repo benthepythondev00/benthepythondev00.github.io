@@ -113,5 +113,5 @@ test('2026 IND threshold table stacks cleanly on 390px mobile without horizontal
   await wrap.scrollIntoViewIfNeeded()
   const overflow = await wrap.evaluate((el) => el.scrollWidth - el.clientWidth)
   expect(overflow, 'mobile threshold table should not overflow horizontally').toBeLessThanOrEqual(1)
-  await page.screenshot({ path: path.join(shots, 'nl-thresholds-mobile-390.png'), fullPage: false })
+  await snap(page, 'nl-thresholds', 1)
 })
