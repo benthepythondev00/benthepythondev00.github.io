@@ -1,6 +1,6 @@
 ---
 name: apify-yahoo-finance
-description: Yahoo Finance scraper and yfinance alternative: quotes, ratios, OHLCV history, financial statements, holders, news. One charge per ticker, no API key. Use when you are replacing yfinance or reading Yahoo Finance pages: quotes, ratios, OHLCV history, financial statements, holders and news, charged once per… Runs on Apify as benthepythondev/yahoo-finance-scraper at $0.002 per dataset row.
+description: "Yahoo Finance scraper and yfinance alternative: quotes, ratios, OHLCV history, financial statements, holders, news. One charge per ticker, no API key. Use when you are replacing yfinance or reading Yahoo Finance pages: quotes, ratios, OHLCV history, financial statements, holders and news, charged once per… Runs on Apify as benthepythondev/yahoo-finance-scraper at $0.002 per dataset row."
 ---
 
 # Yahoo Finance Scraper: yfinance Alternative, Financials & News

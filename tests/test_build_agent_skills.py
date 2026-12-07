@@ -135,6 +135,19 @@ class CommittedCatalogTest(unittest.TestCase):
                 self.assertIn("benthepythondev00.github.io/skills/", text)
                 self.assertNotRegex(text, r"\{\w+\}|\bundefined\b|\bNaN\b")
 
+    def test_frontmatter_description_is_a_quoted_scalar(self):
+        """A colon in an unquoted YAML value makes the whole frontmatter unparseable, so `skills add`
+        silently drops the skill. Quote the description and prove it decodes."""
+        for skill in CATALOG["skills"]:
+            text = (ROOT / "skills" / skill["name"] / "SKILL.md").read_text(encoding="utf-8")
+            front = text.split("---\n")[1]
+            line = next(l for l in front.splitlines() if l.startswith("description: "))
+            value = line[len("description: "):]
+            with self.subTest(skill=skill["name"]):
+                self.assertTrue(value.startswith('"') and value.endswith('"'), "description must be a quoted scalar")
+                self.assertIsInstance(json.loads(value), str)
+                self.assertIsInstance(json.loads(line[len("description: "):]), str)
+
     def test_discovery_index_digests_match_the_files(self):
         index = json.loads((ROOT / ".well-known" / "agent-skills" / "index.json").read_text(encoding="utf-8"))
         self.assertEqual([e["name"] for e in index["skills"]], NAMES)

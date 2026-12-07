@@ -279,7 +279,7 @@ def render_skill(cfg: dict, actor: dict, build: dict, spec: dict, today: str) ->
     parts = [
         "---",
         f"name: {spec['name']}",
-        f"description: {short_desc(desc, spec['use'], owner, actor_name, price)}",
+        f"description: {json.dumps(short_desc(desc, spec['use'], owner, actor_name, price), ensure_ascii=False)}",
         "---",
         "",
         f"# {title}",

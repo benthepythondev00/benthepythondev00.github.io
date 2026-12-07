@@ -1,6 +1,6 @@
 ---
 name: apify-arbeitsagentur-jobs
-description: Scrape Bundesagentur für Arbeit jobs with titles, employers, descriptions, locations, remote status, schedules and contacts. Export German jobs to JSON or CSV. Use when you want German vacancies from Bundesagentur fuer Arbeit with employer, location, remote status, schedule, description and contact details, not a… Runs on Apify as benthepythondev/arbeitsagentur-jobs-scraper at $0.00005 per Actor start + $0.0012 per result.
+description: "Scrape Bundesagentur für Arbeit jobs with titles, employers, descriptions, locations, remote status, schedules and contacts. Export German jobs to JSON or CSV. Use when you want German vacancies from Bundesagentur fuer Arbeit with employer, location, remote status, schedule, description and contact details, not a… Runs on Apify as benthepythondev/arbeitsagentur-jobs-scraper at $0.00005 per Actor start + $0.0012 per result."
 ---
 
 # Arbeitsagentur Jobs Scraper: Stellenangebote & Jobbörse

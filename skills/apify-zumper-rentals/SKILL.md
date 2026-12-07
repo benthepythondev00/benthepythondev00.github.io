@@ -1,6 +1,6 @@
 ---
 name: apify-zumper-rentals
-description: Export Zumper apartment and house rentals for any US city. Schedule it to catch new listings and rent changes with the previous price. JSON, CSV, API. Use when you export Zumper rentals for a US city, or schedule it so new listings and rent changes arrive with the previous price attached. Runs on Apify as benthepythondev/zumper-rental-scraper at $0.015 per dataset row.
+description: "Export Zumper apartment and house rentals for any US city. Schedule it to catch new listings and rent changes with the previous price. JSON, CSV, API. Use when you export Zumper rentals for a US city, or schedule it so new listings and rent changes arrive with the previous price attached. Runs on Apify as benthepythondev/zumper-rental-scraper at $0.015 per dataset row."
 ---
 
 # Zumper Scraper: Apartments for Rent + Rent Change Monitor

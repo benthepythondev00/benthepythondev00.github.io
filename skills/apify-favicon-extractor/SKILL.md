@@ -1,6 +1,6 @@
 ---
 name: apify-favicon-extractor
-description: Get favicons and logos from a list of domains in bulk: best icon size, apple-touch and manifest icons, PNG download, og:image. $2 per 1,000 sites. Use when you have a list of domains and need each site's best icon or logo at the largest size available, plus apple-touch, manifest icons and og:image, as a… Runs on Apify as benthepythondev/favicon-extractor at $0.00005 per Actor start + $0.001 per result.
+description: "Get favicons and logos from a list of domains in bulk: best icon size, apple-touch and manifest icons, PNG download, og:image. $2 per 1,000 sites. Use when you have a list of domains and need each site's best icon or logo at the largest size available, plus apple-touch, manifest icons and og:image, as a… Runs on Apify as benthepythondev/favicon-extractor at $0.00005 per Actor start + $0.001 per result."
 ---
 
 # Favicon Extractor: Bulk Favicon & Logo from Domain

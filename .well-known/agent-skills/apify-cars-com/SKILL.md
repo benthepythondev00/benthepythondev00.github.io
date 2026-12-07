@@ -1,6 +1,6 @@
 ---
 name: apify-cars-com
-description: Scrape Cars.com listings: price, mileage, VIN, specs, CARFAX, dealer info, photos, deal ratings & flip scores. Search by ZIP or URL. Export JSON/CSV/Excel. Use when you need Cars.com listings with price, mileage, VIN, specs, CARFAX, dealer details, deal ratings and flip scores, searched by ZIP or by a search URL. Runs on Apify as benthepythondev/cars-com-scraper at $0.0025 per dataset row.
+description: "Scrape Cars.com listings: price, mileage, VIN, specs, CARFAX, dealer info, photos, deal ratings & flip scores. Search by ZIP or URL. Export JSON/CSV/Excel. Use when you need Cars.com listings with price, mileage, VIN, specs, CARFAX, dealer details, deal ratings and flip scores, searched by ZIP or by a search URL. Runs on Apify as benthepythondev/cars-com-scraper at $0.0025 per dataset row."
 ---
 
 # Cars.com Scraper - Vehicle Data & Deal Finder

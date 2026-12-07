@@ -1,6 +1,6 @@
 ---
 name: apify-reddit-feed
-description: Keep a subreddit feed after Reddit ends RSS on Nov 13, 2026. Scheduled runs return only new posts as RSS, JSON or CSV. $0.003 per post, no login. Use when you need a subreddit feed that survives the Reddit RSS shutdown: posts with full comment threads, and a scheduled mode that returns only posts it has… Runs on Apify as benthepythondev/reddit-scraper at $0.001 per dataset row.
+description: "Keep a subreddit feed after Reddit ends RSS on Nov 13, 2026. Scheduled runs return only new posts as RSS, JSON or CSV. $0.003 per post, no login. Use when you need a subreddit feed that survives the Reddit RSS shutdown: posts with full comment threads, and a scheduled mode that returns only posts it has… Runs on Apify as benthepythondev/reddit-scraper at $0.001 per dataset row."
 ---
 
 # Reddit Scraper: Posts & Full Comment Threads, Excel Rows, MCP

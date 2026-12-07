@@ -1,6 +1,6 @@
 ---
 name: apify-tiktok-profiles
-description: Export public TikTok profiles to CSV or JSON: exact followers, likes, bios, business category and the latest videos with play counts. No login needed. Use when you export public TikTok profiles with exact follower and like counts, bios, business category and the latest videos with play counts, without a… Runs on Apify as benthepythondev/tiktok-profile-scraper at $0.0015 per dataset row.
+description: "Export public TikTok profiles to CSV or JSON: exact followers, likes, bios, business category and the latest videos with play counts. No login needed. Use when you export public TikTok profiles with exact follower and like counts, bios, business category and the latest videos with play counts, without a… Runs on Apify as benthepythondev/tiktok-profile-scraper at $0.0015 per dataset row."
 ---
 
 # TikTok Profile Scraper - Followers, Likes & Bios
