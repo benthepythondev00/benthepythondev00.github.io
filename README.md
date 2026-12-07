@@ -9,6 +9,7 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - Dump money page: `reddit-rag-dump.html` (crawlable; organic inbound only)
 - Quote hub: `custom.html`
 - SocialBlade MCP FAQ: `socialblade-mcp.html` (source: api-selling `docs/socialblade-mcp/index.html`)
+- Channel stat cards (free tool): `stat-card/` (29 creators, one 1200x630 PNG each, rebuilt Monday by `scripts/fetch_stat_card_channels.py` and `scripts/build_stat_cards.py`)
 - Reddit history by date range (options table + curl): `reddit-historical-data-by-date-range.html`
 - PadMapper rental data tutorial: `how-to-get-padmapper-rental-listing-data.html`
 - Zumper rental data tutorial: `how-to-get-zumper-rental-listing-data.html`

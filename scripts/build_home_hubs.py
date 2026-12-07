@@ -96,10 +96,11 @@ def block_mcp() -> str:
         title = (f'<a href="./{esc(s["page"])}">{esc(s["name"])}</a>' if s.get("page")
                  else f'<a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">{esc(s["name"])}</a>')
         guide = f' · <a href="./{esc(s["page"])}">install guide</a>' if s.get("page") else ""
+        tool = f' · <a href="./{esc(s["tool"])}">free stat cards</a>' if s.get("tool") else ""
         cards.append('<article class="mcp-card">'
                      f'<h3>{title}</h3>'
                      f'<p>{esc(s["use"])}</p>'
-                     f'<p class="facts">{esc(s["free"])} · <a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">server page</a>{guide}</p>'
+                     f'<p class="facts">{esc(s["free"])} · <a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">server page</a>{guide}{tool}</p>'
                      f'<pre>{esc(cmd)}</pre></article>')
     return (f'<p class="facts">Live on MCPize, checked {esc(d.get("updated", ""))} · each server keeps its own free monthly allowance</p>\n'
             '<div class="mcp-grid">\n' + "\n".join(cards) + '\n</div>')
