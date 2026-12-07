@@ -824,7 +824,8 @@ def channel_page(channel: dict, shared: bool, channels: list[dict]) -> str:
     week = change_over(points)
     rank, rank_label = rank_text(channel)
     url = channel_url(channel)
-    png = f"{url}card.png"
+    canonical = channel_canonical(channel)
+    png = f"{canonical}card.png"
     largest = max(channels, key=lambda c: c["value"])["value"]
     place = sorted(channels, key=lambda c: c["value"], reverse=True).index(channel) + 1
     facts = [
@@ -841,14 +842,14 @@ def channel_page(channel: dict, shared: bool, channels: list[dict]) -> str:
     schema = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "WebPage", "url": url, "name": f"{channel['display_name']} {platform['tag']}: {channel['value']:,}",
+            {"@type": "WebPage", "url": canonical, "name": f"{channel['display_name']} {platform['tag']}: {channel['value']:,}",
              "dateModified": day(channel["fetched_at"]), "isPartOf": {"@type": "WebSite", "url": f"{SITE}/"},
              "primaryImageOfPage": {"@type": "ImageObject", "url": png, "width": CARD_W, "height": CARD_H,
                                     "caption": card_alt(channel)}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "benthepythondev", "item": f"{SITE}/"},
                 {"@type": "ListItem", "position": 2, "name": "Channel stat cards", "item": HUB_URL},
-                {"@type": "ListItem", "position": 3, "name": channel["display_name"], "item": url}]},
+                {"@type": "ListItem", "position": 3, "name": channel["display_name"], "item": canonical}]},
         ],
     }
     robots = "index,follow,max-image-preview:large" if shared else "noindex,follow"
@@ -857,7 +858,7 @@ def channel_page(channel: dict, shared: bool, channels: list[dict]) -> str:
         f"{channel['display_name']} {platform['tag']}: {channel['value']:,}",
         (f"{channel['display_name']} ({channel['handle']}) has {channel['value']:,} {platform['unit']} on "
          f"{platform['name']}, checked {nice_date(channel['fetched_at'])}. Download the free 1200x630 stat card."),
-        url, schema, png, robots,
+        canonical, schema, png, robots,
     ) + top_nav(up) + f"""
 <div class="wrap">
 <p class="crumbs"><a href="{up}stat-card/">Channel stat cards</a><span>/</span>{esc(platform['name'])}<span>/</span>{esc(channel['handle'])}</p>
