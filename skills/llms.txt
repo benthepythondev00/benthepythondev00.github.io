@@ -1,0 +1,32 @@
+# Agent skills for benthepythondev Apify Actors
+
+> 12 installable SKILL.md packages, one per production Apify Actor. Each file carries the
+> Actor's current input schema, its own example input, the output fields its README documents and the
+> price per row, read from the Apify API when the catalog was built.
+
+Page: https://benthepythondev00.github.io/skills/
+Markdown: https://benthepythondev00.github.io/skills/index.md
+Machine catalog: https://benthepythondev00.github.io/skills/index.json
+Discovery index: https://benthepythondev00.github.io/.well-known/agent-skills/index.json
+
+## Install
+
+- `npx skills add benthepythondev00/benthepythondev00.github.io` for every skill from the GitHub repository
+- `npx skills add benthepythondev00.github.io` to install from this site's discovery index
+
+## Skills
+
+- [apify-remote-jobs](https://benthepythondev00.github.io/skills/apify-remote-jobs/SKILL.md): Remote jobs API alternative: aggregate remote listings across 7 boards with verified worldwide vs US-only eligibility proof and new-job monitoring. JSON & CSV. Actor https://apify.com/benthepythondev/remote-jobs-aggregator, $0.015 per dataset row.
+- [apify-arbeitsagentur-jobs](https://benthepythondev00.github.io/skills/apify-arbeitsagentur-jobs/SKILL.md): Scrape Bundesagentur für Arbeit jobs with titles, employers, descriptions, locations, remote status, schedules and contacts. Export German jobs to JSON or CSV. Actor https://apify.com/benthepythondev/arbeitsagentur-jobs-scraper, $0.00005 per Actor start + $0.0012 per result.
+- [apify-favicon-extractor](https://benthepythondev00.github.io/skills/apify-favicon-extractor/SKILL.md): Get favicons and logos from a list of domains in bulk: best icon size, apple-touch and manifest icons, PNG download, og:image. $2 per 1,000 sites. Actor https://apify.com/benthepythondev/favicon-extractor, $0.00005 per Actor start + $0.001 per result.
+- [apify-yahoo-finance](https://benthepythondev00.github.io/skills/apify-yahoo-finance/SKILL.md): Yahoo Finance scraper and yfinance alternative: quotes, ratios, OHLCV history, financial statements, holders, news. One charge per ticker, no API key. Actor https://apify.com/benthepythondev/yahoo-finance-scraper, $0.002 per dataset row.
+- [apify-best-buy-prices](https://benthepythondev00.github.io/skills/apify-best-buy-prices/SKILL.md): Best Buy API alternative: export product prices, deals, open-box offers and SKUs, or schedule it to catch new deals and price drops automatically. JSON & CSV. Actor https://apify.com/benthepythondev/bestbuy-scraper, $0.0025 per dataset row.
+- [apify-google-maps-leads](https://benthepythondev00.github.io/skills/apify-google-maps-leads/SKILL.md): Build local lead lists from Google Maps: name, phone, website, address and rating for any niche in any city. Emails from websites included. CSV or JSON. Actor https://apify.com/benthepythondev/google-maps-business-scraper, $0.01 per dataset row.
+- [apify-reddit-feed](https://benthepythondev00.github.io/skills/apify-reddit-feed/SKILL.md): Keep a subreddit feed after Reddit ends RSS on Nov 13, 2026. Scheduled runs return only new posts as RSS, JSON or CSV. $0.003 per post, no login. Actor https://apify.com/benthepythondev/reddit-scraper, $0.001 per dataset row.
+- [apify-cars-com](https://benthepythondev00.github.io/skills/apify-cars-com/SKILL.md): Scrape Cars.com listings: price, mileage, VIN, specs, CARFAX, dealer info, photos, deal ratings & flip scores. Search by ZIP or URL. Export JSON/CSV/Excel. Actor https://apify.com/benthepythondev/cars-com-scraper, $0.0025 per dataset row.
+- [apify-zumper-rentals](https://benthepythondev00.github.io/skills/apify-zumper-rentals/SKILL.md): Export Zumper apartment and house rentals for any US city. Schedule it to catch new listings and rent changes with the previous price. JSON, CSV, API. Actor https://apify.com/benthepythondev/zumper-rental-scraper, $0.015 per dataset row.
+- [apify-tiktok-profiles](https://benthepythondev00.github.io/skills/apify-tiktok-profiles/SKILL.md): Export public TikTok profiles to CSV or JSON: exact followers, likes, bios, business category and the latest videos with play counts. No login needed. Actor https://apify.com/benthepythondev/tiktok-profile-scraper, $0.0015 per dataset row.
+- [apify-coingecko-market-data](https://benthepythondev00.github.io/skills/apify-coingecko-market-data/SKILL.md): Scrape CoinGecko crypto data: live prices, market caps, historical charts, trending coins & categories. Bitcoin, Ethereum & more. No API key. Export JSON/CSV. Actor https://apify.com/benthepythondev/crypto-intelligence, $0.001 per dataset row.
+- [apify-tech-stack-detector](https://benthepythondev00.github.io/skills/apify-tech-stack-detector/SKILL.md): Find a website's email provider and connected SaaS tools from DNS, plus its CMS, frameworks, analytics, payments and CDN. Bulk URLs, JSON, CSV and API. Actor https://apify.com/benthepythondev/tech-stack-detector, $0.0025 per dataset row.
+
+Sign up for Apify: https://apify.com/?fpr=qolupv (affiliate link; the price you pay is unchanged).
