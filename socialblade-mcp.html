@@ -1,21 +1,355 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SocialBlade data in Claude and other MCP clients</title>
-<meta name="description" content="How to use SocialBlade data in Claude or Cursor, how much history you get, which platforms are covered, what a call costs, and when the official Social Blade Business API fits better.">
-<link rel="canonical" href="https://benthepythondev00.github.io/socialblade-mcp.html">
-<meta name="robots" content="noindex,follow">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use SocialBlade data in Claude or Cursor?", "acceptedAnswer": {"@type": "Answer", "text": "Connect the SocialBlade Creator Stats MCP server from https://mcpize.com/mcp/socialblade-creator-stats, then ask your assistant to call get_creator_stats with up to 10 creator profile links or @handles. Example prompt: 'Get SocialBlade stats for https://www.youtube.com/@mkbhd and show the last 15 days of subscribers.' It needs no SocialBlade account, login or cookies, and it works in Claude, Cursor, Windsurf and any client that speaks MCP over HTTP. It is an independent server and is not made or endorsed by Social Blade."}}, {"@type": "Question", "name": "How much history do I get?", "acceptedAnswer": {"@type": "Answer", "text": "About 15 days of daily numbers per call, because that is what SocialBlade shows a logged-out visitor. The 7-day gain is normally filled in; the 30- and 90-day gains are usually empty. For a longer series, run the Apify Actor (https://apify.com/benthepythondev/socialblade-scraper) with 'Keep history across runs' (trackHistory) on a weekly schedule: each run adds the latest 15 days to a history stored in your Apify account, and the 30- and 90-day gains fill in once the kept history reaches that far back."}}, {"@type": "Question", "name": "Which platforms are covered?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube, TikTok, Instagram and Twitch. Accepted links are youtube.com/@handle, youtube.com/channel/ID, tiktok.com/@user, instagram.com/user, twitch.tv/user, or any socialblade.com profile link. Bare handles are read on YouTube unless you set the platform. A second tool, get_top_creators, returns SocialBlade top lists by platform, and for YouTube by category and country."}}, {"@type": "Question", "name": "What does get_creator_stats return?", "acceptedAnswer": {"@type": "Answer", "text": "Per creator: subscribers or followers, total views, video count, likes where the platform has them, SocialBlade grade and ranks, country and category, the daily history, the 7-, 30- and 90-day audience and view gains, and the dates of unusual daily jumps. Fields differ by platform, for example Twitch history can hold followers only. A field the platform does not show comes back empty, not invented."}}, {"@type": "Question", "name": "What does a call cost compared with an Apify run?", "acceptedAnswer": {"@type": "Answer", "text": "On MCPize, every call goes through a plan: Free is 100 calls a month, Pro is $9 for 1,000 calls and Business is $29 for 5,000, and one call can read up to 10 creators. Keyless x402 pay-per-call is $0.01 USDC on Base. No Apify account is needed. Running the Apify Actor directly (https://apify.com/benthepythondev/socialblade-scraper) is pay per result at $0.003 per creator profile plus a $0.00005 start charge, on Apify's pricing. Use MCPize for quick lookups inside an assistant, and the Actor for bulk exports, schedules and the longer kept history."}}, {"@type": "Question", "name": "When is the official Social Blade Business API the better choice?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the official Business API (https://socialblade.com/developers) when you need first-party data under Social Blade's own terms, a contractual data source for a commercial product, or large volumes. It is sold as prepaid credits, one credit per profile lookup. This server reads the public pages a logged-out visitor sees, so it fits research and quick lookups inside an AI assistant, not products that need a licensed data source."}}, {"@type": "Question", "name": "What does it not return?", "acceptedAnswer": {"@type": "Answer", "text": "No earnings or revenue estimates, no audience demographics or authenticity scores, no private analytics and nothing behind a Social Blade login or paid plan. It does not search for creators by topic (you supply the profile links, or use get_top_creators for top lists), and it does not run scheduled watches. History is limited to what the public page shows, about 15 days per call."}}, {"@type": "Question", "name": "What are the limits per call?", "acceptedAnswer": {"@type": "Answer", "text": "At most 10 profiles per call and 50 records per target. A call takes roughly 4 to 40 seconds. Only what SocialBlade shows a logged-out visitor is returned. Rounded counts reported by a platform can repeat for a day or more, so a flat day does not always mean no growth."}}]}</script>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem 1rem;color:#1a1a1a;overflow-wrap:anywhere}h1{font-size:1.7rem;line-height:1.25}h2{font-size:1.15rem;margin:1.8rem 0 .3rem}p{margin:.3rem 0}a{color:#0b57d0}footer{margin-top:2.5rem;font-size:.9rem;color:#555}</style>
-</head><body><main>
-<h1>SocialBlade data in Claude and other MCP clients</h1>
-<p>Questions and answers about the SocialBlade creator-stats MCP server, from what it actually returns.</p>
-<section><h2>How do I use SocialBlade data in Claude or Cursor?</h2><p>Connect the SocialBlade Creator Stats MCP server from https://mcpize.com/mcp/socialblade-creator-stats, then ask your assistant to call get_creator_stats with up to 10 creator profile links or @handles. Example prompt: &#x27;Get SocialBlade stats for https://www.youtube.com/@mkbhd and show the last 15 days of subscribers.&#x27; It needs no SocialBlade account, login or cookies, and it works in Claude, Cursor, Windsurf and any client that speaks MCP over HTTP. It is an independent server and is not made or endorsed by Social Blade.</p></section>
-<section><h2>How much history do I get?</h2><p>About 15 days of daily numbers per call, because that is what SocialBlade shows a logged-out visitor. The 7-day gain is normally filled in; the 30- and 90-day gains are usually empty. For a longer series, run the Apify Actor (https://apify.com/benthepythondev/socialblade-scraper) with &#x27;Keep history across runs&#x27; (trackHistory) on a weekly schedule: each run adds the latest 15 days to a history stored in your Apify account, and the 30- and 90-day gains fill in once the kept history reaches that far back.</p></section>
-<section><h2>Which platforms are covered?</h2><p>YouTube, TikTok, Instagram and Twitch. Accepted links are youtube.com/@handle, youtube.com/channel/ID, tiktok.com/@user, instagram.com/user, twitch.tv/user, or any socialblade.com profile link. Bare handles are read on YouTube unless you set the platform. A second tool, get_top_creators, returns SocialBlade top lists by platform, and for YouTube by category and country.</p></section>
-<section><h2>What does get_creator_stats return?</h2><p>Per creator: subscribers or followers, total views, video count, likes where the platform has them, SocialBlade grade and ranks, country and category, the daily history, the 7-, 30- and 90-day audience and view gains, and the dates of unusual daily jumps. Fields differ by platform, for example Twitch history can hold followers only. A field the platform does not show comes back empty, not invented.</p></section>
-<section><h2>What does a call cost compared with an Apify run?</h2><p>On MCPize, every call goes through a plan: Free is 100 calls a month, Pro is $9 for 1,000 calls and Business is $29 for 5,000, and one call can read up to 10 creators. Keyless x402 pay-per-call is $0.01 USDC on Base. No Apify account is needed. Running the Apify Actor directly (https://apify.com/benthepythondev/socialblade-scraper) is pay per result at $0.003 per creator profile plus a $0.00005 start charge, on Apify&#x27;s pricing. Use MCPize for quick lookups inside an assistant, and the Actor for bulk exports, schedules and the longer kept history.</p></section>
-<section><h2>When is the official Social Blade Business API the better choice?</h2><p>Choose the official Business API (https://socialblade.com/developers) when you need first-party data under Social Blade&#x27;s own terms, a contractual data source for a commercial product, or large volumes. It is sold as prepaid credits, one credit per profile lookup. This server reads the public pages a logged-out visitor sees, so it fits research and quick lookups inside an AI assistant, not products that need a licensed data source.</p></section>
-<section><h2>What does it not return?</h2><p>No earnings or revenue estimates, no audience demographics or authenticity scores, no private analytics and nothing behind a Social Blade login or paid plan. It does not search for creators by topic (you supply the profile links, or use get_top_creators for top lists), and it does not run scheduled watches. History is limited to what the public page shows, about 15 days per call.</p></section>
-<section><h2>What are the limits per call?</h2><p>At most 10 profiles per call and 50 records per target. A call takes roughly 4 to 40 seconds. Only what SocialBlade shows a logged-out visitor is returned. Rounded counts reported by a platform can repeat for a day or more, so a flat day does not always mean no growth.</p></section>
-</main><footer>Independent server by benthepythondev. Not affiliated with or endorsed by Social Blade. <a href="https://mcpize.com/mcp/socialblade-creator-stats">Server page on MCPize</a> · <a href="https://apify.com/benthepythondev/socialblade-scraper">Apify Actor</a> · <a href="https://benthepythondev00.github.io/">All scrapers</a>. <p>New to Apify? Sign up at <a href="https://apify.com/?fpr=qolupv" target="_blank" rel="sponsored noopener">apify.com/?fpr=qolupv</a> (affiliate link: I may earn a commission; the price you pay does not change).</p></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SocialBlade MCP server for Claude, Cursor and ChatGPT</title>
+  <meta name="description" content="SocialBlade creator stats inside Claude, Cursor and ChatGPT: subscribers, views, grade, 15 days of history and growth. Free 100 calls a month, no login." />
+  <link rel="canonical" href="https://benthepythondev00.github.io/socialblade-mcp.html" />
+  <meta name="robots" content="noindex,follow" />
+  <meta name="author" content="benthepythondev" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://benthepythondev00.github.io/socialblade-mcp.html" />
+  <meta property="og:title" content="SocialBlade MCP server for Claude, Cursor and ChatGPT" />
+  <meta property="og:description" content="A hosted, read-only MCP server for SocialBlade creator stats: subscribers, views, grade, 15 days of history, 7/30/90-day gains and spike dates. Free 100 calls a month." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SocialBlade Creator Stats",
+        "alternateName": "SocialBlade MCP server",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "description": "A hosted, read-only Model Context Protocol server that returns SocialBlade creator statistics: subscribers or followers, total views, video count, grade, ranks, about 15 days of daily history, 7/30/90-day gains and spike dates for YouTube, TikTok, Instagram and Twitch, plus SocialBlade top lists.",
+        "url": "https://benthepythondev00.github.io/socialblade-mcp.html",
+        "softwareVersion": "2.14.7",
+        "dateModified": "2026-12-07",
+        "isAccessibleForFree": true,
+        "creator": { "@type": "Person", "name": "benthepythondev", "url": "https://benthepythondev00.github.io/" },
+        "sameAs": [
+          "https://mcpize.com/mcp/socialblade-creator-stats",
+          "https://glama.ai/mcp/connectors/io.github.benthepythondev00/socialblade-creator-stats",
+          "https://github.com/benthepythondev00/apify-web-data-mcp"
+        ],
+        "offers": [
+          { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "100 calls a month, no card." },
+          { "@type": "Offer", "name": "Pro", "price": "9", "priceCurrency": "USD", "description": "1,000 calls a month." },
+          { "@type": "Offer", "name": "Business", "price": "29", "priceCurrency": "USD", "description": "5,000 calls a month." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I use SocialBlade data in Claude or Cursor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Add the hosted server https://socialblade-creator-stats.mcpize.run as an HTTP MCP server. In Claude Code run claude mcp add --transport http --scope user socialblade-creator-stats https://socialblade-creator-stats.mcpize.run --header \"Authorization: Bearer YOUR_API_KEY\". In Claude Desktop and Cursor, paste the same URL and header into mcpServers in the config file. It needs no SocialBlade account, login or cookies." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much history does it return?",
+            "acceptedAnswer": { "@type": "Answer", "text": "About 15 days of daily numbers per call, because that is what SocialBlade shows a logged-out visitor. The 7-day gain is normally filled in; the 30- and 90-day gains fill in as the history you keep grows longer, for example by running the Apify Actor on a weekly schedule with trackHistory on." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms and creators are covered?",
+            "acceptedAnswer": { "@type": "Answer", "text": "YouTube, TikTok, Instagram and Twitch for get_creator_stats and get_top_creators, plus Twitch live status from get_twitch_channels, public Bluesky data from get_bluesky and public Instagram reels from get_instagram_videos. You supply profile links or handles; the server does not search for creators by topic." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a call cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "On MCPize the Free plan is 100 calls a month, Pro is $9 for 1,000 and Business is $29 for 5,000. Keyless pay-per-call is $0.01 USDC on Base through x402, which needs no account or API key. The same data is on the Apify Actor at $0.003 per creator profile plus a $0.00005 start charge." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it return earnings, demographics or a fake-follower score?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It returns public profile numbers, SocialBlade grade and ranks, daily history, growth and dates where the daily change was unusual. It does not return revenue estimates, audience demographics, authenticity scores, private analytics or anything behind a SocialBlade login." }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the official Social Blade Business API the better choice?",
+            "acceptedAnswer": { "@type": "Answer", "text": "When you need first-party data under Social Blade's own terms for a commercial product, or large volumes. It is sold as prepaid credits, one credit per profile lookup. This server reads the public pages a logged-out visitor sees, which fits research and lookups inside an AI assistant, not products that need a licensed data source." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#0b1220; --panel:#101a2b; --panel-2:#0e1626; --ink:#e8eefc; --muted:#9db0d0; --faint:#6f819f;
+      --accent:#6ea8ff; --accent-ink:#0b1220; --line:#243149; --line-2:#2c3c5a; --ok:#63d2a4;
+      --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Source Serif Pro",Georgia,serif;
+      --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16.5px/1.65 var(--sans); -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:860px; margin:0 auto; padding:26px 20px 84px; }
+    a { color:var(--accent); text-underline-offset:3px; text-decoration-thickness:1px; }
+    a:hover { color:#b7d1ff; }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+    .skip { position:absolute; left:-999px; top:8px; background:var(--ink); color:var(--bg); padding:8px 12px; border-radius:4px; }
+    .skip:focus { left:12px; z-index:9; }
+    .crumbs { display:flex; flex-wrap:wrap; gap:6px; align-items:baseline; font-family:var(--mono); font-size:.78rem; color:var(--faint); margin:0 0 34px; }
+    .crumbs a { color:var(--muted); text-decoration:none; }
+    .crumbs a:hover { color:var(--ink); }
+    .crumbs span { color:var(--line-2); }
+    h1, h2, h3 { font-family:var(--serif); font-weight:600; text-wrap:balance; }
+    h1 { font-size:clamp(1.95rem,4.4vw,2.7rem); line-height:1.08; letter-spacing:-.012em; margin:0 0 14px; max-width:20ch; }
+    h2 { font-size:1.32rem; line-height:1.25; margin:44px 0 10px; }
+    h3 { font-size:1.02rem; line-height:1.3; margin:24px 0 6px; }
+    p, li, td, th { line-height:1.6; }
+    p { margin:0 0 12px; max-width:66ch; }
+    ul { margin:0 0 14px; padding-left:22px; max-width:66ch; }
+    li { margin:0 0 6px; }
+    .answer { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:12px; padding:16px 18px; margin:0 0 18px; max-width:none; font-size:1.02rem; }
+    .answer strong { color:var(--ink); }
+    .stamp { display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; font-family:var(--mono); font-size:.76rem; color:var(--faint); margin:0 0 26px; }
+    .stamp .dot { width:7px; height:7px; border-radius:50%; background:var(--ok); display:inline-block; margin-right:6px; vertical-align:1px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin:0 0 6px; }
+    .btn { display:inline-block; background:var(--accent); color:var(--accent-ink); font-weight:600; font-size:.94rem; text-decoration:none; padding:11px 18px; border-radius:8px; }
+    .btn:hover { background:#8fbcff; color:var(--accent-ink); }
+    .btn.secondary { background:transparent; color:var(--ink); border:1px solid var(--line-2); font-weight:500; }
+    .btn.secondary:hover { border-color:var(--accent); color:var(--ink); }
+    .badge { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:.76rem; color:var(--muted); text-decoration:none; }
+    code { font-family:var(--mono); font-size:.86em; background:var(--panel-2); border:1px solid var(--line); border-radius:5px; padding:1px 5px; }
+    pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow-x:auto; font-family:var(--mono); font-size:.79rem; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; tab-size:2; }
+    pre code { background:none; border:0; padding:0; font-size:1em; }
+    .copy { position:relative; margin:0 0 18px; }
+    .copy pre { margin:0; padding-right:92px; }
+    .copy button { position:absolute; top:9px; right:9px; font:500 .72rem/1 var(--mono); color:var(--muted); background:var(--panel-2); border:1px solid var(--line-2); border-radius:6px; padding:7px 9px; cursor:pointer; }
+    .copy button:hover { color:var(--ink); border-color:var(--accent); }
+    .copy button[data-done="1"] { color:var(--ok); border-color:var(--ok); }
+    table { width:100%; border-collapse:collapse; margin:0 0 8px; font-size:.92rem; }
+    th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+    th { font-family:var(--mono); font-size:.72rem; letter-spacing:.04em; color:var(--muted); font-weight:500; }
+    td.tool { font-family:var(--mono); font-size:.82rem; color:var(--ink); white-space:nowrap; }
+    td.num { font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    tr:last-child td { border-bottom:0; }
+    .table-wrap { border:1px solid var(--line); border-radius:12px; overflow-x:auto; margin:0 0 20px; }
+    .note { color:var(--muted); font-size:.9rem; }
+    .ok { color:var(--ok); }
+    .pending { color:var(--faint); }
+    .qa { border-top:1px solid var(--line); padding:16px 0 4px; }
+    .qa h3 { margin:0 0 4px; font-family:var(--sans); font-size:1rem; font-weight:600; }
+    .qa p { color:var(--muted); max-width:64ch; margin:0 0 12px; }
+    footer { margin-top:54px; border-top:1px solid var(--line); padding-top:20px; color:var(--faint); font-size:.86rem; }
+    footer p { max-width:70ch; margin:0 0 8px; }
+    footer a { color:var(--muted); }
+    @media (max-width:520px) {
+      .wrap { padding:20px 16px 64px; }
+      h2 { margin-top:36px; }
+      table { font-size:.86rem; }
+      th, td { padding:9px 10px; }
+    }
+    @media (max-width:560px) {
+      table.stack thead { display:none; }
+      table.stack tr { display:block; border-bottom:1px solid var(--line); padding:12px; }
+      table.stack td { display:block; border:0; padding:2px 0; }
+      table.stack td::before { content:attr(data-label) " "; color:var(--muted); font-family:var(--mono); font-size:.7rem; }
+      table.stack td:first-child { font-family:var(--mono); font-size:.9rem; padding-top:0; }
+      table.stack td:first-child::before { content:none; }
+      .copy button { position:static; display:block; width:100%; margin:0; padding:9px; border-top-left-radius:0; border-top-right-radius:0; }
+      .copy pre { padding-right:14px; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+    }
+    @media print { body { background:#fff; color:#111; } .btn, .copy button, .badge { display:none; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<div class="wrap">
+
+<p class="crumbs"><a href="./index.html">benthepythondev</a> <span>/</span> <a href="./index.html#mcp">MCP servers</a> <span>/</span> SocialBlade creator stats</p>
+
+<main id="main">
+<h1>SocialBlade creator stats, inside your AI assistant</h1>
+
+<p class="answer">A hosted, read-only <strong>MCP server</strong> that answers one creator's numbers: subscribers or followers, total views, video count, SocialBlade grade and ranks, about 15 days of daily history, 7/30/90-day gains and spike dates for YouTube, TikTok, Instagram and Twitch, plus SocialBlade top lists. Five tools, no SocialBlade login. Free 100 calls a month, then $9 for 1,000.</p>
+
+<p class="stamp"><span><span class="dot"></span>checked 2026-12-07 18:47 UTC</span><span>endpoint v2.14.7</span><span>streamable HTTP</span><span>5 tools, all read-only</span></p>
+
+<p class="actions">
+  <a class="btn" href="https://mcpize.com/mcp/socialblade-creator-stats" target="_blank" rel="noopener" data-qa-skip>Get the key on MCPize</a>
+  <a class="btn secondary" href="#tools">Read the tool contract</a>
+  <a class="badge" href="https://glama.ai/mcp/connectors/io.github.benthepythondev00/socialblade-creator-stats" target="_blank" rel="noopener" data-qa-skip>Glama connector, verified</a>
+</p>
+
+<h2 id="connect">Connect it</h2>
+<p>The server is a URL, not an install: <code>https://socialblade-creator-stats.mcpize.run</code>. Every client sends the same <code>Authorization: Bearer</code> header with an MCPize key. Claude Code, one line:</p>
+<div class="copy">
+<pre><code>claude mcp add --transport http --scope user socialblade-creator-stats https://socialblade-creator-stats.mcpize.run --header "Authorization: Bearer YOUR_API_KEY"</code></pre>
+<button type="button" data-copy aria-label="Copy the Claude Code command">Copy</button>
+</div>
+<p>Claude Desktop and Cursor read the same block from their config file. In Cursor it is <code>~/.cursor/mcp.json</code>; in Claude Desktop it is <code>claude_desktop_config.json</code>.</p>
+<div class="copy">
+<pre><code>{
+  "mcpServers": {
+    "socialblade-creator-stats": {
+      "url": "https://socialblade-creator-stats.mcpize.run",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}</code></pre>
+<button type="button" data-copy aria-label="Copy the JSON config">Copy</button>
+</div>
+<p>VS Code takes the same server with <code>code --add-mcp</code>, and Gemini CLI installs the published extension with <code>gemini extensions install https://github.com/benthepythondev00/socialblade-creator-stats</code>. ChatGPT's app directory does not list the server yet; in ChatGPT, use the Glama connector or the Apify Actor until it does.</p>
+
+<h2 id="tools">The five tools</h2>
+<p>These are the live tool names and input caps read from the server on 2026-12-07, not a plan. All five carry <code>readOnlyHint: true</code>, so a client may call them without asking for write confirmation.</p>
+<div class="table-wrap">
+<table class="stack">
+  <thead><tr><th>Tool</th><th>What it answers</th><th>Limits</th></tr></thead>
+  <tbody>
+    <tr><td class="tool">get_creator_stats</td><td data-label="answers">Subscribers or followers, total views, video count, grade, ranks, 15 days of daily history, 7/30/90-day gains and spike dates for YouTube, TikTok, Instagram and Twitch. <code>include_history</code> off returns only the profile numbers.</td><td data-label="limits">1 to 10 profiles per call; 90 history entries via <code>limit</code>.</td></tr>
+    <tr><td class="tool">get_top_creators</td><td data-label="answers">SocialBlade ranking lists, best first: YouTube worldwide, by country or category, then TikTok, Instagram and Twitch.</td><td data-label="limits">1 to 100 creators; <code>country</code> and <code>category</code> are YouTube only.</td></tr>
+    <tr><td class="tool">get_twitch_channels</td><td data-label="answers">Twitch followers, live status with viewers and game, partner or affiliate, team, social links and recent videos.</td><td data-label="limits">1 to 10 channels; up to 30 recent videos each.</td></tr>
+    <tr><td class="tool">get_bluesky</td><td data-label="answers">Public Bluesky posts, profile, followers, follows, or a post search, from Bluesky's public API.</td><td data-label="limits">1 to 10 handles or terms; up to 50 records.</td></tr>
+    <tr><td class="tool">get_instagram_videos</td><td data-label="answers">Direct MP4 links of public Instagram reels, video posts and carousels, without login.</td><td data-label="limits">1 to 10 post links per call.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">A creator call takes roughly 4 to 40 seconds, because it reads SocialBlade's public pages. Rounded counts a platform reports can repeat for a day or more, so a flat day is not always zero growth. A field the platform does not publish comes back empty, never filled in.</p>
+
+<h2 id="cost">What one call costs</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Route</th><th>Price</th><th>What you get</th></tr></thead>
+  <tbody>
+    <tr><td>MCPize Free</td><td class="num">$0</td><td>100 calls a month, no card. One call reads up to 10 creators.</td></tr>
+    <tr><td>MCPize Pro</td><td class="num">$9 / mo</td><td>1,000 calls a month.</td></tr>
+    <tr><td>MCPize Business</td><td class="num">$29 / mo</td><td>5,000 calls a month.</td></tr>
+    <tr><td>x402, keyless</td><td class="num">$0.01 USDC</td><td>Per call on Base, no account and no API key. The server answers an unpaid call with an HTTP 402 carrying the price.</td></tr>
+    <tr><td>Apify Actor</td><td class="num">$0.003 + start</td><td>Pay per creator profile, plus a $0.00005 start charge. Best for bulk exports, schedules and a kept history longer than 15 days.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Prices read from the MCPize server page on 2026-12-07. The x402 quote is the live challenge the endpoint returned to an unauthenticated call. <a href="https://apify.com/benthepythondev/socialblade-scraper" target="_blank" rel="noopener" data-qa-skip>Actor pricing</a> is on its Apify page.</p>
+
+<h2 id="proof">What the server answered today</h2>
+<p>Two live reads, 2026-12-07 18:47 UTC. The first is <code>initialize</code>, which every client sends before it can call a tool. The second is the unpaid price challenge, cut to the fields that matter.</p>
+<div class="copy">
+<pre><code>{
+  "serverInfo": {
+    "name": "SocialBlade Creator Stats",
+    "version": "2.14.7",
+    "websiteUrl": "https://mcpize.com/mcp/socialblade-creator-stats"
+  },
+  "capabilities": { "tools": { "listChanged": true }, "resources": { "subscribe": false } }
+}</code></pre>
+<button type="button" data-copy aria-label="Copy the initialize response">Copy</button>
+</div>
+<div class="copy">
+<pre><code>HTTP 402
+{
+  "x402Version": 1,
+  "accepts": [{
+    "scheme": "exact",
+    "network": "base",
+    "maxAmountRequired": "10000",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "description": "SocialBlade creator grade, ranks, daily history, growth and spike dates for YouTube, TikTok, Instagram and Twitch."
+  }]
+}</code></pre>
+<button type="button" data-copy aria-label="Copy the x402 price challenge">Copy</button>
+</div>
+
+<h2 id="where">Where the server is listed</h2>
+<div class="table-wrap">
+<table class="stack">
+  <thead><tr><th>Directory</th><th>Status</th><th>Checked</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://mcpize.com/mcp/socialblade-creator-stats" target="_blank" rel="noopener" data-qa-skip>MCPize</a></td><td data-label="status"><span class="ok">Live</span>, owner listing with plans and the server page</td><td data-label="checked" class="num">2026-12-07</td></tr>
+    <tr><td><a href="https://glama.ai/mcp/connectors/io.github.benthepythondev00/socialblade-creator-stats" target="_blank" rel="noopener" data-qa-skip>Glama connector</a></td><td data-label="status"><span class="ok">Live</span>, ownership verified, 100% uptime over 24 hours, last tested 2026-12-07 18:45</td><td data-label="checked" class="num">2026-12-07</td></tr>
+    <tr><td><a href="https://github.com/punkpeye/awesome-remote-mcp-servers/pull/6873" target="_blank" rel="noopener" data-qa-skip>awesome-remote-mcp-servers</a></td><td data-label="status"><span class="pending">In review</span>, the remote-server list that feeds mcp.so. PR #6873, open since 2026-12-02</td><td data-label="checked" class="num">2026-12-07</td></tr>
+    <tr><td>Claude Connectors Directory</td><td data-label="status"><span class="pending">Not listed</span>. The server's tools have no <code>title</code> field yet, which the directory flags; that change is in the server source</td><td data-label="checked" class="num">2026-12-07</td></tr>
+    <tr><td>ChatGPT app directory</td><td data-label="status"><span class="pending">Not listed</span>. Needs an OpenAI developer organization and an app review</td><td data-label="checked" class="num">2026-12-07</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">This table is the coverage check, not a promise. A status moves to Live only after the directory page answers. The server source is <a href="https://github.com/benthepythondev00/apify-web-data-mcp" target="_blank" rel="noopener" data-qa-skip>apify-web-data-mcp</a>, and the Gemini CLI extension is <a href="https://github.com/benthepythondev00/socialblade-creator-stats" target="_blank" rel="noopener" data-qa-skip>socialblade-creator-stats</a>.</p>
+
+<h2 id="limits">What it does not do</h2>
+<ul>
+  <li>No earnings or revenue estimates, no audience demographics, no authenticity or fake-follower score.</li>
+  <li>No private analytics and nothing behind a SocialBlade login or paid plan.</li>
+  <li>No search for creators by topic. You supply profile links or handles, or read a top list.</li>
+  <li>No scheduled watches. Run the Apify Actor on a schedule, or keep the 15-day window.</li>
+  <li>No first-party data licence. For a commercial product that needs one, use the <a href="https://socialblade.com/developers" target="_blank" rel="noopener" data-qa-skip>official Social Blade Business API</a>.</li>
+</ul>
+
+<h2 id="questions">Questions</h2>
+<div class="qa">
+  <h3>How do I use SocialBlade data in Claude or Cursor?</h3>
+  <p>Add the hosted server <code>https://socialblade-creator-stats.mcpize.run</code> as an HTTP MCP server. In Claude Code run the one-line <code>claude mcp add</code> above; in Claude Desktop and Cursor paste the same URL and header into the config file. It needs no SocialBlade account, login or cookies.</p>
+</div>
+<div class="qa">
+  <h3>How much history does it return?</h3>
+  <p>About 15 days of daily numbers per call, because that is what SocialBlade shows a logged-out visitor. The 7-day gain is normally filled in; the 30- and 90-day gains fill in as the history you keep grows longer, for example by running the Apify Actor weekly with <code>trackHistory</code> on.</p>
+</div>
+<div class="qa">
+  <h3>Which platforms and creators are covered?</h3>
+  <p>YouTube, TikTok, Instagram and Twitch for <code>get_creator_stats</code> and <code>get_top_creators</code>, plus Twitch live status, public Bluesky data and public Instagram reels. You supply profile links or handles; the server does not search for creators by topic.</p>
+</div>
+<div class="qa">
+  <h3>What does a call cost?</h3>
+  <p>Free is 100 calls a month, Pro is $9 for 1,000 and Business is $29 for 5,000. Keyless pay-per-call is $0.01 USDC on Base through x402, with no account or API key. The Apify Actor is $0.003 per creator profile plus a $0.00005 start charge.</p>
+</div>
+<div class="qa">
+  <h3>Does it return earnings, demographics or a fake-follower score?</h3>
+  <p>No. It returns public profile numbers, SocialBlade grade and ranks, daily history, growth and dates where the daily change was unusual. No revenue estimates, audience demographics, authenticity scores, private analytics, or anything behind a SocialBlade login.</p>
+</div>
+<div class="qa">
+  <h3>When is the official Social Blade Business API the better choice?</h3>
+  <p>When you need first-party data under Social Blade's own terms for a commercial product, or large volumes. It is sold as prepaid credits, one credit per profile lookup. This server reads the public pages a logged-out visitor sees, which fits research and lookups inside an AI assistant, not products that need a licensed data source.</p>
+</div>
+</main>
+
+<footer>
+  <p>Independent server by benthepythondev. Not affiliated with or endorsed by Social Blade. Brands and names belong to their owners.</p>
+  <p>Server: <a href="https://mcpize.com/mcp/socialblade-creator-stats" target="_blank" rel="noopener" data-qa-skip>MCPize listing</a>. Connector: <a href="https://glama.ai/mcp/connectors/io.github.benthepythondev00/socialblade-creator-stats" target="_blank" rel="noopener" data-qa-skip>Glama</a>. Bulk exports: <a href="https://apify.com/benthepythondev/socialblade-scraper" target="_blank" rel="noopener" data-qa-skip>Apify Actor</a>. All scrapers: <a href="./index.html#mcp">MCP servers</a>.</p>
+  <p>New to Apify? Sign up at <a href="https://apify.com/?fpr=qolupv" target="_blank" rel="sponsored noopener" data-qa-skip>apify.com/?fpr=qolupv</a> (affiliate link: I may earn a commission; the price you pay does not change).</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // First-party utm/gclid handoff: carries the click's campaign into MCPize links, no cookies.
+  var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"];
+  var saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem("ie_attr") || "{}"); } catch (e) { saved = {}; }
+  var q = new URLSearchParams(location.search);
+  keys.forEach(function (k) { if (q.get(k)) saved[k] = q.get(k); });
+  try { sessionStorage.setItem("ie_attr", JSON.stringify(saved)); } catch (e) {}
+  var extra = keys.filter(function (k) { return saved[k]; })
+    .map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(saved[k]); }).join("&");
+  if (extra) {
+    document.querySelectorAll('a[href^="https://mcpize.com/"]').forEach(function (a) {
+      var u = new URL(a.href);
+      new URLSearchParams(extra).forEach(function (v, k) { u.searchParams.set(k, v); });
+      a.href = u.toString();
+    });
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.parentElement.querySelector("pre");
+      var text = pre ? pre.innerText : "";
+      var done = function () { btn.textContent = "Copied"; btn.dataset.done = "1"; setTimeout(function () { btn.textContent = "Copy"; delete btn.dataset.done; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
