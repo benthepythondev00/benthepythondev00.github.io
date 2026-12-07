@@ -1,0 +1,81 @@
+{
+  "source": "apify",
+  "owner": "benthepythondev",
+  "signup": "https://apify.com/?fpr=qolupv",
+  "repo": "benthepythondev00/benthepythondev00.github.io",
+  "site": "benthepythondev00.github.io",
+  "skills": [
+    {
+      "actor": "remote-jobs-aggregator",
+      "name": "apify-remote-jobs",
+      "use": "You need remote job rows you can actually apply to: each row is labelled worldwide, region-restricted or unclear, and the employer's own sentence is kept as evidence. Set eligibleFrom to the countries you can work from and restricted jobs fall away.",
+      "notFor": "on-site jobs, or exhaustive coverage of one national job board (arbeitsagentur-jobs-scraper for Germany, apec-jobs-scraper for French executive roles)"
+    },
+    {
+      "actor": "arbeitsagentur-jobs-scraper",
+      "name": "apify-arbeitsagentur-jobs",
+      "use": "You want German vacancies from Bundesagentur fuer Arbeit with employer, location, remote status, schedule, description and contact details, not a translated sample of them.",
+      "notFor": "non-German boards, or the aggregator view across countries (apify-remote-jobs)"
+    },
+    {
+      "actor": "favicon-extractor",
+      "name": "apify-favicon-extractor",
+      "use": "You have a list of domains and need each site's best icon or logo at the largest size available, plus apple-touch, manifest icons and og:image, as a downloadable PNG.",
+      "notFor": "brand recognition or logo similarity search: a domain that publishes no icon returns no icon"
+    },
+    {
+      "actor": "yahoo-finance-scraper",
+      "name": "apify-yahoo-finance",
+      "use": "You are replacing yfinance or reading Yahoo Finance pages: quotes, ratios, OHLCV history, financial statements, holders and news, charged once per ticker.",
+      "notFor": "tick-level or intraday market data, or anything that needs an exchange feed"
+    },
+    {
+      "actor": "reddit-scraper",
+      "name": "apify-reddit-feed",
+      "use": "You need a subreddit feed that survives the Reddit RSS shutdown: posts with full comment threads, and a scheduled mode that returns only posts it has not seen before.",
+      "notFor": "backfilling years of history before the Actor's archive window (reddit-archive-scraper reads dated archive pages instead)"
+    },
+    {
+      "actor": "bestbuy-scraper",
+      "name": "apify-best-buy-prices",
+      "use": "You track Best Buy prices: product rows with price, deals, open-box offers and SKU, and a scheduled monitor that flags new deals and price drops.",
+      "notFor": "other retailers, or a general price comparison across stores"
+    },
+    {
+      "actor": "google-maps-business-scraper",
+      "name": "apify-google-maps-leads",
+      "use": "You are building a local lead list for a niche in a city and need name, phone, website, address, rating and the emails published on each business's own site.",
+      "notFor": "private owner data, or emails the business does not publish on its own site"
+    },
+    {
+      "actor": "tech-stack-detector",
+      "name": "apify-tech-stack-detector",
+      "use": "You are qualifying a list of domains and need the email provider and SaaS tools read from DNS, plus CMS, frameworks, analytics, payments and CDN from the pages.",
+      "notFor": "proving what a site loads at runtime in a logged-in session; the DNS and page markers are the evidence"
+    },
+    {
+      "actor": "cars-com-scraper",
+      "name": "apify-cars-com",
+      "use": "You need Cars.com listings with price, mileage, VIN, specs, CARFAX, dealer details, deal ratings and flip scores, searched by ZIP or by a search URL.",
+      "notFor": "other car marketplaces, or dealer inventory that is not published on Cars.com"
+    },
+    {
+      "actor": "zumper-rental-scraper",
+      "name": "apify-zumper-rentals",
+      "use": "You export Zumper rentals for a US city, or schedule it so new listings and rent changes arrive with the previous price attached.",
+      "notFor": "rental portals outside Zumper's US coverage"
+    },
+    {
+      "actor": "crypto-intelligence",
+      "name": "apify-coingecko-market-data",
+      "use": "You need CoinGecko market data without an API key: live prices, market caps, historical charts, trending coins and categories.",
+      "notFor": "order books, exchange trading or anything that needs millisecond prices"
+    },
+    {
+      "actor": "tiktok-profile-scraper",
+      "name": "apify-tiktok-profiles",
+      "use": "You export public TikTok profiles with exact follower and like counts, bios, business category and the latest videos with play counts, without a login.",
+      "notFor": "private accounts, direct messages, or video downloads (instagram-video-downloader covers Instagram video only)"
+    }
+  ]
+}
