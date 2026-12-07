@@ -110,8 +110,13 @@ NOINDEX = (
 # the index, so they are retired with the other generated batches (tests/test_pseo_batches.py) and stay live.
 KEPT = ()
 
-CANONICAL_RE = re.compile(r'(<link rel="canonical" href=")[^"]*(")')
-CANONICAL_TAG_RE = re.compile(r'(<link rel="canonical" href="[^"]*"\s*/?>)')
+CANONICAL_TAG_RE = re.compile(r'<link\b[^>]*\brel=["\']canonical["\'][^>]*>', re.I)
+HREF_RE = re.compile(r'\bhref=["\']([^"\']+)["\']', re.I)
+
+
+def canonicals(html: str) -> list[str]:
+    """Every canonical href, whatever the attribute order: reddit-rag-dump.html writes it across three lines."""
+    return [m.group(1) for tag in CANONICAL_TAG_RE.findall(html) for m in [HREF_RE.search(tag)] if m]
 ROBOTS_RE = re.compile(r'(<meta name="robots" content=")[^"]*(")')
 URL_RE = re.compile(r"<url>\s*<loc>([^<]+)</loc>.*?</url>", re.S)
 RETIRED = tuple(CANONICAL) + NOINDEX
@@ -124,10 +129,19 @@ def page_of(path: str) -> Path:
 def retire_html(html: str, owned: str | None) -> str:
     """Canonical to the owned copy of the same page, or noindex,follow when no owned copy exists."""
     if owned:
-        if CANONICAL_RE.search(html):
-            return CANONICAL_RE.sub(lambda m: m.group(1) + owned + m.group(2), html, count=1)
-        # a page with no canonical tag still has an owned copy that should rank instead of it
-        return html.replace("</head>", f'<link rel="canonical" href="{owned}">\n</head>', 1)
+        if canonicals(html) == [owned]:
+            return html
+        tag = f'<link rel="canonical" href="{owned}">'
+        if CANONICAL_TAG_RE.search(html):
+            # exactly one survives: a page may write href before rel, across lines, or carry two already
+            seen = [0]
+
+            def one(m):
+                seen[0] += 1
+                return tag if seen[0] == 1 else ""
+
+            return CANONICAL_TAG_RE.sub(one, html)
+        return html.replace("</head>", f"{tag}\n</head>", 1)
     if ROBOTS_RE.search(html):
         return ROBOTS_RE.sub(lambda m: m.group(1) + "noindex,follow" + m.group(2), html, count=1)
     # socialblade-mcp.html carries no robots meta: add one right after its canonical tag
@@ -162,7 +176,7 @@ def problems() -> list[str]:
             out.append(f"{path}: file is missing")
             continue
         html = f.read_text(encoding="utf-8")
-        canonical = re.findall(r'<link rel="canonical" href="([^"]+)"', html)
+        canonical = canonicals(html)
         robots = re.findall(r'<meta name="robots" content="([^"]+)"', html)
         if path in CANONICAL:
             if canonical != [CANONICAL[path]] or any("noindex" in r.lower() for r in robots):
