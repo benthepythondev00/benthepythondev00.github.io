@@ -93,10 +93,13 @@ def block_mcp() -> str:
         slug = s["slug"]
         cmd = (f"claude mcp add --transport http --scope user {slug} https://{slug}.mcpize.run "
                f'--header "Authorization: Bearer YOUR_API_KEY"')
+        title = (f'<a href="./{esc(s["page"])}">{esc(s["name"])}</a>' if s.get("page")
+                 else f'<a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">{esc(s["name"])}</a>')
+        guide = f' · <a href="./{esc(s["page"])}">install guide</a>' if s.get("page") else ""
         cards.append('<article class="mcp-card">'
-                     f'<h3><a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">{esc(s["name"])}</a></h3>'
+                     f'<h3>{title}</h3>'
                      f'<p>{esc(s["use"])}</p>'
-                     f'<p class="facts">{esc(s["free"])} · <a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">server page</a></p>'
+                     f'<p class="facts">{esc(s["free"])} · <a href="https://mcpize.com/mcp/{esc(slug)}" target="_blank" rel="noopener">server page</a>{guide}</p>'
                      f'<pre>{esc(cmd)}</pre></article>')
     return (f'<p class="facts">Live on MCPize, checked {esc(d.get("updated", ""))} · each server keeps its own free monthly allowance</p>\n'
             '<div class="mcp-grid">\n' + "\n".join(cards) + '\n</div>')
