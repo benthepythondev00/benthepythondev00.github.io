@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>n8n Craigslist price alert template: 25% under the median</title>
+<meta name="description" content="Import a free n8n workflow that checks Craigslist rentals on a schedule and sends listings priced 25% under the local median to Telegram or Slack. No database." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://benthepythondev00.github.io/n8n-craigslist-price-alert-template.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="n8n Craigslist price alert template: 25% under the median" />
+<meta property="og:description" content="A scheduled n8n template that calls one Apify Actor, filters on priceVsMedianPct, and sends the outliers to Telegram or Slack. The workflow keeps no state." />
+<meta property="og:url" content="https://benthepythondev00.github.io/n8n-craigslist-price-alert-template.html" />
+<meta property="og:image" content="https://benthepythondev00.github.io/n8n-craigslist-price-alert-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Catch Craigslist rentals priced 25% below the median, with a sample deal docket showing $1,400 against a $2,422.50 median." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://benthepythondev00.github.io/n8n-craigslist-price-alert-og.png" />
+<meta name="author" content="benthepythondev" />
+<link rel="icon" href="favicon.ico" />
+<link rel="preload" href="rent-drops/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="rent-drops/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<script>(function(){try{var p=new URLSearchParams(window.location.search);var ks=['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];var st=JSON.parse(localStorage.getItem('n8n_craig_attrib')||'{}');var ch=false;ks.forEach(function(k){var v=p.get(k);if(v){st[k]=v;ch=true;}});if(ch){st.captured_at=new Date().toISOString();localStorage.setItem('n8n_craig_attrib',JSON.stringify(st));}window.__N8N_CRAIG_ATTRIB__=st;if(st.gclid){document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href*="apify.com"]').forEach(function(a){try{var u=new URL(a.href);if(!u.searchParams.has('gclid')){u.searchParams.set('gclid',st.gclid);a.href=u.toString();}}catch(e){}});});}}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"n8n Craigslist price alert template: 25% under the median","description":"A free n8n workflow that checks Craigslist rentals on a schedule and sends listings priced at least 25% below the local median to Telegram or Slack.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Person","name":"benthepythondev","url":"https://apify.com/benthepythondev"},"publisher":{"@type":"Person","name":"benthepythondev","url":"https://apify.com/benthepythondev"},"mainEntityOfPage":"https://benthepythondev00.github.io/n8n-craigslist-price-alert-template.html","image":"https://benthepythondev00.github.io/n8n-craigslist-price-alert-og.png","about":["Craigslist","n8n","rental price alerts","Apify"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Craigslist undervalued rental alerts for n8n","description":"An n8n workflow JSON that calls the Craigslist Real Estate Scraper Actor on a schedule, keeps rows at or below a price-versus-median threshold, drops possibleScam rows, and sends Telegram or Slack alerts.","codeRepository":"https://github.com/benthepythondev00/benthepythondev00.github.io/blob/main/n8n-templates/craigslist-undervalued-deal-alert/workflow.json","programmingLanguage":"JSON","runtimePlatform":"n8n","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"benthepythondev","url":"https://apify.com/benthepythondev"},"datePublished":"2026-12-07","dateModified":"2026-12-07","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"benthepythondev","item":"https://benthepythondev00.github.io/"},{"@type":"ListItem","position":2,"name":"n8n templates","item":"https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/n8n-templates"},{"@type":"ListItem","position":3,"name":"Craigslist price alerts","item":"https://benthepythondev00.github.io/n8n-craigslist-price-alert-template.html"}]}</script>
+<style>
+@font-face { font-family: "Newsreader"; src: url("rent-drops/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("rent-drops/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("rent-drops/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("rent-drops/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --paper: #f7f5f0;
+  --paper-2: #efece4;
+  --ink: #1b1d22;
+  --ink-2: #4a4d55;
+  --ink-3: #686b73;
+  --rule: #d9d4c8;
+  --rule-strong: #1b1d22;
+  --mark: #b5381c;
+  --mark-soft: #f1d9cf;
+  --on-mark: #ffffff;
+  --link: #1f4a7a;
+  --ok: #2f6b4f;
+  --ok-soft: #dcebe1;
+  --code-bg: #1b1d22;
+  --code-ink: #e9e6de;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, Menlo, monospace;
+  --maxw: 1120px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15171b;
+    --paper-2: #1d2026;
+    --ink: #ebe8e1;
+    --ink-2: #bdbab3;
+    --ink-3: #a19e98;
+    --rule: #33363d;
+    --rule-strong: #ebe8e1;
+    --mark: #f08a6c;
+    --mark-soft: #3a2620;
+    --on-mark: #15171b;
+    --link: #9cc0ea;
+    --ok: #7fd0a6;
+    --ok-soft: #1d2f25;
+    --code-bg: #0d0e11;
+    --code-ink: #e9e6de;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+::selection { background: var(--mark); color: var(--on-mark); }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; color: var(--ink); margin: 0; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 16px; padding-left: 1.25rem; }
+li { margin: 6px 0; }
+code, pre { font-family: var(--mono); font-size: 0.875em; }
+code { background: var(--paper-2); padding: 1px 5px; border-radius: 2px; }
+pre { background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; overflow: auto; border-radius: 3px; line-height: 1.55; margin: 0 0 16px; }
+pre code { background: none; padding: 0; font-size: 13px; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; }
+.skip:focus { left: 8px; z-index: 10; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* masthead */
+.mast { border-bottom: 1px solid var(--rule); background: var(--paper); }
+.mast-row { display: flex; align-items: center; gap: 20px; min-height: 56px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.brand { font: 600 19px/1 var(--serif); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 9px; letter-spacing: -0.01em; }
+.brand-mark { width: 13px; height: 13px; background: linear-gradient(to top, var(--mark) 0 45%, var(--ink) 45% 100%); display: inline-block; }
+.crumbs { color: var(--ink-3); font-size: 14px; flex: 1; min-width: 0; }
+.crumbs a { color: var(--ink-2); }
+.crumbs span[aria-hidden] { margin: 0 6px; }
+.mast-date { font-size: 14px; color: var(--ink-2); }
+
+/* lead */
+.lead { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr); gap: 48px; align-items: start; padding: 44px 0 40px; }
+.kicker { font-size: 13px; color: var(--ink-3); margin: 0 0 10px; }
+.kicker a { color: var(--ink-3); }
+h1 { font-size: clamp(34px, 4.6vw, 57px); line-height: 1.03; font-weight: 450; max-width: 17ch; margin: 0 0 16px; }
+.dateline { font-size: 14px; color: var(--ink-3); margin-bottom: 14px; }
+.answer { font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; margin-bottom: 22px; }
+.answer strong { color: var(--ink); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+.btn { display: inline-block; padding: 10px 16px; background: var(--ink); color: var(--paper); text-decoration: none; font-size: 15px; font-weight: 600; border: 1px solid var(--ink); border-radius: 2px; }
+.btn:hover { background: var(--mark); border-color: var(--mark); color: var(--on-mark); text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--paper-2); color: var(--ink); border-color: var(--rule-strong); }
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0; padding: 12px 0; }
+.proof div { padding: 0 12px; border-left: 1px solid var(--rule); }
+.proof div:first-child { padding-left: 0; border-left: 0; }
+.proof dt { font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+.proof dd { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.1; }
+
+/* docket */
+.docket { border: 1px solid var(--rule-strong); background: var(--paper-2); padding: 16px 16px 14px; }
+.docket-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 12px; }
+.docket-head h2 { font-size: 21px; }
+.docket-head p { margin: 0; font-size: 12px; color: var(--ink-3); text-align: right; }
+.control label { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.control output { font-family: var(--mono); font-weight: 600; color: var(--mark); }
+input[type="range"] { width: 100%; accent-color: var(--mark); margin: 0; }
+.ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.docket-count { font-size: 13px; color: var(--ink-2); margin: 10px 0 10px; }
+.docket-count b { color: var(--mark); }
+.deals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.deal { padding: 9px 0 8px; border-bottom: 1px solid var(--rule); }
+.deal:not(.qualify) .deal-name { color: var(--ink-2); }
+.deal:not(.qualify) .deal-price,
+.deal:not(.qualify) .deal-pct { color: var(--ink-3); }
+.deal.scam { background: rgba(181, 56, 28, 0.05); }
+.deal-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: baseline; }
+.deal-name { font-family: var(--serif); font-size: 18px; line-height: 1.1; }
+.deal-name .comps { font-family: var(--sans); font-size: 11px; color: var(--ink-3); margin-left: 6px; }
+.deal-price { font-family: var(--mono); font-size: 12px; color: var(--ink-2); grid-column: 1; }
+.deal-price .vs { color: var(--ink-3); }
+.deal-pct { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink-3); text-align: right; grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.deal.qualify .deal-pct { color: var(--mark); }
+.deal-flag { grid-column: 1 / -1; font-size: 11px; color: var(--mark); margin-top: 3px; }
+.track { position: relative; height: 6px; margin-top: 7px; background: var(--paper); border: 1px solid var(--rule); overflow: hidden; }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--rule-strong); opacity: 0.28; }
+.deal.qualify .track .fill { background: var(--mark); opacity: 0.75; }
+.track .median-rule { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--ink-3); }
+.track .cut-rule { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--mark); }
+.track .cut-rule::after { content: ""; position: absolute; top: -3px; left: -2px; border: 3px solid transparent; border-top-color: var(--mark); }
+.slip { margin-top: 12px; background: var(--paper); border: 1px solid var(--rule); padding: 10px 12px; }
+.slip-label { font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 5px; }
+.slip pre { margin: 0; padding: 0; background: none; color: var(--ink); font-size: 12px; line-height: 1.55; white-space: pre-wrap; }
+
+/* article */
+article { padding-bottom: 40px; }
+.sec { border-top: 1px solid var(--rule-strong); padding: 30px 0 8px; }
+.sec > h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 12px; }
+.sec > .lede { font-size: 16px; color: var(--ink-2); max-width: 70ch; }
+.sec h3 { font-size: 20px; margin: 22px 0 6px; }
+.body { max-width: 72ch; }
+.body p { color: var(--ink-2); }
+.body strong { color: var(--ink); font-weight: 600; }
+.callout { border-left: 3px solid var(--mark); padding: 4px 0 4px 14px; margin: 18px 0; color: var(--ink-2); font-size: 15px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.tight { margin-top: 22px; }
+
+/* stages */
+.stages { list-style: none; padding: 0; margin: 24px 0 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.stages li { padding: 12px 14px 14px 0; border-right: 1px solid var(--rule); }
+.stages li:last-child { border-right: 0; }
+.stage-n { font-family: var(--serif); font-size: 26px; line-height: 1; color: var(--mark); display: block; margin-bottom: 6px; }
+.stage-node { display: block; font-family: var(--mono); font-size: 12px; color: var(--ink); margin-bottom: 6px; overflow-wrap: anywhere; }
+.stage-copy { font-size: 13px; color: var(--ink-2); margin: 0; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 16px 0 22px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+thead th { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--ink); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+td.keep { color: var(--mark); font-weight: 600; }
+td.drop { color: var(--ink-3); }
+
+/* steps */
+.steps { list-style: none; padding: 0; margin: 20px 0 8px; counter-reset: step; }
+.steps li { position: relative; padding: 14px 0 14px 54px; border-top: 1px solid var(--rule); }
+.steps li::before { counter-increment: step; content: "0" counter(step); position: absolute; left: 0; top: 12px; font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--mark); }
+.steps h3 { margin: 0 0 4px; font-size: 19px; }
+.steps p { margin: 0 0 8px; color: var(--ink-2); font-size: 15px; }
+.steps pre { margin: 6px 0 0; }
+.steps .inline { font-size: 13px; color: var(--ink-3); }
+
+/* qa */
+.qa { display: grid; gap: 0; border-top: 1px solid var(--rule); margin-top: 16px; }
+.qa details { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+.qa summary { font-family: var(--serif); font-size: 19px; cursor: pointer; color: var(--ink); }
+.qa summary::marker { color: var(--mark); }
+.qa .a { padding: 8px 0 2px; max-width: 72ch; color: var(--ink-2); font-size: 15px; }
+.qa .a p:last-child { margin-bottom: 0; }
+
+/* final */
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); margin-top: 18px; }
+.files a { display: block; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.files a:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--rule); }
+.files a:hover .f-name { text-decoration: underline; }
+.f-name { display: block; font-family: var(--serif); font-size: 19px; color: var(--ink); }
+.f-note { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+footer { border-top: 1px solid var(--rule-strong); padding: 18px 0 30px; font-size: 13px; color: var(--ink-3); }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 900px) {
+  .lead { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+  h1 { max-width: 20ch; }
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
+  .proof div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stages li:nth-child(2) { border-right: 0; }
+  .stages li:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .files { grid-template-columns: 1fr; }
+  .files a:nth-child(even) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .mast-row { gap: 8px 14px; }
+  .crumbs { flex-basis: 100%; order: 3; font-size: 12px; }
+  .mast-date { font-size: 12px; }
+  .docket { padding: 13px 12px 12px; }
+  .docket-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .docket-head p { text-align: left; }
+  .stages { grid-template-columns: 1fr; }
+  .stages li { border-right: 0; border-bottom: 1px solid var(--rule); padding-right: 0; }
+  .stages li:nth-child(2) { border-right: 0; }
+  .stages li:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .stages li:last-child { border-bottom: 0; }
+  .proof { grid-template-columns: 1fr 1fr; }
+  .proof dd { font-size: 18px; }
+  .steps li { padding-left: 44px; }
+  .steps li::before { font-size: 24px; }
+
+  .match-table thead { display: none; }
+  .match-table, .match-table tbody { display: block; }
+  .match-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+  .match-table td { border: 0; padding: 0; }
+  .match-table td:nth-child(1) { grid-column: 1; font-weight: 600; }
+  .match-table td:nth-child(2) { grid-column: 1; font-size: 12px; color: var(--ink-3); }
+  .match-table td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
+  .match-table td:nth-child(4) { grid-column: 2; grid-row: 2; text-align: right; font-size: 12px; }
+  .deal-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .sec > h2 { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>benthepythondev</a>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/n8n-templates" target="_blank" rel="noopener" data-qa-skip>n8n templates</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Craigslist price alerts</span>
+    </nav>
+    <span class="mast-date">Tested <time datetime="2026-12-07">7 December 2026</time></span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="lead">
+      <div class="lead-copy">
+        <p class="kicker">Free n8n workflow, MIT licensed</p>
+        <h1>Catch Craigslist rentals priced 25% below the local median</h1>
+        <p class="dateline">A scheduled n8n template that calls one Apify Actor, filters on the Actor's own <code>priceVsMedianPct</code>, and sends the outliers to Telegram or Slack.</p>
+        <p class="answer">Craigslist has no public API for reading listings, and n8n's template library has <strong>no Craigslist workflow</strong>. This template fills that gap with one HTTP call to an Actor that returns a neighborhood and bedroom-group median for every listing. A Code node keeps rows at or below <strong>-25%</strong>, drops rows flagged as possible scams, and sends one alert per deal. The workflow keeps no state of its own.</p>
+        <div class="actions">
+          <a class="btn" href="n8n-templates/craigslist-undervalued-deal-alert/workflow.json" download>Get the workflow JSON</a>
+          <a class="btn ghost" href="#setup">Setup in four steps</a>
+        </div>
+        <dl class="proof">
+          <div><dt>Tested</dt><dd>7 Dec 2026</dd></div>
+          <div><dt>Sample</dt><dd>40 listings</dd></div>
+          <div><dt>Matches</dt><dd>2 at -25%</dd></div>
+          <div><dt>State to run</dt><dd>None</dd></div>
+        </dl>
+      </div>
+
+      <section class="docket" aria-labelledby="docket-h">
+        <div class="docket-head">
+          <h2 id="docket-h">Sample docket</h2>
+          <p>7 sample rows from two<br />sfbay runs, 7 Dec 2026</p>
+        </div>
+        <div class="control">
+          <label for="cutoff">Alert at or below <output id="cutoff-value" for="cutoff">-25%</output></label>
+          <input id="cutoff" type="range" min="-50" max="0" step="1" value="-25" aria-describedby="docket-count" />
+          <div class="ticks" aria-hidden="true"><span>0%</span><span>-25%</span><span>-50%</span></div>
+        </div>
+        <p class="docket-count" id="docket-count" aria-live="polite"><b>2 of 7</b> rows qualify at -25%.</p>
+        <ol class="deals" id="deals">
+          <li class="deal" data-pct="-42.2" data-scam="false" data-name="Studio" data-comps="6" data-price="1,400" data-median="2,422.50">
+            <div class="deal-top">
+              <span class="deal-name">Studio<span class="comps">6 comps</span></span>
+              <span class="deal-price">$1,400 <span class="vs">vs $2,422.50 median</span></span>
+              <span class="deal-pct">-42.2%</span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="fill" style="width:36.1%"></span><span class="median-rule" style="left:62.5%"></span><span class="cut-rule" style="left:46.9%"></span></div>
+          </li>
+          <li class="deal" data-pct="-30.0" data-scam="false" data-name="Studio" data-comps="6" data-price="1,695" data-median="2,422.50">
+            <div class="deal-top">
+              <span class="deal-name">Studio<span class="comps">6 comps</span></span>
+              <span class="deal-price">$1,695 <span class="vs">vs $2,422.50 median</span></span>
+              <span class="deal-pct">-30.0%</span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="fill" style="width:43.7%"></span><span class="median-rule" style="left:62.5%"></span><span class="cut-rule" style="left:46.9%"></span></div>
+          </li>
+          <li class="deal" data-pct="-23.3" data-scam="false" data-name="2 bedroom" data-comps="12" data-price="2,099" data-median="2,736.50">
+            <div class="deal-top">
+              <span class="deal-name">2 bedroom<span class="comps">12 comps</span></span>
+              <span class="deal-price">$2,099 <span class="vs">vs $2,736.50 median</span></span>
+              <span class="deal-pct">-23.3%</span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="fill" style="width:47.9%"></span><span class="median-rule" style="left:62.5%"></span><span class="cut-rule" style="left:46.9%"></span></div>
+          </li>
+          <li class="deal" data-pct="-17.1" data-scam="false" data-name="1 bedroom" data-comps="18" data-price="1,980" data-median="2,389.50">
+            <div class="deal-top">
+              <span class="deal-name">1 bedroom<span class="comps">18 comps</span></span>
+              <span class="deal-price">$1,980 <span class="vs">vs $2,389.50 median</span></span>
+              <span class="deal-pct">-17.1%</span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="fill" style="width:51.8%"></span><span class="median-rule" style="left:62.5%"></span><span class="cut-rule" style="left:46.9%"></span></div>
+          </li>
+          <li class="deal" data-pct="7.8" data-scam="false" data-name="1 bedroom" data-comps="18" data-price="2,575" data-median="2,389.50">
+            <div class="deal-top">
+              <span class="deal-name">1 bedroom<span class="comps">18 comps</span></span>
+              <span class="deal-price">$2,575 <span class="vs">vs $2,389.50 median</span></span>
+              <span class="deal-pct">+7.8%</span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="fill" style="width:67.4%"></span><span class="median-rule" style="left:62.5%"></span><span class="cut-rule" style="left:46.9%"></span></div>
+          </li>
+          <li class="deal" data-pct="3.3" data-scam="false" data-name="2 bedroom" data-comps="12" data-price="2,828" data-median="2,736.50">
+            <div class="deal-top">
+              <span class="deal-name">2 bedroom<span class="comps">12 comps</span></span>
+              <span class="deal-price">$2,828 <span class="vs">vs $2,736.50 median</span></span>
+              <span class="deal-pct">+3.3%</span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="fill" style="width:64.6%"></span><span class="median-rule" style="left:62.5%"></span><span class="cut-rule" style="left:46.9%"></span></div>
+          </li>
+          <li class="deal scam" data-pct="-64.1" data-scam="true" data-name="1 bedroom" data-comps="5" data-price="995" data-median="2,770">
+            <div class="deal-top">
+              <span class="deal-name">1 bedroom<span class="comps">5 comps</span></span>
+              <span class="deal-price">$995 <span class="vs">vs $2,770 median</span></span>
+              <span class="deal-pct">-64.1%</span>
+            </div>
+            <div class="track" aria-hidden="true"><span class="fill" style="width:22.5%"></span><span class="median-rule" style="left:62.5%"></span><span class="cut-rule" style="left:46.9%"></span></div>
+            <span class="deal-flag">possibleScam, dropped by the default filter</span>
+          </li>
+        </ol>
+        <div class="slip">
+          <p class="slip-label">Telegram message preview</p>
+          <pre id="alert-preview">Undervalued Craigslist rental
+$1,400 vs $2,422 median (-42.2%)
+Studio | 6 comps
+&lt;listing URL&gt;</pre>
+        </div>
+      </section>
+    </div>
+
+    <article>
+      <section class="sec" id="gap">
+        <h2>The gap this fills</h2>
+        <div class="body">
+          <p>n8n's public template search returns <strong>0 workflows</strong> for "craigslist" (checked 7 December 2026). Craigslist's own Bulkpost API only accepts paid ad submissions; it does not return listings. Anyone building a price alert from scratch ends up writing a scraper, storing every price in a sheet, and recomputing a median on every run.</p>
+          <p>This template removes the sheet. The <a href="https://apify.com/benthepythondev/craigslist-real-estate-scraper" target="_blank" rel="noopener" data-qa-skip>Craigslist Real Estate Scraper</a> already groups valid comps by <code>(neighborhood, bedrooms)</code>, falls back to <code>(city, bedrooms)</code>, and returns <code>priceVsMedianPct</code> with every row. The workflow compares one number and sends a message.</p>
+          <p class="callout">The filter is state-free because the median comes from the Actor, not from your history. The only optional state is the Actor's own monitor list, which stops it from sending the same listing twice.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="how">
+        <h2>What runs on the schedule</h2>
+        <p class="lede">Four stages, one HTTP call, one Code node. The names below match the nodes you see after importing the JSON.</p>
+        <ol class="stages">
+          <li>
+            <span class="stage-n">1</span>
+            <span class="stage-node">Every 6 hours</span>
+            <p class="stage-copy">A Schedule Trigger. Open it to change the interval, or use the manual trigger for a Test run.</p>
+          </li>
+          <li>
+            <span class="stage-n">2</span>
+            <span class="stage-node">Fetch Craigslist listings</span>
+            <p class="stage-copy">POSTs to <code>run-sync-get-dataset-items</code> with <code>onlyNew</code> and <code>trackPriceDrops</code>, and returns the rows directly. No dataset or database step.</p>
+          </li>
+          <li>
+            <span class="stage-n">3</span>
+            <span class="stage-node">Keep deals below threshold</span>
+            <p class="stage-copy">Drops null medians, rows above your threshold, and rows flagged <code>possibleScam</code>. Sorts by the deepest discount.</p>
+          </li>
+          <li>
+            <span class="stage-n">4</span>
+            <span class="stage-node">Send Telegram alert</span>
+            <p class="stage-copy">One message per deal. A disabled Slack webhook node is wired beside it for teams that use Slack.</p>
+          </li>
+        </ol>
+        <div class="body">
+          <h3>The request body</h3>
+          <p>These are the real fields. Change <code>city</code>, <code>category</code> and <code>maxListings</code> in the <strong>Alert settings</strong> node, not inside the JSON.</p>
+          <pre><code>{
+  "mode": "search",
+  "city": "sfbay",
+  "category": "apa",
+  "listingType": "all",
+  "maxListings": 100,
+  "includePhotos": false,
+  "includeContactInfo": false,
+  "includeLeadScore": true,
+  "onlyNew": true,
+  "trackPriceDrops": true,
+  "monitorId": "n8n-undervalued-sfbay"
+}</code></pre>
+          <p>The HTTP node uses a Header Auth credential, so the Apify token is never written into the workflow. The only placeholder values that ship in the JSON are the Telegram chat id and the optional Slack webhook URL.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="filter">
+        <h2>The filter on a real run</h2>
+        <p class="lede">A 40-listing <code>sfbay</code> rental run on 7 December 2026 produced 36 rows with a median. Three bedroom groups had enough comps to publish one. The sample docket also keeps one row from an earlier test to show the scam guard.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr">Median groups from the 7 December 2026 sample run</caption>
+            <thead><tr><th scope="col">Group</th><th scope="col" class="num">Comps</th><th scope="col" class="num">Median</th></tr></thead>
+            <tbody>
+              <tr><td>sfbay, studio</td><td class="num">6</td><td class="num">$2,422.50</td></tr>
+              <tr><td>sfbay, 1 bedroom</td><td class="num">18</td><td class="num">$2,389.50</td></tr>
+              <tr><td>sfbay, 2 bedroom</td><td class="num">12</td><td class="num">$2,736.50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>At the default <code>-25%</code> threshold the 40-listing run had two matches. In the earlier test, a $995 listing sat 64.1% below its median and the Actor flagged it <code>possibleScam</code>; the filter drops that row instead of sending it.</p>
+        <div class="table-wrap">
+          <table class="match-table">
+            <caption class="sr">Rows at or near the default threshold from the 7 December 2026 test runs</caption>
+            <thead><tr><th scope="col">Listing</th><th scope="col">Price vs median</th><th scope="col" class="num">vs median</th><th scope="col">Decision</th></tr></thead>
+            <tbody>
+              <tr><td>Studio, sfbay</td><td>$1,400 vs $2,422.50</td><td class="num">-42.2%</td><td class="keep">alert</td></tr>
+              <tr><td>Studio, sfbay</td><td>$1,695 vs $2,422.50</td><td class="num">-30.0%</td><td class="keep">alert</td></tr>
+              <tr><td>1 bedroom, sfbay</td><td>$995 vs $2,770</td><td class="num">-64.1%</td><td class="drop">dropped: scam</td></tr>
+              <tr><td>2 bedroom, sfbay</td><td>$2,099 vs $2,736.50</td><td class="num">-23.3%</td><td class="drop">above cutoff</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="body">
+          <p><code>priceVsMedianPct</code> is <code>null</code> when the neighborhood and bedroom group and the city fallback both have fewer than 5 valid comps. The Code node skips those rows instead of treating a missing median as a deal. Placeholder prices are excluded from the pool: under $300 for rentals, rooms, sublets and vacation rentals, and under $25,000 for sale listings.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="setup">
+        <h2>Setup in four steps</h2>
+        <p class="lede">The workflow imports cleanly in n8n 2.x. The JSON carries no credential ids, tokens or pinned data.</p>
+        <ol class="steps">
+          <li>
+            <h3>Import the JSON</h3>
+            <p>Download <a href="n8n-templates/craigslist-undervalued-deal-alert/workflow.json" download>workflow.json</a>. In n8n, open <strong>Workflows</strong>, choose <strong>Import from File</strong>, and pick the file. The overview sticky note on the canvas repeats these steps.</p>
+          </li>
+          <li>
+            <h3>Add the Apify token as a credential</h3>
+            <p>Create a token at <a href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener" data-qa-skip>console.apify.com/settings/integrations</a>. In <strong>Fetch Craigslist listings</strong>, create a <strong>Header Auth</strong> credential:</p>
+            <pre><code>Name:  Authorization
+Value: Bearer &lt;your Apify token&gt;</code></pre>
+            <p class="inline">Header Auth is an n8n credential type, so the token stays out of the exported JSON and out of the canvas.</p>
+          </li>
+          <li>
+            <h3>Connect Telegram, or Slack</h3>
+            <p>For Telegram, create a bot with <a href="https://t.me/BotFather" target="_blank" rel="noopener" data-qa-skip>@BotFather</a>, add the bot token as a Telegram credential, and put your chat id in <strong>Send Telegram alert</strong> in place of <code>YOUR_TELEGRAM_CHAT_ID</code>.</p>
+            <p>For Slack, disable <strong>Send Telegram alert</strong>, enable <strong>Send Slack webhook (optional)</strong>, and paste an incoming webhook URL in place of <code>YOUR_SLACK_WEBHOOK_URL</code>.</p>
+          </li>
+          <li>
+            <h3>Set the search and test it</h3>
+            <p>Open <strong>Alert settings</strong>. Set <code>city</code>, <code>category</code>, <code>maxListings</code>, <code>dealThresholdPct</code> and <code>monitorId</code>. Click <strong>Test workflow</strong>. Check that a message arrives with a price, a median and a link, then activate the workflow.</p>
+            <p class="inline">If the test returns no rows, widen the threshold to -10 or raise <code>maxListings</code>. A neighborhood with fewer than 5 comps returns a null median and no alert.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sec" id="settings">
+        <h2>Settings, cost and limits</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr">Alert settings fields</caption>
+            <thead><tr><th scope="col">Field</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>city</code></td><td><code>sfbay</code></td><td>Craigslist site code: <code>sfbay</code>, <code>newyork</code>, <code>losangeles</code>, <code>austin</code>, <code>chicago</code>, <code>seattle</code>.</td></tr>
+              <tr><td><code>category</code></td><td><code>apa</code></td><td><code>apa</code> apartments, <code>rea</code> for sale, <code>roo</code> rooms, <code>sub</code> sublets, <code>vac</code> vacation.</td></tr>
+              <tr><td><code>maxListings</code></td><td><code>100</code></td><td>Cap per run. The Actor charges per returned listing.</td></tr>
+              <tr><td><code>dealThresholdPct</code></td><td><code>-25</code></td><td>Keep rows at or below this percentage versus the median. <code>-15</code> is looser, <code>-40</code> is deeper.</td></tr>
+              <tr><td><code>monitorId</code></td><td><code>n8n-undervalued-sfbay</code></td><td>Separate seen lists when you run more than one search.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>What a run costs</h3>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr">Apify Actor pricing read on 7 December 2026</caption>
+            <thead><tr><th scope="col">Event</th><th scope="col" class="num">Free plan</th><th scope="col">When</th></tr></thead>
+            <tbody>
+              <tr><td>Returned listing</td><td class="num">$0.010</td><td>Each row the Actor saves. $0.009 Bronze, $0.0085 Silver, $0.007 Gold and above.</td></tr>
+              <tr><td>Actor start</td><td class="num">$0.00005</td><td>Per GB of run memory, minimum one event.</td></tr>
+              <tr><td>Quiet monitor run</td><td class="num">$0</td><td>No new listing or price drop means 0 rows, so no item fee. The start event still applies.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A first run that returns 100 listings costs about <strong>$1.00</strong>. With <code>onlyNew</code> on, later runs pay only for new or price-changed listings. Four runs a day at 100 new rows each would cost about $4 a day, which is why the template ships at every 6 hours rather than hourly.</p>
+        <h3>Limits</h3>
+        <ul>
+          <li><strong>Null medians.</strong> Fewer than 5 comps in both groups means no median, and the row is skipped.</li>
+          <li><strong>Scam guard.</strong> A listing at least 50% below its median is flagged <code>possibleScam</code> and dropped by default. Remove that line if you want to review those rows yourself.</li>
+          <li><strong>Craigslist changes.</strong> The Actor handles markup and rate limits; this workflow only consumes its output. A broken Actor run produces no alert, not a wrong one.</li>
+          <li><strong>Scheduler, not push.</strong> Alerts arrive on the interval you set. Lower it for faster alerts and expect more start events.</li>
+          <li><strong>Data use.</strong> The Actor returns public listing data. You are the controller of what you collect. Check Craigslist's terms and the Actor's data-use notice before a long-running schedule, and do not use the data for unsolicited marketing.</li>
+        </ul>
+      </section>
+
+      <section class="sec" id="questions">
+        <h2>Questions</h2>
+        <div class="qa">
+          <details>
+            <summary>Does the workflow need a database or a Google Sheet?</summary>
+            <div class="a"><p>No. The workflow itself stores nothing. The Actor's monitor mode keeps the seen post ids and rolling medians in its own key-value store for 90 days, so the same listing is not sent twice. Set <code>onlyNew</code> to <code>false</code> if you want every current match on every run, which makes each run a full snapshot.</p></div>
+          </details>
+          <details>
+            <summary>Why is <code>priceVsMedianPct</code> null on some rows?</summary>
+            <div class="a"><p>The median needs at least 5 valid comps in the same neighborhood and bedroom group, or 5 in the city and bedroom group. A quiet neighborhood or a rare bedroom count returns a null, and the filter skips it. Placeholder prices below $300 for rentals and $25,000 for sale are excluded from the pool so a $1 spam post cannot move the median.</p></div>
+          </details>
+          <details>
+            <summary>Can I use it for for-sale listings or rooms?</summary>
+            <div class="a"><p>Yes. Set <code>category</code> to <code>rea</code> for FSBO and real estate for sale, <code>roo</code> for rooms, <code>sub</code> for sublets or <code>vac</code> for vacation rentals. The threshold still reads against the same bedroom group. For sale prices, use a much larger <code>maxListings</code> so the median pool has enough comps.</p></div>
+          </details>
+          <details>
+            <summary>How do I get fewer or more alerts?</summary>
+            <div class="a"><p>Move <code>dealThresholdPct</code> toward -40 for fewer, deeper discounts, or toward -15 for more. Change the interval on <strong>Every 6 hours</strong> for frequency. Raising <code>maxListings</code> widens the sample but raises the per-run cost.</p></div>
+          </details>
+          <details>
+            <summary>Is this affiliated with Craigslist or n8n?</summary>
+            <div class="a"><p>No. It is an independent workflow that consumes an Apify Actor and runs in n8n. Craigslist has no public read API; the Actor is a separate product with its own terms and data-use notice.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="sec" id="files">
+        <h2>Get the files</h2>
+        <div class="files">
+          <a href="n8n-templates/craigslist-undervalued-deal-alert/workflow.json" download><span class="f-name">workflow.json</span><span class="f-note">Import this into n8n. MIT licensed.</span></a>
+          <a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/n8n-templates/craigslist-undervalued-deal-alert" target="_blank" rel="noopener" data-qa-skip><span class="f-name">README and source</span><span class="f-note">Setup, settings, costs and limits on GitHub.</span></a>
+          <a href="https://apify.com/benthepythondev/craigslist-real-estate-scraper" target="_blank" rel="noopener" data-qa-skip><span class="f-name">Craigslist Real Estate Scraper</span><span class="f-note">The Actor that returns priceVsMedianPct.</span></a>
+          <a href="https://n8n.io/workflows/?search=craigslist" target="_blank" rel="noopener" data-qa-skip><span class="f-name">n8n template library</span><span class="f-note">Search "craigslist": 0 workflows on 7 Dec 2026.</span></a>
+        </div>
+        <p class="callout tight">If you run more than one city, duplicate the workflow and give each copy its own <code>monitorId</code>. Two searches that share an id will share a seen list and suppress each other.</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built by <a href="https://apify.com/benthepythondev" target="_blank" rel="noopener" data-qa-skip>benthepythondev</a>. Not affiliated with Craigslist or n8n.</p>
+    <p>The 7 December 2026 sample came from a live Actor run. Prices and medians are shown to one decimal; the Actor returns the unrounded values.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var cutoff = document.getElementById('cutoff');
+  var cutoffValue = document.getElementById('cutoff-value');
+  var count = document.getElementById('docket-count');
+  var preview = document.getElementById('alert-preview');
+  var deals = Array.prototype.slice.call(document.querySelectorAll('.deal'));
+  if (!cutoff || !deals.length) return;
+
+  function money(value) {
+    return '$' + value.toLocaleString('en-US');
+  }
+
+  function firstMatch(threshold) {
+    return deals.filter(function (deal) {
+      return deal.getAttribute('data-scam') !== 'true' && Number(deal.getAttribute('data-pct')) <= threshold;
+    })[0];
+  }
+
+  function render() {
+    var threshold = Number(cutoff.value);
+    cutoffValue.textContent = threshold + '%';
+    var kept = 0;
+
+    deals.forEach(function (deal) {
+      var pct = Number(deal.getAttribute('data-pct'));
+      var scam = deal.getAttribute('data-scam') === 'true';
+      var qualify = !scam && pct <= threshold;
+      if (qualify) kept += 1;
+      deal.classList.toggle('qualify', qualify);
+      var cut = deal.querySelector('.cut-rule');
+      if (cut) cut.style.left = ((1 + threshold / 100) * 62.5) + '%';
+      var flag = deal.querySelector('.deal-flag');
+      if (flag) flag.hidden = !scam;
+    });
+
+    count.innerHTML = '<b>' + kept + ' of ' + deals.length + '</b> rows qualify at ' + threshold + '%.';
+
+    var match = firstMatch(threshold);
+    if (match) {
+      var name = match.getAttribute('data-name');
+      var comps = match.getAttribute('data-comps');
+      var price = match.getAttribute('data-price');
+      var median = match.getAttribute('data-median');
+      var pct = Number(match.getAttribute('data-pct')).toFixed(1);
+      preview.textContent = 'Undervalued Craigslist rental\n$' + price + ' vs $' + median + ' median (' + pct + '%)\n' + name + ' | ' + comps + ' comps\n<listing URL>';
+    } else {
+      preview.textContent = 'No rows qualify at ' + threshold + '%. Lower the threshold or widen the search.';
+    }
+  }
+
+  cutoff.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

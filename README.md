@@ -21,6 +21,7 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - Greenhouse job listings tutorial: `how-to-get-greenhouse-job-listings-data.html`
 - Best Buy product prices, deals and open-box tutorial: `how-to-get-best-buy-product-prices-and-deals-data.html`
 - Austin rental-monitoring case study: `austin-rental-monitoring.html`
+- n8n Craigslist price alert template: `n8n-craigslist-price-alert-template.html` and `n8n-templates/craigslist-undervalued-deal-alert/` (scheduled undervalued-rental alerts, MIT; per-batch sitemap `sitemap-n8n-templates.xml`)
 - Sanitized case-study sample: `data/austin-rental-monitor-sample-2026-08-20.json`
 - Germany and Denmark jobs boards: moved to https://listingrail.com/jobs/ (built daily by `rental-api/app/jobs/build_germany.py` and `build_denmark.py` in benthepythondev00/api-selling)
 - Listingrail Rental Yield & Weekly Price-Cut Benchmark Directory: `yield/` (built from live Listingrail ES/IT/PT/US snapshots via `scripts/fetch_yield_snapshots.py` and `scripts/build_yield_directory.py`, gated under income-engine `pseo.py`)

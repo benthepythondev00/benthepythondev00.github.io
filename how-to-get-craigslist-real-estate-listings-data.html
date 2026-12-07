@@ -188,6 +188,7 @@
   "seedOnly": true
 }</code></pre>
     <p>Run #1 stores the baseline listings and rolling neighborhood price pools in the <code>craigslist-re-monitor-state</code> Key-Value Store and emits 0 rows. Subsequent runs emit only <code>new</code> and <code>price_drop</code> rows; quiet runs with 0 changes emit 0 rows and charge $0 in item fees.</p>
+    <p>The n8n side is packaged as a free template: <a href="n8n-craigslist-price-alert-template.html">Craigslist undervalued rental alerts for n8n</a> calls this Actor on a schedule, keeps rows at or below -25% versus the median, and sends Telegram or Slack messages.</p>
 
     <h2 id="qa">Direct Q&amp;A</h2>
 
