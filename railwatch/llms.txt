@@ -1,0 +1,29 @@
+# RailWatch API
+
+> RailWatch monitors a URL, rental search, SKU, job board or ticker on a schedule, diffs the result field by field, and delivers each change to email, Slack, Discord, Telegram or a signed JSON webhook. This directory is the API reference for https://alerts.listingrail.com.
+
+Product: https://alerts.listingrail.com
+Free tier: 1 watch, checked every 6 hours, email alerts
+Paid: Starter $19/mo, Pro $49/mo, Agency $149/mo (annual is 20% off)
+
+## Files
+- [API reference (Markdown)](https://benthepythondev00.github.io/railwatch/api.md): every endpoint, field, filter and error message, with runnable curl, Python and Node examples.
+- [API reference (HTML)](https://benthepythondev00.github.io/railwatch/): the same reference as a reading page, with a request checker that previews the exact validation error before you send.
+- [OpenAPI 3.1](https://benthepythondev00.github.io/railwatch/openapi-3.1.json): machine-readable description of the three endpoints, the watch body, the delivery envelope and the change types.
+
+## Endpoints
+- `GET https://alerts.listingrail.com/v1/verticals` public, no credential. Returns the four monitor types with their tracked fields, change types and filter defaults.
+- `POST https://alerts.listingrail.com/v1/watches` creates a watch and, when the email is new, the free account. Returns `sessionToken` (the credential) and, for `channel=webhook`, a one-time `channelSecret`.
+- `POST https://alerts.listingrail.com/v1/watches/{watch_id}/toggle` pauses or re-activates a watch. Body `{"session_token": "..."}`.
+
+## Facts an agent needs
+- There is no API key and no Authorization header. The `sessionToken` returned by create is sent as `session_token` in the body of later calls.
+- Errors are `{"detail": "<message>"}`. `400` is a bad field, `402` is a plan limit (the message names the plan that unlocks it), `404` is a watch id that is not on that token.
+- Plan limits are enforced before the watch is written, so a `402` leaves nothing behind: 1 watch and 6-hour checks on Free, 5 and 60 on Starter, 25 and 15 on Pro, 150 and 5 on Agency. Slack, Discord and Telegram start at Starter; webhooks and branding removal start at Pro.
+- A webhook delivery is one POST with every change from that check. `X-RailWatch-Signature` is `sha256=<hex>`, an HMAC-SHA256 of the exact request body keyed with `channelSecret`. Verify the raw bytes before parsing JSON.
+- Reads on the same vertical and query share one upstream fetch, so `sharedSubscribers` on the create response counts the watches that share it.
+- A failed delivery does not retry. Update your endpoint rather than polling the API for missed changes.
+
+## Optional
+- [OpenAPI 3.1 spec](https://benthepythondev00.github.io/railwatch/openapi-3.1.json)
+- [Listingrail](https://listingrail.com/), the company that runs RailWatch

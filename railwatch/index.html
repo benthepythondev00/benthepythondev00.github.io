@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RailWatch HTTP API reference: watches, verticals and signed webhooks</title>
+<meta name="description" content="Create RailWatch change-monitor watches over HTTP: three endpoints, no API key, filters per watch, and HMAC-signed JSON webhook deliveries. Real response and error text, curl, Python and Node examples." />
+<link rel="canonical" href="https://benthepythondev00.github.io/railwatch/" />
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+<meta name="author" content="benthepythondev" />
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/railwatch/api.md" title="API reference as Markdown" />
+<link rel="alternate" type="application/json" href="https://benthepythondev00.github.io/railwatch/openapi-3.1.json" title="OpenAPI 3.1 description" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="RailWatch HTTP API reference" />
+<meta property="og:description" content="Three endpoints, no API key: list the four monitor verticals, create a watch with filters and a delivery channel, and verify signed webhook deliveries." />
+<meta property="og:url" content="https://benthepythondev00.github.io/railwatch/" />
+<meta property="og:site_name" content="benthepythondev data pages" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="RailWatch HTTP API reference" />
+<meta name="twitter:description" content="Three endpoints, no API key, signed webhooks. Real responses, curl, Python and Node examples." />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<script>(function(){try{var p=new URLSearchParams(window.location.search);var ks=['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];var st=JSON.parse(localStorage.getItem('railwatch_api_attrib')||'{}');var ch=false;ks.forEach(function(k){var v=p.get(k);if(v){st[k]=v;ch=true;}});if(ch){st.captured_at=new Date().toISOString();localStorage.setItem('railwatch_api_attrib',JSON.stringify(st));}window.__RW_ATTRIB__=st;if(Object.keys(st).length){document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href*="alerts.listingrail.com"],a[href*="listingrail.com"]').forEach(function(a){try{var u=new URL(a.href,window.location.origin);Object.keys(st).forEach(function(k){if(k!=='captured_at'&&k.indexOf('utm_')===0&&!u.searchParams.has(k))u.searchParams.set(k,st[k]);});if(st.gclid&&!u.searchParams.has('gclid'))u.searchParams.set('gclid',st.gclid);a.href=u.toString();}catch(e){}});});}}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "RailWatch HTTP API reference: watches, verticals and signed webhooks",
+  "description": "Reference for the RailWatch HTTP API: GET /v1/verticals, POST /v1/watches, POST /v1/watches/{id}/toggle, watch filters, the webhook delivery envelope and its HMAC-SHA256 signature.",
+  "url": "https://benthepythondev00.github.io/railwatch/",
+  "mainEntityOfPage": "https://benthepythondev00.github.io/railwatch/",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "en",
+  "proficiencyLevel": "Expert",
+  "dependencies": "HTTP client; JSON; HMAC-SHA256 for webhook verification",
+  "author": { "@type": "Organization", "name": "benthepythondev", "url": "https://benthepythondev00.github.io/" },
+  "publisher": { "@type": "Organization", "name": "Listingrail", "url": "https://listingrail.com/" },
+  "about": { "@type": "WebAPI", "name": "RailWatch API", "documentation": "https://benthepythondev00.github.io/railwatch/", "provider": { "@type": "Organization", "name": "Listingrail", "url": "https://listingrail.com/" } }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the RailWatch API need an API key?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. GET /v1/verticals is public, and POST /v1/watches returns a sessionToken for the account it creates. Later calls send that token as session_token in the body." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does creating a watch return HTTP 402?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The plan limit was reached before the watch was written: active watches, channel, check interval or branding. The detail message names the plan that unlocks the request, and nothing is created." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a RailWatch webhook verified?",
+      "acceptedAnswer": { "@type": "Answer", "text": "X-RailWatch-Signature carries sha256=<hex>, an HMAC-SHA256 of the exact request body keyed with the watch's channelSecret. Compute it over the raw bytes before parsing the JSON, and compare in constant time." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when a webhook delivery fails?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The delivery is recorded as failed with its error and is not retried. The next check sends its own body, so an endpoint that is down for one check misses that check." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "benthepythondev data pages", "item": "https://benthepythondev00.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "RailWatch API reference", "item": "https://benthepythondev00.github.io/railwatch/" }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ground:#090a0d; --surface:#101218; --raise:#141720; --code:#0c0e13; --codebar:#131720;
+    --ink:#f2f4f8; --ink2:#a4adbd; --ink3:#858f9f;
+    --accent:#4f83ff; --accent-ink:#9bbaff;
+    --add:#2dd4bf; --del:#fb7185;
+    --sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --gap:clamp(18px,2.4vw,28px);
+    --pad:clamp(20px,4vw,48px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  code,kbd,samp{font-family:var(--mono);font-size:.86em}
+  p code,li code,td code{background:var(--raise);padding:.1em .35em;border-radius:4px;color:var(--ink)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--ground);padding:10px 16px;z-index:9;font-weight:600}
+  .skip:focus{left:12px;top:12px}
+
+  header.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad);position:sticky;top:0;z-index:8;background:var(--ground)}
+  .brand{font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--ink3);font-weight:500}
+  .bar nav{display:flex;align-items:center;gap:clamp(12px,2vw,24px);font-size:15px}
+  .bar nav a{color:var(--ink2);text-decoration:none;padding:10px 2px}
+  .bar nav a:hover{color:var(--ink);text-decoration:underline}
+  .bar .cta{background:var(--accent);color:#fff;font-weight:600;padding:11px 18px;border-radius:8px;text-decoration:none;white-space:nowrap}
+  .bar .cta:hover{background:#3b71f7;color:#fff}
+  @media (max-width:620px){ .bar nav a:not(.cta){display:none} }
+  @media (max-width:620px){
+    body{font-size:16.5px}
+    h2{margin-top:44px}
+    p{margin-bottom:14px}
+    .code pre{font-size:12.3px;line-height:1.55;padding:12px 13px 14px}
+    table{font-size:13.5px}
+    th,td{padding:9px 10px}
+    details.faq summary{padding:13px 15px}
+    details.faq .body{padding:0 15px 14px}
+  }
+
+  [id]{scroll-margin-top:88px}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--pad) 96px}
+  @media (min-width:1040px){
+    .wrap{grid-template-columns:212px minmax(0,1fr);column-gap:clamp(28px,4vw,64px)}
+  }
+
+  .rail{padding:8px 0 32px;min-width:0}
+  @media (min-width:1040px){
+    .rail{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;padding:32px 0 48px}
+  }
+  .rail p{font-size:12px;letter-spacing:.02em;color:var(--ink3);margin:0 0 6px;font-weight:600}
+  .rail > ul + p{margin-top:12px}
+  @media (max-width:1039px){ .rail{padding:2px 0 8px} .rail > p, .rail > ul + p{display:none} .rail li a{padding:7px 9px;font-size:14px} }
+  .rail ul{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:2px}
+  .rail li a{white-space:nowrap;padding:8px 10px}
+  @media (min-width:1040px){ .rail ul{display:block;margin-bottom:20px} }
+  .rail li a{display:block;padding:7px 10px;border-radius:6px;color:var(--ink2);text-decoration:none;font-size:14.5px;line-height:1.35}
+  .rail li a:hover{background:var(--surface);color:var(--ink)}
+  .rail li a.on{background:var(--raise);color:var(--ink)}
+
+  main{min-width:0;padding-top:8px}
+  h1{font-size:clamp(2.15rem,4.4vw,3.6rem);line-height:1.03;letter-spacing:-.035em;margin:0 0 18px;font-weight:600;max-width:15ch}
+  .lede{font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55;color:var(--ink2);max-width:56ch;margin:0 0 28px}
+  h2{font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.15;letter-spacing:-.025em;margin:clamp(48px,5.5vw,68px) 0 14px;font-weight:600}
+  h3{font-size:1.075rem;line-height:1.3;margin:34px 0 10px;font-weight:600;letter-spacing:-.01em}
+  h2 + p, h3 + p{margin-top:0}
+  p{margin:0 0 16px;max-width:66ch}
+  ul.plain,ol.plain{margin:0 0 18px;padding-left:22px;max-width:66ch}
+  ul.plain li,ol.plain li{margin:0 0 8px}
+
+  .facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 8px;padding:0;list-style:none;font-size:14.5px;color:var(--ink3)}
+  .facts li{display:flex;flex-direction:column;gap:1px}
+  .facts b{color:var(--ink);font-weight:600;font-size:15px}
+  .facts span{color:var(--ink3)}
+
+  .split{display:grid;grid-template-columns:1fr;gap:20px 34px;align-items:start;margin:0 0 8px}
+  @media (min-width:760px){ .split{grid-template-columns:minmax(220px,5fr) minmax(0,7fr)} }
+  .split > .code{margin-top:0}
+
+  .code{background:var(--code);border-radius:10px;margin:0 0 22px;overflow:hidden}
+  .code .head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px 9px 14px;background:var(--codebar)}
+  .code .head span{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .code .head b{color:var(--accent-ink);font-weight:500}
+  .code button{appearance:none;background:transparent;color:var(--ink3);border:0;font:500 12.5px/1 var(--sans);padding:8px 6px;min-height:36px;cursor:pointer;border-radius:5px}
+  .code button:hover{color:var(--ink);background:var(--raise)}
+  .code pre{margin:0;padding:13px 15px 14px;overflow-x:auto;font-family:var(--mono);font-size:12.9px;line-height:1.52;color:#dfe5f1;tab-size:2}
+  .code pre::-webkit-scrollbar{height:8px}
+  .code pre::-webkit-scrollbar-thumb{background:#2a3142;border-radius:8px}
+  .add{color:var(--add)} .del{color:var(--del)} .dim{color:#7a8598}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 22px}
+  caption{text-align:left;color:var(--ink3);font-size:13.5px;padding-bottom:8px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #1c2130}
+  th{color:var(--ink2);font-weight:600;font-size:13px;white-space:nowrap}
+  td{color:var(--ink)}
+  td code,th code{white-space:nowrap}
+  .scroll{overflow-x:auto;margin:0 0 22px}
+  .scroll table{margin:0;min-width:520px}
+  .scroll::-webkit-scrollbar{height:8px}
+  .scroll::-webkit-scrollbar-thumb{background:#2a3142;border-radius:8px}
+
+  .note{background:var(--surface);border-radius:10px;padding:16px 18px;margin:0 0 22px;max-width:66ch}
+  .note p:last-child{margin-bottom:0}
+  .note strong{color:var(--ink)}
+
+  .tool{background:var(--surface);border-radius:12px;padding:clamp(16px,2.4vw,24px);margin:6px 0 26px}
+  .tool h3{margin:0 0 4px;font-size:1rem}
+  .tool .sub{color:var(--ink2);font-size:14px;margin:0 0 16px;max-width:52ch}
+  .fields{display:grid;grid-template-columns:1fr;gap:12px 14px}
+  @media (min-width:620px){ .fields{grid-template-columns:1fr 1fr} }
+  .f{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .f.wide{grid-column:1/-1}
+  .f label{font-size:12.5px;color:var(--ink2);font-weight:600}
+  .f label i{font-style:normal;color:var(--ink3);font-weight:400}
+  .f input,.f select{font:inherit;font-size:15px;background:var(--code);color:var(--ink);border:1px solid #232a3a;border-radius:7px;padding:10px 11px;min-height:44px;width:100%}
+  .f input:focus,.f select:focus{border-color:var(--accent);outline:2px solid rgba(79,131,255,.28);outline-offset:1px}
+  .verdict{margin:16px 0 0;padding:13px 15px;border-radius:8px;font-size:14.5px;background:var(--raise);color:var(--ink)}
+  .verdict.ok{background:#0e2a26;color:#b6f4ea}
+  .verdict.bad{background:#2c1219;color:#ffc9d3}
+  .verdict code{background:rgba(255,255,255,.07);color:inherit}
+  .tool .code{margin:14px 0 0}
+  .tool .code pre{font-size:12.6px}
+
+  details.faq{background:var(--surface);border-radius:10px;margin:0 0 10px}
+  details.faq summary{cursor:pointer;padding:15px 18px;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"open";font-size:12.5px;color:var(--ink3);font-weight:500}
+  details.faq[open] summary::after{content:"close"}
+  details.faq .body{padding:0 18px 16px;color:var(--ink2)}
+  details.faq .body p{margin:0 0 10px;max-width:62ch}
+  details.faq .body p:last-child{margin:0}
+
+  footer{max-width:74ch;margin:clamp(64px,8vw,96px) 0 0;padding-top:28px;border-top:1px solid #1c2130;color:var(--ink2);font-size:14.5px}
+  footer p{margin:0 0 8px}
+  footer a{color:var(--ink)}
+  .sig{color:var(--ink3);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-qa-skip>Skip to the reference</a>
+
+<header class="bar">
+  <a class="brand" href="https://alerts.listingrail.com" data-qa-skip>RailWatch <span>API</span></a>
+  <nav aria-label="Elsewhere">
+    <a href="api.md">Markdown</a>
+    <a href="openapi-3.1.json">OpenAPI</a>
+    <a class="cta" href="https://alerts.listingrail.com/app" data-qa-skip>Start free</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <nav class="rail" aria-label="On this page">
+    <p>Reference</p>
+    <ul>
+      <li><a href="#start">Create a watch</a></li>
+      <li><a href="#auth">Authentication and plans</a></li>
+      <li><a href="#verticals">Verticals</a></li>
+      <li><a href="#create">POST /v1/watches</a></li>
+      <li><a href="#checker">Request checker</a></li>
+      <li><a href="#filters">Filters</a></li>
+      <li><a href="#toggle">Pause a watch</a></li>
+      <li><a href="#webhooks">Webhooks</a></li>
+      <li><a href="#changes">Change types</a></li>
+      <li><a href="#cost">Cost and rate</a></li>
+      <li><a href="#errors">Errors</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <p>Files</p>
+    <ul>
+      <li><a href="api.md">api.md</a></li>
+      <li><a href="openapi-3.1.json">openapi-3.1.json</a></li>
+      <li><a href="llms.txt">llms.txt</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <h1>RailWatch HTTP API</h1>
+    <p class="lede">RailWatch checks a page, rental search, SKU, job board or ticker on a schedule, compares the result field by field, and posts what changed to you. Three endpoints create and pause the watches; webhooks carry the changes.</p>
+
+    <ul class="facts">
+      <li><b>No API key</b><span>create returns the token</span></li>
+      <li><b>3 endpoints</b><span>list, create, pause</span></li>
+      <li><b>4 live monitors</b><span>rentals, open-box, hiring, tickers</span></li>
+    </ul>
+
+    <div class="code" data-lang="First call, no credential">
+      <div class="head"><span><b>GET</b> /v1/verticals</span><button type="button" data-copy>Copy</button></div>
+      <pre><code>curl -s https://alerts.listingrail.com/v1/verticals
+
+<span class="dim"># 200, one object per monitor type</span>
+{
+  "verticals": [
+    {
+      "slug": "real-estate-rent-drops",
+      "short_name": "Real Estate Rent &amp; Price Drops",
+      "source_actor": "zumper-rental-scraper",
+      "event_labels": {
+        "new_listing": "New Listing",
+        "price_drop": "Rent Drop",
+        "price_increase": "Rent Increase",
+        "details_changed": "Availability / Terms Updated"
+      },
+      "default_filters": { "min_drop_pct": 5, "max_price": 3200, "event_types": ["new_listing", "price_drop"] }
+    },
+    <span class="dim">…three more: best-buy-open-box-drops, tech-hiring-stack-alerts, yahoo-finance-alerts</span>
+  ]
+}</code></pre>
+    </div>
+
+    <h2 id="start">Create a watch</h2>
+    <p>Send an email and a query. If no account exists for that email, the call creates a free one and returns its <code>sessionToken</code>; if one exists, the watch is added to it.</p>
+    <div class="code" data-lang="Create, then pause">
+      <div class="head"><span><b>POST</b> /v1/watches</span><button type="button" data-copy>Copy</button></div>
+      <pre><code>curl -s -X POST https://alerts.listingrail.com/v1/watches \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "email": "you@example.com",
+    "vertical_slug": "real-estate-rent-drops",
+    "query": "austin-tx 2br under 2000",
+    "channel": "email",
+    "filters": { "event_types": ["new_listing","price_drop"], "min_drop_pct": 8, "max_price": 2000 }
+  }'
+
+<span class="dim"># 201</span>
+{
+  "ok": true,
+  "watchId": "wat_2f1c9b4e7a",
+  "sharedQueryId": "sq_9d3c71",
+  "sharedSubscribers": 1,
+  "plan": "free",
+  "dashboardUrl": "https://alerts.listingrail.com/app?token=tok_8a1d",
+  "sessionToken": "tok_8a1d"
+}</code></pre>
+    </div>
+
+    <div class="split">
+      <div>
+        <p>A webhook watch needs a target and a signing secret. The secret is 16 to 256 printable characters with no spaces, and it comes back once as <code>channelSecret</code>, or is generated for you when omitted.</p>
+    </div>
+      <div class="code" data-lang="Node">
+        <div class="head"><span><b>POST</b> best-buy-open-box-drops</span><button type="button" data-copy>Copy</button></div>
+        <pre><code>const res = await fetch("https://alerts.listingrail.com/v1/watches", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    email: "you@example.com",
+    vertical_slug: "best-buy-open-box-drops",
+    query: "https://www.bestbuy.com/site/searchpage.jsp?st=open+box+laptop",
+    channel: "webhook",
+    channel_target: "https://hooks.example.com/railwatch",
+    channel_secret: "a-32-character-secret-from-your-app",
+    interval_minutes: 15,
+    filters: { event_types: ["open_box_arrival","price_drop"], min_drop_pct: 10 }
+  }),
+});
+if (!res.ok) throw new Error((await res.json()).detail);
+const { watchId, sessionToken, channelSecret } = await res.json();</code></pre>
+      </div>
+    </div>
+
+    <h2 id="auth">Authentication and plans</h2>
+    <p>There is no key and no header. <code>GET /v1/verticals</code> is public. <code>POST /v1/watches</code> is how an account comes into being: it returns <code>sessionToken</code>, and later calls send that token as <code>session_token</code> in the body. To add a second watch to an account, send <code>email</code> and <code>session_token</code> together.</p>
+    <p>The token sits in the dashboard URL, so treat it like a password: anyone holding it can change that account's watches.</p>
+    <div class="scroll">
+      <table>
+        <caption>Plan limits, enforced on create and on re-activate</caption>
+        <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Active watches</th><th scope="col">Fastest check</th><th scope="col">Channels</th></tr></thead>
+        <tbody>
+          <tr><td>Free Trial</td><td>$0</td><td>1</td><td>360 min</td><td>Email</td></tr>
+          <tr><td>Starter</td><td>$19/mo, $182/yr</td><td>5</td><td>60 min</td><td>Email, Slack, Discord, Telegram</td></tr>
+          <tr><td>Pro</td><td>$49/mo, $470/yr</td><td>25</td><td>15 min</td><td>All, plus signed webhooks and no footer branding</td></tr>
+          <tr><td>Agency</td><td>$149/mo, $1,430/yr</td><td>150</td><td>5 min</td><td>All, white-label</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><p><strong>A plan limit is HTTP 402, not 403.</strong> The message names the plan that unlocks it, so an integration can show it unchanged. The check runs before the watch row is written, so a 402 leaves nothing behind.</p></div>
+
+    <h2 id="verticals">Verticals</h2>
+    <p>Each vertical decides which fields are compared, which change types it can emit, and what a query looks like. The live list, read from the API on 7 December 2026:</p>
+    <div class="scroll">
+      <table>
+        <caption>GET /v1/verticals</caption>
+        <thead><tr><th scope="col">Slug</th><th scope="col">Monitor</th><th scope="col">Reads</th><th scope="col">Change types</th></tr></thead>
+        <tbody>
+          <tr><td><code>real-estate-rent-drops</code></td><td>Real Estate Rent &amp; Price Drops</td><td>Zumper, Redfin, PadMapper, Craigslist</td><td><code>new_listing</code> <code>price_drop</code> <code>price_increase</code> <code>details_changed</code></td></tr>
+          <tr><td><code>best-buy-open-box-drops</code></td><td>Best Buy Open-Box &amp; Price Drops</td><td>Best Buy</td><td><code>new_listing</code> <code>open_box_arrival</code> <code>price_drop</code> <code>price_increase</code> <code>restock</code> <code>details_changed</code></td></tr>
+          <tr><td><code>tech-hiring-stack-alerts</code></td><td>Tech Hiring &amp; Tech-Stack Alerts</td><td>Greenhouse, company sites</td><td><code>new_listing</code> <code>new_job</code> <code>tech_added</code> <code>tech_removed</code> <code>details_changed</code></td></tr>
+          <tr><td><code>yahoo-finance-alerts</code></td><td>Yahoo Finance Stock Signals &amp; News</td><td>Yahoo Finance</td><td><code>new_listing</code> <code>price_drop</code> <code>price_increase</code> <code>analyst_update</code> <code>news_alert</code> <code>sentiment_shift</code> <code>valuation_change</code> <code>volume_spike</code> <code>details_changed</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Every vertical object also carries <code>identity_fields</code> (what makes two checks the same record), <code>tracked_fields</code> (every field compared), <code>query_placeholder</code> and <code>query_help</code> (what to put in <code>query</code>), <code>sample_query</code>, and <code>use_cases</code>.</p>
+
+    <h2 id="create">POST /v1/watches</h2>
+    <p>The body accepts these fields. Only <code>vertical_slug</code> and <code>query</code> are always required; <code>email</code> is required when <code>session_token</code> does not match an account.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>vertical_slug</code></td><td>string</td><td>A <code>slug</code> from the verticals list.</td></tr>
+          <tr><td><code>query</code></td><td>string</td><td>A search URL, city with filters, SKU, domain or ticker, depending on the vertical.</td></tr>
+          <tr><td><code>email</code></td><td>string</td><td>Lowercased. Creates a free account when none exists.</td></tr>
+          <tr><td><code>session_token</code></td><td>string</td><td>Add the watch to an existing account.</td></tr>
+          <tr><td><code>channel</code></td><td>string</td><td><code>email</code> (default), <code>slack</code>, <code>discord</code>, <code>telegram</code>, <code>webhook</code>. Plan-gated.</td></tr>
+          <tr><td><code>channel_target</code></td><td>string</td><td>Address, Slack or Discord URL, <code>bot_token:chat_id</code>, or your HTTPS endpoint. Defaults to the account email for <code>email</code>.</td></tr>
+          <tr><td><code>channel_secret</code></td><td>string</td><td>Webhook signing secret, 16 to 256 characters, no spaces. Ignored for other channels.</td></tr>
+          <tr><td><code>interval_minutes</code></td><td>integer</td><td>Default 360. Clamped up to the plan minimum.</td></tr>
+          <tr><td><code>name</code></td><td>string</td><td>Defaults to the vertical name and the first 55 characters of the query.</td></tr>
+          <tr><td><code>filters</code></td><td>object</td><td>See <a href="#filters">filters</a>.</td></tr>
+          <tr><td><code>remove_branding</code></td><td>boolean</td><td>Pro and Agency only.</td></tr>
+          <tr><td><code>ref_code</code></td><td>string</td><td><code>^[a-z0-9][a-z0-9-]{2,31}$</code>. An invalid code is dropped, not rejected.</td></tr>
+          <tr><td><code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>landing_path</code></td><td>string</td><td>Stored with the account for attribution.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Validation order</h3>
+    <p>The first failure wins, which is why an empty body reports the vertical rather than the email.</p>
+    <ol class="plain">
+      <li><code>channel_secret</code> shape, webhook only: <code>400 channel_secret must be 16 to 256 characters with no spaces.</code></li>
+      <li><code>interval_minutes</code> is a positive integer: <code>400 interval_minutes must be a positive integer.</code></li>
+      <li>The vertical exists: <code>400 Unknown vertical '&lt;value&gt;'</code></li>
+      <li>The query is not empty: <code>400 Please enter a target URL, city, SKU, or domain to monitor.</code></li>
+      <li>The account resolves: <code>400 Please enter a valid email address.</code></li>
+      <li>The target is present: <code>400 Please provide a destination target for channel '&lt;channel&gt;'.</code></li>
+      <li>The plan allows it: <code>402</code> with the reason.</li>
+    </ol>
+
+    <h3>Response 201</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>watchId</code></td><td>Use it in the toggle path.</td></tr>
+          <tr><td><code>sharedQueryId</code></td><td>The upstream fetch this watch shares with other subscribers.</td></tr>
+          <tr><td><code>sharedSubscribers</code></td><td>How many watches share that fetch now, this one included.</td></tr>
+          <tr><td><code>plan</code></td><td>The account plan.</td></tr>
+          <tr><td><code>dashboardPath</code>, <code>dashboardUrl</code></td><td>Where the owner manages the watch. The URL carries the token.</td></tr>
+          <tr><td><code>sessionToken</code></td><td>The credential for this account.</td></tr>
+          <tr><td><code>channelSecret</code></td><td>Webhook only, and only on this response.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="checker">Request checker</h2>
+    <div class="tool">
+      <h3>See the answer before you send it</h3>
+      <p class="sub">Enter a create body. The checker applies the same rules, in the same order, that <code>POST /v1/watches</code> applies, assuming a new free account, and writes the curl you would send.</p>
+      <form class="fields" id="checker-form">
+        <div class="f">
+          <label for="c-vertical">vertical_slug</label>
+          <input id="c-vertical" name="vertical" value="real-estate-rent-drops" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="f">
+          <label for="c-query">query <i>(required)</i></label>
+          <input id="c-query" name="query" value="austin-tx 2br under 2000" spellcheck="false" />
+        </div>
+        <div class="f">
+          <label for="c-email">email</label>
+          <input id="c-email" name="email" value="you@example.com" type="email" autocomplete="email" />
+        </div>
+        <div class="f">
+          <label for="c-channel">channel</label>
+          <select id="c-channel" name="channel">
+            <option value="email">email</option>
+            <option value="slack">slack</option>
+            <option value="discord">discord</option>
+            <option value="telegram">telegram</option>
+            <option value="webhook">webhook</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="c-interval">interval_minutes <i>(free minimum 360)</i></label>
+          <input id="c-interval" name="interval" value="360" inputmode="numeric" />
+        </div>
+        <div class="f">
+          <label for="c-secret">channel_secret <i>(webhook only)</i></label>
+          <input id="c-secret" name="secret" value="" placeholder="16 to 256 characters" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="f">
+          <label for="c-target">channel_target <i>(non-email channels)</i></label>
+          <input id="c-target" name="target" value="" placeholder="https://hooks.example.com/railwatch" spellcheck="false" autocomplete="off" />
+        </div>
+        <div class="f">
+          <label for="c-mindrop">filters.min_drop_pct</label>
+          <input id="c-mindrop" name="mindrop" value="8" inputmode="decimal" />
+        </div>
+      </form>
+      <noscript><p class="sub">The checker needs JavaScript. The rules it applies are listed under <a href="#create">validation order</a>.</p></noscript>
+      <p class="verdict" id="verdict" role="status" aria-live="polite">A watch on <code>real-estate-rent-drops</code> with 8% minimum drops passes every check.</p>
+      <div class="code" data-lang="The request this body produces">
+        <div class="head"><span><b>POST</b> /v1/watches</span><button type="button" data-copy>Copy</button></div>
+        <pre><code id="curl-out">curl -s -X POST https://alerts.listingrail.com/v1/watches \
+  -H 'Content-Type: application/json' \
+  -d '{}'</code></pre>
+      </div>
+    </div>
+
+    <h2 id="filters">Filters</h2>
+    <p>Filters run per subscriber on every change found for the shared query. Every key is independent; an absent key does not filter.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>event_types</code></td><td>array</td><td>Keep only these change types. Absent or empty means every type the vertical emits.</td></tr>
+          <tr><td><code>min_drop_pct</code></td><td>number</td><td><code>price_drop</code> only: keep when the drop is at least this percent. A drop with no measurable delta is dropped.</td></tr>
+          <tr><td><code>max_price</code></td><td>number</td><td>Keep when <code>current_price</code> is at or below this. A change with no price is kept.</td></tr>
+          <tr><td><code>only_open_box</code></td><td>boolean</td><td>Drop changes with no open-box condition.</td></tr>
+          <tr><td><code>keywords</code></td><td>string or array</td><td>Keep when any keyword appears in the title, the summary, or the added or removed tech list. Case-insensitive.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split">
+      <div>
+        <p>A narrow filter set costs nothing extra: the fetch happens once for the query, and a change that fails your filters costs only the parse. That is why a shared query is cheap to watch from several accounts.</p>
+      </div>
+      <div class="code" data-lang="Filters that keep rent drops only">
+        <div class="head"><span><b>POST</b> /v1/watches, filters only</span><button type="button" data-copy>Copy</button></div>
+        <pre><code>"filters": {
+  "event_types": ["price_drop"],
+  "min_drop_pct": 10,
+  "max_price": 1800,
+  "keywords": ["2br", "2 bed"]
+}</code></pre>
+      </div>
+    </div>
+
+    <h2 id="toggle">Pause a watch</h2>
+    <p>The toggle flips <code>active</code> and re-checks the plan on re-activate, so a watch on a downgraded plan returns 402 instead of resuming. A watch that is not on the token answers 404, the same as a watch that does not exist.</p>
+    <div class="code" data-lang="Pause">
+      <div class="head"><span><b>POST</b> /v1/watches/&lt;watch_id&gt;/toggle</span><button type="button" data-copy>Copy</button></div>
+      <pre><code>curl -s -X POST https://alerts.listingrail.com/v1/watches/wat_2f1c9b4e7a/toggle \
+  -H 'Content-Type: application/json' \
+  -d '{"session_token":"tok_8a1d"}'
+
+<span class="dim"># 200</span>
+{ "ok": true, "watchId": "wat_2f1c9b4e7a", "active": false }</code></pre>
+    </div>
+
+    <h2 id="webhooks">Webhooks</h2>
+    <p>A webhook watch sends one POST per check that found changes, to your <code>channel_target</code>, with every change from that check in the body.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Header</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><td><code>Content-Type</code></td><td><code>application/json</code></td></tr>
+          <tr><td><code>X-RailWatch-Delivery-Id</code></td><td><code>dlv_...</code>, the delivery row</td></tr>
+          <tr><td><code>X-RailWatch-Signature</code></td><td><code>sha256=&lt;hex&gt;</code>, HMAC-SHA256 of the exact request body keyed with <code>channelSecret</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code" data-lang="Delivery body">
+      <div class="head"><span><b>POST</b> your channel_target</span><button type="button" data-copy>Copy</button></div>
+      <pre><code>{
+  "delivery_id": "dlv_5b2e91",
+  "watch_id": "wat_2f1c9b4e7a",
+  "watch_name": "Best Buy Open-Box, laptop",
+  "vertical": "best-buy-open-box-drops",
+  "event_count": 1,
+  "events": [
+    {
+      "id": "evt_71c4",
+      "identity": "sku:6501234",
+      "change_type": "price_drop",
+      "title": "HP Envy x360 14 (Open-Box Excellent)",
+      "summary": "Price drop of $120.00 (18.2%) to $539.99",
+      "url": "https://www.bestbuy.com/site/hp-envy-x360-14/6501234.p",
+      "previous_price": 659.99,
+      "current_price": 539.99,
+      "delta_amount": -120.0,
+      "delta_pct": -18.2,
+      "added": [],
+      "removed": [],
+      "detected_at": "2026-12-07T15:10:04Z"
+    }
+  ]
+}</code></pre>
+    </div>
+    <p>Any 2xx marks the delivery sent. A non-2xx or a timeout marks it failed and records the error; there is no automatic retry, so an endpoint that is down for one check misses that check.</p>
+    <div class="split">
+      <div>
+        <h3>Verify in Python</h3>
+        <p>Hash the bytes that arrived, before any JSON parser touches them, and compare with <code>hmac.compare_digest</code>.</p>
+      </div>
+      <div class="code" data-lang="Python">
+        <div class="head"><span>signature.py</span><button type="button" data-copy>Copy</button></div>
+        <pre><code>import hashlib, hmac
+
+def valid(secret, raw_body, header):
+    expected = "sha256=" + hmac.new(
+        secret.encode(), raw_body, hashlib.sha256
+    ).hexdigest()
+    return hmac.compare_digest(expected, header or "")
+
+@app.post("/railwatch")
+def receive():
+    raw = request.get_data()                 <span class="dim"># raw bytes</span>
+    if not valid(SECRET, raw, request.headers.get("X-RailWatch-Signature","")):
+        return "", 401
+    envelope = json.loads(raw)
+    return "", 204</code></pre>
+      </div>
+    </div>
+    <div class="split">
+      <div>
+        <h3>Verify in Node</h3>
+        <p>Keep the body as a Buffer for this route and compare with <code>timingSafeEqual</code>.</p>
+      </div>
+      <div class="code" data-lang="Node">
+        <div class="head"><span>railwatch.js</span><button type="button" data-copy>Copy</button></div>
+        <pre><code>import crypto from "node:crypto";
+
+function valid(secret, rawBody, header) {
+  const expected = "sha256=" + crypto
+    .createHmac("sha256", secret).update(rawBody).digest("hex");
+  const a = Buffer.from(expected), b = Buffer.from(header || "");
+  return a.length === b.length &amp;&amp; crypto.timingSafeEqual(a, b);
+}
+
+app.post("/railwatch",
+  express.raw({ type: "application/json" }),
+  (req, res) =&gt; {
+    if (!valid(SECRET, req.body, req.get("X-RailWatch-Signature"))) {
+      return res.sendStatus(401);
+    }
+    const envelope = JSON.parse(req.body.toString("utf8"));
+    res.sendStatus(204);
+  });</code></pre>
+      </div>
+    </div>
+    <div class="note"><p><strong>Two mistakes account for most failed verifications:</strong> parsing the JSON first (the hash must cover the bytes that arrived), and comparing with <code>==</code> instead of a constant-time compare.</p></div>
+
+    <h2 id="changes">Change types</h2>
+    <p>Fourteen types exist across the four verticals. Which ones a vertical emits is in its <code>event_labels</code>.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Type</th><th scope="col">Meaning</th><th scope="col">Fields it sets</th></tr></thead>
+        <tbody>
+          <tr><td><code>new_listing</code></td><td>A record that was not in the previous check</td><td><code>title</code> <code>current_price</code> <code>url</code></td></tr>
+          <tr><td><code>price_drop</code></td><td>Price fell, by any amount</td><td><code>previous_price</code> <code>current_price</code> <code>delta_amount</code> <code>delta_pct</code></td></tr>
+          <tr><td><code>price_increase</code></td><td>Price rose</td><td>same, positive delta</td></tr>
+          <tr><td><code>details_changed</code></td><td>A tracked field other than price changed</td><td><code>added</code> <code>removed</code></td></tr>
+          <tr><td><code>open_box_arrival</code></td><td>A Best Buy open-box unit appeared</td><td><code>title</code> <code>current_price</code> <code>url</code></td></tr>
+          <tr><td><code>restock</code></td><td>An unavailable item became available</td><td><code>title</code> <code>url</code></td></tr>
+          <tr><td><code>new_job</code></td><td>A new posting on a watched board</td><td><code>title</code> <code>url</code></td></tr>
+          <tr><td><code>tech_added</code></td><td>A new entry in a site's tech stack</td><td><code>added</code></td></tr>
+          <tr><td><code>tech_removed</code></td><td>A tech stack entry disappeared</td><td><code>removed</code></td></tr>
+          <tr><td><code>analyst_update</code></td><td>An analyst rating or price target moved</td><td><code>summary</code></td></tr>
+          <tr><td><code>news_alert</code></td><td>A new item in the ticker's news feed</td><td><code>title</code> <code>url</code></td></tr>
+          <tr><td><code>sentiment_shift</code></td><td>Sentiment crossed the change threshold</td><td><code>previous_price</code> <code>current_price</code> as scores</td></tr>
+          <tr><td><code>valuation_change</code></td><td>A valuation measure such as P/E moved</td><td><code>previous_price</code> <code>current_price</code></td></tr>
+          <tr><td><code>volume_spike</code></td><td>Volume rose sharply against its baseline</td><td><code>delta_pct</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="errors">Errors</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Status</th><th scope="col">When</th><th scope="col">Example <code>detail</code></th></tr></thead>
+        <tbody>
+          <tr><td>400</td><td>A body field fails validation</td><td><code>Unknown vertical 'nope'</code></td></tr>
+          <tr><td>402</td><td>The plan does not allow the watch or the channel</td><td><code>Channel 'webhook' requires Pro ($49/mo) or higher.</code></td></tr>
+          <tr><td>404</td><td>A watch id that is not on that token</td><td><code>Watch not found</code></td></tr>
+          <tr><td>422</td><td>The body is not valid JSON</td><td>Framework validation error, not a RailWatch message</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="cost">Cost and rate</h2>
+    <p>There is no per-IP rate limit on these endpoints. The cost model is the check schedule: one upstream fetch per shared query per interval, shared by every watch on it. Two watches on <code>austin-tx 2br under 2000</code> poll together and <code>sharedSubscribers</code> tells you how many that is; two watches on different queries poll twice. That is what a plan's watch count and minimum interval bound.</p>
+
+    <h2 id="faq">FAQ</h2>
+    <details class="faq">
+      <summary>Does the API need a key?</summary>
+      <div class="body"><p>No. The verticals call is public, and create returns the <code>sessionToken</code> that identifies the account it made. Send it as <code>session_token</code> afterwards.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Why did create return 402 with no watch?</summary>
+      <div class="body"><p>The plan limit was hit before the watch was written: active watches, channel, check interval or branding. The <code>detail</code> names which, and the dashboard URL from a previous create shows the plan and the active count.</p></div>
+    </details>
+    <details class="faq">
+      <summary>Can the webhook secret be read again?</summary>
+      <div class="body"><p>No, it is returned once. If it is lost, pause that watch and create a replacement with a new <code>channel_secret</code>, which keeps you inside the plan's active-watch limit.</p></div>
+    </details>
+    <details class="faq">
+      <summary>What identifies the same record across checks?</summary>
+      <div class="body"><p>The vertical's <code>identity_fields</code>, echoed in <code>identity</code> on each event. Rentals use <code>listing_id</code> and <code>url</code>; Best Buy uses the SKU.</p></div>
+    </details>
+
+    <footer>
+      <p><a href="https://alerts.listingrail.com" data-qa-skip>RailWatch</a> watches pages, rental searches, SKUs, job boards and tickers, and alerts you when a field changes. One watch is free, checked every six hours.</p>
+      <p><a href="api.md">The same reference as Markdown</a>, for your editor or your agent. <a href="openapi-3.1.json">OpenAPI 3.1</a> for codegen and Postman. <a href="llms.txt">llms.txt</a> for a machine summary.</p>
+      <p class="sig">Documented from the live API on 7 December 2026 by <a href="https://listingrail.com/" data-qa-skip>Listingrail</a>. Prices and limits are read from the running service, not copied from a plan page.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  // Copy buttons
+  document.querySelectorAll('.code button[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.closest('.code').querySelector('pre');
+      var text = pre ? pre.innerText : '';
+      var done = function(){ btn.textContent='Copied'; setTimeout(function(){ btn.textContent='Copy'; }, 1600); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+        ta.style.position='fixed'; ta.style.top='-1000px'; document.body.appendChild(ta);
+        ta.select(); try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // Section highlight in the rail
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail li a[href^="#"]'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  if ('IntersectionObserver' in window && targets.length) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+    targets.forEach(function(t){ io.observe(t); });
+  }
+
+  // Request checker: mirrors the endpoint's own validation order.
+  var CHANNEL_PLAN = { email:['Free Trial',0], slack:['Starter ($19/mo)',19], discord:['Starter ($19/mo)',19], telegram:['Starter ($19/mo)',19], webhook:['Pro ($49/mo)',49] };
+  var VERTICALS = ['real-estate-rent-drops','best-buy-open-box-drops','tech-hiring-stack-alerts','yahoo-finance-alerts'];
+  var FREE_MIN_INTERVAL = 360;
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('checker-form');
+  if (!form) return;
+  var out = $('curl-out'), verdict = $('verdict');
+
+  function emailOk(v){ return /^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(v); }
+
+  function build(){
+    var v = $('c-vertical').value.trim();
+    var q = $('c-query').value.trim();
+    var email = $('c-email').value.trim().toLowerCase();
+    var channel = $('c-channel').value;
+    var intervalRaw = $('c-interval').value.trim();
+    var secret = $('c-secret').value;
+    var target = $('c-target').value.trim();
+    var mindrop = $('c-mindrop').value.trim();
+
+    var body = { email: email, vertical_slug: v, query: q, channel: channel };
+    if (intervalRaw) body.interval_minutes = /^\d+$/.test(intervalRaw) ? parseInt(intervalRaw,10) : intervalRaw;
+    if (channel !== 'email' && target) body.channel_target = target;
+    if (channel === 'webhook' && secret) body.channel_secret = secret;
+    if (mindrop && !isNaN(parseFloat(mindrop))) body.filters = { min_drop_pct: parseFloat(mindrop) };
+
+    // 1 secret
+    if (channel === 'webhook' && secret) {
+      if (secret.length < 16 || secret.length > 256 || /\s/.test(secret) || /[\x00-\x1f\x7f]/.test(secret)) {
+        return fail(body, 400, 'channel_secret must be 16 to 256 characters with no spaces.');
+      }
+    }
+    // 2 interval
+    if (intervalRaw !== '' && !(/^\d+$/.test(intervalRaw) && parseInt(intervalRaw,10) > 0)) {
+      return fail(body, 400, 'interval_minutes must be a positive integer.');
+    }
+    // 3 vertical
+    if (VERTICALS.indexOf(v) === -1) return fail(body, 400, "Unknown vertical '" + v + "'");
+    // 4 query
+    if (!q) return fail(body, 400, 'Please enter a target URL, city, SKU, or domain to monitor.');
+    // 5 account
+    if (!emailOk(email)) return fail(body, 400, 'Please enter a valid email address.');
+    // 6 target
+    if (channel !== 'email' && !target) return fail(body, 400, "Please provide a destination target for channel '" + channel + "'.");
+    // 7 plan, on a new free account
+    var plan = CHANNEL_PLAN[channel] || CHANNEL_PLAN.email;
+    if (plan[1] > 0) {
+      return fail(body, 402, "Channel '" + channel + "' requires " + plan[0] + " or higher.");
+    }
+    var mins = body.interval_minutes === undefined ? 360 : body.interval_minutes;
+    if (typeof mins === 'number' && mins < FREE_MIN_INTERVAL) {
+      return fail(body, 402, 'Check interval ' + mins + 'm requires a higher plan (Free Trial minimum is ' + FREE_MIN_INTERVAL + 'm).');
+    }
+    // pass
+    verdict.className = 'verdict ok';
+    verdict.innerHTML = 'Accepted. A new Free Trial account gets this watch on <code>' + esc(channel) + '</code> alerts, checked every ' + (mins || 360) + ' minutes.';
+    out.textContent = curl(body);
+  }
+
+  function fail(body, status, detail){
+    verdict.className = 'verdict bad';
+    verdict.innerHTML = 'HTTP ' + status + ' <code style="margin-left:6px">' + esc(detail) + '</code> Nothing is created.';
+    out.textContent = curl(body);
+  }
+
+  function curl(body){
+    return "curl -s -X POST https://alerts.listingrail.com/v1/watches \\\n" +
+      "  -H 'Content-Type: application/json' \\\n" +
+      "  -d '" + JSON.stringify(body) + "'";
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  form.addEventListener('input', build);
+  form.addEventListener('change', build);
+  form.addEventListener('submit', function(e){ e.preventDefault(); build(); });
+  build();
+})();
+</script>
+</body>
+</html>
