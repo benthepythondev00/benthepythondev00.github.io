@@ -33,7 +33,7 @@ class PruneSitemap(unittest.TestCase):
     def test_retired_url_leaves_and_kept_url_stays(self):
         out = R.prune_sitemap(self.XML)
         self.assertNotIn("/api-kits/", out)
-        self.assertIn("https://benthepythondev00.github.io/custom.html", out)
+        self.assertNotIn("https://benthepythondev00.github.io/custom.html", out)  # now canonicalises to /custom/
 
 
 class Rule(unittest.TestCase):

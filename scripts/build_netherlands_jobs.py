@@ -393,7 +393,7 @@ def build_page(thresholds: dict[str, Any], sample_data: dict[str, Any]) -> str:
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}" />
   <link rel="canonical" href="{esc(SITE_URL)}" />
-  <meta name="robots" content="index,follow" />
+  <meta name="robots" content="noindex,follow" />
   <meta name="color-scheme" content="light dark" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{esc(SITE_URL)}" />

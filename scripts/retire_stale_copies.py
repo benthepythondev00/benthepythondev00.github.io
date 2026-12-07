@@ -13,12 +13,12 @@ listingrail.com. Two kinds of page are left:
               product, so a canonical there would be a lie), and they are retired with noindex,follow: still reachable
               for anyone holding a link, never again a search result on a host the engine has left.
 
-Not retired, on purpose: index.html, custom.html, custom-apify-actor.html (live offer), feeds/, yield/, data/,
-datasets/, creator-stats-feed/, api-market/, memberwall/, roofsquare/, welcome-path/, forge-cve-watch/ (product
-pages with live data), reddit-rag-dump.html and historical-reddit-rag-pack.html (money pages),
-maps-berlin-contacts.html and sf-rental-price-drops.html (case studies), austin-rental-monitoring.html (already
-noindex). The generated batches (/rent-drops/, the two jobs boards, /data/reddit-archive-scraper/) are retired by
-their builders and guarded in tests/test_pseo_batches.py.
+Not retired, on purpose: data/, datasets/, roofsquare/ and welcome-path/ (a live app's App Store privacy and
+support URLs), api-market/, memberwall/, forge-cve-watch/ and the guides under /how-to/ are product or legal
+pages, not pSEO. Every pSEO and offer page is retired: the ones whose offer lives on listingrail.com take its
+canonical, the rest go noindex,follow. The generated batches (/rent-drops/, the jobs boards including
+/jobs-in-netherlands/, /data/reddit-archive-scraper/) are retired by their builders and guarded in
+tests/test_pseo_batches.py.
 
 Every retired URL leaves sitemap.xml. Nothing is deleted: no page 404s and no inbound link breaks. The kept pages
 are asserted too, so a pSEO batch that drops one of them from sitemap.xml fails the check instead of the index.
@@ -48,6 +48,14 @@ CANONICAL = {
     "/api-kits/instagram-profile-scraper10/": f"{OWNED}/api-kits/instagram-profile-scraper10/",
     "/api-kits/job-search-api-indeed-linkedin-reed-seek-and-ats-boards/": (
         f"{OWNED}/api-kits/job-search-api-indeed-linkedin-reed-seek-and-ats-boards/"),
+    # The offer pages our Actor READMEs and the managed-feed CTA already send buyers to: same offer, live owned
+    # page, canonical-self and in listingrail.com's sitemap, so this copy consolidates on it instead of competing.
+    "/custom.html": f"{OWNED}/custom/",
+    "/custom-apify-actor.html": f"{OWNED}/custom/",
+    "/reddit-rag-dump.html": f"{OWNED}/custom/",
+    "/historical-reddit-rag-pack.html": f"{OWNED}/custom/",
+    "/feeds/": f"{OWNED}/feeds/",
+    "/sf-rental-price-drops.html": f"{OWNED}/monitors/",
 }
 
 # path -> no owned page is the same page: retire it from the index, keep it reachable
@@ -90,6 +98,12 @@ NOINDEX = (
     "/leads-google-maps-mcp.html",
     "/threads-mcp.html",
     "/socialblade-mcp.html",
+    # No owned twin is the same page: /jobs-in-netherlands/ was built a day after this host was declared dead,
+    # the other three are a case study, a product page and the root. Reachable, never a search result here.
+    "/jobs-in-netherlands/",
+    "/maps-berlin-contacts.html",
+    "/creator-stats-feed/",
+    "/",
 )
 
 # The jobs boards were kept while the jobs product had no other web surface; the host has 0 of 162 pages in
@@ -110,7 +124,10 @@ def page_of(path: str) -> Path:
 def retire_html(html: str, owned: str | None) -> str:
     """Canonical to the owned copy of the same page, or noindex,follow when no owned copy exists."""
     if owned:
-        return CANONICAL_RE.sub(lambda m: m.group(1) + owned + m.group(2), html, count=1)
+        if CANONICAL_RE.search(html):
+            return CANONICAL_RE.sub(lambda m: m.group(1) + owned + m.group(2), html, count=1)
+        # a page with no canonical tag still has an owned copy that should rank instead of it
+        return html.replace("</head>", f'<link rel="canonical" href="{owned}">\n</head>', 1)
     if ROBOTS_RE.search(html):
         return ROBOTS_RE.sub(lambda m: m.group(1) + "noindex,follow" + m.group(2), html, count=1)
     # socialblade-mcp.html carries no robots meta: add one right after its canonical tag

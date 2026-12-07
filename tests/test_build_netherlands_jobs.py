@@ -117,11 +117,14 @@ class GeneratedPageTest(unittest.TestCase):
             self.assertRegex(j["kvk"], r"^\d{8}$", j["kvk"])
             self.assertIn(j["kvk"], self.html)
 
-    def test_sitemap_page_is_reachable_within_two_clicks(self):
+    def test_page_is_reachable_within_two_clicks_and_out_of_the_sitemap(self):
         import subprocess
         import sys
         self.assertIn("./jobs-in-netherlands/", (bnj.ROOT / "index.html").read_text(encoding="utf-8"))
-        self.assertIn("https://benthepythondev00.github.io/jobs-in-netherlands/", (bnj.ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+        # the host has 0 of 162 pages in the index: the board stays linked and reachable, and stops asking to rank
+        self.assertIn('content="noindex,follow"', self.html)
+        self.assertNotIn("https://benthepythondev00.github.io/jobs-in-netherlands/",
+                         (bnj.ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         res = subprocess.run(
             [sys.executable, str(bnj.ROOT / "scripts" / "check_reachability.py"), "--max-depth", "2"],
             capture_output=True,
