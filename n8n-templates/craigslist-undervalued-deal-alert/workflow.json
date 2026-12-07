@@ -1,0 +1,302 @@
+{
+  "name": "Craigslist undervalued rental alerts (Telegram or Slack)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "178fe89b-52b2-49d2-aaf0-3b20aad6ae63",
+      "name": "Run when you click Test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "996b83d8-b096-490b-a3a5-cf0fe89ca358",
+      "name": "Every 6 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "city",
+              "name": "city",
+              "type": "string",
+              "value": "sfbay"
+            },
+            {
+              "id": "category",
+              "name": "category",
+              "type": "string",
+              "value": "apa"
+            },
+            {
+              "id": "maxListings",
+              "name": "maxListings",
+              "type": "number",
+              "value": 100
+            },
+            {
+              "id": "dealThresholdPct",
+              "name": "dealThresholdPct",
+              "type": "number",
+              "value": -25
+            },
+            {
+              "id": "monitorId",
+              "name": "monitorId",
+              "type": "string",
+              "value": "n8n-undervalued-sfbay"
+            }
+          ]
+        }
+      },
+      "id": "397809f3-fc15-45f6-a277-929be45afd1b",
+      "name": "Alert settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/benthepythondev~craigslist-real-estate-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"search\",\n  \"city\": \"{{ $json.city }}\",\n  \"category\": \"{{ $json.category }}\",\n  \"listingType\": \"all\",\n  \"maxListings\": {{ $json.maxListings }},\n  \"includePhotos\": false,\n  \"includeContactInfo\": false,\n  \"includeLeadScore\": true,\n  \"onlyNew\": true,\n  \"trackPriceDrops\": true,\n  \"monitorId\": \"{{ $json.monitorId }}\"\n}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "59c2e12f-9828-4cd7-84d8-9440e01b527c",
+      "name": "Fetch Craigslist listings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep only rows priced at or below the discount threshold.\n// The Actor returns priceVsMedianPct, so the workflow needs no local price history.\nconst settings = $('Alert settings').first().json;\nconst threshold = Number(settings.dealThresholdPct);\nconst results = [];\nconst all = $input.all();\n\nif (!all.length) return [];\n\nconst first = all[0].json;\nif (first && first.error) {\n  throw new Error('Apify Actor error: ' + JSON.stringify(first.error));\n}\n\nfor (const item of all) {\n  const rows = Array.isArray(item.json) ? item.json : [item.json];\n  for (const row of rows) {\n    // Reject missing values before Number(): Number(null) is 0, which would pass as a real price.\n    if (row.priceVsMedianPct === null || row.priceVsMedianPct === undefined) continue;\n    if (row.price === null || row.price === undefined) continue;\n    if (row.medianGroupPrice === null || row.medianGroupPrice === undefined) continue;\n\n    const pct = Number(row.priceVsMedianPct);\n    const price = Number(row.price);\n    const median = Number(row.medianGroupPrice);\n\n    if (!Number.isFinite(pct) || !Number.isFinite(price) || !Number.isFinite(median)) continue;\n    if (pct > threshold) continue;\n    if (row.possibleScam === true) continue;\n\n    const where = [\n      row.neighborhood || row.location || '',\n      row.bedrooms ? row.bedrooms + 'BR' : ''\n    ].filter(Boolean).join(' | ');\n\n    const text = [\n      'Undervalued Craigslist rental',\n      '$' + price.toLocaleString('en-US') + ' vs $' + median.toLocaleString('en-US') + ' median (' + pct.toFixed(1) + '%)',\n      where + (row.medianSampleSize ? ' | ' + row.medianSampleSize + ' comps' : ''),\n      row.title || '',\n      row.url || ''\n    ].filter(Boolean).join('\\n');\n\n    results.push({\n      json: {\n        post_id: row.post_id || row.url || '',\n        title: row.title || '',\n        price: price,\n        median: median,\n        priceVsMedianPct: pct,\n        medianSampleSize: row.medianSampleSize || null,\n        url: row.url || '',\n        text: text\n      }\n    });\n  }\n}\n\nresults.sort((a, b) => a.json.priceVsMedianPct - b.json.priceVsMedianPct);\nreturn results;\n"
+      },
+      "id": "93ab6c50-d8b1-41e6-9e2f-d02f8c24c678",
+      "name": "Keep deals below threshold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "additionalFields": {}
+      },
+      "id": "ca50403a-bb13-47ff-aabd-e2825b1eaffa",
+      "name": "Send Telegram alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_SLACK_WEBHOOK_URL",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {}
+      },
+      "id": "0246ff70-d34a-4ec6-80fd-f1ad0dddbb9c",
+      "name": "Send Slack webhook (optional)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "color": 7,
+        "width": 540,
+        "height": 400,
+        "content": "## Craigslist undervalued rental alerts\n\n### How it works\nRuns every 6 hours, or when you click Test. It asks the Craigslist Real Estate Scraper Actor for current listings and keeps only rows priced at least 25% below the median for their neighborhood and bedroom count. Each kept listing becomes one Telegram message, and optionally one Slack message. The Actor runs with `onlyNew: true`, so it remembers what it already sent and quiet runs return zero rows. This workflow stores nothing: no database, no spreadsheet, no n8n static data.\n\n### Setup\n1. Import this workflow.\n2. Create an Apify API token at console.apify.com/settings/integrations and add it as a Header Auth credential named `Authorization` with the value `Bearer <your token>`. Pick it in **Fetch Craigslist listings**.\n3. Add a Telegram bot credential and paste your chat id into **Send Telegram alert**. To use Slack instead, disable Telegram, enable **Send Slack webhook (optional)** and paste your incoming webhook URL.\n4. Open **Alert settings** and set `city`, `category`, `maxListings`, `dealThresholdPct` and `monitorId`. Run Test once, then activate the workflow.\n\n### Customization\nSet `dealThresholdPct` to -15 for more alerts or -40 for only deep discounts. Change the schedule on **Every 6 hours**. Set `onlyNew` to false in **Fetch Craigslist listings** to receive every current matching listing on every run."
+      },
+      "id": "1ae70c95-d282-458f-a247-c5f01e6b34fc",
+      "name": "Setup overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -660,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "width": 420,
+        "height": 130,
+        "content": "## Trigger and settings\nPick the city, category and discount threshold before the first run."
+      },
+      "id": "6b41563c-36a2-406e-8b2a-c2ec2584beb0",
+      "name": "Note: trigger and settings",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "width": 640,
+        "height": 130,
+        "content": "## Fetch and filter\nThe Actor returns one row per listing. The Code node keeps rows at or below your threshold and drops rows flagged `possibleScam`."
+      },
+      "id": "f780adab-2a1a-4c86-b7aa-04149236d261",
+      "name": "Note: fetch and filter",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        450,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "width": 420,
+        "height": 130,
+        "content": "## Alert\nTelegram is on by default. The Slack webhook node stays disabled until you paste a URL."
+      },
+      "id": "fe27671e-8a58-4d7b-ab4e-b9c1c4434634",
+      "name": "Note: alert",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        -300
+      ]
+    }
+  ],
+  "connections": {
+    "Run when you click Test": {
+      "main": [
+        [
+          {
+            "node": "Alert settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 6 hours": {
+      "main": [
+        [
+          {
+            "node": "Alert settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert settings": {
+      "main": [
+        [
+          {
+            "node": "Fetch Craigslist listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Craigslist listings": {
+      "main": [
+        [
+          {
+            "node": "Keep deals below threshold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep deals below threshold": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Slack webhook (optional)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
