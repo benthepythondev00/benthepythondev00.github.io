@@ -1,6 +1,6 @@
 # GTA 6 clipping rates (7 December 2026)
 
-> Checked 7 December 2026 at 19:03 UTC against the Content Rewards campaign feed. 31 open GTA 6 clipping campaigns, rates $0.20 to $3.00 per 1,000 views, $54,871 of the $72,043 committed still unspent.
+> Checked 7 December 2026 at 19:36 UTC against the Content Rewards campaign feed. 31 open GTA 6 clipping campaigns, rates $0.20 to $3.00 per 1,000 views, $54,862 of the $72,043 committed still unspent.
 
 HTML version: https://benthepythondev00.github.io/gta-6-clipping-rates/
 CSV: https://benthepythondev00.github.io/gta-6-clipping-rates/campaigns.csv
@@ -22,7 +22,7 @@ CSV: https://benthepythondev00.github.io/gta-6-clipping-rates/campaigns.csv
 | GTA VI "1 AM" Music Campaign | Music Promo Clippers | $0.20 to $1.50 | $0.70 | $100 | TikTok, Instagram, YouTube, X | $645 of $1,700 | [Join](https://contentrewards.com/c/campaigns/7f509170-f92d-4e4d-9256-248d5c1abee3) |
 | GTA VI "Enough" Music Campaign | Music Promo Clippers | $0.20 to $1.50 | $0.70 | $100 | TikTok, Instagram, YouTube, X, Facebook | $360 of $497 | [Join](https://contentrewards.com/c/campaigns/b4ba8b77-ec72-41c2-b400-2cee54141cbe) |
 | GTA VI "Vampira" Music Campaign | Music Promo Clippers | $0.20 to $1.50 | $0.70 | $60.00 | TikTok, Instagram, YouTube, X | $245 of $1,358 | [Join](https://contentrewards.com/c/campaigns/f46988fb-3c9a-41d8-99b6-04d28f194871) |
-| DJ Tunez - GTA 6 Clipping | The Clip Ship | $1.00 | $2.00 | $400 | Instagram | $2,563 of $4,144 | [Join](https://contentrewards.com/c/campaigns/8a23aeae-4bde-477c-9787-8e7b0ef0f455) |
+| DJ Tunez - GTA 6 Clipping | The Clip Ship | $1.00 | $2.00 | $400 | Instagram | $2,562 of $4,144 | [Join](https://contentrewards.com/c/campaigns/8a23aeae-4bde-477c-9787-8e7b0ef0f455) |
 | GTA 6 & Movie Edits / Daniel Donato | The Clip Ship | $1.00 | $2.00 | $200 | TikTok, Instagram, YouTube | $1,459 of $1,463 | [Join](https://contentrewards.com/c/campaigns/6c7baa32-18e4-4901-b14a-cc8eb471f4a7) |
 | GTA 6 Music Campaign | Rebel District Records | $1.00 | $2.00 | $150 | TikTok, Instagram | $998 of $1,000 | [Join](https://contentrewards.com/c/campaigns/32499b9a-8b95-453d-88be-36fca1c9e5fb) |
 | Use GTA Clips for 'White Basil' by Irys in Blue | Meldr Clipping | $1.00 | $10.00 | $150 | TikTok | $989 of $1,000 | [Join](https://contentrewards.com/c/campaigns/80a0f942-b2fc-4560-b13b-b3be79e9f108) |
@@ -31,7 +31,7 @@ CSV: https://benthepythondev00.github.io/gta-6-clipping-rates/campaigns.csv
 | Sammer - No Te Alcanzan (GTA VI) | Verge Records | $0.25 to $0.50 | $10.00 | $200 | TikTok, Instagram | $984 of $1,000 | [Join](https://contentrewards.com/c/campaigns/2081abab-d266-400f-bb3d-a1a39c50fd05) |
 | GTA 6 Music Clipping Campaign | Placements | $0.50 | $2.00 | $36.00 | TikTok, Instagram | $714 of $3,601 | [Join](https://contentrewards.com/c/campaigns/40046522-56d9-45ad-9198-faea8eca90c6) |
 | GATTOUZ × GTA VI × 1WIN | Gattouz0 - Clipping | $0.35 | $35.00 | $35.01 | TikTok, Instagram, X | $7,651 of $10,000 | [Join](https://contentrewards.com/c/campaigns/0123c725-0bb8-49fc-b60a-5affd894b66d) |
-| GTA VI "Things I Could've Said" Music Campaign | Music Promo Clippers | $0.25 to $0.30 | $0.80 | $100 | YouTube, Facebook | $153 of $1,000 | [Join](https://contentrewards.com/c/campaigns/2e5951c8-a46b-404a-b88b-79fbac7ce6e4) |
+| GTA VI "Things I Could've Said" Music Campaign | Music Promo Clippers | $0.25 to $0.30 | $0.80 | $100 | YouTube, Facebook | $152 of $1,000 | [Join](https://contentrewards.com/c/campaigns/2e5951c8-a46b-404a-b88b-79fbac7ce6e4) |
 
 ## Campaigns that name GTA 6 in the brief
 
@@ -42,7 +42,7 @@ CSV: https://benthepythondev00.github.io/gta-6-clipping-rates/campaigns.csv
 | DENIAL - HOSTILE | Austere | $1.50 | $3.00 | $240 | TikTok, Instagram | $880 of $1,200 | [Join](https://contentrewards.com/c/campaigns/eac1cd1a-0c1d-4d59-9a4c-3e70ce4f8bd8) |
 | KSHMR ft. Sarah Herz – My Baby's Gone / Clipping | Dance Advisor | $1.00 | $2.00 | $100 | TikTok, Instagram | $1,000 of $1,000 | [Join](https://contentrewards.com/c/campaigns/4cc2d971-d46b-4586-a96d-6d91ed221b55) |
 | Metallica [8557] | TikCut | $1.00 | $1.00 | $100 | TikTok | $1,000 of $1,000 | [Join](https://contentrewards.com/c/campaigns/3539127e-0111-41f1-989a-6ac25ac4f0d5) |
-| $3,000 8lanco 'Every Little Thing' Sound Campaign | ClippedIn | $1.00 | $2.00 | $200 | TikTok, Instagram | $932 of $3,000 | [Join](https://contentrewards.com/c/campaigns/d5d8b659-68ac-41d5-9e53-ab89545f437d) |
+| $3,000 8lanco 'Every Little Thing' Sound Campaign | ClippedIn | $1.00 | $2.00 | $200 | TikTok, Instagram | $924 of $3,000 | [Join](https://contentrewards.com/c/campaigns/d5d8b659-68ac-41d5-9e53-ab89545f437d) |
 | Naya Yeira – Almost There Sound Campaign | naya yeira | $1.00 | $10.00 | $100 | TikTok, Instagram, YouTube | $865 of $1,000 | [Join](https://contentrewards.com/c/campaigns/7be0bc4d-a46f-4baa-b0f8-3202c9c9e203) |
 | Sam Wolfe | MPT | $10.00 per post | n/a | n/a | TikTok | $747 of $1,000 | [Join](https://contentrewards.com/c/campaigns/e1c76ee8-18b6-4352-b2f7-4e8b9cb3853a) |
 
@@ -72,7 +72,7 @@ TikTok is accepted by 27 of the 31 campaigns, Instagram by 25, YouTube by 14, X 
 
 **How much budget is left across the campaigns?**
 
-$54,871 of the $72,043 committed is still unspent, and 4 campaigns have already paid out at least 75% of their budget.
+$54,862 of the $72,043 committed is still unspent, and 4 campaigns have already paid out at least 75% of their budget.
 
 **Do I have to apply to join a GTA 6 clipping campaign?**
 
@@ -88,7 +88,7 @@ Every Monday and Thursday from the Content Rewards campaign feed, and the check 
 
 ## How this page is built
 
-Read from the public Content Rewards campaign feed at 2026-12-07T19:03:34Z. The feed served 762 campaigns and 31 name GTA 6, GTA VI or Grand Theft Auto in the title or the brief. No campaign was joined and no payout was received. Rules behind the join button can differ from the listing. Checked every Monday and Thursday.
+Read from the public Content Rewards campaign feed at 2026-12-07T19:36:36Z. The feed served 761 campaigns and 31 name GTA 6, GTA VI or Grand Theft Auto in the title or the brief. No campaign was joined and no payout was received. Rules behind the join button can differ from the listing. Checked every Monday and Thursday.
 
 Source: https://contentrewards.com/c/discover
 
