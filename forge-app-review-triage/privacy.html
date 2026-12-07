@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — App Review Triage for Jira &amp; JSM</title>
+  <meta name="description" content="Privacy Policy and Forge data handling specification for App Review Triage for Jira &amp; JSM.">
+  <link rel="canonical" href="https://benthepythondev00.github.io/forge-app-review-triage/privacy.html">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <style>
+    :root { --bg:#f8f9fa; --surface:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#0c66e4; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#11161c; --surface:#181f27; --ink:#f1f5f9; --muted:#94a3b8; --border:#2c3846; --accent:#579dff; }
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:16px; line-height:1.6; }
+    a { color:var(--accent); }
+    header { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 24px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    main.wrap { padding:48px 24px 72px; }
+    h1 { margin:0 0 10px; font-size:32px; line-height:1.15; letter-spacing:-0.02em; }
+    h2 { margin:32px 0 10px; font-size:20px; }
+    p, li { color:var(--muted); }
+    .table-wrap { width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:6px; background:var(--surface); margin:16px 0; }
+    table { width:100%; min-width:560px; border-collapse:collapse; text-align:left; font-size:14px; }
+    th, td { padding:12px 14px; border-bottom:1px solid var(--border); }
+    th { color:var(--ink); font-weight:600; }
+    tr:last-child td { border-bottom:0; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+      <strong>App Review Triage for Jira &amp; JSM</strong>
+      <nav style="display:flex;gap:18px;">
+        <a href="./">Overview</a>
+        <a href="terms.html">Terms of Use</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Privacy Policy</h1>
+    <p>Effective date: December 7, 2026</p>
+
+    <h2>1. Architecture &amp; Where Data Lives</h2>
+    <p>
+      App Review Triage for Jira &amp; JSM runs natively on Atlassian Forge. There is no external database or third-party SaaS server operated by the developer. All configuration, review snapshots, deduplication keys, and encrypted API credentials stay exclusively inside Atlassian-hosted Forge storage scoped to your Jira Cloud site and project ID.
+    </p>
+
+    <h2>2. Data Stored in Forge KVS</h2>
+    <ul>
+      <li>Per-project opt-in list (Jira project IDs).</li>
+      <li>Store connector configuration: numeric Apple App Store ID, storefront country codes, Android package name, optional App Store Connect Issuer ID and Key ID, and Google Play Service Account client email label.</li>
+      <li>Encrypted secrets stored exclusively via <code>@forge/kvs kvs.setSecret()</code>: customer-supplied Google Play Service Account JSON and optional Apple App Store Connect <code>.p8</code> private key. Secrets are encrypted at rest by Atlassian Forge, never displayed back in the UI, and never written to logs.</li>
+      <li>Triage rules: star thresholds, bug keywords, target Jira Issue Type or JSM Request Type ID, priority mapping, and optional Jira reporter/assignee account IDs.</li>
+      <li>Cached recent store reviews, dismissed review IDs, and store-review-ID to Jira-issue-key deduplication mappings.</li>
+    </ul>
+
+    <h2>3. External Outbound Requests</h2>
+    <p>
+      No Jira issue content, Jira user PII, or Jira Personal Access Tokens are ever transmitted outside Atlassian. Outbound HTTPS calls are strictly limited to the four hosts declared in <code>manifest.yml</code>:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Outbound Host</th>
+            <th>Purpose</th>
+            <th>Data Sent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>itunes.apple.com</code></td>
+            <td>Keyless Apple App Store RSS customer review feed</td>
+            <td>Numeric App Store ID and storefront country code only</td>
+          </tr>
+          <tr>
+            <td><code>api.appstoreconnect.apple.com</code></td>
+            <td>Optional official App Store Connect API customerReviews</td>
+            <td>Numeric App Store ID and short-lived ES256 JWT signed by customer .p8 key</td>
+          </tr>
+          <tr>
+            <td><code>oauth2.googleapis.com</code></td>
+            <td>Google Service Account OAuth2 token exchange</td>
+            <td>Short-lived RS256 JWT assertion for androidpublisher scope</td>
+          </tr>
+          <tr>
+            <td><code>androidpublisher.googleapis.com</code></td>
+            <td>Official Google Play Developer API v3 reviews.list</td>
+            <td>Android package name and short-lived OAuth2 bearer token</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Retention &amp; Deletion</h2>
+    <p>
+      Stored Google Play and App Store Connect secrets can be deleted at any time from the Store Connectors tab using the Remove key buttons (which invoke <code>kvs.deleteSecret()</code>). Disabling a project stops all hourly polling immediately. Uninstalling the app from Jira Cloud permanently deletes all Forge KVS and Secret Store data per Atlassian Forge retention policy.
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      For privacy or data deletion inquiries, email <a href="mailto:benthepythondev0@gmail.com" data-qa-skip>benthepythondev0@gmail.com</a>.
+    </p>
+  </main>
+</body>
+</html>

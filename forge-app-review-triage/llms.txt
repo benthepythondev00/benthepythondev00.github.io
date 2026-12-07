@@ -1,0 +1,15 @@
+# App Review Triage for Jira & JSM
+> Native Atlassian Forge app turning 1-3 star Apple App Store and Google Play reviews into deduplicated Jira bugs or Jira Service Management tickets with app version, device model, and OS metadata.
+
+## Pages
+- [Overview & Live Triage Simulator](https://benthepythondev00.github.io/forge-app-review-triage/): Setup guide, interactive rule simulator, competitor comparison table, and FAQ.
+- [Privacy Policy](https://benthepythondev00.github.io/forge-app-review-triage/privacy.html): Forge KVS storage, kvs.setSecret encryption, and declared outbound host allowlist.
+- [Terms of Use](https://benthepythondev00.github.io/forge-app-review-triage/terms.html): Marketplace distribution terms and support contact.
+
+## Key Facts
+- Pricing: 100% Free ($0) on Atlassian Marketplace for all Jira Cloud and JSM sites.
+- iOS quick-start: 60-second keyless setup via public Apple iTunes RSS feed (`itunes.apple.com`) with live Test Fetch & Dry Run preview.
+- Android connector: Official Google Play Developer API v3 (`androidpublisher.googleapis.com`) capturing the 7-day rolling window with device model, Android OS version, and app version.
+- Security: Google Play Service Account JSON and optional Apple App Store Connect `.p8` keys are encrypted via `@forge/kvs kvs.setSecret()`. Uses Forge OAuth only (never Jira PATs).
+- Deduplication: Stores review IDs in Forge KVS; edited reviews update the existing Jira/JSM ticket with a comment instead of opening duplicate tickets.
+- Support: benthepythondev0@gmail.com

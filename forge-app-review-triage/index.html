@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Review Triage for Jira &amp; JSM — App Store &amp; Google Play Bugs</title>
+  <meta name="description" content="Native Forge app turning 1-3 star Apple App Store and Google Play reviews into deduplicated Jira bugs or JSM tickets with app version, device, and OS metadata. 100% Free.">
+  <link rel="canonical" href="https://benthepythondev00.github.io/forge-app-review-triage/">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App Review Triage for Jira &amp; JSM">
+  <meta property="og:description" content="Route 1-3 star Apple App Store and Google Play reviews into deduplicated Jira bugs or JSM tickets with app version, device model, and OS metadata. Free native Forge app.">
+  <meta property="og:url" content="https://benthepythondev00.github.io/forge-app-review-triage/">
+  <meta property="og:image" content="https://benthepythondev00.github.io/forge-app-review-triage/assets/01-triage-inbox.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="App Review Triage for Jira &amp; JSM">
+  <meta name="twitter:description" content="Keyless 60-second iOS quick-start, encrypted Google Play API sync, noise-free 1-3 star triage, and review-ID deduplication natively inside Jira &amp; JSM.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "App Review Triage for Jira & JSM",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Atlassian Jira Cloud, Jira Service Management Cloud",
+        "url": "https://benthepythondev00.github.io/forge-app-review-triage/",
+        "image": "https://benthepythondev00.github.io/forge-app-review-triage/assets/01-triage-inbox.png",
+        "description": "Native Atlassian Forge app that polls Apple App Store and Google Play reviews hourly and turns 1-2 star and bug-keyword 3-star reviews into deduplicated Jira bugs or JSM tickets with app version, device model, and OS metadata.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "100% Free on Atlassian Marketplace for all Jira Cloud and JSM sites."
+        }
+      },
+      {
+        "@type": "Organization",
+        "name": "App Review Triage",
+        "url": "https://benthepythondev00.github.io/forge-app-review-triage/",
+        "logo": "https://benthepythondev00.github.io/forge-app-review-triage/assets/icon.svg",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "benthepythondev0@gmail.com",
+          "contactType": "customer support"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0c66e4;
+      --accent-hover: #0055cc;
+      --accent-fg: #ffffff;
+      --star-1-bg: #fee2e2;
+      --star-1-fg: #991b1b;
+      --star-2-bg: #fef3c7;
+      --star-2-fg: #92400e;
+      --star-3-bg: #e0f2fe;
+      --star-3-fg: #075985;
+      --pass-bg: #dcfce7;
+      --pass-fg: #166534;
+      --skip-bg: #e2e8f0;
+      --skip-fg: #334155;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11161c;
+        --surface: #181f27;
+        --surface-alt: #1f2933;
+        --ink: #f1f5f9;
+        --ink-muted: #94a3b8;
+        --border: #2c3846;
+        --accent: #579dff;
+        --accent-hover: #85b8ff;
+        --accent-fg: #0f172a;
+        --star-1-bg: #451a1a;
+        --star-1-fg: #fecaca;
+        --star-2-bg: #422006;
+        --star-2-fg: #fde68a;
+        --star-3-bg: #0c2d48;
+        --star-3-fg: #bae6fd;
+        --pass-bg: #143322;
+        --pass-fg: #86efac;
+        --skip-bg: #27323f;
+        --skip-fg: #cbd5e1;
+        --code-bg: #0b0f14;
+        --code-fg: #e2e8f0;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--star-3-bg); color: var(--ink); }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar: plain, no glassmorphism */
+    header.site-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 28px; height: 28px; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .nav-links a { color: var(--ink-muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: var(--accent-fg); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: var(--accent-fg); }
+    .btn-primary:hover { background: var(--accent-hover); color: var(--accent-fg); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    /* Hero: asymmetric two-column workspace with live interactive triage transformer */
+    .hero { padding: 64px 0 80px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 48px;
+      align-items: start;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      max-width: 17ch;
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .hero-facts strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+
+    /* Interactive live triage simulator */
+    .triage-workbench {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .wb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .wb-title { font-weight: 700; font-size: 15px; color: var(--ink); }
+    .wb-status {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .wb-status-pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .wb-status-skip { background: var(--skip-bg); color: var(--skip-fg); }
+    .review-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .review-pick {
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      min-height: 44px;
+    }
+    .review-pick[aria-pressed="true"] {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .pick-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-1 { background: var(--star-1-bg); color: var(--star-1-fg); }
+    .badge-2 { background: var(--star-2-bg); color: var(--star-2-fg); }
+    .badge-3 { background: var(--star-3-bg); color: var(--star-3-fg); }
+    .wb-split { display: grid; gap: 12px; }
+    .wb-box {
+      background: var(--surface-alt);
+      border-radius: 4px;
+      padding: 14px;
+    }
+    .wb-box h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+    .wb-box p { margin: 0 0 8px; font-size: 14px; color: var(--ink-muted); }
+    .wb-kv {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      font-size: 13px;
+    }
+    .wb-kv div { min-width: 0; overflow-wrap: anywhere; }
+    .wb-kv span { display: block; color: var(--ink-muted); font-size: 12px; }
+    .wb-kv strong { color: var(--ink); font-weight: 600; }
+    .code-inline {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* Section rhythm */
+    section.band { padding: 80px 0; }
+    section.band-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 24ch;
+    }
+    .section-intro {
+      margin: 0 0 36px;
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 64ch;
+    }
+
+    /* Two-column editorial workflow (varied composition, not a 3-card row) */
+    .workflow-rows { display: grid; gap: 28px; }
+    .workflow-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 32px;
+      align-items: center;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .workflow-row.reverse { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .workflow-row h3 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .workflow-row p { margin: 0 0 12px; color: var(--ink-muted); }
+    .workflow-row ul { margin: 0; padding-left: 18px; color: var(--ink-muted); }
+    .workflow-row li { margin-bottom: 6px; }
+    .shot-frame {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .shot-frame img { width: 100%; height: auto; display: block; }
+
+    /* Comparison table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table.cmp {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.cmp th, table.cmp td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.cmp thead th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    table.cmp tbody tr:last-child td, table.cmp tbody tr:last-child th { border-bottom: 0; }
+    table.cmp .col-ours { background: var(--star-3-bg); font-weight: 600; color: var(--ink); }
+
+    /* Architecture & security split */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+    pre.code-block {
+      margin: 0;
+      padding: 18px;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* FAQ / GEO answer blocks */
+    .qa-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+    .qa-item h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; }
+    .qa-item p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+    /* Pricing & Support close */
+    .pricing-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+      padding: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .price-figure { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 10px; }
+
+    footer {
+      padding: 40px 0 56px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .workflow-row, .workflow-row.reverse, .arch-grid, .qa-list, .pricing-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .workflow-row.reverse .shot-frame { order: 2; }
+      .hero { padding: 40px 0 52px; }
+      section.band { padding: 52px 0; }
+    }
+    @media (max-width: 540px) {
+      .wrap { padding: 0 16px; }
+      .review-tabs, .hero-facts, .wb-kv { grid-template-columns: minmax(0, 1fr); }
+      .pricing-strip, .workflow-row { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon.svg" alt="App Review Triage logo" width="28" height="28">
+        <span>App Review Triage</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#workflow">How it works</a>
+        <a href="#compare">Compare</a>
+        <a href="#security">Security</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn btn-primary" href="#pricing" data-ie-cta="nav_install">Install Free on Marketplace</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Store reviews, triaged in Jira</h1>
+          <p class="hero-lead">
+            Turn 1–3 star Apple App Store and Google Play reviews into deduplicated Jira bugs or Jira Service Management tickets with app version, device model, and Android OS version attached. Native Forge app, 100% Free.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#support" data-ie-cta="hero_install">Install Free on Atlassian Marketplace</a>
+            <a class="btn btn-secondary" href="#workflow" data-ie-cta="hero_walkthrough">See 60-second iOS setup</a>
+          </div>
+          <div class="hero-facts">
+            <div>
+              <strong>60-second keyless iOS start</strong>
+              Paste an Apple App Store ID and preview live reviews via public iTunes RSS.
+            </div>
+            <div>
+              <strong>Google Play 7-day capture</strong>
+              Hourly Forge polling archives Android reviews before Google's 7-day API window expires.
+            </div>
+            <div>
+              <strong>Review-ID deduplication</strong>
+              Edited reviews post an update comment on the existing ticket instead of duplicates.
+            </div>
+            <div>
+              <strong>Encrypted Forge Secret Store</strong>
+              Service Account JSON and Apple .p8 keys stay in Forge kvs.setSecret, never external servers.
+            </div>
+          </div>
+        </div>
+
+        <div class="triage-workbench" data-ui aria-label="Interactive review triage preview">
+          <div class="wb-header">
+            <div class="wb-title">Live rule simulator (default 1–2★ + bug-keyword 3★)</div>
+            <div id="wb-decision" class="wb-status wb-status-pass">Creates MOB-105 (High)</div>
+          </div>
+          <div class="review-tabs" role="group" aria-label="Sample store reviews">
+            <button type="button" class="review-pick" data-sample="0" aria-pressed="true">
+              <div class="pick-meta"><span class="badge badge-1">1★</span><span>App Store · v4.12.0</span></div>
+              <div>Crashes every time I open Checkout</div>
+            </button>
+            <button type="button" class="review-pick" data-sample="1" aria-pressed="false">
+              <div class="pick-meta"><span class="badge badge-2">2★</span><span>Google Play · Galaxy S24</span></div>
+              <div>Notification settings screen is broken</div>
+            </button>
+            <button type="button" class="review-pick" data-sample="2" aria-pressed="false">
+              <div class="pick-meta"><span class="badge badge-3">3★</span><span>App Store · keyword hit</span></div>
+              <div>Apple Pay payment error on renewal</div>
+            </button>
+            <button type="button" class="review-pick" data-sample="3" aria-pressed="false">
+              <div class="pick-meta"><span class="badge badge-3">3★</span><span>App Store · negated noise</span></div>
+              <div>No crashes, wish for custom themes</div>
+            </button>
+          </div>
+
+          <div class="wb-split">
+            <div class="wb-box">
+              <h3 id="wb-review-title">Crashes every time I open Checkout</h3>
+              <p id="wb-review-body">Updated to 4.12.0 this morning and the app crashes immediately whenever I tap Checkout on iPhone 15 Pro.</p>
+              <div class="wb-kv">
+                <div><span>Store &amp; Country</span><strong id="wb-store">Apple App Store (US)</strong></div>
+                <div><span>App Version</span><strong id="wb-version">4.12.0</strong></div>
+                <div><span>Device &amp; OS</span><strong id="wb-device">Reported in text (RSS)</strong></div>
+                <div><span>Rule Evaluation</span><strong id="wb-reason">1-star review (&lt;= 2★ threshold)</strong></div>
+              </div>
+            </div>
+
+            <div class="wb-box">
+              <h3 id="wb-ticket-heading">Resulting Jira Bug / JSM Request</h3>
+              <p id="wb-ticket-summary">[App Store 1★ v4.12.0] Crashes every time I open Checkout</p>
+              <div class="wb-kv">
+                <div><span>Priority &amp; Type</span><strong id="wb-ticket-prio">High · Bug / JSM Mobile Bug</strong></div>
+                <div><span>Labels &amp; Affects Version</span><strong id="wb-ticket-labels"><span class="code-inline">app-v4.12.0</span> <span class="code-inline">store-app-store</span></strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="band band-alt">
+      <div class="wrap">
+        <h2>Built for mobile triage</h2>
+        <p class="section-intro">
+          Most external review tools charge $49–$599 per month for keyword trackers and separate dashboards. App Review Triage runs natively inside Jira Cloud and Jira Service Management so engineering and support teams work from one queue.
+        </p>
+
+        <div class="workflow-rows">
+          <div class="workflow-row">
+            <div>
+              <h3>Noise-free triage inbox with review-ID deduplication</h3>
+              <p>
+                By default, only 1–2 star reviews and 3-star reviews containing bug keywords (crash, bug, freeze, login, broken, error, stuck, payment) qualify for ticket creation. Negated phrases like "no crashes" or "0 errors" are ignored automatically.
+              </p>
+              <ul>
+                <li>Stores every created review ID in Forge KVS so repeated hourly polls never open duplicate tickets.</li>
+                <li>When a reviewer edits their text or changes their star rating, posts a timestamped update comment on the existing issue.</li>
+                <li>Direct one-click reply links jump straight to App Store Connect or Google Play Console.</li>
+              </ul>
+            </div>
+            <div class="shot-frame">
+              <img src="assets/01-triage-inbox.png" alt="App Review Triage inbox inside Jira showing filtered 1-3 star iOS and Google Play reviews with tracked ticket keys" width="1440" height="900">
+            </div>
+          </div>
+
+          <div class="workflow-row reverse">
+            <div class="shot-frame">
+              <img src="assets/02-store-connectors.png" alt="Store Connectors screen showing 60-second keyless Apple App Store RSS setup, encrypted Google Play Service Account storage, and dry-run preview" width="1440" height="900">
+            </div>
+            <div>
+              <h3>Keyless iOS quick-start plus official Google Play &amp; App Store Connect APIs</h3>
+              <p>
+                Test your iOS app in under 60 seconds by pasting a numeric App Store ID and country codes. Click Test Fetch &amp; Dry Run to preview matching reviews before creating a single ticket.
+              </p>
+              <ul>
+                <li>Google Play Developer API v3 captures device model, Android OS version, app version name/code, and language inside the 7-day rolling window.</li>
+                <li>Optional App Store Connect .p8 API key unlocks unified multi-region fetching.</li>
+                <li>Hourly scheduled trigger applies automatic exponential backoff on HTTP 403 and 429 responses.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="workflow-row">
+            <div>
+              <h3>Explicit Jira Bug and JSM Request Type routing</h3>
+              <p>
+                Every project stays isolated by default until opted in. Choose a standard Jira Issue Type (Bug, Incident, Task) or route directly into a Jira Service Management Request Type with explicit reporter and assignee selection.
+              </p>
+              <ul>
+                <li>Maps app versions to Jira labels (<span class="code-inline">app-v4.12.0</span>) and matching project Affects Version/s fields.</li>
+                <li>Maps 1-star, 2-star, and 3-star reviews to configurable Jira priorities (High, Medium, Low).</li>
+                <li>Eliminates random reporter attribution and broken project workflows.</li>
+              </ul>
+            </div>
+            <div class="shot-frame">
+              <img src="assets/03-routing-rules.png" alt="Routing and Filters screen showing star thresholds, bug keywords, JSM Request Type selection, priority mapping, and explicit reporter/assignee controls" width="1440" height="900">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="band">
+      <div class="wrap">
+        <h2>Compare with external SaaS</h2>
+        <p class="section-intro">
+          External app review platforms require separate accounts, OAuth bridges, and recurring monthly subscriptions even when your team only wants bug reports inside Jira or JSM.
+        </p>
+
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-ours">App Review Triage for Jira &amp; JSM</th>
+                <th>AppReviewBot</th>
+                <th>Review Expert</th>
+                <th>Appbot</th>
+                <th>AppFollow</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Hosting &amp; Architecture</th>
+                <td class="col-ours">Native Atlassian Forge app (no external server)</td>
+                <td>External SaaS + OAuth bridge</td>
+                <td>External SaaS + OAuth bridge</td>
+                <td>External SaaS (often via Zapier)</td>
+                <td>External SaaS + helpdesk connector</td>
+              </tr>
+              <tr>
+                <th>First-use iOS setup</th>
+                <td class="col-ours">60 seconds, keyless via public iTunes RSS + live Dry Run</td>
+                <td>External account signup + Jira OAuth</td>
+                <td>Credit card trial + developer keys</td>
+                <td>External account + source setup</td>
+                <td>External account + store console keys</td>
+              </tr>
+              <tr>
+                <th>Google Play 7-day API &amp; Device/OS</th>
+                <td class="col-ours">Hourly poll, device model + Android OS + app version</td>
+                <td>Supported on paid plans</td>
+                <td>Official Play API</td>
+                <td>Supported on paid plans</td>
+                <td>Supported on paid plans</td>
+              </tr>
+              <tr>
+                <th>Edited review deduplication</th>
+                <td class="col-ours">Updates existing Jira/JSM ticket with comment</td>
+                <td>Alert routing</td>
+                <td>Alert routing</td>
+                <td>Sentiment/alert stream</td>
+                <td>Helpdesk ticket updates</td>
+              </tr>
+              <tr>
+                <th>Pricing (verified Dec 2026)</th>
+                <td class="col-ours">100% Free ($0) on Atlassian Marketplace</td>
+                <td>$19–$99 / month</td>
+                <td>$49–$399 / month (no free plan)</td>
+                <td>$59–$219 / month</td>
+                <td>$179–$599 / month for workflow tier</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="band band-alt">
+      <div class="wrap arch-grid">
+        <div>
+          <h2>Security &amp; strict egress</h2>
+          <p class="section-intro">
+            App Review Triage never asks for Jira Personal Access Tokens and never sends Jira issue text or user data outside Atlassian.
+          </p>
+          <p>
+            All Jira and JSM calls use Atlassian Forge OAuth (<span class="code-inline">asApp()</span> for hourly scheduled polling and <span class="code-inline">asUser()</span> for interactive configuration). Customer-supplied Google Play Service Account JSON and optional Apple App Store Connect <span class="code-inline">.p8</span> private keys are stored exclusively with Forge encrypted secret storage (<span class="code-inline">kvs.setSecret()</span>) and are never returned to the browser or written to logs.
+          </p>
+          <p>
+            Read the complete <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a> for full data retention and deletion details.
+          </p>
+        </div>
+
+        <div>
+          <pre class="code-block"><code># Exact declared Forge egress allowlist (manifest.yml)
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - read:jira-user
+    - write:jira-work
+    - read:servicedesk-request
+    - write:servicedesk-request
+  external:
+    fetch:
+      backend:
+        - address: itunes.apple.com
+        - address: api.appstoreconnect.apple.com
+        - address: oauth2.googleapis.com
+        - address: androidpublisher.googleapis.com</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band">
+      <div class="wrap">
+        <h2>Common questions</h2>
+        <p class="section-intro">
+          Direct answers on how Apple App Store RSS, Google Play Developer API's 7-day rolling window, and Jira/JSM deduplication work.
+        </p>
+
+        <div class="qa-list">
+          <article class="qa-item">
+            <h3>How do I send App Store and Google Play reviews to Jira Service Management?</h3>
+            <p>
+              Install App Review Triage from Atlassian Marketplace, opt in your JSM project, paste your Apple App Store ID for instant keyless iOS polling (or add your Google Play Service Account JSON), and choose your target JSM Request Type in Routing &amp; Filters. Matching 1–3 star reviews become deduplicated JSM tickets automatically every hour.
+            </p>
+          </article>
+          <article class="qa-item">
+            <h3>Why does Google Play only return the last 7 days of reviews?</h3>
+            <p>
+              Google's official Android Publisher <span class="code-inline">reviews.list</span> API only exposes reviews created or modified within the past 7 days. App Review Triage polls every hour on Forge and archives every qualifying review into Jira or JSM with its device model, Android OS version, and app version before it expires.
+            </p>
+          </article>
+          <article class="qa-item">
+            <h3>What is a cheaper alternative to AppFollow for Jira bug triage?</h3>
+            <p>
+              If your team only needs 1–3 star store reviews routed into Jira bugs or JSM tickets rather than an ASO suite, App Review Triage runs natively on Atlassian Forge for $0 (compared to $179/month for AppFollow Essential or $49–$219/month for Review Expert and Appbot).
+            </p>
+          </article>
+          <article class="qa-item">
+            <h3>What happens when a user edits their App Store or Google Play review?</h3>
+            <p>
+              Each store review ID maps to a single Jira or JSM issue key in per-project Forge KVS storage. If a user updates their review text or changes their star rating, App Review Triage posts a comment on the existing issue and updates priority instead of opening a duplicate ticket.
+            </p>
+          </article>
+          <article class="qa-item">
+            <h3>Can I test the filter rules without spamming my Jira backlog?</h3>
+            <p>
+              Yes. Click Test Fetch &amp; Dry Run at any time to fetch live reviews from iTunes RSS, App Store Connect, or Google Play and inspect which reviews match your star and bug-keyword rules with zero Jira tickets created.
+            </p>
+          </article>
+          <article class="qa-item">
+            <h3>How are Google Play Service Account JSON and Apple .p8 keys protected?</h3>
+            <p>
+              Both credentials are encrypted at rest per installation inside Atlassian Forge Secret Store via <span class="code-inline">@forge/kvs kvs.setSecret()</span>. They are never logged, never returned to the browser UI after saving, and never sent to any third-party server.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="band band-alt">
+      <div class="wrap">
+        <div class="pricing-strip" id="support">
+          <div>
+            <h2>100% Free for Jira Cloud &amp; JSM</h2>
+            <p class="price-figure">$0 / month</p>
+            <p class="section-intro" style="margin-bottom:0;">
+              100% Free on Atlassian Marketplace for all Jira Cloud and JSM sites with no external account, no credit card, and no feature gates. Any future paid tier above 10 users will remain $0 for teams up to 10 users.
+            </p>
+          </div>
+          <div>
+            <p style="margin:0 0 16px;color:var(--ink-muted);">
+              Need help configuring Google Play Console API permissions, JSM Request Types, or custom keyword rules?
+            </p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a class="btn btn-primary" href="mailto:benthepythondev0@gmail.com?subject=App%20Review%20Triage%20for%20Jira%20%26%20JSM%20Support" data-ie-cta="support_email" data-qa-skip>Email support</a>
+              <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>App Review Triage for Jira &amp; JSM — Independent Atlassian Forge app. Not affiliated with or endorsed by Atlassian, Apple, or Google.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="mailto:benthepythondev0@gmail.com" data-qa-skip>benthepythondev0@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Exact deterministic fixture dataset matching test/fixtures/itunes-rss.json & google-play.json
+      var samples = [
+        {
+          store: 'Apple App Store (US)',
+          rating: 1,
+          title: 'Crashes every time I open Checkout',
+          body: 'Updated to 4.12.0 this morning and the app crashes immediately whenever I tap Checkout on iPhone 15 Pro.',
+          version: '4.12.0',
+          device: 'Reported in text (RSS)',
+          qualifies: true,
+          reason: '1-star review (<= 2★ threshold)',
+          decision: 'Creates MOB-105 (High)',
+          summary: '[App Store 1★ v4.12.0] Crashes every time I open Checkout',
+          prio: 'High · Bug / JSM Mobile Bug',
+          labels: ['app-v4.12.0', 'store-app-store', 'rating-1-star']
+        },
+        {
+          store: 'Google Play (DE)',
+          rating: 2,
+          title: 'Notification settings screen is broken and resets to off after restarting the phone.',
+          body: 'Notification settings screen is broken and resets to off after restarting the phone.',
+          version: '4.12.0 (41200)',
+          device: 'Samsung Galaxy S24 · Android 14 (API 34)',
+          qualifies: true,
+          reason: '2-star review (<= 2★ threshold)',
+          decision: 'Creates MOB-106 (Medium)',
+          summary: '[Google Play 2★ v4.12.0] Notification settings screen is broken and resets to off after restarting the phone.',
+          prio: 'Medium · Bug / JSM Mobile Bug',
+          labels: ['app-v4.12.0', 'store-google-play', 'rating-2-star']
+        },
+        {
+          store: 'Apple App Store (US)',
+          rating: 3,
+          title: 'Good app but Apple Pay payment error',
+          body: 'Usually reliable, but renewal threw a payment error twice on 4.12.0.',
+          version: '4.12.0',
+          device: 'Reported in text (RSS)',
+          qualifies: true,
+          reason: '3-star review matching keywords: error, payment',
+          decision: 'Creates MOB-107 (Low)',
+          summary: '[App Store 3★ v4.12.0] Good app but Apple Pay payment error',
+          prio: 'Low · Bug / JSM Mobile Bug',
+          labels: ['app-v4.12.0', 'store-app-store', 'rating-3-star']
+        },
+        {
+          store: 'Apple App Store (US)',
+          rating: 3,
+          title: 'Solid stability, wish there were custom themes',
+          body: 'No crashes and no bugs at all, just hoping for more color themes in a future update.',
+          version: '4.11.4',
+          device: 'Reported in text (RSS)',
+          qualifies: false,
+          reason: '3-star review without bug keywords (negated phrases ignored)',
+          decision: 'Filtered out (0 tickets)',
+          summary: 'Skipped — stays out of your Jira backlog',
+          prio: 'No ticket created',
+          labels: ['filtered-noise']
+        }
+      ];
+
+      function renderSample(idx) {
+        var s = samples[idx] || samples[0];
+        var dec = document.getElementById('wb-decision');
+        dec.textContent = s.decision;
+        dec.className = 'wb-status ' + (s.qualifies ? 'wb-status-pass' : 'wb-status-skip');
+        document.getElementById('wb-review-title').textContent = s.title;
+        document.getElementById('wb-review-body').textContent = s.body;
+        document.getElementById('wb-store').textContent = s.store;
+        document.getElementById('wb-version').textContent = s.version;
+        document.getElementById('wb-device').textContent = s.device;
+        document.getElementById('wb-reason').textContent = s.reason;
+        document.getElementById('wb-ticket-summary').textContent = s.summary;
+        document.getElementById('wb-ticket-prio').textContent = s.prio;
+        var labelsEl = document.getElementById('wb-ticket-labels');
+        labelsEl.innerHTML = '';
+        for (var i = 0; i < s.labels.length; i++) {
+          var span = document.createElement('span');
+          span.className = 'code-inline';
+          span.textContent = s.labels[i];
+          labelsEl.appendChild(span);
+          if (i + 1 < s.labels.length) labelsEl.appendChild(document.createTextNode(' '));
+        }
+      }
+
+      var buttons = document.querySelectorAll('.review-pick');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          renderSample(Number(btn.getAttribute('data-sample') || 0));
+        });
+      });
+
+      // First-party Day-0 ad attribution capture (gclid + utm_* persisted across session)
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var keys = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+        var attr = {};
+        try { attr = JSON.parse(localStorage.getItem('ie_attr') || '{}') || {}; } catch (e) {}
+        var changed = false;
+        keys.forEach(function (k) {
+          var v = params.get(k);
+          if (v) { attr[k] = v; changed = true; }
+        });
+        if (!attr.session_id) {
+          attr.session_id = 'ie_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          changed = true;
+        }
+        if (changed) {
+          try { localStorage.setItem('ie_attr', JSON.stringify(attr)); } catch (e) {}
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'pricing_view',
+          session_id: attr.session_id,
+          gclid: attr.gclid || '',
+          utm_source: attr.utm_source || '',
+          utm_medium: attr.utm_medium || '',
+          utm_campaign: attr.utm_campaign || ''
+        });
+        document.querySelectorAll('[data-ie-cta]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            window.dataLayer.push({
+              event: 'cta_click',
+              cta_id: el.getAttribute('data-ie-cta'),
+              session_id: attr.session_id,
+              gclid: attr.gclid || '',
+              utm_source: attr.utm_source || '',
+              utm_campaign: attr.utm_campaign || ''
+            });
+          });
+        });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
