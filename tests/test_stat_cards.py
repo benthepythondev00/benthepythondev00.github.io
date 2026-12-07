@@ -101,7 +101,7 @@ class StatCardTest(unittest.TestCase):
                 expected = "index,follow,max-image-preview:large" if key in self.shared else "noindex,follow"
                 self.assertEqual(robots.group(1), expected)
                 canonical = re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1)
-                self.assertTrue(canonical.endswith(f"/stat-card/{channel['platform']}/{channel['handle']}/"), canonical)
+                self.assertEqual(canonical, f"{SITE}/stat-card/{channel['platform']}/{channel['handle']}/")
                 og = re.search(r'<meta property="og:image" content="([^"]+)"', page).group(1)
                 self.assertEqual(og, canonical + "card.png")
 
