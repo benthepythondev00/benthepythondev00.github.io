@@ -1,6 +1,6 @@
 ---
 name: apify-best-buy-prices
-description: Best Buy API alternative: export product prices, deals, open-box offers and SKUs, or schedule it to catch new deals and price drops automatically. JSON & CSV. Use when you track Best Buy prices: product rows with price, deals, open-box offers and SKU, and a scheduled monitor that flags new deals and price drops. Runs on Apify as benthepythondev/bestbuy-scraper at $0.0025 per dataset row.
+description: "Best Buy API alternative: export product prices, deals, open-box offers and SKUs, or schedule it to catch new deals and price drops automatically. JSON & CSV. Use when you track Best Buy prices: product rows with price, deals, open-box offers and SKU, and a scheduled monitor that flags new deals and price drops. Runs on Apify as benthepythondev/bestbuy-scraper at $0.0025 per dataset row."
 ---
 
 # Best Buy Scraper + Price Change Monitor: Deals & Open-Box

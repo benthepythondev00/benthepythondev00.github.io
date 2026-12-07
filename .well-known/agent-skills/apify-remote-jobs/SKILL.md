@@ -1,6 +1,6 @@
 ---
 name: apify-remote-jobs
-description: Remote jobs API alternative: aggregate remote listings across 7 boards with verified worldwide vs US-only eligibility proof and new-job monitoring. JSON & CSV. Use when you need remote job rows you can actually apply to: each row is labelled worldwide, region-restricted or unclear, and the employer's own sentence is… Runs on Apify as benthepythondev/remote-jobs-aggregator at $0.015 per dataset row.
+description: "Remote jobs API alternative: aggregate remote listings across 7 boards with verified worldwide vs US-only eligibility proof and new-job monitoring. JSON & CSV. Use when you need remote job rows you can actually apply to: each row is labelled worldwide, region-restricted or unclear, and the employer's own sentence is… Runs on Apify as benthepythondev/remote-jobs-aggregator at $0.015 per dataset row."
 ---
 
 # Remote Jobs Scraper: Worldwide vs US-only Filter, 7 Boards

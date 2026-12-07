@@ -1,6 +1,6 @@
 ---
 name: apify-coingecko-market-data
-description: Scrape CoinGecko crypto data: live prices, market caps, historical charts, trending coins & categories. Bitcoin, Ethereum & more. No API key. Export JSON/CSV. Use when you need CoinGecko market data without an API key: live prices, market caps, historical charts, trending coins and categories. Runs on Apify as benthepythondev/crypto-intelligence at $0.001 per dataset row.
+description: "Scrape CoinGecko crypto data: live prices, market caps, historical charts, trending coins & categories. Bitcoin, Ethereum & more. No API key. Export JSON/CSV. Use when you need CoinGecko market data without an API key: live prices, market caps, historical charts, trending coins and categories. Runs on Apify as benthepythondev/crypto-intelligence at $0.001 per dataset row."
 ---
 
 # 🪙 Crypto Intelligence - CoinGecko Market Data

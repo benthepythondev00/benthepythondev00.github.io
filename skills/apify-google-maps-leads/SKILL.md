@@ -1,6 +1,6 @@
 ---
 name: apify-google-maps-leads
-description: Build local lead lists from Google Maps: name, phone, website, address and rating for any niche in any city. Emails from websites included. CSV or JSON. Use when you are building a local lead list for a niche in a city and need name, phone, website, address, rating and the emails published on each business's… Runs on Apify as benthepythondev/google-maps-business-scraper at $0.01 per dataset row.
+description: "Build local lead lists from Google Maps: name, phone, website, address and rating for any niche in any city. Emails from websites included. CSV or JSON. Use when you are building a local lead list for a niche in a city and need name, phone, website, address, rating and the emails published on each business's… Runs on Apify as benthepythondev/google-maps-business-scraper at $0.01 per dataset row."
 ---
 
 # Google Maps Scraper - Business Leads by City: Phone & Website

@@ -1,6 +1,6 @@
 ---
 name: apify-tech-stack-detector
-description: Find a website's email provider and connected SaaS tools from DNS, plus its CMS, frameworks, analytics, payments and CDN. Bulk URLs, JSON, CSV and API. Use when you are qualifying a list of domains and need the email provider and SaaS tools read from DNS, plus CMS, frameworks, analytics, payments and CDN from… Runs on Apify as benthepythondev/tech-stack-detector at $0.0025 per dataset row.
+description: "Find a website's email provider and connected SaaS tools from DNS, plus its CMS, frameworks, analytics, payments and CDN. Bulk URLs, JSON, CSV and API. Use when you are qualifying a list of domains and need the email provider and SaaS tools read from DNS, plus CMS, frameworks, analytics, payments and CDN from… Runs on Apify as benthepythondev/tech-stack-detector at $0.0025 per dataset row."
 ---
 
 # Tech Stack Detector - Wappalyzer & BuiltWith Alternative
