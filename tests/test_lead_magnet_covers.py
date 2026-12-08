@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import math
 import os
+from pathlib import Path
 import sys
 import unittest
 
@@ -43,32 +45,78 @@ class CoverAssetTests(unittest.TestCase):
 
 class CoverArithmeticTests(unittest.TestCase):
     """The sheet on the debt cover has to be the workbook's arithmetic, or the cover promises numbers the file
-    cannot produce."""
+    cannot produce. QA found eight of ten Months cells wrong; these tests recompute every one independently."""
 
-    def test_totals_row_is_the_sum_of_the_ten_rows(self):
-        balances = [int(row[1].replace(",", "")) for row in c.SHEET_ROWS]
-        minimums = [int(row[3]) for row in c.SHEET_ROWS]
+    def test_months_column_is_the_real_nper_amortisation(self):
+        for name, balance, apr, minimum in c.SHEET_RAW:
+            # the same closed form Excel's NPER solves, written out here so the test does not trust the subject
+            rate = apr / 100 / 12
+            expected = balance / minimum if rate == 0 else -math.log(1 - rate * balance / minimum) / math.log(1 + rate)
+            displayed = c.nper_months(balance, apr, minimum)
+            self.assertEqual(math.ceil(round(expected, 6)), displayed, f"{name} months")
+            self.assertGreater(displayed, 0)
+
+    def test_the_known_hard_cases_from_the_qa_report(self):
+        # QA's independently computed values, row by row
+        expected = {
+            "Overdraft": 34, "Van repair card": 28, "Family loan": 18, "Furniture finance": 28,
+            "Store card": 55, "Medical payment plan": 25, "Card balance transfer": 54,
+            "Credit union loan": 43, "Car loan": 31, "Student loan": 73,
+        }
+        self.assertEqual({row[0]: int(row[4]) for row in c.SHEET_ROWS}, expected)
+
+    def test_totals_are_the_sums_and_the_max(self):
+        balances = [row[1] for row in c.SHEET_RAW]
+        minimums = [row[3] for row in c.SHEET_RAW]
         months = [int(row[4]) for row in c.SHEET_ROWS]
-        self.assertEqual(len(c.SHEET_ROWS), 10)
-        self.assertEqual(sum(balances), 35_100)
-        self.assertEqual(sum(minimums), 998)
-        self.assertEqual(max(months), 63)
-
-    def test_weighted_apr_matches_the_totals_row(self):
-        weighted = sum(int(row[1].replace(",", "")) * float(row[2].rstrip("%")) for row in c.SHEET_ROWS)
-        total = sum(int(row[1].replace(",", "")) for row in c.SHEET_ROWS)
-        self.assertEqual(round(weighted / total, 1), 9.5)
+        self.assertEqual(c.SHEET_TOTALS["balance"], sum(balances))
+        self.assertEqual(c.SHEET_TOTALS["minimum"], sum(minimums))
+        self.assertEqual(c.SHEET_TOTALS["months"], max(months))
+        weighted = sum(b * a / 100 for _, b, a, _ in c.SHEET_RAW) / sum(balances)
+        self.assertEqual(c.SHEET_TOTALS["apr"], round(weighted * 100, 1))
 
     def test_rows_are_ordered_by_snowball_order_smallest_first(self):
-        balances = [int(row[1].replace(",", "")) for row in c.SHEET_ROWS]
+        balances = [row[1] for row in c.SHEET_RAW]
         self.assertEqual(balances, sorted(balances))
+        self.assertEqual(len(balances), 10)
 
-    def test_html_carries_the_real_numbers_and_no_placeholder(self):
+    def test_html_carries_the_computed_numbers_and_no_placeholder(self):
         html = c.render_cover_html(c.MAGNETS_META[0], [])
-        for claim in ("$35,100", "$998", "9.5%", "10 creditor rows", "NPER", "Pay what you want"):
+        for claim in (f'${c.SHEET_TOTALS["balance"]:,}', f'{c.SHEET_TOTALS["apr"]}%',
+                      str(c.SHEET_TOTALS["months"]), "10 creditor rows", "NPER", "Pay what you want",
+                      "an example with ten debts"):
             self.assertIn(claim, html, f"cover is missing {claim!r}")
         for banned in ("lorem", "Lorem", "TODO", "example.com"):
             self.assertNotIn(banned, html)
+
+    def test_the_displayed_formula_is_the_workbook_formula(self):
+        html = c.render_cover_html(c.MAGNETS_META[0], [])
+        self.assertIn("NPER(C4/100/12,-D4,B4)", html)
+        self.assertIn('<span class="ref">F4</span>', html)
+
+
+class CoverLayoutTests(unittest.TestCase):
+    """QA: the spec text touched the panel seam with zero right padding, and a floating caption sat over the
+    page stack. Both are structural, so both get a test."""
+
+    def test_left_column_keeps_clear_of_the_panel_seam(self):
+        html = c.render_cover_html(c.MAGNETS_META[0], [])
+        self.assertIn("padding: 46px 44px 46px 56px", html, "the left column has no right padding")
+        self.assertIn("min-width: 0", html, "the spec column cannot wrap")
+        for spec in c.MAGNETS_META:
+            for line in spec["specs"]:
+                self.assertLessEqual(len(line), 42, f"spec line too long for the column: {line!r}")
+
+    def test_no_floating_caption_remains_on_any_cover(self):
+        dummy_pages = [Path("/tmp/page-1.png"), Path("/tmp/page-2.png"), Path("/tmp/page-3.png")]
+        for spec in c.MAGNETS_META:
+            shots = [] if spec["preview"] == "sheet" else dummy_pages
+            html = c.render_cover_html(spec, shots)
+            self.assertNotIn('class="cap"', html, f'{spec["slug"]} still has a floating caption')
+            self.assertNotIn("position: absolute; left: 34px; bottom: 26px", html)
+
+    def test_committed_covers_verify(self):
+        self.assertEqual(len(c.verify()), 3)
 
 
 if __name__ == "__main__":

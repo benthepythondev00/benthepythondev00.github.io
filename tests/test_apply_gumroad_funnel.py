@@ -224,3 +224,101 @@ class DriftTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VerifyModeTests(unittest.TestCase):
+    """`--verify` has to judge the live store, not the change this script intends to make. QA found the
+    earlier version exiting 0 against a store that still carried the old copy and no starters at all."""
+
+    def setUp(self):
+        self.stale = [
+            product(a.CLEARLEDGER_ID, "ClearLedger 2027 — Automated Personal Finance & Debt Freedom Spreadsheet",
+                    tags=["debt snowball"], description="old copy"),
+            product(a.CELLWORK_DEBT_ID, "Cellwork — Debt Snowball & Annual Family Finance Suite",
+                    tags=["debt snowball"], description="old copy"),
+        ]
+        self.applied = [
+            product(a.CLEARLEDGER_ID, a.CLEARLEDGER_NAME, description=a.CLEARLEDGER_DESCRIPTION,
+                    tags=list(a.CLEARLEDGER_TAGS)),
+            product(a.CELLWORK_DEBT_ID, a.CELLWORK_DEBT_NAME, description=a.CELLWORK_DEBT_DESCRIPTION,
+                    tags=list(a.CELLWORK_DEBT_TAGS)),
+        ]
+        for spec in a.MAGNETS:
+            self.applied.append(
+                product(f'{spec["slug"]}-id==', spec["name"], price=0, published=True,
+                        description=spec["description"], tags=list(spec["tags"]),
+                        files=[{"name": spec["file_name"]}], custom_permalink=spec["permalink"],
+                        custom_receipt=spec["receipt"], customizable_price=True)
+            )
+
+    def _run_verify(self, products: list[dict]) -> int:
+        fake = FakeGumroad(products)
+        real_http, real_token = a.http_json, a.token
+        a.http_json, a.token = fake, lambda: "tok"
+        try:
+            return a.main(["--verify", "--json"])
+        finally:
+            a.http_json, a.token = real_http, real_token
+
+    def test_verify_fails_on_a_stale_store(self):
+        self.assertEqual(self._run_verify(self.stale), 1, "verify passed a store that still has the old copy")
+
+    def test_verify_fails_when_a_starter_is_absent(self):
+        self.assertEqual(self._run_verify(self.applied[:2]), 1, "verify passed a store missing the starters")
+
+    def test_verify_fails_when_a_starter_lost_its_file(self):
+        broken = [dict(p) for p in self.applied]
+        broken[2]["files"] = []
+        self.assertEqual(self._run_verify(broken), 1, "verify passed a listing with no file attached")
+
+    def test_verify_passes_only_when_the_store_carries_everything(self):
+        self.assertEqual(self._run_verify(self.applied), 0)
+
+    def test_a_dry_run_reports_the_live_state_not_the_plan(self):
+        plan = a.plan_listings(self.stale)[0]
+        fake = FakeGumroad(self.stale)
+        out = a.apply_listing(plan, "tok", execute=False, call=fake)
+        self.assertEqual(fake.calls, [])
+        self.assertIn("Tiller", out["missing_claims"], "a dry run judged its own plan instead of the live page")
+
+    def test_a_missing_starter_is_an_error_in_a_dry_run(self):
+        out = a.apply_magnet(a.MAGNETS[0], self.stale, "tok", execute=False, call=FakeGumroad(self.stale))
+        self.assertEqual(out["action"], "missing")
+        self.assertEqual(out["missing_claims"], ["listing absent from the store"])
+
+
+class CoverTests(unittest.TestCase):
+    def setUp(self):
+        self.spec = a.MAGNETS[0]
+
+    def test_a_cover_that_is_not_public_yet_is_skipped_not_attached(self):
+        fake = FakeGumroad([])
+        status = a.attach_cover("pid==", self.spec, "tok", fake, probe=lambda url: 404)
+        self.assertIn("skipped", status)
+        self.assertEqual(fake.calls, [], "it tried to attach a cover the host does not serve yet")
+
+    def test_a_public_cover_is_attached(self):
+        fake = FakeGumroad([])
+        status = a.attach_cover("pid==", self.spec, "tok", fake, probe=lambda url: 200)
+        self.assertEqual(status, "attached")
+
+    def test_covers_only_attaches_to_existing_listings_and_creates_nothing(self):
+        products = [product(f'{spec["slug"]}-id==', spec["name"], custom_permalink=spec["permalink"])
+                    for spec in a.MAGNETS]
+        fake = FakeGumroad(products)
+        report = self._covers(products, fake)
+        self.assertEqual([entry["status"] for entry in report], ["attached"] * 3)
+        self.assertEqual(fake.created, [], "covers-only created a listing")
+
+    def test_covers_only_names_the_missing_listing(self):
+        fake = FakeGumroad([])
+        report = self._covers([], fake)
+        self.assertTrue(all(entry["status"] == "listing absent from the store" for entry in report))
+
+    def _covers(self, products, fake):
+        real_http, real_token, real_probe = a.http_json, a.token, a.http_probe
+        a.http_json, a.token, a.http_probe = fake, lambda: "tok", lambda url, timeout=10: 200
+        try:
+            return a.covers_only(products, "tok", fake, lambda url, timeout=10: 200)
+        finally:
+            a.http_json, a.token, a.http_probe = real_http, real_token, real_probe

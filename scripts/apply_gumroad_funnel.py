@@ -228,6 +228,7 @@ MAGNETS = [
 
 # Every magnet is $0 with pay-what-you-want open, so a tip is possible but never required.
 MAGNET_PRICE = 0
+STORE_URL = "https://benthepythondev.gumroad.com/l"
 
 
 class GumroadError(RuntimeError):
@@ -256,6 +257,19 @@ def http_json(method: str, url: str, data: bytes | None = None, headers: dict | 
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", "replace")[:300]
         raise GumroadError(f"{method} {url.split('?')[0]} answered {exc.code}: {body}") from exc
+
+
+def http_probe(url: str, timeout: int = 10) -> int:
+    """The HTTP status of a public asset. A cover can only be attached once GitHub Pages serves it, which is
+    after the merge and the Pages deploy; this is how the script knows rather than guessing."""
+    request = urllib.request.Request(url, method="HEAD")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.status
+    except urllib.error.HTTPError as exc:
+        return exc.code
+    except urllib.error.URLError:
+        return 0
 
 
 def http_put_part(url: str, body: bytes, timeout: int = 180) -> str:
@@ -408,20 +422,20 @@ def apply_listing(plan: dict, tok: str, execute: bool, call=http_json) -> dict:
         updated = update_product(plan["id"], fields, tok, call)
         product = updated
     else:
-        product = {**live, "name": plan["name"], "description": plan["description"], "tags": plan["tags"]}
-    missing = problem_list(product, plan["must_have"])
+        product = live  # a dry run reads the store as it is, never a pretend post-update version
     return {
         "id": plan["id"],
         "action": "updated" if execute else "would update",
         "name_changed": (live.get("name") or "") != plan["name"],
         "old_name": live.get("name"),
+        "name": product.get("name") or "",
         "tags": product.get("tags") or [],
-        "missing_claims": missing,
+        "missing_claims": problem_list(product, plan["must_have"]),
         "diff": diff_text(live.get("description") or "", plan["description"], "description"),
     }
 
 
-def apply_magnet(spec: dict, products: list[dict], tok: str, execute: bool, call=http_json) -> dict:
+def apply_magnet(spec: dict, products: list[dict], tok: str, execute: bool, call=http_json, probe=None) -> dict:
     existing = find_magnet(products, spec)
     out: dict = {"slug": spec["slug"], "action": "", "id": "", "missing_claims": []}
 
@@ -440,8 +454,14 @@ def apply_magnet(spec: dict, products: list[dict], tok: str, execute: bool, call
         else:
             product = {**existing, "name": spec["name"], "description": spec["description"], "tags": spec["tags"]}
     else:
-        out["action"] = "created" if execute else "would create"
+        out["action"] = "created" if execute else "missing"
         product = {"name": spec["name"], "description": spec["description"], "price": MAGNET_PRICE}
+        if not execute:
+            # nothing to verify against: the listing does not exist on the store
+            out.update({"id": "", "price": None, "published": False, "files": [],
+                        "url": f"{STORE_URL}/{spec['permalink']}",
+                        "missing_claims": ["listing absent from the store"]})
+            return out
         if execute:
             created = call(
                 "POST",
@@ -465,12 +485,7 @@ def apply_magnet(spec: dict, products: list[dict], tok: str, execute: bool, call
             tag_fields += [("tags[]", tag) for tag in spec["tags"]]
             tag_fields += [("customizable_price", "true"), ("custom_permalink", spec["permalink"]), ("custom_receipt", spec["receipt"])]
             product = update_product(product_id, tag_fields[1:], tok, call)
-            call(
-                "POST",
-                f"{API}/products/{urllib.parse.quote(product_id)}/covers",
-                data=_form([("access_token", tok), ("url", spec["cover"])]),
-                headers={"content-type": "application/x-www-form-urlencoded"},
-            )
+            out["cover"] = attach_cover(product_id, spec, tok, call, probe)
             enabled = call(
                 "PUT",
                 f"{API}/products/{urllib.parse.quote(product_id)}/enable",
@@ -487,7 +502,39 @@ def apply_magnet(spec: dict, products: list[dict], tok: str, execute: bool, call
     out["customizable_price"] = product.get("customizable_price")
     out["files"] = [f.get("name") for f in (product.get("files") or [])]
     out["url"] = product.get("short_url") or ""
-    out["missing_claims"] = problem_list(product, spec["must_have"])
+    missing = problem_list(product, spec["must_have"])
+    attached = [f.get("name") for f in (product.get("files") or [])]
+    if spec["file_name"] not in attached:
+        missing.append(f'file {spec["file_name"]} not attached')
+    out["missing_claims"] = missing
+    return out
+
+
+def attach_cover(product_id: str, spec: dict, tok: str, call=http_json, probe=None) -> str:
+    """Attach the listing cover once its public URL answers. Returns a short status for the report."""
+    status = (probe or http_probe)(spec["cover"])
+    if status != 200:
+        return f"skipped: {spec['cover']} answered {status or 'no connection'}, not public yet"
+    payload = call(
+        "POST",
+        f"{API}/products/{urllib.parse.quote(product_id)}/covers",
+        data=_form([("access_token", tok), ("url", spec["cover"])]),
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    return "attached" if payload.get("success") else f"refused: {str(payload.get('message'))[:120]}"
+
+
+def covers_only(products: list[dict], tok: str, call=http_json, probe=None) -> list[dict]:
+    """Attach any missing covers to listings that already exist. Idempotent, and the step to run after the
+    GitHub Pages deploy publishes /covers/free-*.png (Gumroad fetches the image itself)."""
+    out: list[dict] = []
+    for spec in MAGNETS:
+        found = find_magnet(products, spec)
+        if not found:
+            out.append({"slug": spec["slug"], "status": "listing absent from the store"})
+            continue
+        out.append({"slug": spec["slug"], "status": attach_cover(found["id"], spec, tok, call, probe),
+                    "id": found["id"], "url": found.get("short_url") or ""})
     return out
 
 
@@ -504,18 +551,19 @@ def workflow_gate(tok: str, call=http_json) -> dict:
     }
 
 
-def run(execute: bool) -> dict:
-    tok = token()
-    products = list_products(tok)
+def run(execute: bool, call=None, probe=None, tok: str = "") -> dict:
+    call = call or http_json
+    tok = tok or token()
+    products = list_products(tok, call)
     plans = plan_listings(products)
     report: dict = {"success": True, "execute": execute, "listings": [], "magnets": [], "workflow": {}}
     for plan in plans:
-        report["listings"].append(apply_listing(plan, tok, execute))
+        report["listings"].append(apply_listing(plan, tok, execute, call))
     if execute:
-        products = list_products(tok)  # re-read so a just-created magnet is found by a later step, not duplicated
+        products = list_products(tok, call)  # re-read so a just-created magnet is found, not duplicated
     for spec in MAGNETS:
-        report["magnets"].append(apply_magnet(spec, products, tok, execute))
-    report["workflow"] = workflow_gate(tok)
+        report["magnets"].append(apply_magnet(spec, products, tok, execute, call, probe))
+    report["workflow"] = workflow_gate(tok, call)
     missing = [
         {"item": entry["slug"] if "slug" in entry else entry["id"], "missing": entry["missing_claims"]}
         for entry in report["listings"] + report["magnets"]
@@ -531,9 +579,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--execute", action="store_true", help="write the changes (default is a dry run)")
     ap.add_argument("--verify", action="store_true", help="read-only: fail when the live store does not carry the copy")
     ap.add_argument("--json", action="store_true", help="print the report as one JSON object")
+    ap.add_argument("--covers-only", action="store_true",
+                    help="attach any missing listing covers to listings that already exist (run after the Pages deploy)")
     args = ap.parse_args(argv)
 
-    report = run(execute=args.execute)
+    if args.covers_only:
+        tok = token()
+        covers = covers_only(list_products(tok), tok)
+        print(json.dumps(covers, indent=2))
+        return 0 if all(entry["status"] in ("attached", "skipped") for entry in covers) else 1
+
+    try:
+        report = run(execute=args.execute)
+    except GumroadError as exc:
+        # a store that is missing one of the two listings is a failure of the live state, not a crash
+        print(f"live store is off: {exc}", file=sys.stderr)
+        return 1
     if args.json:
         print(json.dumps(report, indent=2))
     else:
@@ -545,6 +606,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f'  MISSING: {entry["missing_claims"]}')
         for entry in report["magnets"]:
             print(f'[magnet] {entry["action"]} {entry["slug"]} price={entry.get("price")} files={entry.get("files")}')
+            if entry.get("cover"):
+                print(f'  cover: {entry["cover"]}')
             if entry["missing_claims"]:
                 print(f'  MISSING: {entry["missing_claims"]}')
         print(f'[workflow] {report["workflow"]["gate"]}; day 0 rides in {report["workflow"]["day0_carried_by"]}')

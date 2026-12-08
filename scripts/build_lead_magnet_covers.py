@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -51,7 +52,7 @@ MAGNETS_META = [
         "sub": "Ten creditor rows with live Excel formulas: the payoff order, the months at minimums, and the interest each minimum payment buys.",
         "price": "$0",
         "price_note": "Pay what you want, once. No account, no subscription.",
-        "specs": ["Free spreadsheet: Excel .xlsx + Google Sheets", "10 creditor rows", "NPER, RANK, SUMPRODUCT"],
+        "specs": ["Free .xlsx + Google Sheets", "10 creditor rows", "NPER, RANK, SUMPRODUCT", "Right: an example with ten debts"],
     },
     {
         "slug": "free-estate-checklist",
@@ -75,20 +76,48 @@ MAGNETS_META = [
     },
 ]
 
-# Ten rows, ordered the way the sheet's RANK orders them (smallest balance first). The totals row is the
-# same arithmetic the workbook does: 35,100 balance, 9.5% weighted APR, 998 of minimums, 63 months (the max).
-SHEET_ROWS = [
-    ("Overdraft", "640", "19.9%", "25", "28"),
-    ("Van repair card", "830", "24.9%", "40", "24"),
-    ("Family loan", "900", "0.0%", "50", "18"),
-    ("Furniture finance", "1,180", "29.9%", "60", "21"),
-    ("Store card", "1,420", "26.4%", "45", "33"),
-    ("Medical payment plan", "2,050", "0.0%", "85", "25"),
-    ("Card balance transfer", "3,180", "22.9%", "95", "38"),
-    ("Credit union loan", "4,400", "8.9%", "120", "40"),
-    ("Car loan", "7,600", "6.2%", "268", "30"),
-    ("Student loan", "12,900", "5.4%", "210", "63"),
+def nper_months(balance: int, apr_percent: float, minimum: int) -> int:
+    """The number in the Months column: exactly what the workbook's ROUNDUP(NPER(apr/100/12,-min,bal),0) returns.
+    Written here so the cover cannot promise a number the file disputes; the test recomputes it independently."""
+    rate = apr_percent / 100 / 12
+    if rate == 0:
+        months = balance / minimum
+    else:
+        months = -math.log(1 - rate * balance / minimum) / math.log(1 + rate)
+    return math.ceil(round(months, 6))
+
+
+# Ten rows in the order the workbook's RANK puts them (smallest balance first). The Months column is computed,
+# never typed, and the totals row is the same arithmetic the workbook does.
+SHEET_RAW = [
+    ("Overdraft", 640, 19.9, 25),
+    ("Van repair card", 830, 24.9, 40),
+    ("Family loan", 900, 0.0, 50),
+    ("Furniture finance", 1180, 29.9, 60),
+    ("Store card", 1420, 26.4, 45),
+    ("Medical payment plan", 2050, 0.0, 85),
+    ("Card balance transfer", 3180, 22.9, 95),
+    ("Credit union loan", 4400, 8.9, 120),
+    ("Car loan", 7600, 6.2, 268),
+    ("Student loan", 12900, 5.4, 210),
 ]
+
+
+def sheet_rows() -> list[tuple[str, str, str, str, str]]:
+    """The ten display rows: formatted balance, APR and minimum, plus the computed months."""
+    return [
+        (name, f"{balance:,}", f"{apr:.1f}%", f"{minimum:,}", str(nper_months(balance, apr, minimum)))
+        for name, balance, apr, minimum in SHEET_RAW
+    ]
+
+
+SHEET_ROWS = sheet_rows()
+SHEET_TOTALS = {
+    "balance": sum(row[1] for row in SHEET_RAW),
+    "minimum": sum(row[3] for row in SHEET_RAW),
+    "months": max(int(row[4]) for row in SHEET_ROWS),
+    "apr": round(sum(row[1] * row[2] for row in SHEET_RAW) / sum(row[1] for row in SHEET_RAW), 1),
+}
 
 HEAD = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -107,7 +136,7 @@ HEAD = """<!doctype html>
     display: grid;
     grid-template-columns: 596px 1fr;
   }
-  .left { padding: 46px 0 46px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+  .left { padding: 46px 44px 46px 56px; display: flex; flex-direction: column; justify-content: space-between; }
   .mark { display: flex; align-items: center; gap: 12px; }
   .mark svg { display: block; }
   .mark span { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; }
@@ -118,13 +147,13 @@ HEAD = """<!doctype html>
     font-size: 76px; font-weight: 600; line-height: 0.96; letter-spacing: -0.022em;
   }
   .sub { margin-top: 26px; font-size: 18.5px; line-height: 1.52; color: #D8E2D9; max-width: 486px; }
-  .foot { display: flex; gap: 34px; align-items: flex-end; }
+  .foot { display: flex; gap: 28px; align-items: flex-end; }
   .price { font-family: 'Fraunces', Georgia, serif; font-size: 68px; font-weight: 700; color: #D49A2A; line-height: 0.9; }
   .price-note { margin-top: 8px; font-size: 13px; line-height: 1.45; color: #B9C9BC; max-width: 190px; }
-  .specs { display: flex; flex-direction: column; gap: 7px; padding-bottom: 4px; }
-  .specs span { font-size: 14.5px; color: #E4EBE5; }
+  .specs { display: flex; flex-direction: column; gap: 7px; padding-bottom: 4px; min-width: 0; }
+  .specs span { font-size: 14px; line-height: 1.35; color: #E4EBE5; }
   .panel { position: relative; background: #173F32; overflow: hidden; }
-  .cap { position: absolute; left: 34px; bottom: 26px; font-size: 12px; color: #9FB4A5; }
+
 </style></head><body>
 """
 
@@ -138,14 +167,14 @@ MARK = """<svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidde
 SHEET_PREVIEW = """
 <div class="sheet">
   <div class="bar"><span>free-10-creditor-debt-snowball.xlsx</span><span>Snowball Plan</span></div>
-  <div class="fx"><span class="ref">F2</span><span class="formula">=IFERROR(ROUNDUP(NPER(C2/100/12,-D2,B2),0),&quot;&quot;)</span></div>
+  <div class="fx"><span class="ref">F4</span><span class="formula">=IFERROR(ROUNDUP(NPER(C4/100/12,-D4,B4),0),&quot;&quot;)</span></div>
   <table>
     <thead><tr><th class="a">Creditor</th><th>Balance</th><th>APR</th><th>Minimum</th><th>Order</th><th>Months</th></tr></thead>
     <tbody>
       %(rows)s
     </tbody>
   </table>
-  <div class="totals"><span>Total</span><span>$35,100</span><span>9.5%%</span><span>$998</span><span></span><span>63</span></div>
+  <div class="totals"><span>Total</span><span>$%(total_balance)s</span><span>%(total_apr)s%%</span><span>$%(total_min)s</span><span></span><span>%(total_months)s</span></div>
 </div>
 """
 
@@ -206,23 +235,27 @@ def render_cover_html(spec: dict, page_shots: list[Path]) -> str:
             f'<tr><td class="a">{name}</td><td>${bal}</td><td>{apr}</td><td>${pay}</td><td>{order}</td><td>{months}</td></tr>'
             for order, (name, bal, apr, pay, months) in enumerate(SHEET_ROWS, start=1)
         )
-        panel = SHEET_PREVIEW % {"rows": rows}
+        panel = SHEET_PREVIEW % {
+            "rows": rows,
+            "total_balance": f'{SHEET_TOTALS["balance"]:,}',
+            "total_apr": f'{SHEET_TOTALS["apr"]:.1f}',
+            "total_min": f'{SHEET_TOTALS["minimum"]:,}',
+            "total_months": SHEET_TOTALS["months"],
+        }
         extra_css = SHEET_CSS
-        cap = "Example: ten rows filled in, the totals add up"
     else:
-        hero = f'<div class="page" style="width:300px"><img src="{page_shots[0].as_uri()}" alt=""></div>'
+        hero = f'<div class="page" style="width:312px"><img src="{page_shots[0].as_uri()}" alt=""></div>'
         rest = "".join(
-            f'<div class="page" style="width:198px"><img src="{shot.as_uri()}" alt=""></div>' for shot in page_shots[1:]
+            f'<div class="page" style="width:206px"><img src="{shot.as_uri()}" alt=""></div>' for shot in page_shots[1:]
         )
         panel = f'<div class="stack">{hero}<div class="col">{rest}</div></div>'
         extra_css = PAGE_STACK_CSS
-        cap = "All three pages, printed at A4"
 
     html = HEAD % {"title": spec["title"][0] + " " + spec["title"][1], "w": WIDTH, "h": HEIGHT}
     html += extra_css
     html += '</head><body>'
     html += left
-    html += f'<div class="panel">{panel}<div class="cap">{cap}</div></div>'
+    html += f'<div class="panel">{panel}</div>'
     html += "</body></html>"
     return html
 
