@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hacker News Buying-Intent Radar — 80% Noise Audit, Sample JSON &amp; PPE Benchmark</title>
+  <meta name="description" content="Live benchmark and sample JSON for benthepythondev/hacker-news-buying-intent-radar: 80% raw HN keyword noise filtered by Gemini Flash-Lite, 16.7% HN bio-domain rate, $0.006 per qualified lead.">
+  <link rel="canonical" href="https://benthepythondev00.github.io/hn-buying-intent-radar/">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hacker News Buying-Intent Radar — Live Noise Audit &amp; Sample JSON">
+  <meta property="og:description" content="Measured 80% raw HN keyword noise rate and 16.7% HN about bio-domain self-disclosure rate. Pay $0.01/run + $0.006 per qualified lead.">
+  <meta property="og:url" content="https://benthepythondev00.github.io/hn-buying-intent-radar/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Hacker News & Lobsters Buying-Intent Lead Radar",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cloud (Apify, REST API, MCP)",
+        "url": "https://apify.com/benthepythondev/hacker-news-buying-intent-radar",
+        "description": "Monitors Ask HN, Show HN, Hacker News comments via the official Algolia HN Search API, and optional Lobsters stories for software buying intent and competitor complaints using Gemini Flash-Lite.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.006",
+          "priceCurrency": "USD",
+          "description": "$0.01 per run start plus $0.006 per AI-qualified buying-intent lead. Filtered noise, duplicates, and status rows cost $0."
+        },
+        "author": {
+          "@type": "Person",
+          "name": "benthepythondev",
+          "url": "https://apify.com/benthepythondev"
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Hacker News Buying-Intent Noise Audit and Bio-Domain Benchmark",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "url": "https://benthepythondev00.github.io/hn-buying-intent-radar/",
+        "author": {
+          "@type": "Person",
+          "name": "benthepythondev"
+        },
+        "about": [
+          "Hacker News buying intent monitoring",
+          "Algolia HN Search API",
+          "Pay-Per-Event lead generation"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./">
+        <span class="wordmark-mark" aria-hidden="true">R</span>
+        <span>HN Buying-Intent Radar</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#audit">Audit</a>
+        <a href="#sample-json">Sample JSON</a>
+        <a href="#cost-math">Cost math</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="https://apify.com/benthepythondev/hacker-news-buying-intent-radar" data-track-cta="nav_apify" target="_blank" rel="noopener noreferrer">Run on Apify</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Hacker News buying-intent radar</h1>
+          <p>Monitor Ask HN, Show HN, Hacker News comments, and optional Lobsters stories via the official Algolia API, filter out 80% raw keyword noise with Gemini Flash-Lite, and pay $0.01 per run plus $0.006 per qualified lead.</p>
+          <p class="hero-meta">Published 2026-12-08 · Live actor <code>benthepythondev/hacker-news-buying-intent-radar</code> · Read-only, zero login, zero proxies.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://apify.com/benthepythondev/hacker-news-buying-intent-radar" data-track-cta="hero_apify" target="_blank" rel="noopener noreferrer">Run on Apify Store</a>
+            <a class="btn btn-secondary" href="#sample-json">Inspect live JSON</a>
+          </div>
+        </div>
+
+        <div class="bench" data-ui="audit-bench" aria-label="Live signal versus noise filter bench">
+          <div class="bench-head">
+            <span class="bench-title">Live cloud run audit</span>
+            <span class="bench-run">Run ShtV2DVfyeBaYAcYl · 2026-12-08</span>
+          </div>
+          <div class="bench-tabs" role="tablist" aria-label="Filter run items">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-bench-filter="all">All (5)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-bench-filter="qualified">Qualified (2)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-bench-filter="noise">Noise (3)</button>
+          </div>
+          <ul class="bench-list" id="bench-list">
+            <li class="bench-row">
+              <div>
+                <p class="bench-row-title">So all software is free as in money now?</p>
+                <p class="bench-row-sub">comment · switching_vendor · urgency 8/10 · mentions QuickBooks</p>
+              </div>
+              <span class="status-tag qualified">Qualified · $0.006</span>
+            </li>
+          </ul>
+          <div class="bench-foot">
+            <span>178 checked · 176 dropped free · 2 billed</span>
+            <span>Apify compute: $0.00174 · PPE charge: $0.022</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="audit">
+      <div class="wrap audit-grid">
+        <div class="metric-stack">
+          <div class="metric-item">
+            <div class="metric-num">80%</div>
+            <p class="metric-desc">Raw noise rate measured on Hacker News <code>"alternative to"</code> comments (16 of 20 hits were politics, science, or self-promotion rather than software buying intent).</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">16.7%</div>
+            <p class="metric-desc">Share of Hacker News buying-intent authors who explicitly self-disclose a public URL or company domain in their HN <code>about</code> bio (5 of 30, compared to 4–8% on Reddit).</p>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">13.2%</div>
+            <p class="metric-desc">Measured LLM plus compute cost share of Pay-Per-Event revenue ($0.0037 variable cost on $0.0280 revenue during the default-input smoke run).</p>
+          </div>
+        </div>
+
+        <div class="geo-prose">
+          <h2>Why raw HN keyword alerts waste time</h2>
+          <p>Raw Hacker News keyword monitoring matches text strings rather than purchase intent. In our live audit of Hacker News comments containing <code>"alternative to"</code>, 16 out of 20 results (80%) were non-commercial discussions about politics, hardware science, or founder self-promotion. In our live cloud run <code>ShtV2DVfyeBaYAcYl</code> on December 8, 2026, the actor scanned 178 fresh items across HN comments, Ask HN, and Show HN via the official free Algolia HN Search API, dropped 176 non-buying items at $0 charge, and saved 2 structured leads with 0 classifier errors.</p>
+          <p>For each qualified lead, the actor checks the author's public Hacker News <code>about</code> bio via <code>hn.algolia.com/api/v1/users/:author</code> and populates <code>authorBioUrl</code> and <code>publicBusinessDomain</code> only when explicitly written by the author. It never guesses private emails, never doxxes anonymous handles, and never auto-comments on Hacker News or Lobsters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="sample-json">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Live sample JSON output</h2>
+            <p>Anonymized output from cloud run <code>ShtV2DVfyeBaYAcYl</code> (2026-12-08) and the default-input smoke run (2026-12-07). Every run also emits free <code>source_status</code> audit rows so agents distinguish empty windows from upstream errors.</p>
+          </div>
+          <a class="btn btn-secondary" href="./sample-output.json">Open raw JSON</a>
+        </div>
+
+        <div data-ui="json-inspector">
+          <div class="json-controls">
+            <label class="control-group" for="filter-source">
+              <span>Source</span>
+              <select id="filter-source">
+                <option value="all">All sources</option>
+                <option value="comment">comment</option>
+                <option value="ask_hn">ask_hn</option>
+                <option value="show_hn">show_hn</option>
+              </select>
+            </label>
+            <label class="check-label" for="toggle-status">
+              <input type="checkbox" id="toggle-status" checked>
+              <span>Include free source_status rows</span>
+            </label>
+            <div class="json-actions">
+              <button type="button" class="btn btn-secondary" id="copy-json-btn">Copy JSON</button>
+            </div>
+          </div>
+          <pre class="code-panel" id="json-output" aria-live="polite">Loading sample output...</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="cost-math">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Pay-Per-Event cost compared to flat SaaS monitors</h2>
+            <p>Pricing is flat across all Apify tiers (FREE through DIAMOND): $0.01 per run start plus $0.006 per qualified lead. Filtered noise, duplicates skipped by <code>onlyNew</code>, and status rows cost $0.</p>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-box" data-ui="cost-calculator">
+            <h3>Monthly PPE estimator</h3>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="calc-runs">Scheduled runs per month</label>
+                <span id="calc-runs-val">30 runs</span>
+              </div>
+              <input type="range" id="calc-runs" min="1" max="90" step="1" value="30">
+            </div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="calc-leads">Qualified leads per month</label>
+                <span id="calc-leads-val">100 leads</span>
+              </div>
+              <input type="range" id="calc-leads" min="10" max="1000" step="10" value="100">
+            </div>
+            <div class="calc-result">
+              <div>
+                <div class="calc-figure-label">Estimated monthly PPE</div>
+                <div class="calc-figure-val accent" id="calc-ppe-total">$0.90</div>
+              </div>
+              <div>
+                <div class="calc-figure-label">Saved vs Syften Basic</div>
+                <div class="calc-figure-val" id="calc-savings">$29.05</div>
+              </div>
+            </div>
+            <p class="calc-note">Formula: <code>(runs × $0.01) + (qualified_leads × $0.006)</code>. Enforce a hard ceiling on every run with <code>maxChargeUsd</code>.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>Pricing model</th>
+                  <th>Monthly cost</th>
+                  <th>AI noise filter</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td>HN Buying-Intent Radar</td>
+                  <td>$0.01 start + $0.006/lead</td>
+                  <td id="table-ppe-price">$0.90/mo</td>
+                  <td>Yes (noise billed $0)</td>
+                </tr>
+                <tr>
+                  <td>Syften Basic</td>
+                  <td>Flat SaaS subscription</td>
+                  <td>$29.95/mo</td>
+                  <td>Manual boolean rules</td>
+                </tr>
+                <tr>
+                  <td>F5Bot Gold</td>
+                  <td>Flat SaaS subscription</td>
+                  <td>$49.99/mo</td>
+                  <td>Yes (Gold tier)</td>
+                </tr>
+                <tr>
+                  <td>KWatch Business</td>
+                  <td>Flat SaaS subscription</td>
+                  <td>$79.00/mo</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td>Octolens Pro (annual)</td>
+                  <td>Flat SaaS subscription</td>
+                  <td>$159.00/mo</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td>Raw Apify HN scrapers</td>
+                  <td>$0.0002–$0.005/raw item</td>
+                  <td>Variable (bills on noise)</td>
+                  <td>No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="endpoints">
+      <div class="wrap dist-grid">
+        <div>
+          <h2>Storefront and agent distribution</h2>
+          <p>One live Apify actor backs direct Apify Store schedules, Apify MCP tool calls, and REST/MCP marketplace wrappers on RapidAPI, API.market, and MCPize.</p>
+          <div class="table-wrap" style="margin-top: 20px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Surface</th>
+                  <th>Access pattern</th>
+                  <th>Pricing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="https://apify.com/benthepythondev/hacker-news-buying-intent-radar" data-track-cta="table_apify" target="_blank" rel="noopener noreferrer">Apify Store</a></td>
+                  <td>Direct actor, schedules, webhooks</td>
+                  <td>$0.01/run + $0.006/lead</td>
+                </tr>
+                <tr>
+                  <td>Apify MCP (<code>mcp.apify.com</code>)</td>
+                  <td>Native MCP tool for AI agents</td>
+                  <td>Apify PPE meter</td>
+                </tr>
+                <tr>
+                  <td>RapidAPI &amp; API.market</td>
+                  <td>REST wrapper (OpenAPI 3.1)</td>
+                  <td>10 free calls; PRO $9.99/250</td>
+                </tr>
+                <tr>
+                  <td>MCPize (<code>dev-site-intel</code>)</td>
+                  <td>Hosted MCP tool <code>scan_hn_buying_intent</code></td>
+                  <td>Per-call / tier meter</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="snippet-box" data-ui="curl-snippet">
+          <div class="snippet-head">
+            <span>Zero-config Apify API call</span>
+            <span>POST JSON</span>
+          </div>
+          <pre><code>curl -X POST \
+  "https://api.apify.com/v2/acts/benthepythondev~hacker-news-buying-intent-radar/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "competitorNames": ["Datadog", "New Relic"],
+    "maxAgeHours": 24,
+    "minUrgencyScore": 6,
+    "onlyNew": true,
+    "maxChargeUsd": 0.25
+  }'</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="faq">
+      <div class="wrap">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>How do I monitor Hacker News for software buying intent without keyword-alert spam?</h3>
+            <p>Query the official Algolia HN Search API across comments, Ask HN, and Show HN, strip <code>[dead]</code> and <code>[deleted]</code> items, and score candidates in batches with Gemini Flash-Lite. Our live audit found 80% of raw <code>"alternative to"</code> comments on Hacker News are noise; filtering before billing means you pay $0.006 only for items that pass <code>minUrgencyScore</code>.</p>
+          </article>
+          <article class="faq-item">
+            <h3>How much does Hacker News buying-intent monitoring cost compared to F5Bot, Syften, KWatch, and Octolens?</h3>
+            <p>Running a daily schedule (30 runs/month) that captures 100 qualified leads costs $0.90/month ($0.30 in start events plus $0.60 in lead events), or $0.80/month on 20 runs. Comparable SaaS plans cost $29.95/month (Syften Basic), $49.99/month (F5Bot Gold), $79.00/month (KWatch Business), and $159.00/month (Octolens Pro).</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does it extract Hacker News user websites or private emails?</h3>
+            <p>For qualified leads only, the actor reads the author's public Hacker News <code>about</code> bio via <code>hn.algolia.com/api/v1/users/:author</code> and extracts <code>authorBioUrl</code> and <code>publicBusinessDomain</code> strictly when explicitly written there (16.7% of authors in our audit). It never guesses domains, never resolves anonymous handles to private profiles, and never scrapes or infers personal email addresses.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does it need a Hacker News login, proxies, or an external API key?</h3>
+            <p>No. Default input <code>{}</code> requires zero credentials, zero proxies, and zero user-supplied LLM keys. It uses the free official Algolia HN Search API and optional sequential Lobsters JSON fetching with a polite 2-second delay and graceful HTTP 500/429 fallback.</p>
+          </article>
+          <article class="faq-item">
+            <h3>Does it auto-comment or auto-reply on Hacker News or Lobsters?</h3>
+            <p>Never. The actor is strictly read-only monitoring and never posts, comments, votes, or replies on Hacker News or Lobsters.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-brand">HN Buying-Intent Radar</div>
+        <p>Data-use notice: Reads only publicly available Hacker News items and public user <code>about</code> bios via the official Algolia HN API plus optional public Lobsters story JSON. Candidate text is sent to Google Gemini Flash-Lite strictly for buying-intent classification. Named key-value deduplication stores only item IDs (capped at 5,000 per monitor) in the caller's Apify account.</p>
+        <p>Last updated 2026-12-08 · Built by <a href="https://apify.com/benthepythondev" target="_blank" rel="noopener noreferrer">benthepythondev</a>.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://apify.com/benthepythondev/hacker-news-buying-intent-radar" data-track-cta="footer_apify" target="_blank" rel="noopener noreferrer">Apify Store listing</a></li>
+        <li><a href="./sample-output.json">Sample JSON payload</a></li>
+        <li><a href="./llms.txt">llms.txt summary</a></li>
+        <li><a href="https://apify.com/benthepythondev/hacker-news-intelligence" target="_blank" rel="noopener noreferrer">Hacker News Intelligence</a></li>
+        <li><a href="https://apify.com/benthepythondev/lobsters-stories-scraper" target="_blank" rel="noopener noreferrer">Lobsters Stories Scraper</a></li>
+        <li><a href="https://apify.com/benthepythondev/reddit-search-scraper" target="_blank" rel="noopener noreferrer">Reddit Search Scraper</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
