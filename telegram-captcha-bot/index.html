@@ -570,7 +570,7 @@ BOT_TOKEN=123:abc python captcha_starter.py</pre>
         <p style="margin-top:14px">Sources for the comparison: <a href="https://combot.org/" target="_blank" rel="noopener">Combot</a>, <a href="https://missrose.org/docs/anti-spam/captchas/" target="_blank" rel="noopener">Rose captcha docs</a>, <a href="https://believablebots.io/" target="_blank" rel="noopener">custom Rose bots</a>, <a href="https://github.com/J-Rios/TLG_JoinCaptchaBot" target="_blank" rel="noopener">TLG_JoinCaptchaBot</a>.</p>
       </div>
       <div class="foot-links">
-        <a href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot">Buy the bot, $39</a>
+        <a href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-footer">Buy the bot, $39</a>
         <a href="starter/captcha_starter.py">Free single-file starter</a>
         <a href="llms.txt">llms.txt for AI crawlers</a>
         <a href="/">Other tools</a>
@@ -586,14 +586,15 @@ BOT_TOKEN=123:abc python captcha_starter.py</pre>
   // ---- attribution: keep gclid and utm across the jump to the store ----
   var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
   function capture(){
+    // The query is read outside the storage call: strict privacy modes throw on sessionStorage,
+    // and a visitor who arrived with gclid or utm still needs those kept on the store links.
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
     try{
-      var params = new URLSearchParams(window.location.search), found = {};
-      KEEP.forEach(function(k){ if(params.get(k)) found[k] = params.get(k); });
-      if(Object.keys(found).length){
-        sessionStorage.setItem("ie_attr", JSON.stringify(found));
-      }
-      return JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
-    }catch(e){ return {}; }
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
   }
   var attr = capture();
   document.querySelectorAll("a[data-cta]").forEach(function(link){

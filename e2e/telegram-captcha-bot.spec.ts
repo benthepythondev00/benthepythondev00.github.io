@@ -130,4 +130,44 @@ test.describe('Telegram Captcha Bot product page', () => {
       expect(await cta.getAttribute('href')).toContain(STORE)
     }
   })
+
+  test('@live attribution survives a browser that blocks sessionStorage', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'sessionStorage', {
+        get() {
+          throw new DOMException('storage blocked', 'SecurityError')
+        },
+      })
+    })
+    await page.goto(`${PAGE}?gclid=blocked123&utm_source=newsletter&utm_campaign=strict`)
+    const links = page.locator('a[data-cta]')
+    expect(await links.count()).toBeGreaterThanOrEqual(3)
+    for (const link of await links.all()) {
+      const href = await link.getAttribute('href')
+      expect(href).toContain('gclid=blocked123')
+      expect(href).toContain('utm_source=newsletter')
+      expect(href).toContain('utm_campaign=strict')
+    }
+  })
+
+  test('the footer store link fires the same click event and tags', async ({ page }) => {
+    await page.goto(`${PAGE}?utm_campaign=footer-test&gclid=footer123`)
+    const footer = page.locator('.foot-links a[data-cta="buy-footer"]')
+    await expect(footer).toHaveCount(1)
+    const href = await footer.getAttribute('href')
+    expect(href).toContain('utm_campaign=footer-test')
+    expect(href).toContain('gclid=footer123')
+
+    // A capture-phase preventDefault keeps the page alive: the link's own listener still runs and pushes the event.
+    await page.evaluate(() => {
+      document.addEventListener('click', (event) => event.preventDefault(), true)
+      window.dataLayer = []
+    })
+    await footer.click()
+    const pushed = await page.evaluate(() => window.dataLayer as Array<Record<string, string>>)
+    const event = pushed.find((item) => item.event === 'store_click' && item.cta === 'buy-footer')
+    expect(event).toBeTruthy()
+    expect(event?.utm_campaign).toBe('footer-test')
+    expect(event?.gclid).toBe('footer123')
+  })
 })
