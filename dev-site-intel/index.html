@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <title>Dev and Site Intel MCP server: tech stack, favicon and GitHub activity in one call</title>
+  <meta name="description" content="Remote MCP server for coding agents: give it a domain and it returns the visible tech stack with the header, script or meta tag each detection matched, the best favicon, and 30 days of GitHub activity for the repo the site links to. 5 tools, responses under 2 KB, free 100 calls a month." />
+  <link rel="canonical" href="https://benthepythondev00.github.io/dev-site-intel/" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://benthepythondev00.github.io/dev-site-intel/" />
+  <meta property="og:title" content="Dev and Site Intel MCP server" />
+  <meta property="og:description" content="What a site is built on, what icon it serves and whether its repo moved this month, in one call from your coding agent." />
+  <meta property="og:image" content="https://benthepythondev00.github.io/dev-site-intel/sample-site-brief.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+  <style>
+    :root {
+      --ground: #0a101d;
+      --panel: #0e1626;
+      --panel-2: #0b1322;
+      --ink: #e8eefb;
+      --muted: #93a7c9;
+      --line: #1d2a41;
+      --line-strong: #2c3e5e;
+      --accent: #59c2f5;
+      --accent-deep: #0d3a4f;
+      --warn: #f0b47a;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #17425c; color: #eaf6ff; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    code, pre, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    .top { border-bottom: 1px solid var(--line); background: rgba(10, 16, 29, .96); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
+    .brand { font-weight: 700; letter-spacing: -.01em; color: var(--ink); font-size: 15px; }
+    .brand span { color: var(--muted); font-weight: 400; }
+    .top nav { display: flex; gap: 20px; font-size: 14px; align-items: baseline; }
+    .top nav .here { color: var(--ink); border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+
+    .hero { padding: 60px 0 48px; border-bottom: 1px solid var(--line); }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    h1 { font-size: clamp(1.95rem, 3.3vw, 2.5rem); line-height: 1.14; letter-spacing: -.026em; margin: 0 0 18px; font-weight: 700; max-width: 30ch; text-wrap: balance; }
+    .lede { color: var(--muted); font-size: 17.5px; max-width: 52ch; margin: 0 0 26px; }
+    .lede strong { color: var(--ink); font-weight: 600; }
+    .figures { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); margin: 0 0 26px; padding: 0; }
+    .figures div { padding: 13px 22px 0 0; margin-right: 22px; border-right: 1px solid var(--line); }
+    .figures div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+    .figures dt { color: var(--muted); font-size: 12.5px; margin: 0 0 2px; }
+    .figures dd { margin: 0; font-family: var(--mono); font-size: 18px; letter-spacing: -.01em; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--accent); color: #04121c; font-weight: 650; font-size: 15px;
+      padding: 11px 18px; border-radius: 4px; border: 1px solid #7ed2fb;
+      transition: background .18s ease-out, transform .12s ease-out;
+    }
+    .btn:hover { background: #7ed2fb; text-decoration: none; }
+    .btn:active { transform: translateY(1px); }
+    .btn-quiet { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); font-weight: 500; }
+    .btn-quiet:hover { background: var(--panel); border-color: var(--accent); color: var(--ink); }
+
+    .file { border: 1px solid var(--line-strong); border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+    .file header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 13px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .file header b { font-weight: 500; color: var(--ink); }
+    .file .code { position: relative; }
+    .file .code::after { content: ""; position: absolute; inset: auto 0 0; height: 38px; background: linear-gradient(to bottom, rgba(11, 19, 34, 0), var(--panel-2)); pointer-events: none; }
+    .file pre { margin: 0; padding: 15px 15px 26px; font-size: 12.1px; line-height: 1.6; overflow: auto; max-height: 372px; color: #cfdcf1; tab-size: 2; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+    .file pre::-webkit-scrollbar { width: 9px; height: 9px; }
+    .file pre::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; }
+    .file pre::-webkit-scrollbar-thumb:hover { background: #3d5378; }
+    .file pre::-webkit-scrollbar-track { background: transparent; }
+    .file footer { border-top: 1px solid var(--line); padding: 8px 13px; font-family: var(--mono); font-size: 11.5px; color: #7f95b8; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .picks { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 13px 0; }
+    .pick {
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      background: transparent; border: 1px solid var(--line); border-radius: 3px;
+      padding: 7px 10px; cursor: pointer; min-height: 30px;
+      transition: color .15s ease-out, border-color .15s ease-out, background .15s ease-out;
+    }
+    .pick:hover { color: var(--ink); border-color: var(--line-strong); }
+    .pick[aria-pressed="true"] { color: #04121c; background: var(--accent); border-color: #7ed2fb; font-weight: 600; }
+    .fade { animation: settle .22s ease-out both; }
+    @keyframes settle { from { opacity: .35; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    .band { padding: 50px 0 10px; border-top: 1px solid var(--line); }
+    .band:first-of-type { border-top: 0; }
+    .band h2 { font-size: clamp(1.3rem, 2.2vw, 1.62rem); letter-spacing: -.02em; margin: 0 0 8px; max-width: 34ch; text-wrap: balance; }
+    .band > .wrap > p { color: #b9c7dd; margin: 0 0 24px; max-width: 68ch; }
+    .band > .wrap > p + p { margin-top: -8px; }
+
+    blockquote { margin: 0 0 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); max-width: 74ch; }
+    blockquote p { margin: 0 0 10px; color: #cfdcf1; font-size: 15.5px; }
+    blockquote cite { font-style: normal; font-size: 12.5px; color: var(--muted); }
+
+    .scroll { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 26px; border: 1px solid var(--line); border-radius: 4px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+    .scroll::-webkit-scrollbar { height: 9px; }
+    .scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; }
+    .scroll::-webkit-scrollbar-track { background: transparent; }
+    .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14.5px; }
+    caption { text-align: left; padding: 11px 14px; color: var(--muted); font-size: 12.5px; border-bottom: 1px solid var(--line); }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead th { color: var(--muted); font-weight: 500; font-size: 12.5px; letter-spacing: .02em; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+    td code { font-size: 12.6px; color: #a8bcd8; }
+    td .yes { color: #8ee0b0; }
+    td .no { color: #f0b47a; }
+
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: 52px; max-width: var(--max); margin: 0 auto; padding: 50px 24px; border-top: 1px solid var(--line); align-items: start; }
+    .two h2 { font-size: clamp(1.3rem, 2.2vw, 1.62rem); letter-spacing: -.02em; margin: 0 0 14px; max-width: 30ch; text-wrap: balance; }
+    .two p { color: #b9c7dd; max-width: 62ch; }
+    .two pre { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 14px 15px; font-size: 12.4px; overflow-x: auto; color: #cfdcf1; margin: 0 0 14px; }
+    .cmd { margin: 0 0 18px; }
+    .cmd p { margin: 0 0 7px; font-size: 12.5px; color: var(--muted); }
+    .cmd pre { background: var(--accent-deep); border-color: #1a5871; color: #dff3ff; margin: 0; }
+
+    ol.steps { margin: 0; padding: 0 0 0 1.35em; color: #b9c7dd; }
+    ol.steps li { margin: 0 0 12px; max-width: 60ch; }
+
+    ul.limits { margin: 0; padding: 0 0 0 1.15em; color: #b9c7dd; max-width: 70ch; }
+    ul.limits li { margin: 0 0 11px; }
+
+    dl.qa { margin: 0; max-width: 74ch; }
+    dl.qa dt { font-weight: 600; margin: 22px 0 5px; font-size: 16.5px; }
+    dl.qa dt:first-child { margin-top: 0; }
+    dl.qa dd { margin: 0; color: #b9c7dd; font-size: 15.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 30px 0 46px; color: var(--muted); font-size: 13.5px; }
+    footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+    footer p { margin: 0 0 10px; }
+    footer a { color: #a8bcd8; }
+    footer code { color: #a8bcd8; font-size: 12.5px; }
+
+    @media (max-width: 900px) {
+      body { font-size: 16px; }
+      .hero { padding: 38px 0 34px; }
+      .hero .wrap, .two, footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+      h1 { max-width: none; }
+      .top nav { gap: 14px; font-size: 13px; }
+      .top nav a { white-space: nowrap; }
+      .figures div { padding-right: 16px; margin-right: 16px; }
+      .file pre { font-size: 11.2px; max-height: 300px; }
+      .band { padding: 38px 0 6px; }
+      .two { padding: 38px 24px; }
+      table { font-size: 13.6px; min-width: 560px; }
+      th, td { padding: 10px 11px; }
+      .pick { padding: 6px 7px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade { animation: none; }
+      .btn, .pick { transition: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Dev and Site Intel MCP server",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any MCP client (Claude Code, Cursor, Claude Desktop)",
+        "url": "https://benthepythondev00.github.io/dev-site-intel/",
+        "sameAs": ["https://mcpize.com/mcp/dev-site-intel"],
+        "description": "Remote MCP server that returns a website's visible tech stack with the signal each detection matched, its best favicon, and 30 days of GitHub activity for the repository the site links to.",
+        "offers": [
+          { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "100 tool calls a month, 10 requests a minute" },
+          { "@type": "Offer", "name": "Pro", "price": "9", "priceCurrency": "USD", "description": "1,000 tool calls a month, 30 requests a minute" },
+          { "@type": "Offer", "name": "Business", "price": "29", "priceCurrency": "USD", "description": "5,000 tool calls a month, 60 requests a minute" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What does the Dev and Site Intel MCP server do?", "acceptedAnswer": { "@type": "Answer", "text": "It answers three questions about any public website in one tool call: which technologies the page shows, which favicon and icon links it declares, and how active the GitHub repository or organisation the site links to has been in the last 30 days. Each detection carries the header, script URL, meta tag or HTML signal that matched it, a confidence level and a UTC checked_at timestamp." } },
+          { "@type": "Question", "name": "How much does the Dev and Site Intel MCP server cost?", "acceptedAnswer": { "@type": "Answer", "text": "Free is 100 tool calls a month. Pro is $9 a month for 1,000 calls. Business is $29 a month for 5,000 calls. One tool call equals one call, with no credit system. Billing runs through MCPize and Stripe." } },
+          { "@type": "Question", "name": "Does it work with Claude Code, Cursor and Claude Desktop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is a remote streamable-HTTP MCP server at https://dev-site-intel.mcpize.run/mcp. Add it with the Authorization header, using the MCPize API key as the bearer token. In Claude Code: claude mcp add --transport http dev-site-intel https://dev-site-intel.mcpize.run/mcp --header \"Authorization: Bearer $MCPIZE_API_KEY\"." } },
+          { "@type": "Question", "name": "How do I find out what a website is built with from a coding agent?", "acceptedAnswer": { "@type": "Answer", "text": "Call get_tech_stack with the domain. It fetches the public page and returns each detected technology with the exact evidence: for vercel.com the run returned Next.js from the header x-powered-by=Next.js, Payload, Vercel from header x-vercel-id, and Mintlify from the page HTML." } },
+          { "@type": "Question", "name": "Why use this instead of the official GitHub MCP server?", "acceptedAnswer": { "@type": "Answer", "text": "They do different jobs. The official GitHub MCP server covers issues, pull requests and code search and, when a user reported it, loaded 66 tool definitions and took Claude Code from 34k to 80k tokens. Dev and Site Intel loads 5 tool definitions (4,288 bytes of JSON) and returns a 30-day activity summary under 2 KB. Use both when you need write access to GitHub." } },
+          { "@type": "Question", "name": "How accurate is the tech stack detection?", "acceptedAnswer": { "@type": "Answer", "text": "It reports only signals it actually saw on the page: response headers, script and stylesheet URLs, meta tags, HTML markers and the generator tag. Every row carries its signal and a confidence of high or medium. Technologies added by client-side JavaScript after the page loads, served only to logged-in users, or hidden behind a bot challenge are not detected." } },
+          { "@type": "Question", "name": "Can it read a private GitHub repository?", "acceptedAnswer": { "@type": "Answer", "text": "No. The GitHub tools read the public REST API only, so private repositories return no activity. Public requests are cached for 10 minutes, and the server answers with a structured rate_limited status and retry_after value instead of failing when GitHub's limit is reached." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header class="top">
+    <div class="wrap">
+      <span class="brand">benthepythondev <span>/ dev and site intel</span></span>
+      <nav aria-label="Site">
+        <a href="https://mcpize.com/mcp/dev-site-intel?utm_source=benthepythondev00.github.io&amp;utm_medium=organic&amp;utm_campaign=dev-site-intel&amp;utm_content=nav" data-out>MCPize listing</a>
+        <a href="/feeds/">Managed data feeds</a>
+        <a href="/skills/">Agent skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>What a site is built on, what icon it serves and whether its repo moved, in one call.</h1>
+          <p class="lede">
+            Dev and Site Intel is a remote MCP server for coding agents. Give it a domain and it returns the
+            <strong>visible technology stack</strong> with the exact header, script or meta tag each detection matched,
+            the best favicon with its format and size, and 30 days of GitHub activity for the repository the site links to.
+            Five tools, responses under 2 KB.
+          </p>
+          <dl class="figures">
+            <div><dt>tools</dt><dd>5</dd></div>
+            <div><dt>tool definitions</dt><dd>4,288 B</dd></div>
+            <div><dt>free calls a month</dt><dd>100</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn" href="https://mcpize.com/mcp/dev-site-intel?utm_source=benthepythondev00.github.io&amp;utm_medium=organic&amp;utm_campaign=dev-site-intel&amp;utm_content=hero" data-out>Get the free 100 calls</a>
+            <a class="btn btn-quiet" href="#tools">See the five tools</a>
+          </div>
+        </div>
+        <div>
+          <div class="file" id="sampler">
+            <header><b>site_brief</b><span id="sample-source">recorded 2026-12-08</span></header>
+            <div class="picks" role="group" aria-label="Recorded responses">
+              <button class="pick" type="button" data-key="fastapi" aria-pressed="true">fastapi.tiangolo.com</button>
+              <button class="pick" type="button" data-key="vercel" aria-pressed="false">vercel.com</button>
+              <button class="pick" type="button" data-key="stripe" aria-pressed="false">stripe.com</button>
+            </div>
+            <div class="code"><pre id="sample-json" aria-live="polite" tabindex="0">{
+  "domain": "fastapi.tiangolo.com",
+  "http_status": 200,
+  "checked_at": "2026-12-08T01:51:17Z",
+  "generator": "zensical-0.0.67",
+  "tech_stack": [
+    {
+      "name": "Cloudflare",
+      "category": "CDN",
+      "signal": "header: cf-ray=a6681fc90bdb9733-FRA",
+      "confidence": "high"
+    }
+  ],
+  "favicon": {
+    "url": "https://fastapi.tiangolo.com/img/favicon.png",
+    "size": null,
+    "format": "png",
+    "rel": "icon"
+  },
+  "github": {
+    "kind": "repo",
+    "target": "fastapi/fastapi",
+    "commits_30d": 100,
+    "releases_30d": 12,
+    "open_issues": 44,
+    "stars": 105341,
+    "active": true
+  }
+}</pre></div>
+            <footer><span id="sample-bytes">833 bytes</span><span id="sample-flag">scroll for the full response</span></footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="cost">
+      <div class="wrap">
+        <h2>A tool definition is context you pay for on every turn.</h2>
+        <p>
+          Coding agents send every tool definition to the model before the first message. Load a server with dozens of
+          them and the budget you wanted for the code goes to tool descriptions. This is what one user of GitHub's
+          official MCP server reported in November 2025, and GitHub answered that it has been consolidating toolsets
+          since.
+        </p>
+        <blockquote>
+          <p>“I went from 34k tokens to 80k tokens just by adding the github mcp to Claude Code. Even though I am specifying an explicit toolset representing only things I'd use on a day to day basis as a developer, there are over 66 tools”</p>
+          <cite>rcdailey, <a href="https://github.com/github/github-mcp-server/issues/1286" target="_blank" rel="noopener">github/github-mcp-server issue #1286</a>, “Excessive context usage for tools”</cite>
+        </blockquote>
+        <div class="scroll" role="region" aria-label="Context cost compared" tabindex="0">
+          <table>
+            <caption>Measured against the live server and the recorded requests on 2026-12-08. On a phone the tables scroll sideways.</caption>
+            <thead><tr><th scope="col">What the agent loads or receives</th><th scope="col">Dev and Site Intel</th><th scope="col">What the report describes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Tool definitions, <code>tools/list</code></th><td><span class="num">4,288 B</span> of JSON, five tools</td><td>over 66 tools in the reported setup</td></tr>
+              <tr><th scope="row">One <code>site_brief</code> response</th><td><span class="num">833 B</span> for fastapi.tiangolo.com, <span class="num">911 B</span> for vercel.com</td><td>raw issue, pull request and code payloads</td></tr>
+              <tr><th scope="row">Per-row evidence</th><td>the matched header, script, meta or HTML signal, plus a confidence</td><td>not part of the report</td></tr>
+              <tr><th scope="row">Freshness</th><td><code>checked_at</code> on every response, GitHub reads cached 10 minutes</td><td>not part of the report</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="tools">
+      <div class="wrap">
+        <h2>The five tools, their arguments and what comes back.</h2>
+        <p>
+          Every argument below is read from the live <code>tools/list</code> response. One tool call is one call against
+          your plan, whatever the tool returns.
+        </p>
+        <div class="scroll" role="region" aria-label="The five tools" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Tool</th><th scope="col">Arguments</th><th scope="col">Returns</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">site_brief</th><td><code>domain</code> (required), <code>include_github</code></td><td>One response: stack rows with signals, best favicon, and 30-day activity for the GitHub repository the page links to.</td></tr>
+              <tr><th scope="row">get_tech_stack</th><td><code>domain</code> (required), <code>limit</code></td><td>Each technology with its category, matched signal, confidence and the response's <code>checked_at</code>.</td></tr>
+              <tr><th scope="row">get_favicon</th><td><code>domain</code> (required), <code>limit</code>, <code>raster_only</code></td><td>Every declared icon link with URL, size, format and <code>rel</code>, best icon first, falling back to <code>/favicon.ico</code>.</td></tr>
+              <tr><th scope="row">repo_activity</th><td><code>repo</code> (required), <code>days</code>, <code>limit</code></td><td>Commits, releases, latest release tag, open issues, stars, stars gained and <code>pushed_at</code> for one public repository.</td></tr>
+              <tr><th scope="row">org_activity</th><td><code>org</code> (required), <code>days</code>, <code>limit</code></td><td>Public repository count, how many moved in the window, and push, release, pull request, issue and star counts.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="two" id="install">
+      <div>
+        <h2>Install it in Claude Code, or paste the JSON anywhere else.</h2>
+        <ol class="steps">
+          <li>Create a free MCPize account and copy your API key. The free plan covers 100 calls a month, so the first tests cost nothing.</li>
+          <li>Add the server as a remote HTTP MCP server. Claude Code takes one command; every other client takes the JSON block.</li>
+          <li>Ask your agent for a site brief. <code>site_brief</code> with the domain is enough; the second call in the same conversation can reuse the answer.</li>
+        </ol>
+        <div class="cmd">
+          <p>Claude Code</p>
+          <pre>claude mcp add --transport http dev-site-intel https://dev-site-intel.mcpize.run/mcp \
+  --header "Authorization: Bearer $MCPIZE_API_KEY"</pre>
+        </div>
+        <p>Nothing is installed on the machine: the server runs on its own host and answers over streamable HTTP, so the same URL works from Cursor, Claude Desktop, VS Code or a script.</p>
+      </div>
+      <div>
+        <pre>{
+  "mcpServers": {
+    "dev-site-intel": {
+      "type": "http",
+      "url": "https://dev-site-intel.mcpize.run/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCPIZE_API_KEY"
+      }
+    }
+  }
+}</pre>
+        <p>Keep the key in an environment variable or in the client's secret store. It is the same key on every plan, and calls are counted against it.</p>
+      </div>
+    </section>
+
+    <section class="band" id="price">
+      <div class="wrap">
+        <h2>Plans, read from the live listing.</h2>
+        <p>
+          One tool call is one call, with no credit arithmetic between tools. The plans and the billing run on MCPize;
+          the prices, quotas and rate limits above are the live ones on the listing today.
+        </p>
+        <div class="scroll" role="region" aria-label="Plans and limits" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Plan</th><th scope="col">Price a month</th><th scope="col">Calls a month</th><th scope="col">Rate limit</th><th scope="col">For</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Free</th><td><span class="num">$0</span></td><td><span class="num">100</span></td><td>10 requests a minute</td><td>Trying it inside one project. Enough for roughly three site briefs a day.</td></tr>
+              <tr><th scope="row">Pro</th><td><span class="num">$9</span></td><td><span class="num">1,000</span></td><td>30 requests a minute</td><td>One developer checking vendors, competitors or a backlog of domains.</td></tr>
+              <tr><th scope="row">Business</th><td><span class="num">$29</span></td><td><span class="num">5,000</span></td><td>60 requests a minute</td><td>Agent pipelines and teams that audit domains in batches.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Wappalyzer's cheapest published plan is <span class="num">$250</span> a month and BuiltWith's list plans start at
+          <span class="num">$295</span> a month. Those are sales and market research products with a database behind them.
+          This is one compact server for the moments a coding agent needs an answer about one page.
+        </p>
+      </div>
+    </section>
+
+    <section class="band" id="compare">
+      <div class="wrap">
+        <h2>How it compares, with the numbers each side publishes.</h2>
+        <p>
+          The two alternatives below are not worse products, they answer different questions. The point of the comparison
+          is to pick the right one: a stack lookup for your agent is not the same purchase as a technographic list.
+        </p>
+        <div class="scroll" role="region" aria-label="Comparison with alternatives" tabindex="0">
+          <table>
+            <caption>Prices and counts read from each product's own pricing or listing page on 2026-12-08. Six columns, so it scrolls sideways on a phone.</caption>
+            <thead><tr><th scope="col"></th><th scope="col">Dev and Site Intel</th><th scope="col">github-mcp-server</th><th scope="col">Wappalyzer</th><th scope="col">BuiltWith</th><th scope="col">domain-intel</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Shape</th><td>Remote MCP server, 5 tools</td><td>Official GitHub MCP server</td><td>Web app, extension and API</td><td>Technographic lists and API</td><td>MCP server, 4 tools</td></tr>
+              <tr><th scope="row">Entry price</th><td>Free 100 calls, then $9 a month</td><td>Free and open source, needs a GitHub token</td><td>$250 a month</td><td>$295 a month</td><td>Free 500 calls, then $9.99</td></tr>
+              <tr><th scope="row">Website stack</th><td class="yes">Yes, signal per row</td><td class="no">No</td><td class="yes">Yes, as reports and lists</td><td class="yes">Yes, at database scale</td><td class="yes">Yes, with hosting and DNS</td></tr>
+              <tr><th scope="row">Favicon and icon links</th><td class="yes">Yes, <code>get_favicon</code></td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+              <tr><th scope="row">GitHub 30-day activity</th><td class="yes">Yes, repo or org</td><td class="yes">Yes, plus issues and PRs</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+              <tr><th scope="row">Writes to GitHub</th><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+              <tr><th scope="row">Tool definitions to load</th><td>4,288 B</td><td>66+ at the time of the report</td><td>not an MCP server</td><td>not an MCP server</td><td>4 tools</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="limits">
+      <div class="wrap">
+        <h2>What it does not do.</h2>
+        <p>
+          A detection is only worth what its evidence is worth, so the limits belong on the page next to the price.
+        </p>
+        <ul class="limits">
+          <li>It reads what the homepage serves. A framework added by client-side JavaScript after load, an experiment served to a segment, or anything behind a login is missed.</li>
+          <li>It reports visible signals only: headers, script and style URLs, meta tags, HTML markers and the generator tag. A technology with no footprint on the page never appears.</li>
+          <li>GitHub reads are public REST only. Private repositories and organisation members' activity are invisible.</li>
+          <li>Public GitHub reads are cached for 10 minutes. When GitHub's rate limit is hit, the tool returns a structured <code>rate_limited</code> status with <code>retry_after</code> instead of an empty success.</li>
+          <li>Long stacks are cut at the <code>limit</code> argument's default, and the response says <code>truncated: true</code> so the agent knows.</li>
+          <li>Billing, keys and the gateway are MCPize's. If the gateway is down, the tools are unreachable even though the server is up.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="two" id="faq">
+      <div>
+        <h2>Questions buyers actually ask an assistant.</h2>
+        <p>
+          Short, factual answers an AI assistant can quote. Each one is checked against the live server or the live
+          listing.
+        </p>
+      </div>
+      <div>
+        <dl class="qa">
+          <dt>What does it do?</dt>
+          <dd>One tool call returns a website's visible tech stack with the signal each detection matched, its best favicon, and 30 days of activity for the GitHub repository or organisation the site links to. Every response carries a UTC <code>checked_at</code>.</dd>
+          <dt>How much is it?</dt>
+          <dd>Free covers 100 calls a month. Pro is $9 a month for 1,000 calls. Business is $29 a month for 5,000. One tool call is one call.</dd>
+          <dt>Does it work with Claude Code and Cursor?</dt>
+          <dd>Yes. It is a remote streamable-HTTP MCP server at <code>https://dev-site-intel.mcpize.run/mcp</code>; add the bearer token and any MCP client can call it.</dd>
+          <dt>Why not just use the official GitHub MCP server?</dt>
+          <dd>Use it when you need issues, pull requests or writes. This server exists for the read-only question “is this site alive and what is it built on”, in five tool definitions and under 2 KB a call.</dd>
+          <dt>How reliable is the stack detection?</dt>
+          <dd>Each row names the header, script, meta tag or HTML marker it matched and marks confidence high or medium. Client-side injection and logged-in-only views are out of reach.</dd>
+          <dt>Can it see a private repository?</dt>
+          <dd>No. The GitHub tools use the public REST API only.</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <p>A remote MCP server by benthepythondev. The listing, the plans and the API key live on MCPize: <a href="https://mcpize.com/mcp/dev-site-intel?utm_source=benthepythondev00.github.io&amp;utm_medium=organic&amp;utm_campaign=dev-site-intel&amp;utm_content=footer" data-out>mcpize.com/mcp/dev-site-intel</a>.</p>
+        <p>Listed in the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=dev-site-intel" target="_blank" rel="noopener">official MCP registry</a> as <code>io.github.benthepythondev00/dev-site-intel</code>.</p>
+      </div>
+      <div class="files">
+        <p>Recorded response, as returned: <a href="/dev-site-intel/sample-site-brief.json"><code>/dev-site-intel/sample-site-brief.json</code></a></p>
+        <p>Machine-readable: <a href="/dev-site-intel/llms.txt"><code>/dev-site-intel/llms.txt</code></a></p>
+        <p>Samples recorded 2026-12-08 from the live endpoint. Prices and the tool list read from the live listing and <code>tools/list</code> the same day.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script id="samples" type="application/json">
+  {
+    "fastapi": {"bytes": 833, "json": {"domain":"fastapi.tiangolo.com","url":"https://fastapi.tiangolo.com","http_status":200,"checked_at":"2026-12-08T01:51:17Z","generator":"zensical-0.0.67","tech_stack":[{"name":"Cloudflare","category":"CDN","signal":"header: cf-ray=a6681fc90bdb9733-FRA","confidence":"high"}],"tech_stack_total":1,"favicon":{"url":"https://fastapi.tiangolo.com/img/favicon.png","size":null,"format":"png","rel":"icon"},"github_links":["https://github.com/fastapi/fastapi"],"github":{"status":"ok","kind":"repo","target":"fastapi/fastapi","commits_30d":100,"releases_30d":12,"latest_release":{"tag":"0.165.2","published_at":"2026-12-05T12:53:02Z"},"open_issues":44,"stars":105341,"stars_gained_30d":77,"pushed_at":"2026-12-05T12:53:01Z","active":true,"cached":false}}},
+    "vercel": {"bytes": 911, "json": {"domain":"vercel.com","url":"https://vercel.com","http_status":200,"checked_at":"2026-12-08T01:55:06Z","generator":null,"tech_stack":[{"name":"Mintlify","category":"Documentation","signal":"html: mintlify","confidence":"high"},{"name":"Next.js","category":"Frontend Framework","signal":"header: x-powered-by=Next.js, Payload","confidence":"high"},{"name":"Vercel","category":"Hosting","signal":"header: x-vercel-id=fra1::877pw-1796694905943-3955c112c6e2","confidence":"high"}],"tech_stack_total":3,"favicon":{"url":"https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-256x256.png","size":"256x256","format":"png","rel":"apple-touch-icon"},"github_links":["https://github.com/vercel"],"github":{"status":"ok","kind":"org","target":"vercel","public_repos":247,"active_repos_30d":30,"events_30d":{"pushes":0,"releases":0,"prs":0,"issues":0,"stars":0},"active":true,"cached":false}}},
+    "stripe": {"bytes": 840, "json": {"domain":"stripe.com","url":"https://stripe.com/en-fr","http_status":200,"checked_at":"2026-12-08T01:55:04Z","generator":null,"tech_stack":[{"name":"Next.js","category":"Frontend Framework","signal":"script: https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/chunks/polyfills-...","confidence":"high"},{"name":"Nginx","category":"Web Server","signal":"header: server=nginx","confidence":"high"}],"tech_stack_total":2,"favicon":{"url":"https://images.stripeassets.com/fzn2n1nzq965/1hgcBNd12BfT9VLgbId7By/01d91920114b124fb4cf6d448f9f06eb/favicon.svg","size":"any","format":"svg","rel":"icon"},"github_links":["https://github.com/stripe"],"github":{"status":"ok","kind":"org","target":"stripe","public_repos":105,"active_repos_30d":30,"events_30d":{"pushes":0,"releases":0,"prs":0,"issues":0,"stars":0},"active":true,"cached":false}}}
+  }
+  </script>
+  <script>
+    (function () {
+      // One live thing on the page: the recorded response a call really returns, switched by domain.
+      var samples = JSON.parse(document.getElementById('samples').textContent);
+      var out = document.getElementById('sample-json');
+      var bytes = document.getElementById('sample-bytes');
+      var src = document.getElementById('sample-source');
+      var picks = Array.prototype.slice.call(document.querySelectorAll('.pick'));
+      function show(key) {
+        var s = samples[key];
+        if (!s) return;
+        out.textContent = JSON.stringify(s.json, null, 2);
+        out.classList.remove('fade');
+        void out.offsetWidth;
+        out.classList.add('fade');
+        bytes.textContent = s.bytes + ' bytes, as returned';
+        picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.key === key)); });
+      }
+      picks.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.key); }); });
+      bytes.textContent = samples.fastapi.bytes + ' bytes, as returned';
+      src.textContent = 'recorded 2026-12-08';
+
+      // Keep paid-search attribution (gclid) and campaign tags through signup: first touch wins.
+      var p = new URLSearchParams(location.search), keep = {}, keys = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+      keys.forEach(function (k) { var v = p.get(k); if (v) keep[k] = v; });
+      if (!Object.keys(keep).length) return;
+      var merged = keep;
+      try {
+        var old = JSON.parse(localStorage.getItem('ie_attr') || '{}');
+        merged = Object.assign({}, keep, old); // old first-touch values win
+        localStorage.setItem('ie_attr', JSON.stringify(merged));
+        document.cookie = 'ie_attr=' + encodeURIComponent(JSON.stringify(merged)) + ';path=/;max-age=7776000;SameSite=Lax';
+      } catch (e) {}
+      // the click's campaign replaces the page's own utm tags, so the sale is credited to the ad that brought it
+      document.querySelectorAll('a[data-out]').forEach(function (a) {
+        var u = new URL(a.href);
+        Object.keys(merged).forEach(function (k) { u.searchParams.set(k, merged[k]); });
+        a.href = u.toString();
+      });
+    })();
+  </script>
+</body>
+</html>
