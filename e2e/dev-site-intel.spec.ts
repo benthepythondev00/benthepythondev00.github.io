@@ -17,17 +17,17 @@ test.describe('dev and site intel landing page', () => {
     const out = page.locator('#sample-json')
     const bytes = page.locator('#sample-bytes')
     await expect(out).toContainText('fastapi.tiangolo.com')
-    await expect(bytes).toContainText('833 bytes')
+    await expect(bytes).toContainText('833 bytes on the wire')
 
     await page.getByRole('button', { name: 'vercel.com' }).click()
     await expect(out).toContainText('x-vercel-id')
-    await expect(bytes).toContainText('911 bytes')
+    await expect(bytes).toContainText('911 bytes on the wire')
     await expect(page.getByRole('button', { name: 'vercel.com' })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByRole('button', { name: 'fastapi.tiangolo.com' })).toHaveAttribute('aria-pressed', 'false')
 
     await page.getByRole('button', { name: 'stripe.com' }).click()
     await expect(out).toContainText('"Nginx"')
-    await expect(bytes).toContainText('840 bytes')
+    await expect(bytes).toContainText('840 bytes on the wire')
   })
 
   test('the sample matches the committed response file', async ({ page, request }) => {
