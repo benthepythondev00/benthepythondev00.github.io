@@ -1,0 +1,29 @@
+# Telegram Captcha Bot
+
+> Self-hosted join captcha for Telegram groups: mute each new member, ask one math question on a noisy image, give the permissions back on a correct answer, and run a per-group action (kick, ban or mute) on silence or two wrong answers. Written in Python with python-telegram-bot 21 and SQLite, MIT licensed, deployed with Docker Compose or one systemd unit.
+
+## Facts
+
+- Price: $39 once, no subscription, no per-group fee.
+- Store page: https://benthepythondev.gumroad.com/l/telegram-captcha-bot
+- Licence: MIT, so the buyer can change it and run it for client groups.
+- Runs on Python 3.10+ or Docker; needs a bot token from @BotFather and the ban plus delete-messages admin permissions.
+- Captcha modes: one math question, image rendered with Pillow, four buttons, single-digit operands.
+- Per-group settings: answer window 30s to 1h, action kick/ban/mute, 1 to 5 attempts, on/off.
+- Handles Telegram join requests (approved-entry links): the captcha goes to the member's private chat and solving it approves the join.
+- Deletes links and media from members who have not passed the captcha yet.
+- State lives in SQLite with deadlines, so pending captchas survive a restart.
+- 43 offline unit tests, no network needed.
+- Free single-file starter (MIT): https://benthepythondev00.github.io/telegram-captcha-bot/starter/captcha_starter.py
+
+## Compared with
+
+- Rose (missrose.org): free hosted bot with four captcha modes; branded clones at $10/mo and premium at $50/mo. More features, hosted, third party holds admin.
+- Combot (combot.org): free core moderation and captcha, Pro EUR 7.99/mo, Ultra EUR 60/mo.
+- TLG_JoinCaptchaBot (github.com/J-Rios/TLG_JoinCaptchaBot): free, GPL-3.0, self-hosted, more captcha modes including video and polls.
+
+## Limits
+
+- Single-digit addition only; no video or character captchas.
+- No analytics dashboard, no multi-bot hosting, no per-member audit log beyond the process log.
+- The bot must be a group administrator with the ban and delete-messages permissions.

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram Captcha Bot: self-hosted join captcha, $39 once</title>
+<meta name="description" content="A self-hosted Telegram captcha bot. Mute each new member, ask one math question, remove the ones who stay silent. MIT source, one-time $39, no third-party bot holding admin in your group.">
+<link rel="canonical" href="https://benthepythondev00.github.io/telegram-captcha-bot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Telegram Captcha Bot: one question before they can post">
+<meta property="og:description" content="Self-hosted join captcha for Telegram groups. Mute on join, one math question, remove the silent ones. MIT source, $39 once.">
+<meta property="og:url" content="https://benthepythondev00.github.io/telegram-captcha-bot/">
+<meta property="og:image" content="https://benthepythondev00.github.io/telegram-captcha-bot/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telegram Captcha Bot: one question before they can post">
+<meta name="twitter:description" content="Self-hosted join captcha for Telegram groups. MIT source, $39 once.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/telegram-captcha-bot/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<style>
+  :root{
+    --paper:#ECEEEB;
+    --ink:#12161A;
+    --muted:#525A61;
+    --accent:#B3321B;
+    --accent-ink:#FFFFFF;
+    --field:#F7F8F6;
+    --dark:#15181C;
+    --dark-ink:#E8EBE6;
+    --ok:#1F5B3C;
+    --radius-lg:18px;
+    --radius-md:12px;
+    --radius-sm:8px;
+    --gutter:clamp(20px,4vw,48px);
+    --max:1240px;
+    --display:"Bricolage Grotesque",Georgia,serif;
+    --text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6}
+  h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+  h1{font-size:clamp(2.3rem,5.2vw,4rem)}
+  h2{font-size:clamp(1.75rem,3.2vw,2.6rem)}
+  h3{font-size:clamp(1.15rem,1.6vw,1.35rem);letter-spacing:-.01em;line-height:1.2}
+  p{margin:0}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:12px;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:8px;z-index:50}
+  .bar{position:sticky;top:0;z-index:30;background:var(--paper)}
+  .bar-in{display:flex;align-items:center;gap:24px;padding-block:14px;flex-wrap:wrap}
+  .mark{font-family:var(--display);font-weight:800;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:9px}
+  .mark span.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+  .bar nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap;font-size:.95rem}
+  .bar nav a{text-decoration:none;color:var(--muted)}
+  .bar nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:var(--text);transition:transform .16s ease,background-color .16s ease}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#982915}
+  .btn-quiet{background:transparent;color:var(--ink);padding:12px 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .btn-quiet:hover{color:var(--accent)}
+  .hero{padding:clamp(32px,5vw,64px) 0 clamp(48px,6vw,88px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:start}
+  .hero h1{max-width:16ch}
+  .hero .sub{margin-top:26px;font-size:clamp(1.05rem,1.4vw,1.22rem);max-width:46ch;color:var(--muted)}
+  .hero .sub strong{color:var(--ink);font-weight:600}
+  .actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:34px}
+  .fine{margin-top:18px;font-size:.9rem;color:var(--muted)}
+  /* live captcha */
+  .gate{background:var(--field);border-radius:var(--radius-lg);padding:18px;font-size:.95rem}
+  .gate-head{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+  .gate-head .who{color:var(--ink);font-weight:600}
+  .state{font-size:.78rem;padding:3px 9px;border-radius:999px;background:#E3E6E1;color:var(--ink);margin-left:auto;font-weight:600}
+  .state.muted{background:var(--accent);color:#fff}
+  .state.ok{background:var(--ok);color:#fff}
+  .gate-body{margin-top:14px;background:#fff;border-radius:var(--radius-md);padding:18px}
+  .gate-body.muted-body{background:#F1E7E3}
+  .question{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.4vw,2.6rem);letter-spacing:-.01em;text-align:center;padding:8px 0 4px}
+  .answers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .answers button{min-height:48px;border-radius:var(--radius-sm);border:0;background:var(--ink);color:#fff;font-size:1.05rem;font-weight:600;cursor:pointer;font-family:var(--text);transition:transform .12s ease,background-color .12s ease}
+  .answers button:hover{background:#2B3138}
+  .answers button:active{transform:scale(.97)}
+  .answers button[disabled]{opacity:.4;cursor:default}
+  .gate-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.82rem;color:var(--muted);gap:12px}
+  .clock{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+  .verdict{margin-top:14px;font-size:.95rem;line-height:1.5;min-height:44px}
+  .verdict b{font-weight:600}
+  .verdict.ok{color:var(--ok)}
+  .verdict.gone{color:var(--accent)}
+  .logline{margin-top:12px;font-size:.78rem;color:var(--muted)}
+  .logline code{font-family:var(--mono);font-size:.76rem}
+  .shake{animation:shake .3s ease}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  /* sections */
+  section{padding:clamp(48px,7vw,96px) 0}
+  .lede{max-width:56ch;margin-top:18px;color:var(--muted)}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+  ol.steps{margin:28px 0 0;padding-left:1.3em;display:grid;gap:18px}
+  ol.steps li{padding-left:6px}
+  ol.steps b{display:block;font-size:1.02rem}
+  ol.steps span{color:var(--muted);font-size:.98rem}
+  .chat{background:var(--field);border-radius:var(--radius-lg);padding:16px;display:grid;gap:10px}
+  .chat .msg{background:#fff;border-radius:14px;padding:10px 13px;font-size:.92rem;max-width:92%;line-height:1.45}
+  .chat .msg.sys{background:transparent;color:var(--muted);font-size:.82rem;text-align:center;max-width:100%}
+  .chat .msg.ask{margin-left:auto;background:#E7EAE6}
+  .chat .msg .cap{display:block;margin-top:8px;border-radius:8px;overflow:hidden}
+  .chat .msg .cap img{display:block;width:100%;height:auto}
+  .chat .msg .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .chat .msg .btns span{background:var(--paper);border-radius:6px;padding:5px 12px;font-weight:600;font-size:.85rem}
+  .chat .who{font-weight:600;color:var(--ink)}
+  .actions3{display:grid;gap:14px;margin-top:26px}
+  .actions3 .row{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:baseline;padding:16px 18px;background:var(--field);border-radius:var(--radius-md)}
+  .actions3 .row:nth-child(2){background:#E4E7E2}
+  .actions3 code{justify-self:start;font-family:var(--mono);font-size:.85rem;background:var(--paper);padding:3px 8px;border-radius:5px}
+  .actions3 p{color:var(--muted);font-size:.97rem}
+  .panel{background:var(--dark);color:var(--dark-ink);border-radius:var(--radius-lg);padding:22px}
+  .panel h3{color:#fff;font-size:1.05rem;margin-bottom:12px}
+  .panel pre{margin:0;font-family:var(--mono);font-size:.78rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:break-word;color:#C9CFC7}
+  .panel pre .prompt{color:#8FA294}
+  .panel pre .out{color:#E8EBE6}
+  .panel .note{color:#9AA398;font-size:.82rem;margin-top:14px}
+  /* compare table */
+  .table-scroll{overflow-x:auto;margin-top:30px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:.95rem}
+  caption{text-align:left;color:var(--muted);font-size:.9rem;padding-bottom:12px}
+  th,td{text-align:left;padding:14px 16px;vertical-align:top;border-bottom:1px solid #D8DBD6}
+  thead th{font-family:var(--display);font-weight:600;font-size:.95rem;border-bottom:2px solid var(--ink)}
+  tbody th{font-weight:500;color:var(--muted);font-size:.9rem;white-space:nowrap}
+  tbody tr:last-child td,tbody tr:last-child th{background:#E5E8E3;font-weight:600}
+  .honest{margin-top:26px;max-width:62ch}
+  .honest p+p{margin-top:14px}
+  /* price */
+  .price-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:30px}
+  .price{background:var(--field);border-radius:var(--radius-lg);padding:26px}
+  .price .amount{font-family:var(--display);font-weight:800;font-size:3.4rem;line-height:1;letter-spacing:-.02em}
+  .price .once{color:var(--muted);margin-top:6px}
+  .price ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:.97rem}
+  .price li b{display:block;font-weight:600}
+  .price .cta{margin-top:24px;width:100%}
+  .files{margin-top:22px}
+  .files h3{font-size:1rem;margin-bottom:12px}
+  .filelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;font-size:.88rem;color:var(--muted)}
+  .filelist span{display:block}
+  .filelist code{display:block;font-family:var(--mono);font-size:.86rem;color:var(--ink);margin-bottom:2px}
+  .starter{background:var(--field);border-radius:var(--radius-lg);padding:clamp(22px,3vw,34px);margin-top:30px}
+  .starter-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:center}
+  .starter .btn{margin-top:22px}
+  .starter pre{margin:0;background:var(--dark);color:var(--dark-ink);border-radius:var(--radius-md);padding:16px;font-family:var(--mono);font-size:.78rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:break-word}
+  .faq-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,4vw,64px);align-items:start}
+  .faq{display:grid;gap:0}
+  .faq details{border-bottom:1px solid #D8DBD6;padding:18px 0}
+  .faq summary{cursor:pointer;font-weight:600;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--display);font-size:1.3rem;line-height:1;color:var(--accent)}
+  .faq details[open] summary::after{content:"\2013"}
+  .faq details p{margin-top:12px;color:var(--muted)}
+  footer{padding:clamp(38px,5vw,64px) 0 56px;color:var(--muted);font-size:.9rem}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  .foot-links{display:grid;gap:6px}
+  .foot-links a{text-decoration:none;color:var(--muted)}
+  .foot-links a:hover{color:var(--ink)}
+  section{scroll-margin-top:74px}
+  @media (prefers-reduced-motion:no-preference){
+    .hero h1,.hero .sub,.hero .actions,.hero .fine,.gate{animation:rise .55s ease both}
+    .hero .sub{animation-delay:.06s}
+    .hero .actions{animation-delay:.12s}
+    .hero .fine{animation-delay:.18s}
+    .gate{animation-delay:.1s}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (max-width:900px){
+    .hero-grid,.split,.price-grid,.starter-grid,.foot-grid,.faq-grid{grid-template-columns:minmax(0,1fr)}
+    .hero h1{max-width:none}
+    .actions3 .row{grid-template-columns:1fr;gap:4px}
+    .bar nav{gap:14px;font-size:.9rem;margin-left:0;width:100%}
+    table{min-width:640px}
+  }
+  @media (max-width:700px){
+    .table-scroll{overflow:visible}
+    table{min-width:0}
+    thead{display:none}
+    caption{padding-bottom:16px}
+    tbody tr{display:block;background:var(--field);border-radius:var(--radius-md);padding:16px 18px;margin-bottom:12px}
+    tbody tr:last-child{background:#E5E8E3}
+    tbody th,tbody td{display:block;padding:3px 0;border:0}
+    tbody th{font-family:var(--display);font-size:1.05rem;color:var(--ink);font-weight:600;white-space:normal}
+    tbody td{font-size:.95rem}
+    tbody td::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-top:8px}
+  }
+  @media (max-width:520px){
+    body{font-size:16px}
+    .answers{grid-template-columns:repeat(2,1fr)}
+    .bar-in{gap:12px}
+    .bar nav{display:none}
+    .gate{padding:14px}
+    .gate-body{padding:14px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Telegram Captcha Bot",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "description": "Self-hosted Telegram join captcha: mute each new member, ask one math question, and run a per-group kick, ban or mute action on silence.",
+  "url": "https://benthepythondev00.github.io/telegram-captcha-bot/",
+  "image": "https://benthepythondev00.github.io/telegram-captcha-bot/og.png",
+  "license": "https://opensource.org/license/mit",
+  "softwareVersion": "1.0.0",
+  "offers": {
+    "@type": "Offer",
+    "price": "39.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://benthepythondev.gumroad.com/l/telegram-captcha-bot"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "benthepythondev",
+    "url": "https://benthepythondev.gumroad.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why not just add Rose or Combot to my group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Do that if you want zero setup. The trade is that a third-party bot sits in your group with admin rights and its own servers see your member events. This bot runs on your machine, and the only thing it reads is who joined and which button they pressed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can the bot see in my group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Joins, captcha button presses, and messages from members who have not passed the captcha yet, so it can delete their links and media. It does not store or forward anyone's messages, and there is no external service in the path."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the bot restarts while someone is muted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open captchas live in SQLite with their deadline. On restart the sweeper finds every window that has closed and runs the group's action, so nobody stays muted forever because of a redeploy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a spam bot just guess the four buttons?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can guess twice before the group's action runs, and only the muted member can press their own buttons. Guessing twice in a row is a 1-in-16 event per account, and the accounts that do it get removed with the rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with approved-entry links?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. For join requests the captcha goes to the member's private chat, and solving it approves the request. If the bot cannot message them there, the request is declined and the log says why."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a subscription or a per-group licence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neither. One payment for the source, any number of groups you administer, including client groups. The licence is MIT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I need to run it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Python 3.10 or newer, or Docker. A bot token from @BotFather is free. The bot must be an administrator with the ban and delete-messages permissions, which is also how every hosted captcha bot works."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<a class="skip" href="#main" data-qa-skip>Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="/telegram-captcha-bot/"><span class="dot" aria-hidden="true"></span>Telegram Captcha Bot</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#silent">When someone stays silent</a>
+      <a href="#compare">Compare</a>
+      <a href="#price">Price</a>
+      <a href="#starter">Free starter</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>One question, then they can post.</h1>
+        <p class="sub">A self-hosted Telegram bot mutes every new member, sends a math captcha, and removes the ones who stay silent. <strong>$39 once, MIT source, no third-party bot holding admin in your group.</strong></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-top">Get the bot, $39</a>
+          <a class="btn btn-quiet" href="#starter">Read the free single-file version first</a>
+        </div>
+        <p class="fine">Runs on one Python process and one SQLite file. Polling works as is; webhooks and Docker files are included.</p>
+      </div>
+
+      <div class="gate" data-ui>
+        <div class="gate-head"><span class="who">New member</span> joined <span class="state muted" id="gate-state">muted</span></div>
+        <div class="gate-body muted-body" id="gate-body">
+          <p style="font-size:.85rem;color:var(--muted)" id="gate-hint">A new member just joined this group. Answer the bot to keep your seat.</p>
+          <p class="question" id="gate-question" aria-live="polite">6 + 7 = ?</p>
+          <div class="answers" id="gate-answers"></div>
+          <div class="gate-foot"><span>Time left <span class="clock" id="gate-clock">90s</span></span><span id="gate-tries">2 tries</span></div>
+          <p class="verdict" id="gate-verdict" role="status"></p>
+          <p class="logline" id="gate-log"></p>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-primary" id="gate-reset" type="button" style="min-height:40px;padding:8px 16px;font-size:.9rem">Admit a new member</button>
+          <span style="font-size:.8rem;color:var(--muted)">This demo is the same rule the bot runs, not a video.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap split">
+      <div>
+        <h2>The ninety seconds after someone joins</h2>
+        <p class="lede">Telegram tells the bot who joined before the member can post. That is the whole window the bot needs: no message scanning, no reading of your members' conversations.</p>
+        <ol class="steps">
+          <li><b>The member is muted on arrival</b><span>Every sending permission is off: text, media, polls, invites, link previews. They can still read.</span></li>
+          <li><b>One math question arrives with four buttons</b><span>A single-digit sum on a noisy image. Humans answer it in a few seconds; scripted spam accounts do not.</span></li>
+          <li><b>A correct answer gives the permissions back</b><span>The member is welcomed and can post. The captcha message is deleted so the group stays readable.</span></li>
+          <li><b>Silence runs the rule you picked</b><span>Kick, ban or stay muted, per group, with the answer window you choose between 30 seconds and an hour.</span></li>
+        </ol>
+        <p class="lede">None of the state lives in memory: open captchas sit in SQLite, so a restart or a redeploy still closes them on time instead of leaving muted members behind.</p>
+      </div>
+      <div class="chat" data-ui aria-label="What the group sees when someone joins">
+        <p class="msg sys">Ann joined the group</p>
+        <p class="msg sys">Ann was muted by Captcha Bot</p>
+        <p class="msg"><span class="who">Captcha Bot</span><br>Hi Ann, one question before you can post.<br><span class="cap"><img src="captcha-example.png" width="560" height="200" alt="Math captcha image: 7 + 5 = ? with noise lines, exactly as the bot sends it"></span>
+          <span class="btns"><span>9</span><span>12</span><span>14</span><span>10</span></span>
+        </p>
+        <p class="msg ask"><span class="who">Ann</span> pressed 12</p>
+        <p class="msg"><span class="who">Captcha Bot</span><br>You are in. Welcome to Ann.</p>
+        <p class="msg sys" style="color:var(--ok)">Ann can now send messages</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="silent">
+    <div class="wrap split">
+      <div>
+        <h2>What happens to the ones who stay silent</h2>
+        <p class="lede">The group decides. Each action is one command, and the bot prints the rule back so there is no doubt about what is set.</p>
+        <div class="actions3">
+          <div class="row"><code>kick</code><p>The default. Removed, not blocked, so a real person who missed the message can rejoin and try again.</p></div>
+          <div class="row"><code>ban</code><p>Removed and blocked. For groups that have seen the same raiders return under new accounts.</p></div>
+          <div class="row"><code>mute</code><p>Left in place with no posting rights. For read-only groups where membership itself is the product.</p></div>
+        </div>
+        <p class="lede">Two wrong answers fail the captcha as well, so a script that guesses four buttons does not get unlimited turns. Only the member themselves can press their own buttons.</p>
+      </div>
+      <div class="panel" data-ui>
+        <h3>What an admin types, and what the bot answers</h3>
+<pre><span class="prompt">&gt;</span> /captcha status
+<span class="out">captcha on | timeout 90s | action on timeout kick | 2 attempts</span>
+
+<span class="prompt">&gt;</span> /captcha action ban
+<span class="out">Saved. captcha on | timeout 90s | action on timeout ban | 2 attempts</span>
+
+<span class="prompt">&gt;</span> /captcha time 2m
+<span class="out">Saved. captcha on | timeout 120s | action on timeout ban | 2 attempts</span>
+
+<span class="prompt">&gt;</span> /captcha attempts 9
+<span class="out">attempts must be between 1 and 5</span></pre>
+        <p class="note">The bot refuses a setting it cannot enforce instead of saving it quietly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <h2>Four ways to do this, priced honestly</h2>
+      <p class="lede">These are the real options a group owner has today, with the numbers their own pages state in December 2026. Two of them are free and good; the table says where they fit and where this one does not.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>Prices from each project's own page. Free tiers change; check before you commit.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Price</th>
+              <th scope="col">Who holds admin in your group</th>
+              <th scope="col">Join captcha</th>
+              <th scope="col">Restart-safe pending members</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://combot.org/" target="_blank" rel="noopener">Combot</a></th>
+              <td data-label="Price">Free core, €7.99/mo Pro, €60/mo Ultra</td>
+              <td data-label="Who holds admin in your group">Combot's servers</td>
+              <td data-label="Join captcha">Yes, in the free core</td>
+              <td data-label="Restart-safe pending members">Not your concern: hosted</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://missrose.org/" target="_blank" rel="noopener">Rose</a></th>
+              <td data-label="Price">Free public bot, $10/mo own clone, $50/mo premium</td>
+              <td data-label="Who holds admin in your group">Believable Bots' servers</td>
+              <td data-label="Join captcha">Yes: button, text, math, characters</td>
+              <td data-label="Restart-safe pending members">Hosted for you</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://github.com/J-Rios/TLG_JoinCaptchaBot" target="_blank" rel="noopener">TLG_JoinCaptchaBot</a></th>
+              <td data-label="Price">Free, GPL-3.0, 627 stars</td>
+              <td data-label="Who holds admin in your group">Your server</td>
+              <td data-label="Join captcha">Yes, video and poll modes too</td>
+              <td data-label="Restart-safe pending members">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Telegram Captcha Bot</th>
+              <td data-label="Price">$39 once</td>
+              <td data-label="Who holds admin in your group">Your server</td>
+              <td data-label="Join captcha">Yes, image math</td>
+              <td data-label="Restart-safe pending members">Yes, SQLite</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="honest">
+        <p><b>If you want features and zero setup, use Rose or Combot.</b> They are hosted, they are free to start, and Rose's captcha has modes this bot does not. That is a real recommendation, not a formality.</p>
+        <p><b>If you want the source and no GPL obligations, this bot is the paid shortcut</b> past the fork-and-glue work of the free Python projects: the join flow, the per-group commands, the restart sweep and the deploy files are already done and tested. If you are happy assembling that yourself, the free project above is the honest choice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <h2>What $39 buys</h2>
+      <div class="price-grid">
+        <div class="price">
+          <p class="amount">$39</p>
+          <p class="once">One payment. No subscription, no per-group fee, no seat count.</p>
+          <ul>
+            <li><b>Full Python source</b><span>five modules, MIT licensed, no obfuscation</span></li>
+            <li><b>43 offline tests</b><span>the join, answer, timeout and restart paths run without a live bot</span></li>
+            <li><b>Docker and Compose files</b><span>the SQLite file lives on a mounted volume</span></li>
+            <li><b>Deploy notes</b><span>systemd on a VPS, Railway, Render, Fly, or webhook mode</span></li>
+            <li><b>30-day refund</b><span>through the store if it does not run for you</span></li>
+          </ul>
+          <a class="btn btn-primary cta" href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-price">Get the bot on Gumroad</a>
+          <p class="fine">Instant download after payment.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:6px">Inside the zip</h3>
+          <p style="color:var(--muted);font-size:.95rem">Exactly these files, under 100 KB, no virtualenv and no macOS metadata.</p>
+          <div class="filelist">
+            <span><code>bot.py</code> the handlers</span>
+            <span><code>captcha.py</code> question and image</span>
+            <span><code>settings.py</code> per-group rules</span>
+            <span><code>store.py</code> SQLite state</span>
+            <span><code>moderation.py</code> verdicts</span>
+            <span><code>tests/</code> 43 checks</span>
+            <span><code>Dockerfile</code></span>
+            <span><code>docker-compose.yml</code></span>
+            <span><code>.env.example</code></span>
+            <span><code>README.md</code></span>
+          </div>
+          <div class="panel" style="margin-top:26px" data-ui>
+            <h3>Three commands on a fresh VPS</h3>
+<pre><span class="prompt">$</span> cd telegram-captcha-bot &amp;&amp; cp .env.example .env
+<span class="prompt">$</span> docker compose up -d
+<span class="out">captcha  | 2026-12-08 12:04:11 INFO captcha bot up: 0 pending</span>
+
+<span class="prompt">$</span> docker compose logs -f --tail 3
+<span class="out">captcha  | captcha timeout 6120441 in -1002214 -> kick</span>
+<span class="out">captcha  | captcha timeout 7731882 in -1002214 -> kick</span></pre>
+            <p class="note">The log line names the member, the group and the action, so a dispute is one grep away.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="starter">
+    <div class="wrap">
+      <h2>Take the single-file version for free</h2>
+      <div class="starter">
+        <div class="starter-grid">
+          <div>
+            <p style="font-size:1.02rem;max-width:52ch">If one group and one fixed rule is all you need, this file is enough: mute on join, one question, kick after 90 seconds. MIT, 130 lines, no database.</p>
+            <p style="margin-top:14px;color:var(--muted)">It leaves out per-group settings, join-request handling, the link and media gate, image captchas and restart-safe state. That is what the paid bot adds.</p>
+            <a class="btn btn-primary" href="starter/captcha_starter.py" download>Download captcha_starter.py</a>
+          </div>
+<pre><span class="prompt">#</span> free starter, whole setup
+pip install "python-telegram-bot[job-queue]"
+BOT_TOKEN=123:abc python captcha_starter.py</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+      <div class="wrap faq-grid">
+      <div>
+        <h2>Questions people actually ask</h2>
+        <p class="lede">The ones that come up before a group owner puts a bot in the group. Deployment, permissions and what the bot can see are all answered here; the README covers the rest.</p>
+        <p style="margin-top:22px;font-size:.95rem;color:var(--muted)">Not ready to pay? The <a href="starter/captcha_starter.py">free single-file bot</a> is the same flow with the extras stripped out. Read it, run it, and only buy if the missing parts are the ones you want.</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Why not just add Rose or Combot to my group?</summary>
+          <p>Do that if you want zero setup. The trade is that a third-party bot sits in your group with admin rights and its own servers see your member events. This bot runs on your machine, and the only thing it reads is who joined and which button they pressed.</p>
+        </details>
+        <details>
+          <summary>What can the bot see in my group?</summary>
+          <p>Joins, captcha button presses, and messages from members who have not passed the captcha yet, so it can delete their links and media. It does not store or forward anyone's messages, and there is no external service in the path.</p>
+        </details>
+        <details>
+          <summary>What happens if the bot restarts while someone is muted?</summary>
+          <p>Open captchas live in SQLite with their deadline. On restart the sweeper finds every window that has closed and runs the group's action, so nobody stays muted forever because of a redeploy.</p>
+        </details>
+        <details>
+          <summary>Can a spam bot just guess the four buttons?</summary>
+          <p>It can guess twice before the group's action runs, and only the muted member can press their own buttons. Guessing twice in a row is a 1-in-16 event per account, and the accounts that do it get removed with the rest.</p>
+        </details>
+        <details>
+          <summary>Does it work with approved-entry links?</summary>
+          <p>Yes. For join requests the captcha goes to the member's private chat, and solving it approves the request. If the bot cannot message them there, the request is declined and the log says why.</p>
+        </details>
+        <details>
+          <summary>Is this a subscription or a per-group licence?</summary>
+          <p>Neither. One payment for the source, any number of groups you administer, including client groups. The licence is MIT.</p>
+        </details>
+        <details>
+          <summary>What do I need to run it?</summary>
+          <p>Python 3.10 or newer, or Docker. A bot token from @BotFather is free. The bot must be an administrator with the ban and delete-messages permissions, which is also how every hosted captcha bot works.</p>
+        </details>
+      </div>
+      </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <p><b style="color:var(--ink)">Telegram Captcha Bot</b><br>Self-hosted join captcha for Telegram groups. MIT licensed, built by <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>.</p>
+        <p style="margin-top:14px">Sources for the comparison: <a href="https://combot.org/" target="_blank" rel="noopener">Combot</a>, <a href="https://missrose.org/docs/anti-spam/captchas/" target="_blank" rel="noopener">Rose captcha docs</a>, <a href="https://believablebots.io/" target="_blank" rel="noopener">custom Rose bots</a>, <a href="https://github.com/J-Rios/TLG_JoinCaptchaBot" target="_blank" rel="noopener">TLG_JoinCaptchaBot</a>.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-footer">Buy the bot, $39</a>
+        <a href="starter/captcha_starter.py">Free single-file starter</a>
+        <a href="llms.txt">llms.txt for AI crawlers</a>
+        <a href="/">Other tools</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- attribution: keep gclid and utm across the jump to the store ----
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function capture(){
+    // The query is read outside the storage call: strict privacy modes throw on sessionStorage,
+    // and a visitor who arrived with gclid or utm still needs those kept on the store links.
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    try{
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
+  }
+  var attr = capture();
+  document.querySelectorAll("a[data-cta]").forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event:"store_click", cta:link.getAttribute("data-cta"), ...attr});
+    });
+  });
+
+  // ---- the live captcha: the same rule the bot enforces ----
+  var WINDOW_SECONDS = 90, TRIES = 2;
+  var state = {answer:0, wrong:0, left:WINDOW_SECONDS, timer:null, done:false};
+  var el = {
+    question: document.getElementById("gate-question"),
+    answers: document.getElementById("gate-answers"),
+    clock: document.getElementById("gate-clock"),
+    tries: document.getElementById("gate-tries"),
+    verdict: document.getElementById("gate-verdict"),
+    state: document.getElementById("gate-state"),
+    log: document.getElementById("gate-log"),
+    reset: document.getElementById("gate-reset"),
+    body: document.getElementById("gate-body"),
+    hint: document.getElementById("gate-hint")
+  };
+  if(!el.question || !el.answers) return;
+
+  function rnd(n){ return Math.floor(Math.random()*n); }
+
+  function optionsFor(answer){
+    var set = new Set([answer]);
+    var offs = [1,-1,2,-2,3,-3,10];
+    while(set.size < 4){
+      var cand = answer + offs[rnd(offs.length)];
+      if(cand >= 0) set.add(cand);
+    }
+    var out = Array.from(set);
+    for(var i = out.length - 1; i > 0; i--){ var j = rnd(i+1); var t = out[i]; out[i] = out[j]; out[j] = t; }
+    return out;
+  }
+
+  function render(){
+    var a = 2 + rnd(8), b = 1 + rnd(9);
+    state.answer = a + b; state.wrong = 0; state.left = WINDOW_SECONDS; state.done = false;
+    el.question.textContent = a + " + " + b + " = ?";
+    el.answers.innerHTML = "";
+    optionsFor(state.answer).forEach(function(value){
+      var b2 = document.createElement("button");
+      b2.type = "button"; b2.textContent = String(value);
+      b2.addEventListener("click", function(){ press(value); });
+      el.answers.appendChild(b2);
+    });
+    el.verdict.textContent = ""; el.verdict.className = "verdict";
+    el.state.textContent = "muted"; el.state.className = "state muted";
+    el.body.classList.add("muted-body");
+    el.tries.textContent = TRIES + " tries";
+    el.hint.textContent = "A new member just joined this group. Answer the bot to keep your seat.";
+    el.log.innerHTML = "";
+    setButtons(false);
+    clearInterval(state.timer);
+    tick();
+    state.timer = setInterval(tick, 1000);
+  }
+
+  function setButtons(off){
+    Array.prototype.forEach.call(el.answers.children, function(b){ b.disabled = off; });
+  }
+
+  function tick(){
+    el.clock.textContent = state.left + "s";
+    if(state.left <= 0){ fail("timeout"); return; }
+    state.left -= 1;
+  }
+
+  function press(value){
+    if(state.done) return;
+    if(value === state.answer){
+      state.done = true; clearInterval(state.timer);
+      setButtons(true);
+      el.state.textContent = "verified"; el.state.className = "state ok";
+      el.body.classList.remove("muted-body");
+      el.hint.textContent = "Answered. The bot gives back every sending permission.";
+      el.verdict.className = "verdict ok";
+      el.verdict.innerHTML = "<b>You are in.</b> Welcome message sent, captcha message deleted. Ann can post now.";
+      el.log.innerHTML = "log: <code>release 6120441 in -1002214 -> member</code>";
+      el.tries.textContent = "solved in " + (WINDOW_SECONDS - state.left) + "s";
+      return;
+    }
+    state.wrong += 1;
+    el.tries.textContent = Math.max(0, TRIES - state.wrong) + " tries left";
+    el.verdict.className = "verdict gone";
+    el.verdict.textContent = state.wrong >= TRIES ? "" : "That is not it. One more try.";
+    el.body.classList.remove("shake"); void el.body.offsetWidth; el.body.classList.add("shake");
+    if(state.wrong >= TRIES){ fail("attempts"); }
+  }
+
+  function fail(why){
+    state.done = true; clearInterval(state.timer);
+    setButtons(true);
+    el.state.textContent = "removed"; el.state.className = "state muted";
+    el.body.classList.add("muted-body");
+    el.hint.textContent = why === "timeout" ? "The window closed with no answer." : "Two wrong answers.";
+    el.verdict.className = "verdict gone";
+    el.verdict.innerHTML = why === "timeout"
+      ? "<b>Removed.</b> The 90 seconds ran out, so the group's kick action ran."
+      : "<b>Removed.</b> Two wrong answers is the limit in this group.";
+    el.log.innerHTML = "log: <code>captcha timeout 6120441 in -1002214 -> kick</code>";
+    el.tries.textContent = "0 tries left";
+  }
+
+  el.reset.addEventListener("click", render);
+  render();
+
+})();
+</script>
+</body>
+</html>
