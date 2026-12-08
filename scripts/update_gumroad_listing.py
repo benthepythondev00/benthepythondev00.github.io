@@ -1,31 +1,28 @@
 #!/usr/bin/env python3
-"""Set the Cellwork Good/Better/Best price ladder, the $49 Commercial License and the 60-day
-guarantee on the Gumroad listings, and keep the listing copy in step.
+"""Keep the four live Cellwork Gumroad listings' copy accurate for buyers and AI answer engines.
 
-Live products (ids below, read back before and after any write):
-  bundle  Complete 3-Suite Collection, $19.99 base price and two License variants:
-          Personal Use +$0 and Commercial License +$29.01 (so $49.00 at checkout).
-  suite   Debt Snowball & Annual Family Finance Suite, $9.99.
+Listings (product id, live price):
+  bundle       Complete 3-Suite Collection           $79.00  O9DywgJVvQH1q8aaanp02A==
+  wedding      Wedding Budget & Planning Suite        $39.00  65w8VoIqle6-zyDntX0gGA==
+  bookkeeping  Small Business & Trade Bookkeeping     $29.00  D68dp6QdXhRmq6cTPsKCIQ==
+  debt         Debt Snowball & Annual Family Finance  $29.00  eBZ100VgyVHTjkLcBioP_w==
 
-The Commercial License is a variant on the bundle, not a separate product: the Gumroad API can
-add variants to a product that already holds the download, but it cannot attach files to a new
-product, and a $49 listing that delivers nothing would be a worse deal than no listing.
+This tool writes NO price and NO variant. The copy names each live price, states the real bundle
+anchor ($97 for the three suites separately against $79 for the collection, $18 less) and fails its
+own check if a live price stops matching the copy, so a later price move cannot silently leave the
+page lying. The Good/Better/Best ladder that would move these prices is a separate, approved job.
 
-The listing text is what Google and the AI crawlers read, because Gumroad renders the description
-server-side and copies its first sentence into the meta description. The copy carries the ladder,
-the guarantee and a comparison with real competitor prices, and it never claims a saving against
-three single-suite listings that are not for sale (only the Debt Snowball suite is listed alone).
+Gumroad copies a description's first sentence into the meta description, so every description opens
+with a one-sentence definition of the product. Facts come from the bundle ZIP and the live
+descriptions: 37 tabs (14 + 11 + 12), three 100-page A4 PDFs, English and German. Competitor prices
+were read on 2026-12-08 from the pages linked in VERTEX42_* and TILLER_URL.
 
 Dry run by default:
   python3 scripts/update_gumroad_listing.py
   python3 scripts/update_gumroad_listing.py --execute
-  python3 scripts/update_gumroad_listing.py --check     (read-only, exit 1 on any live mismatch)
+  python3 scripts/update_gumroad_listing.py --check      (read-only, exit 1 on any live mismatch)
 
 Token: GUMROAD_TOKEN, else ~/.secrets/gumroad-token.txt. Never printed.
-
-Facts: product specs come from the bundle ZIP and the live descriptions (37 tabs = 14 + 11 + 12,
-three 100-page A4 PDFs, English and German). Competitor prices were read on 2026-12-08 from the
-pages in VERTEX42_* and TILLER_URL.
 """
 
 from __future__ import annotations
@@ -45,19 +42,12 @@ from pathlib import Path
 API = "https://api.gumroad.com/v2"
 TOKEN_FILE = Path.home() / ".secrets" / "gumroad-token.txt"
 
-BUNDLE_ID = "O9DywgJVvQH1q8aaanp02A=="
-SUITE_ID = "eBZ100VgyVHTjkLcBioP_w=="
-BUNDLE_URL = "https://benthepythondev.gumroad.com/l/cellwork-all-three-suite"
-SUITE_URL = "https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite"
-
-# Cents. The ladder: Good $9.99 single, Better $19.99 collection, Best $49.00 commercial.
-SINGLE_CENTS = 999
-BUNDLE_CENTS = 1999
-COMMERCIAL_CENTS = 4900
-LICENSE_DIFF = COMMERCIAL_CENTS - BUNDLE_CENTS  # the variant adds this to the base price
-LICENSE_CATEGORY = "License"
-PERSONAL_VARIANT = "Personal Use"
-COMMERCIAL_VARIANT = "Commercial License"
+BUNDLE_CENTS = 7900
+WEDDING_CENTS = 3900
+BOOKKEEPING_CENTS = 2900
+DEBT_CENTS = 2900
+SINGLES_TOTAL = WEDDING_CENTS + BOOKKEEPING_CENTS + DEBT_CENTS  # $97.00
+SAVING = SINGLES_TOTAL - BUNDLE_CENTS  # $18.00
 
 GUARANTEE = "60-day money-back guarantee"
 
@@ -70,42 +60,139 @@ MINTDOWNLOADS_URL = (
 VERTEX42_WEDDING_URL = "https://www.vertex42.com/ExcelTemplates/wedding-planner.html"
 VERTEX42_DEBT_URL = "https://www.vertex42.com/Calculators/debt-reduction-calculator.html"
 TILLER_URL = "https://tiller.com/pricing/"
-CALCULATOR_URL = "http://cellwork.45-81-7-108.nip.io/calculators/wedding-budget"
-DEBT_CALCULATOR_URL = "http://cellwork.45-81-7-108.nip.io/calculators/debt-snowball"
+WEDDING_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/wedding-budget"
+TRADE_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/trade-profit"
+DEBT_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/debt-snowball"
 
-BUNDLE_DESCRIPTION = f"""The Complete Cellwork 3-Suite Collection is a planning bundle of three spreadsheet suites in Microsoft Excel, Google Sheets and printable PDF.
+BUNDLE_URL = "https://benthepythondev.gumroad.com/l/cellwork-all-three-suite"
+WEDDING_URL = "https://benthepythondev.gumroad.com/l/cellwork-wedding-suite"
+BOOKKEEPING_URL = "https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite"
+DEBT_URL = "https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite"
 
-It combines the Wedding Budget & Planning Suite, the Small Business & Trade Bookkeeping Suite, and the Debt Snowball & Annual Family Finance Suite: 37 linked spreadsheet tabs (14 wedding, 11 trade bookkeeping, 12 debt snowball) and three 100-page printable PDF workbooks, 300 A4 pages in total.
+PRODUCTS = {
+    "bundle": {"id": "O9DywgJVvQH1q8aaanp02A==", "price": BUNDLE_CENTS, "url": BUNDLE_URL},
+    "wedding": {"id": "65w8VoIqle6-zyDntX0gGA==", "price": WEDDING_CENTS, "url": WEDDING_URL},
+    "bookkeeping": {"id": "D68dp6QdXhRmq6cTPsKCIQ==", "price": BOOKKEEPING_CENTS, "url": BOOKKEEPING_URL},
+    "debt": {"id": "eBZ100VgyVHTjkLcBioP_w==", "price": DEBT_CENTS, "url": DEBT_URL},
+}
 
-The download holds 3 Excel workbooks (.xlsx), 3 Google Sheets import files with the same tabs and formulas, and 3 printable PDF workbooks at 100 A4 pages each. Every suite comes in English and German, in one ZIP file downloaded after checkout.
+_BUNDLE_INTRO = (
+    "The Complete Cellwork 3-Suite Collection is a planning bundle of three spreadsheet suites in "
+    "Microsoft Excel, Google Sheets and printable PDF.\n\n"
+    "It combines the Wedding Budget & Planning Suite, the Small Business & Trade Bookkeeping Suite, "
+    "and the Debt Snowball & Annual Family Finance Suite: 37 linked spreadsheet tabs (14 wedding, 11 "
+    "trade bookkeeping, 12 debt snowball) and three 100-page printable PDF workbooks, 300 A4 pages in "
+    "total.\n\n"
+    "The download holds 3 Excel workbooks (.xlsx), 3 Google Sheets import files with the same tabs and "
+    "formulas, and 3 printable PDF workbooks at 100 A4 pages each. Every suite comes in English and "
+    "German, in one ZIP file downloaded after checkout."
+)
 
-Pricing: the Debt Snowball suite on its own is $9.99, the complete three-suite collection is $19.99, and the Commercial License that covers unlimited client work is $49.00. Pick Personal Use or the Commercial License in the License menu at checkout. Each is a one-time payment with no subscription and no per-client fee.
+_PRICE_BUNDLE = (
+    f"The price is $79 as a one-time purchase. Bought on their own, the three suites cost $97 ($39 for "
+    f"the Wedding Budget & Planning Suite, $29 for the Small Business & Trade Bookkeeping Suite and "
+    f"$29 for the Debt Snowball & Annual Family Finance Suite), so the collection is $18 less and "
+    f"arrives in one download."
+)
 
-The 60-day money-back guarantee: if the collection does not do what this page says, ask for a refund within 60 days of purchase and you get your money back, no questions asked.
+_GUARANTEE_BUNDLE = (
+    f"The {GUARANTEE}: if the collection does not do what this page says, ask for a refund within 60 "
+    f"days of purchase and you get your money back, no questions asked."
+)
 
-The wedding suite covers a guest list, seating chart, vendor bids, payment schedule and 12-month timeline. The trade bookkeeping suite covers job costing, an estimate calculator, income and expense ledgers, monthly P&L, a tax and VAT reserve, invoices and receivables, and a crew timesheet. The debt suite covers a debt inventory, snowball schedule, avalanche comparison, annual budget, monthly cash flow, sinking funds, net worth and an emergency fund.
+_GUARANTEE_SINGLE = (
+    f"The {GUARANTEE}: if the suite does not do what this page says, ask for a refund within 60 days "
+    f"of purchase and you get your money back, no questions asked."
+)
 
-For comparison, Vertex42 sells its Wedding Planner template at $9.95 for personal use and $97 for professional use (checked 2026-12-08): {VERTEX42_WEDDING_URL}. Its Debt Reduction Calculator Extended version costs $9.95 and its commercial use license costs $39.95 (checked 2026-12-08): {VERTEX42_DEBT_URL}. Tiller charges $99 a year for its bank-synced budget spreadsheets (checked 2026-12-08): {TILLER_URL}. MonsterOne sells a Life Organizer Bundle of Excel and Google Sheets spreadsheet templates: {MONSTERONE_URL}. MintDownloads sells an Ultimate Goal-Setting and Productivity Spreadsheet Bundle: {MINTDOWNLOADS_URL}. The Cellwork collection is sold directly on Gumroad, adds 300 A4 pages of printable PDF workbooks to the Excel and Google Sheets files, and charges once.
+_BUNDLE_CONTENTS = (
+    "The wedding suite covers a guest list, seating chart, vendor bids, payment schedule and 12-month "
+    "timeline. The trade bookkeeping suite covers job costing, an estimate calculator, income and "
+    "expense ledgers, monthly P&L, a tax and VAT reserve, invoices and receivables, and a crew "
+    "timesheet. The debt suite covers a debt inventory, snowball schedule, avalanche comparison, "
+    "annual budget, monthly cash flow, sinking funds, net worth and an emergency fund."
+)
 
-The usual questions: which formats are included? Microsoft Excel (.xlsx), Google Sheets import files and printable PDF. How many tabs? 37 across the three suites, in English and German. Is it a book or a spreadsheet? It is a spreadsheet bundle with printable PDF workbooks; no paperback ships from this page, and the A4 PDFs print at home. Is it a subscription? No, the collection is a one-time $19.99 purchase and the Commercial License is a one-time $49.00. Can I use it with clients? Yes, with the Commercial License, for unlimited clients. What if it does not work for me? Ask for a refund within 60 days and you get your money back. Can I try a calculator first? Yes, the free wedding budget calculator runs in the browser: {CALCULATOR_URL}
+BUNDLE_DESCRIPTION = (
+    f"{_BUNDLE_INTRO}\n\n{_PRICE_BUNDLE}\n\n{_GUARANTEE_BUNDLE}\n\n{_BUNDLE_CONTENTS}\n\n"
+    f"For comparison, Vertex42 sells its Wedding Planner template at $9.95 for personal use and $97 "
+    f"for professional use (checked 2026-12-08): {VERTEX42_WEDDING_URL}. Its Debt Reduction Calculator "
+    f"Extended version costs $9.95 and its commercial use license costs $39.95 (checked 2026-12-08): "
+    f"{VERTEX42_DEBT_URL}. Tiller's yearly plan costs $99 for its bank-synced budget spreadsheets "
+    f"(checked 2026-12-08): {TILLER_URL}. MonsterOne sells a Life Organizer Bundle of Excel and Google "
+    f"Sheets spreadsheet templates: {MONSTERONE_URL}. MintDownloads sells an Ultimate Goal-Setting and "
+    f"Productivity Spreadsheet Bundle: {MINTDOWNLOADS_URL}. The Cellwork collection is sold directly on "
+    f"Gumroad, adds 300 A4 pages of printable PDF workbooks to the Excel and Google Sheets files, and "
+    f"charges once.\n\n"
+    f"The usual questions: which formats are included? Microsoft Excel (.xlsx), Google Sheets import "
+    f"files and printable PDF. How many tabs? 37 across the three suites, in English and German. Is it "
+    f"a book or a spreadsheet? It is a spreadsheet bundle with printable PDF workbooks; no paperback "
+    f"ships from this page, and the A4 PDFs print at home. Is it a subscription? No, the collection is "
+    f"a one-time $79 purchase. Can I buy one suite on its own? Yes, each suite is also sold separately "
+    f"from $29. What if it does not work for me? Ask for a refund within 60 days and you get your money "
+    f"back. Can I try a calculator first? Yes, the free wedding budget calculator runs in the browser: "
+    f"{WEDDING_CALC}\n\nProduct facts on this page: {BUNDLE_URL}"
+)
 
-Product facts on this page: {BUNDLE_URL}"""
+WEDDING_DESCRIPTION = (
+    f"The Cellwork Wedding Budget & Planning Suite is a wedding budget and planning spreadsheet in "
+    f"Microsoft Excel, Google Sheets and printable PDF.\n\n"
+    f"It runs on 14 linked tabs that cover the guest list and RSVPs, the seating chart, vendor bids, the "
+    f"payment schedule and a 12-month timeline, with an automatic per-guest cost breakdown, a "
+    f"contingency reserve and a payment due calendar. The download also holds a 100-page printable "
+    f"planning binder PDF for venue walk-throughs.\n\n"
+    f"The download holds the Excel workbook (.xlsx), the Google Sheets import file with the same tabs "
+    f"and formulas, and the printable PDF, in English and German, in one ZIP file downloaded after "
+    f"checkout.\n\n"
+    f"The price is $39 as a one-time purchase. The complete three-suite collection is $79: bought on "
+    f"their own the three suites cost $97, so the collection is $18 less.\n\n"
+    f"{_GUARANTEE_SINGLE}\n\n"
+    f"Try the free interactive browser calculator first: {WEDDING_CALC}\n\n"
+    f"Product facts on this page: {WEDDING_URL}"
+)
 
-SUITE_DESCRIPTION = f"""The Cellwork Debt Snowball & Annual Family Finance Suite is a debt-payoff and budget planning spreadsheet for Microsoft Excel, Google Sheets and printable PDF.
+BOOKKEEPING_DESCRIPTION = (
+    f"The Cellwork Small Business & Trade Bookkeeping Suite is a job-costing and bookkeeping "
+    f"spreadsheet for Microsoft Excel, Google Sheets and printable PDF.\n\n"
+    f"It runs on 11 linked tabs that cover job costing, materials markup, labor burden, a VAT and tax "
+    f"reserve, income and expense ledgers, monthly P&L, invoices and receivables, a crew timesheet and "
+    f"a per-job profit margin that allocates materials, crew hours and overhead. The download also "
+    f"holds a 100-page printable job-site estimate and invoice logbook PDF.\n\n"
+    f"The download holds the Excel workbook (.xlsx), the Google Sheets import file with the same tabs "
+    f"and formulas, and the printable PDF, in English and German, in one ZIP file downloaded after "
+    f"checkout.\n\n"
+    f"The price is $29 as a one-time purchase. The complete three-suite collection is $79: bought on "
+    f"their own the three suites cost $97, so the collection is $18 less.\n\n"
+    f"{_GUARANTEE_SINGLE}\n\n"
+    f"Try the free interactive browser calculator first: {TRADE_CALC}\n\n"
+    f"Product facts on this page: {BOOKKEEPING_URL}"
+)
 
-It covers a debt inventory, a snowball payoff schedule for up to 25 debts with automatic monthly roll-over and interest saved, an avalanche comparison, a 12-month cash flow, sinking funds, net worth and an emergency fund, plus a 100-page household budget and payoff workbook PDF at A4 size.
+DEBT_DESCRIPTION = (
+    f"The Cellwork Debt Snowball & Annual Family Finance Suite is a debt-payoff and budget planning "
+    f"spreadsheet for Microsoft Excel, Google Sheets and printable PDF.\n\n"
+    f"It runs on 12 linked tabs that cover a debt inventory, a snowball payoff schedule for up to 25 "
+    f"debts with automatic monthly roll-over and interest saved, an avalanche comparison, a 12-month "
+    f"cash flow, sinking funds, net worth and an emergency fund, plus a 100-page household budget and "
+    f"payoff workbook PDF at A4 size.\n\n"
+    f"The download holds the Excel workbook (.xlsx), the Google Sheets import file with the same tabs "
+    f"and formulas, and the printable PDF, in English and German, in one ZIP file downloaded after "
+    f"checkout.\n\n"
+    f"The price is $29 as a one-time purchase. The complete three-suite collection is $79: bought on "
+    f"their own the three suites cost $97, so the collection is $18 less.\n\n"
+    f"{_GUARANTEE_SINGLE}\n\n"
+    f"Try the free interactive browser calculator first: {DEBT_CALC}\n\n"
+    f"Product facts on this page: {DEBT_URL}"
+)
 
-The download holds the Excel workbook (.xlsx), the Google Sheets import file with the same tabs and formulas, and the printable PDF, in English and German, in one ZIP file downloaded after checkout.
+DESCRIPTIONS = {
+    "bundle": BUNDLE_DESCRIPTION,
+    "wedding": WEDDING_DESCRIPTION,
+    "bookkeeping": BOOKKEEPING_DESCRIPTION,
+    "debt": DEBT_DESCRIPTION,
+}
 
-Pricing: this suite on its own is $9.99, the complete three-suite collection is $19.99, and the Commercial License that covers unlimited client work is $49.00. Each is a one-time payment with no subscription.
-
-The 60-day money-back guarantee: if the suite does not do what this page says, ask for a refund within 60 days of purchase and you get your money back, no questions asked.
-
-Try the free interactive browser calculator first: {DEBT_CALCULATOR_URL}
-
-Product facts on this page: {SUITE_URL}"""
-
-# Claims each live description must carry, and claims neither may carry. --check applies the same.
+# Claims each description must carry. --check applies the same, against the live price.
 MUST_HAVE = {
     "bundle": [
         "Complete Cellwork 3-Suite Collection",
@@ -115,31 +202,57 @@ MUST_HAVE = {
         "37",
         "300 A4 pages",
         "English and German",
-        "$19.99",
-        "$9.99",
-        "$49.00",
-        "Commercial License",
+        "$79",
+        "$97",
+        "$18",
         GUARANTEE,
         VERTEX42_WEDDING_URL,
         VERTEX42_DEBT_URL,
         TILLER_URL,
         MONSTERONE_URL,
         MINTDOWNLOADS_URL,
-        CALCULATOR_URL,
+        WEDDING_CALC,
         BUNDLE_URL,
     ],
-    "suite": [
+    "wedding": [
+        "Wedding Budget & Planning Suite",
+        "14 linked tabs",
+        "100-page",
+        "English and German",
+        "$39",
+        "$79",
+        "$97",
+        "$18",
+        GUARANTEE,
+        WEDDING_CALC,
+        WEDDING_URL,
+    ],
+    "bookkeeping": [
+        "Small Business & Trade Bookkeeping Suite",
+        "11 linked tabs",
+        "100-page",
+        "English and German",
+        "$29",
+        "$79",
+        "$97",
+        "$18",
+        GUARANTEE,
+        TRADE_CALC,
+        BOOKKEEPING_URL,
+    ],
+    "debt": [
         "Debt Snowball & Annual Family Finance Suite",
+        "12 linked tabs",
         "25 debts",
         "100-page",
         "English and German",
-        "$9.99",
-        "$19.99",
-        "$49.00",
-        "Commercial License",
+        "$29",
+        "$79",
+        "$97",
+        "$18",
         GUARANTEE,
-        DEBT_CALCULATOR_URL,
-        SUITE_URL,
+        DEBT_CALC,
+        DEBT_URL,
     ],
 }
 MUST_NOT_HAVE = [
@@ -155,13 +268,13 @@ MUST_NOT_HAVE = [
     "~~",
 ]
 FAKE_ANCHOR = re.compile(r"(was \$|originally \$|% off|limited time|only .* left|~~)", re.I)
-STALE_PRICE = re.compile(r"\$(?:79|29)(?:\.00)?(?!\d)(?!\.\d)")
 
 OPENING = {
     "bundle": "The Complete Cellwork 3-Suite Collection is",
-    "suite": "The Cellwork Debt Snowball & Annual Family Finance Suite is",
+    "wedding": "The Cellwork Wedding Budget & Planning Suite is",
+    "bookkeeping": "The Cellwork Small Business & Trade Bookkeeping Suite is",
+    "debt": "The Cellwork Debt Snowball & Annual Family Finance Suite is",
 }
-EXPECTED_PRICE = {"bundle": BUNDLE_CENTS, "suite": SINGLE_CENTS}
 
 
 def token() -> str:
@@ -177,62 +290,39 @@ def money(cents: int) -> str:
     return f"${cents / 100:,.2f}"
 
 
+def price_label(cents: int) -> str:
+    """How the listing shows the price: whole dollars without cents, as Gumroad prints them."""
+    return f"${cents // 100}" if cents % 100 == 0 else money(cents)
+
+
 def normalize(description: str) -> str:
     """Gumroad stores an ampersand as &amp;, so compare and check the decoded text, not the stored bytes."""
     return html.unescape(description or "").strip()
 
 
-def verify(description: str, key: str) -> list[str]:
-    """Problems with a live or would-be description: missing facts, banned claims, weak opening."""
+def verify(description: str, key: str, price_cents: int) -> list[str]:
+    """Problems with a live or would-be description: missing facts, banned claims, weak opening,
+    and a stated price that no longer matches the listing."""
     d = normalize(description)
     problems = [f"missing: {s}" for s in MUST_HAVE[key] if s not in d]
     problems += [f"banned claim: {s}" for s in MUST_NOT_HAVE if s in d]
-    problems += [f"stale price: {m.group(0)}" for m in STALE_PRICE.finditer(d)]
     problems += [f"fake anchor: {m.group(0)}" for m in FAKE_ANCHOR.finditer(d)]
     first = d.split("\n")[0]
     if len(first) > 160:
         problems.append(f"first sentence is {len(first)} chars, meta description clips at about 160")
     if not first.startswith(OPENING[key]):
         problems.append(f"first sentence must define the product and start with {OPENING[key]!r}")
-    if money(EXPECTED_PRICE[key]) not in d:
-        problems.append(f"missing the listing price {money(EXPECTED_PRICE[key])}")
+    if price_label(price_cents) not in d:
+        problems.append(f"missing the live price {price_label(price_cents)}")
     return problems
 
 
 def price_problems(product: dict, key: str) -> list[str]:
-    want = EXPECTED_PRICE[key]
+    want = PRODUCTS[key]["price"]
     got = product.get("price")
     if got != want:
-        return [f"price is {got} cents, expected {want}"]
+        return [f"price is {got} cents, the copy is written for {want}"]
     return []
-
-
-def plan_variants(existing: list[dict]) -> dict:
-    """What to do with the License variants: (create|update|keep) per name, and the final list.
-
-    Pure so the plan is unit-tested without the API. `existing` holds dicts with `name` and
-    `price_difference_cents`, as GET /variant_categories/:id/variants returns them.
-    """
-    want = {PERSONAL_VARIANT: 0, COMMERCIAL_VARIANT: LICENSE_DIFF}
-    by_name = {v.get("name"): v for v in existing}
-    ops = []
-    for name, diff in want.items():
-        current = by_name.get(name)
-        if current is None:
-            ops.append({"op": "create", "name": name, "price_difference_cents": diff})
-        elif current.get("price_difference_cents") != diff:
-            ops.append({"op": "update", "name": name, "price_difference_cents": diff})
-        else:
-            ops.append({"op": "keep", "name": name, "price_difference_cents": diff})
-    extra = [name for name in by_name if name not in want]
-    return {"ops": ops, "extra": extra}
-
-
-def variant_problems(variants: list[dict]) -> list[str]:
-    plan = plan_variants(variants)
-    problems = [f"variant {o['name']} needs {o['op']}" for o in plan["ops"] if o["op"] != "keep"]
-    problems += [f"unexpected variant: {name}" for name in plan["extra"]]
-    return problems
 
 
 def _call(method: str, path: str, tok: str, fields: dict | None = None) -> dict:
@@ -262,82 +352,8 @@ def get_product(tok: str, pid: str) -> dict:
     return _call("GET", f"/products/{urllib.parse.quote(pid, safe='')}", tok)["product"]
 
 
-def put_product(tok: str, pid: str, fields: dict) -> dict:
-    return _call("PUT", f"/products/{urllib.parse.quote(pid, safe='')}", tok, fields)["product"]
-
-
-def variant_categories(tok: str, pid: str) -> list[dict]:
-    return _call(
-        "GET", f"/products/{urllib.parse.quote(pid, safe='')}/variant_categories", tok
-    ).get("variant_categories", [])
-
-
-def create_variant_category(tok: str, pid: str, title: str) -> dict:
-    return _call(
-        "POST",
-        f"/products/{urllib.parse.quote(pid, safe='')}/variant_categories",
-        tok,
-        {"title": title},
-    )["variant_category"]
-
-
-def variants_of(tok: str, pid: str, category_id: str) -> list[dict]:
-    return _call(
-        "GET",
-        f"/products/{urllib.parse.quote(pid, safe='')}/variant_categories/"
-        f"{urllib.parse.quote(category_id, safe='')}/variants",
-        tok,
-    ).get("variants", [])
-
-
-def create_variant(tok: str, pid: str, category_id: str, name: str, diff: int) -> dict:
-    return _call(
-        "POST",
-        f"/products/{urllib.parse.quote(pid, safe='')}/variant_categories/"
-        f"{urllib.parse.quote(category_id, safe='')}/variants",
-        tok,
-        {"name": name, "price_difference_cents": diff},
-    )["variant"]
-
-
-def update_variant(tok: str, pid: str, category_id: str, variant_id: str, diff: int) -> dict:
-    return _call(
-        "PUT",
-        f"/products/{urllib.parse.quote(pid, safe='')}/variant_categories/"
-        f"{urllib.parse.quote(category_id, safe='')}/variants/{urllib.parse.quote(variant_id, safe='')}",
-        tok,
-        {"price_difference_cents": diff},
-    )["variant"]
-
-
-def ensure_license(tok: str, pid: str, execute: bool) -> list[str]:
-    """Plan or apply the two License variants; returns one line per action."""
-    lines: list[str] = []
-    categories = variant_categories(tok, pid)
-    category = next((c for c in categories if c.get("title") == LICENSE_CATEGORY), None)
-    if category is None:
-        lines.append(f"create variant category {LICENSE_CATEGORY!r}")
-        if execute:
-            category = create_variant_category(tok, pid, LICENSE_CATEGORY)
-    if category is None:
-        lines.append("create variants: " + ", ".join(f"{n} +{money(d)}" for n, d in
-                                                    ((PERSONAL_VARIANT, 0), (COMMERCIAL_VARIANT, LICENSE_DIFF))))
-        return lines
-    existing = variants_of(tok, pid, category["id"])
-    plan = plan_variants(existing)
-    by_name = {v.get("name"): v for v in existing}
-    for op in plan["ops"]:
-        verb = op["op"]
-        lines.append(f"{verb} variant {op['name']!r} at +{money(op['price_difference_cents'])}")
-        if not execute or verb == "keep":
-            continue
-        if verb == "create":
-            create_variant(tok, pid, category["id"], op["name"], op["price_difference_cents"])
-        else:
-            update_variant(tok, pid, category["id"], by_name[op["name"]]["id"], op["price_difference_cents"])
-    for name in plan["extra"]:
-        lines.append(f"keep existing variant {name!r} (not part of the ladder)")
-    return lines
+def put_description(tok: str, pid: str, description: str) -> dict:
+    return _call("PUT", f"/products/{urllib.parse.quote(pid, safe='')}", tok, {"description": description})["product"]
 
 
 def summary(old: str, new: str) -> str:
@@ -351,21 +367,13 @@ def summary(old: str, new: str) -> str:
 
 
 def diff(old: str, new: str) -> str:
-    return "\n".join(
-        difflib.unified_diff(old.splitlines(), new.splitlines(), "live", "new", lineterm="", n=1)
-    )
-
-
-PRODUCTS = {
-    "bundle": {"id": BUNDLE_ID, "url": BUNDLE_URL, "description": BUNDLE_DESCRIPTION},
-    "suite": {"id": SUITE_ID, "url": SUITE_URL, "description": SUITE_DESCRIPTION},
-}
+    return "\n".join(difflib.unified_diff(old.splitlines(), new.splitlines(), "live", "new", lineterm="", n=1))
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     g = ap.add_mutually_exclusive_group()
-    g.add_argument("--execute", action="store_true", help="write prices, variants and descriptions")
+    g.add_argument("--execute", action="store_true", help="write the descriptions to the live listings")
     g.add_argument("--check", action="store_true", help="read the live listings, verify, change nothing")
     args = ap.parse_args(argv)
 
@@ -375,83 +383,58 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         problems: dict[str, list[str]] = {}
         for key, product in live.items():
-            found = verify(product.get("description") or "", key)
+            found = verify(product.get("description") or "", key, product.get("price") or 0)
             found += price_problems(product, key)
-            if key == "bundle":
-                found += variant_problems(
-                    [v for c in variant_categories(tok, BUNDLE_ID) if c.get("title") == LICENSE_CATEGORY
-                     for v in variants_of(tok, BUNDLE_ID, c["id"])]
-                )
             problems[key] = found
-        ok = not any(problems.values())
-        print(json.dumps({"ok": ok, "problems": problems,
+        print(json.dumps({"ok": not any(problems.values()), "problems": problems,
                           "prices": {k: money(p.get("price") or 0) for k, p in live.items()}}, indent=2))
-        return 0 if ok else 1
+        return 0 if not any(problems.values()) else 1
 
-    planned: list[str] = []
-    for key, product in live.items():
-        want = EXPECTED_PRICE[key]
-        if product.get("price") != want:
-            planned.append(f"{key}: price {money(product.get('price') or 0)} -> {money(want)}")
-        else:
-            planned.append(f"{key}: price already {money(want)}")
-    planned.append(f"bundle: License variants {PERSONAL_VARIANT} +$0.00, "
-                   f"{COMMERCIAL_VARIANT} +{money(LICENSE_DIFF)} (={money(COMMERCIAL_CENTS)})")
+    planned = []
     for key, product in live.items():
         print("=" * 70)
-        print(key, product.get("short_url"))
-        print(summary(product.get("description") or "", PRODUCTS[key]["description"]))
-        print(diff(product.get("description") or "", PRODUCTS[key]["description"]))
+        print(key, product.get("short_url"), "live price", money(product.get("price") or 0))
+        print(summary(product.get("description") or "", DESCRIPTIONS[key]))
+        print(diff(product.get("description") or "", DESCRIPTIONS[key]))
+        if product.get("price") != PRODUCTS[key]["price"]:
+            planned.append(f"{key}: live price {product.get('price')} is not {PRODUCTS[key]['price']}, "
+                           f"the copy would be wrong")
     print("=" * 70)
-    print("\n".join(planned))
-
-    bad = [f"{key}: {p}" for key, p in
-           ((key, verify(PRODUCTS[key]["description"], key)) for key in PRODUCTS) if p]
+    print(f"bundle anchor: {money(SINGLES_TOTAL)} for the three suites, {money(BUNDLE_CENTS)} for the "
+          f"collection, {money(SAVING)} less")
+    bad = [f"{key}: {p}" for key in PRODUCTS for p in
+           verify(DESCRIPTIONS[key], key, PRODUCTS[key]["price"])]
     if bad:
         print("refusing to write, the new text fails its own check:", *bad, sep="\n  ")
         return 1
+    if planned:
+        print("refusing to write:", *planned, sep="\n  ")
+        return 1
     if not args.execute:
-        print("\ndry run: pass --execute to write these to the two listings above")
+        print("\ndry run: pass --execute to write these to the four listings above")
         return 0
 
-    if live["bundle"].get("published") is not True or live["suite"].get("published") is not True:
-        raise SystemExit("refusing to write: a product is not published")
-    # Refuse if a product price is neither the known old price nor the new one (someone else changed it).
-    known_old = {"bundle": 7900, "suite": 2900}
     for key, product in live.items():
-        if product.get("price") not in (known_old[key], EXPECTED_PRICE[key]):
-            raise SystemExit(f"refusing to write {key}: live price {product.get('price')} is neither "
-                             f"{known_old[key]} nor {EXPECTED_PRICE[key]}")
-
-    # Prices first: if a later step fails, the visible price is still the intended one.
+        if product.get("published") is not True:
+            raise SystemExit(f"refusing to write {key}: the listing is not published")
     for key, product in live.items():
-        if product.get("price") != EXPECTED_PRICE[key]:
-            put_product(tok, product["id"], {"price": EXPECTED_PRICE[key]})
-
-    for line in ensure_license(tok, BUNDLE_ID, execute=True):
-        print(line)
-
-    for key, product in live.items():
-        put_product(tok, product["id"], {"description": PRODUCTS[key]["description"]})
+        if product.get("description") and normalize(product["description"]) == normalize(DESCRIPTIONS[key]):
+            continue
+        put_description(tok, product["id"], DESCRIPTIONS[key])
 
     read_back = {key: get_product(tok, p["id"]) for key, p in PRODUCTS.items()}
     problems: dict[str, list[str]] = {}
     for key, product in read_back.items():
-        found = verify(product.get("description") or "", key)
+        found = verify(product.get("description") or "", key, product.get("price") or 0)
         found += price_problems(product, key)
         problems[key] = found
-    problems["bundle"] += variant_problems(
-        [v for c in variant_categories(tok, BUNDLE_ID) if c.get("title") == LICENSE_CATEGORY
-         for v in variants_of(tok, BUNDLE_ID, c["id"])]
-    )
-    ok = not any(problems.values())
     print(json.dumps({
         "wrote": {key: p["url"] for key, p in PRODUCTS.items()},
         "prices": {k: money(p.get("price") or 0) for k, p in read_back.items()},
-        "read_back_matches": ok,
+        "read_back_matches": not any(problems.values()),
         "problems": problems,
     }, indent=2))
-    return 0 if ok else 1
+    return 0 if not any(problems.values()) else 1
 
 
 if __name__ == "__main__":

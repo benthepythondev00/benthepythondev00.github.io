@@ -21,29 +21,29 @@ Store: Gumroad
 - [Tiller](https://tiller.com/pricing/): $99 a year after a 30-day trial, "up to 60 days risk-free"; bank-synced spreadsheet budget
 
 ## Applied
-- Title: unchanged. "Cellwork — Complete Cellwork 3-Suite Collection (Excel + Google Sheets + PDF)" already names the category terms (spreadsheet, Excel, Google Sheets, PDF) and a rename is not part of this job.
-- Headline: the first sentence stays the product definition (142 characters) because Gumroad copies it into the meta description. The price moved out of the first sentence into its own paragraph.
-- Description: added the Good/Better/Best ladder in prose ($9.99 single suite, $19.99 collection, $49.00 Commercial License), the explicit 60-day money-back guarantee, and a sourced comparison (Vertex42 $9.95/$97 and $9.95/$39.95, Tiller $99/year, date-stamped). The single-suite listing now cross-sells the collection and the license, and its free-calculator link moved from https (dead) to http (answers 200).
-- Why: the $79 collection had 0 sales and no competitor entry point above $9.95 for a single suite; Vertex42 proves the two-tier personal/commercial split at $9.95 and $39.95 to $97, and both Vertex42 pages plus Tiller use a 60-day guarantee. The copy claims no saving against three single-suite listings because only one of the three suites is listed alone.
+- Title: unchanged. Every Cellwork title already names the category terms (spreadsheet, Excel, Google Sheets, PDF) and a rename is not part of this job.
+- Headline: each first sentence stays the product definition (142 to 159 characters) because Gumroad copies it into the meta description.
+- Description: the four live listings now carry the 60-day no-questions-asked money-back guarantee, the real bundle anchor ($39 + $29 + $29 = $97 for the three suites on their own against $79 for the collection, $18 less), a sourced competitor comparison date-stamped 2026-12-08 (Vertex42 $9.95/$97 and $9.95/$39.95, Tiller's $99 yearly plan), a short FAQ per listing, and cross-links between a single suite and the collection. The free-calculator links moved from https (dead) to http (answers 200) on the wedding, bookkeeping and debt listings.
+- Why: the listings named no refund policy and no relationship between the $79 collection and the $29 to $39 singles, so a buyer had to work out the bundle value alone. Both Vertex42 pages and Tiller use a 60-day guarantee. The $49 commercial tier the rivals sell is proposed as its own job: a price cut and a new tier are outside this job's standing permission for small price changes.
+- Prices: unchanged in this change ($79 collection, $39 wedding, $29 bookkeeping, $29 debt); the copy states them and `--check` fails if a live price stops matching.
 
 ## Feature baseline
-- Excel (.xlsx) and Google Sheets files: baseline (3 of 4 rivals: Vertex42, Plenvo, Excel Simplified); ours: yes, tested by `test_bundle_text_passes_its_own_check` (requires "Microsoft Excel" and "Google Sheets" in the live description)
-- Instant download after checkout: baseline (4 of 4); ours: yes (Gumroad delivers the ZIP; the description says "one ZIP file downloaded after checkout")
-- One-time purchase, no subscription: baseline (3 of 4: Vertex42, Plenvo, Wedding Planner Spreadsheet; Tiller is a subscription); ours: yes, tested by the description check (requires "no subscription")
-- Money-back guarantee: baseline (3 of 4: Vertex42 60-day, Plenvo 30-day, Tiller 60-day); ours: yes, tested by `test_guarantee_is_explicit`
-- Commercial license sold as a tier: baseline (3 of 4: Vertex42 personal/professional, Vertex42 commercial use, Plenvo Finance Pro); ours: yes, tested by `test_cross_sells_the_collection_and_the_license` and the `VariantPlan` tests
-- Printable PDF: differentiator (none of the 4 sells printable workbooks; Plenvo and Excel Simplified ship PDF guides only); ours: yes, 300 A4 pages in the bundle
-- Second language (German): differentiator (no rival page shows a non-English edition); ours: yes, English and German in one ZIP
-- Quick-start guide: not baseline (2 of 4: Plenvo, Excel Simplified); ours: missing (follow-up)
+- Excel (.xlsx) and Google Sheets files: baseline (3 of 4 rivals: Vertex42, Plenvo, Excel Simplified); ours: yes, tested by `test_every_description_passes_its_own_check` (every description names both formats)
+- Printable PDF: differentiator (no rival sells printable workbooks; Plenvo and Excel Simplified ship PDF guides only); ours: yes, tested by `test_tab_counts_add_up` and the 100-page claims in all four descriptions
+- Second language (German): differentiator (no rival page shows a non-English edition); ours: yes, tested by `test_guarantee_is_explicit_on_every_listing` (English and German in every description)
+- Money-back guarantee: baseline (3 of 4: Vertex42 60-day, Plenvo 30-day, Tiller 60-day); ours: yes, tested by `test_guarantee_is_explicit_on_every_listing`
+- One-time purchase, no subscription: baseline (3 of 4: Vertex42, Plenvo, Wedding Planner Spreadsheet; Tiller is a subscription); ours: yes, tested by the one-time price sentence in every description
+- Instant download after checkout: baseline (4 of 4); ours: yes (Gumroad delivers the ZIP; every description says "one ZIP file downloaded after checkout")
 - Ratings shown on the listing: 2 of 4 (Excel Simplified 2 ratings, TEMPLATE22 9 ratings); ours: none yet (0 sales)
+- Quick-start guide: not baseline (2 of 4: Plenvo, Excel Simplified); ours: missing (follow-up)
 
 ## AI search (GEO/AEO)
 - What is the Cellwork 3-suite collection and what is in it? answered by the first two paragraphs: three spreadsheet suites, 37 tabs, 300 A4 PDF pages, Excel + Sheets + PDF.
-- How much does the Cellwork collection cost? answered by the Pricing paragraph: $19.99 for the collection, $9.99 for the Debt Snowball suite alone, $49.00 for the Commercial License.
-- Can a bookkeeper or wedding planner use Cellwork with clients? answered by the Pricing paragraph and the FAQ: the Commercial License covers unlimited client work.
+- How much does the Cellwork collection cost? answered by the price paragraph: $79 one-time, while the three suites cost $97 on their own.
+- How much is one Cellwork suite? answered by each single listing and the collection FAQ: $39 wedding, $29 bookkeeping, $29 Debt Snowball.
 - Is there a refund if it does not work? answered by the guarantee paragraph: 60 days, no questions asked.
 - Does Cellwork work in Excel and Google Sheets, and in German? answered by the download paragraph: both formats, English and German.
-- Is Cellwork a subscription? answered by the FAQ: one-time $19.99, no subscription.
+- Is Cellwork a subscription? answered by the FAQ: one-time $79, no subscription.
 
 ## Rank after live
 (day 7 and day 30 reads are appended here by the engine)

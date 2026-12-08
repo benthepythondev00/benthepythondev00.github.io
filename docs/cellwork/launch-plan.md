@@ -3,23 +3,22 @@
 Date: 2026-12-08
 
 ## Day 1
-- The listing goes live with the new ladder: bundle $19.99 (Personal Use default), Commercial License $49.00 variant, single Debt Snowball suite $9.99, 60-day guarantee in both descriptions (engine job, this one).
-- The two free calculators keep answering on http (wedding-budget and debt-snowball) and are linked from the descriptions; verify both return 200 after the write.
-- Engine: read the live pages back (prices, License menu, guarantee) and run `python3 scripts/update_gumroad_listing.py --check`.
+- The four listing descriptions go live with the 60-day guarantee, the real $97 vs $79 bundle anchor, the sourced competitor comparison and working http calculator links (engine job, this one). No price moves in this change.
+- Engine: read all four pages back with `python3 scripts/update_gumroad_listing.py --check` and open each listing to confirm the rendered copy and the price Gumroad shows.
+- The three free calculators keep answering on http (wedding-budget, trade-profit, debt-snowball); verify each returns 200 after the write.
 
 ## Day 2-3
-- Engine: re-read Gumroad Discover for "debt snowball spreadsheet" and "excel template bundle"; if the listing appears after the price change, record its rank in `docs/cellwork/listing-research.md`.
-- Draft for Ben: one short post for a bookkeeping or wedding-planning community where self-promotion is allowed, using the $9.99 single suite as the entry point (draft only, never posted by the engine).
-- Engine follow-up: a server-rendered comparison page on benthepythondev00.github.io (the Gumroad page is client-rendered for non-JS AI crawlers), with Product and FAQPage schema, linking to the Gumroad checkout.
+- Engine: re-read Gumroad Discover for "debt snowball spreadsheet" and "excel template bundle"; if a listing appears after the copy change, record its rank in `docs/cellwork/listing-research.md`.
+- Draft for Ben: one short post for a bookkeeping or wedding-planning community where self-promotion is allowed, leading with the free calculator and the single suite (draft only, never posted by the engine).
+- Engine follow-up: a server-rendered comparison page on benthepythondev00.github.io (Gumroad pages are client-rendered for non-JS AI crawlers), with Product and FAQPage schema, linking to the four Gumroad checkouts.
 
 ## Day 4-7
-- Engine: read day-7 sales from the Gumroad sales API and split them by product and by License variant (Personal Use vs Commercial License).
-- Engine follow-up: cross-list the three suites on Etsy and Whop (new listing decisions, separate job).
-- Engine follow-up: build the two missing single-suite listings (Wedding, Bookkeeping) at $9.99 so the ladder's Good rung exists for every suite; this also makes the "three suites separately" comparison real.
+- Engine: read day-7 sales from the Gumroad sales API, split by listing (collection, wedding, bookkeeping, debt).
+- Engine follow-up: the Good/Better/Best ladder job (single suites $9.99, collection $19.99, $49 Commercial License). It moves prices more than the 15% the standing permission allows and adds a tier, so it needs its own approved job; the frame and evidence from this job carry over.
+- Engine follow-up: cross-list the four listings on Etsy and Whop (new listing decisions, separate job).
 
 ## Measure
-- AOV (all Cellwork sales): target $24.00 by day 30 (between the $19.99 personal bundle and the $29.66 mix when one in three buyers takes the $49 license)
-- Share of Commercial License purchases: target 10% of Cellwork orders by day 30
-- Bundle vs single share: target at least 2 of 3 orders on the collection
-- Day-7 read: at least 1 paid Cellwork order at the new prices; if 0, check listing views before touching the price again
-- Kill rule: day 30 with fewer than 2 paid Cellwork orders at the new prices means the price was not the blocker; revert the bundle to $79 and keep the $49 Commercial License, then put the next session into distribution (AEO page, Etsy/Whop cross-list)
+- Baseline now: 0 paid Cellwork orders at $79 / $39 / $29 / $29.
+- Day 7: listing views per product from Gumroad analytics, plus any paid order. If 0 views, the problem is distribution, not copy.
+- Day 30: at least 1 paid Cellwork order across the four listings before any further copy or price work; if 0 with 50+ views, the ladder job is the next step, not another copy edit.
+- After the ladder job ships: AOV target $24 (between the $19.99 personal collection and the $29.66 mix when one in three buyers takes the $49 license), commercial share target 10% of Cellwork orders.
