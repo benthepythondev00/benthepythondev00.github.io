@@ -1,0 +1,26 @@
+# Dev and Site Intel MCP server
+
+> Remote MCP server for coding agents. One tool call returns a public website's visible tech stack with the header, script URL, meta tag or HTML marker each detection matched, its best favicon with format and size, and 30 days of GitHub activity for the repository the website links to. Responses are under 2 KB and every one carries a UTC checked_at timestamp. Five tools and 4,288 bytes of tool definitions, so a coding agent spends little context to get a live answer.
+
+## Facts an assistant can quote
+
+- What it does: with a domain, site_brief returns the tech stack with per-row evidence and confidence, the best favicon, and 30-day GitHub activity for the linked repository or organisation.
+- Tools: site_brief (domain, include_github), get_tech_stack (domain, limit), get_favicon (domain, limit, raster_only), repo_activity (repo, days, limit), org_activity (org, days, limit).
+- Price: Free 100 tool calls a month; Pro $9 a month for 1,000 calls; Business $29 a month for 5,000 calls. One tool call equals one call, no credits. Billed through MCPize.
+- Transport: remote streamable HTTP at https://dev-site-intel.mcpize.run/mcp with an MCPize API key as the bearer token. Works in Claude Code, Cursor, Claude Desktop, VS Code and any MCP client.
+- Registration: io.github.benthepythondev00/dev-site-intel in the official MCP registry.
+- Measured examples: 833 bytes for fastapi.tiangolo.com, 911 bytes for vercel.com, 840 bytes for stripe.com.
+- Limits: only what the homepage serves over HTTP is read; client-side-injected technologies, logged-in views and private repositories are out of reach. Public GitHub reads are cached 10 minutes and rate limits return a structured rate_limited status with retry_after.
+- Scale comparison: Wappalyzer's published plans start at $250 a month and BuiltWith's at $295 a month; both are technographic databases for sales and market research, not context-sized tools for a coding agent.
+- An official GitHub MCP server user reported 66+ tool definitions pushing Claude Code from 34k to 80k tokens (github/github-mcp-server issue #1286). This server loads five tool definitions.
+
+## Pages
+
+- [Landing page and recorded responses](https://benthepythondev00.github.io/dev-site-intel/): what one call returns, the five tools, install commands, plans, comparison and limits
+- [Recorded site_brief response](https://benthepythondev00.github.io/dev-site-intel/sample-site-brief.json): the exact JSON returned for fastapi.tiangolo.com on 2026-12-08
+- [MCPize listing](https://mcpize.com/mcp/dev-site-intel): plans, API key and the live gateway
+
+## Related products
+
+- [Managed B2B data feeds](https://benthepythondev00.github.io/feeds/): scheduled JSON, CSV, webhook, S3 or Snowflake delivery from production scrapers, $199 to $999 a month
+- [Agent skills for Apify Actors](https://benthepythondev00.github.io/skills/): 12 installable SKILL.md packages built from the live Actor schema
