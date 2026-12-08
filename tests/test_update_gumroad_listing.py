@@ -117,7 +117,7 @@ class VerifyProblemBranches(unittest.TestCase):
         self.assertTrue(any("clips" in p for p in u.verify(text, "bundle", u.BUNDLE_CENTS)))
 
     def test_flags_an_undefined_opening(self):
-        self.assertTrue(any("define the product" for p in u.verify("A bundle.\n" + u.BUNDLE_DESCRIPTION, "bundle", u.BUNDLE_CENTS)))
+        self.assertTrue(any("define the product" in p for p in u.verify("A bundle.\n" + u.BUNDLE_DESCRIPTION, "bundle", u.BUNDLE_CENTS)))
 
     def test_flags_a_fake_was_price_anchor(self):
         problems = u.verify(u.BUNDLE_DESCRIPTION + "\nWas $99, now $79.", "bundle", u.BUNDLE_CENTS)
