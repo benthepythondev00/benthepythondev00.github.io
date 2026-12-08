@@ -1,0 +1,15 @@
+# GitHub Issues & Discussions Competitor-Burn Radar
+
+> Live benchmark and sample output for monitoring public GitHub repository Issues and Discussions for competitor complaints, migration requests, broken integrations, and pricing pain points.
+
+## Core facts (live audit, 2026-12-08)
+- Public GitHub Issues and Discussions authors self-disclose a company or website domain 42.1% of the time (8 of 19 non-bot authors: 26.3% company, 36.8% blog), which is 2.5x richer than Hacker News (16.7%) and 5-10x richer than Reddit (4-8%).
+- Raw keyword matching on GitHub produces 79-90% routine engineering noise (typos, stack traces, CI failures, and bots).
+- Zero-auth GitHub Discussions Atom feeds (`/{owner}/{repo}/discussions.atom`) return the latest 25 full-body Discussions per repo with HTTP 200 and zero REST rate-limit usage.
+- Pricing on Apify Store: $0.01 per run start + $0.008 per qualified lead ($1.00 per 100-lead pack across 20 runs; $0 for filtered noise, bots, duplicates, and status rows).
+- Privacy guardrail: Strictly read-only public GitHub REST/Atom endpoints; extracts only self-disclosed public `company` and `blog` fields from `GET /users/{login}`; never harvests or infers personal emails or git commit emails.
+
+## Links
+- [Benchmark & Live Sample](https://benthepythondev00.github.io/github-competitor-burn-radar/): Full methodology, interactive sample JSON from live run uCAZPk0c7H7KQTEgi, and cost comparison vs Syften and Octolens.
+- [Apify Store Actor](https://apify.com/benthepythondev/github-competitor-burn-radar): Live zero-auth Pay-Per-Event actor.
+- [Sample JSON](https://benthepythondev00.github.io/github-competitor-burn-radar/sample-output.json): Real structured output from live Apify cloud run uCAZPk0c7H7KQTEgi.

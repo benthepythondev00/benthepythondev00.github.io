@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Issues &amp; Discussions Competitor-Burn Benchmark &amp; Live JSON Sample</title>
+  <meta name="description" content="Live 2026-12-08 benchmark of public GitHub Issues and Discussions: 42.1% self-disclosed org identity (2.5x Hacker News), 79-90% raw keyword noise, zero-auth Discussions Atom feeds, and real JSON output at $0.008/lead.">
+  <link rel="canonical" href="https://benthepythondev00.github.io/github-competitor-burn-radar/">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GitHub Issues &amp; Discussions Competitor-Burn Benchmark &amp; Live Sample">
+  <meta property="og:description" content="42.1% self-disclosed company/blog identity vs 79-90% raw keyword noise. Zero-auth Discussions Atom + REST Issues + Gemini Flash-Lite at $0.01/run + $0.008/lead.">
+  <meta property="og:url" content="https://benthepythondev00.github.io/github-competitor-burn-radar/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GitHub Issues &amp; Discussions Competitor-Burn Benchmark">
+  <meta name="twitter:description" content="Live 2026-12-08 audit: 42.1% GitHub org identity, 79-90% raw noise, and real structured JSON leads at $0.008/lead.">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "GitHub Issues & Discussions Competitor-Burn Radar",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cloud (Apify Actor, REST API, MCP)",
+        "url": "https://apify.com/benthepythondev/github-competitor-burn-radar",
+        "softwareVersion": "1.0",
+        "description": "Read-only monitoring of public GitHub repository Issues (REST API) and Discussions (zero-auth Atom XML feeds + optional GraphQL) for competitor complaints, migration requests, broken integrations, and pricing pain points, scored by Gemini 2.5 Flash-Lite with strictly self-disclosed public company and blog enrichment.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.008",
+          "priceCurrency": "USD",
+          "description": "$0.01 per run start plus $0.008 per qualified lead ($1.00 per 100-lead pack across 20 runs); filtered noise, bots, duplicates, and status rows cost $0."
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Ben (benthepythondev)",
+          "url": "https://apify.com/benthepythondev"
+        }
+      },
+      {
+        "@type": "Dataset",
+        "name": "GitHub Issues & Discussions Competitor-Burn Live Audit Sample (2026-12-08)",
+        "description": "Structured sample output from Apify cloud run uCAZPk0c7H7KQTEgi (62 checked public GitHub items across supabase/supabase and vercel/next.js: 12 REST Issues and 50 zero-auth Discussions Atom entries yielding 7 qualified leads and 45 free filtered-noise items) plus live 42.1% public org-identity benchmark.",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "creator": {
+          "@type": "Person",
+          "name": "Ben (benthepythondev)"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://benthepythondev00.github.io/github-competitor-burn-radar/sample-output.json"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I monitor GitHub Issues and Discussions for competitor complaints without keyword noise?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Raw keyword matching on GitHub produces 79-90% routine engineering noise from stack traces, typos, CI logs, and bot accounts. GitHub Issues & Discussions Competitor-Burn Radar strips [bot] accounts, truncates bodies to 1,500 characters, classifies candidates in batches with Gemini 2.5 Flash-Lite into signalType, urgencyScore (1-10), mentionedCompetitors, painPoints, and evidenceQuote, and charges $0.008 only for qualified leads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I monitor GitHub Discussions without a GitHub token or GraphQL authentication?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Public repositories expose discussions.atom XML feeds that return the latest 25 full-body Discussions per repository with HTTP 200 and zero GitHub REST rate-limit usage. When you optionally supply a read-only personal access token, Discussions automatically upgrade to the GitHub GraphQL API with Atom fallback."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does GitHub competitor-burn monitoring cost compared to Syften or Octolens?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On Apify Pay-Per-Event, 100 qualified GitHub leads across 20 runs cost $1.00 ($0.20 in start fees plus $0.80 for 100 leads), or $1.10 on a daily 30-run schedule. Flat SaaS monitors charge $29.95 to $49.95 per month (Syften Basic and Pro) or $159 to $499 per month (Octolens Pro and Scale)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this actor harvest personal emails or scrape logged-in GitHub pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. The actor is strictly read-only against public GitHub REST and Atom endpoints. For qualified leads only, it reads self-disclosed public company and blog fields from the GitHub users endpoint. It never harvests, infers, or exposes personal emails or git commit emails, and never asks for passwords or session cookies."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="./favicon.svg" alt="" width="24" height="24" class="brand-mark">
+        <span class="brand-name">GitHub Burn Radar</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#sample">Live sample</a>
+        <a href="#cost-model">Cost model</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="btn-secondary" aria-label="Toggle color theme">Dark</button>
+        <a class="btn-primary outbound-cta" data-cta="header_apify" href="https://apify.com/benthepythondev/github-competitor-burn-radar" target="_blank" rel="noopener noreferrer">Run on Apify</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>GitHub Competitor-Burn Benchmark</h1>
+          <p class="hero-lead">Public GitHub Issues and Discussions carry <strong>42.1% self-disclosed org identity</strong> (2.5x Hacker News), buried under <strong>79–90% engineering noise</strong>. Zero-auth monitoring at <strong>$0.01/run + $0.008/qualified lead</strong>.</p>
+          <div class="hero-actions">
+            <a class="btn-primary outbound-cta" data-cta="hero_apify" href="https://apify.com/benthepythondev/github-competitor-burn-radar" target="_blank" rel="noopener noreferrer">Run zero-auth on Apify</a>
+            <a class="btn-secondary" href="#sample">Inspect live JSON (7 leads)</a>
+          </div>
+          <p class="audit-meta">Live audit: <time datetime="2026-12-08">2026-12-08</time> &middot; Cloud run <code>uCAZPk0c7H7KQTEgi</code> &middot; Compute $0.00439 &middot; Zero email harvesting</p>
+        </div>
+
+        <aside class="triage-board" data-ui aria-label="Live Apify run uCAZPk0c7H7KQTEgi signal triage">
+          <div class="triage-head">
+            <span class="triage-title">Live run <code>uCAZPk0c7H7KQTEgi</code></span>
+            <span class="triage-summary">62 checked &rarr; 7 billed ($0.066)</span>
+          </div>
+          <div class="triage-columns">
+            <div class="triage-col triage-rail">
+              <div>
+                <p class="col-label">Sources</p>
+                <ul class="source-list">
+                  <li>
+                    <span>REST Issues</span>
+                    <span class="num">12 checked &middot; 0 billed</span>
+                  </li>
+                  <li class="is-active">
+                    <span>Discussions Atom</span>
+                    <span class="num">50 checked &middot; 7 billed</span>
+                  </li>
+                  <li>
+                    <span>GitHub token</span>
+                    <span class="num">Not required</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p class="col-label">Public org enrichment</p>
+                <div class="enrich-grid">
+                  <p class="enrich-row"><span>Company</span><strong>@MOVRYK</strong></p>
+                  <p class="enrich-row"><span>Domain</span><strong>glixprint.com</strong></p>
+                  <p class="enrich-row"><span>Emails</span><strong>0 harvested</strong></p>
+                  <p class="enrich-row"><span>Compute</span><strong>$0.00439</strong></p>
+                </div>
+              </div>
+            </div>
+            <div class="triage-col triage-feed">
+              <p class="col-label">AI relevance triage</p>
+              <ul class="feed-list">
+                <li>
+                  <span class="feed-title">supabase#54836 &mdash; Two tickets unresolved since Dec 3</span>
+                  <span class="tag tag-high">Escalation &middot; 9</span>
+                </li>
+                <li>
+                  <span class="feed-title">supabase#54833 &mdash; Supavisor 28P01 after password reset</span>
+                  <span class="tag tag-mid">Integration &middot; 8</span>
+                </li>
+                <li>
+                  <span class="feed-title">supabase#54892 &mdash; HTTP 402 after billing cycle reset</span>
+                  <span class="tag tag-warn">Pricing &middot; 6</span>
+                </li>
+                <li class="is-filtered">
+                  <span class="feed-title">45 routine bugs, typos &amp; bots dropped by prefilter/AI</span>
+                  <span class="tag tag-free">$0 filtered</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="answer-strip" id="benchmark">
+      <div class="container answer-grid">
+        <div class="answer-prose">
+          <h2>Why GitHub Discussions beat HN and Reddit for B2B dev-tool intent</h2>
+          <p>In our live 2026-12-08 audit of public developer communities, <strong>42.1% of non-bot GitHub Issues and Discussions authors</strong> self-disclosed a public company or website domain on their GitHub profile (8 of 19 authors: 26.3% <code>company</code>, 36.8% <code>blog</code>). That org-identity rate is <strong>2.5x richer than Hacker News</strong> (16.7%, 5 of 30 authors in our 2026-11-28 audit) and <strong>5 to 10x richer than Reddit</strong> (4–8%).</p>
+          <p>The catch is noise: raw keyword matching on GitHub matches stack traces, dependency upgrades, CI logs, and bot comments, producing <strong>79–90% routine engineering noise</strong>. Furthermore, <strong>0 of the top 6 Apify GitHub scrapers</strong> (127 combined 30-day users) monitor GitHub Discussions at all, because Discussions normally require authenticated GraphQL tokens. By reading public <code>/owner/repo/discussions.atom</code> XML feeds (verified HTTP 200 with 25 full-body entries per repo and zero REST quota usage), fusing them with 422-safe REST Issues, and scoring 1,500-character excerpts with Gemini 2.5 Flash-Lite, you receive structured burn leads and pay <strong>$0 for filtered noise</strong>.</p>
+        </div>
+
+        <div class="metric-stack">
+          <div class="metric-row">
+            <span class="metric-val">42.1%</span>
+            <span class="metric-desc">Non-bot GitHub authors with public <code>company</code> (26.3%) or <code>blog</code> (36.8%)</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-val">79–90%</span>
+            <span class="metric-desc">Raw GitHub keyword noise eliminated before billing ($0 charged)</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-val">5.3%</span>
+            <span class="metric-desc">Measured compute + Gemini 2.5 Flash-Lite cost share of PPE revenue</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-val">0</span>
+            <span class="metric-desc">GitHub Discussions or competitor-burn monitors among top 6 Apify rivals</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container table-block">
+        <h3>Developer-community signal benchmark (audited 2026-11-28 to 2026-12-08)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Self-disclosed org / domain</th>
+                <th>Raw keyword noise</th>
+                <th>Auth required</th>
+                <th>100 qualified leads (20 runs)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>GitHub Issues + Discussions Atom</strong></td>
+                <td class="num"><strong>42.1%</strong> (8 / 19)</td>
+                <td class="num">79–90% (filtered free)</td>
+                <td>None (public REST + Atom)</td>
+                <td class="num"><strong>$1.00</strong> ($0.01 start + $0.008/lead)</td>
+              </tr>
+              <tr>
+                <td>Hacker News (Algolia API)</td>
+                <td class="num">16.7% (5 / 30)</td>
+                <td class="num">80.0% (16 / 20)</td>
+                <td>None (public Algolia)</td>
+                <td class="num">$0.80 ($0.01 start + $0.006/lead)</td>
+              </tr>
+              <tr>
+                <td>Reddit communities</td>
+                <td class="num">4.0–8.0%</td>
+                <td class="num">~60–85%</td>
+                <td>Proxy / OAuth required</td>
+                <td class="num">Higher proxy + noise overhead</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sample-section" id="sample">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Live cloud run sample inspector</h2>
+            <p>Real dataset output from default-input Apify run <code>uCAZPk0c7H7KQTEgi</code> (dataset <code>sDz33NCZyHiL2ARWw</code>, 2026-12-08T17:17:44Z) across <code>supabase/supabase</code> and <code>vercel/next.js</code>. Author handles are anonymized; public <code>company</code> and <code>blog</code> fields are preserved verbatim.</p>
+          </div>
+          <div class="sample-links">
+            <a class="btn-secondary" href="./sample-output.json" target="_blank" rel="noopener noreferrer">Open raw JSON file</a>
+          </div>
+        </div>
+
+        <div class="inspector-shell" data-ui>
+          <div class="inspector-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter leads by signal type">
+              <button type="button" class="filter-btn is-active" data-filter="all">All leads (7)</button>
+              <button type="button" class="filter-btn" data-filter="support_escalation">Support escalation (4)</button>
+              <button type="button" class="filter-btn" data-filter="broken_integration">Broken integration (2)</button>
+              <button type="button" class="filter-btn" data-filter="pricing_complaint">Pricing complaint (1)</button>
+            </div>
+            <div class="view-group">
+              <button type="button" class="view-btn is-active" data-view="cards">Triage view</button>
+              <button type="button" class="view-btn" data-view="json">JSON payload</button>
+              <button type="button" id="copy-json-btn" class="btn-secondary">Copy JSON</button>
+            </div>
+          </div>
+          <p id="inspector-status" class="inspector-status" aria-live="polite">Showing 7 of 7 qualified leads from run uCAZPk0c7H7KQTEgi (45 noise items dropped at $0).</p>
+          <div id="lead-list" class="lead-list"></div>
+          <pre id="json-view" class="json-view" hidden><code id="json-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="cost-section" id="cost-model">
+      <div class="container">
+        <h2>Interactive cost model and cross-listed API access</h2>
+        <p class="section-intro">Calculate your exact monthly Apify Pay-Per-Event spend (<code>runs &times; $0.01 + leads &times; $0.008</code>) against flat-fee monitoring SaaS and inspect our cross-listed REST and MCP endpoints.</p>
+
+        <div class="cost-grid">
+          <div class="calc-panel" data-ui>
+            <h3>Monthly PPE estimator</h3>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="runs-input">Scheduled runs per month</label>
+                <output id="runs-output" for="runs-input" class="num">20 runs</output>
+              </div>
+              <input type="range" id="runs-input" min="1" max="60" value="20" step="1">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="leads-input">Qualified burn leads per month</label>
+                <output id="leads-output" for="leads-input" class="num">100 leads</output>
+              </div>
+              <input type="range" id="leads-input" min="10" max="1000" value="100" step="10">
+            </div>
+
+            <div class="calc-result">
+              <div class="calc-total">
+                <span>Estimated monthly PPE total</span>
+                <strong id="ppe-total" class="num">$1.00</strong>
+              </div>
+              <p id="ppe-breakdown" class="calc-breakdown">20 runs &times; $0.01 ($0.20) + 100 leads &times; $0.008 ($0.80). Filtered noise: $0.00.</p>
+              <div class="savings-list">
+                <p>vs Syften Basic ($29.95/mo): <strong id="save-syften" class="num">save $28.95/mo (96.7%)</strong></p>
+                <p>vs Octolens Pro ($159.00/mo): <strong id="save-octolens" class="num">save $158.00/mo (99.4%)</strong></p>
+              </div>
+            </div>
+
+            <div class="calc-cta">
+              <a class="btn-primary outbound-cta" data-cta="pricing_apify" href="https://apify.com/benthepythondev/github-competitor-burn-radar" target="_blank" rel="noopener noreferrer">Start on Apify ($0.01/run)</a>
+            </div>
+          </div>
+
+          <div class="channels-panel">
+            <h3>Where to run or integrate</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Channel</th>
+                    <th>Pricing model</th>
+                    <th>Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><a class="outbound-cta" data-cta="channel_apify" href="https://apify.com/benthepythondev/github-competitor-burn-radar" target="_blank" rel="noopener noreferrer">Apify Store</a></td>
+                    <td class="num">$0.01 start + $0.008/lead</td>
+                    <td>Scheduled <code>onlyNew</code> KV watches, n8n/Make webhooks, Apify MCP</td>
+                  </tr>
+                  <tr>
+                    <td>RapidAPI Hub</td>
+                    <td class="num">Free 10 calls; Pro $9.99/250; Ultra $29.99/1,000; Mega $79.99/3,000</td>
+                    <td>Single REST key sync calls (<code>run-sync-get-dataset-items</code>)</td>
+                  </tr>
+                  <tr>
+                    <td>API.market</td>
+                    <td class="num">Free 10 calls; Pro $9.99/250; Ultra $29.99/1,000</td>
+                    <td>OpenAPI 3.1 gateway integration with unified billing</td>
+                  </tr>
+                  <tr>
+                    <td>MCPize (<code>dev-site-intel</code>)</td>
+                    <td class="num">Per-call MCP tool (<code>scan_github_competitor_burn</code>)</td>
+                    <td>Direct Claude Desktop, Cursor, and autonomous agent tool calls</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="code-snippet">
+              <p class="snippet-title">Zero-credential Apify REST call</p>
+              <pre><code>curl -X POST "https://api.apify.com/v2/acts/benthepythondev~github-competitor-burn-radar/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"repositories":["supabase/supabase","vercel/next.js"],"sources":["issues","discussions"],"maxAgeHours":72,"minUrgencyScore":6}'</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="methodology-section" id="methodology">
+      <div class="container method-grid">
+        <div>
+          <h2>Architecture and strict privacy red lines</h2>
+          <p>Every run reconciles exact item counts inside a free <code>rowType: "source_status"</code> row per source (<code>checked == tooOld + alreadySeen + filteredNoise + qualified + llmErrors + skippedChargeCap</code>) so downstream automations never confuse an empty day with a rate limit.</p>
+          <ul class="method-list">
+            <li><strong>Zero-auth Discussions Atom feeds:</strong> fetches public <code>discussions.atom</code> XML feeds (25 full-body entries per repo, HTTP 200) without consuming GitHub REST quota; optional read-only <code>githubToken</code> upgrades to GraphQL with Atom fallback.</li>
+            <li><strong>422-safe REST Issues &amp; Search:</strong> splits long keyword queries to avoid GitHub HTTP 422 validation errors and honors <code>X-RateLimit-Remaining</code> backoff.</li>
+            <li><strong>Named KV deduplication:</strong> persists up to 5,000 seen item IDs per <code>monitorName</code> in <code>github-competitor-burn-radar-monitor</code> so consecutive runs cost $0 in LLM tokens on seen items (verified: 51/51 skipped on repeat run).</li>
+            <li><strong>Hard privacy red lines:</strong> strictly read-only public endpoints; enriches qualified leads only from self-disclosed <code>company</code> and <code>blog</code> fields on the GitHub users endpoint; never harvests or infers personal emails or git commit emails; never auto-comments or opens issues.</li>
+          </ul>
+        </div>
+        <div class="rivals-box">
+          <h3>Apify Store competitive gap (2026-12-08)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Actor / Tool</th>
+                  <th>Discussions</th>
+                  <th>AI noise filter</th>
+                  <th>Pricing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td><strong>GitHub Burn Radar</strong></td>
+                  <td>Yes (zero-auth Atom)</td>
+                  <td>Yes ($0 noise)</td>
+                  <td class="num">$0.01 + $0.008/lead</td>
+                </tr>
+                <tr>
+                  <td><code>dami_studio/github-scraper</code></td>
+                  <td>No</td>
+                  <td>No (raw dump)</td>
+                  <td class="num">$0.0009/raw item</td>
+                </tr>
+                <tr>
+                  <td><code>khadinakbar/github-deep-scraper</code></td>
+                  <td>No</td>
+                  <td>No (raw dump)</td>
+                  <td class="num">$0.00015–$0.0006/raw</td>
+                </tr>
+                <tr>
+                  <td><code>scrapemint/github-issue-monitor</code></td>
+                  <td>No</td>
+                  <td>No (keyword only)</td>
+                  <td class="num">$0.01/raw match</td>
+                </tr>
+                <tr>
+                  <td>Syften / Octolens (SaaS)</td>
+                  <td>Partial / SaaS</td>
+                  <td>Rule / AI</td>
+                  <td class="num">$29.95–$499/mo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>How do I monitor GitHub Issues and Discussions for competitor complaints without keyword noise?</summary>
+            <p>Raw keyword matching on GitHub produces 79–90% routine engineering noise from stack traces, typos, CI logs, and bot accounts. GitHub Issues &amp; Discussions Competitor-Burn Radar strips <code>[bot]</code> accounts, truncates bodies to 1,500 characters, classifies candidates in batches with Gemini 2.5 Flash-Lite into <code>signalType</code>, <code>urgencyScore</code> (1–10), <code>mentionedCompetitors</code>, <code>painPoints</code>, and <code>evidenceQuote</code>, and charges $0.008 only for qualified leads.</p>
+          </details>
+          <details>
+            <summary>Can I monitor GitHub Discussions without a GitHub token or GraphQL authentication?</summary>
+            <p>Yes. Public repositories expose <code>discussions.atom</code> XML feeds that return the latest 25 full-body Discussions per repository with HTTP 200 and zero GitHub REST rate-limit usage. When you optionally supply a read-only personal access token, Discussions automatically upgrade to the GitHub GraphQL API with Atom fallback.</p>
+          </details>
+          <details>
+            <summary>How much does GitHub competitor-burn monitoring cost compared to Syften or Octolens?</summary>
+            <p>On Apify Pay-Per-Event, 100 qualified GitHub leads across 20 runs cost $1.00 ($0.20 in start fees plus $0.80 for 100 leads), or $1.10 on a daily 30-run schedule. Flat SaaS monitors charge $29.95 to $49.95 per month (Syften Basic and Pro) or $159 to $499 per month (Octolens Pro and Scale).</p>
+          </details>
+          <details>
+            <summary>Does this actor harvest personal emails or scrape logged-in GitHub pages?</summary>
+            <p>Never. The actor is strictly read-only against public GitHub REST and Atom endpoints. For qualified leads only, it reads self-disclosed public <code>company</code> and <code>blog</code> fields from the GitHub users endpoint. It never harvests, infers, or exposes personal emails or git commit emails, and never asks for passwords or session cookies.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">GitHub Issues &amp; Discussions Competitor-Burn Radar</p>
+        <p class="footer-note">Built by Ben (benthepythondev). Live audit dated 2026-12-08. Read-only public GitHub monitoring; zero personal email harvesting.</p>
+      </div>
+      <div class="footer-links">
+        <a class="outbound-cta" data-cta="footer_apify" href="https://apify.com/benthepythondev/github-competitor-burn-radar" target="_blank" rel="noopener noreferrer">Apify Actor</a>
+        <a href="./sample-output.json" target="_blank" rel="noopener noreferrer">Sample JSON</a>
+        <a href="./llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+        <a href="https://benthepythondev00.github.io/hn-buying-intent-radar/" target="_blank" rel="noopener noreferrer">HN Benchmark</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
