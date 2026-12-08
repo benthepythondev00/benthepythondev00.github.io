@@ -374,6 +374,14 @@ def diff_text(before: str, after: str, label: str) -> str:
     return "\n".join(diff)
 
 
+def tag_problems(product: dict, wanted: list[str], forbidden: list[str] | None = None) -> list[str]:
+    """Tags decide which search a listing can be found in, so a rewrite that leaves the old tag is not done."""
+    have = {str(t).strip().lower() for t in (product.get("tags") or [])}
+    problems = [f"tag {tag} missing" for tag in wanted if tag.strip().lower() not in have]
+    problems += [f"tag {tag} still present" for tag in (forbidden or []) if tag.strip().lower() in have]
+    return problems
+
+
 def problem_list(product: dict, must_have: list[str]) -> list[str]:
     """Facts the live listing must carry. A miss means the copy drifted or the write did not land."""
     text = " ".join([product.get("name") or "", product.get("description") or ""]).lower()
@@ -384,9 +392,9 @@ def plan_listings(products: list[dict]) -> list[dict]:
     """The two existing listings, with the copy this job applies."""
     by_id = {p.get("id"): p for p in products}
     plans = []
-    for product_id, name, description, tags, must in (
-        (CLEARLEDGER_ID, CLEARLEDGER_NAME, CLEARLEDGER_DESCRIPTION, CLEARLEDGER_TAGS, ["Tiller", "one person"]),
-        (CELLWORK_DEBT_ID, CELLWORK_DEBT_NAME, CELLWORK_DEBT_DESCRIPTION, CELLWORK_DEBT_TAGS, ["couple", "Vertex42"]),
+    for product_id, name, description, tags, must, forbidden in (
+        (CLEARLEDGER_ID, CLEARLEDGER_NAME, CLEARLEDGER_DESCRIPTION, CLEARLEDGER_TAGS, ["Tiller", "one person"], ["debt snowball"]),
+        (CELLWORK_DEBT_ID, CELLWORK_DEBT_NAME, CELLWORK_DEBT_DESCRIPTION, CELLWORK_DEBT_TAGS, ["couple", "Vertex42"], []),
     ):
         live = by_id.get(product_id)
         if not live:
@@ -398,6 +406,7 @@ def plan_listings(products: list[dict]) -> list[dict]:
                 "description": description,
                 "tags": tags,
                 "must_have": must,
+                "must_not_have_tags": forbidden,
                 "live": live,
             }
         )
@@ -430,7 +439,8 @@ def apply_listing(plan: dict, tok: str, execute: bool, call=http_json) -> dict:
         "old_name": live.get("name"),
         "name": product.get("name") or "",
         "tags": product.get("tags") or [],
-        "missing_claims": problem_list(product, plan["must_have"]),
+        "missing_claims": problem_list(product, plan["must_have"])
+        + tag_problems(product, plan["tags"], plan.get("must_not_have_tags")),
         "diff": diff_text(live.get("description") or "", plan["description"], "description"),
     }
 
@@ -502,10 +512,14 @@ def apply_magnet(spec: dict, products: list[dict], tok: str, execute: bool, call
     out["customizable_price"] = product.get("customizable_price")
     out["files"] = [f.get("name") for f in (product.get("files") or [])]
     out["url"] = product.get("short_url") or ""
-    missing = problem_list(product, spec["must_have"])
+    missing = problem_list(product, spec["must_have"]) + tag_problems(product, spec["tags"])
     attached = [f.get("name") for f in (product.get("files") or [])]
     if spec["file_name"] not in attached:
         missing.append(f'file {spec["file_name"]} not attached')
+    if not product.get("covers"):
+        missing.append("listing cover not attached")
+    if not product.get("published"):
+        missing.append("listing is not published")
     out["missing_claims"] = missing
     return out
 

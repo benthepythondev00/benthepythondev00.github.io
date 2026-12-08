@@ -78,6 +78,11 @@ class FakeGumroad:
                     p["published"] = True
             return {"success": True, "product": next(p for p in self.products if p["id"] == pid)}
         if method == "POST" and url.endswith("/covers"):
+            pid = a.urllib.parse.unquote(url.split("/products/")[1].split("?")[0].replace("/covers", ""))
+            fields = dict(a.urllib.parse.parse_qsl((data or b"").decode()))
+            for p in self.products:
+                if p["id"] == pid:
+                    p.setdefault("covers", []).append({"url": fields.get("url", "")})
             return {"success": True}
         if method == "POST" and url.endswith("/files/presign"):
             return {"success": True, "upload_id": "u1", "key": "k1", "parts": [{"part_number": 1, "presigned_url": "https://s3.test/1"}]}
@@ -159,7 +164,7 @@ class MagnetTests(unittest.TestCase):
     def test_absent_magnet_is_created_once_with_files_tags_and_cover(self):
         fake = FakeGumroad(self.products)
         spec = a.MAGNETS[0]
-        out = a.apply_magnet(spec, fake.products, "tok", execute=True, call=fake)
+        out = a.apply_magnet(spec, fake.products, "tok", execute=True, call=fake, probe=lambda url, timeout=10: 200)
         self.assertEqual(len(fake.created), 1)
         self.assertEqual(fake.created[0]["price"], "0")
         self.assertEqual(fake.created[0]["name"], spec["name"])
@@ -167,9 +172,19 @@ class MagnetTests(unittest.TestCase):
         self.assertTrue(out["customizable_price"])
         self.assertEqual(out["files"], [spec["file_name"]])
         self.assertEqual(out["url"].count("gumroad.com"), 1)
+        self.assertEqual(out["cover"], "attached")
         self.assertEqual(out["missing_claims"], [])
         methods = [m for m, _, _ in fake.calls]
         self.assertIn("POST", methods)
+
+    def test_a_pre_deploy_run_creates_the_listing_and_leaves_the_cover_for_covers_only(self):
+        """The covers only become public after the Pages deploy, so the create run must not fail on them."""
+        fake = FakeGumroad([product(a.CLEARLEDGER_ID, "ClearLedger")])
+        spec = a.MAGNETS[1]
+        out = a.apply_magnet(spec, fake.products, "tok", execute=True, call=fake, probe=lambda url, timeout=10: 404)
+        self.assertIn("skipped", out["cover"])
+        self.assertIn("listing cover not attached", out["missing_claims"])
+        self.assertTrue(out["published"], "the listing itself must still go live without its cover")
 
     def test_a_second_run_updates_instead_of_creating_a_twin(self):
         fake = FakeGumroad(list(self.products))
@@ -248,7 +263,8 @@ class VerifyModeTests(unittest.TestCase):
                 product(f'{spec["slug"]}-id==', spec["name"], price=0, published=True,
                         description=spec["description"], tags=list(spec["tags"]),
                         files=[{"name": spec["file_name"]}], custom_permalink=spec["permalink"],
-                        custom_receipt=spec["receipt"], customizable_price=True)
+                        custom_receipt=spec["receipt"], customizable_price=True,
+                        covers=[{"url": spec["cover"]}])
             )
 
     def _run_verify(self, products: list[dict]) -> int:
