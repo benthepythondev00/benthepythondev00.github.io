@@ -353,19 +353,20 @@ def calculator_csv(config: dict) -> str:
     monthly_reviews = 120
     rate = 65.0
     # Live spreadsheet formulas: the buyer types their numbers into the input rows and every model
-    # and summary row recalculates. B is the value column; the CSV header is spreadsheet row 1.
+    # and summary row recalculates. C is the value column (A=section, B=parameter, C=default_value,
+    # D=formula_or_notes); the CSV header is spreadsheet row 1.
     rows = [
         ("Inputs", "skus_in_catalog", str(skus), "Rows in the sample file. Replace with your catalog count."),
         ("Inputs", "sku_reviews_per_month", str(monthly_reviews), "How many SKU prices you actually re-check in a month."),
         ("Inputs", "minutes_per_manual_check", f"{manual_minutes:.1f}", "Open the competitor page, read the price, update the sheet."),
         ("Inputs", "blended_hourly_rate_usd", f"{rate:.2f}", "What an hour of the person doing this costs you."),
         ("Inputs", "pack_price_usd", str(price), "One-time price of this pack."),
-        ("Model", "manual_hours_per_month", "=B3*B4/60", "manual_hours_per_month = sku_reviews_per_month*minutes_per_manual_check/60"),
-        ("Model", "assisted_hours_per_month", "=B7*0.25", "assisted_hours_per_month = manual_hours_per_month*0.25"),
-        ("Model", "hours_saved_per_month", "=B7-B8", "hours_saved_per_month = manual_hours_per_month-assisted_hours_per_month"),
-        ("Model", "monthly_hours_value_usd", "=B9*B5", "monthly_hours_value_usd = hours_saved_per_month*blended_hourly_rate_usd"),
-        ("Summary", "payback_months", "=B6/B10", "payback_months = pack_price_usd/monthly_hours_value_usd"),
-        ("Summary", "first_year_savings_usd", "=B10*12-B6", "first_year_savings_usd = monthly_hours_value_usd*12-pack_price_usd"),
+        ("Model", "manual_hours_per_month", "=C3*C4/60", "manual_hours_per_month = sku_reviews_per_month*minutes_per_manual_check/60"),
+        ("Model", "assisted_hours_per_month", "=C7*0.25", "assisted_hours_per_month = manual_hours_per_month*0.25"),
+        ("Model", "hours_saved_per_month", "=C7-C8", "hours_saved_per_month = manual_hours_per_month-assisted_hours_per_month"),
+        ("Model", "monthly_hours_value_usd", "=C9*C5", "monthly_hours_value_usd = hours_saved_per_month*blended_hourly_rate_usd"),
+        ("Summary", "payback_months", "=C6/C10", "payback_months = pack_price_usd/monthly_hours_value_usd"),
+        ("Summary", "first_year_savings_usd", "=C10*12-C6", "first_year_savings_usd = monthly_hours_value_usd*12-pack_price_usd"),
     ]
     buf = io.StringIO(newline="")
     writer = csv.writer(buf, lineterminator="\n")

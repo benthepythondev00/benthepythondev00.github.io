@@ -210,9 +210,20 @@ class Workflow(unittest.TestCase):
 
 class Calculator(unittest.TestCase):
     def setUp(self):
-        self.rows = list(csv.DictReader(io.StringIO(b.calculator_csv(CONFIG))))
-        self.raw = {row["parameter"]: row["default_value"] for row in self.rows}
-        self.cell_names = {f"B{index + 2}": row["parameter"] for index, row in enumerate(self.rows)}
+        self.csv_text = b.calculator_csv(CONFIG)
+        self.table = list(csv.reader(io.StringIO(self.csv_text)))
+        self.header = self.table[0]
+        self.value_col = chr(ord("A") + self.header.index("default_value"))
+        self.grid = {
+            f"{chr(ord('A') + col_index)}{row_index}": cell
+            for row_index, row in enumerate(self.table, start=1)
+            for col_index, cell in enumerate(row)
+        }
+        self.rows = list(csv.DictReader(io.StringIO(self.csv_text)))
+        self.param_cells = {
+            row["parameter"]: f"{self.value_col}{index + 2}"
+            for index, row in enumerate(self.rows)
+        }
         self.memo: dict[str, float] = {}
 
     def compute(self, expression: str, lookup) -> float:
@@ -244,9 +255,15 @@ class Calculator(unittest.TestCase):
     def cell_value(self, cell: str, seen: tuple[str, ...] = ()) -> float:
         if cell in self.memo:
             return self.memo[cell]
-        raw = self.raw[self.cell_names[cell]]
+        self.assertIn(cell, self.grid, f"formula references missing cell {cell}")
+        raw = self.grid[cell]
         if not raw.startswith("="):
-            value = float(raw)
+            try:
+                value = float(raw)
+            except ValueError as exc:
+                raise AssertionError(
+                    f"cell {cell} holds non-numeric text {raw!r} (#VALUE! in Excel/Sheets)"
+                ) from exc
         else:
             self.assertNotIn(cell, seen, f"circular formula at {cell}")
             value = self.compute(raw, lambda ref: self.cell_value(ref, seen + (cell,)))
@@ -254,15 +271,25 @@ class Calculator(unittest.TestCase):
         return value
 
     def values(self) -> dict[str, float]:
-        return {name: self.cell_value(f"B{index + 2}") for index, name in enumerate(self.raw)}
+        return {name: self.cell_value(cell) for name, cell in self.param_cells.items()}
 
-    def test_the_cells_are_live_spreadsheet_formulas_not_pasted_numbers(self):
+    def test_the_cells_are_live_spreadsheet_formulas_referencing_the_real_value_column(self):
+        self.assertEqual(self.header, ["section", "parameter", "default_value", "formula_or_notes"])
+        self.assertEqual(self.value_col, "C")
         derived = [row for row in self.rows if row["section"] in {"Model", "Summary"}]
         self.assertEqual(len(derived), 6)
         for row in derived:
             value = row["default_value"]
             self.assertTrue(value.startswith("="), f"{row['parameter']} is a pasted number: {value}")
-            self.assertRegex(value, r"B\d+", f"{row['parameter']} references no input cell")
+            refs = re.findall(r"\b([A-Z]+)(\d+)\b", value)
+            self.assertTrue(refs, f"{row['parameter']} references no cell: {value}")
+            for col, row_num in refs:
+                self.assertEqual(
+                    col,
+                    self.value_col,
+                    f"{row['parameter']} references column {col}{row_num} ({self.grid.get(f'{col}{row_num}')!r}) instead of {self.value_col}",
+                )
+                self.assertGreaterEqual(int(row_num), 2, f"{row['parameter']} references header row: {col}{row_num}")
         for row in self.rows:
             if row["section"] == "Inputs":
                 float(row["default_value"])  # an input stays a number the buyer can overwrite
@@ -274,7 +301,7 @@ class Calculator(unittest.TestCase):
             if "=" not in note:
                 continue
             written = self.compute(note.split("=", 1)[1].strip(), values.__getitem__)
-            live = self.cell_value(f"B{self.rows.index(row) + 2}")
+            live = self.cell_value(self.param_cells[row["parameter"]])
             self.assertAlmostEqual(live, written, places=4, msg=row["parameter"])
             self.assertAlmostEqual(live, values[row["parameter"]], places=4, msg=row["parameter"])
 
@@ -360,7 +387,20 @@ class Zip(unittest.TestCase):
             shutil.rmtree(other, ignore_errors=True)
 
     def test_the_pack_has_the_size_a_download_needs_to_be_useful(self):
-        self.assertGreater(self.manifest["zipBytes"], 15_000)
+        self.assertGreater(self.manifest["zipBytes"], 20_000)
+
+    def test_the_zipped_calculator_uses_real_column_c_formulas(self):
+        path = self.tmp / "files" / f"{CONFIG['slug']}.zip"
+        with zipfile.ZipFile(path) as zf:
+            text = zf.read(CONFIG["files"]["calculator"]).decode("utf-8")
+        table = list(csv.reader(io.StringIO(text)))
+        self.assertEqual(table[0], ["section", "parameter", "default_value", "formula_or_notes"])
+        formulas = [row[2] for row in table[1:] if row[0] in {"Model", "Summary"}]
+        self.assertEqual(len(formulas), 6)
+        for formula in formulas:
+            self.assertTrue(formula.startswith("="), formula)
+            self.assertRegex(formula, r"\bC\d+\b", formula)
+            self.assertNotRegex(formula, r"\bB\d+\b", formula)
 
 
 class Listing(unittest.TestCase):
