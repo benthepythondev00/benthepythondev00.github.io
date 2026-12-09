@@ -290,6 +290,11 @@ class VerifyModeTests(unittest.TestCase):
     def test_verify_passes_only_when_the_store_carries_everything(self):
         self.assertEqual(self._run_verify(self.applied), 0)
 
+    def test_verify_fails_when_pay_what_you_want_is_off(self):
+        broken = [dict(p) for p in self.applied]
+        broken[2]["customizable_price"] = False
+        self.assertEqual(self._run_verify(broken), 1, "verify passed a listing buyers cannot tip on")
+
     def test_a_dry_run_reports_the_live_state_not_the_plan(self):
         plan = a.plan_listings(self.stale)[0]
         fake = FakeGumroad(self.stale)

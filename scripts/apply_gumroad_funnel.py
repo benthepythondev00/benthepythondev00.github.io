@@ -516,6 +516,8 @@ def apply_magnet(spec: dict, products: list[dict], tok: str, execute: bool, call
     attached = [f.get("name") for f in (product.get("files") or [])]
     if spec["file_name"] not in attached:
         missing.append(f'file {spec["file_name"]} not attached')
+    if str(product.get("customizable_price")).lower() not in ("true", "1"):
+        missing.append("pay-what-you-want is not open")
     if not product.get("covers"):
         missing.append("listing cover not attached")
     if not product.get("published"):
