@@ -298,7 +298,7 @@
             <p class="meta">JSON, 5 working nodes</p>
           </div>
           <div>
-            <p>Daily trigger, settings node, Shopify catalog fetch, a Code node that builds one row per variant with margin already computed, and a Google Sheets append. Competitor prices stay blank until you supply them. <code>ecom-catalog-pricing-pack_workflow.json</code></p>
+            <p>Daily trigger, settings node, Shopify catalog fetch, a Code node that builds one row per variant and computes margin wherever a unit cost exists, and a Google Sheets append. Competitor prices and landed cost stay blank until you supply them. <code>ecom-catalog-pricing-pack_workflow.json</code></p>
           </div>
         </div>
         <div class="pack-row">
@@ -369,7 +369,7 @@
         <h2>From export to a reviewed gap list</h2>
         <ol class="steps" style="margin:24px 0 0;padding-left:1.25em;display:grid;gap:16px">
           <li><b>Import the workflow.</b> Pick the JSON file in n8n, set the store domain, the Google Sheet id and the tab name.</li>
-          <li><b>Run it once.</b> One row per variant lands in the sheet, with price, cost and margin filled and competitor columns empty.</li>
+          <li><b>Run it once.</b> One row per variant lands in the sheet: price filled, competitor prices and landed cost blank until you add them, and margin computed once a cost is there.</li>
           <li><b>Add rival prices.</b> Paste them next to each SKU or point that column at a price feed you already own. The pack never invents one.</li>
           <li><b>Open the three views.</b> Below MAP, margin under 30%, and the low-stock watchlist. Each row already says what is wrong.</li>
           <li><b>Log the run.</b> SKU count, gaps found, hours spent. Next week compares against it.</li>
@@ -503,10 +503,15 @@
   var els = {our:document.getElementById("our"), rival:document.getElementById("rival"), cost:document.getElementById("cost"), map:document.getElementById("map")};
   var out = {gap:document.getElementById("o-gap"), margin:document.getElementById("o-margin"), verdict:document.getElementById("o-verdict"), line:document.getElementById("o-line")};
   function money(n){ return "$" + n.toFixed(2); }
-  function pct(n){ return (n > 0 ? "+" : "") + n.toFixed(1) + "%"; }
+  function pct(n){ return n.toFixed(1) + "%"; }
   function render(){
     var our = parseFloat(els.our.value), rival = parseFloat(els.rival.value), cost = parseFloat(els.cost.value), map = parseFloat(els.map.value);
-    if(!(our > 0) || !(rival > 0)){ out.line.textContent = "Enter a selling price and a competitor price above zero."; return; }
+    if(!(our > 0) || !(rival > 0)){
+      out.gap.textContent = "n/a"; out.margin.textContent = "n/a"; out.verdict.textContent = "n/a";
+      out.gap.className = ""; out.verdict.className = "flag no";
+      out.line.textContent = "Enter a selling price and a competitor price above zero.";
+      return;
+    }
     var gap = our - rival, gapPct = gap / rival * 100, margin = our - cost, marginPct = cost > 0 ? margin / our * 100 : NaN;
     out.gap.textContent = pct(gapPct);
     out.gap.className = gap < 0 ? "neg" : "pos";

@@ -108,6 +108,10 @@ def audit_rows(row_count: int) -> list[dict]:
         variant = VARIANTS[(i * 3) % len(VARIANTS)]
         cost = round(base_cost * rng.uniform(0.86, 1.16), 2)
         target_margin = rng.uniform(0.34, 0.56)
+        # The pack ships a "Margin squeeze" view (margin under 30%), so the sample has to have rows
+        # that trigger it; the first five rows keep the values the page renders.
+        if i > 5 and i % 13 == 0:
+            target_margin = 0.18 + (i % 4) * 0.02
         our_price = round(cost / (1 - target_margin), 2)
         rival_gap = round(rng.uniform(-0.18, 0.12), 4)
         competitor_price = round(our_price / (1 + rival_gap), 2)
@@ -130,8 +134,8 @@ def audit_rows(row_count: int) -> list[dict]:
                 "gap_pct": f"{gap / competitor_price * 100:.1f}",
                 "map_price_usd": _money(map_price),
                 "below_map": "yes" if our_price < map_price - 0.005 else "no",
-                "stock_status": STOCK[(i * 4) % len(STOCK)],
-                "captured_at": (BASE_CAPTURED + timedelta(hours=3 * i)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "stock_status": STOCK[(i * 3) % len(STOCK)],
+                "captured_at": (BASE_CAPTURED + timedelta(minutes=10 * i)).strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
         )
     return rows
@@ -156,7 +160,9 @@ for (const product of $input.all()) {
   for (const p of Array.isArray(items) ? items : []) {
     for (const v of p.variants || []) {
       const price = Number(v.price);
-      const cost = Number(v.cost || v.compare_at_price || 0);
+      // The Shopify Products API returns no landed cost, and compare_at_price is a list price,
+      // not a cost. Leave cost blank until the buyer pastes theirs; never fabricate a margin.
+      const cost = Number(v.cost || 0);
       const margin = price > 0 && cost > 0 ? Number((price - cost).toFixed(2)) : null;
       rows.push({
         json: {
@@ -256,7 +262,8 @@ return rows;"""
                     "2. Create a **Header Auth** credential named `X-Shopify-Access-Token` and pick it in **Fetch catalog**.\n"
                     "3. Run once with **Execute workflow**, then turn the workflow on. It appends one row per variant daily.\n"
                     "Competitor prices stay blank until you fill them in, either by pasting them next to each SKU or by adding "
-                    "a competitor feed node in front of **Build audit rows**."
+                    "a competitor feed node in front of **Build audit rows**. Landed cost also stays blank unless your store "
+                    "export carries it (the Shopify product API does not return cost); paste your cost and the margin computes."
                 ),
                 "height": 300,
                 "width": 460,
@@ -344,25 +351,21 @@ def calculator_csv(config: dict) -> str:
     skus = int(config["datasetRows"])
     manual_minutes = 5.0
     monthly_reviews = 120
-    manual_hours = monthly_reviews * manual_minutes / 60
-    assisted = round(manual_hours * 0.25, 2)
-    saved = round(manual_hours - assisted, 2)
     rate = 65.0
-    monthly_value = round(saved * rate, 2)
-    year = round(monthly_value * 12 - price, 2)
-    payback = round(price / monthly_value, 2) if monthly_value else 0
+    # Live spreadsheet formulas: the buyer types their numbers into the input rows and every model
+    # and summary row recalculates. B is the value column; the CSV header is spreadsheet row 1.
     rows = [
         ("Inputs", "skus_in_catalog", str(skus), "Rows in the sample file. Replace with your catalog count."),
         ("Inputs", "sku_reviews_per_month", str(monthly_reviews), "How many SKU prices you actually re-check in a month."),
         ("Inputs", "minutes_per_manual_check", f"{manual_minutes:.1f}", "Open the competitor page, read the price, update the sheet."),
         ("Inputs", "blended_hourly_rate_usd", f"{rate:.2f}", "What an hour of the person doing this costs you."),
         ("Inputs", "pack_price_usd", str(price), "One-time price of this pack."),
-        ("Model", "manual_hours_per_month", f"{round(manual_hours, 2):.2f}", "=sku_reviews_per_month*minutes_per_manual_check/60"),
-        ("Model", "assisted_hours_per_month", f"{assisted:.2f}", "=manual_hours_per_month*0.25"),
-        ("Model", "hours_saved_per_month", f"{saved:.2f}", "=manual_hours_per_month-assisted_hours_per_month"),
-        ("Model", "monthly_hours_value_usd", f"{monthly_value:.2f}", "=hours_saved_per_month*blended_hourly_rate_usd"),
-        ("Summary", "payback_months", f"{payback:.2f}", "=pack_price_usd/monthly_hours_value_usd"),
-        ("Summary", "first_year_savings_usd", f"{year:.2f}", "=monthly_hours_value_usd*12-pack_price_usd"),
+        ("Model", "manual_hours_per_month", "=B3*B4/60", "manual_hours_per_month = sku_reviews_per_month*minutes_per_manual_check/60"),
+        ("Model", "assisted_hours_per_month", "=B7*0.25", "assisted_hours_per_month = manual_hours_per_month*0.25"),
+        ("Model", "hours_saved_per_month", "=B7-B8", "hours_saved_per_month = manual_hours_per_month-assisted_hours_per_month"),
+        ("Model", "monthly_hours_value_usd", "=B9*B5", "monthly_hours_value_usd = hours_saved_per_month*blended_hourly_rate_usd"),
+        ("Summary", "payback_months", "=B6/B10", "payback_months = pack_price_usd/monthly_hours_value_usd"),
+        ("Summary", "first_year_savings_usd", "=B10*12-B6", "first_year_savings_usd = monthly_hours_value_usd*12-pack_price_usd"),
     ]
     buf = io.StringIO(newline="")
     writer = csv.writer(buf, lineterminator="\n")
@@ -402,7 +405,9 @@ you make a pricing decision.
 4. Open **Audit settings** and set `storeDomain`, `sheetId` and `sheetName`.
 5. Create a Shopify admin API token with `read_products`, then create a **Header Auth** credential in
    n8n with the name `X-Shopify-Access-Token` and the token as the value. Pick it in **Fetch catalog**.
-6. Press **Execute workflow** once. The sheet fills with one row per variant and no competitor prices.
+6. Press **Execute workflow** once. The sheet fills with one row per variant: price filled, competitor prices
+   blank, and landed cost blank unless your store export carries it (the Shopify product API does not return
+   cost). Paste your landed cost and the margin computes.
 7. Add competitor prices: paste them next to each SKU, or point the `competitor_price_usd` column at a
    feed you already own. The workflow never guesses a competitor price.
 8. Turn the workflow on. It runs once a day from the moment you activate it and appends a new row per variant.
