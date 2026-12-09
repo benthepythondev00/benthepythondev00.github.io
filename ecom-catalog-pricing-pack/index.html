@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Commerce Competitor Pricing &amp; SKU Audit Pack, $59 once</title>
+<meta name="description" content="A $59 one-time pack for e-commerce teams: a 750-row SKU audit sheet, an importable n8n workflow, a Notion tracker and an ROI calculator. Sample data included.">
+<link rel="canonical" href="https://benthepythondev00.github.io/ecom-catalog-pricing-pack/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E-Commerce Competitor Pricing &amp; SKU Audit Pack">
+<meta property="og:description" content="750 SKU audit rows, an importable n8n workflow, a Notion tracker and an ROI calculator. One-time $59, 60-day money-back guarantee.">
+<meta property="og:url" content="https://benthepythondev00.github.io/ecom-catalog-pricing-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/ecom-catalog-pricing-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="E-Commerce Competitor Pricing &amp; SKU Audit Pack">
+<meta name="twitter:description" content="750 SKU audit rows, an n8n workflow, a Notion tracker, an ROI calculator. $59 once.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/ecom-catalog-pricing-pack/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "E-Commerce Competitor Pricing & SKU Audit Pack",
+      "description": "A 750-row SKU audit sheet with competitor price, margin, gap and MAP columns, an importable n8n workflow that appends one row per store variant, a Notion audit tracker and an ROI calculator. One-time digital download.",
+      "brand": {"@type": "Brand", "name": "benthepythondev"},
+      "url": "https://benthepythondev00.github.io/ecom-catalog-pricing-pack/",
+      "image": "https://benthepythondev00.github.io/ecom-catalog-pricing-pack/og.png",
+      "sku": "ecom-catalog-pricing-pack",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://benthepythondev.gumroad.com/l/oncwp",
+        "price": "59.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "category": "Digital download"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Does the pack monitor competitor prices for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. The n8n workflow reads your own store catalog and appends one row per variant. You fill in competitor prices yourself, or point the competitor price column at a feed you already pay for. The pack does not scrape competitor sites."}},
+        {"@type": "Question", "name": "Are the 750 sample rows real market prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. The rows are generated sample data so you can check the schema and the formulas before you load your own export. Every price, brand and competitor in the sample is fictional."}},
+        {"@type": "Question", "name": "What do I need before I start?", "acceptedAnswer": {"@type": "Answer", "text": "A spreadsheet app, a Google account for the sheet the workflow appends to, and n8n (cloud or self-hosted) for the workflow. The Shopify step needs a store admin API token with read_products. The spreadsheet and calculator work without n8n."}},
+        {"@type": "Question", "name": "How does the refund work?", "acceptedAnswer": {"@type": "Answer", "text": "Write to benthepythondev0@gmail.com within 60 days of purchase with your Gumroad receipt and the full amount is refunded."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ground:#EFF1ED;
+    --ink:#101314;
+    --muted:#4E565A;
+    --accent:#1440CC;
+    --accent-ink:#FFFFFF;
+    --field:#E3E7E0;
+    --field-2:#D6DBD3;
+    --dark:#121619;
+    --dark-ink:#E9ECE7;
+    --warn:#8A3B00;
+    --ok:#1D5B3A;
+    --radius:14px;
+    --gutter:clamp(18px,4vw,44px);
+    --max:1200px;
+    --display:"Bricolage Grotesque",Georgia,serif;
+    --text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.58}
+  h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
+  h1{font-size:clamp(2.35rem,5.4vw,4.1rem)}
+  h2{font-size:clamp(1.7rem,3vw,2.5rem)}
+  h3{font-size:clamp(1.08rem,1.5vw,1.28rem);letter-spacing:-.01em;line-height:1.25}
+  p{margin:0}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:12px;background:var(--ink);color:var(--ground);padding:10px 14px;border-radius:8px;z-index:50}
+  .bar{position:sticky;top:0;z-index:30;background:var(--ground)}
+  .bar-in{display:flex;align-items:center;gap:22px;padding-block:14px;flex-wrap:wrap}
+  .mark{font-family:var(--display);font-weight:800;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:9px}
+  .mark .tick{width:12px;height:12px;background:var(--accent);display:inline-block}
+  .bar nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;font-size:.95rem}
+  .bar nav a{text-decoration:none;color:var(--muted)}
+  .bar nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:var(--text);transition:transform .14s ease,background-color .14s ease}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#0E33A6}
+  .btn-primary:active{transform:scale(.98)}
+  .btn-quiet{background:transparent;color:var(--ink);padding:12px 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .btn-quiet:hover{color:var(--accent)}
+  .hero{padding:clamp(28px,4.6vw,58px) 0 clamp(44px,6vw,84px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(30px,4.6vw,64px);align-items:start}
+  .hero h1{max-width:15ch}
+  .hero .sub{margin-top:22px;font-size:clamp(1.05rem,1.35vw,1.2rem);max-width:48ch;color:var(--muted)}
+  .hero .sub strong{color:var(--ink);font-weight:600}
+  .actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px}
+  .fine{margin-top:14px;font-size:.92rem;color:var(--muted)}
+  .priceline{display:flex;align-items:baseline;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .priceline b{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,3.4vw,2.8rem);letter-spacing:-.03em}
+  .priceline span{color:var(--muted);font-size:.98rem}
+  section{padding:clamp(46px,6.4vw,92px) 0}
+  .lede{max-width:60ch;margin-top:16px;color:var(--muted)}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,4vw,60px);align-items:start}
+  h2 + .lede{max-width:58ch}
+  .sheet{background:var(--field);border-radius:var(--radius);padding:14px;overflow:hidden}
+  .sheet-head{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);padding:2px 4px 10px}
+  .sheet-head b{color:var(--ink);font-weight:600}
+  .sheet-head .count{margin-left:auto}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--field-2);white-space:nowrap}
+  thead th{font-weight:600;font-size:.84rem;color:var(--muted);background:var(--field)}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{text-align:right}
+  .neg{color:var(--ok)}
+  .pos{color:var(--warn)}
+  .flag{font-weight:600;color:var(--warn)}
+  .calc .flag{color:#F0B37E}
+  .calc .flag.no{color:#A9B2A8}
+  .calc .neg{color:#8FD8AE}
+  .calc .pos{color:#F0B37E}
+  .flag.no{color:var(--muted);font-weight:500}
+  .note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+  .sheet table{font-size:.82rem}
+  .sheet th,.sheet td{padding:7px 8px}
+  .sheet thead th{font-size:.76rem}
+  /* calculator */
+  .calc{background:var(--dark);color:var(--dark-ink);border-radius:var(--radius);padding:clamp(18px,2.4vw,26px)}
+  .calc h3{color:#fff;font-size:1.15rem;margin-bottom:6px}
+  .calc .hint{color:#A9B2A8;font-size:.9rem}
+  .calc .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+  .calc label{display:block;font-size:.86rem;color:#B9C1B7;margin-bottom:5px}
+  .calc input{width:100%;min-height:46px;border-radius:8px;border:1px solid #39423E;background:#1B211F;color:#fff;padding:10px 12px;font-family:var(--text);font-size:1rem;font-variant-numeric:tabular-nums}
+  .calc input:focus-visible{outline:3px solid #7C93F5;outline-offset:2px}
+  .calc .out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid #333B37}
+  .calc .out div{min-width:0}
+  .calc .out b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.4vw,1.9rem);letter-spacing:-.02em}
+  .calc .out span{display:block;font-size:.82rem;color:#A9B2A8;margin-top:3px}
+  .calc .verdict{margin-top:16px;font-size:.94rem;color:#D9DFD7;min-height:24px}
+  .calc .verdict b{color:#fff}
+  /* pack contents */
+  .pack{display:grid;gap:0;margin-top:30px;background:var(--field);border-radius:var(--radius);padding:6px clamp(16px,2.4vw,26px)}
+  .pack-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:20px 0;border-bottom:1px solid var(--field-2)}
+  .pack-row:last-child{border-bottom:0}
+  .pack-row h3{margin-bottom:5px}
+  .pack-row .meta{font-size:.9rem;color:var(--muted)}
+  .pack-row p{color:var(--muted);font-size:.98rem}
+  .pack-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;background:var(--ground);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:22px}
+  .cols div{font-size:.95rem;color:var(--muted)}
+  .cols b{display:block;color:var(--ink);font-weight:600;font-size:.95rem}
+  .cols b code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;font-weight:400;color:var(--muted)}
+  .walk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(26px,4vw,56px);align-items:start}
+  .walk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;padding:11px 0;border-bottom:1px solid var(--field-2);font-size:.98rem}
+  .walk-row b{font-variant-numeric:tabular-nums}
+  .walk-row span{color:var(--muted)}
+  .formula{background:var(--field);border-radius:var(--radius);padding:clamp(16px,2.4vw,24px);font-size:.95rem}
+  .formula p + p{margin-top:12px}
+  .formula b{font-variant-numeric:tabular-nums}
+  .compare{margin-top:26px;background:var(--field);border-radius:var(--radius);padding:6px clamp(14px,2.4vw,24px) 14px}
+  .compare table{min-width:720px;font-size:.94rem}
+  .compare th,.compare td{border-bottom:1px solid var(--field-2);white-space:normal}
+  .compare thead th{background:transparent;font-family:var(--display);font-size:.98rem;color:var(--ink);vertical-align:bottom}
+  .compare thead th.ours{color:var(--accent)}
+  .compare tbody th{font-weight:500;color:var(--muted);font-size:.92rem}
+  .compare caption{text-align:left;color:var(--muted);font-size:.88rem;padding:8px 0 4px}
+  .limits{display:grid;gap:14px;margin-top:26px}
+  .limits div{background:var(--field);border-radius:12px;padding:16px 18px;font-size:.98rem;color:var(--muted)}
+  .limits b{display:block;color:var(--ink);margin-bottom:3px}
+  details{background:var(--field);border-radius:12px;padding:16px 18px;margin-top:10px}
+  details summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--accent);font-family:var(--display);font-size:1.2rem;line-height:1}
+  details[open] summary::after{content:"\2212"}
+  details p{margin-top:10px;color:var(--muted);font-size:.98rem}
+  .closer{padding:clamp(50px,7vw,96px) 0}
+  .closer .box{background:var(--accent);color:var(--accent-ink);border-radius:var(--radius);padding:clamp(26px,4.6vw,52px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:26px;align-items:center}
+  .closer h2{color:#fff;max-width:20ch}
+  .closer p{margin-top:12px;color:#DDE4FF;max-width:46ch}
+  .closer .btn{background:#fff;color:var(--accent);justify-self:start}
+  .closer .btn:hover{background:#EDF0FF}
+  footer{padding:clamp(34px,5vw,64px) 0 clamp(40px,6vw,70px);font-size:.94rem;color:var(--muted)}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,52px)}
+  .foot-links{display:grid;gap:9px;justify-items:start}
+  .foot-links a{color:var(--ink)}
+  .foot-grid a{color:var(--ink)}
+  @media (max-width:920px){
+    .hero-grid,.split,.walk,.closer .box,.foot-grid{grid-template-columns:1fr}
+    .hero h1{max-width:18ch}
+    .pack-row{grid-template-columns:1fr;gap:8px}
+    .closer .btn{justify-self:start}
+    .compare table{min-width:0;font-size:.88rem}
+    .compare th,.compare td{padding:9px 8px}
+  }
+  @media (max-width:560px){
+    .calc .inputs{grid-template-columns:1fr}
+    .calc .out{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    .bar nav{display:none}
+    .bar-in{padding-block:11px}
+    .compare{padding:6px 12px 12px}
+    .sheet table{font-size:.8rem}
+    .sheet th,.sheet td{padding:6px 6px}
+    .sheet thead th:nth-child(3),.sheet tbody td:nth-child(3),
+    .sheet thead th:nth-child(4),.sheet tbody td:nth-child(4){display:none}
+    .sheet thead th:last-child{white-space:normal;min-width:52px}
+    .sheet tbody td:last-child{white-space:nowrap}
+    .cols b code{margin-left:4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<a class="skip" href="#main" data-qa-skip>Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="/ecom-catalog-pricing-pack/"><span class="tick" aria-hidden="true"></span>SKU Audit Pack</a>
+    <nav aria-label="Sections">
+      <a href="#included">What is inside</a>
+      <a href="#calculator">Gap calculator</a>
+      <a href="#compare">Compare</a>
+      <a href="#limits">Limits</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Every SKU, one price gap.</h1>
+        <p class="sub">A $59 one-time pack for stores with more products than time: <strong>750 audit rows</strong>, an importable n8n workflow that appends one row per variant, a Notion tracker and a calculator. It shows which SKUs sit below MAP, under 30% margin, or above a competitor price.</p>
+        <p class="priceline"><b>$59</b><span>one time, instant download, 60-day money-back guarantee</span></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/oncwp" data-cta="buy-top" target="_blank" rel="noopener">Get the pack, $59</a>
+          <a class="btn btn-quiet" href="#included">See the five files first</a>
+        </div>
+        <p class="fine">No subscription, no account on my side, no hosted service. You own the files.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-head"><b>SKU audit</b><span>first 5 of 750 sample rows</span><span class="count">USD</span></div>
+        <div class="table-scroll">
+          <table aria-label="Five sample audit rows with competitor price, our price, gap and margin">
+            <thead>
+              <tr><th scope="col">SKU</th><th scope="col">Rival</th><th scope="col" class="num">Rival $</th><th scope="col" class="num">Our $</th><th scope="col" class="num">Gap %</th><th scope="col" class="num">Margin %</th><th scope="col">Below MAP</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BE-1001</td><td>Juniper Row</td><td class="num">17.15</td><td class="num">15.99</td><td class="num neg">-6.8</td><td class="num">50.9</td><td class="flag">yes</td></tr>
+              <tr><td>EL-1002</td><td>Tinhouse Store</td><td class="num">32.77</td><td class="num">33.10</td><td class="num pos">1.0</td><td class="num">40.1</td><td class="flag">yes</td></tr>
+              <tr><td>BB-1003</td><td>Bluecrest Goods</td><td class="num">20.32</td><td class="num">21.36</td><td class="num pos">5.1</td><td class="num">51.5</td><td class="flag">yes</td></tr>
+              <tr><td>PS-1004</td><td>Anchor and Oak</td><td class="num">7.11</td><td class="num">7.72</td><td class="num pos">8.6</td><td class="num">38.2</td><td class="flag no">no</td></tr>
+              <tr><td>SO-1005</td><td>Saltmarsh Co.</td><td class="num">32.33</td><td class="num">30.67</td><td class="num neg">-5.1</td><td class="num">50.2</td><td class="flag no">no</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Generated sample data for schema testing. Row 1 shows the point of the sheet: being 6.8% cheaper than the rival still breaks a $16.43 MAP floor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="included">
+    <div class="wrap">
+      <h2>What is in the ZIP</h2>
+      <p class="lede">Five files, no filler. Each one is built from the same column set, so the sheet, the workflow, the Notion database and the calculator agree on what a row is.</p>
+      <div class="pack">
+        <div class="pack-row">
+          <div>
+            <h3>SKU audit sheet, 750 rows</h3>
+            <p class="meta">CSV, 16 columns</p>
+          </div>
+          <div>
+            <p>One row per SKU and competitor: both prices, landed cost, margin, gap in dollars and percent, MAP price, below-MAP flag, stock state and timestamp. <code>ecom-catalog-pricing-pack_sku_audit_750.csv</code></p>
+          </div>
+        </div>
+        <div class="pack-row">
+          <div>
+            <h3>n8n workflow that fills the sheet</h3>
+            <p class="meta">JSON, 5 working nodes</p>
+          </div>
+          <div>
+            <p>Daily trigger, settings node, Shopify catalog fetch, a Code node that builds one row per variant with margin already computed, and a Google Sheets append. Competitor prices stay blank until you supply them. <code>ecom-catalog-pricing-pack_workflow.json</code></p>
+          </div>
+        </div>
+        <div class="pack-row">
+          <div>
+            <h3>Notion tracker</h3>
+            <p class="meta">Blueprint, 2 databases, 3 views</p>
+          </div>
+          <div>
+            <p>Every property, its type and the exact formula text for margin, gap and below-MAP, plus the three saved views that do the weekly review. <code>NOTION_TEMPLATE.md</code></p>
+          </div>
+        </div>
+        <div class="pack-row">
+          <div>
+            <h3>ROI calculator</h3>
+            <p class="meta">CSV, formulas written out</p>
+          </div>
+          <div>
+            <p>Type your SKU review count, minutes per check and hourly rate. The model returns hours saved, value per month, payback and first-year savings, with each formula in the last column. <code>ecom-catalog-pricing-pack_calculator.csv</code></p>
+          </div>
+        </div>
+        <div class="pack-row">
+          <div>
+            <h3>Setup playbook</h3>
+            <p class="meta">Markdown, 10-minute set-up</p>
+          </div>
+          <div>
+            <p>Credential, sheet and n8n steps in order, how to read each column, the limits of the pack and the guarantee terms. <code>PLAYBOOK.md</code></p>
+          </div>
+        </div>
+      </div>
+      <div class="cols">
+        <div><b>Competitor price <code>competitor_price_usd</code></b>The rival price you recorded for the same product.</div>
+        <div><b>Gross margin <code>gross_margin_usd</code></b>Selling price minus landed unit cost, per SKU.</div>
+        <div><b>Price gap <code>price_gap_usd</code> and <code>gap_pct</code></b>The gap in dollars, then on the rival price so $3 on a $12 item outranks $3 on a $90 item.</div>
+        <div><b>Below MAP <code>below_map</code></b>Yes when your price is under the MAP price you recorded. A channel conflict, not a discount.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="wrap split">
+      <div>
+        <h2>Run the math on one SKU</h2>
+        <p class="lede">This is the calculation the sheet applies to all 750 rows. Change the numbers to your own product and watch the gap, the margin and the MAP check answer. The pack's ROI calculator runs the time and payback side of the same question.</p>
+      </div>
+      <form class="calc" id="gap-calc" novalidate>
+        <h3>One SKU</h3>
+        <p class="hint">Values start at row 1 of the sample sheet.</p>
+        <div class="inputs">
+          <div><label for="our">Our price, USD</label><input id="our" name="our" type="number" inputmode="decimal" min="0" step="0.01" value="15.99"></div>
+          <div><label for="rival">Competitor price, USD</label><input id="rival" name="rival" type="number" inputmode="decimal" min="0" step="0.01" value="17.15"></div>
+          <div><label for="cost">Unit cost, USD</label><input id="cost" name="cost" type="number" inputmode="decimal" min="0" step="0.01" value="7.85"></div>
+          <div><label for="map">MAP price, USD</label><input id="map" name="map" type="number" inputmode="decimal" min="0" step="0.01" value="16.43"></div>
+        </div>
+        <div class="out" aria-live="polite">
+          <div><b id="o-gap">-6.8%</b><span>price gap vs rival</span></div>
+          <div><b id="o-margin">50.9%</b><span>gross margin</span></div>
+          <div><b id="o-verdict">yes</b><span>below MAP</span></div>
+        </div>
+        <p class="verdict" id="o-line">You are $1.16 cheaper than the rival and $0.44 under the MAP floor.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap walk">
+      <div>
+        <h2>From export to a reviewed gap list</h2>
+        <ol class="steps" style="margin:24px 0 0;padding-left:1.25em;display:grid;gap:16px">
+          <li><b>Import the workflow.</b> Pick the JSON file in n8n, set the store domain, the Google Sheet id and the tab name.</li>
+          <li><b>Run it once.</b> One row per variant lands in the sheet, with price, cost and margin filled and competitor columns empty.</li>
+          <li><b>Add rival prices.</b> Paste them next to each SKU or point that column at a price feed you already own. The pack never invents one.</li>
+          <li><b>Open the three views.</b> Below MAP, margin under 30%, and the low-stock watchlist. Each row already says what is wrong.</li>
+          <li><b>Log the run.</b> SKU count, gaps found, hours spent. Next week compares against it.</li>
+        </ol>
+      </div>
+      <div class="formula">
+        <h3>Worked from row 1</h3>
+        <div class="walk-row"><span>Our price</span><b>$15.99</b></div>
+        <div class="walk-row"><span>Unit cost</span><b>$7.85</b></div>
+        <div class="walk-row"><span>Gross margin</span><b>$8.14, 50.9%</b></div>
+        <div class="walk-row"><span>Rival price</span><b>$17.15</b></div>
+        <div class="walk-row"><span>Price gap</span><b>-$1.16, -6.8%</b></div>
+        <div class="walk-row"><span>MAP price</span><b>$16.43</b></div>
+        <div class="walk-row"><span>Below MAP</span><b class="flag">yes, $0.44 under</b></div>
+        <p style="margin-top:16px;color:var(--muted);font-size:.92rem">Same row, four questions answered: what it earns, how it sits against the rival, whether it breaks the floor, and whether the stock needs attention first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <h2>Where this pack stops and a monitor starts</h2>
+      <p class="lede">Automatic price monitoring is a subscription product and it does more than this pack. Prices below were read on 9 December 2026 from each vendor's own pricing page.</p>
+      <div class="compare">
+        <div class="table-scroll">
+          <table>
+            <caption>Category leaders are subscription monitors. This pack is a one-time spreadsheet and workflow kit.</caption>
+            <thead>
+              <tr><th scope="col">What you get</th><th scope="col" class="ours">This pack, $59 once</th><th scope="col">Prisync</th><th scope="col">Priceva</th><th scope="col">Repricer.com</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Price</th><td class="ours">$59 one time</td><td>$99 to $399 per month</td><td>Free tier, $99 to $199 per month</td><td>$99 to $499 per month</td></tr>
+              <tr><th scope="row">Fetches rival prices for you</th><td>No, you supply them or connect your feed</td><td>Yes, three price updates a day from $99</td><td>Yes, metered from 6,200 checks</td><td>Yes, for marketplace repricing</td></tr>
+              <tr><th scope="row">Audit sheet with margin and MAP columns</th><td>Yes, 750 sample rows, schema included</td><td>Price position and MAP on higher plans</td><td>MAP and MSRP monitoring</td><td>Not the product</td></tr>
+              <tr><th scope="row">Runs without an account</th><td>Yes, the spreadsheet works alone</td><td>No, 14-day trial then paid</td><td>No, account needed</td><td>No, account needed</td></tr>
+              <tr><th scope="row">Built for</th><td>A first audit a small team can finish this week</td><td>Stores tracking 100 to 5,000 products</td><td>Teams with heavy check volume</td><td>Amazon, eBay and Walmart sellers chasing the Buy Box</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="note">Sources: <a href="https://prisync.com/compare-plans/" target="_blank" rel="noopener">Prisync plans</a>, <a href="https://priceva.com/subscription" target="_blank" rel="noopener">Priceva plans</a>, <a href="https://www.repricer.com/pricing/" target="_blank" rel="noopener">Repricer.com pricing</a>. If you need automatic daily monitoring across thousands of SKUs, one of those subscriptions is the better buy and this pack is not.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap split">
+      <div>
+        <h2>What this pack does not do</h2>
+        <p class="lede">Read this before you buy. The pack is honest about its edges, because a spreadsheet that promises live prices and does not have them wastes your week.</p>
+      </div>
+      <div class="limits">
+        <div><b>No scraping.</b> The workflow reads your catalog. It does not visit competitor sites. Supply those prices yourself or connect a feed you have the right to use.</div>
+        <div><b>Sample rows are not market data.</b> The 750 rows are generated for schema testing: fictional products, brands and rivals. Replace them with your export before any decision.</div>
+        <div><b>Not a hosted service.</b> Nothing runs in the cloud for you. The workflow needs n8n, which you host or pay for separately.</div>
+        <div><b>Google Sheets, not every tool.</b> The append node is wired for Google Sheets. Excel users can paste the same CSV and use the calculator.</div>
+        <div><b>One team license.</b> Unlimited internal use inside one company. Resale or redistribution of the files is not allowed.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions buyers ask</h2>
+      <details><summary>Does it monitor competitor prices for me?</summary><p>No. The workflow appends one row per variant of your own catalog. You add rival prices by hand or from a feed you already own. If you want automatic monitoring, the comparison table above lists three subscriptions that do it, from $99 a month.</p></details>
+      <details><summary>Are the 750 rows real prices?</summary><p>No. The rows are generated sample data so the schema, the formulas and the Notion views can be tested before your own export goes in. Every product, brand and rival in the sample is fictional. The playbook says this in the first section.</p></details>
+      <details><summary>What do I need to run the workflow?</summary><p>n8n, a Google account with a sheet, and a Shopify admin API token with read_products for the catalog fetch. The sheet and calculator work without n8n, and any store CSV can be mapped to the same columns.</p></details>
+      <details><summary>How long does set-up take?</summary><p>Ten minutes for the workflow, sheet and credential steps in the playbook, assuming you already have n8n. The first audit of a 750-SKU catalog depends on how many rival prices you need to collect.</p></details>
+      <details><summary>What is the refund policy?</summary><p>Write to <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a> within 60 days of purchase with your Gumroad receipt and the full amount is refunded.</p></details>
+      <details><summary>Can I use the files for a client?</summary><p>The license covers one team, unlimited internal use. If you run audits for client stores, buy one pack per client team or write to me for a freelancer license.</p></details>
+    </div>
+  </section>
+
+  <section class="closer">
+    <div class="wrap box">
+      <div>
+        <h2>Start with the 750 rows you already have.</h2>
+        <p>The sheet, the workflow and the calculator are the same math. Download once, run the audit, keep the file.</p>
+      </div>
+      <a class="btn" href="https://benthepythondev.gumroad.com/l/oncwp" data-cta="buy-bottom" target="_blank" rel="noopener">Get the pack, $59</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <p><b style="color:var(--ink)">E-Commerce Competitor Pricing &amp; SKU Audit Pack</b><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>. Sample data inside is generated, not live market data. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.</p>
+        <p style="margin-top:14px">Competitor prices were read on 9 December 2026 from each vendor's pricing page. They change; check before you subscribe.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://benthepythondev.gumroad.com/l/oncwp" data-cta="buy-footer" target="_blank" rel="noopener">Buy the pack, $59</a>
+        <a href="llms.txt">llms.txt for AI crawlers</a>
+        <a href="/">Other tools</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // Attribution: keep gclid and utm across the jump to the store, and report the funnel start.
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function capture(){
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    try{
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
+  }
+  var attr = capture();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:"pricing_view", product:"ecom-catalog-pricing-pack", price:59, currency:"USD"}, attr));
+  document.querySelectorAll("a[data-cta]").forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:"checkout_start", cta:link.getAttribute("data-cta"), product:"ecom-catalog-pricing-pack", price:59, currency:"USD"}, attr));
+    });
+  });
+
+  // The calculator runs the sheet's own arithmetic on one SKU.
+  var form = document.getElementById("gap-calc");
+  if(!form) return;
+  var els = {our:document.getElementById("our"), rival:document.getElementById("rival"), cost:document.getElementById("cost"), map:document.getElementById("map")};
+  var out = {gap:document.getElementById("o-gap"), margin:document.getElementById("o-margin"), verdict:document.getElementById("o-verdict"), line:document.getElementById("o-line")};
+  function money(n){ return "$" + n.toFixed(2); }
+  function pct(n){ return (n > 0 ? "+" : "") + n.toFixed(1) + "%"; }
+  function render(){
+    var our = parseFloat(els.our.value), rival = parseFloat(els.rival.value), cost = parseFloat(els.cost.value), map = parseFloat(els.map.value);
+    if(!(our > 0) || !(rival > 0)){ out.line.textContent = "Enter a selling price and a competitor price above zero."; return; }
+    var gap = our - rival, gapPct = gap / rival * 100, margin = our - cost, marginPct = cost > 0 ? margin / our * 100 : NaN;
+    out.gap.textContent = pct(gapPct);
+    out.gap.className = gap < 0 ? "neg" : "pos";
+    out.margin.textContent = isFinite(marginPct) ? marginPct.toFixed(1) + "%" : "n/a";
+    var below = isFinite(map) && map > 0 && our < map - 0.005;
+    out.verdict.textContent = below ? "yes" : "no";
+    out.verdict.className = below ? "flag" : "flag no";
+    var line = "You are " + money(Math.abs(gap)) + (gap < 0 ? " cheaper" : " dearer") + " than the rival";
+    if(below) line += " and " + money(map - our) + " under the MAP floor.";
+    else if(isFinite(map) && map > 0) line += " and " + money(our - map) + " above the MAP floor.";
+    else line += ".";
+    if(isFinite(marginPct)) line += " Gross margin is " + marginPct.toFixed(1) + "%.";
+    out.line.textContent = line;
+  }
+  form.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
