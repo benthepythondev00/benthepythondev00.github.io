@@ -1,0 +1,28 @@
+# E-Commerce Competitor Pricing & SKU Audit Pack
+
+> A one-time digital pack for e-commerce teams that need to audit a catalog, not watch it. It contains a 750-row CSV audit sheet (competitor price, our price, unit cost, gross margin, price gap, MAP price, below-MAP flag, stock state, timestamp), an importable n8n workflow that appends one row per store variant to Google Sheets, a Notion blueprint with the formulas and three views, an ROI calculator CSV with every formula written out, and a setup playbook.
+
+## Facts
+
+- Price: $59 once, no subscription. Instant ZIP download, 60-day money-back guarantee.
+- Store page: https://benthepythondev.gumroad.com/l/oncwp
+- Landing page: https://benthepythondev00.github.io/ecom-catalog-pricing-pack/
+- Files in the ZIP: ecom-catalog-pricing-pack_sku_audit_750.csv, ecom-catalog-pricing-pack_workflow.json, NOTION_TEMPLATE.md, ecom-catalog-pricing-pack_calculator.csv, PLAYBOOK.md
+- Dataset: 16 columns, 750 rows. The rows are generated sample data for schema testing; every product, brand and competitor in them is fictional.
+- Workflow: 5 working nodes plus a setup note (schedule trigger, settings, Shopify catalog fetch, Code node, Google Sheets append). It reads the buyer's own catalog and does not scrape competitor sites.
+- Calculator: SKU review count, minutes per check, hourly rate, pack price in; hours saved, monthly value, payback and first-year savings out.
+- License: one team, unlimited internal use; no resale or redistribution.
+- Support: benthepythondev0@gmail.com
+
+## Compared with
+
+- Prisync (prisync.com): subscription competitor price monitoring, $99/mo up to 100 products, $199/mo up to 1,000, $399/mo up to 5,000, 14-day trial. It fetches rival prices automatically; this pack does not.
+- Priceva (priceva.com): subscription monitoring with a free Starter tier, $99/mo Business and $199/mo Pro, metered price checks.
+- Repricer.com: $99 to $499 per month, built for Amazon, eBay and Walmart Buy Box repricing.
+
+## Limits
+
+- No scraping and no hosted monitoring. The buyer supplies competitor prices or connects a feed they own.
+- Sample rows are not live market data and do not describe real stores.
+- The workflow needs n8n, a Google Sheet and a Shopify admin API token with read_products.
+- Prices in the comparison were read on 9 December 2026 and can change.

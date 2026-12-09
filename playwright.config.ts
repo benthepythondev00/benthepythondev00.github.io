@@ -1,7 +1,9 @@
 import { defineConfig } from '@playwright/test'
 
 // Test mode: the static site served as-is from this checkout. No keys, no backend, nothing live.
-const PORT = Number(process.env.PW_PORT || 4317)
+// Per-checkout port so two worktrees on the shared host never collide on the webServer; a hash, not a pid,
+// because the config is loaded again in every worker process.
+const PORT = Number(process.env.PW_PORT || 44000 + ([...process.cwd()].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 500))
 
 export default defineConfig({
   testDir: 'e2e',
