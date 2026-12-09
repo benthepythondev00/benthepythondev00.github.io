@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-page="debt-snowball">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Debt snowball calculator: payoff month, interest and what the extra payment saves | Cellwork</title>
+<meta name="description" content="Free debt snowball calculator for up to six accounts. Enter balances, APRs, minimums and one extra payment to see the payoff month, total interest and what the extra payment saves, using the Cellwork Debt Snowball Suite schedule." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://benthepythondev00.github.io/calculators/debt-snowball/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Debt snowball calculator | Cellwork" />
+<meta property="og:description" content="Six accounts, one extra payment, and a payoff month instead of a guess." />
+<meta property="og:url" content="https://benthepythondev00.github.io/calculators/debt-snowball/" />
+<meta property="og:image" content="https://benthepythondev00.github.io/covers/cellwork-debt-snowball-suite.png" />
+<meta name="color-scheme" content="light dark" />
+<link rel="preload" href="../fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../style.css" />
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<script type="module" src="../attrib.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the debt snowball calculator work out the payoff month?","acceptedAnswer":{"@type":"Answer","text":"It adds your balances into one total, weights the APR by balance, and charges interest on the remaining balance each month before your payment comes off. The payment is every minimum plus the extra you enter. The month the balance reaches zero is the payoff month. The sample six accounts total 31,750.00 at a weighted 11.72% APR, and 1,250.00 a month clears them in 30 months."}},{"@type":"Question","name":"What does the extra payment save?","acceptedAnswer":{"@type":"Answer","text":"The calculator runs the same months again at the minimum payments only and shows both interest totals. On the sample, minimums alone take 44 months and cost 7,370.28 in interest, while the 350.00 extra clears the debt in 30 months for 4,921.86, a saving of 2,448.42."}},{"@type":"Question","name":"Is this the avalanche method or the snowball method?","acceptedAnswer":{"@type":"Answer","text":"It is a balance-wide snowball, the same simplification the suite's 03_Snowball_Schedule tab uses: one weighted average APR on the whole balance, with every minimum and the extra payment going in. The avalanche comparison tab in the suite shows the same months with the highest-rate account first."}},{"@type":"Question","name":"Do I need an account to use it?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator runs in your browser and keeps your last values only in this browser. Nothing is sent anywhere."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Cellwork Debt Snowball & Annual Family Finance Suite","description":"Debt snowball and avalanche spreadsheet for Microsoft Excel and Google Sheets with a 100-page printable PDF, 12 linked tabs, in English and German.","url":"https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite","image":"https://benthepythondev00.github.io/covers/cellwork-debt-snowball-suite.png","brand":{"@type":"Brand","name":"Cellwork"},"offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Debt snowball calculator","url":"https://benthepythondev00.github.io/calculators/debt-snowball/","description":"Free debt snowball calculator: payoff month, total interest and the saving from one extra monthly payment.","isPartOf":{"@type":"WebSite","name":"Cellwork","url":"https://benthepythondev00.github.io/"}}</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#main" data-qa-skip>Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="brand" href="/calculators/debt-snowball/"><span class="brand-mark" aria-hidden="true"></span>Cellwork</a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="/calculators/trade-profit/">Job profit</a>
+      <a href="/calculators/debt-snowball/" aria-current="page">Debt snowball</a>
+      <a href="/calculators/wedding-budget/">Wedding budget</a>
+    </nav>
+    <a class="mast-buy" href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite" data-buy="29">Debt suite, $29</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="opening">
+    <div class="wrap opening-grid">
+      <div>
+        <h1>See the month the debt clears.</h1>
+        <p class="lede">List up to six accounts with their balances, rates and minimums. The calculator adds the extra payment you can carry and tells you the month the debt clears, what it costs in interest, and what the extra payment saves.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-zone">
+    <div class="wrap">
+      <section class="sheet" aria-labelledby="calc-h" style="padding-top:26px">
+        <div class="sheet-head">
+          <h2 id="calc-h" style="font-size:1.3rem">Debt snowball</h2>
+          <p>The accounts start as the suite's sample household. Change any of them.</p>
+        </div>
+        <form data-calc="debt-snowball" novalidate>
+          <table class="debt-table">
+            <caption>Balances, annual rate and minimum payment</caption>
+            <thead><tr><th scope="col">Account</th><th scope="col">Balance</th><th scope="col">APR %</th><th scope="col">Minimum</th></tr></thead>
+            <tbody>
+              <tr><td class="col-name">Store card</td>
+                <td><input name="balance1" type="number" min="0" step="0.01" value="1200" aria-label="Store card balance" /></td>
+                <td><input name="apr1" type="number" min="0" max="120" step="0.01" value="21.9" aria-label="Store card APR percent" /></td>
+                <td><input name="minimum1" type="number" min="0" step="0.01" value="45" aria-label="Store card minimum payment" /></td></tr>
+              <tr><td class="col-name">Medical plan</td>
+                <td><input name="balance2" type="number" min="0" step="0.01" value="1850" aria-label="Medical plan balance" /></td>
+                <td><input name="apr2" type="number" min="0" max="120" step="0.01" value="6" aria-label="Medical plan APR percent" /></td>
+                <td><input name="minimum2" type="number" min="0" step="0.01" value="85" aria-label="Medical plan minimum payment" /></td></tr>
+              <tr><td class="col-name">Credit card A</td>
+                <td><input name="balance3" type="number" min="0" step="0.01" value="3600" aria-label="Credit card A balance" /></td>
+                <td><input name="apr3" type="number" min="0" max="120" step="0.01" value="19.9" aria-label="Credit card A APR percent" /></td>
+                <td><input name="minimum3" type="number" min="0" step="0.01" value="110" aria-label="Credit card A minimum payment" /></td></tr>
+              <tr><td class="col-name">Credit card B</td>
+                <td><input name="balance4" type="number" min="0" step="0.01" value="5400" aria-label="Credit card B balance" /></td>
+                <td><input name="apr4" type="number" min="0" max="120" step="0.01" value="17.9" aria-label="Credit card B APR percent" /></td>
+                <td><input name="minimum4" type="number" min="0" step="0.01" value="145" aria-label="Credit card B minimum payment" /></td></tr>
+              <tr><td class="col-name">Auto loan</td>
+                <td><input name="balance5" type="number" min="0" step="0.01" value="11200" aria-label="Auto loan balance" /></td>
+                <td><input name="apr5" type="number" min="0" max="120" step="0.01" value="6.9" aria-label="Auto loan APR percent" /></td>
+                <td><input name="minimum5" type="number" min="0" step="0.01" value="290" aria-label="Auto loan minimum payment" /></td></tr>
+              <tr><td class="col-name">Personal loan</td>
+                <td><input name="balance6" type="number" min="0" step="0.01" value="8500" aria-label="Personal loan balance" /></td>
+                <td><input name="apr6" type="number" min="0" max="120" step="0.01" value="10.5" aria-label="Personal loan APR percent" /></td>
+                <td><input name="minimum6" type="number" min="0" step="0.01" value="225" aria-label="Personal loan minimum payment" /></td></tr>
+            </tbody>
+          </table>
+          <div class="fields">
+            <div class="field">
+              <label for="extra">Extra payment each month</label>
+              <span class="input-shell"><span class="unit">$</span><input id="extra" name="extra" type="number" min="0" step="10" value="350" /></span>
+            </div>
+            <div class="field">
+              <label>Total monthly payment</label>
+              <span class="input-shell"><span class="unit">$</span><output class="unit" style="font:600 1.05rem/1 var(--display);padding:13px 12px" data-out="budget">$1,250.00</output></span>
+            </div>
+          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <table>
+            <caption class="small" style="text-align:left;padding-bottom:6px">Worked out from the six accounts above</caption>
+            <tbody>
+              <tr><th scope="row">Total balance</th><td data-out="total">$31,750.00</td></tr>
+              <tr><th scope="row">Minimum payments together</th><td data-out="minimums">$900.00</td></tr>
+              <tr><th scope="row">Weighted average APR</th><td data-out="aprPct">11.72%</td></tr>
+              <tr class="answer"><th scope="row">Months to clear</th><td data-out="months">30</td></tr>
+              <tr><th scope="row">Interest paid on the way</th><td data-out="interest">$4,921.86</td></tr>
+              <tr><th scope="row">Months at minimums only</th><td data-out="minMonths">44</td></tr>
+              <tr class="mark"><th scope="row">Interest the extra payment saves</th><td data-out="saved">$2,448.42</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">Interest is charged on the month's starting balance at the weighted average APR, then the payment comes off, the same as the suite's schedule. Your last values stay in this browser only. These are the 03_Snowball_Schedule and 02_Debt_Inventory formulas: one weighted average APR on the total balance, interest charged before the payment, every minimum plus the extra.</p>
+          <div class="actions">
+            <button type="button" class="link-btn" data-reset>Reset to the sample household</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">What the answer is built from</h2>
+      <div class="steps">
+        <div>
+          <p>The six balances add to 31,750.00. The APR used for the whole balance is the balance-weighted average of the six rates, 11.72%, which is what the suite's debt inventory TOTAL row works out with SUMPRODUCT. Every month charges that rate on the balance left, then takes the 1,250.00 payment: the 900.00 of minimums plus the 350.00 extra.</p>
+          <p>That clears the balance in 30 months for 4,921.86 of interest. The same accounts at minimum payments only take 44 months and cost 7,370.28, so the 350.00 a month saves 2,448.42 and 14 months.</p>
+          <p>A payment that does not cover the month's interest never pays the debt down, and the calculator says so instead of printing a fictional month.</p>
+        </div>
+        <div>
+          <table class="formula">
+            <caption>How the sample month is worked out</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td><code>SUMPRODUCT(balances, rates) / 31,750</code> weighted APR</td><td>11.72%</td></tr>
+              <tr><td><code>ROUND(31,750 x 11.72% / 12, 2)</code> month one interest</td><td>$310.18</td></tr>
+              <tr><td><code>MIN(31,750 + 310.18, 1,250.00)</code> payment</td><td>$1,250.00</td></tr>
+              <tr><td><code>ROUND(31,750 + 310.18 - 1,250.00, 2)</code> balance after month one</td><td>$30,810.18</td></tr>
+              <tr><td>Repeat until the balance is zero</td><td>30 months</td></tr>
+              <tr><td>Interest with the extra payment / at minimums only</td><td>$4,921.86 / $7,370.28</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="suite-h">
+    <div class="wrap">
+      <h2 id="suite-h">What the full suite adds to this one schedule</h2>
+      <div class="steps">
+        <div>
+          <p>The calculator stops at the payoff month. The suite keeps the accounts, the schedule and the household around it: a 36-month amortisation table per account, the avalanche comparison, a 12-month family budget, monthly cash flow against the plan, sinking funds, net worth and a six-month emergency fund target.</p>
+          <p>Twelve linked tabs in Excel or Google Sheets, in English and German, with a 100-page printable PDF workbook. A one-time purchase, not a subscription.</p>
+        </div>
+        <div>
+          <ul class="list">
+            <li>Debt inventory for up to 25 accounts</li>
+            <li>36-month snowball schedule (this page)</li>
+            <li>Avalanche comparison and interest saved</li>
+            <li>12-month annual family budget</li>
+            <li>Monthly cash flow, planned against actual</li>
+            <li>Sinking funds, net worth, emergency fund</li>
+            <li>Bills calendar and expense log</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" aria-labelledby="offer-h">
+    <div class="wrap offer-grid">
+      <div>
+        <h2 id="offer-h">Debt Snowball &amp; Annual Family Finance Suite</h2>
+        <p>Twelve linked tabs, the 100-page printable PDF, Excel and Google Sheets, English and German, in one ZIP download. A one-time purchase, not a subscription.</p>
+        <p class="small">60-day money-back guarantee: if the suite does not do what this page says, ask for a refund within 60 days of purchase and you get your money back, no questions asked.</p>
+      </div>
+      <div>
+        <p class="price">$29<small>One-time payment</small></p>
+        <a class="buy" href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite" data-buy="29">Get the suite on Gumroad</a>
+        <p class="small" style="margin-top:12px">All three suites, wedding and bookkeeping included, are $79 as the Complete Collection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions about the schedule</h2>
+      <dl>
+        <dt>Which month does the debt clear?</dt>
+        <dd>The month the balance reaches zero after that month's payment, at the payment you entered. Change the extra payment and the month moves with it.</dd>
+        <dt>Why one average rate instead of one rate per account?</dt>
+        <dd>It is the same simplification the suite's 36-month schedule makes, and it keeps the free page and the workbook in agreement. The suite's avalanche comparison covers the per-account ordering.</dd>
+        <dt>What if the extra payment is too small to help?</dt>
+        <dd>If the payment does not cover the month's interest, the balance never falls, and the calculator says the balance is not paid off rather than showing a fake month.</dd>
+        <dt>Do I need to log in or download anything?</dt>
+        <dd>No. The calculator runs in this page and keeps your last values in this browser only.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Cellwork. Spreadsheets and printable workbooks for small businesses and trades.</span>
+    <nav aria-label="More calculators">
+      <a href="/calculators/trade-profit/">Job profit calculator</a>
+      <a href="/calculators/wedding-budget/">Wedding budget calculator</a>
+      <a href="https://benthepythondev.gumroad.com/l/cellwork-all-three-suite">Complete collection, $79</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../calc.js"></script>
+</body>
+</html>

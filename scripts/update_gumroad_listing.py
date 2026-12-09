@@ -60,9 +60,12 @@ MINTDOWNLOADS_URL = (
 VERTEX42_WEDDING_URL = "https://www.vertex42.com/ExcelTemplates/wedding-planner.html"
 VERTEX42_DEBT_URL = "https://www.vertex42.com/Calculators/debt-reduction-calculator.html"
 TILLER_URL = "https://tiller.com/pricing/"
-WEDDING_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/wedding-budget"
-TRADE_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/trade-profit"
-DEBT_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/debt-snowball"
+# The free calculators ship with this site (calculators/) and answer on GitHub Pages. The old
+# cellwork.45-81-7-108.nip.io host was returned 502 on 2026-12-09: its service pointed at a deploy
+# directory that no longer existed, so every "try the free calculator" link was dead.
+WEDDING_CALC = "https://benthepythondev00.github.io/calculators/wedding-budget/"
+TRADE_CALC = "https://benthepythondev00.github.io/calculators/trade-profit/"
+DEBT_CALC = "https://benthepythondev00.github.io/calculators/debt-snowball/"
 
 BUNDLE_URL = "https://benthepythondev.gumroad.com/l/cellwork-all-three-suite"
 WEDDING_URL = "https://benthepythondev.gumroad.com/l/cellwork-wedding-suite"
