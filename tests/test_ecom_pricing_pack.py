@@ -19,6 +19,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,6 +102,25 @@ class Dataset(unittest.TestCase):
     def test_the_generation_is_reproducible(self):
         self.assertEqual(b.rows_to_csv(b.audit_rows(750)), b.rows_to_csv(b.audit_rows(750)))
 
+    def test_the_sample_shows_every_stock_state_the_notion_view_filters(self):
+        counts = {}
+        for row in self.rows:
+            counts[row["stock_status"]] = counts.get(row["stock_status"], 0) + 1
+        self.assertEqual(set(counts), {"in_stock", "low_stock", "out_of_stock"})
+        self.assertTrue(all(count > 0 for count in counts.values()), counts)
+
+    def test_the_sample_fills_every_view_the_pack_ships(self):
+        self.assertTrue(any(row["below_map"] == "yes" for row in self.rows), "Below MAP view is empty")
+        self.assertTrue(any(row["margin_pct"] < 30 for row in self.rows), "Margin squeeze view is empty")
+        self.assertTrue(any(row["gap"] > 0 for row in self.rows), "no SKU above a rival price")
+        self.assertTrue(any(row["stock_status"] in {"low_stock", "out_of_stock"} for row in self.rows), "Watchlist view is empty")
+
+    def test_captured_at_is_a_finished_past_week_not_future_dates(self):
+        stamps = [datetime.strptime(row["captured_at"], "%Y-%m-%dT%H:%M:%SZ") for row in self.rows]
+        self.assertEqual(stamps, sorted(stamps))
+        self.assertLess(stamps[-1] - stamps[0], timedelta(days=7))
+        self.assertLess(stamps[-1], datetime(2026, 12, 9), "a sample row is stamped after the pack was built")
+
     def test_the_committed_preview_is_the_first_rows_of_the_dataset(self):
         self.assertEqual(PREVIEW.read_text(encoding="utf-8"), b.rows_to_csv(b.audit_rows(750)[: CONFIG["previewRows"]]))
         self.assertEqual(len(list(csv.DictReader(io.StringIO(PREVIEW.read_text(encoding="utf-8"))))), CONFIG["previewRows"])
@@ -174,6 +194,13 @@ class Workflow(unittest.TestCase):
         for pattern in (r"shpat_[A-Za-z0-9]+", r"AIza[0-9A-Za-z_-]{20,}", r"Bearer\s+[A-Za-z0-9._-]{20,}", r"\b1[A-Za-z0-9]{20,}\b"):
             self.assertIsNone(re.search(pattern, text), pattern)
 
+    def test_the_code_node_never_passes_a_list_price_off_as_the_unit_cost(self):
+        code = self.nodes["Build audit rows"]["parameters"]["jsCode"]
+        self.assertNotIn("v.compare_at_price", code)
+        self.assertIn("const cost = Number(v.cost || 0)", code)
+        self.assertIn("unit_cost_usd: cost || null", code)
+        self.assertIn("const margin = price > 0 && cost > 0 ?", code)
+
     def test_the_setup_note_explains_the_credential_step(self):
         notes = [n for n in self.wf["nodes"] if n["type"] == "n8n-nodes-base.stickyNote"]
         self.assertEqual(len(notes), 1)
@@ -184,9 +211,11 @@ class Workflow(unittest.TestCase):
 class Calculator(unittest.TestCase):
     def setUp(self):
         self.rows = list(csv.DictReader(io.StringIO(b.calculator_csv(CONFIG))))
-        self.values = {row["parameter"]: float(row["default_value"]) for row in self.rows}
+        self.raw = {row["parameter"]: row["default_value"] for row in self.rows}
+        self.cell_names = {f"B{index + 2}": row["parameter"] for index, row in enumerate(self.rows)}
+        self.memo: dict[str, float] = {}
 
-    def evaluate(self, expression: str) -> float:
+    def compute(self, expression: str, lookup) -> float:
         tree = ast.parse(expression.lstrip("="), mode="eval")
 
         def walk(node):
@@ -207,34 +236,68 @@ class Calculator(unittest.TestCase):
             if isinstance(node, ast.Constant):
                 return float(node.value)
             if isinstance(node, ast.Name):
-                return self.values[node.id]
+                return lookup(node.id)
             raise AssertionError(f"unsupported formula: {node}")
 
         return walk(tree)
 
-    def test_every_formula_recomputes_to_its_default_value(self):
-        formulas = [row for row in self.rows if row["formula_or_notes"].startswith("=")]
-        self.assertGreaterEqual(len(formulas), 6)
-        for row in formulas:
-            self.assertAlmostEqual(self.evaluate(row["formula_or_notes"]), float(row["default_value"]), places=2, msg=row["parameter"])
+    def cell_value(self, cell: str, seen: tuple[str, ...] = ()) -> float:
+        if cell in self.memo:
+            return self.memo[cell]
+        raw = self.raw[self.cell_names[cell]]
+        if not raw.startswith("="):
+            value = float(raw)
+        else:
+            self.assertNotIn(cell, seen, f"circular formula at {cell}")
+            value = self.compute(raw, lambda ref: self.cell_value(ref, seen + (cell,)))
+        self.memo[cell] = value
+        return value
+
+    def values(self) -> dict[str, float]:
+        return {name: self.cell_value(f"B{index + 2}") for index, name in enumerate(self.raw)}
+
+    def test_the_cells_are_live_spreadsheet_formulas_not_pasted_numbers(self):
+        derived = [row for row in self.rows if row["section"] in {"Model", "Summary"}]
+        self.assertEqual(len(derived), 6)
+        for row in derived:
+            value = row["default_value"]
+            self.assertTrue(value.startswith("="), f"{row['parameter']} is a pasted number: {value}")
+            self.assertRegex(value, r"B\d+", f"{row['parameter']} references no input cell")
+        for row in self.rows:
+            if row["section"] == "Inputs":
+                float(row["default_value"])  # an input stays a number the buyer can overwrite
+
+    def test_the_live_formulas_recompute_the_written_model(self):
+        values = self.values()
+        for row in self.rows:
+            note = row["formula_or_notes"]
+            if "=" not in note:
+                continue
+            written = self.compute(note.split("=", 1)[1].strip(), values.__getitem__)
+            live = self.cell_value(f"B{self.rows.index(row) + 2}")
+            self.assertAlmostEqual(live, written, places=4, msg=row["parameter"])
+            self.assertAlmostEqual(live, values[row["parameter"]], places=4, msg=row["parameter"])
 
     def test_the_model_starts_from_the_pack_prices_and_rows(self):
-        self.assertEqual(self.values["skus_in_catalog"], CONFIG["datasetRows"])
-        self.assertEqual(self.values["pack_price_usd"], CONFIG["priceUsd"])
+        values = self.values()
+        self.assertEqual(values["skus_in_catalog"], CONFIG["datasetRows"])
+        self.assertEqual(values["pack_price_usd"], CONFIG["priceUsd"])
 
     def test_the_roi_is_a_saving_not_a_rounding_trick(self):
-        self.assertGreater(self.values["hours_saved_per_month"], 0)
+        values = self.values()
+        self.assertGreater(values["hours_saved_per_month"], 0)
         self.assertAlmostEqual(
-            self.values["hours_saved_per_month"],
-            self.values["manual_hours_per_month"] - self.values["assisted_hours_per_month"],
+            values["hours_saved_per_month"],
+            values["manual_hours_per_month"] - values["assisted_hours_per_month"],
             places=2,
         )
-        self.assertGreater(self.values["monthly_hours_value_usd"], CONFIG["priceUsd"])
+        self.assertGreater(values["monthly_hours_value_usd"], CONFIG["priceUsd"])
         self.assertAlmostEqual(
-            self.values["first_year_savings_usd"],
-            self.values["monthly_hours_value_usd"] * 12 - CONFIG["priceUsd"],
+            values["first_year_savings_usd"],
+            values["monthly_hours_value_usd"] * 12 - CONFIG["priceUsd"],
             places=2,
         )
+        self.assertAlmostEqual(values["payback_months"], CONFIG["priceUsd"] / values["monthly_hours_value_usd"], places=2)
 
 
 class NotionBlueprint(unittest.TestCase):
@@ -351,15 +414,13 @@ class Page(unittest.TestCase):
         rows = list(csv.DictReader(io.StringIO(PREVIEW.read_text(encoding="utf-8"))))
         body = self.html[self.html.index("<tbody>"): self.html.index("</tbody>")]
         cells = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<td[^>]*>(.*?)</td>", body, re.S)]
-        first = rows[0]
-        self.assertEqual(cells[0], first["sku"])
-        self.assertEqual(cells[1], first["competitor"])
-        self.assertEqual(cells[2], first["competitor_price_usd"])
-        self.assertEqual(cells[3], first["our_price_usd"])
-        self.assertEqual(cells[4], first["gap_pct"])
-        self.assertEqual(cells[5], first["margin_pct"])
-        self.assertEqual(cells[6], first["below_map"])
         self.assertEqual(len(cells), 7 * 5)
+        for index, row in enumerate(rows[:5]):
+            shown = cells[index * 7: index * 7 + 7]
+            self.assertEqual(shown, [
+                row["sku"], row["competitor"], row["competitor_price_usd"], row["our_price_usd"],
+                row["gap_pct"], row["margin_pct"], row["below_map"],
+            ], row["sku"])
 
     def test_the_calculator_defaults_are_the_first_sample_row(self):
         row = next(csv.DictReader(io.StringIO(PREVIEW.read_text(encoding="utf-8"))))
@@ -367,6 +428,9 @@ class Page(unittest.TestCase):
             match = re.search(rf'id="{element_id}"[^>]*value="([^"]+)"', self.html)
             self.assertIsNotNone(match, element_id)
             self.assertEqual(match.group(1), row[column])
+
+    def test_the_data_layer_prices_are_the_canonical_price(self):
+        self.assertEqual(re.findall(r"price:(\d+(?:\.\d+)?)", self.html), [str(CONFIG["priceUsd"])] * 2)
 
     def test_attribution_and_tagging_are_wired(self):
         self.assertIn("GTM-PQG7BMFT", self.html)
