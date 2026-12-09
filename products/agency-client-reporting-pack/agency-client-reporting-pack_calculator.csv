@@ -1,0 +1,16 @@
+section,parameter,value_or_formula,notes
+Inputs,clients_on_retainer,6,How many client accounts the agency reports on
+Inputs,reports_per_client_per_month,1,One monthly client report per account
+Inputs,hours_per_report_before,3.5,"Pulling exports, stitching sheets, building the deck"
+Inputs,blended_hourly_rate_usd,65,Loaded cost of the person doing the reporting
+Inputs,minutes_per_report_after,25,"Run the workflow, read the alerts, send the report"
+Model,reports_per_month,=C2*C3,Clients times reports per client
+Model,hours_before_per_month,=C7*C4,Reports times the old hours each
+Model,hours_after_per_month,=C7*C6/60,"Reports times the new minutes each, in hours"
+Model,hours_saved_per_month,=C8-C9,The difference the pack has to beat
+Model,value_saved_per_month_usd,=C10*C5,Hours saved at the blended rate
+Model,value_saved_per_year_usd,=C11*12,Twelve months of the same
+Inputs,pack_price_usd,49,One-time price of this pack
+Summary,payback_months,=C13/C11,Months of saved time to earn the price back
+Summary,payback_days,=C14*30,The same in days
+Summary,value_per_dollar_year_one,=C12/C13,Dollars returned per dollar of the price

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "month": "2026-11",
+  "note": "Edit the client budgets and targets here, then re-import the workflow; the rules are the same list.",
+  "clients": [
+    {
+      "name": "Northwind Dental",
+      "budget": 6200.0,
+      "target_cpl": 55.0
+    },
+    {
+      "name": "Halcyon Fitness",
+      "budget": 5600.0,
+      "target_cpl": 28.0
+    },
+    {
+      "name": "Marlow & Finch",
+      "budget": 6700.0,
+      "target_cpl": 95.0
+    },
+    {
+      "name": "Verde Landscaping",
+      "budget": 4000.0,
+      "target_cpl": 40.0
+    },
+    {
+      "name": "Bluebird Bakery",
+      "budget": 2600.0,
+      "target_cpl": 12.0
+    }
+  ],
+  "rules": [
+    {
+      "id": "cpl_over_target",
+      "severity": "high",
+      "metric": "cpl",
+      "op": "above",
+      "threshold_field": "target_cpl",
+      "margin": 0.15,
+      "label": "Cost per lead over target"
+    },
+    {
+      "id": "budget_over",
+      "severity": "high",
+      "metric": "budget_used_pct",
+      "op": "above",
+      "threshold": 105.0,
+      "label": "Spend over budget"
+    },
+    {
+      "id": "budget_under",
+      "severity": "medium",
+      "metric": "budget_used_pct",
+      "op": "below",
+      "threshold": 60.0,
+      "label": "Budget unspent"
+    },
+    {
+      "id": "ctr_below_floor",
+      "severity": "medium",
+      "metric": "ctr_pct",
+      "op": "below",
+      "threshold_by_channel": {
+        "Google Ads": 2.0,
+        "Meta Ads": 1.5
+      },
+      "label": "Click-through rate below floor"
+    },
+    {
+      "id": "zero_lead_days",
+      "severity": "high",
+      "metric": "leadless_days",
+      "op": "at_least",
+      "threshold": 2,
+      "min_spend_per_day": 100.0,
+      "label": "Days with spend and no leads"
+    },
+    {
+      "id": "cpl_week_spike",
+      "severity": "medium",
+      "metric": "cpl_change_pct",
+      "op": "above",
+      "threshold": 25.0,
+      "label": "Cost per lead jumped this week"
+    }
+  ]
+}

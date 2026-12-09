@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>November 2026 client KPI report</title>
+<meta name="description" content="A one-page client report: spend, leads, cost per lead against target, and the alerts each client account raised in November 2026.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="viewer">
+  <div class="viewer-in">
+    <a class="brand" href="./">
+      <svg class="mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <rect x="0" y="9" width="3" height="7" fill="currentColor"></rect>
+        <rect x="5" y="5" width="3" height="11" fill="currentColor"></rect>
+        <rect x="10" y="0" width="3" height="16" fill="currentColor"></rect>
+      </svg>
+      <span>Client KPI report</span>
+    </a>
+    <span class="viewer-note" data-k="viewer">All clients</span>
+    <button class="btn" id="copy" type="button">Copy summary</button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="titlerow">
+    <div>
+      <h1>November 2026 client report</h1>
+      <p class="sub" data-k="sub"><!--SUB:START--><!--SUB:END--></p>
+    </div>
+    <div class="picker">
+      <label for="client">Client</label>
+      <select id="client">
+        <!--OPTIONS:START--><!--OPTIONS:END-->
+      </select>
+    </div>
+  </div>
+
+  <p class="notice">Sample data. Five invented client accounts and 300 channel-days ship with the pack so you can see the report before your own export lands. Point the workflow at your CSV and these figures follow it.</p>
+
+  <p class="finding" data-k="finding"><!--FINDING:START--><!--FINDING:END--></p>
+
+  <section class="stats" aria-label="Headline figures">
+    <!--STATS:START--><!--STATS:END-->
+  </section>
+
+  <section class="charts">
+    <figure class="card chart">
+      <figcaption>
+        <h2>Cost per lead per day</h2>
+        <span class="cap" data-k="chart-cap"><!--CAP:START--><!--CAP:END--></span>
+      </figcaption>
+      <div class="plot">
+        <div class="yaxis" aria-hidden="true">
+          <span data-axis="top"><!--AXIS_TOP:START--><!--AXIS_TOP:END--></span>
+          <span data-axis="mid"><!--AXIS_MID:START--><!--AXIS_MID:END--></span>
+          <span data-axis="zero">$0</span>
+        </div>
+        <div class="bars" id="bars">
+          <div class="refline" id="refline" aria-hidden="true"><span class="ref-chip" data-k="ref-chip"><!--REF_CHIP:START--><!--REF_CHIP:END--></span></div>
+          <!--BARS:START--><!--BARS:END-->
+        </div>
+      </div>
+      <div class="xaxis" aria-hidden="true">
+        <span>Nov 1</span><span>Nov 8</span><span>Nov 15</span><span>Nov 22</span><span>Nov 30</span>
+      </div>
+      <p class="sr-only" id="bars-alt"></p>
+    </figure>
+
+    <div class="card split">
+      <h2>Channel split</h2>
+      <table class="mini">
+        <thead>
+          <tr><th scope="col">Channel</th><th scope="col" class="num">Spend</th><th scope="col" class="num">Leads</th><th scope="col" class="num">CPL</th><th scope="col" class="num">CTR</th></tr>
+        </thead>
+        <tbody>
+          <!--CHANNELS:START--><!--CHANNELS:END-->
+        </tbody>
+      </table>
+      <p class="hint">Cost per lead is spend divided by leads. CTR is clicks over impressions, and the alert floors are per channel.</p>
+      <h3>What raises an alert</h3>
+      <ul class="rules">
+        <!--RULELIST:START--><!--RULELIST:END-->
+      </ul>
+    </div>
+  </section>
+
+  <section class="card alerts" aria-labelledby="alerts-h">
+    <div class="alerts-head">
+      <h2 id="alerts-h">Alerts</h2>
+      <div class="seg" role="group" aria-label="Filter alerts">
+        <button type="button" id="seg-all" class="seg-btn is-on" aria-pressed="true" data-k="seg-all">All <!--SEGALL:START--><!--SEGALL:END--></button>
+        <button type="button" id="seg-high" class="seg-btn" aria-pressed="false" data-k="seg-high">High <!--SEGHIGH:START--><!--SEGHIGH:END--></button>
+      </div>
+    </div>
+    <ol class="alert-list" id="alert-list">
+      <!--ALERTS:START--><!--ALERTS:END-->
+    </ol>
+    <p class="empty" id="alerts-empty" hidden>No alerts for this view in November.</p>
+  </section>
+
+  <section class="card clients" aria-labelledby="clients-h">
+    <div class="clients-head">
+      <h2 id="clients-h">Clients</h2>
+      <label class="search">
+        <span class="sr-only">Find a client</span>
+        <input type="search" id="search" placeholder="Find a client" autocomplete="off">
+      </label>
+    </div>
+    <ul class="rows" id="client-rows">
+      <li class="row head" aria-hidden="true">
+        <span>Client</span><span class="num">Spend</span><span class="num">Leads</span><span class="num">Cost per lead</span><span class="num">Target</span><span class="num">vs target</span><span class="num">Alerts</span>
+      </li>
+      <!--CLIENTS:START--><!--CLIENTS:END-->
+    </ul>
+    <p class="empty" id="rows-empty" hidden>No client matches that search.</p>
+  </section>
+
+  <section class="card defs" id="defs" hidden aria-labelledby="defs-h">
+    <h2 id="defs-h">How these numbers are worked out</h2>
+    <table class="defs-table">
+      <thead><tr><th scope="col">Measure</th><th scope="col">Formula</th><th scope="col">Note</th></tr></thead>
+      <tbody>
+        <!--DEFINITIONS:START--><!--DEFINITIONS:END-->
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <p>Built from <code>agency-client-reporting-pack_sample_300.csv</code> by the Agency Automated Client KPI &amp; Alerting Pack. Budgets, targets and thresholds live in <code>agency-client-reporting-pack_alerts.json</code>; the workflow reads the same list.</p>
+    <button class="link-btn" id="defs-toggle" type="button" aria-expanded="false" aria-controls="defs">How these numbers are worked out</button>
+  </footer>
+</main>
+
+<!--KPI_JSON:START--><script type="application/json" id="kpi-data">{}</script><!--KPI_JSON:END-->
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+{
+  "name": "Client KPI & alert digest",
+  "active": false,
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Monthly schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        320
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 1 * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "name": "Fetch KPI rows",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        420,
+        320
+      ],
+      "parameters": {
+        "url": "https://benthepythondev00.github.io/products/agency-client-reporting-pack/agency-client-reporting-pack_sample_300.csv",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        },
+        "sendHeaders": false,
+        "method": "GET"
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Parse KPI CSV",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The CSV arrives as one text body; split it into one item per channel-day with typed numbers.\nconst first = $input.all()[0].json;\nconst text = first.data ?? first.body ?? first;\nconst lines = String(text).trim().split(/\\r?\\n/);\nconst header = lines[0].split(\",\").map((h) => h.trim());\nconst numeric = [\"impressions\", \"clicks\", \"cost_usd\", \"conversions\", \"revenue_usd\"];\nreturn lines.slice(1).filter((line) => line.trim()).map((line) => {\n  const cells = line.split(\",\");\n  const row = {};\n  header.forEach((name, i) => { row[name] = numeric.includes(name) ? Number(cells[i]) : String(cells[i]).trim(); });\n  return { json: row };\n});"
+      }
+    },
+    {
+      "id": "n4",
+      "name": "Targets and thresholds",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        120
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The budgets, targets and alert rules the workflow and the report both read.\n// Keep this list equal to agency-client-reporting-pack_alerts.json.\nreturn [{ json: {\"clients\":[{\"budget\":6200.0,\"name\":\"Northwind Dental\",\"target_cpl\":55.0},{\"budget\":5600.0,\"name\":\"Halcyon Fitness\",\"target_cpl\":28.0},{\"budget\":6700.0,\"name\":\"Marlow & Finch\",\"target_cpl\":95.0},{\"budget\":4000.0,\"name\":\"Verde Landscaping\",\"target_cpl\":40.0},{\"budget\":2600.0,\"name\":\"Bluebird Bakery\",\"target_cpl\":12.0}],\"month\":\"2026-11\",\"note\":\"Edit the client budgets and targets here, then re-import the workflow; the rules are the same list.\",\"rules\":[{\"id\":\"cpl_over_target\",\"label\":\"Cost per lead over target\",\"margin\":0.15,\"metric\":\"cpl\",\"op\":\"above\",\"severity\":\"high\",\"threshold_field\":\"target_cpl\"},{\"id\":\"budget_over\",\"label\":\"Spend over budget\",\"metric\":\"budget_used_pct\",\"op\":\"above\",\"severity\":\"high\",\"threshold\":105.0},{\"id\":\"budget_under\",\"label\":\"Budget unspent\",\"metric\":\"budget_used_pct\",\"op\":\"below\",\"severity\":\"medium\",\"threshold\":60.0},{\"id\":\"ctr_below_floor\",\"label\":\"Click-through rate below floor\",\"metric\":\"ctr_pct\",\"op\":\"below\",\"severity\":\"medium\",\"threshold_by_channel\":{\"Google Ads\":2.0,\"Meta Ads\":1.5}},{\"id\":\"zero_lead_days\",\"label\":\"Days with spend and no leads\",\"metric\":\"leadless_days\",\"min_spend_per_day\":100.0,\"op\":\"at_least\",\"severity\":\"high\",\"threshold\":2},{\"id\":\"cpl_week_spike\",\"label\":\"Cost per lead jumped this week\",\"metric\":\"cpl_change_pct\",\"op\":\"above\",\"severity\":\"medium\",\"threshold\":25.0}],\"version\":1} }];"
+      }
+    },
+    {
+      "id": "n5",
+      "name": "Compute KPIs and alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// <core>\n// The same arithmetic the pack's Python build runs. tests/test_agency_client_reporting_pack_workflow.py\n// feeds this block the sample CSV and compares what it returns with the report's finished figures.\nfunction summarise(rows, config) {\n  const round = (v, d) => Math.round(v * 10 ** d) / 10 ** d;\n  const days = [...new Set(rows.map((r) => String(r.date)))].sort();\n  const fmt = (v) => \"$\" + Number(v).toLocaleString(\"en-US\", { minimumFractionDigits: 2, maximumFractionDigits: 2 });\n  const money = (v) => (v === null || v === undefined || Number.isNaN(v) ? \"no data\" : fmt(v));\n  const total = (list, key) => round(list.reduce((sum, r) => sum + Number(r[key] || 0), 0), 2);\n  const metrics = (list, budget) => {\n    const spend = total(list, \"cost_usd\"), leads = Math.round(total(list, \"conversions\"));\n    const clicks = Math.round(total(list, \"clicks\")), impressions = Math.round(total(list, \"impressions\"));\n    const revenue = total(list, \"revenue_usd\");\n    return {\n      spend, leads, clicks, impressions, revenue, budget: round(budget, 2),\n      cpl: leads ? round(spend / leads, 2) : null,\n      roas: spend ? round(revenue / spend, 2) : null,\n      ctr_pct: impressions ? round((100 * clicks) / impressions, 2) : null,\n      budget_used_pct: budget ? round((100 * spend) / budget, 1) : null,\n    };\n  };\n  const windowRows = (list, from, to) => {\n    const keep = new Set(days.slice(from, to));\n    return list.filter((r) => keep.has(String(r.date)));\n  };\n  const leadless = (list, minSpend) => {\n    const months = [\"January\", \"February\", \"March\", \"April\", \"May\", \"June\", \"July\", \"August\",\n      \"September\", \"October\", \"November\", \"December\"];\n    let best = { days: 0, dates: [], spend: 0 };\n    let run = [];\n    for (const day of days) {\n      const cell = list.filter((r) => String(r.date) === day);\n      if (!cell.length) continue;\n      const spend = round(cell.reduce((s, r) => s + Number(r.cost_usd || 0), 0), 2);\n      const leads = cell.reduce((s, r) => s + Number(r.conversions || 0), 0);\n      if (spend >= minSpend && leads === 0) {\n        run.push(day);\n        if (run.length > best.days) best = { days: run.length, dates: [...run], spend: round(spend * run.length, 2) };\n      } else { run = []; }\n    }\n    best.phrase = (() => {\n      if (!best.dates.length) return \"\";\n      const month = months[Number(String(best.dates[0]).slice(5, 7)) - 1];\n      const parts = best.dates.map((d) => String(Number(String(d).slice(8))));\n      return parts.length === 1 ? `${parts[0]} ${month}` : `${parts.slice(0, -1).join(\", \")} and ${parts[parts.length - 1]} ${month}`;\n    })();\n    return best;\n  };\n  const out = [];\n  for (const client of config.clients) {\n    const mine = rows.filter((r) => String(r.client) === client.name);\n    if (!mine.length) continue;\n    const m = metrics(mine, client.budget);\n    const last = metrics(windowRows(mine, days.length - 7, days.length), client.budget);\n    const prev = metrics(windowRows(mine, days.length - 14, days.length - 7), client.budget);\n    const change = last.cpl !== null && prev.cpl ? round((100 * (last.cpl - prev.cpl)) / prev.cpl, 1) : null;\n    const target = client.target_cpl;\n    const alerts = [];\n    for (const rule of config.rules) {\n      if (rule.id === \"cpl_over_target\") {\n        if (m.cpl !== null && m.cpl > target * (1 + rule.margin)) {\n          alerts.push({ rule: rule.id, severity: rule.severity, value: m.cpl, threshold: target, unit: \"usd\",\n            headline: `Cost per lead ${money(m.cpl)} against a ${money(target)} target`,\n            detail: `${money(m.spend)} spend returned ${m.leads} leads; the target allows ${money(target)} each.` });\n        }\n      } else if (rule.id === \"budget_over\") {\n        if (m.budget_used_pct !== null && m.budget_used_pct > rule.threshold) {\n          alerts.push({ rule: rule.id, severity: rule.severity, value: m.budget_used_pct, threshold: rule.threshold, unit: \"pct\",\n            headline: `${money(m.spend)} spent of a ${money(m.budget)} budget`,\n            detail: `${m.budget_used_pct.toFixed(1)}% of the budget with the month closed.` });\n        }\n      } else if (rule.id === \"budget_under\") {\n        if (m.budget_used_pct !== null && m.budget_used_pct < rule.threshold) {\n          alerts.push({ rule: rule.id, severity: rule.severity, value: m.budget_used_pct, threshold: rule.threshold, unit: \"pct\",\n            headline: `${money(m.budget - m.spend)} of budget unspent`,\n            detail: `${m.budget_used_pct.toFixed(1)}% of ${money(m.budget)} delivered (${money(m.spend)}); ask whether the client cut the flight.` });\n        }\n      } else if (rule.id === \"ctr_below_floor\") {\n        for (const [channel, floor] of Object.entries(rule.threshold_by_channel || {})) {\n          const cell = mine.filter((r) => String(r.channel) === channel);\n          if (!cell.length) continue;\n          const ch = metrics(cell, client.budget);\n          if (ch.ctr_pct !== null && ch.ctr_pct < floor) {\n            alerts.push({ rule: rule.id, severity: rule.severity, channel, value: ch.ctr_pct, threshold: floor, unit: \"pct\",\n              headline: `${channel} click-through ${ch.ctr_pct.toFixed(2)}% against a ${Number(floor).toFixed(1)}% floor`,\n              detail: `${ch.clicks.toLocaleString(\"en-US\")} clicks from ${ch.impressions.toLocaleString(\"en-US\")} impressions; rewrite the ad copy before the next flight.` });\n            break;\n          }\n        }\n      } else if (rule.id === \"zero_lead_days\") {\n        const run = leadless(mine, rule.min_spend_per_day);\n        if (run.days >= rule.threshold) {\n          alerts.push({ rule: rule.id, severity: rule.severity, value: run.days, threshold: rule.threshold, unit: \"days\",\n            headline: `${run.days} days with spend and no leads`,\n            detail: `${money(run.spend)} of spend on ${run.phrase} recorded no conversions at all; check the pixel and the form before paying for more clicks.` });\n        }\n      } else if (rule.id === \"cpl_week_spike\") {\n        if (change !== null && change > rule.threshold) {\n          alerts.push({ rule: rule.id, severity: rule.severity, value: change, threshold: rule.threshold, unit: \"pct\",\n            headline: `Cost per lead ${money(last.cpl)} this week against ${money(prev.cpl)} the week before`,\n            detail: \"Last 7 days of the month against the 7 days before them.\" });\n        }\n      }\n    }\n    out.push({ json: { client: client.name, kpis: m, cpl_change_pct: change, alerts } });\n  }\n  return out;\n}\n// </core>\n\nconst config = $('Targets and thresholds').first().json;\nconst rows = $input.all().map((item) => item.json);\nreturn summarise(rows, config);"
+      }
+    },
+    {
+      "id": "n6",
+      "name": "Any alerts?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "has-alerts",
+              "leftValue": "={{ $json.alerts.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n7",
+      "name": "Email the digest",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1360,
+        220
+      ],
+      "disabled": true,
+      "parameters": {
+        "fromEmail": "reports@your-agency.example",
+        "toEmail": "you@your-agency.example",
+        "subject": "=Client KPI digest: {{ $json.client }} has {{ $json.alerts.length }} alert(s)",
+        "emailFormat": "html",
+        "html": "=<h2>{{ $json.client }}</h2><p>Spend {{ $json.kpis.spend }}, leads {{ $json.kpis.leads }}, cost per lead {{ $json.kpis.cpl }}</p><ul>{{ $json.alerts.map(a => '<li><b>' + a.headline + '</b> ' + a.detail + '</li>').join('') }}</ul>",
+        "options": {}
+      }
+    },
+    {
+      "id": "n8",
+      "name": "Append alert log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1600,
+        220
+      ],
+      "disabled": true,
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "alert_log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client": "={{ $json.client }}",
+            "rule": "={{ $json.alerts.map(a => a.rule).join(',') }}",
+            "headline": "={{ $json.alerts.map(a => a.headline).join(' | ') }}",
+            "severity": "={{ $json.alerts.map(a => a.severity).join(',') }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "n9",
+      "name": "Read me first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        20
+      ],
+      "parameters": {
+        "content": "Import, then press Execute workflow: Fetch KPI rows reads this pack's public sample CSV, so the KPIs and alerts compute without a credential.\n\nTo run on your own numbers, point Fetch KPI rows at your export (or swap it for a Google Sheets read) and keep the same column names.\n\nEmail the digest and Append alert log start disabled: set the addresses and the sheet id, add the credentials, then enable them.\n\nThe budgets, targets and rules live in Targets and thresholds and in agency-client-reporting-pack_alerts.json. Keep the two lists equal.",
+        "height": 300,
+        "width": 460
+      }
+    }
+  ],
+  "connections": {
+    "Monthly schedule": {
+      "main": [
+        [
+          {
+            "node": "Targets and thresholds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Targets and thresholds": {
+      "main": [
+        [
+          {
+            "node": "Fetch KPI rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch KPI rows": {
+      "main": [
+        [
+          {
+            "node": "Parse KPI CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse KPI CSV": {
+      "main": [
+        [
+          {
+            "node": "Compute KPIs and alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute KPIs and alerts": {
+      "main": [
+        [
+          {
+            "node": "Any alerts?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any alerts?": {
+      "main": [
+        [
+          {
+            "node": "Email the digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Email the digest": {
+      "main": [
+        [
+          {
+            "node": "Append alert log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "agency-client-reporting-pack"
+  }
+}
