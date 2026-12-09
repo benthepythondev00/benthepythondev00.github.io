@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-page="trade-profit">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Job profit calculator for trades: markup, labour burden and VAT | Cellwork</title>
+<meta name="description" content="Free job profit calculator for trades: materials markup, burdened crew hours, overhead, target margin and VAT, using the same formulas as the Cellwork Trade Bookkeeping Suite for Excel and Google Sheets." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://benthepythondev00.github.io/calculators/trade-profit/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Job profit calculator for trades | Cellwork" />
+<meta property="og:description" content="Turn a supplier quote and crew hours into the net quote, the tax and the profit you keep." />
+<meta property="og:url" content="https://benthepythondev00.github.io/calculators/trade-profit/" />
+<meta property="og:image" content="https://benthepythondev00.github.io/covers/cellwork-trade-bookkeeping-suite.png" />
+<meta name="color-scheme" content="light dark" />
+<link rel="preload" href="../fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../style.css" />
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<script type="module" src="../attrib.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the net quote calculated instead of just adding a margin?","acceptedAnswer":{"@type":"Answer","text":"The cost base is materials after markup plus burdened crew hours, then overhead on both. The net quote divides that cost by one minus your target margin, so a 22% target margin gives 5,038.41 on a 3,929.96 cost base. Adding 22% on top of cost would give 4,794.55 and only 18% real margin."}},{"@type":"Question","name":"Does the calculator add VAT or sales tax?","acceptedAnswer":{"@type":"Answer","text":"Yes, on the net quote, at the rate you enter. Set the rate to 0 if you are not VAT registered and the client total equals the net quote."}},{"@type":"Question","name":"Is this the same math as the Cellwork spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. The calculator runs the formulas from the 03_Estimate_Calc tab of the Trade Bookkeeping Suite: ROUND on every money step, materials markup, labour burden, overhead allocation, target margin, then tax. The sample job in the calculator is the suite's own sample: 1,800.00 in materials, 24 crew hours at 38.00, and a 5,038.41 net quote."}},{"@type":"Question","name":"Do I need an account or a download?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator runs in your browser, needs no login, and keeps your last values only in this browser. The spreadsheet suite is a separate one-time purchase."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Cellwork Small Business & Trade Bookkeeping Suite","description":"Job costing and bookkeeping spreadsheet for Microsoft Excel and Google Sheets with a 100-page printable PDF, 11 linked tabs, in English and German.","url":"https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite","image":"https://benthepythondev00.github.io/covers/cellwork-trade-bookkeeping-suite.png","brand":{"@type":"Brand","name":"Cellwork"},"offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Job profit calculator for trades","url":"https://benthepythondev00.github.io/calculators/trade-profit/","description":"Free trade job profit calculator with materials markup, labour burden, overhead, target margin and VAT.","isPartOf":{"@type":"WebSite","name":"Cellwork","url":"https://benthepythondev00.github.io/"}}</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#main" data-qa-skip>Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="brand" href="/calculators/trade-profit/"><span class="brand-mark" aria-hidden="true"></span>Cellwork</a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="/calculators/trade-profit/" aria-current="page">Job profit</a>
+      <a href="/calculators/debt-snowball/">Debt snowball</a>
+      <a href="/calculators/wedding-budget/">Wedding budget</a>
+    </nav>
+    <a class="mast-buy" href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite" data-buy="29">Bookkeeping suite, $29</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="opening">
+    <div class="wrap opening-grid">
+      <div>
+        <h1>Quote the job. Keep the profit.</h1>
+        <p class="lede">Enter the supplier quote, the crew hours and the margin you actually want to keep. You get the net quote, the VAT and the profit left on the job, worked out the way the Cellwork spreadsheet does it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-zone">
+    <div class="wrap">
+      <section class="sheet" aria-labelledby="calc-h" style="padding-top:26px">
+        <div class="sheet-head">
+          <h2 id="calc-h" style="font-size:1.3rem">Job estimate</h2>
+          <p>The fields start as the suite's sample job. Change any of them.</p>
+        </div>
+        <form data-calc="trade-profit" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="materials">Raw materials</label>
+              <span class="input-shell"><span class="unit">$</span><input id="materials" name="materials" type="number" inputmode="decimal" min="0" step="0.01" value="1800" /></span>
+            </div>
+            <div class="field">
+              <label for="markup">Materials markup</label>
+              <span class="input-shell"><input id="markup" name="markup" type="number" inputmode="decimal" min="0" max="200" step="1" value="25" /><span class="unit" style="padding:0 12px 0 0">%</span></span>
+            </div>
+            <div class="field">
+              <label for="hours">Crew hours</label>
+              <span class="input-shell"><input id="hours" name="hours" type="number" inputmode="decimal" min="0" step="0.25" value="24" /><span class="unit" style="padding:0 12px 0 0">h</span></span>
+            </div>
+            <div class="field">
+              <label for="wage">Base hourly wage</label>
+              <span class="input-shell"><span class="unit">$</span><input id="wage" name="wage" type="number" inputmode="decimal" min="0" step="0.01" value="38" /></span>
+            </div>
+            <div class="field">
+              <label for="burden">Labour burden</label>
+              <span class="input-shell"><input id="burden" name="burden" type="number" inputmode="decimal" min="0" max="100" step="1" value="28" /><span class="unit" style="padding:0 12px 0 0">%</span></span>
+            </div>
+            <div class="field">
+              <label for="overhead">Overhead allocation</label>
+              <span class="input-shell"><input id="overhead" name="overhead" type="number" inputmode="decimal" min="0" max="100" step="1" value="15" /><span class="unit" style="padding:0 12px 0 0">%</span></span>
+            </div>
+            <div class="field">
+              <label for="targetMargin">Target profit margin</label>
+              <span class="input-shell"><input id="targetMargin" name="targetMargin" type="number" inputmode="decimal" min="0" max="95" step="1" value="22" /><span class="unit" style="padding:0 12px 0 0">%</span></span>
+            </div>
+            <div class="field">
+              <label for="tax">VAT / sales tax</label>
+              <span class="input-shell"><input id="tax" name="tax" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="8" /><span class="unit" style="padding:0 12px 0 0">%</span></span>
+            </div>
+          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <table>
+            <caption class="small" style="text-align:left;padding-bottom:6px">Worked out from the eight figures above</caption>
+            <tbody>
+              <tr><th scope="row">Marked-up materials</th><td data-out="markedMaterials">$2,250.00</td></tr>
+              <tr><th scope="row">Burdened crew hours</th><td data-out="burdenedLabour">$1,167.36</td></tr>
+              <tr><th scope="row">Cost base with overhead</th><td data-out="costBase">$3,929.96</td></tr>
+              <tr class="mark"><th scope="row">Net profit on the job</th><td data-out="profit">$1,108.45</td></tr>
+              <tr class="mark"><th scope="row">Margin the job really carries</th><td data-out="marginPct">22.0%</td></tr>
+              <tr class="answer"><th scope="row">Net quote before tax</th><td data-out="netQuote">$5,038.41</td></tr>
+              <tr><th scope="row">VAT / sales tax on the quote</th><td data-out="tax">$403.07</td></tr>
+              <tr class="answer"><th scope="row">Client total</th><td data-out="grossQuote">$5,441.48</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">Money steps round to the cent, the same as Excel <code>ROUND(x,2)</code>. Your last values stay in this browser only. This is the 03_Estimate_Calc tab of the Trade Bookkeeping Suite running in your browser, so the free page and the workbook cannot disagree.</p>
+          <div class="actions">
+            <button type="button" class="link-btn" data-reset>Reset to the sample job</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How the quote is worked out</h2>
+      <div class="steps">
+        <div>
+          <p>Marking materials up and then adding a margin are two different operations, and mixing them is how a job ends up busy and unprofitable. This calculator follows the order the spreadsheet uses: mark the materials, burden the hours, spread the overhead, then divide the cost by one minus the target margin.</p>
+          <p>The sample job: 1,800.00 in materials at a 25% markup, 24 hours at 38.00 an hour with a 28% burden, 15% overhead and a 22% target margin. The net quote lands at 5,038.41 and the profit at 1,108.45, which is 22% of the quote. Adding 22% to the same cost base would quote 4,794.55 and keep only about 18%.</p>
+          <p>Set the tax field to 0 if you are not registered for VAT. The client total then equals the net quote.</p>
+        </div>
+        <div>
+          <table class="formula">
+            <caption>The six steps for the sample job</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td><code>ROUND(1800 x (1 + 25%), 2)</code> marked-up materials</td><td>$2,250.00</td></tr>
+              <tr><td><code>ROUND(24 x 38 x (1 + 28%), 2)</code> burdened labour</td><td>$1,167.36</td></tr>
+              <tr><td><code>ROUND((2250.00 + 1167.36) x (1 + 15%), 2)</code> cost base</td><td>$3,929.96</td></tr>
+              <tr><td><code>ROUND(3929.96 / (1 - 22%), 2)</code> net quote</td><td>$5,038.41</td></tr>
+              <tr><td><code>ROUND(5038.41 x 8%, 2)</code> VAT</td><td>$403.07</td></tr>
+              <tr><td><code>5038.41 + 403.07</code> client total</td><td>$5,441.48</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="suite-h">
+    <div class="wrap">
+      <h2 id="suite-h">What the full suite adds to this one estimate</h2>
+      <div class="steps">
+        <div>
+          <p>A single quote is the easy part. The suite keeps the same numbers alive across the job: the costing table for up to eight jobs with the margin on each, the income and expense ledgers, the monthly P&amp;L, the VAT and income tax reserve, the invoice list with what is still owed, and the crew timesheet that feeds the hours back into job costing.</p>
+          <p>Eleven linked tabs in Excel or Google Sheets, in English and German, with a 100-page printable job-site estimate and invoice logbook PDF. The calculator above is the estimate tab; the rest is what turns one quote into a record of the year.</p>
+        </div>
+        <div>
+          <ul class="list">
+            <li>Job costing and margin tracker for eight jobs</li>
+            <li>Estimate and materials markup calculator (this page)</li>
+            <li>Income and expense ledgers</li>
+            <li>Monthly profit and loss, one row per month</li>
+            <li>Quarterly VAT and 25% income tax reserve</li>
+            <li>Invoices and receivables with what is still owed</li>
+            <li>Crew timesheet, vehicle and tools, import guide</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" aria-labelledby="offer-h">
+    <div class="wrap offer-grid">
+      <div>
+        <h2 id="offer-h">Small Business &amp; Trade Bookkeeping Suite</h2>
+        <p>Eleven linked tabs, the 100-page printable PDF, Excel and Google Sheets, English and German, in one ZIP download. A one-time purchase, not a subscription.</p>
+        <p class="small">60-day money-back guarantee: if the suite does not do what this page says, ask for a refund within 60 days of purchase and you get your money back, no questions asked.</p>
+      </div>
+      <div>
+        <p class="price">$29<small>One-time payment</small></p>
+        <a class="buy" href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite" data-buy="29">Get the suite on Gumroad</a>
+        <p class="small" style="margin-top:12px">All three suites, wedding and debt included, are $79 as the Complete Collection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions about the numbers</h2>
+      <dl>
+        <dt>Why divide by one minus the margin instead of adding it?</dt>
+        <dd>A margin is a share of the quote, not a markup on the cost. Dividing the cost base by 1 minus 22% gives 5,038.41, where the 1,108.45 profit is 22.00% of what the client pays. Adding 22% to the cost gives 4,794.55 and a real margin of about 18%.</dd>
+        <dt>Does it handle VAT and sales tax?</dt>
+        <dd>It adds the tax you enter to the net quote and shows the two separately, so the profit is never mixed with money that belongs to the tax office. Use 0 when you are not registered.</dd>
+        <dt>Is this the same spreadsheet the suite sells?</dt>
+        <dd>The math is: it is the 03_Estimate_Calc tab, formula for formula, rounded to the cent. The suite adds the job costing tracker, the ledgers, the monthly P&amp;L, the tax reserve, invoices and the crew timesheet.</dd>
+        <dt>Do I need to log in or download anything?</dt>
+        <dd>No. The calculator runs in this page and keeps your last values in this browser only. Nothing is sent anywhere.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Cellwork. Spreadsheets and printable workbooks for small businesses and trades.</span>
+    <nav aria-label="More calculators">
+      <a href="/calculators/debt-snowball/">Debt snowball calculator</a>
+      <a href="/calculators/wedding-budget/">Wedding budget calculator</a>
+      <a href="https://benthepythondev.gumroad.com/l/cellwork-all-three-suite">Complete collection, $79</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../calc.js"></script>
+</body>
+</html>

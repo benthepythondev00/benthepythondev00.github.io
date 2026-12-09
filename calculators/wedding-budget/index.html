@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-page="wedding-budget">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wedding budget calculator: line items, contingency and cost per guest | Cellwork</title>
+<meta name="description" content="Free wedding budget calculator: seven category amounts, a contingency reserve, the total against your target and the real cost per guest, using the Cellwork Wedding Budget and Planning Suite totals." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://benthepythondev00.github.io/calculators/wedding-budget/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Wedding budget calculator | Cellwork" />
+<meta property="og:description" content="Line items, a contingency reserve, and what the wedding really costs per guest." />
+<meta property="og:url" content="https://benthepythondev00.github.io/calculators/wedding-budget/" />
+<meta property="og:image" content="https://benthepythondev00.github.io/covers/cellwork-wedding-suite.png" />
+<meta name="color-scheme" content="light dark" />
+<link rel="preload" href="../fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../style.css" />
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<script type="module" src="../attrib.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much contingency should a wedding budget carry?","acceptedAnswer":{"@type":"Answer","text":"The calculator starts at 10% of the line items, the same reserve the Cellwork Wedding Suite's sample budget enters as its contingency line. On the sample 31,650.00 of category estimates that reserve is 3,165.00, which brings the total to 34,815.00 against a 34,500.00 target."}},{"@type":"Question","name":"What is the real cost per guest?","acceptedAnswer":{"@type":"Answer","text":"The total including the contingency reserve divided by the confirmed guest count. On the sample, 34,815.00 across 80 guests is 435.19 a guest, which is the figure venue and catering quotes should be compared against."}},{"@type":"Question","name":"Are these the suite's own sample figures?","acceptedAnswer":{"@type":"Answer","text":"Yes. The seven category amounts are the sample line items in the 02_Budget_Master tab: venue and rentals 7,100.00, catering and bar 11,300.00, photography and video 4,500.00, attire and beauty 3,650.00, florals and decor 2,200.00, music 1,950.00 and stationery 950.00."}},{"@type":"Question","name":"Does the calculator track payments to vendors?","acceptedAnswer":{"@type":"Answer","text":"No, it stops at the budget and the cost per guest. The suite adds a vendor payment calendar, actual against estimated with variance, deposits paid and the balance still due."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Cellwork Wedding Budget & Planning Suite","description":"Wedding planning spreadsheet for Microsoft Excel and Google Sheets with a 100-page printable PDF, 14 linked tabs, in English and German.","url":"https://benthepythondev.gumroad.com/l/cellwork-wedding-suite","image":"https://benthepythondev00.github.io/covers/cellwork-wedding-suite.png","brand":{"@type":"Brand","name":"Cellwork"},"offers":{"@type":"Offer","price":"39.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/cellwork-wedding-suite"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Wedding budget calculator","url":"https://benthepythondev00.github.io/calculators/wedding-budget/","description":"Free wedding budget calculator with category line items, a contingency reserve and the real cost per guest.","isPartOf":{"@type":"WebSite","name":"Cellwork","url":"https://benthepythondev00.github.io/"}}</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#main" data-qa-skip>Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="brand" href="/calculators/wedding-budget/"><span class="brand-mark" aria-hidden="true"></span>Cellwork</a>
+    <nav class="nav" aria-label="Calculators">
+      <a href="/calculators/trade-profit/">Job profit</a>
+      <a href="/calculators/debt-snowball/">Debt snowball</a>
+      <a href="/calculators/wedding-budget/" aria-current="page">Wedding budget</a>
+    </nav>
+    <a class="mast-buy" href="https://benthepythondev.gumroad.com/l/cellwork-wedding-suite" data-buy="39">Wedding suite, $39</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="opening">
+    <div class="wrap opening-grid">
+      <div>
+        <h1>Know the real cost per guest.</h1>
+        <p class="lede">Put the category estimates you already have against your target budget. The calculator adds the contingency reserve and shows what the day costs per confirmed guest, using the totals from the Cellwork Wedding Budget and Planning Suite.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-zone">
+    <div class="wrap">
+      <section class="sheet" aria-labelledby="calc-h" style="padding-top:26px">
+        <div class="sheet-head">
+          <h2 id="calc-h" style="font-size:1.3rem">Wedding budget</h2>
+          <p>The categories start as the suite's sample wedding. Change any of them.</p>
+        </div>
+        <form data-calc="wedding-budget" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label for="target">Target budget</label>
+              <span class="input-shell"><span class="unit">$</span><input id="target" name="target" type="number" min="0" step="100" value="34500" /></span>
+            </div>
+            <div class="field">
+              <label for="guests">Confirmed guests</label>
+              <span class="input-shell"><input id="guests" name="guests" type="number" min="0" step="1" value="80" /><span class="unit" style="padding:0 12px 0 0">people</span></span>
+            </div>
+            <div class="field">
+              <label for="venue">Venue and rentals</label>
+              <span class="input-shell"><span class="unit">$</span><input id="venue" name="venue" type="number" min="0" step="50" value="7100" /></span>
+            </div>
+            <div class="field">
+              <label for="catering">Catering and bar</label>
+              <span class="input-shell"><span class="unit">$</span><input id="catering" name="catering" type="number" min="0" step="50" value="11300" /></span>
+            </div>
+            <div class="field">
+              <label for="photography">Photography and video</label>
+              <span class="input-shell"><span class="unit">$</span><input id="photography" name="photography" type="number" min="0" step="50" value="4500" /></span>
+            </div>
+            <div class="field">
+              <label for="attire">Attire and beauty</label>
+              <span class="input-shell"><span class="unit">$</span><input id="attire" name="attire" type="number" min="0" step="50" value="3650" /></span>
+            </div>
+            <div class="field">
+              <label for="florals">Florals and decor</label>
+              <span class="input-shell"><span class="unit">$</span><input id="florals" name="florals" type="number" min="0" step="50" value="2200" /></span>
+            </div>
+            <div class="field">
+              <label for="music">Music and entertainment</label>
+              <span class="input-shell"><span class="unit">$</span><input id="music" name="music" type="number" min="0" step="50" value="1950" /></span>
+            </div>
+            <div class="field">
+              <label for="stationery">Stationery and favors</label>
+              <span class="input-shell"><span class="unit">$</span><input id="stationery" name="stationery" type="number" min="0" step="50" value="950" /></span>
+            </div>
+            <div class="field">
+              <label for="contingency">Contingency reserve</label>
+              <span class="input-shell"><input id="contingency" name="contingency" type="number" min="0" max="50" step="1" value="10" /><span class="unit" style="padding:0 12px 0 0">% of the seven</span></span>
+            </div>
+          </div>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <table>
+            <caption class="small" style="text-align:left;padding-bottom:6px">Worked out from the amounts above</caption>
+            <tbody>
+              <tr><th scope="row">Seven categories together</th><td data-out="subtotal">$31,650.00</td></tr>
+              <tr><th scope="row">Contingency reserve</th><td data-out="contingencyAmount">$3,165.00</td></tr>
+              <tr class="answer"><th scope="row">Budget including the reserve</th><td data-out="total">$34,815.00</td></tr>
+              <tr class="mark"><th scope="row">Against your target</th><td data-out="remaining">$315.00 over</td></tr>
+              <tr class="answer"><th scope="row">Cost per guest</th><td data-out="perGuest">$435.19</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">The reserve is a percentage of the seven categories, held back for the quotes that come in high. Your last values stay in this browser only. This is the 02_Budget_Master category totals with the contingency line, plus the dashboard's remaining budget and cost per guest.</p>
+          <div class="actions">
+            <button type="button" class="link-btn" data-reset>Reset to the sample wedding</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">What the total is built from</h2>
+      <div class="steps">
+        <div>
+          <p>The sample wedding is 31,650.00 across the seven categories: 7,100.00 venue and rentals, 11,300.00 catering and bar, 4,500.00 photography and video, 3,650.00 attire and beauty, 2,200.00 florals and decor, 1,950.00 music and 950.00 stationery. A 10% contingency adds 3,165.00, so the budget including the reserve is 34,815.00.</p>
+          <p>Against a 34,500.00 target that is 315.00 over, and across 80 guests it is 435.19 a guest. The per-guest figure is the one to hold venue and catering quotes against, because those are the two lines that move with the count.</p>
+          <p>Set the contingency to 0 to see the bare total, or raise it to the reserve you actually want to hold back.</p>
+        </div>
+        <div>
+          <table class="formula">
+            <caption>The five steps for the sample wedding</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><td><code>SUM(7 categories)</code> line items</td><td>$31,650.00</td></tr>
+              <tr><td><code>ROUND(31,650 x 10%, 2)</code> contingency reserve</td><td>$3,165.00</td></tr>
+              <tr><td><code>31,650 + 3,165</code> budget including the reserve</td><td>$34,815.00</td></tr>
+              <tr><td><code>34,500 - 34,815</code> against the target</td><td>$315.00 over</td></tr>
+              <tr><td><code>ROUND(34,815 / 80, 2)</code> cost per guest</td><td>$435.19</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="suite-h">
+    <div class="wrap">
+      <h2 id="suite-h">What the full suite adds to this one total</h2>
+      <div class="steps">
+        <div>
+          <p>A budget is the start of the work: the suite carries the same categories into the actual spend, the variance on every line, the deposits paid and the balance still owed, a guest list with RSVPs and meal choices, a seating chart, a vendor scorecard and a 12-month timeline that lands the day itself on a run sheet.</p>
+          <p>Fourteen linked tabs in Excel or Google Sheets, in English and German, with a 100-page printable PDF workbook. A one-time purchase, not a subscription.</p>
+        </div>
+        <div>
+          <ul class="list">
+            <li>Master budget with estimated, actual and variance</li>
+            <li>Guest list, RSVPs and seating chart</li>
+            <li>Vendor bids and a venue scorecard</li>
+            <li>Payment schedule with what is still due</li>
+            <li>12-month timeline and day-of run sheet</li>
+            <li>Photo shot list, gift registry, emergency kit</li>
+            <li>Dashboard with cost per guest and budget used</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" aria-labelledby="offer-h">
+    <div class="wrap offer-grid">
+      <div>
+        <h2 id="offer-h">Wedding Budget &amp; Planning Suite</h2>
+        <p>Fourteen linked tabs, the 100-page printable PDF, Excel and Google Sheets, English and German, in one ZIP download. A one-time purchase, not a subscription.</p>
+        <p class="small">60-day money-back guarantee: if the suite does not do what this page says, ask for a refund within 60 days of purchase and you get your money back, no questions asked.</p>
+      </div>
+      <div>
+        <p class="price">$39<small>One-time payment</small></p>
+        <a class="buy" href="https://benthepythondev.gumroad.com/l/cellwork-wedding-suite" data-buy="39">Get the suite on Gumroad</a>
+        <p class="small" style="margin-top:12px">All three suites, bookkeeping and debt included, are $79 as the Complete Collection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions about the budget</h2>
+      <dl>
+        <dt>How much contingency should the budget hold?</dt>
+        <dd>Enough to absorb a quote that comes in high without touching another line. The sample holds 10% of the seven categories; set the field to whatever you want to ring-fence.</dd>
+        <dt>Why show cost per guest?</dt>
+        <dd>Because the venue and catering lines scale with the guest count, and a per-guest figure makes a quote comparable before you sign it. Change the count and the figure moves.</dd>
+        <dt>Are the sample amounts real?</dt>
+        <dd>They are the suite's own sample wedding line items, so the figures on this page match what the spreadsheet shows when you open it.</dd>
+        <dt>Do I need to log in or download anything?</dt>
+        <dd>No. The calculator runs in this page and keeps your last values in this browser only.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Cellwork. Spreadsheets and printable workbooks for small businesses and trades.</span>
+    <nav aria-label="More calculators">
+      <a href="/calculators/trade-profit/">Job profit calculator</a>
+      <a href="/calculators/debt-snowball/">Debt snowball calculator</a>
+      <a href="https://benthepythondev.gumroad.com/l/cellwork-all-three-suite">Complete collection, $79</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../calc.js"></script>
+</body>
+</html>

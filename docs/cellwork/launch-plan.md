@@ -3,9 +3,9 @@
 Date: 2026-12-08
 
 ## Day 1
-- The four listing descriptions go live with the 60-day guarantee, the real $97 vs $79 bundle anchor, the sourced competitor comparison and working http calculator links (engine job, this one). No price moves in this change.
+- The four listing descriptions go live with the 60-day guarantee, the real $97 vs $79 bundle anchor, the sourced competitor comparison and working calculator links (engine job). No price moves in this change.
 - Engine: read all four pages back with `python3 scripts/update_gumroad_listing.py --check` and open each listing to confirm the rendered copy and the price Gumroad shows.
-- The three free calculators keep answering on http (wedding-budget, trade-profit, debt-snowball); verify each returns 200 after the write.
+- The three free calculators answer on this site: /calculators/wedding-budget/, /calculators/trade-profit/ and /calculators/debt-snowball/. Each is covered by e2e/cellwork.spec.ts and tests/test_cellwork_calculators.py, and each listing link must answer 200 after the write.
 
 ## Day 2-3
 - Engine: re-read Gumroad Discover for "debt snowball spreadsheet" and "excel template bundle"; if a listing appears after the copy change, record its rank in `docs/cellwork/listing-research.md`.

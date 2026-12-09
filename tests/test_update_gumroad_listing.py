@@ -91,12 +91,19 @@ class Descriptions(unittest.TestCase):
     def test_no_product_name_claims_a_second_currency(self):
         self.assertNotIn("French", u.BUNDLE_DESCRIPTION)
 
-    def test_free_calculators_use_the_only_scheme_that_answers(self):
+    def test_free_calculators_point_at_pages_this_repo_ships(self):
+        # The old cellwork.45-81-7-108.nip.io host answered 502 on 2026-12-09, so the four listings
+        # pointed buyers at a dead page. Every calculator URL must be a page in this repo.
+        root = os.path.join(os.path.dirname(__file__), "..")
         for text in u.DESCRIPTIONS.values():
-            self.assertNotIn("https://cellwork.45-81-7-108.nip.io", text)
-        self.assertIn(u.WEDDING_CALC, u.WEDDING_DESCRIPTION)
-        self.assertIn(u.TRADE_CALC, u.BOOKKEEPING_DESCRIPTION)
-        self.assertIn(u.DEBT_CALC, u.DEBT_DESCRIPTION)
+            self.assertNotIn("45-81-7-108.nip.io", text)
+        pairs = [(u.WEDDING_CALC, u.WEDDING_DESCRIPTION), (u.TRADE_CALC, u.BOOKKEEPING_DESCRIPTION),
+                 (u.DEBT_CALC, u.DEBT_DESCRIPTION)]
+        for url, description in pairs:
+            self.assertIn(url, description)
+            self.assertTrue(url.startswith("https://benthepythondev00.github.io/calculators/"), url)
+            path = os.path.join(root, url.replace("https://benthepythondev00.github.io/", ""), "index.html")
+            self.assertTrue(os.path.isfile(path), path)
 
 
 class VerifyProblemBranches(unittest.TestCase):
