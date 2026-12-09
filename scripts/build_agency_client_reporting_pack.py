@@ -148,6 +148,7 @@ def leadless_run(rows: list[dict[str, object]], min_spend: float) -> dict[str, o
     """
     best: dict[str, object] = {"days": 0, "dates": [], "spend": 0.0}
     run: list[str] = []
+    run_spend = 0.0
     for day in days():
         cell = [r for r in rows if r["date"] == day]
         if not cell:
@@ -156,10 +157,12 @@ def leadless_run(rows: list[dict[str, object]], min_spend: float) -> dict[str, o
         leads = sum(float(r["conversions"]) for r in cell)
         if spend >= min_spend and leads == 0:
             run.append(day)
+            run_spend = round(run_spend + spend, 2)
             if len(run) > int(best["days"]):
-                best = {"days": len(run), "dates": list(run), "spend": spend * len(run)}
+                best = {"days": len(run), "dates": list(run), "spend": run_spend}
         else:
             run = []
+            run_spend = 0.0
     return best
 
 
@@ -316,13 +319,13 @@ def build_payload(rows: list[dict[str, object]], config: dict[str, object]) -> d
             daily.append({"date": day, "leads": leads, "spend": spend,
                           "cpl": round(spend / leads, 2) if leads else None,
                           "current": index >= DAYS - 7})
-        peak = max([float(d["cpl"]) for d in daily if d["cpl"] is not None] or [0.0])
+        target_ref = target if target else _blended_target(rows)
+        ref_label = ("target " + money(target_ref)) if target else ("blended target " + money(target_ref))
+        peak = max([float(d["cpl"]) for d in daily if d["cpl"] is not None] + [float(target_ref)] or [0.0])
         axis_top = int(max(10.0, (peak // 10 + 1) * 10))
         for day in daily:
             day["cpl_label"] = money(day["cpl"])
             day["height_pct"] = round(100.0 * float(day["cpl"]) / axis_top, 1) if day["cpl"] is not None else 0.0
-        target_ref = target if target else _blended_target(rows)
-        ref_label = ("target " + money(target_ref)) if target else ("blended target " + money(target_ref))
         channels = []
         for channel in ("Google Ads", "Meta Ads"):
             ch = metrics([r for r in sub if r["channel"] == channel], entry["budget"])
@@ -488,6 +491,7 @@ function summarise(rows, config) {
       "September", "October", "November", "December"];
     let best = { days: 0, dates: [], spend: 0 };
     let run = [];
+    let runSpend = 0;
     for (const day of days) {
       const cell = list.filter((r) => String(r.date) === day);
       if (!cell.length) continue;
@@ -495,8 +499,9 @@ function summarise(rows, config) {
       const leads = cell.reduce((s, r) => s + Number(r.conversions || 0), 0);
       if (spend >= minSpend && leads === 0) {
         run.push(day);
-        if (run.length > best.days) best = { days: run.length, dates: [...run], spend: round(spend * run.length, 2) };
-      } else { run = []; }
+        runSpend = round(runSpend + spend, 2);
+        if (run.length > best.days) best = { days: run.length, dates: [...run], spend: runSpend };
+      } else { run = []; runSpend = 0; }
     }
     best.phrase = (() => {
       if (!best.dates.length) return "";

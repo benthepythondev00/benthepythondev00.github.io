@@ -140,3 +140,45 @@ test('every flow left the console clean', async ({ page }) => {
   await expect(page.locator('[data-k="finding"]')).toContainText('Verde Landscaping')
   expect(errors).toEqual([])
 })
+
+test('@live zero-lead alert spend equals the exact sum of the leadless days in the CSV', async ({ page }) => {
+  const rows = await csv(page)
+  const gap = rows.filter((r) => r.client === 'Northwind Dental' && (r.date === '2026-11-18' || r.date === '2026-11-19'))
+  const expectedSpend = money(sum(gap, 'cost'))
+  await page.selectOption('#client', 'Northwind Dental')
+  const detail = await page.locator('.alert:visible .alert-detail').first().textContent()
+  expect(detail).toContain(expectedSpend)
+  expect(await page.locator('[data-k="finding"]').textContent()).toContain(expectedSpend)
+})
+
+test('chart target line stays inside the plot and the chart card aligns flush across every client view', async ({ page }) => {
+  const views = ['all', 'Northwind Dental', 'Halcyon Fitness', 'Marlow & Finch', 'Verde Landscaping', 'Bluebird Bakery']
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: width > 500 ? 900 : 844 })
+    for (const view of views) {
+      await page.selectOption('#client', view)
+      const bars = await page.locator('#bars').boundingBox()
+      const refline = await page.locator('#refline').boundingBox()
+      const chip = await page.locator('.ref-chip').boundingBox()
+      const chartCard = await page.locator('figure.chart').boundingBox()
+      const stats = await page.locator('.stats').boundingBox()
+      const alerts = await page.locator('.alerts').boundingBox()
+      expect(bars && refline && chip && chartCard && stats && alerts, `${view} @ ${width}px boxes`).toBeTruthy()
+      expect(refline!.y, `${view} @ ${width}px refline top`).toBeGreaterThanOrEqual(bars!.y - 1)
+      expect(refline!.y + refline!.height, `${view} @ ${width}px refline bottom`).toBeLessThanOrEqual(bars!.y + bars!.height + 1)
+      expect(chip!.y, `${view} @ ${width}px ref-chip top`).toBeGreaterThanOrEqual(bars!.y - 1)
+      expect(chip!.y + chip!.height, `${view} @ ${width}px ref-chip bottom`).toBeLessThanOrEqual(bars!.y + bars!.height + 1)
+      expect(Math.abs(chartCard!.x - stats!.x), `${view} @ ${width}px chart left flush with stats`).toBeLessThanOrEqual(1)
+      expect(Math.abs(chartCard!.x - alerts!.x), `${view} @ ${width}px chart left flush with alerts`).toBeLessThanOrEqual(1)
+      if (width <= 900) {
+        expect(Math.abs((chartCard!.x + chartCard!.width) - (alerts!.x + alerts!.width)), `${view} @ ${width}px chart right flush on mobile`).toBeLessThanOrEqual(1)
+      }
+      if (view === 'Northwind Dental' || view === 'Bluebird Bakery' || view === 'Marlow & Finch') {
+        const slug = view.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        await page.screenshot({ path: path.join(shots, `view-${slug}-${width}.png`), fullPage: true })
+      }
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  expect(errors).toEqual([])
+})

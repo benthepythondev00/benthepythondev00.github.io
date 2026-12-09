@@ -40,7 +40,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
 h1 { font-size: 24px; line-height: 1.2; }
 h2 { font-size: 16px; line-height: 1.3; }
 h3 { font-size: 14px; margin-top: 24px; }
-p { margin: 0; }
+p, figure { margin: 0; }
 .num { text-align: right; }
 .mono-num { font-variant-numeric: tabular-nums; }
 
@@ -134,7 +134,7 @@ p { margin: 0; }
 .cap { color: var(--muted); font-size: 12px; }
 .plot { display: flex; gap: 8px; margin-top: 14px; flex: 1 1 auto; min-height: 172px; }
 .yaxis {
-  width: 26px; flex: none;
+  width: 32px; flex: none;
   display: flex; flex-direction: column; justify-content: space-between;
   color: var(--muted); font-size: 11px; text-align: right;
   padding-bottom: 1px;
@@ -165,7 +165,7 @@ p { margin: 0; }
 }
 .xaxis {
   display: flex; justify-content: space-between;
-  margin: 6px 0 0 34px; color: var(--muted); font-size: 11px;
+  margin: 6px 0 0 40px; color: var(--muted); font-size: 11px;
 }
 
 .split h2 { margin-bottom: 12px; }

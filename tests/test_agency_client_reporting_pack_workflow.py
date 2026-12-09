@@ -107,6 +107,35 @@ class WorkflowMatchesReport(unittest.TestCase):
         self.assertIn("budget_over", fired)
         self.assertIn("cpl_over_target", fired)
 
+    def test_zero_lead_days_in_workflow_sums_unequal_daily_spends(self):
+        """The JS leadless() loop must accumulate daily spend and reset between runs."""
+        gap = [r for r in self.items if r["client"] == "Northwind Dental" and r["date"] in (f"{B.MONTH}-18", f"{B.MONTH}-19")]
+        expected = round(sum(float(r["cost_usd"]) for r in gap), 2)
+        nw = next(item for item in self.computed if item["client"] == "Northwind Dental")
+        nw_alert = next(a for a in nw["alerts"] if a["rule"] == "zero_lead_days")
+        self.assertIn(f"${expected:,.2f}", nw_alert["detail"])
+
+        changed = json.loads(json.dumps(self.items))
+        overrides = {
+            f"{B.MONTH}-02": (150.00, 0),
+            f"{B.MONTH}-05": (111.11, 0),
+            f"{B.MONTH}-06": (222.22, 0),
+            f"{B.MONTH}-07": (333.33, 0),
+        }
+        for row in changed:
+            if row["client"] != "Bluebird Bakery":
+                continue
+            if row["date"] in overrides:
+                spend, leads = overrides[row["date"]]
+                row["cost_usd"] = spend if row["channel"] == "Google Ads" else 0.0
+                row["conversions"] = leads
+                row["revenue_usd"] = 0.0
+        bb = next(item["json"] for item in run_node("Compute KPIs and alerts", changed, self.config)
+                  if item["json"]["client"] == "Bluebird Bakery")
+        bb_alert = next(a for a in bb["alerts"] if a["rule"] == "zero_lead_days")
+        self.assertEqual(bb_alert["headline"], "3 days with spend and no leads")
+        self.assertIn("$666.66 of spend on 5, 6 and 7 November", bb_alert["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()

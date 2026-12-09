@@ -173,6 +173,8 @@ class ReportFigures(unittest.TestCase):
         for name, view in self.page["views"].items():
             self.assertIn("dashed line:", view["chart_caption"], name)
             self.assertIn("target", view["ref_label"], name)
+            self.assertGreater(view["ref_pct"], 0.0, f"{name} target line below plot")
+            self.assertLessEqual(view["ref_pct"], 100.0, f"{name} target line overflows the plot")
             for day in view["daily"]:
                 self.assertLessEqual(day["height_pct"], 100.0, f"{name} {day['date']} overflows the plot")
             self.assertLessEqual(view["axis_top"], 1000)
@@ -240,6 +242,25 @@ class Alerts(unittest.TestCase):
     def test_the_page_shows_one_alert_row_per_alert(self):
         html = INDEX.read_text(encoding="utf-8")
         self.assertEqual(html.count('<li class="alert"'), len(self.alerts))
+
+    def test_zero_lead_days_sums_unequal_daily_spends(self):
+        """A multi-day zero-lead run must sum every day's spend, not multiply the last day's spend."""
+        gap = [r for r in self.rows if r["client"] == "Northwind Dental" and r["date"] in (f"{MONTH}-18", f"{MONTH}-19")]
+        expected = round(sum(float(r["cost_usd"]) for r in gap), 2)
+        alert = next(a for a in self.alerts if a["client"] == "Northwind Dental" and a["rule"] == "zero_lead_days")
+        self.assertIn(f"${expected:,.2f}", alert["detail"])
+
+        synthetic = [
+            {"date": f"{MONTH}-02", "cost_usd": 150.00, "conversions": 0},
+            {"date": f"{MONTH}-03", "cost_usd": 180.00, "conversions": 2},
+            {"date": f"{MONTH}-05", "cost_usd": 120.50, "conversions": 0},
+            {"date": f"{MONTH}-06", "cost_usd": 345.25, "conversions": 0},
+            {"date": f"{MONTH}-07", "cost_usd": 110.00, "conversions": 0},
+        ]
+        got = B.leadless_run(synthetic, 100.0)
+        self.assertEqual(got["days"], 3)
+        self.assertEqual(got["dates"], [f"{MONTH}-05", f"{MONTH}-06", f"{MONTH}-07"])
+        self.assertEqual(got["spend"], 575.75)
 
 
 class Workflow(unittest.TestCase):
