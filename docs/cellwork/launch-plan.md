@@ -5,7 +5,7 @@ Date: 2026-12-08
 ## Day 1
 - The four listing descriptions go live with the 60-day guarantee, the real $97 vs $79 bundle anchor, the sourced competitor comparison and working http calculator links (engine job, this one). No price moves in this change.
 - Engine: read all four pages back with `python3 scripts/update_gumroad_listing.py --check` and open each listing to confirm the rendered copy and the price Gumroad shows.
-- The three free calculators keep answering on http (wedding-budget, trade-profit, debt-snowball); verify each returns 200 after the write.
+- The three free calculators are pages in this repo now (https://benthepythondev00.github.io/cellwork/calculators/wedding-budget/, /trade-profit/, /debt-snowball/), linked from all four listings. The previous http://cellwork.45-81-7-108.nip.io links answered 502 for every visitor from 2026-12-09, so they were replaced; verify each page returns 200 after deploy.
 
 ## Day 2-3
 - Engine: re-read Gumroad Discover for "debt snowball spreadsheet" and "excel template bundle"; if a listing appears after the copy change, record its rank in `docs/cellwork/listing-research.md`.

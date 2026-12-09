@@ -99,6 +99,57 @@ class Descriptions(unittest.TestCase):
         self.assertIn(u.DEBT_CALC, u.DEBT_DESCRIPTION)
 
 
+class Links(unittest.TestCase):
+    """A link in the copy is a promise: it answered 502 for months while every listing still offered it."""
+
+    def test_every_description_link_is_extracted(self):
+        found = u.links(u.BUNDLE_DESCRIPTION)
+        for url in (u.VERTEX42_WEDDING_URL, u.VERTEX42_DEBT_URL, u.TILLER_URL, u.MONSTERONE_URL,
+                    u.MINTDOWNLOADS_URL, u.WEDDING_CALC, u.BUNDLE_URL):
+            self.assertIn(url, found)
+
+    def test_trailing_punctuation_is_not_part_of_the_link(self):
+        self.assertEqual(u.links("See https://example.com/page."), ["https://example.com/page"])
+
+    def test_the_calculators_are_pages_this_repo_ships(self):
+        for key, url in (("wedding", u.WEDDING_CALC), ("trade", u.TRADE_CALC), ("debt", u.DEBT_CALC)):
+            page = u.site_file(url)
+            self.assertIsNotNone(page, key)
+            self.assertTrue(page.is_file(), f"{url} has no {page.name} in this repo")
+
+    def test_no_description_links_a_plain_http_page(self):
+        for key, text in u.DESCRIPTIONS.items():
+            self.assertEqual([x for x in u.links(text) if x.startswith("http://")], [], key)
+
+    def test_a_live_502_is_a_dead_link(self):
+        status = lambda url: 502  # noqa: E731
+        found = u.link_problems({"bundle": u.BUNDLE_DESCRIPTION}, status)
+        self.assertTrue(any("dead link" in p for p in found["bundle"]))
+
+    def test_a_404_is_a_dead_link(self):
+        self.assertTrue(u.dead_link(404))
+        self.assertTrue(u.dead_link(410))
+        self.assertTrue(u.dead_link(0))
+
+    def test_a_bot_wall_is_not_a_dead_page(self):
+        self.assertFalse(u.dead_link(403))
+        self.assertFalse(u.dead_link(429))
+        self.assertFalse(u.dead_link(200))
+
+    def test_the_descriptions_pass_when_every_link_answers(self):
+        self.assertEqual(u.link_problems(u.DESCRIPTIONS, lambda url: 200), {})
+
+    def test_a_site_link_to_a_missing_page_fails_its_own_check(self):
+        text = u.BUNDLE_DESCRIPTION.replace(u.WEDDING_CALC, f"{u.SITE}/cellwork/calculators/gone/")
+        problems = u.verify(text, "bundle", u.BUNDLE_CENTS)
+        self.assertTrue(any("does not ship" in p for p in problems))
+
+    def test_an_http_link_fails_its_own_check(self):
+        text = u.BUNDLE_DESCRIPTION.replace(u.WEDDING_CALC, u.WEDDING_CALC.replace("https://", "http://"))
+        problems = u.verify(text, "bundle", u.BUNDLE_CENTS)
+        self.assertTrue(any("insecure link" in p for p in problems))
+
+
 class VerifyProblemBranches(unittest.TestCase):
     def test_flags_the_old_false_language_claim(self):
         problems = u.verify(u.BUNDLE_DESCRIPTION + "\nAll 4 language editions (English, German, French, Spanish) included",

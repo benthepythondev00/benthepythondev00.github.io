@@ -60,9 +60,14 @@ MINTDOWNLOADS_URL = (
 VERTEX42_WEDDING_URL = "https://www.vertex42.com/ExcelTemplates/wedding-planner.html"
 VERTEX42_DEBT_URL = "https://www.vertex42.com/Calculators/debt-reduction-calculator.html"
 TILLER_URL = "https://tiller.com/pricing/"
-WEDDING_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/wedding-budget"
-TRADE_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/trade-profit"
-DEBT_CALC = "http://cellwork.45-81-7-108.nip.io/calculators/debt-snowball"
+# The calculators are pages in this repo (cellwork/calculators/), not a job's temporary server: the
+# old http://cellwork.45-81-7-108.nip.io links answered 200 for one day and then 502, and every
+# listing still promised them.
+SITE = "https://benthepythondev00.github.io"
+REPO = Path(__file__).resolve().parent.parent
+WEDDING_CALC = f"{SITE}/cellwork/calculators/wedding-budget/"
+TRADE_CALC = f"{SITE}/cellwork/calculators/trade-profit/"
+DEBT_CALC = f"{SITE}/cellwork/calculators/debt-snowball/"
 
 BUNDLE_URL = "https://benthepythondev.gumroad.com/l/cellwork-all-three-suite"
 WEDDING_URL = "https://benthepythondev.gumroad.com/l/cellwork-wedding-suite"
@@ -300,6 +305,62 @@ def normalize(description: str) -> str:
     return html.unescape(description or "").strip()
 
 
+URL_RE = re.compile(r"https?://[^\s<>()\[\]]+")
+
+
+def links(description: str) -> list[str]:
+    """Every link the copy promises, without trailing punctuation."""
+    return [u.rstrip(".,;:") for u in URL_RE.findall(normalize(description))]
+
+
+def site_file(url: str) -> Path | None:
+    """The file in this repo a benthepythondev00.github.io URL must resolve to, or None for another host."""
+    parts = urllib.parse.urlsplit(url)
+    if f"{parts.scheme}://{parts.netloc}" != SITE:
+        return None
+    rel = urllib.parse.unquote(parts.path).strip("/")
+    target = REPO / rel if rel else REPO / "index.html"
+    return target / "index.html" if parts.path.endswith("/") else target
+
+
+def http_status(url: str) -> int:
+    """The page's status, 0 when nothing answered. A bot wall (403/429) is not a dead page."""
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return 0
+
+
+def dead_link(status: int) -> bool:
+    return status == 0 or status in (404, 410) or status >= 500
+
+
+def link_problems(descriptions: dict[str, str], status=http_status) -> dict[str, list[str]]:
+    """A link in the copy is a promise. Every one must answer, and a page of ours must exist in this repo."""
+    problems: dict[str, list[str]] = {}
+    checked: dict[str, int] = {}
+    for key, text in descriptions.items():
+        for url in links(text):
+            if url not in checked:
+                page = site_file(url)
+                checked[url] = (200 if page.is_file() else 404) if page is not None else status(url)
+            if dead_link(checked[url]):
+                problems.setdefault(key, []).append(
+                    f"dead link: {url} answered {checked[url] or 'nothing'}")
+    return problems
+
+
 def verify(description: str, key: str, price_cents: int) -> list[str]:
     """Problems with a live or would-be description: missing facts, banned claims, weak opening,
     and a stated price that no longer matches the listing."""
@@ -314,6 +375,12 @@ def verify(description: str, key: str, price_cents: int) -> list[str]:
         problems.append(f"first sentence must define the product and start with {OPENING[key]!r}")
     if price_label(price_cents) not in d:
         problems.append(f"missing the live price {price_label(price_cents)}")
+    for url in links(d):
+        if url.startswith("http://"):
+            problems.append(f"insecure link (http): {url}")
+        page = site_file(url)
+        if page is not None and not page.is_file():
+            problems.append(f"link to a page this repo does not ship: {url}")
     return problems
 
 
@@ -386,6 +453,8 @@ def main(argv: list[str] | None = None) -> int:
             found = verify(product.get("description") or "", key, product.get("price") or 0)
             found += price_problems(product, key)
             problems[key] = found
+        for key, found in link_problems({k: p.get("description") or "" for k, p in live.items()}).items():
+            problems[key].extend(found)
         print(json.dumps({"ok": not any(problems.values()), "problems": problems,
                           "prices": {k: money(p.get("price") or 0) for k, p in live.items()}}, indent=2))
         return 0 if not any(problems.values()) else 1

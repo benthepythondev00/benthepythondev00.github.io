@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt snowball calculator | Cellwork</title>
+<meta name="description" content="Free debt snowball calculator: list your balances, minimums and extra per month, and see the payoff order, the months to debt free and the interest left.">
+<link rel="canonical" href="https://benthepythondev00.github.io/cellwork/calculators/debt-snowball/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Debt snowball calculator">
+<meta property="og:description" content="List your balances and minimums, add what you can spare, and see the payoff order and the date you are debt free.">
+<meta property="og:url" content="https://benthepythondev00.github.io/cellwork/calculators/debt-snowball/">
+<meta property="og:image" content="https://benthepythondev00.github.io/covers/cellwork-all-three-suite.png">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<link rel="stylesheet" href="/cellwork/calculators/calc.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Debt snowball calculator","url":"https://benthepythondev00.github.io/cellwork/calculators/debt-snowball/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"A free debt snowball calculator that pays the smallest balance first, rolls each cleared minimum into the next debt and shows the months to debt free.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}
+</script>
+</head>
+<body class="suite-debt">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="wrap">
+  <span class="wordmark">Cellwork<span>.</span></span>
+  <a class="collection" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite?utm_source=cellwork_calculators&amp;utm_medium=header&amp;utm_campaign=debt-snowball" target="_blank" rel="noopener">The debt suite on Gumroad</a>
+</header>
+<main class="wrap">
+  <h1>When the smallest balance clears, and what the interest costs</h1>
+  <p class="lede">The snowball pays the smallest balance first and rolls each cleared minimum into the next debt. List what you owe, what you already pay every month, and anything extra. The schedule below follows the same rule as the snowball tab in the Cellwork debt suite.</p>
+
+  <form class="sheet" onsubmit="return false">
+    <ol class="debts" id="debts"></ol>
+    <button class="add" id="add" type="button">Add another debt</button>
+    <div class="row"><label for="extra">Extra every month, on top of the minimums</label><input id="extra" type="number" min="0" step="25" value="250" inputmode="decimal"></div>
+    <div class="row total"><span class="label">Total debt</span><output id="total" for="debts extra">$16,100</output></div>
+  </form>
+
+  <section class="answer" aria-live="polite">
+    <p class="figure" id="months">27</p>
+    <p class="sentence" id="sentence">Debt free in 27 months, in March 2029, after $2,127 of interest.</p>
+    <dl class="facts">
+      <dt>Paid every month</dt><dd id="payment">$690</dd>
+      <dt>Interest</dt><dd id="interest">$2,127</dd>
+      <dt>Total paid</dt><dd id="paid">$18,227</dd>
+      <dt>Debt-free month</dt><dd id="date">March 2029</dd>
+    </dl>
+    <h2>Payoff order</h2>
+    <ol class="order" id="order"></ol>
+  </section>
+
+  <p class="note">The <a data-buy href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite?utm_source=cellwork_calculators&amp;utm_medium=note&amp;utm_campaign=debt-snowball" target="_blank" rel="noopener">Cellwork Debt Snowball &amp; Annual Family Finance Suite</a> keeps this schedule for up to 25 debts with automatic roll-over, an avalanche comparison, a 12-month cash flow, sinking funds, net worth and an emergency fund: 12 linked tabs as Excel, Google Sheets and a 100-page printable PDF, in English and German.
+    <small>Nothing you type is uploaded. The page runs in your browser and your numbers stay on your device.</small>
+  </p>
+</main>
+<footer class="wrap">
+  <nav aria-label="Calculators">
+    <a href="/cellwork/calculators/wedding-budget/">Wedding budget</a>
+    <a href="/cellwork/calculators/trade-profit/">Trade profit</a>
+    <a href="/cellwork/calculators/debt-snowball/">Debt snowball</a>
+    <a data-buy href="https://benthepythondev.gumroad.com/l/cellwork-all-three-suite?utm_source=cellwork_calculators&amp;utm_medium=footer&amp;utm_campaign=debt-snowball" target="_blank" rel="noopener">The 3-suite collection</a>
+  </nav>
+  Free calculators from Cellwork. The suites are sold on Gumroad.
+</footer>
+<script src="/cellwork/calculators/calc.js"></script>
+<script>
+(function () {
+  var money = CW.money, set = CW.set;
+  var DEBTS = [
+    { name: 'Credit card A', balance: 2400, apr: 22, min: 60 },
+    { name: 'Credit card B', balance: 5200, apr: 18, min: 120 },
+    { name: 'Auto loan', balance: 8500, apr: 6.5, min: 260 }
+  ];
+  var template = null;
+
+  function row(debt) {
+    var li = template.content.firstElementChild.cloneNode(true);
+    li.querySelector('[data-name]').value = debt.name;
+    li.querySelector('[data-balance]').value = debt.balance;
+    li.querySelector('[data-apr]').value = debt.apr;
+    li.querySelector('[data-min]').value = debt.min;
+    return li;
+  }
+
+  function debts() {
+    return Array.from(document.querySelectorAll('[data-debt]')).map(function (li) {
+      var n = function (sel) { var v = parseFloat(li.querySelector(sel).value); return Number.isFinite(v) ? v : 0; };
+      return {
+        row: li,
+        name: (li.querySelector('[data-name]').value || 'Debt').trim(),
+        balance: n('[data-balance]'),
+        apr: n('[data-apr]'),
+        min: n('[data-min]')
+      };
+    }).filter(function (d) { return d.balance > 0; });
+  }
+
+  function schedule(list, extra) {
+    var order = list.slice().sort(function (a, b) { return a.balance - b.balance; });
+    var months = 0, interest = 0;
+    while (list.some(function (d) { return d.balance > 0.004; }) && months < 600) {
+      months++;
+      var freed = list.reduce(function (sum, d) { return d.balance <= 0.004 ? sum + d.min : sum; }, 0);
+      var pool = extra + freed;
+      list.forEach(function (d) {
+        if (d.balance <= 0.004) return;
+        var charge = d.balance * d.apr / 1200;
+        d.balance += charge;
+        interest += charge;
+        d.balance -= Math.min(d.min, d.balance);
+      });
+      for (var i = 0; i < order.length && pool > 0; i++) {
+        var d = order[i];
+        if (d.balance <= 0.004) continue;
+        var pay = Math.min(pool, d.balance);
+        d.balance -= pay;
+        pool -= pay;
+      }
+      order.forEach(function (d) { if (d.balance <= 0.004 && !d.clearedAt) d.clearedAt = months; });
+    }
+    return { months: months, interest: interest, order: order, capped: months >= 600 };
+  }
+
+  function monthLabel(offset) {
+    var now = new Date();
+    var d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  }
+
+  function calc() {
+    var list = debts();
+    var extra = CW.value('extra');
+    var total = list.reduce(function (s, d) { return s + d.balance; }, 0);
+    var minimums = list.reduce(function (s, d) { return s + d.min; }, 0);
+    set('total', money(total));
+    set('payment', money(minimums + extra));
+    var order = document.getElementById('order');
+    order.textContent = '';
+    if (!list.length) {
+      set('months', '—');
+      set('sentence', 'Add a balance and a minimum payment to see the schedule.');
+      set('interest', '—'); set('paid', '—'); set('date', '—');
+      return;
+    }
+    var run = schedule(list, extra);
+    if (run.capped) {
+      set('months', '50+');
+      set('sentence', 'At this payment the balance lasts more than 50 years. Raise the extra payment.');
+    } else {
+      set('months', String(run.months));
+      set('sentence', 'Debt free in ' + run.months + ' months, in ' + monthLabel(run.months) + ', after ' + money(run.interest) + ' of interest.');
+    }
+    set('interest', money(run.interest));
+    set('paid', money(total + run.interest));
+    set('date', run.capped ? 'More than 50 years' : monthLabel(run.months));
+    run.order.forEach(function (d) {
+      var item = document.createElement('li');
+      var name = document.createElement('span');
+      name.textContent = d.name;
+      var due = document.createElement('b');
+      due.textContent = run.capped || !d.clearedAt ? 'Over 50 years' : 'Month ' + d.clearedAt;
+      item.appendChild(name);
+      item.appendChild(due);
+      order.appendChild(item);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    template = document.getElementById('row-template');
+    var list = document.getElementById('debts');
+    DEBTS.forEach(function (debt) { list.appendChild(row(debt)); });
+    list.addEventListener('input', calc);
+    list.addEventListener('click', function (e) {
+      var button = e.target.closest('[data-remove]');
+      if (!button) return;
+      button.closest('[data-debt]').remove();
+      calc();
+    });
+    document.getElementById('add').addEventListener('click', function () {
+      list.appendChild(row({ name: 'Debt ' + (list.children.length + 1), balance: 0, apr: 0, min: 0 }));
+      calc();
+    });
+    document.getElementById('extra').addEventListener('input', calc);
+    calc();
+  });
+})();
+</script>
+<template id="row-template">
+  <li class="debt" data-debt>
+    <span class="name"><label>Debt<input type="text" data-name value="Debt"></label></span>
+    <span><label>Balance<input type="number" min="0" step="50" data-balance value="0" inputmode="decimal"></label></span>
+    <span><label>APR %<input type="number" min="0" step="0.1" data-apr value="0" inputmode="decimal"></label></span>
+    <span><label>Minimum<input type="number" min="0" step="5" data-min value="0" inputmode="decimal"></label></span>
+    <button type="button" data-remove>Remove</button>
+  </li>
+</template>
+</body>
+</html>

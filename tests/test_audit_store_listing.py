@@ -105,6 +105,54 @@ class TestAuditStoreListing(unittest.TestCase):
         self.assertIn("profile_links_listing", audit["failing_checks"])
 
 
+SEARCH = f"{ORIGIN}/products/search"
+PROFILE = (
+    '<html><body><script type="application/json">'
+    '{"external_id":"9896915805702","sections":[{"id":"default-products"}]}'
+    "</script></body></html>"
+)
+
+
+def search_url(start: int) -> str:
+    query = asl.urllib.parse.urlencode(
+        {"user_id": "9896915805702", "section_id": "default-products", "sort": "page_layout", "from": start})
+    return f"{SEARCH}?{query}"
+
+
+def products(page: int, total: int = 20, extra: str | None = None) -> bytes:
+    entries = [{"permalink": f"p{n}", "url": f"https://benthepythondev.gumroad.com/l/p{n}"} for n in range(page, page + 9)]
+    if extra:
+        entries.append({"permalink": "cellwork", "url": extra})
+    return ('{"total":%d,"products":[%s]}' % (total, ",".join(
+        "{\"permalink\":\"%s\",\"url\":\"%s\"}" % (e["permalink"], e["url"]) for e in entries))).encode()
+
+
+class TestProfilePagination(unittest.TestCase):
+    """Gumroad's profile shows one page of products and loads the rest from /products/search; the
+    listing on page 2 is still linked from the profile, so the audit must follow it (2026-12-09)."""
+
+    def test_a_listing_on_the_profiles_second_page_counts_as_linked(self):
+        fetch = healthy_fetch(**{
+            f"{ORIGIN}/": (200, {}, PROFILE.encode()),
+            search_url(0): (200, {}, products(0)),
+            search_url(9): (200, {}, products(9, extra=LISTING)),
+        })
+        audit = asl.audit_listing(LISTING, fetch=fetch)
+        self.assertEqual(audit["profile_internal_links"], 1)
+        self.assertTrue(audit["checks"]["profile_links_listing"], audit["failing_checks"])
+
+    def test_a_listing_nowhere_on_the_profile_still_fails(self):
+        fetch = healthy_fetch(**{
+            f"{ORIGIN}/": (200, {}, PROFILE.encode()),
+            search_url(0): (200, {}, products(0)),
+            search_url(9): (200, {}, products(9)),
+            search_url(18): (200, {}, products(18, total=20)),
+        })
+        audit = asl.audit_listing(LISTING, fetch=fetch)
+        self.assertEqual(audit["profile_internal_links"], 0)
+        self.assertIn("profile_links_listing", audit["failing_checks"])
+
+
 class TestIndexNow(unittest.TestCase):
     def test_key_not_on_host_is_reported_not_submitted(self):
         result = asl.indexnow(LISTING, lambda url: (404, {}, b""))
