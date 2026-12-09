@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding budget calculator | Cellwork</title>
+<meta name="description" content="Free wedding budget calculator: set your total budget, guest count and fixed costs to see what is left before you book anything. No sign-up.">
+<link rel="canonical" href="https://benthepythondev00.github.io/cellwork/calculators/wedding-budget/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wedding budget calculator">
+<meta property="og:description" content="Set your budget, guest count and fixed costs to see what is left before you book anything.">
+<meta property="og:url" content="https://benthepythondev00.github.io/cellwork/calculators/wedding-budget/">
+<meta property="og:image" content="https://benthepythondev00.github.io/covers/cellwork-all-three-suite.png">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<link rel="stylesheet" href="/cellwork/calculators/calc.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wedding budget calculator","url":"https://benthepythondev00.github.io/cellwork/calculators/wedding-budget/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"A free wedding budget calculator that shows what is left of a budget after fixed costs and catering per guest.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}
+</script>
+</head>
+<body class="suite-wedding">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="wrap">
+  <span class="wordmark">Cellwork<span>.</span></span>
+  <a class="collection" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-wedding-suite?utm_source=cellwork_calculators&amp;utm_medium=header&amp;utm_campaign=wedding-budget" target="_blank" rel="noopener">The wedding suite on Gumroad</a>
+</header>
+<main class="wrap">
+  <h1>What is left after the venue and the guests</h1>
+  <p class="lede">Put in your total budget, the guest count and what the fixed costs already quoted come to. The page does the subtraction, and it is the same arithmetic as the budget tab in the Cellwork wedding suite.</p>
+
+  <form class="sheet" onsubmit="return false">
+    <div class="row"><label for="budget">Total budget</label><input id="budget" type="number" min="0" step="100" value="22000" inputmode="decimal"></div>
+    <div class="row"><label for="guests">Guests</label><input id="guests" type="number" min="0" step="1" value="118" inputmode="numeric"></div>
+    <div class="row"><label for="per-guest">Catering and drinks per guest</label><input id="per-guest" type="number" min="0" step="5" value="150" inputmode="decimal"></div>
+    <div class="row"><label for="fixed">Venue and fixed costs <small>venue, photographer, attire, rings, anything already quoted</small></label><input id="fixed" type="number" min="0" step="100" value="2900" inputmode="decimal"></div>
+    <div class="row total"><span class="label">Planned spend</span><output id="planned" for="budget guests per-guest fixed">$20,600</output></div>
+  </form>
+
+  <section class="answer" aria-live="polite">
+    <p class="figure" id="left">$1,400</p>
+    <p class="sentence" id="sentence">You have $1,400 left of your $22,000 budget.</p>
+    <dl class="facts">
+      <dt>Per guest, all in</dt><dd id="per-head">$175</dd>
+      <dt>Guests</dt><dd id="guests-out">118</dd>
+      <dt>Venue and fixed costs</dt><dd id="fixed-out">$2,900</dd>
+    </dl>
+  </section>
+
+  <p class="note">This is the free half of the <a data-buy href="https://benthepythondev.gumroad.com/l/cellwork-wedding-suite?utm_source=cellwork_calculators&amp;utm_medium=note&amp;utm_campaign=wedding-budget" target="_blank" rel="noopener">Cellwork Wedding Budget &amp; Planning Suite</a>: 14 linked tabs for the guest list, seating chart, vendor bids, payment schedule and a 12-month timeline, as Excel, Google Sheets and a 100-page printable PDF, in English and German.
+    <small>Nothing you type is uploaded. The page runs in your browser; your guest and budget numbers stay on your device.</small>
+  </p>
+</main>
+<footer class="wrap">
+  <nav aria-label="Calculators">
+    <a href="/cellwork/calculators/wedding-budget/">Wedding budget</a>
+    <a href="/cellwork/calculators/trade-profit/">Trade profit</a>
+    <a href="/cellwork/calculators/debt-snowball/">Debt snowball</a>
+    <a data-buy href="https://benthepythondev.gumroad.com/l/cellwork-all-three-suite?utm_source=cellwork_calculators&amp;utm_medium=footer&amp;utm_campaign=wedding-budget" target="_blank" rel="noopener">The 3-suite collection</a>
+  </nav>
+  Free calculators from Cellwork. The suites are sold on Gumroad.
+</footer>
+<script src="/cellwork/calculators/calc.js"></script>
+<script>
+(function () {
+  var money = CW.money, value = CW.value, set = CW.set;
+  function calc() {
+    var budget = value('budget');
+    var guests = Math.max(0, Math.round(value('guests')));
+    var planned = value('fixed') + guests * value('per-guest');
+    var left = budget - planned;
+    set('planned', money(planned));
+    var figure = document.getElementById('left');
+    figure.textContent = money(Math.abs(left));
+    figure.className = 'figure ' + (left >= 0 ? 'good' : 'bad');
+    set('sentence', left >= 0
+      ? 'You have ' + money(left) + ' left of your ' + money(budget) + ' budget.'
+      : 'You are ' + money(-left) + ' over your ' + money(budget) + ' budget.');
+    set('per-head', guests ? money(planned / guests) : 'Add a guest count');
+    set('guests-out', String(guests));
+    set('fixed-out', money(value('fixed')));
+  }
+  ['budget', 'guests', 'per-guest', 'fixed'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

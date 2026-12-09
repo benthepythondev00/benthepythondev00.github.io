@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import html
 import json
 import re
 import sys
@@ -167,6 +168,44 @@ def indexnow(url: str, host_check) -> dict:
         return {"submitted": False, "status": e.code, "body": e.read().decode("utf-8", errors="ignore")}
 
 
+PROFILE_SECTION_RE = re.compile(r'"sections":\[\{"id":"([^"]+)"')
+PROFILE_SELLER_RE = re.compile(r'"external_id":"(\d+)"')
+PROFILE_TOTAL_RE = re.compile(r'"total":(\d+)')
+PROFILE_PRODUCT_RE = re.compile(r'"permalink":"')
+
+
+def profile_link_count(origin: str, listing_path: str, fetch=http_get) -> int:
+    """Is the listing on the seller's profile? The profile serves one page of products and loads the
+    tail from /products/search (Gumroad moved it behind that endpoint), so follow that pagination."""
+    status, headers, body = fetch(origin + "/")
+    if status != 200:
+        return 0
+    page = html.unescape(_text(body, headers))
+    count = page.count(listing_path)
+    if count:
+        return count
+    seller, section = PROFILE_SELLER_RE.search(page), PROFILE_SECTION_RE.search(page)
+    if not seller or not section:
+        return 0
+    seen = 0
+    for _ in range(50):
+        query = urllib.parse.urlencode({"user_id": seller.group(1), "section_id": section.group(1),
+                                        "sort": "page_layout", "from": seen})
+        status, headers, body = fetch(f"{origin}/products/search?{query}")
+        if status != 200:
+            return 0
+        page = _text(body, headers)
+        count += page.count(listing_path)
+        if count:
+            return count
+        found = len(PROFILE_PRODUCT_RE.findall(page))
+        total = PROFILE_TOTAL_RE.search(page)
+        if not found or not total or seen + found >= int(total.group(1)):
+            return 0
+        seen += found
+    return 0
+
+
 def audit_listing(url: str, fetch=http_get, months: int = 2, max_shards: int = 25) -> dict:
     parts = urllib.parse.urlsplit(url)
     origin = f"{parts.scheme}://{parts.netloc}"
@@ -194,10 +233,8 @@ def audit_listing(url: str, fetch=http_get, months: int = 2, max_shards: int = 2
         if apex_status == 200:
             sitemaps += robots_rules(_text(apex_body, {}))[1]
 
-    parent = origin + "/"
-    prof_status, _, prof_body = fetch(parent)
     listing_path = path.rstrip("/")
-    internal_links = _text(prof_body, {}).count(listing_path) if prof_status == 200 else 0
+    internal_links = profile_link_count(origin, listing_path, fetch)
 
     text = body_text(html)
     checks = {

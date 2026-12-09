@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade job profit calculator | Cellwork</title>
+<meta name="description" content="Free trade job profit calculator: materials, markup, crew hours, overhead and target margin, to see what a job really leaves and what to charge.">
+<link rel="canonical" href="https://benthepythondev00.github.io/cellwork/calculators/trade-profit/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trade job profit calculator">
+<meta property="og:description" content="See what a job leaves after materials, crew hours and overhead, and the price that keeps your target margin.">
+<meta property="og:url" content="https://benthepythondev00.github.io/cellwork/calculators/trade-profit/">
+<meta property="og:image" content="https://benthepythondev00.github.io/covers/cellwork-all-three-suite.png">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<link rel="stylesheet" href="/cellwork/calculators/calc.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Trade job profit calculator","url":"https://benthepythondev00.github.io/cellwork/calculators/trade-profit/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"A free job-costing calculator for trades: materials with markup, crew hours, overhead and the price that keeps a target margin.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}
+</script>
+</head>
+<body class="suite-trade">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="wrap">
+  <span class="wordmark">Cellwork<span>.</span></span>
+  <a class="collection" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite?utm_source=cellwork_calculators&amp;utm_medium=header&amp;utm_campaign=trade-profit" target="_blank" rel="noopener">The bookkeeping suite on Gumroad</a>
+</header>
+<main class="wrap">
+  <h1>What the job leaves after the crew and the materials</h1>
+  <p class="lede">One job, costed the way the Cellwork bookkeeping suite costs it: materials with your markup, crew hours at your rate, then overhead as a share of the price. The margin that comes out is the one you keep.</p>
+
+  <form class="sheet" onsubmit="return false">
+    <div class="row"><label for="price">Job price</label><input id="price" type="number" min="0" step="50" value="4800" inputmode="decimal"></div>
+    <div class="row"><label for="materials">Materials, at cost</label><input id="materials" type="number" min="0" step="10" value="1200" inputmode="decimal"></div>
+    <div class="row"><label for="markup">Materials markup <small>what you add on top of the trade price</small></label><input id="markup" type="number" min="0" step="1" value="10" inputmode="decimal"></div>
+    <div class="row"><label for="hours">Crew hours</label><input id="hours" type="number" min="0" step="0.5" value="32" inputmode="decimal"></div>
+    <div class="row"><label for="rate">Crew rate per hour</label><input id="rate" type="number" min="0" step="1" value="45" inputmode="decimal"></div>
+    <div class="row"><label for="overhead">Overhead <small>share of the job price for truck, tools, insurance and office</small></label><input id="overhead" type="number" min="0" step="1" value="10" inputmode="decimal"></div>
+    <div class="row"><label for="target">Target profit margin</label><input id="target" type="number" min="0" step="1" value="30" inputmode="decimal"></div>
+    <div class="row total"><span class="label">Cost including overhead</span><output id="cost" for="materials markup hours rate overhead">$3,240</output></div>
+  </form>
+
+  <section class="answer" aria-live="polite">
+    <p class="figure good" id="margin">32.5%</p>
+    <p class="sentence" id="sentence">This job leaves $1,560 profit, a 32.5% margin.</p>
+    <dl class="facts">
+      <dt>Materials with your markup</dt><dd id="materials-out">$1,320</dd>
+      <dt>Crew</dt><dd id="crew-out">$1,440</dd>
+      <dt>Overhead</dt><dd id="overhead-out">$480</dd>
+      <dt>Price that keeps the target margin</dt><dd id="target-price">$4,600</dd>
+    </dl>
+  </section>
+
+  <p class="note">The <a data-buy href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite?utm_source=cellwork_calculators&amp;utm_medium=note&amp;utm_campaign=trade-profit" target="_blank" rel="noopener">Cellwork Small Business &amp; Trade Bookkeeping Suite</a> adds job costing, an estimate calculator, income and expense ledgers, monthly P&amp;L, a VAT and tax reserve, invoices, receivables and a crew timesheet: 11 linked tabs as Excel, Google Sheets and a 100-page printable PDF, in English and German.
+    <small>Nothing you type is uploaded. The page runs in your browser and your numbers stay on your device.</small>
+  </p>
+</main>
+<footer class="wrap">
+  <nav aria-label="Calculators">
+    <a href="/cellwork/calculators/wedding-budget/">Wedding budget</a>
+    <a href="/cellwork/calculators/trade-profit/">Trade profit</a>
+    <a href="/cellwork/calculators/debt-snowball/">Debt snowball</a>
+    <a data-buy href="https://benthepythondev.gumroad.com/l/cellwork-all-three-suite?utm_source=cellwork_calculators&amp;utm_medium=footer&amp;utm_campaign=trade-profit" target="_blank" rel="noopener">The 3-suite collection</a>
+  </nav>
+  Free calculators from Cellwork. The suites are sold on Gumroad.
+</footer>
+<script src="/cellwork/calculators/calc.js"></script>
+<script>
+(function () {
+  var money = CW.money, value = CW.value, set = CW.set;
+  function calc() {
+    var price = value('price');
+    var materials = value('materials') * (1 + value('markup') / 100);
+    var crew = value('hours') * value('rate');
+    var overhead = price * value('overhead') / 100;
+    var cost = materials + crew + overhead;
+    var profit = price - cost;
+    var margin = price > 0 ? profit / price * 100 : NaN;
+    set('cost', money(cost));
+    set('materials-out', money(materials));
+    set('crew-out', money(crew));
+    set('overhead-out', money(overhead));
+    var figure = document.getElementById('margin');
+    figure.textContent = Number.isFinite(margin) ? margin.toFixed(1) + '%' : '—';
+    figure.className = 'figure ' + (profit >= 0 ? 'good' : 'bad');
+    set('sentence', price > 0
+      ? (profit >= 0 ? 'This job leaves ' + money(profit) + ' profit, a ' + margin.toFixed(1) + '% margin.'
+        : 'This job loses ' + money(-profit) + ', a ' + margin.toFixed(1) + '% margin.')
+      : 'Add a job price to see the margin.');
+    var keep = value('overhead') + value('target');
+    set('target-price', keep < 100 ? money((materials + crew) / (1 - keep / 100)) : 'Reduce the overhead or the target margin');
+  }
+  ['price', 'materials', 'markup', 'hours', 'rate', 'overhead', 'target'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
