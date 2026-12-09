@@ -78,6 +78,21 @@ test.describe('E-Commerce Competitor Pricing & SKU Audit Pack page', () => {
 
     await set('rival', '0')
     await expect(page.locator('#o-line')).toContainText('above zero')
+    // The old numbers must not sit under a message that says they cannot be computed.
+    await expect(page.locator('#o-gap')).toHaveText('n/a')
+    await expect(page.locator('#o-margin')).toHaveText('n/a')
+    await expect(page.locator('#o-verdict')).toHaveText('n/a')
+
+    await set('our', '20')
+    await set('rival', '16')
+    await set('cost', '5')
+    await set('map', '21')
+    // Hand arithmetic: gap (20 - 16) / 16 = +25.0%, margin (20 - 5) / 20 = 75.0%, under the $21 floor.
+    // The sheet writes a positive gap as "25.0", so the page must not add a plus sign of its own.
+    await expect(page.locator('#o-gap')).toHaveText('25.0%')
+    await expect(page.locator('#o-margin')).toHaveText('75.0%')
+    await expect(page.locator('#o-verdict')).toHaveText('yes')
+    await expect(page.locator('#o-line')).toContainText('$1.00 under the MAP floor')
     await page.setViewportSize({ width: 390, height: 844 })
     await shot(page, 'flow-calculator-390')
   })
