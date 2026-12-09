@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #F2F3EF;
+    --ink: #15191B;
+    --muted: #5B6367;
+    --claret: #7A2230;
+    --field: #15191B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 2000px; height: 2000px; background: var(--paper); color: var(--ink);
+    font-family: 'Libre Franklin', 'DejaVu Sans', sans-serif; }
+  body { display: flex; flex-direction: column; padding: 132px 124px 108px; }
+  .brand { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+  h1 { margin-top: 92px; font-size: 148px; line-height: 0.96; letter-spacing: -0.045em; font-weight: 800;
+    max-width: 1660px; }
+  .deck { margin-top: 40px; font-size: 40px; line-height: 1.32; font-weight: 400; color: var(--muted);
+    max-width: 1380px; }
+  .cap { margin-top: auto; font-size: 31px; color: var(--muted); padding-bottom: 22px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  thead th { background: var(--field); color: var(--paper); font-size: 25px; font-weight: 600;
+    text-align: left; padding: 22px 26px; }
+  thead th.n { text-align: right; }
+  tbody td { font-size: 36px; font-weight: 400; padding: 30px 26px; }
+  tbody td.n { text-align: right; font-weight: 600; }
+  tbody td.p { font-weight: 600; }
+  tbody td.net { color: var(--claret); }
+  tbody tr.alt td { background: #E8EAE4; }
+  .foot { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 56px; }
+  .price { font-size: 118px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; }
+  .price small { display: block; font-size: 28px; font-weight: 400; letter-spacing: 0; color: var(--muted);
+    margin-top: 14px; }
+  .facts { font-size: 28px; line-height: 1.45; color: var(--muted); max-width: 1180px; text-align: right; }
+  .facts b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="brand">benthepythondev</div>
+  <h1>PropTech Rental Deal &amp; Comps Ops Pack</h1>
+  <p class="deck">Five hundred apartment comps rows from five US metros, with the concession math already done.</p>
+  <p class="cap">A comps table you can open, not a dashboard you rent. Five of the 500 rows:</p>
+  <table>
+    <thead>
+      <tr><th>Property</th><th>Market</th><th class="n">Beds</th><th class="n">Asking</th><th class="n">Net effective</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td class="p">The Carson</td>
+          <td>Charlotte</td>
+          <td class="n">Studio</td>
+          <td class="n">1,231</td>
+          <td class="n net">1,042</td>
+        </tr>
+        <tr class="alt">
+          <td class="p">Corban Farms at Cane Ridge</td>
+          <td>Nashville</td>
+          <td class="n">1</td>
+          <td class="n">1,425</td>
+          <td class="n net">1,187</td>
+        </tr>
+        <tr>
+          <td class="p">Lake Weston Point Apartments</td>
+          <td>Orlando</td>
+          <td class="n">2</td>
+          <td class="n">1,445</td>
+          <td class="n net">1,325</td>
+        </tr>
+        <tr class="alt">
+          <td class="p">The Collection at Kinsley</td>
+          <td>Raleigh</td>
+          <td class="n">3</td>
+          <td class="n">1,790</td>
+          <td class="n net">1,641</td>
+        </tr>
+        <tr>
+          <td class="p">Legacy Encore</td>
+          <td>Tampa</td>
+          <td class="n">Studio</td>
+          <td class="n">1,570</td>
+          <td class="n net">1,308</td>
+        </tr>
+    </tbody>
+  </table>
+  <div class="foot">
+    <div class="price">$79<small>one-time, instant ZIP</small></div>
+    <p class="facts"><b>500 rows, 52 ZIP codes, 6 Dec 2026 snapshot.</b><br />n8n workflow, CSV data, Notion dashboard, deal calculator on live formulas.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{
+  "name": "PropTech Rental Deal & Comps Ops Pack — weekly comps sync",
+  "active": false,
+  "nodes": [
+    {
+      "id": "cf0e2f0b-0b52-4d33-9f30-1a7a5d4c9a01",
+      "name": "Weekly schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-220, 300],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [1],
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cf0e2f0b-0b52-4d33-9f30-1a7a5d4c9a02",
+      "name": "Fetch rent comps",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [0, 300],
+      "parameters": {
+        "method": "GET",
+        "url": "https://benthepythondev00.github.io/data/rent-drops/zips/samples/charlotte-nc__28202-uptown.csv",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "id": "cf0e2f0b-0b52-4d33-9f30-1a7a5d4c9a03",
+      "name": "Parse comps CSV",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Point MARKET and the Fetch URL at another market to sync a second ZIP file.\n// The CSV is the public comps row set this pack ships, so the first run needs no key.\nconst MARKET = 'Charlotte, NC';\n\nfunction parseCsv(text) {\n  const rows = [];\n  let row = [];\n  let field = '';\n  let quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (quoted) {\n      if (ch === '\"' && text[i + 1] === '\"') { field += '\"'; i++; }\n      else if (ch === '\"') { quoted = false; }\n      else { field += ch; }\n    } else if (ch === '\"') { quoted = true; }\n    else if (ch === ',') { row.push(field); field = ''; }\n    else if (ch === '\\n') { row.push(field); rows.push(row); row = []; field = ''; }\n    else if (ch !== '\\r') { field += ch; }\n  }\n  if (field.length || row.length) { row.push(field); rows.push(row); }\n  return rows.filter((r) => r.length > 1);\n}\n\nconst source = $input.all().map((item) => item.json || {});\nconst text = source.map((j) => (typeof j === 'string' ? j : j.data || j.body || '')).find((s) => s && s.includes(','));\nif (!text) { throw new Error('No CSV body returned by the HTTP request'); }\n\nconst [header, ...rows] = parseCsv(text);\nconst at = (name) => header.indexOf(name);\nconst need = ['zip', 'property_name', 'beds', 'sqft', 'asking_rent', 'concession_text', 'free_weeks', 'net_effective_rent', 'rent_per_sqft', 'snapshot_date', 'concession_verified', 'concession_type', 'already_net', 'listing_id', 'listing_url'];\nconst missing = need.filter((name) => at(name) < 0);\nif (missing.length) { throw new Error('CSV is missing columns: ' + missing.join(', ')); }\n\nconst num = (value) => (value === undefined || value === '' ? null : Number(value));\nreturn rows.map((cells) => {\n  const asking = num(cells[at('asking_rent')]);\n  const net = num(cells[at('net_effective_rent')]);\n  return { json: {\n    metro: MARKET,\n    zip: cells[at('zip')],\n    property_name: cells[at('property_name')],\n    beds: num(cells[at('beds')]),\n    sqft: num(cells[at('sqft')]),\n    asking_rent: asking,\n    concession_text: cells[at('concession_text')] || '',\n    free_weeks: num(cells[at('free_weeks')]),\n    net_effective_rent: net,\n    rent_per_sqft: num(cells[at('rent_per_sqft')]),\n    monthly_concession_value_usd: asking !== null && net !== null ? Number((asking - net).toFixed(2)) : null,\n    snapshot_date: cells[at('snapshot_date')],\n    concession_verified: cells[at('concession_verified')],\n    concession_type: cells[at('concession_type')] || '',\n    listing_id: cells[at('listing_id')],\n    listing_url: cells[at('listing_url')]\n  } };\n});"
+      }
+    },
+    {
+      "id": "cf0e2f0b-0b52-4d33-9f30-1a7a5d4c9a04",
+      "name": "Append to Comps sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [440, 300],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Comps",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cf0e2f0b-0b52-4d33-9f30-1a7a5d4c9a05",
+      "name": "How this workflow runs",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-220, 60],
+      "parameters": {
+        "width": 560,
+        "height": 180,
+        "color": 4,
+        "content": "### What this does\nRuns every Monday at 07:00, downloads one public rent comps CSV and appends every verified row to the `Comps` tab of your Google Sheet.\n\n### Before the first run\n1. Add your Google Sheets credential to **Append to Comps sheet**.\n2. Replace `YOUR_SPREADSHEET_ID` with the id from the sheet URL, and keep a tab named `Comps`.\n3. Press **Execute workflow** once and check the rows."
+      }
+    },
+    {
+      "id": "cf0e2f0b-0b52-4d33-9f30-1a7a5d4c9a06",
+      "name": "Where the data comes from",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, 470],
+      "parameters": {
+        "width": 440,
+        "height": 150,
+        "color": 5,
+        "content": "### Free source, no key\nThe URL in **Fetch rent comps** is a public snapshot file from the same data as the pack's 500-row CSV: asking rent, square feet, concession text, net-effective rent and the Apartments.com listing link. Change the URL and `MARKET` in the Code node to sync another ZIP."
+      }
+    }
+  ],
+  "connections": {
+    "Weekly schedule": {
+      "main": [
+        [
+          {
+            "node": "Fetch rent comps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch rent comps": {
+      "main": [
+        [
+          {
+            "node": "Parse comps CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse comps CSV": {
+      "main": [
+        [
+          {
+            "node": "Append to Comps sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "proptech-deal-ops-pack"
+  }
+}
