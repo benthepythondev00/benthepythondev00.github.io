@@ -185,6 +185,21 @@ class ReportFigures(unittest.TestCase):
         self.assertIn("Northwind Dental", northwind)
         self.assertIn("2 days with spend and no leads", northwind)
 
+    def test_client_facing_report_has_no_raw_filenames_or_code_tags(self):
+        visible = re.sub(r'<script[^>]*>.*?</script>', '', INDEX.read_text(encoding="utf-8"), flags=re.S)
+        self.assertNotIn("<code>", visible)
+        self.assertIsNone(re.search(r"[a-z0-9_-]+\.(csv|json)\b", visible), "raw filename leaked into client report")
+        self.assertNotIn("agency-client-reporting-pack_", visible)
+
+    def test_playbook_rule_defaults_match_alerts_config(self):
+        playbook = (PACK / "PLAYBOOK.md").read_text(encoding="utf-8")
+        config = json.loads(ALERTS.read_text(encoding="utf-8"))
+        zero = next(r for r in config["rules"] if r["id"] == "zero_lead_days")
+        want_days = int(zero["threshold"])
+        want_spend = int(zero["min_spend_per_day"])
+        self.assertIn(f"{want_days} days, ${want_spend}", playbook)
+        self.assertIn(f"spend over ${want_spend} and no leads", playbook)
+
 
 class Alerts(unittest.TestCase):
     def setUp(self):

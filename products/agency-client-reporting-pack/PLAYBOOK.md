@@ -60,7 +60,7 @@ keep them equal: the report's figures and the workflow's alerts come from this o
 | `budget_over` | More than 105% of the monthly budget is spent | 105% | You bill media on a fixed fee and want an alert the moment spend passes 100%. |
 | `budget_under` | Less than 60% of the budget is spent when the month closes | 60% | Small accounts legitimately underspend; drop it to 40% for them. |
 | `ctr_below_floor` | A channel's click-through rate is under 2.0% (Google) or 1.5% (Meta) | per channel | Only if you report on channels with different norms, such as display. |
-| `zero_lead_days` | Two or more days in a row with spend over $25 and no leads | 2 days, $25 | Raise the floor to where a day's spend is real money for that account. |
+| `zero_lead_days` | Two or more days in a row with spend over $100 and no leads | 2 days, $100 | Raise the floor to where a day's spend is real money for that account. |
 | `cpl_week_spike` | Cost per lead is more than 25% above the 7 days before | 25% | Tighten to 15% once the tracking is trusted. |
 
 Every rule reports the numbers that made it fire, so the alert reads as a finding, not as a colour.

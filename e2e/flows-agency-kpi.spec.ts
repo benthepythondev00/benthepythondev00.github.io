@@ -67,6 +67,10 @@ test('@live first visit: the month is on the page and every figure is the CSV, a
   ])
   await expect(page.locator('.alert:visible')).toHaveCount(5)
   await expect(page.locator('#client-rows .row[data-client]')).toHaveCount(5)
+  const footerText = (await page.locator('footer.foot').innerText()).trim()
+  expect(footerText).not.toMatch(/\.(csv|json)\b/i)
+  expect(footerText).not.toMatch(/[a-z0-9]+_[a-z0-9]+/i)
+  await expect(page.locator('footer.foot code')).toHaveCount(0)
   await snap(page, 'first-visit', 1)
 })
 
