@@ -50,6 +50,7 @@ MAGNETS_META = [
         "listing": "https://benthepythondev.gumroad.com/l/free-debt-snowball-sheet",
         "title": ["Debt Snowball", "Sheet"],
         "sub": "Ten creditor rows with live Excel formulas: the payoff order, the months at minimums, and the interest each minimum payment buys.",
+        "brand": "Cellwork",
         "price": "$0",
         "price_note": "Pay what you want, once. No account, no subscription.",
         "specs": ["Free .xlsx + Google Sheets", "10 creditor rows", "NPER, RANK, SUMPRODUCT", "Right: an example with ten debts"],
@@ -60,6 +61,7 @@ MAGNETS_META = [
         "listing": "https://benthepythondev.gumroad.com/l/free-estate-checklist",
         "title": ["72-Hour Estate", "Checklist"],
         "sub": "What to find, the twelve calls to make, and the one table that saves a week of guessing when someone dies.",
+        "brand": "LegacyVault",
         "price": "$0",
         "price_note": "Pay what you want, once. No account, no subscription.",
         "specs": ["Free checklist: 3 A4 pages, 13 pt", "6 documents, 12 calls, 8 fill-in rows", "PDF, prints at home"],
@@ -70,6 +72,7 @@ MAGNETS_META = [
         "listing": "https://benthepythondev.gumroad.com/l/free-mandala-sampler",
         "title": ["Large-Print", "Mandalas"],
         "sub": "Three A4 mandalas at 2.6 to 3.4 pt line weight, drawn for colouring with low vision or a shaky hand.",
+        "brand": "Bold & Easy",
         "price": "$0",
         "price_note": "Pay what you want, once. No account, no subscription.",
         "specs": ["Free coloring pages: 3 A4 pages", "Thick 2.6-3.4 pt lines", "PDF, prints at home"],
@@ -140,6 +143,7 @@ HEAD = """<!doctype html>
   .mark { display: flex; align-items: center; gap: 12px; }
   .mark svg { display: block; }
   .mark span { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; }
+  .mark.alone .wordmark { font-size: 25px; letter-spacing: -0.015em; }
 
   h1 {
     margin-top: 10px;
@@ -219,10 +223,18 @@ def render_pages(pdf: Path, out_dir: Path) -> list[Path]:
     return sorted(out_dir.glob("page-*.png"))
 
 
+def brand_block(brand: str) -> str:
+    """The listing is sold under the brand of the product it leads to. The four-square mark is Cellwork's, so a
+    LegacyVault or Bold & Easy cover carries that product's wordmark and no borrowed mark."""
+    if brand == "Cellwork":
+        return f'<div class="mark">{MARK}<span>Cellwork</span></div>'
+    return f'<div class="mark alone"><span class="wordmark">{brand}</span></div>'
+
+
 def render_cover_html(spec: dict, page_shots: list[Path]) -> str:
     left = (
         '<div class="left">'
-        f'<div><div class="mark">{MARK}<span>Cellwork</span></div></div>'
+        f'<div>{brand_block(spec["brand"])}</div>'
         f'<div><h1>{spec["title"][0]}<br>{spec["title"][1]}</h1><p class="sub">{spec["sub"]}</p></div>'
         '<div class="foot">'
         f'<div class="money"><div class="price">{spec["price"]}</div><div class="price-note">{spec["price_note"]}</div></div>'

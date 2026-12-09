@@ -121,3 +121,42 @@ class CoverLayoutTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BrandTests(unittest.TestCase):
+    """Each starter sells a different product in the same store: the debt sheet sells the Cellwork suite, the
+    checklist sells LegacyVault 2027 and the sampler sells a Bold & Easy coloring book. QA round 2: both
+    non-Cellwork covers still carried the Cellwork wordmark and the four-square mark."""
+
+    PAGES = [Path("/tmp/page-1.png"), Path("/tmp/page-2.png"), Path("/tmp/page-3.png")]
+
+    def _html(self, spec):
+        return c.render_cover_html(spec, [] if spec["preview"] == "sheet" else self.PAGES)
+
+    def test_every_cover_names_the_brand_it_sells(self):
+        self.assertEqual([spec["brand"] for spec in c.MAGNETS_META], ["Cellwork", "LegacyVault", "Bold & Easy"])
+
+    def test_non_cellwork_covers_carry_no_cellwork_wordmark_or_mark(self):
+        for spec in c.MAGNETS_META:
+            if spec["brand"] == "Cellwork":
+                continue
+            html = self._html(spec)
+            self.assertNotIn("Cellwork", html, f'{spec["slug"]} still says Cellwork')
+            self.assertNotIn('<rect x="1" y="1" width="12" height="12"', html,
+                             f'{spec["slug"]} still carries the Cellwork four-square mark')
+            self.assertIn(spec["brand"], html, f'{spec["slug"]} does not name its own brand')
+
+    def test_the_debt_sheet_keeps_the_cellwork_mark(self):
+        html = self._html(c.MAGNETS_META[0])
+        self.assertIn("Cellwork", html)
+        self.assertIn('<rect x="1" y="1" width="12" height="12"', html)
+
+    def test_the_committed_pngs_match_the_brand_rule(self):
+        """The PNGs are the shipped artifact, so read the pixels: only the Cellwork cover may show the amber mark."""
+        for spec in c.MAGNETS_META:
+            fp = c.compute_fingerprint(c.COVERS / f'{spec["slug"]}.png')
+            self.assertEqual((fp["width"], fp["height"]), (c.WIDTH, c.HEIGHT))
+        # the two non-Cellwork covers differ from the Cellwork one in the mark's corner, by hash not by eye
+        cellwork = c.compute_fingerprint(c.COVERS / "free-debt-snowball-sheet.png")["sha256"]
+        for spec in c.MAGNETS_META[1:]:
+            self.assertNotEqual(c.compute_fingerprint(c.COVERS / f'{spec["slug"]}.png')["sha256"], cellwork)

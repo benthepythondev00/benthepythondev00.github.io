@@ -39,7 +39,11 @@ Opened off the store, for the comparison lines the copy now carries:
 - [The Nokbox](https://thenokbox.com/): physical estate-planning kits, 500,000+ families, 15,000+ reviews,
   $69 to $104 per kit (the price range the store's own competitor notes recorded).
 
-## Applied
+## Planned listing updates (applied post-merge)
+
+The copy below is committed here and written to the live listings by `python3 scripts/apply_gumroad_funnel.py --execute`
+after this merges, because Gumroad fetches each listing cover from the GitHub Pages URL the merge publishes. Every
+line states what the listing will say, not what it said when this was written.
 
 - Title (ClearLedger): "ClearLedger 2027 — Automated Monthly Cashflow & Net Worth Tracker (Excel + Google
   Sheets)", was "ClearLedger 2027 — Automated Personal Finance & Debt Freedom Spreadsheet". The old title sold
@@ -62,18 +66,22 @@ Opened off the store, for the comparison lines the copy now carries:
 
 Read on the rivals' own store pages above. Baseline = all or most of them have it.
 
-- Pay-what-you-want entry price: baseline (2 of 3 rivals, $0+ and $5+); ours: yes, all three starters are $0 with pay-what-you-want open.
-- Instant digital delivery with the file attached to the listing: baseline (3 of 3); ours: yes, `.xlsx` and two PDFs attached by `scripts/apply_gumroad_funnel.py`, read back from the API.
-- Excel and Google Sheets versions in one purchase: baseline (2 of 3); ours: yes for the debt sheet (`.xlsx` + Google Sheets import), tested in `tests/test_build_lead_magnets.py`.
-- Sample or demo data inside the file: baseline (1 of 3, the budget dashboard ships blank + sample); ours: missing in the free sheet (blank rows), the paid suites ship a pre-filled demo.
-- Printable A4 PDF: baseline (2 of 3); ours: yes, both checklists and the sampler are A4 PDFs, asserted in tests.
-- Both A4 and US Letter page sizes: baseline (1 of 3, Mandalendar); ours: missing, A4 only, and the copy says to pick Fit to page on Letter.
-- Store rating shown on the listing: baseline (2 of 3); ours: missing, zero ratings on 2026-12-08.
-- Newsletter/update subscribe hook: baseline (2 of 3); ours: yes, Gumroad subscribes every buyer by default.
+- Pay-what-you-want entry price: baseline (2 of 3 rivals, $0+ and $5+); ours: planned: all three starters are created at $0 with pay-what-you-want open, and `--verify` fails until Gumroad reports the toggle on.
+"ours:" describes the committed artifact and what the post-merge `--execute` run writes; nothing in this section
+is live on the store yet.
+
+- Pay-what-you-want entry price: baseline (2 of 3 rivals, $0+ and $5+); ours: the three starters are created at $0 with pay-what-you-want open, and `--verify` fails until Gumroad reports the toggle on.
+- Instant digital delivery with the file attached to the listing: baseline (3 of 3); ours: the `.xlsx` and two PDFs are committed in `lead-magnets/`; `--execute` uploads them and `--verify` fails until the file name comes back on the product.
+- Excel and Google Sheets versions in one purchase: baseline (2 of 3); ours: the debt sheet is `.xlsx` plus a Google Sheets import, checked in `tests/test_build_lead_magnets.py`.
+- Sample or demo data inside the file: baseline (1 of 3, the budget dashboard ships blank + sample); ours: the free sheet ships blank rows on purpose (the cover shows a filled example and says so); the paid suites ship a pre-filled demo.
+- Printable A4 PDF: baseline (2 of 3); ours: the checklist and the sampler are A4 PDFs with the page box and stroke weights asserted in tests.
+- Both A4 and US Letter page sizes: baseline (1 of 3, Mandalendar); ours: A4 only; the sampler listing says to pick Fit to page on US Letter paper.
+- Store rating shown on the listing: baseline (2 of 3); ours: none; the account had zero ratings on 2026-12-08 and the free tier is the first path to one.
+- Newsletter/update subscribe hook: baseline (2 of 3); ours: Gumroad subscribes every buyer by default, and each receipt carries the day-0 note.
 - Differentiator (all rivals): none of them ships a live spreadsheet formula set (NPER amortisation, RANK
-  payoff order, negative-amortisation flag) as a free file. Ours: yes, quoted in the workbook and tested.
+  payoff order, negative-amortisation flag) as a free file. Ours: the workbook carries those formulas and the cover prints the NPER column they produce.
 - Differentiator (debt rivals): Vertex42's free sheet stops at 10 creditors and its paid version is a payoff
-  schedule alone. Ours: yes, 10 free then 25 debts plus sinking funds and a printable workbook at $29.
+  schedule alone. Ours: the free sheet stops at 10 to match that limit, and the $29 suite runs 25 debts plus sinking funds and a printable workbook.
 
 ## AI search (GEO/AEO)
 
