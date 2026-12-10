@@ -32,6 +32,7 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - Monthly 50-metro concession and net-effective rent dataset package for Hugging Face and Kaggle: `datasets/rent-drops/` (built by `scripts/build_rent_drops_dataset.py`, published by `scripts/publish_rent_drops_dataset.py`)
 - Reddit Archive Scraper free-sample pages: `data/reddit-archive-scraper/` (built by `scripts/build_reddit_archive_pages.py` from `data/reddit-archive-sample-2026-11-21.json`; pSEO batch 1 live)
 - GTA 6 clipping rates tracker: `gta-6-clipping-rates/` + `gta-6-clipping-rates.md` (built by `scripts/fetch_gta_clipping_rates.py` and `scripts/build_gta_clipping_rates.py`, refreshed Monday and Thursday by `.github/workflows/gta-clipping-rates.yml`)
+- RailWatch HTTP API reference: `railwatch/` (HTML, `api.md`, `llms.txt`, `openapi-3.1.json`; root `context7.json` scopes the Context7 docs index to this folder)
 - `sitemap.xml` + `robots.txt`
 - CI: hourly GitHub Action + manual dispatch
 

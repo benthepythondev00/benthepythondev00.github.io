@@ -1,0 +1,532 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RailWatch API",
+    "version": "1.0.0",
+    "summary": "Programmatic change-monitor watches with webhook delivery, by Listingrail.",
+    "description": "RailWatch monitors a URL, city, SKU or domain on a schedule, diffs the result field by field, and delivers each change to email, Slack, Discord, Telegram or a signed JSON webhook.\n\nThere is no API key. `GET /v1/verticals` is public. `POST /v1/watches` creates the caller's account with the watch and returns a `sessionToken`; that token is the credential for every later call on that account. Plan limits (watch count, allowed channels, minimum check interval) are enforced on create and on re-activate, and return `402` with a readable message when they are exceeded.\n\nReads on the same vertical and query share one upstream fetch, so adding a second watch on a query that already exists costs no extra scrape.",
+    "contact": {
+      "name": "Listingrail",
+      "url": "https://alerts.listingrail.com",
+      "email": "hello@listingrail.com"
+    },
+    "license": {
+      "name": "Proprietary API terms",
+      "url": "https://alerts.listingrail.com/terms"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://alerts.listingrail.com",
+      "description": "Production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Verticals",
+      "description": "The four live monitor types, with their fields, change types and filter defaults."
+    },
+    {
+      "name": "Watches",
+      "description": "Create and pause a watch."
+    },
+    {
+      "name": "Webhooks",
+      "description": "Delivery format and signature verification for `channel=webhook` watches."
+    }
+  ],
+  "paths": {
+    "/v1/verticals": {
+      "get": {
+        "operationId": "listVerticals",
+        "tags": ["Verticals"],
+        "summary": "List the monitor types you can watch",
+        "description": "Public, no credential. Returns one object per vertical: the slug to send as `vertical_slug`, the fields RailWatch tracks, the change types it can emit, the query placeholder to show a user, and the filter defaults the monitor page starts with.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Every live vertical.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["verticals"],
+                  "properties": {
+                    "verticals": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Vertical" }
+                    }
+                  }
+                },
+                "example": {
+                  "verticals": [
+                    {
+                      "slug": "real-estate-rent-drops",
+                      "path": "/monitors/real-estate-rent-drops/",
+                      "short_name": "Real Estate Rent & Price Drops",
+                      "category": "Real Estate",
+                      "badge": "Rentals & Listings",
+                      "source_actor": "zumper-rental-scraper",
+                      "actor_id": "HVbtGBmusHPp5oUma",
+                      "secondary_actors": ["redfin-rental-scraper", "padmapper-rental-scraper", "craigslist-real-estate-scraper"],
+                      "identity_fields": ["listing_id", "url"],
+                      "price_field": "price_min",
+                      "secondary_price_field": "price_max",
+                      "title_field": "title",
+                      "url_field": "url",
+                      "availability_field": "date_available",
+                      "tracked_fields": ["price_min", "price_max", "beds_min", "beds_max", "baths_min", "date_available", "url"],
+                      "event_labels": {
+                        "new_listing": "New Listing",
+                        "price_drop": "Rent Drop",
+                        "price_increase": "Rent Increase",
+                        "details_changed": "Availability / Terms Updated"
+                      },
+                      "query_placeholder": "https://www.zumper.com/apartments-for-rent/austin-tx/2-beds",
+                      "query_help": "Paste any Zumper / Redfin / PadMapper rental search URL or type a city & filter (e.g. austin-tx 2br under 2500).",
+                      "default_filters": {
+                        "min_drop_pct": 5,
+                        "max_price": 3200,
+                        "event_types": ["new_listing", "price_drop"]
+                      },
+                      "sample_query": "austin-tx · 2-bed apartments under $3,200/mo"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watches": {
+      "post": {
+        "operationId": "createWatch",
+        "tags": ["Watches"],
+        "summary": "Create a watch and its account",
+        "description": "Validates in this order: `channel_secret` (webhook only), `interval_minutes`, `vertical_slug`, `query`, then the account. If `session_token` matches an account, the watch is added to it; otherwise a free account is created for `email` and returned as `sessionToken`. For `channel=webhook` a per-watch signing secret is generated and returned once as `channelSecret`.\n\nA plan limit breach returns `402` and creates nothing: the limit is checked before the watch row is written.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateWatchRequest" },
+              "examples": {
+                "email_watch": {
+                  "summary": "Free email watch, default interval",
+                  "value": {
+                    "email": "you@example.com",
+                    "vertical_slug": "real-estate-rent-drops",
+                    "query": "austin-tx 2br under 2000",
+                    "channel": "email",
+                    "filters": { "event_types": ["new_listing", "price_drop"], "min_drop_pct": 8, "max_price": 2000 }
+                  }
+                },
+                "signed_webhook": {
+                  "summary": "Webhook watch with a signing secret you choose",
+                  "value": {
+                    "email": "you@example.com",
+                    "vertical_slug": "best-buy-open-box-drops",
+                    "query": "https://www.bestbuy.com/site/searchpage.jsp?st=open+box+laptop",
+                    "channel": "webhook",
+                    "channel_target": "https://hooks.example.com/railwatch",
+                    "channel_secret": "a-32-character-secret-from-your-app",
+                    "interval_minutes": 15,
+                    "filters": { "event_types": ["open_box_arrival", "price_drop"], "min_drop_pct": 10 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Watch created. `channelSecret` appears only for `channel=webhook`.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CreateWatchResponse" },
+                "example": {
+                  "ok": true,
+                  "watchId": "wat_2f1c9b4e7a",
+                  "sharedQueryId": "sq_9d3c71",
+                  "sharedSubscribers": 3,
+                  "plan": "free",
+                  "dashboardPath": "/app?token=tok_8a1d",
+                  "dashboardUrl": "https://alerts.listingrail.com/app?token=tok_8a1d",
+                  "sessionToken": "tok_8a1d"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A field failed validation. `detail` names the rule.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "examples": {
+                  "unknown_vertical": { "value": { "detail": "Unknown vertical 'nope'" } },
+                  "missing_query": { "value": { "detail": "Please enter a target URL, city, SKU, or domain to monitor." } },
+                  "bad_email": { "value": { "detail": "Please enter a valid email address." } },
+                  "bad_secret": { "value": { "detail": "channel_secret must be 16 to 256 characters with no spaces." } },
+                  "bad_interval": { "value": { "detail": "interval_minutes must be a positive integer." } }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The plan does not allow this watch. Nothing is created.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "examples": {
+                  "watch_limit": { "value": { "detail": "Your Free Trial plan allows up to 1 active watch. Upgrade to add more." } },
+                  "channel": { "value": { "detail": "Channel 'webhook' requires Pro ($49/mo) or higher." } },
+                  "interval": { "value": { "detail": "Check interval 15m requires a higher plan (Free Trial minimum is 360m)." } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/watches/{watch_id}/toggle": {
+      "post": {
+        "operationId": "toggleWatch",
+        "tags": ["Watches"],
+        "summary": "Pause or re-activate a watch",
+        "description": "Flips the watch's `active` flag. Re-activating re-checks the plan limits, so a paused watch on a downgraded plan returns `402` instead of resuming. The watch must belong to the account whose `session_token` is sent.",
+        "parameters": [
+          {
+            "name": "watch_id",
+            "in": "path",
+            "required": true,
+            "description": "The `watchId` from create.",
+            "schema": { "type": "string", "examples": ["wat_2f1c9b4e7a"] }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["session_token"],
+                "properties": {
+                  "session_token": {
+                    "type": "string",
+                    "description": "The `sessionToken` returned by create."
+                  }
+                }
+              },
+              "example": { "session_token": "tok_8a1d" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["ok", "watchId", "active"],
+                  "properties": {
+                    "ok": { "type": "boolean", "const": true },
+                    "watchId": { "type": "string" },
+                    "active": { "type": "boolean", "description": "The state after the flip." }
+                  }
+                },
+                "example": { "ok": true, "watchId": "wat_2f1c9b4e7a", "active": false }
+              }
+            }
+          },
+          "402": { "$ref": "#/components/responses/PlanLimit" },
+          "404": {
+            "description": "No such watch on that token.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "detail": "Watch not found" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "changeDetected": {
+      "post": {
+        "summary": "One POST per delivery to your channel_target",
+        "description": "Each delivery is one HTTP POST with every change found in that check in `events`. Sent with `Content-Type: application/json` and two RailWatch headers. The body is serialized with sorted keys and no spaces, and `X-RailWatch-Signature` is HMAC-SHA256 of those exact bytes as `sha256=<hex>`. Verify against the raw request body before parsing.",
+        "operationId": "changeDetected",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DeliveryEnvelope" },
+              "example": {
+                "delivery_id": "dlv_5b2e91",
+                "watch_id": "wat_2f1c9b4e7a",
+                "watch_name": "Best Buy Open-Box — laptop",
+                "vertical": "best-buy-open-box-drops",
+                "event_count": 1,
+                "events": [
+                  {
+                    "id": "evt_71c4",
+                    "identity": "sku:6501234",
+                    "change_type": "price_drop",
+                    "title": "HP Envy x360 14 (Open-Box Excellent)",
+                    "summary": "Price drop of $120.00 (18.2%) to $539.99",
+                    "url": "https://www.bestbuy.com/site/hp-envy-x360-14/6501234.p",
+                    "previous_price": 659.99,
+                    "current_price": 539.99,
+                    "delta_amount": -120.0,
+                    "delta_pct": -18.2,
+                    "added": [],
+                    "removed": [],
+                    "detected_at": "2026-12-07T15:10:04Z"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": { "description": "Any 2xx marks the delivery sent. A non-2xx response or a timeout marks it failed and is logged with the error; there is no automatic retry." }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Vertical": {
+        "type": "object",
+        "required": ["slug", "path", "short_name", "tracked_fields", "event_labels"],
+        "properties": {
+          "slug": { "type": "string", "description": "Send this as `vertical_slug`." },
+          "path": { "type": "string", "description": "Public monitor page." },
+          "short_name": { "type": "string" },
+          "title": { "type": "string", "description": "Page title of the public monitor page." },
+          "meta_description": { "type": "string" },
+          "category": { "type": "string" },
+          "badge": { "type": "string" },
+          "source_actor": { "type": "string", "description": "The Apify actor that reads the source site." },
+          "actor_id": { "type": "string" },
+          "secondary_actors": { "type": "array", "items": { "type": "string" } },
+          "headline": { "type": "string" },
+          "subheadline": { "type": "string" },
+          "identity_fields": { "type": "array", "items": { "type": "string" }, "description": "Fields that identify one record across checks." },
+          "price_field": { "type": ["string", "null"] },
+          "secondary_price_field": { "type": ["string", "null"] },
+          "title_field": { "type": "string" },
+          "url_field": { "type": "string" },
+          "availability_field": { "type": ["string", "null"] },
+          "tracked_fields": { "type": "array", "items": { "type": "string" }, "description": "Every field compared between checks." },
+          "event_labels": {
+            "type": "object",
+            "description": "Change type key to the label shown in an alert.",
+            "additionalProperties": { "type": "string" }
+          },
+          "query_placeholder": { "type": "string" },
+          "query_help": { "type": "string" },
+          "default_filters": { "$ref": "#/components/schemas/WatchFilters" },
+          "sample_query": { "type": "string" },
+          "use_cases": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "CreateWatchRequest": {
+        "type": "object",
+        "required": ["vertical_slug", "query"],
+        "properties": {
+          "vertical_slug": { "type": "string", "description": "From `GET /v1/verticals`." },
+          "query": {
+            "type": "string",
+            "description": "What to watch: a search URL, a city with filters, a SKU, a domain or a ticker, depending on the vertical."
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Required when `session_token` does not match an account. Lowercased. Becomes a free account if none exists."
+          },
+          "session_token": {
+            "type": "string",
+            "description": "Add the watch to an existing account instead of creating one."
+          },
+          "channel": {
+            "type": "string",
+            "enum": ["email", "slack", "discord", "telegram", "webhook"],
+            "default": "email",
+            "description": "Plan-gated: email on every plan, Slack/Discord/Telegram from Starter, webhook from Pro."
+          },
+          "channel_target": {
+            "type": "string",
+            "description": "Where the alert goes. Email address, Slack or Discord webhook URL, `bot_token:chat_id` for Telegram, or your HTTPS endpoint for webhook. Defaults to the account email for `channel=email`."
+          },
+          "channel_secret": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 256,
+            "description": "Signing secret for `channel=webhook`. 16 to 256 printable characters, no spaces. Generated and returned once if omitted. Ignored for other channels."
+          },
+          "interval_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 360,
+            "description": "Check frequency. Clamped up to the plan minimum: Free 360, Starter 60, Pro 15, Agency 5."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Defaults to the vertical name and the first 55 characters of the query."
+          },
+          "filters": { "$ref": "#/components/schemas/WatchFilters" },
+          "remove_branding": {
+            "type": "boolean",
+            "default": false,
+            "description": "Pro and Agency only. Drops the RailWatch line from alerts."
+          },
+          "ref_code": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{2,31}$",
+            "description": "Optional referral code, stored on the account. An invalid code is dropped, not rejected."
+          },
+          "utm_source": { "type": "string", "maxLength": 80 },
+          "utm_medium": { "type": "string", "maxLength": 80 },
+          "utm_campaign": { "type": "string", "maxLength": 100 },
+          "landing_path": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Stored with the account for attribution. Defaults to the vertical's public path."
+          }
+        }
+      },
+      "WatchFilters": {
+        "type": "object",
+        "description": "Applied per subscriber to every change found on the shared query. All keys are optional and independent.",
+        "properties": {
+          "event_types": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ChangeType" },
+            "description": "Only these change types. Empty or absent means every type the vertical emits."
+          },
+          "min_drop_pct": {
+            "type": "number",
+            "description": "For `price_drop` only: keep the change when the drop is at least this percent. A missing delta is filtered out."
+          },
+          "max_price": {
+            "type": "number",
+            "description": "Keep only changes whose `current_price` is at or below this. A change with no price is kept."
+          },
+          "only_open_box": {
+            "type": "boolean",
+            "description": "Drop changes that carry no open-box condition."
+          },
+          "keywords": {
+            "oneOf": [
+              { "type": "string", "description": "Comma-separated keywords." },
+              { "type": "array", "items": { "type": "string" } }
+            ],
+            "description": "Keep the change when any keyword appears in the title, the summary, or the added or removed tech list. Case-insensitive."
+          }
+        }
+      },
+      "ChangeType": {
+        "type": "string",
+        "enum": [
+          "new_listing",
+          "price_drop",
+          "price_increase",
+          "details_changed",
+          "open_box_arrival",
+          "restock",
+          "new_job",
+          "tech_added",
+          "tech_removed",
+          "analyst_update",
+          "news_alert",
+          "sentiment_shift",
+          "valuation_change",
+          "volume_spike"
+        ],
+        "description": "Which types a vertical emits is in its `event_labels`."
+      },
+      "CreateWatchResponse": {
+        "type": "object",
+        "required": ["ok", "watchId", "sharedQueryId", "plan", "dashboardUrl", "sessionToken"],
+        "properties": {
+          "ok": { "type": "boolean", "const": true },
+          "watchId": { "type": "string" },
+          "sharedQueryId": { "type": "string", "description": "The upstream fetch this watch shares." },
+          "sharedSubscribers": {
+            "type": "integer",
+            "description": "How many watches now share that fetch, this one included."
+          },
+          "plan": { "type": "string", "enum": ["free", "starter", "pro", "agency"] },
+          "dashboardPath": { "type": "string" },
+          "dashboardUrl": { "type": "string" },
+          "sessionToken": {
+            "type": "string",
+            "description": "Credential for this account. Send it as `session_token` on later calls. Treat it as a password."
+          },
+          "channelSecret": {
+            "type": "string",
+            "description": "Present once, for `channel=webhook` only."
+          }
+        }
+      },
+      "DeliveryEnvelope": {
+        "type": "object",
+        "required": ["delivery_id", "watch_id", "vertical", "event_count", "events"],
+        "properties": {
+          "delivery_id": { "type": "string" },
+          "watch_id": { "type": "string" },
+          "watch_name": { "type": "string" },
+          "vertical": { "type": "string" },
+          "event_count": { "type": "integer" },
+          "events": { "type": "array", "items": { "$ref": "#/components/schemas/ChangeEvent" } },
+          "attribution": {
+            "type": "string",
+            "description": "The RailWatch footer line. Absent on Pro and Agency accounts with `remove_branding`."
+          }
+        }
+      },
+      "ChangeEvent": {
+        "type": "object",
+        "required": ["id", "change_type", "title", "detected_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "identity": { "type": "string", "description": "The record this change belongs to, from the vertical's `identity_fields`." },
+          "change_type": { "$ref": "#/components/schemas/ChangeType" },
+          "title": { "type": "string" },
+          "summary": { "type": "string", "description": "One line a person can read, already including the price delta when there is one." },
+          "url": { "type": ["string", "null"] },
+          "previous_price": { "type": ["number", "null"] },
+          "current_price": { "type": ["number", "null"] },
+          "delta_amount": { "type": ["number", "null"] },
+          "delta_pct": { "type": ["number", "null"], "description": "Negative for a drop." },
+          "added": { "type": "array", "items": { "type": "string" }, "description": "Fields or values added, such as a new tech stack entry." },
+          "removed": { "type": "array", "items": { "type": "string" } },
+          "detected_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["detail"],
+        "properties": {
+          "detail": { "type": "string", "description": "Readable message naming the rule that failed." }
+        }
+      }
+    },
+    "responses": {
+      "PlanLimit": {
+        "description": "The plan does not allow this action.",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" },
+            "example": { "detail": "Channel 'webhook' requires Pro ($49/mo) or higher." }
+          }
+        }
+      }
+    }
+  }
+}

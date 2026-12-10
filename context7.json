@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "RailWatch API",
+  "description": "HTTP API for RailWatch change monitors. Lists the four monitor verticals, creates a watch with filters and a delivery channel (email, Slack, Discord, Telegram or signed JSON webhook), pauses or resumes it, and documents the webhook delivery envelope and its HMAC-SHA256 signature.",
+  "folders": ["railwatch"],
+  "rules": [
+    "There is no API key and no Authorization header. GET /v1/verticals is public; POST /v1/watches returns sessionToken, which later calls send as session_token in the body.",
+    "Handle HTTP 402 as a plan limit, not an auth failure: the detail message already names the plan that unlocks the request, so show it unchanged.",
+    "POST /v1/watches is not idempotent. Calling it twice creates two watches. Pause a watch with POST /v1/watches/{watch_id}/toggle instead of creating a replacement.",
+    "Verify X-RailWatch-Signature as an HMAC-SHA256 of the raw request body with the channelSecret, format sha256=<hex>, before parsing the JSON body."
+  ]
+}
