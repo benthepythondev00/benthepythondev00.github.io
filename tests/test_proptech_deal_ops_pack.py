@@ -241,11 +241,13 @@ class WorkflowTest(unittest.TestCase):
         expected = list(csv.DictReader(io.StringIO(source)))
         self.assertEqual(len(items), len(expected))
         first = items[0]["json"]
+        self.assertEqual(list(first.keys()), B.COLUMNS, "Code node must emit all 17 Comps columns in order")
         self.assertEqual(first["metro"], "Charlotte, NC")
         self.assertEqual(first["listing_url"], expected[0]["listing_url"])
         self.assertEqual(first["asking_rent"], float(expected[0]["asking_rent"]))
+        self.assertEqual(first["already_net"], expected[0]["already_net"])
         self.assertEqual(first["monthly_concession_value_usd"],
-                         round(float(expected[0]["asking_rent"]) - float(expected[0]["net_effective_rent"]), 2))
+                         0.0 if expected[0]["already_net"] == "yes" else round(max(0.0, float(expected[0]["asking_rent"]) - float(expected[0]["net_effective_rent"])), 2))
         quoted = [i for i in items if "," in i["json"]["concession_text"]]
         self.assertTrue(quoted, "the fixture holds quoted comma fields and the parser must keep them whole")
 

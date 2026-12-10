@@ -240,8 +240,12 @@ def audit_pack(zip_bytes: bytes) -> list[str]:
     if not re.match(r"https://benthepythondev00\.github\.io/.+\.csv$", url):
         bad.append(f"the HTTP node reads {url!r}, not the pack's public sample CSV")
     code = (by_name.get("Parse comps CSV") or {}).get("parameters") or {}
-    if "return" not in str(code.get("jsCode") or ""):
+    js_code = str(code.get("jsCode") or "")
+    if "return" not in js_code:
         bad.append("the Code node has no parsing code")
+    missing_fields = [col for col in SAMPLE_COLUMNS if not re.search(rf"\b{re.escape(col)}\s*:", js_code)]
+    if missing_fields:
+        bad.append(f"the Code node output omits columns: {', '.join(missing_fields)}")
     sheet = (by_name.get("Append to Comps sheet") or {}).get("parameters") or {}
     for param in ("documentId", "sheetName"):
         if not str((sheet.get(param) or {}).get("value") or "").strip():

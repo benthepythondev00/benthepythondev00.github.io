@@ -89,6 +89,14 @@ class AuditTest(unittest.TestCase):
         findings = A.audit(product(), rewrite({WORKFLOW: json.dumps(workflow).encode()}))
         self.assertTrue(any("documentId" in f for f in findings), findings)
 
+    def test_a_workflow_omitting_a_comps_column_fails(self):
+        workflow = json.loads(zipfile.ZipFile(io.BytesIO(PACK_ZIP.read_bytes())).read(WORKFLOW))
+        for node in workflow["nodes"]:
+            if node["name"] == "Parse comps CSV":
+                node["parameters"]["jsCode"] = node["parameters"]["jsCode"].replace("already_net:", "dropped_col:")
+        findings = A.audit(product(), rewrite({WORKFLOW: json.dumps(workflow).encode()}))
+        self.assertTrue(any("already_net" in f for f in findings), findings)
+
     def test_a_stale_playbook_count_fails(self):
         with zipfile.ZipFile(io.BytesIO(PACK_ZIP.read_bytes())) as zf:
             playbook = zf.read("PLAYBOOK.md").decode().replace("52 ZIP codes", "60 ZIP codes")
