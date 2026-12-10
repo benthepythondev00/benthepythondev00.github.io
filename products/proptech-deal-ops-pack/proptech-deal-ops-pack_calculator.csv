@@ -1,0 +1,30 @@
+section,item,value,unit,note
+Inputs,Deals screened per month,12,deals,Your pipeline for one month
+Inputs,Comps pulled per deal,6,comps,One comp is one competing property
+Inputs,Minutes to pull one comp by hand,9,minutes,Listing lookup plus square footage and rent check
+Inputs,Analyst or VA hourly cost,65,USD/hour,Loaded hourly cost
+Inputs,Share of comp work the workflow covers,0.7,share 0-1,Time the automated pull and parse takes out
+Inputs,Purchase price,250000,USD,What you would pay for the property
+Inputs,Down payment,0.25,share 0-1,
+Inputs,Mortgage rate,0.0675,annual share,6.75 percent
+Inputs,Loan term,30,years,
+Inputs,Gross monthly rent,2100,USD,Market rent from the comp set
+Inputs,Vacancy and credit loss,0.05,share 0-1,
+Inputs,Operating expenses,0.35,share of gross rent,Taxes insurance maintenance management
+Model,Comps pulled per month,=C2*C3,comps,
+Model,Manual comps hours per month,=C14*C4/60,hours,
+Model,Hours saved per month,=C15*C6,hours,
+Model,Comp time value per month,=C16*C5,USD,
+Model,Comp time value per year,=C17*12,USD,
+Model,Effective gross rent,=C11*(1-C12),USD/month,
+Model,Operating expenses per month,=C11*C13,USD/month,
+Model,Net operating income per month,=C19-C20,USD/month,
+Model,Net operating income per year,=C21*12,USD/year,
+Model,Cap rate,=C22/C7,share,
+Model,Loan amount,=C7*(1-C8),USD,
+Model,Monthly loan payment,=C24*(C9/12)/(1-(1+C9/12)^(-C10*12)),USD/month,
+Model,Monthly cash flow,=C21-C25,USD/month,
+Model,Annual cash flow,=C26*12,USD/year,
+Model,Cash invested,=C7*C8,USD,
+Model,Cash on cash return,=C27/C28,share,
+Model,Debt service coverage,=C21/C25,ratio,
