@@ -165,6 +165,10 @@ class CommittedCatalogTest(unittest.TestCase):
         self.assertEqual(page.count(B.ROWS_START), 1)
         self.assertEqual(page.count(B.STATS_START), 1)
         self.assertEqual(page.count("GTM-PQG7BMFT"), 2)
+        self.assertIn(
+            'href="https://benthepythondev.gumroad.com/l/ncfbzg" target="_blank" rel="noopener" data-qa-skip',
+            page,
+        )
         self.assertNotRegex(page, r"\{\w+\}|\bundefined\b|\bNaN\b")
 
     def test_markdown_index_and_llms_txt_list_every_skill(self):
