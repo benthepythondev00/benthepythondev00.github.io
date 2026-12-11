@@ -104,6 +104,10 @@ class PageTest(unittest.TestCase):
     def test_page_links_the_template_and_the_actor(self):
         self.assertIn("n8n-templates/craigslist-undervalued-deal-alert/workflow.json", self.html)
         self.assertIn("https://apify.com/benthepythondev/craigslist-real-estate-scraper", self.html)
+        self.assertIn(
+            'href="https://benthepythondev.gumroad.com/l/scekld" target="_blank" rel="noopener" data-qa-skip',
+            self.html,
+        )
 
     def test_no_placeholder_text(self):
         self.assertNotIn("lorem ipsum", self.html.lower())
