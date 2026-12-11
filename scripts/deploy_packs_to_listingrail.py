@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Deploy Listingrail /packs/ hub to Contabo (/opt/listingrail/app/site/) with dry-run & live GET/HEAD verification.
+
+Usage:
+  python3 scripts/deploy_packs_to_listingrail.py --dry-run
+  python3 scripts/deploy_packs_to_listingrail.py --apply
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PACKS_DIR = ROOT / "packs"
+REMOTE_HOST = "contabo-jump"
+REMOTE_SITE = "/opt/listingrail/app/site"
+SITE_ORIGIN = "https://listingrail.com"
+TODAY = "2026-12-11"
+
+PACK_SLUGS = [
+    "agency-client-kpi-alerting",
+    "b2b-data-ops-enrichment",
+    "b2b-recruiting-sourcing-ats",
+    "casa-it-ops",
+    "construction-takeoff-bid-tracking",
+    "creator-ugc-sponsorship-rate-card",
+    "ecommerce-competitor-pricing-sku-audit",
+    "federal-sled-grant-pipeline",
+]
+
+LLMS_SECTION_START = "## B2B ops workflow packs"
+LLMS_BLOCK = """## B2B ops workflow packs
+
+Owned-domain buyer guides and free sample previews for 8 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
+
+- [Agency Automated Client KPI & Alerting Pack](https://listingrail.com/packs/agency-client-kpi-alerting/): $49 one-time, 300-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/vqblwh)
+- [B2B Data Ops & Enrichment Automation Pack](https://listingrail.com/packs/b2b-data-ops-enrichment/): $129 one-time, 1,000-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/rdpjif)
+- [B2B Recruiting Sourcing & ATS Ops Pack](https://listingrail.com/packs/b2b-recruiting-sourcing-ats/): $79 one-time, 600-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/ncfbzg)
+- [Casa.it Ops Pack](https://listingrail.com/packs/casa-it-ops/): $99 one-time, 600-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/eueaqv)
+- [Construction Takeoff & Bid Tracking Ops Pack](https://listingrail.com/packs/construction-takeoff-bid-tracking/): $139 one-time, 550-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/noheb)
+- [Creator UGC Sponsorship & Rate-Card Ops Pack](https://listingrail.com/packs/creator-ugc-sponsorship-rate-card/): $59 one-time, 350-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/scekld)
+- [E-Commerce Competitor Pricing & SKU Audit Pack](https://listingrail.com/packs/ecommerce-competitor-pricing-sku-audit/): $59 one-time, 750-row 16-col CSV, 5-node Shopify n8n workflow, Notion tracker (Gumroad: https://benthepythondev.gumroad.com/l/oncwp)
+- [Federal & SLED Grant Pipeline Ops Pack](https://listingrail.com/packs/federal-sled-grant-pipeline/): $89 one-time, 500-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/cjbfx)
+"""
+
+SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
+
+
+def merge_llms_txt(current: str) -> str:
+    if LLMS_SECTION_START in current:
+        before, rest = current.split(LLMS_SECTION_START, 1)
+        idx = rest.find("\n## ")
+        after = rest[idx + 1 :] if idx != -1 else ""
+        return before.rstrip() + "\n\n" + LLMS_BLOCK.strip() + ("\n\n" + after.lstrip() if after else "\n")
+    marker = "\n## Optional\n"
+    if marker in current:
+        before, after = current.split(marker, 1)
+        return before.rstrip() + "\n\n" + LLMS_BLOCK.strip() + "\n" + marker + after
+    return current.rstrip() + "\n\n" + LLMS_BLOCK.strip() + "\n"
+
+
+def merge_sitemap_index(current: str) -> str:
+    if f"{SITE_ORIGIN}/sitemap-packs.xml" in current:
+        return current
+    close = "</sitemapindex>"
+    if close not in current:
+        raise ValueError("Remote sitemap.xml is not a valid <sitemapindex>")
+    return current.replace(close, f"{SITEMAP_ENTRY}\n{close}")
+
+
+def expected_live_urls() -> list[str]:
+    urls = [
+        f"{SITE_ORIGIN}/packs/",
+        f"{SITE_ORIGIN}/packs/llms.txt",
+        f"{SITE_ORIGIN}/sitemap-packs.xml",
+        f"{SITE_ORIGIN}/llms.txt",
+        f"{SITE_ORIGIN}/sitemap.xml",
+    ]
+    for slug in PACK_SLUGS:
+        urls.append(f"{SITE_ORIGIN}/packs/{slug}/")
+    return urls
+
+
+def verify_live() -> None:
+    failures: list[str] = []
+    for url in expected_live_urls():
+        for method in ("HEAD", "GET"):
+            req = urllib.request.Request(url, method=method, headers={"User-Agent": "ListingrailVerify/1.0"})
+            try:
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    if resp.status != 200:
+                        failures.append(f"{method} {url} -> HTTP {resp.status}")
+                    else:
+                        print(f"OK {method:4s} {resp.status} {url}")
+            except Exception as exc:
+                failures.append(f"{method} {url} -> {exc}")
+    if failures:
+        for f in failures:
+            print(f"FAIL {f}", file=sys.stderr)
+        sys.exit(1)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true", help="Validate local build and preview remote diff without writing")
+    parser.add_argument("--apply", action="store_true", help="Rsync packs/ to Contabo and update llms.txt + sitemap.xml")
+    parser.add_argument("--verify-only", action="store_true", help="Only run live GET and HEAD HTTP 200 checks")
+    args = parser.parse_args()
+
+    if args.verify_only:
+        verify_live()
+        return
+
+    if not args.dry_run and not args.apply:
+        parser.error("Pass --dry-run, --apply, or --verify-only")
+
+    required_local = [
+        PACKS_DIR / "index.html",
+        PACKS_DIR / "packs.css",
+        PACKS_DIR / "packs.js",
+        PACKS_DIR / "llms.txt",
+        PACKS_DIR / "sitemap-packs.xml",
+    ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS]
+    missing = [str(p) for p in required_local if not p.is_file()]
+    if missing:
+        print(f"Missing built files: {missing}", file=sys.stderr)
+        sys.exit(1)
+
+    remote_llms = subprocess.check_output(
+        ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/llms.txt"], text=True
+    )
+    remote_sitemap = subprocess.check_output(
+        ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/sitemap.xml"], text=True
+    )
+    new_llms = merge_llms_txt(remote_llms)
+    new_sitemap = merge_sitemap_index(remote_sitemap)
+
+    if args.dry_run:
+        print(f"[DRY-RUN] Verified {len(required_local)} local artifacts under {PACKS_DIR}")
+        print(f"[DRY-RUN] Would rsync {PACKS_DIR}/ -> {REMOTE_HOST}:{REMOTE_SITE}/packs/")
+        print(f"[DRY-RUN] Would copy {PACKS_DIR}/sitemap-packs.xml -> {REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml")
+        print(f"[DRY-RUN] llms.txt bytes: {len(remote_llms)} -> {len(new_llms)} (+{len(new_llms) - len(remote_llms)})")
+        print(f"[DRY-RUN] sitemap.xml bytes: {len(remote_sitemap)} -> {len(new_sitemap)} (+{len(new_sitemap) - len(remote_sitemap)})")
+        print(f"[DRY-RUN] Live URLs to verify after apply: {len(expected_live_urls())} (GET + HEAD)")
+        return
+
+    # Apply mode
+    subprocess.run(
+        ["ssh", REMOTE_HOST, f"mkdir -p {REMOTE_SITE}/packs"],
+        check=True,
+    )
+    subprocess.run(
+        ["rsync", "-az", "--delete", f"{PACKS_DIR}/", f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"],
+        check=True,
+    )
+    subprocess.run(
+        ["scp", str(PACKS_DIR / "sitemap-packs.xml"), f"{REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml"],
+        check=True,
+    )
+    subprocess.run(
+        ["ssh", REMOTE_HOST, f"cat > {REMOTE_SITE}/llms.txt"],
+        input=new_llms,
+        text=True,
+        check=True,
+    )
+    subprocess.run(
+        ["ssh", REMOTE_HOST, f"cat > {REMOTE_SITE}/sitemap.xml"],
+        input=new_sitemap,
+        text=True,
+        check=True,
+    )
+    print("Deployed /packs/, /sitemap-packs.xml, updated /llms.txt and /sitemap.xml on Contabo.")
+    verify_live()
+
+
+if __name__ == "__main__":
+    main()

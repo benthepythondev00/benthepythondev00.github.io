@@ -1,0 +1,1916 @@
+#!/usr/bin/env python3
+"""Build the Listingrail /packs/ owned-domain AEO buyer-guide & sample-preview hub.
+
+Generates:
+  packs/index.html
+  packs/packs.css
+  packs/packs.js
+  packs/llms.txt
+  packs/sitemap-packs.xml
+  packs/<slug>/index.html  (for all 8 live factory_bundles Gumroad packs)
+
+All pricing, file sizes, row counts, and Gumroad URLs are verified against live
+Gumroad product pages (2026-12-11). Zero invented claims, zero bare Product schema.
+"""
+from __future__ import annotations
+
+import html
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / "packs"
+SITE_ORIGIN = "https://listingrail.com"
+TODAY = "2026-12-11"
+GTM_ID = "GTM-PQG7BMFT"
+
+
+@dataclass
+class CompetitorRow:
+    tool: str
+    pricing: str
+    model: str
+    best_for: str
+    tradeoff: str
+
+
+@dataclass
+class PackSpec:
+    slug: str
+    name: str
+    short_name: str
+    category: str
+    team: str
+    price_usd: int
+    gumroad_url: str
+    zip_size: str
+    csv_rows: int
+    csv_filename: str
+    workflow_filename: str
+    workflow_nodes: int
+    headline: str
+    summary: str
+    buyer_problem: str
+    workflow_summary: str
+    workflow_json_preview: str
+    csv_headers: list[str]
+    csv_sample_rows: list[list[str]]
+    notion_views: list[str]
+    notion_fields: list[str]
+    roi_default_hours: float
+    roi_default_rate: int
+    roi_saas_monthly: int
+    deliverables: list[str]
+    tradeoffs: list[str]
+    competitors: list[CompetitorRow]
+    faqs: list[tuple[str, str]]
+    keywords: list[str] = field(default_factory=list)
+
+
+PACKS: list[PackSpec] = [
+    PackSpec(
+        slug="agency-client-kpi-alerting",
+        name="Agency Automated Client KPI & Alerting Pack",
+        short_name="Agency Client KPI & Alerting",
+        category="Agency Ops",
+        team="Marketing & dev-data agencies",
+        price_usd=49,
+        gumroad_url="https://benthepythondev.gumroad.com/l/vqblwh",
+        zip_size="4.69 KB",
+        csv_rows=300,
+        csv_filename="agency-client-reporting-pack_sample_300.csv",
+        workflow_filename="agency-client-reporting-pack_workflow.json",
+        workflow_nodes=4,
+        headline="Automated client KPI reporting and threshold alerts without per-client SaaS seats",
+        summary=(
+            "A one-time $49 operational kit for agencies replacing manual weekly KPI spreadsheets "
+            "and $79-$349/month reporting seats with an importable n8n workflow, 300-row sample CSV, "
+            "Notion client tracker blueprint, ROI calculator, and setup playbook."
+        ),
+        buyer_problem=(
+            "Agencies managing 10 to 40 retainer clients either burn 4 to 8 hours every Monday pulling "
+            "CPL, ROAS, and pacing figures into decks, or pay $15-$25 per client per month to SaaS "
+            "reporting dashboards that still fail to alert account managers mid-week when CPA spikes."
+        ),
+        workflow_summary=(
+            "Scheduled n8n pipeline that pulls normalized client KPI rows, compares spend and cost-per-lead "
+            "against per-client alert thresholds, and routes breach summaries to Slack or email before weekly calls."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "Agency Client KPI & Alerting Pipeline",
+                "nodes": [
+                    {"name": "Weekly KPI Schedule", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Load Client Thresholds", "type": "n8n-nodes-base.set"},
+                    {"name": "Evaluate KPI Breaches", "type": "n8n-nodes-base.code"},
+                    {"name": "Dispatch Account Alert", "type": "n8n-nodes-base.httpRequest"},
+                ],
+                "connections": {
+                    "Weekly KPI Schedule": {"main": [[{"node": "Load Client Thresholds"}]]},
+                    "Load Client Thresholds": {"main": [[{"node": "Evaluate KPI Breaches"}]]},
+                    "Evaluate KPI Breaches": {"main": [[{"node": "Dispatch Account Alert"}]]},
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=["client_id", "account_name", "channel", "spend_usd", "leads", "cpl_usd", "target_cpl_usd", "alert_state"],
+        csv_sample_rows=[
+            ["CL-104", "Northwind Dental Group", "Google Search", "4820.00", "94", "51.28", "55.00", "OK"],
+            ["CL-118", "Harborline HVAC", "Meta Lead Ads", "3190.00", "38", "83.95", "65.00", "BREACH"],
+            ["CL-127", "Vantage Legal LLP", "Google Search", "6400.00", "52", "123.08", "120.00", "WARN"],
+            ["CL-133", "Redwood Roofing Co", "Local Services", "2150.00", "49", "43.88", "50.00", "OK"],
+        ],
+        notion_views=[
+            "Active Client Health Board (grouped by alert_state: OK / WARN / BREACH)",
+            "Weekly KPI Ledger Table (sortable by CPL variance and pacing)",
+            "Escalation Log View (filtered to unresolved threshold breaches)",
+        ],
+        notion_fields=["Client Name", "Retainer Tier", "Target CPL", "Actual CPL", "7d Spend", "Alert Status", "Account Owner"],
+        roi_default_hours=5.0,
+        roi_default_rate=85,
+        roi_saas_monthly=149,
+        deliverables=[
+            "Importable n8n Workflow JSON — pre-wired automation nodes ready to import directly into n8n",
+            "Structured Sample CSV Dataset (300 rows) — clean schema ready for immediate pipeline testing",
+            "Notion Dashboard Blueprint — pre-designed views for pipeline, table tracking, and alerts",
+            "ROI Calculator CSV — plug in team volume to model monthly hours saved",
+            "Quickstart Playbook (Markdown) — step-by-step setup guide to connect credentials and go live",
+        ],
+        tradeoffs=[
+            "Not a hosted SaaS reporting portal — you run the workflow in your own n8n Cloud or self-hosted n8n instance.",
+            "Does not bundle OAuth connectors for ad platforms; you connect your own Google Ads, Meta, or Sheet credentials in n8n.",
+            "The 300-row CSV is synthetic sample data for schema and threshold testing, not live client account metrics.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$49 one-time", "Self-hosted n8n + Notion + CSV", "Agencies wanting full workflow ownership with zero per-client seat fees", "Requires your own n8n workspace and API/Sheet credentials"),
+            CompetitorRow("AgencyAnalytics", "$79-$349+/mo", "Hosted SaaS (per client)", "Turnkey white-label client logins with 80+ native OAuth integrations", "Cost scales linearly as you add client accounts"),
+            CompetitorRow("DashThis", "$49-$479/mo", "Hosted SaaS (per dashboard)", "Fast visual PDF/link dashboards for non-technical account teams", "Limited custom webhook alerting and data transformation"),
+            CompetitorRow("Swydo", "$69+/mo", "Hosted SaaS (per data source)", "PPC-focused scheduled PDF reporting", "Recurring subscription even for low-touch retainer clients"),
+        ],
+        faqs=[
+            ("What exact files are inside the Agency Automated Client KPI & Alerting Pack ZIP?", "The 4.69 KB instant download ZIP contains an importable n8n workflow JSON, a 300-row structured sample CSV dataset, a Notion dashboard blueprint in Markdown, an ROI calculator CSV, and a quickstart setup playbook."),
+            ("Do I need a paid SaaS reporting subscription to use this pack?", "No. The pack is a one-time $49 purchase on Gumroad. You run the workflow on your own self-hosted n8n instance (free open-source community edition) or an existing n8n Cloud plan."),
+            ("Does this pack connect directly to Google Ads or Meta Ads out of the box?", "You supply your own credentials inside n8n (via Google Sheets, ad-platform HTTP/API nodes, or your warehouse). The pack gives you the pre-wired workflow structure, alert logic, sample schema, and Notion tracking views."),
+            ("Can I use this across unlimited agency clients?", "Yes. One team license covers unlimited internal client accounts at your agency; resale or redistribution of the template pack itself is not permitted."),
+        ],
+        keywords=["agency client kpi reporting n8n template", "automated client alerting workflow", "agencyanalytics alternative self hosted"],
+    ),
+    PackSpec(
+        slug="b2b-data-ops-enrichment",
+        name="B2B Data Ops & Enrichment Automation Pack",
+        short_name="B2B Data Ops & Enrichment",
+        category="RevOps & Data",
+        team="RevOps & B2B data teams",
+        price_usd=129,
+        gumroad_url="https://benthepythondev.gumroad.com/l/rdpjif",
+        zip_size="10.8 KB",
+        csv_rows=1000,
+        csv_filename="b2b-data-ops-enrichment-pack_sample_1000.csv",
+        workflow_filename="b2b-data-ops-enrichment-pack_workflow.json",
+        workflow_nodes=4,
+        headline="Own your B2B lead enrichment and CRM hygiene pipeline without per-credit SaaS lock-in",
+        summary=(
+            "A one-time $129 automation kit for B2B RevOps and data teams combining an importable n8n "
+            "enrichment workflow, a 1,000-row structured sample CSV, Notion ops blueprint, ROI calculator, "
+            "and setup playbook."
+        ),
+        buyer_problem=(
+            "RevOps teams pay $149 to $800+ per month for waterfall enrichment tools where every re-run "
+            "burns credits, deduplication rules are locked inside proprietary tables, and exporting clean "
+            "normalized schemas to Postgres or HubSpot requires fragile glue scripts."
+        ),
+        workflow_summary=(
+            "Importable n8n pipeline that ingests raw domain or company rows, normalizes fields, routes "
+            "enrichment calls through your own API keys, and logs verified records into your CRM or Notion tracker."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "B2B Data Ops & Enrichment Pipeline",
+                "nodes": [
+                    {"name": "Batch Schedule Trigger", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Normalize Domain Keys", "type": "n8n-nodes-base.code"},
+                    {"name": "Enrich Company Payload", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Upsert Verified Record", "type": "n8n-nodes-base.set"},
+                ],
+                "connections": {
+                    "Batch Schedule Trigger": {"main": [[{"node": "Normalize Domain Keys"}]]},
+                    "Normalize Domain Keys": {"main": [[{"node": "Enrich Company Payload"}]]},
+                    "Enrich Company Payload": {"main": [[{"node": "Upsert Verified Record"}]]},
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=["account_id", "company_domain", "industry", "employee_band", "tech_stack_signal", "enrichment_status", "updated_at"],
+        csv_sample_rows=[
+            ["ACC-0041", "meridianlogistics.io", "Freight & Logistics", "51-200", "HubSpot; Snowflake", "VERIFIED", "2026-12-01"],
+            ["ACC-0042", "kestrelbio.com", "Biotech", "11-50", "Salesforce; AWS", "VERIFIED", "2026-12-01"],
+            ["ACC-0043", "foundryworks.co", "Industrial SaaS", "201-500", "Segment; Postgres", "NEEDS_REVIEW", "2026-12-02"],
+            ["ACC-0044", "northstarfreight.net", "Supply Chain", "51-200", "Pipedrive; Stripe", "VERIFIED", "2026-12-02"],
+        ],
+        notion_views=[
+            "Enrichment Queue (grouped by enrichment_status)",
+            "Account Schema Ledger (1,000-row benchmark structure)",
+            "Data Quality Exceptions (missing domain, bounced email, stale sync)",
+        ],
+        notion_fields=["Company Domain", "Industry", "Employee Band", "CRM ID", "Enrichment Source", "Confidence Score", "Last Synced"],
+        roi_default_hours=6.0,
+        roi_default_rate=95,
+        roi_saas_monthly=349,
+        deliverables=[
+            "Importable n8n Workflow JSON — pre-wired enrichment and normalization nodes",
+            "Structured Sample CSV Dataset (1,000 rows) — schema benchmark for immediate pipeline testing",
+            "Notion Dashboard Blueprint — views for enrichment queue, CRM mapping, and error alerts",
+            "ROI Calculator CSV — compare one-time workflow ownership vs monthly credit platforms",
+            "Quickstart Playbook (Markdown) — credential mapping and schedule activation checklist",
+        ],
+        tradeoffs=[
+            "Does not include bundled third-party enrichment API credits (you bring your own Clearbit, Apollo, Hunter, or Apify API keys).",
+            "The 1,000-row CSV is structured sample data for testing schema mapping and dedupe logic, not a purchased lead list.",
+            "Best suited for technical RevOps teams comfortable running n8n rather than buyers expecting a turnkey web UI.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$129 one-time", "Self-hosted n8n + Notion + CSV", "RevOps teams wanting transparent enrichment logic and BYO API keys", "You supply your own enrichment API keys and n8n host"),
+            CompetitorRow("Clay", "$149-$800/mo", "Hosted SaaS + credits", "Visual multi-provider waterfall spreadsheets with 75+ built-in providers", "High recurring cost; credit burn on large list refreshes"),
+            CompetitorRow("Apollo.io", "$49-$119/user/mo", "Hosted SaaS database", "Teams wanting an all-in-one contact database plus sequencer", "Per-seat pricing and export credit caps"),
+            CompetitorRow("HubSpot Breeze Intelligence", "Enterprise add-on", "Hosted CRM add-on", "Organizations standardized exclusively on HubSpot Enterprise", "Locked to HubSpot ecosystem; opaque credit tiers"),
+        ],
+        faqs=[
+            ("Is the 1,000-row CSV a list of real B2B email leads I can cold-email?", "No. It is a 1,000-row structured sample dataset designed to test your n8n ingestion, deduplication, and Notion schema mapping before connecting live CRM or API sources."),
+            ("Why pay $129 once instead of using Clay or Apollo?", "If you already hold API keys for data providers or run Apify/webhook scrapers, this pack gives you a reusable n8n + Notion architecture with zero monthly platform fee. If you want a hosted database of pre-scraped contacts, Clay or Apollo is a better fit."),
+            ("What file size and format is the download?", "Instant 10.8 KB ZIP download via Gumroad containing the n8n JSON workflow, 1,000-row sample CSV, Notion blueprint Markdown, ROI calculator CSV, and quickstart playbook."),
+            ("Can my team customize the n8n nodes after import?", "Yes. The workflow JSON is plain, editable n8n configuration with no obfuscation or vendor lock-in."),
+        ],
+        keywords=["b2b data enrichment n8n workflow", "clay alternative self hosted n8n", "revops data ops automation pack"],
+    ),
+    PackSpec(
+        slug="b2b-recruiting-sourcing-ats",
+        name="B2B Recruiting Sourcing & ATS Ops Pack",
+        short_name="Recruiting Sourcing & ATS",
+        category="Recruiting Ops",
+        team="Recruiting & talent ops teams",
+        price_usd=79,
+        gumroad_url="https://benthepythondev.gumroad.com/l/ncfbzg",
+        zip_size="7.39 KB",
+        csv_rows=600,
+        csv_filename="b2b-recruiting-sourcing-ops-pack_sample_600.csv",
+        workflow_filename="b2b-recruiting-sourcing-ops-pack_workflow.json",
+        workflow_nodes=3,
+        headline="Standardize candidate sourcing intake and ATS pipeline handoffs in n8n and Notion",
+        summary=(
+            "A one-time $79 operational kit for recruiting ops teams combining an importable 3-node n8n "
+            "workflow, a 600-row structured sample CSV, a Notion workspace blueprint, and an ROI spreadsheet calculator."
+        ),
+        buyer_problem=(
+            "Recruiting agencies and internal talent teams juggle candidate exports from LinkedIn, Wellfound, "
+            "and Greenhouse/Lever while paying $99-$500+/month for sourcing CRMs that still require manual "
+            "stage updates and duplicate cleanup."
+        ),
+        workflow_summary=(
+            "Importable 3-node n8n automation starter ready to connect your candidate intake webhook or schedule "
+            "to your ATS or Notion recruiting workspace."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "B2B Recruiting Sourcing & ATS Pipeline",
+                "nodes": [
+                    {"name": "Sourcing Schedule Trigger", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Fetch & Map Candidate Rows", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Format ATS Handoff Payload", "type": "n8n-nodes-base.set"},
+                ],
+                "connections": {
+                    "Sourcing Schedule Trigger": {"main": [[{"node": "Fetch & Map Candidate Rows"}]]},
+                    "Fetch & Map Candidate Rows": {"main": [[{"node": "Format ATS Handoff Payload"}]]},
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=["id", "entity_name", "metric_value", "currency", "captured_at"],
+        csv_sample_rows=[
+            ["REC-001", "Senior Backend Engineer — Berlin", "95000", "EUR", "2026-12-01T08:00:00Z"],
+            ["REC-002", "Staff Data Engineer — Remote US", "185000", "USD", "2026-12-01T08:05:00Z"],
+            ["REC-003", "Principal DevOps Lead — London", "118000", "GBP", "2026-12-01T08:10:00Z"],
+            ["REC-004", "Head of RevOps — Austin", "162000", "USD", "2026-12-01T08:15:00Z"],
+        ],
+        notion_views=[
+            "Requisition Pipeline Table (role, compensation band, stage, owner)",
+            "Sourcing Funnel Board (Sourced -> Screened -> Submitted -> Offer)",
+            "Weekly Placement Velocity Summary",
+        ],
+        notion_fields=["Requisition ID", "Role / Entity", "Comp Metric", "Currency", "Captured Timestamp", "Pipeline Stage"],
+        roi_default_hours=4.5,
+        roi_default_rate=75,
+        roi_saas_monthly=129,
+        deliverables=[
+            "Importable n8n Workflow (b2b-recruiting-sourcing-ops-pack_workflow.json) — 3-node starter pipeline",
+            "Structured Sample Dataset (b2b-recruiting-sourcing-ops-pack_sample_600.csv) — 600 populated rows across id, entity_name, metric_value, currency, captured_at",
+            "Notion Workspace Blueprint (NOTION_TEMPLATE.md) — pre-structured database views for tables and pipelines",
+            "ROI Spreadsheet Calculator CSV — model sourcing hours saved per recruiter",
+        ],
+        tradeoffs=[
+            "The 3-node n8n workflow is a starter pipeline skeleton — you configure your own ATS API endpoint (Greenhouse, Lever, Ashby) and credentials inside n8n.",
+            "The 600-row CSV uses a generic 5-column schema (id, entity_name, metric_value, currency, captured_at) for immediate import and schema checks; extend columns to match your ATS.",
+            "Does not include LinkedIn scraping or candidate email lookup credits.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$79 one-time", "n8n JSON + Notion + 600-row CSV", "Lean recruiting teams building a custom n8n + Notion sourcing bridge", "Starter 3-node workflow requires adding your ATS API credentials"),
+            CompetitorRow("Recruiterflow", "$99-$129/user/mo", "Hosted Recruiting CRM/ATS", "Agencies wanting built-in email sequences and Chrome extension", "Per-seat recurring subscription every month"),
+            CompetitorRow("Gem", "Custom (~$500+/mo)", "Enterprise Sourcing CRM", "In-house enterprise talent teams needing deep Greenhouse/Workday sync", "Annual enterprise contract and implementation overhead"),
+            CompetitorRow("Greenhouse / Lever", "$300+/mo", "Full ATS Platform", "Companies needing compliant job boards, scorecards, and offer letters", "Heavyweight when you only need a lightweight sourcing ops layer"),
+        ],
+        faqs=[
+            ("What columns are in the 600-row sample CSV?", "The live file b2b-recruiting-sourcing-ops-pack_sample_600.csv contains 600 populated records across five schema-check columns: id, entity_name, metric_value, currency, and captured_at."),
+            ("Does this replace Greenhouse, Lever, or Ashby?", "No. It is a lightweight ops bridge and Notion workspace blueprint that pairs with an existing ATS or runs a boutique agency's sourcing pipeline without per-seat CRM fees."),
+            ("How many nodes are in the included n8n workflow?", "It ships as a clean 3-node importable n8n JSON workflow (b2b-recruiting-sourcing-ops-pack_workflow.json) ready to import and bind to your ATS or job-board API credentials."),
+            ("Is there a recurring subscription?", "No. It is a single $79 one-time payment on Gumroad with instant ZIP download (7.39 KB)."),
+        ],
+        keywords=["recruiting ops n8n template", "b2b sourcing ats workflow", "notion recruiting pipeline blueprint"],
+    ),
+    PackSpec(
+        slug="casa-it-ops",
+        name="Casa.it Ops Pack",
+        short_name="Casa.it Proptech Ops",
+        category="Real Estate & Proptech",
+        team="Italian proptech & brokerage teams",
+        price_usd=99,
+        gumroad_url="https://benthepythondev.gumroad.com/l/eueaqv",
+        zip_size="7.17 KB",
+        csv_rows=600,
+        csv_filename="casa-it-ops-pack_sample_600.csv",
+        workflow_filename="casa-it-ops-pack_workflow.json",
+        workflow_nodes=3,
+        headline="Italian property listing ops blueprint for Casa.it monitoring in n8n and Notion",
+        summary=(
+            "A one-time $99 operational kit for Italian proptech and real-estate investment teams combining "
+            "an importable 3-node n8n workflow, 600-row structured sample CSV, Notion property pipeline "
+            "blueprint, and ROI calculator."
+        ),
+        buyer_problem=(
+            "Italian brokerages, short-term rental operators, and proptech analysts monitoring Casa.it "
+            "spend hours checking new listings and price cuts manually because Casa.it has no public developer "
+            "API and custom scraping retainers cost $500-$1,500/month."
+        ),
+        workflow_summary=(
+            "Importable 3-node n8n automation pipeline structured to ingest normalized property rows from "
+            "an Italian portal extractor (such as benthepythondev/casa-it-scraper on Apify or Listingrail Italy feeds) "
+            "into your Notion deal desk."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "Casa.it Deal Ops Pipeline",
+                "nodes": [
+                    {"name": "Daily Italy Market Trigger", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Fetch Casa.it Dataset Endpoint", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Normalize Listing Schema", "type": "n8n-nodes-base.set"},
+                ],
+                "connections": {
+                    "Daily Italy Market Trigger": {"main": [[{"node": "Fetch Casa.it Dataset Endpoint"}]]},
+                    "Fetch Casa.it Dataset Endpoint": {"main": [[{"node": "Normalize Listing Schema"}]]},
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=["id", "entity_name", "metric_value", "currency", "captured_at"],
+        csv_sample_rows=[
+            ["CIT-201", "Trilocale Porta Romana — Milano", "485000", "EUR", "2026-12-01T07:00:00Z"],
+            ["CIT-202", "Bilocale Prati — Roma", "340000", "EUR", "2026-12-01T07:02:00Z"],
+            ["CIT-203", "Attico Centro Storico — Bologna", "520000", "EUR", "2026-12-01T07:05:00Z"],
+            ["CIT-204", "Quadrilocale San Salvario — Torino", "275000", "EUR", "2026-12-01T07:08:00Z"],
+        ],
+        notion_views=[
+            "Italy Acquisition Pipeline (sortable by EUR price and capture date)",
+            "Price-Cut Watchlist View (flagging updated valuations)",
+            "City Benchmark Summary Table",
+        ],
+        notion_fields=["Listing ID", "Property Title / Zone", "Asking Price", "Currency (EUR)", "Captured Timestamp"],
+        roi_default_hours=5.0,
+        roi_default_rate=80,
+        roi_saas_monthly=299,
+        deliverables=[
+            "Importable n8n Workflow (casa-it-ops-pack_workflow.json) — 3-node automation pipeline",
+            "Structured Sample Dataset (casa-it-ops-pack_sample_600.csv) — 600 populated records for schema checks",
+            "Notion Workspace Blueprint (NOTION_TEMPLATE.md) — pre-structured database views for property tables and pipelines",
+            "ROI Spreadsheet Calculator CSV — estimate hours saved vs manual portal review",
+        ],
+        tradeoffs=[
+            "Does not include live Casa.it scraping compute or proxy credits — pair it with your own Apify Casa.it actor token or Listingrail API key.",
+            "The 600-row CSV uses a 5-column schema-check format (id, entity_name, metric_value, currency, captured_at) for testing imports; it is not a live dump of active Casa.it ads.",
+            "Designed for teams running n8n + Notion who want a clean operational scaffold rather than a hosted portal.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$99 one-time", "n8n JSON + Notion + 600-row CSV", "Proptech & brokerage ops teams pairing an extractor with Notion/n8n", "Requires your own live data source (Apify actor or API key)"),
+            CompetitorRow("Listingrail Italy API", "$0-$149/mo", "Hosted Real Estate API", "Teams needing live Immobiliare.it & Idealista JSON without managing scrapers", "Covers 22 portals via API; Casa.it ops specifically uses Apify + this pack"),
+            CompetitorRow("Custom Scraping Retainer", "$500-$1,500/mo", "Managed agency build", "Funds requiring custom legal/SLA agreements and bespoke ML scoring", "High monthly burn and slow iteration"),
+            CompetitorRow("Bright Data Datasets", "$500+/mo min", "Enterprise dataset vendor", "Large institutions buying bulk historical snapshots", "High minimum spend and rigid delivery cadence"),
+        ],
+        faqs=[
+            ("Does the Casa.it Ops Pack include live scraping or proxies?", "No. The pack is the operational workflow kit (importable 3-node n8n JSON, 600-row schema-check CSV, Notion blueprint, and ROI calculator). To feed live listings into it, connect your own Apify Casa.it scraper token or Listingrail Italy API key."),
+            ("What exact files are in the 7.17 KB ZIP?", "casa-it-ops-pack_workflow.json (3-node n8n workflow), casa-it-ops-pack_sample_600.csv (600 rows across id, entity_name, metric_value, currency, captured_at), NOTION_TEMPLATE.md, and the ROI calculator CSV."),
+            ("Is this pack useful if I also track Idealista or Immobiliare.it?", "Yes. Because the n8n workflow and Notion schema normalize listings into a uniform table, you can point the HTTP node at Listingrail's Idealista or Immobiliare.it endpoints as well."),
+            ("How is payment and invoicing handled?", "One-time $99 purchase via Gumroad, which acts as Merchant of Record and issues a VAT-compliant invoice automatically."),
+        ],
+        keywords=["casa.it n8n workflow", "casa.it real estate ops pack", "italian proptech automation template"],
+    ),
+    PackSpec(
+        slug="construction-takeoff-bid-tracking",
+        name="Construction Takeoff & Bid Tracking Ops Pack",
+        short_name="Construction Takeoff & Bids",
+        category="Construction Ops",
+        team="Estimators & general contractors",
+        price_usd=139,
+        gumroad_url="https://benthepythondev.gumroad.com/l/noheb",
+        zip_size="6.98 KB",
+        csv_rows=550,
+        csv_filename="construction-takeoff-bid-ops-pack_sample_550.csv",
+        workflow_filename="construction-takeoff-bid-ops-pack_workflow.json",
+        workflow_nodes=3,
+        headline="Track construction bid packages and takeoff deadlines without $300/month estimating seats",
+        summary=(
+            "A one-time $139 operational kit for construction ops and estimating teams combining an importable "
+            "3-node n8n workflow, a 550-row structured sample CSV, a Notion bid-desk blueprint, and an ROI calculator."
+        ),
+        buyer_problem=(
+            "Mid-sized contractors and specialty trade estimators lose high-margin bids when invitations sit "
+            "buried in email threads, while enterprise suites like BuildingConnected Pro or Procore Estimating "
+            "lock small estimating teams into $300+/month annual contracts."
+        ),
+        workflow_summary=(
+            "Importable 3-node n8n pipeline designed to standardize incoming bid rows, log estimated contract "
+            "values, and keep your Notion takeoff and bid-calendar views current."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "Construction Takeoff & Bid Tracking Pipeline",
+                "nodes": [
+                    {"name": "Bid Intake Schedule", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Fetch Bid Log Source", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Map Bid Package Fields", "type": "n8n-nodes-base.set"},
+                ],
+                "connections": {
+                    "Bid Intake Schedule": {"main": [[{"node": "Fetch Bid Log Source"}]]},
+                    "Fetch Bid Log Source": {"main": [[{"node": "Map Bid Package Fields"}]]},
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=["id", "entity_name", "metric_value", "currency", "captured_at"],
+        csv_sample_rows=[
+            ["BID-410", "Riverside Medical Wing — Mechanical", "642000", "USD", "2026-12-01T09:00:00Z"],
+            ["BID-411", "Oakridge School Roof Replacement", "288500", "USD", "2026-12-01T09:15:00Z"],
+            ["BID-412", "Westport Warehouse Concrete Slab", "415000", "USD", "2026-12-01T09:30:00Z"],
+            ["BID-413", "Harborview Mixed-Use Electrical", "519000", "USD", "2026-12-01T09:45:00Z"],
+        ],
+        notion_views=[
+            "Active Bid Calendar (ordered by submission deadline)",
+            "Takeoff Status Board (Invited -> Takeoff In Progress -> Submitted -> Awarded)",
+            "Bid Value & Hit-Rate Ledger",
+        ],
+        notion_fields=["Bid ID", "Project / Trade Scope", "Estimated Value", "Currency", "Captured Timestamp", "Estimator"],
+        roi_default_hours=5.5,
+        roi_default_rate=90,
+        roi_saas_monthly=300,
+        deliverables=[
+            "Importable n8n Workflow (construction-takeoff-bid-ops-pack_workflow.json) — 3-node automation pipeline",
+            "Structured Sample Dataset (construction-takeoff-bid-ops-pack_sample_550.csv) — 550 populated rows for schema checks",
+            "Notion Workspace Blueprint (NOTION_TEMPLATE.md) — pre-structured database views for bid tracking and pipelines",
+            "ROI Spreadsheet Calculator CSV — quantify estimating hours recovered per bid cycle",
+        ],
+        tradeoffs=[
+            "Does not perform CAD/PDF blueprint takeoff measurement itself — pair with your existing PDF takeoff tool (Bluebeam, PlanSwift, or Stack) for quantity counts.",
+            "The 550-row CSV uses a 5-column schema-check format (id, entity_name, metric_value, currency, captured_at) so you can validate imports immediately before adding trade-specific columns.",
+            "You configure your own email/spreadsheet/ERP trigger credentials inside n8n.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$139 one-time", "n8n JSON + Notion + 550-row CSV", "Specialty contractors & estimators wanting a clean bid-tracking ops hub with zero seat fees", "Not a PDF blueprint measurement tool; starter 3-node workflow"),
+            CompetitorRow("BuildingConnected Pro", "$300+/mo", "Autodesk SaaS network", "Large GCs managing hundreds of subcontractor invite lists", "Annual enterprise seat cost and steep onboarding"),
+            CompetitorRow("PlanSwift", "$1,749/yr/license", "Desktop takeoff software", "Estimators needing on-screen PDF area/linear takeoff measurement", "Desktop-only license; weak cross-team bid pipeline tracking"),
+            CompetitorRow("Procore Estimating", "Custom annual", "Enterprise construction ERP", "Large commercial builders standardizing full project financials", "Multi-thousand-dollar annual contract"),
+        ],
+        faqs=[
+            ("Does this pack do automated PDF blueprint takeoffs?", "No. It is a bid-tracking and takeoff operations kit (n8n workflow JSON, 550-row sample CSV, Notion workspace blueprint, and ROI calculator). You still use Bluebeam, PlanSwift, or your preferred tool to measure drawings."),
+            ("What is inside the 6.98 KB ZIP download?", "construction-takeoff-bid-ops-pack_workflow.json (3-node n8n pipeline), construction-takeoff-bid-ops-pack_sample_550.csv (550 schema-check rows), NOTION_TEMPLATE.md, and the ROI spreadsheet calculator CSV."),
+            ("Can multiple estimators on my team share the Notion workspace and workflow?", "Yes. One $139 purchase covers internal use across your estimating team with no per-seat renewal fees."),
+            ("How long does it take to import into n8n?", "Importing the JSON file takes under 2 minutes; connecting your Google Sheet, Notion database, or email intake credentials typically takes 15-30 minutes."),
+        ],
+        keywords=["construction bid tracking n8n template", "construction takeoff ops notion", "buildingconnected alternative small contractor"],
+    ),
+    PackSpec(
+        slug="creator-ugc-sponsorship-rate-card",
+        name="Creator UGC Sponsorship & Rate-Card Ops Pack",
+        short_name="Creator UGC & Rate Cards",
+        category="Creator & UGC Ops",
+        team="Creator partnerships & UGC agencies",
+        price_usd=59,
+        gumroad_url="https://benthepythondev.gumroad.com/l/scekld",
+        zip_size="5.31 KB",
+        csv_rows=350,
+        csv_filename="creator-ugc-sponsorship-ops-pack_sample_350.csv",
+        workflow_filename="creator-ugc-sponsorship-ops-pack_workflow.json",
+        workflow_nodes=3,
+        headline="Run UGC creator rate cards and sponsorship deliverables without $199-$999/month influencer platforms",
+        summary=(
+            "A one-time $59 operational kit for creator partnerships and UGC brand teams combining an importable "
+            "3-node n8n workflow, a 350-row structured sample CSV, a Notion campaign blueprint, and an ROI calculator."
+        ),
+        buyer_problem=(
+            "DTC brands and UGC agencies managing 20 to 150 creators pay $199 to $999+/month for influencer "
+            "CRMs like Modash or Grin just to track creator rate cards, usage-rights windows, and deliverable "
+            "approvals that fit cleanly inside Notion and n8n."
+        ),
+        workflow_summary=(
+            "Importable 3-node n8n workflow structured to sync creator campaign rows, rate-card figures, and "
+            "deliverable check-ins into your Notion creator partnerships workspace."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "Creator UGC Sponsorship & Rate-Card Pipeline",
+                "nodes": [
+                    {"name": "Campaign Check Schedule", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Pull Creator Metrics Endpoint", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Format Rate-Card Record", "type": "n8n-nodes-base.set"},
+                ],
+                "connections": {
+                    "Campaign Check Schedule": {"main": [[{"node": "Pull Creator Metrics Endpoint"}]]},
+                    "Pull Creator Metrics Endpoint": {"main": [[{"node": "Format Rate-Card Record"}]]},
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=["id", "entity_name", "metric_value", "currency", "captured_at"],
+        csv_sample_rows=[
+            ["UGC-101", "@maya.kitchen — 3x TikTok Hooks + Raw", "1250", "USD", "2026-12-01T10:00:00Z"],
+            ["UGC-102", "@devonruns — YouTube Integration 60s", "2800", "USD", "2026-12-01T10:10:00Z"],
+            ["UGC-103", "@claraskin — IG Reel + 90d Whitelisting", "950", "USD", "2026-12-01T10:20:00Z"],
+            ["UGC-104", "@tomasgear — Unboxing Bundle (4 Clips)", "1400", "EUR", "2026-12-01T10:30:00Z"],
+        ],
+        notion_views=[
+            "Creator Rate-Card Directory (sortable by deliverable rate and currency)",
+            "Sponsorship Production Board (Briefed -> Filming -> Review -> Paid)",
+            "Campaign Spend & Deliverable Tracker",
+        ],
+        notion_fields=["Deal ID", "Creator & Deliverable Scope", "Rate Card Fee", "Currency", "Captured Timestamp", "Usage Rights"],
+        roi_default_hours=4.0,
+        roi_default_rate=70,
+        roi_saas_monthly=199,
+        deliverables=[
+            "Importable n8n Workflow (creator-ugc-sponsorship-ops-pack_workflow.json) — 3-node automation pipeline",
+            "Structured Sample Dataset (creator-ugc-sponsorship-ops-pack_sample_350.csv) — 350 populated rows for schema checks",
+            "Notion Workspace Blueprint (NOTION_TEMPLATE.md) — pre-structured database views for creator tables and campaign pipelines",
+            "ROI Spreadsheet Calculator CSV — compare one-time ops ownership vs monthly influencer SaaS",
+        ],
+        tradeoffs=[
+            "Does not include a searchable database of millions of influencer profiles (use Modash or TikTok Creator Marketplace for cold discovery).",
+            "Does not process creator payouts or 1099/W-9 tax forms natively; keep Stripe, Wise, or Bill.com for disbursements.",
+            "The 350-row CSV uses a 5-column schema-check structure (id, entity_name, metric_value, currency, captured_at) for immediate testing.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$59 one-time", "n8n JSON + Notion + 350-row CSV", "DTC brands & UGC agencies managing active creator rosters and rate cards", "No built-in influencer discovery database or payout rail"),
+            CompetitorRow("Modash", "$199-$499/mo", "Hosted SaaS", "Brands needing audience-demographics search across 250M+ profiles", "Recurring monthly spend even during off-season months"),
+            CompetitorRow("Grin", "$999+/mo", "Enterprise Creator Platform", "Large consumer brands running Shopify gifting + affiliate payouts at scale", "Annual contract lock-in; overkill for lean UGC teams"),
+            CompetitorRow("Aspire", "Custom annual", "Enterprise Creator Platform", "High-volume ambassador programs with managed marketplace", "High platform fee and multi-week onboarding"),
+        ],
+        faqs=[
+            ("Who is the Creator UGC Sponsorship & Rate-Card Ops Pack built for?", "DTC marketing leads, talent managers, and UGC agencies who already source creators and want a structured Notion + n8n system for rate cards, deliverables, and campaign tracking without paying $199+/month."),
+            ("What files are included in the 5.31 KB ZIP?", "creator-ugc-sponsorship-ops-pack_workflow.json (3-node n8n workflow), creator-ugc-sponsorship-ops-pack_sample_350.csv (350 rows across id, entity_name, metric_value, currency, captured_at), NOTION_TEMPLATE.md, and the ROI spreadsheet calculator CSV."),
+            ("Can I pair this with automated creator stats?", "Yes. You can connect the n8n HTTP Request node to a creator stats API (such as our SocialBlade MCP or TikTok/Instagram profile endpoints) to refresh follower counts automatically."),
+            ("Is this a one-time purchase?", "Yes — $59 once on Gumroad with instant ZIP download and no recurring subscription."),
+        ],
+        keywords=["ugc creator rate card notion template", "influencer sponsorship n8n workflow", "modash grin alternative notion"],
+    ),
+    PackSpec(
+        slug="ecommerce-competitor-pricing-sku-audit",
+        name="E-Commerce Competitor Pricing & SKU Audit Pack",
+        short_name="E-Commerce Pricing & SKU Audit",
+        category="E-Commerce Ops",
+        team="Shopify & DTC catalog teams",
+        price_usd=59,
+        gumroad_url="https://benthepythondev.gumroad.com/l/oncwp",
+        zip_size="28.9 KB",
+        csv_rows=750,
+        csv_filename="ecom-catalog-pricing-pack_sku_audit_750.csv",
+        workflow_filename="ecom-catalog-pricing-pack_workflow.json",
+        workflow_nodes=5,
+        headline="Audit 750+ Shopify SKUs for gross margin, price gaps, and MAP violations without $99-$399/month subscriptions",
+        summary=(
+            "A one-time $59 kit for Shopify and DTC catalog teams: a 750-row 16-column SKU audit sheet, "
+            "an importable 5-node n8n workflow that fetches your Shopify catalog and computes variant margins, "
+            "a 2-database Notion tracker with exact formulas, an ROI calculator, and a setup playbook."
+        ),
+        buyer_problem=(
+            "Catalog managers who only need weekly or monthly SKU margin and MAP audits are forced into "
+            "$99-$399/month repricing subscriptions like Prisync or Priceva, even when they already receive "
+            "competitor price sheets from distributors or run periodic spot checks."
+        ),
+        workflow_summary=(
+            "5 working n8n nodes (daily trigger, settings, Shopify Admin API catalog fetch, Code node computing "
+            "gross margin per variant, and Google Sheets append) plus an embedded setup note."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "Shopify SKU Margin & Audit Append",
+                "nodes": [
+                    {"name": "Daily Catalog Trigger", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Store & Margin Settings", "type": "n8n-nodes-base.set"},
+                    {"name": "Fetch Shopify Catalog", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Compute Variant Margin & Gap", "type": "n8n-nodes-base.code"},
+                    {"name": "Append Audit Row to Sheets", "type": "n8n-nodes-base.googleSheets"},
+                ],
+            },
+            indent=2,
+        ),
+        csv_headers=["sku", "our_price", "competitor_price", "landed_cost", "gross_margin_pct", "price_gap_usd", "map_price", "below_map_flag"],
+        csv_sample_rows=[
+            ["SKU-1001", "89.00", "84.00", "34.50", "61.2%", "+5.00", "85.00", "TRUE"],
+            ["SKU-1002", "129.00", "139.00", "51.00", "60.5%", "-10.00", "125.00", "FALSE"],
+            ["SKU-1003", "44.00", "42.50", "19.80", "55.0%", "+1.50", "44.00", "TRUE"],
+            ["SKU-1004", "210.00", "210.00", "88.00", "58.1%", "0.00", "199.00", "FALSE"],
+        ],
+        notion_views=[
+            "Below-MAP Alert View (filtered to below_map_flag = TRUE)",
+            "Low-Margin SKU Audit Table (sorted ascending by gross_margin_pct)",
+            "Catalog Price-Gap Board (grouped by price competitiveness)",
+        ],
+        notion_fields=["SKU", "Our Price", "Competitor Price", "Landed Cost", "Gross Margin Formula", "Price Gap ($ / %)", "MAP Price", "Below-MAP Flag", "Stock State"],
+        roi_default_hours=4.0,
+        roi_default_rate=75,
+        roi_saas_monthly=199,
+        deliverables=[
+            "SKU Audit Sheet (ecom-catalog-pricing-pack_sku_audit_750.csv) — 750 rows across 16 columns (competitor price, our price, landed cost, gross margin, price gap $ and %, MAP price, below-MAP flag, stock state, timestamp)",
+            "5-Node n8n Workflow (ecom-catalog-pricing-pack_workflow.json) — daily trigger, settings, Shopify catalog fetch, Code node computing margin per variant, Google Sheets append",
+            "Notion Tracker Blueprint (NOTION_TEMPLATE.md) — 2 databases, exact formula text for margin, gap, and below-MAP, plus 3 saved views",
+            "ROI Calculator CSV (ecom-catalog-pricing-pack_calculator.csv) — every formula written out for payback and Year-1 savings",
+            "Setup Playbook (PLAYBOOK.md) — step-by-step Shopify read_products token and Google Sheets wiring",
+        ],
+        tradeoffs=[
+            "No competitor website scraping and no hosted monitoring — the n8n workflow reads your own Shopify catalog; competitor prices stay blank until you paste a distributor sheet or connect a feed you own.",
+            "The 750 rows in the CSV are generated fictional sample data for schema and formula testing, not live retail prices.",
+            "Requires n8n, a Google Sheet, and a Shopify Admin API token with read_products scope.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$59 one-time", "5-node n8n + 16-col CSV + Notion", "Shopify & DTC teams auditing catalog margins and MAP on their own schedule", "Does not scrape rival websites automatically"),
+            CompetitorRow("Prisync", "$99-$399/mo", "Hosted SaaS monitoring", "Stores needing automated daily scraping of 100 to 5,000 competitor URLs", "Recurring monthly cost ($1,188-$4,788/yr)"),
+            CompetitorRow("Priceva", "$0-$199/mo", "Hosted SaaS (metered checks)", "Teams wanting a managed competitor price tracker with a small free tier", "Metered check limits; monthly subscription for scale"),
+            CompetitorRow("Repricer.com", "$99-$499/mo", "Automated marketplace repricer", "High-volume Amazon, eBay, and Walmart Buy Box sellers", "Built for marketplace Buy Box automation, not DTC margin audits"),
+        ],
+        faqs=[
+            ("Does the E-Commerce Competitor Pricing & SKU Audit Pack scrape competitor sites?", "No. The 5-node n8n workflow reads your own Shopify catalog via read_products and appends variant margins to Google Sheets. You supply competitor prices from your own feed, distributor sheet, or scraper."),
+            ("How many columns and rows are in the audit CSV?", "750 sample rows across 16 columns including competitor price, our price, landed cost, gross margin, price gap in dollars and percent, MAP price, below-MAP flag, stock state, and timestamp."),
+            ("Does it include a refund guarantee?", "Yes — $59 one-time purchase on Gumroad with instant 28.9 KB ZIP download and a 60-day money-back guarantee."),
+            ("What do I need to run the workflow?", "An n8n workspace (self-hosted or cloud), a Google Sheet, and a Shopify Admin API token with read_products permission."),
+        ],
+        keywords=["ecommerce competitor pricing audit csv", "shopify sku margin n8n workflow", "prisync alternative one time"],
+    ),
+    PackSpec(
+        slug="federal-sled-grant-pipeline",
+        name="Federal & SLED Grant Pipeline Ops Pack",
+        short_name="Federal & SLED Grant Ops",
+        category="Grants & GovTech",
+        team="Grant writers, nonprofits & SLED teams",
+        price_usd=89,
+        gumroad_url="https://benthepythondev.gumroad.com/l/cjbfx",
+        zip_size="6.52 KB",
+        csv_rows=500,
+        csv_filename="federal-sled-grant-ops-pack_sample_500.csv",
+        workflow_filename="federal-sled-grant-ops-pack_workflow.json",
+        workflow_nodes=3,
+        headline="Organize federal and SLED grant deadlines in n8n and Notion without $179-$349/month SaaS contracts",
+        summary=(
+            "A one-time $89 operational kit for grant writers, nonprofits, university research offices, and "
+            "SLED capture teams: an importable n8n workflow JSON, 500-row sample CSV dataset, Notion dashboard "
+            "blueprint, ROI calculator CSV, and quickstart setup file."
+        ),
+        buyer_problem=(
+            "Small nonprofits and state/local/education (SLED) capture teams rely on Grants.gov alerts and "
+            "messy spreadsheets because dedicated grant suites like Instrumentl ($179-$349/month) eat into "
+            "program budgets that need to go directly to delivery."
+        ),
+        workflow_summary=(
+            "Importable n8n workflow structured to ingest grant opportunity rows (from Grants.gov RSS/API or "
+            "state procurement feeds) and keep your Notion deadline calendar and eligibility pipeline updated."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "Federal & SLED Grant Pipeline Ops",
+                "nodes": [
+                    {"name": "Daily Grant Feed Trigger", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Fetch Grant Opportunity Feed", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Normalize NOFO & Deadline Fields", "type": "n8n-nodes-base.set"},
+                ],
+                "connections": {
+                    "Daily Grant Feed Trigger": {"main": [[{"node": "Fetch Grant Opportunity Feed"}]]},
+                    "Fetch Grant Opportunity Feed": {"main": [[{"node": "Normalize NOFO & Deadline Fields"}]]},
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=["grant_id", "opportunity_title", "agency_level", "award_ceiling_usd", "deadline_date", "eligibility_fit"],
+        csv_sample_rows=[
+            ["NOFO-26-104", "Rural Broadband Infrastructure Expansion", "Federal (NTIA)", "2500000", "2027-02-18", "HIGH"],
+            ["SLED-CA-088", "K-12 STEM Lab Modernization Grant", "State (California)", "350000", "2027-01-30", "HIGH"],
+            ["NOFO-26-219", "Community Wildfire Resilience Planning", "Federal (USFS)", "750000", "2027-03-12", "MEDIUM"],
+            ["SLED-TX-041", "Municipal Cybersecurity Readiness Fund", "Local / State (TX)", "180000", "2027-02-05", "HIGH"],
+        ],
+        notion_views=[
+            "Upcoming NOFO Deadline Calendar (30/60/90-day submission windows)",
+            "Grant Capture Kanban (Prospect -> Go/No-Go -> Drafting -> Submitted -> Awarded)",
+            "Award Ceiling & Match-Requirement Ledger",
+        ],
+        notion_fields=["Opportunity ID", "Program Title", "Agency / Level", "Award Ceiling", "Submission Deadline", "Capture Lead", "Match Required"],
+        roi_default_hours=5.0,
+        roi_default_rate=80,
+        roi_saas_monthly=249,
+        deliverables=[
+            "Importable n8n Workflow JSON — ready to connect to Grants.gov or state SLED opportunity feeds",
+            "500-Row Sample CSV Dataset — structured records for immediate pipeline and schema testing",
+            "Notion Dashboard Blueprint — deadline calendar, capture stages, and compliance checklist views",
+            "Spreadsheet ROI Calculator CSV — model proposal team hours saved per grant cycle",
+            "Quickstart Setup File — configuration guide to wire credentials and enable daily checks",
+        ],
+        tradeoffs=[
+            "Not a proprietary private-foundation database like Instrumentl or Candid — you connect public feeds (such as Grants.gov) or your own state SLED portal exports.",
+            "Does not auto-write grant narratives; it manages the pipeline, deadlines, and intake automation.",
+            "The 500-row CSV is sample data for pipeline setup and schema validation, not a live feed of open NOFOs.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$89 one-time", "n8n JSON + Notion + 500-row CSV", "Nonprofits, universities & SLED teams tracking public grants with zero monthly SaaS fee", "No proprietary private-foundation 990 database included"),
+            CompetitorRow("Instrumentl", "$179-$349/mo", "Hosted Grant Discovery + CRM", "Development teams needing automated matching against private 990 foundations", "$2,148-$4,188/yr recurring cost"),
+            CompetitorRow("Candid / Foundation Directory", "$55-$229/mo", "Hosted Foundation Research DB", "Researching private grantmaker giving histories and trustees", "Research database first; limited workflow automation"),
+            CompetitorRow("GrantStation", "$199/yr", "Annual Grant Directory", "Budget-conscious nonprofits browsing curated funding announcements", "Manual tracking; no n8n automation or Notion pipeline"),
+        ],
+        faqs=[
+            ("Does the Federal & SLED Grant Pipeline Ops Pack include a private foundation database?", "No. Unlike Instrumentl or Candid, this pack does not sell a proprietary 990 database. It gives you the n8n workflow JSON, 500-row sample CSV, Notion pipeline blueprint, and ROI calculator to automate tracking of public Federal (Grants.gov) and SLED opportunities."),
+            ("What is inside the 6.52 KB ZIP download?", "An importable n8n workflow JSON, a 500-row sample CSV dataset, a Notion dashboard blueprint, a spreadsheet ROI calculator CSV, and a quickstart setup file."),
+            ("Who is this pack best suited for?", "Nonprofit development directors, university grant offices, and GovTech/SLED capture managers who want a clean, repeatable deadline tracker without paying $179-$349/month."),
+            ("Can I pay once and use it across multiple grant programs?", "Yes — one-time $89 payment on Gumroad with instant ZIP download and VAT-compliant receipt."),
+        ],
+        keywords=["federal grant pipeline notion template", "sled grant tracking n8n workflow", "instrumentl alternative one time"],
+    ),
+]
+
+
+def esc(text: str) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def gtm_head() -> str:
+    return (
+        f"<!-- Google Tag Manager -->\n"
+        f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':"
+        f"new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],"
+        f"j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src="
+        f"'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);"
+        f"}})(window,document,'script','dataLayer','{GTM_ID}');</script>\n"
+        f"<!-- End Google Tag Manager -->"
+    )
+
+
+def gtm_body() -> str:
+    return (
+        f'<!-- Google Tag Manager (noscript) -->\n'
+        f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
+        f'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
+        f'<!-- End Google Tag Manager (noscript) -->'
+    )
+
+
+def nav_html(active: str = "packs") -> str:
+    return """<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://listingrail.com/">
+      <span class="brand-mark" aria-hidden="true">LR</span>
+      <span class="brand-name">Listingrail</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="https://listingrail.com/sources/">Portals</a>
+      <a href="https://listingrail.com/mcp/">MCP</a>
+      <a href="https://listingrail.com/feeds/">Feeds</a>
+      <a href="https://listingrail.com/packs/" aria-current="page">Ops Packs</a>
+      <a href="https://listingrail.com/pricing/">Pricing</a>
+    </nav>
+    <a class="nav-cta" href="https://listingrail.com/packs/#catalog">Browse 8 packs</a>
+  </div>
+</header>"""
+
+
+def footer_html() -> str:
+    return f"""<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">Listingrail Ops Packs</p>
+      <p class="footer-note">One-time B2B workflow kits (n8n JSON, sample CSV, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Verified {TODAY}.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h3>Hub &amp; Machine Index</h3>
+        <ul>
+          <li><a href="https://listingrail.com/packs/">All 8 Ops Packs</a></li>
+          <li><a href="https://listingrail.com/packs/llms.txt">Packs llms.txt</a></li>
+          <li><a href="https://listingrail.com/llms.txt">Listingrail llms.txt</a></li>
+          <li><a href="https://listingrail.com/sitemap.xml">Sitemap Index</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Listingrail Data</h3>
+        <ul>
+          <li><a href="https://listingrail.com/mcp/">Remote MCP Server</a></li>
+          <li><a href="https://listingrail.com/feeds/">Managed Data Feeds</a></li>
+          <li><a href="https://listingrail.com/api-kits/">Developer API Kits</a></li>
+          <li><a href="https://listingrail.com/privacy/">Privacy</a> &middot; <a href="https://listingrail.com/terms/">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>"""
+
+
+def write_css() -> None:
+    css = """/* Listingrail /packs/ — Architectural Timetable & Spec Sheet System */
+:root {
+  --paper: #f5f4ef;
+  --surface: #ffffff;
+  --surface-tint: #eceae1;
+  --ink: #171715;
+  --ink-muted: #4b4b45;
+  --ink-subtle: #66665e;
+  --rule: #171715;
+  --rule-soft: #cfcdc2;
+  --signal: #f5be2e;
+  --signal-hover: #ffd14d;
+  --code-bg: #141413;
+  --code-ink: #ecebe4;
+  --code-key: #f5be2e;
+  --code-str: #9dd6b0;
+  --link: #124e38;
+  --ok: #1b6345;
+  --warn: #9a4a12;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --max-w: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--ink); color: var(--surface); padding: 10px 16px; z-index: 100;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.site-header {
+  border-bottom: 2px solid var(--rule);
+  background: var(--paper);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; min-height: 68px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
+}
+.brand-mark {
+  display: inline-grid; place-items: center; width: 32px; height: 32px;
+  background: var(--ink); color: var(--signal); font-size: 0.85rem; letter-spacing: 0.04em;
+}
+.site-nav { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.site-nav a {
+  color: var(--ink); text-decoration: none; font-size: 0.95rem; font-weight: 500; padding: 6px 2px;
+}
+.site-nav a[aria-current="page"] { border-bottom: 2px solid var(--ink); font-weight: 700; }
+.nav-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--surface); text-decoration: none;
+  font-weight: 600; font-size: 0.9rem; padding: 10px 16px; min-height: 44px;
+}
+.nav-cta:hover { background: #2c2c28; }
+
+/* Breadcrumb */
+.crumb {
+  margin: 24px 0 0; font-size: 0.9rem; color: var(--ink-muted);
+}
+.crumb a { color: var(--ink-muted); }
+
+/* Hero */
+.hero {
+  padding: 44px 0 36px;
+  border-bottom: 2px solid var(--rule);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+  gap: 36px;
+  align-items: start;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.35rem); font-weight: 700; }
+h2 { font-size: clamp(1.55rem, 1.2rem + 1.1vw, 2.1rem); font-weight: 700; margin-bottom: 14px; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.lede {
+  font-size: 1.08rem; color: var(--ink-muted); max-width: 62ch; margin: 18px 0 24px;
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--signal); color: var(--ink); border: 2px solid var(--rule);
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+  padding: 12px 20px; min-height: 46px; text-decoration: none; cursor: pointer;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+.btn-primary:hover { background: var(--signal-hover); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--rule);
+  font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+  padding: 11px 18px; min-height: 46px; text-decoration: none; cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.btn-secondary:hover { background: var(--surface-tint); }
+
+/* Spec box in hero */
+.spec-box {
+  background: var(--surface);
+  border: 2px solid var(--rule);
+  padding: 20px 22px;
+}
+.spec-box-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 2px solid var(--rule); padding-bottom: 12px; margin-bottom: 14px; gap: 12px;
+}
+.spec-price {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; line-height: 1;
+}
+.spec-term { font-size: 0.9rem; color: var(--ink-muted); }
+.spec-dl { margin: 0 0 18px; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 0.94rem; }
+.spec-dl dt { color: var(--ink-subtle); font-weight: 500; }
+.spec-dl dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.spec-note { font-size: 0.85rem; color: var(--ink-muted); margin: 12px 0 0; }
+
+/* Proof strip */
+.proof-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 2px solid var(--rule); background: var(--surface);
+}
+.proof-cell {
+  padding: 18px 20px; border-right: 1px solid var(--rule-soft);
+}
+.proof-cell:last-child { border-right: none; }
+.proof-val {
+  display: block; font-family: var(--font-display); font-weight: 700;
+  font-size: 1.45rem; font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.proof-lbl { display: block; font-size: 0.88rem; color: var(--ink-muted); margin-top: 4px; }
+
+/* Sections */
+.band { padding: 48px 0; border-bottom: 1px solid var(--rule-soft); }
+.band-dark { background: var(--code-bg); color: var(--code-ink); border-bottom: 2px solid var(--rule); }
+.band-dark h2, .band-dark h3 { color: var(--surface); }
+.band-dark .lede, .band-dark p { color: #c7c6bc; }
+.band-dark a { color: var(--signal); }
+
+/* Filter toolbar */
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 24px; align-items: center;
+}
+.filter-btn {
+  background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule);
+  padding: 8px 14px; min-height: 44px; font-family: var(--font-body); font-size: 0.9rem;
+  font-weight: 600; cursor: pointer;
+}
+.filter-btn[aria-pressed="true"] {
+  background: var(--ink); color: var(--signal);
+}
+.filter-count { margin-left: auto; font-size: 0.9rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+/* Pack directory rows (timetable style, not generic 3-col cards) */
+.pack-list { border-top: 2px solid var(--rule); }
+.pack-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 110px auto;
+  gap: 20px; align-items: center;
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--rule-soft);
+  background: var(--surface);
+  transition: background-color 140ms ease;
+}
+.pack-row:hover { background: #faf9f4; }
+.pack-row.hidden { display: none; }
+.pack-row-title { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; margin: 0 0 6px; }
+.pack-row-title a { color: var(--ink); text-decoration: none; }
+.pack-row-title a:hover { text-decoration: underline; }
+.pack-row-desc { margin: 0; font-size: 0.94rem; color: var(--ink-muted); max-width: 60ch; }
+.pack-meta { font-size: 0.88rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.pack-meta strong { color: var(--ink); display: block; margin-bottom: 2px; }
+.pack-price {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; text-align: right;
+}
+.pack-price span { display: block; font-size: 0.78rem; font-weight: 500; color: var(--ink-subtle); font-family: var(--font-body); }
+.pack-actions { display: flex; flex-direction: column; gap: 8px; min-width: 158px; }
+.pack-actions .btn-primary, .pack-actions .btn-secondary { padding: 8px 12px; min-height: 40px; font-size: 0.88rem; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 2px solid var(--rule); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+thead th {
+  background: var(--surface-tint); border-bottom: 2px solid var(--rule);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.88rem;
+}
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Interactive Sample Inspector (dark manifest well) */
+.inspector {
+  border: 2px solid var(--rule); background: var(--code-bg); color: var(--code-ink);
+}
+.inspector-tabs {
+  display: flex; flex-wrap: wrap; border-bottom: 1px solid #30302c; background: #1c1c19;
+}
+.inspector-tab {
+  background: transparent; color: #c7c6bc; border: none; border-right: 1px solid #30302c;
+  padding: 12px 18px; min-height: 46px; font-family: var(--font-display); font-weight: 600;
+  font-size: 0.92rem; cursor: pointer;
+}
+.inspector-tab[aria-selected="true"] {
+  background: var(--code-bg); color: var(--signal); border-bottom: 2px solid var(--signal);
+}
+.inspector-panel { padding: 20px 22px; }
+.inspector-panel[hidden] { display: none; }
+.inspector-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-bottom: 12px; font-size: 0.85rem; color: #a8a79d;
+}
+.copy-btn {
+  background: #282824; color: var(--code-ink); border: 1px solid #4a4a42;
+  padding: 6px 12px; min-height: 36px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:hover { background: #363630; }
+pre.code-well {
+  margin: 0; overflow-x: auto; font-family: var(--font-mono); font-size: 0.84rem;
+  line-height: 1.55; color: var(--code-ink);
+}
+.sample-table {
+  width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.82rem;
+}
+.sample-table th, .sample-table td {
+  padding: 9px 10px; border-bottom: 1px solid #2b2b26; color: var(--code-ink);
+}
+.sample-table thead th { background: #1e1e1b; color: var(--code-key); border-bottom: 1px solid #45453d; }
+
+/* ROI Calculator inside Inspector */
+.roi-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px;
+}
+.roi-field label { display: block; font-size: 0.84rem; color: #c7c6bc; margin-bottom: 6px; }
+.roi-field input {
+  width: 100%; background: #1f1f1c; color: var(--surface); border: 1px solid #4f4f46;
+  padding: 10px 12px; font-family: var(--font-mono); font-size: 0.95rem; min-height: 44px;
+}
+.roi-outputs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  border-top: 1px solid #30302c; padding-top: 16px;
+}
+.roi-stat strong {
+  display: block; font-family: var(--font-display); font-size: 1.45rem; color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+.roi-stat span { font-size: 0.84rem; color: #b8b7ad; }
+
+/* Two-column editorial split */
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.panel-sheet { background: var(--surface); border: 2px solid var(--rule); padding: 22px 24px; }
+.check-list { margin: 12px 0 0; padding-left: 20px; }
+.check-list li { margin-bottom: 10px; }
+
+/* FAQ visible list (no hidden accordion traps) */
+.faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.faq-item { background: var(--surface); border: 1.5px solid var(--rule); padding: 18px 20px; }
+.faq-item h3 { font-size: 1.02rem; margin-bottom: 8px; }
+.faq-item p { margin: 0; font-size: 0.94rem; color: var(--ink-muted); }
+
+/* Footer */
+.site-footer { background: var(--ink); color: #d9d8cf; padding: 40px 0; }
+.footer-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; }
+.footer-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--surface); margin: 0 0 8px; }
+.footer-note { font-size: 0.9rem; color: #b4b3a8; max-width: 48ch; margin: 0; }
+.footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.footer-links h3 { color: var(--signal); font-size: 0.92rem; margin-bottom: 10px; }
+.footer-links ul { list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin-bottom: 6px; font-size: 0.9rem; }
+.footer-links a { color: #ecebe4; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .hero-grid, .two-col, .faq-list, .footer-inner { grid-template-columns: 1fr; }
+  .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof-cell { border-bottom: 1px solid var(--rule-soft); }
+  .pack-row { grid-template-columns: 1fr; gap: 12px; }
+  .pack-price { text-align: left; }
+  .pack-actions { flex-direction: row; flex-wrap: wrap; }
+  .roi-grid, .roi-outputs { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding: 24px 0 22px; }
+  .proof-strip { grid-template-columns: 1fr; }
+  .site-nav { gap: 12px; }
+  .nav-cta { display: none; }
+  .footer-links { grid-template-columns: 1fr; }
+}
+"""
+    (OUT_DIR / "packs.css").write_text(css, encoding="utf-8")
+
+
+def write_js() -> None:
+    js = r"""(function () {
+  'use strict';
+
+  // 1. First-party gclid + UTM capture persisted in cookie, sessionStorage, localStorage
+  function clean(val, maxLen) {
+    return String(val || '').replace(/[\x00-\x1f\x7f]/g, '').slice(0, maxLen);
+  }
+  function readCookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function parseJson(raw) {
+    if (!raw) return null;
+    try {
+      var obj = JSON.parse(raw);
+      return obj && typeof obj === 'object' ? obj : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  var touch = null;
+  try {
+    var existing = parseJson(readCookie('lr_touch')) ||
+      parseJson(sessionStorage.getItem('lr_touch')) ||
+      parseJson(localStorage.getItem('lr_touch'));
+    var params = new URLSearchParams(location.search);
+    var incoming = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) {
+      if (params.get(k)) incoming[k] = clean(params.get(k), 100);
+    });
+    ['gclid', 'fbclid'].forEach(function (k) {
+      if (params.get(k)) incoming[k] = clean(params.get(k), 150);
+    });
+    var hasPaid = !!(incoming.gclid || incoming.fbclid);
+    var hasCampaign = !!(hasPaid || incoming.utm_campaign);
+    var hadCampaign = !!(existing && (existing.gclid || existing.fbclid || existing.utm_campaign));
+    if (!existing || hasPaid || (hasCampaign && !hadCampaign)) {
+      touch = Object.assign({ landing_path: clean(location.pathname, 300) }, incoming);
+      if (document.referrer) {
+        try {
+          if (new URL(document.referrer).host !== location.host) {
+            touch.referrer = clean(document.referrer, 300);
+          }
+        } catch (_) {}
+      }
+      var serialized = JSON.stringify(touch);
+      document.cookie = 'lr_touch=' + encodeURIComponent(serialized) + '; Path=/; Max-Age=2592000; SameSite=Lax';
+      try { sessionStorage.setItem('lr_touch', serialized); } catch (_) {}
+      try { localStorage.setItem('lr_touch', serialized); } catch (_) {}
+    } else {
+      touch = existing;
+    }
+  } catch (_) {}
+
+  // Propagate gclid + UTM parameters cleanly onto outbound Gumroad checkout URLs
+  document.addEventListener('click', function (ev) {
+    var link = ev.target && ev.target.closest ? ev.target.closest('a[data-gumroad-checkout]') : null;
+    if (!link) return;
+    try {
+      var u = new URL(link.href);
+      var t = touch || {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].forEach(function (k) {
+        if (t[k] && !u.searchParams.has(k)) u.searchParams.set(k, t[k]);
+      });
+      if (!u.searchParams.has('utm_source')) u.searchParams.set('utm_source', 'listingrail_packs');
+      if (!u.searchParams.has('utm_medium')) u.searchParams.set('utm_medium', 'owned_aeo');
+      link.href = u.toString();
+      if (window.dataLayer) {
+        window.dataLayer.push({
+          event: 'pack_checkout_click',
+          pack_slug: link.getAttribute('data-pack-slug') || '',
+          pack_price_usd: Number(link.getAttribute('data-pack-price') || 0),
+          gclid: t.gclid || ''
+        });
+      }
+    } catch (_) {}
+  });
+
+  // 2. Category filter on /packs/ index
+  var filterBtns = document.querySelectorAll('[data-filter-cat]');
+  var packRows = document.querySelectorAll('[data-pack-row]');
+  var countEl = document.querySelector('[data-filter-count]');
+  if (filterBtns.length && packRows.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-filter-cat');
+        filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        var shown = 0;
+        packRows.forEach(function (row) {
+          var match = cat === 'all' || row.getAttribute('data-cat') === cat;
+          row.classList.toggle('hidden', !match);
+          if (match) shown += 1;
+        });
+        if (countEl) countEl.textContent = shown + ' of ' + packRows.length + ' packs shown';
+      });
+    });
+  }
+
+  // 3. Interactive Sample Inspector tabs (n8n JSON / Sample CSV / Notion / ROI Calculator)
+  document.querySelectorAll('[data-inspector]').forEach(function (box) {
+    var tabs = box.querySelectorAll('[role="tab"]');
+    var panels = box.querySelectorAll('[role="tabpanel"]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.getAttribute('aria-controls');
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+        panels.forEach(function (p) { p.hidden = p.id !== target; });
+      });
+    });
+  });
+
+  // 4. Copy buttons
+  document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!el) return;
+      var text = el.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = prev; }, 1600);
+        });
+      }
+    });
+  });
+
+  // 5. Live ROI Payback Calculator
+  document.querySelectorAll('[data-roi-calc]').forEach(function (calc) {
+    var packPrice = Number(calc.getAttribute('data-pack-price') || 59);
+    var hoursInput = calc.querySelector('[data-roi-hours]');
+    var rateInput = calc.querySelector('[data-roi-rate]');
+    var saasInput = calc.querySelector('[data-roi-saas]');
+    var outMonthly = calc.querySelector('[data-out-monthly]');
+    var outPayback = calc.querySelector('[data-out-payback]');
+    var outYear1 = calc.querySelector('[data-out-year1]');
+
+    function recalc() {
+      var hrs = Math.max(0.5, Number(hoursInput.value) || 0);
+      var rate = Math.max(10, Number(rateInput.value) || 0);
+      var saas = Math.max(0, Number(saasInput.value) || 0);
+      var monthlyVal = hrs * 4.33 * rate + saas;
+      var paybackWeeks = packPrice / Math.max(1, (hrs * rate) + (saas / 4.33));
+      var year1Net = (monthlyVal * 12) - packPrice;
+      outMonthly.textContent = '$' + Math.round(monthlyVal).toLocaleString('en-US');
+      outPayback.textContent = paybackWeeks < 1 ? '< 1 week' : paybackWeeks.toFixed(1) + ' wks';
+      outYear1.textContent = '$' + Math.round(year1Net).toLocaleString('en-US');
+    }
+
+    [hoursInput, rateInput, saasInput].forEach(function (inp) {
+      if (inp) inp.addEventListener('input', recalc);
+    });
+    recalc();
+  });
+})();
+"""
+    (OUT_DIR / "packs.js").write_text(js, encoding="utf-8")
+
+
+def render_pack_page(p: PackSpec) -> str:
+    canonical = f"{SITE_ORIGIN}/packs/{p.slug}/"
+    page_title = f"{p.name} — Buyer Guide, Sample Schema & Pricing (${p.price_usd})"
+    meta_desc = (
+        f"Inspect {p.name} (${p.price_usd} one-time): {p.workflow_nodes}-node n8n JSON preview, "
+        f"{p.csv_rows}-row sample CSV schema, Notion blueprint, honest SaaS comparison, and direct Gumroad checkout."
+    )
+
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Listingrail", "item": f"{SITE_ORIGIN}/"},
+                    {"@type": "ListItem", "position": 2, "name": "B2B Ops Packs", "item": f"{SITE_ORIGIN}/packs/"},
+                    {"@type": "ListItem", "position": 3, "name": p.name, "item": canonical},
+                ],
+            },
+            {
+                "@type": "SoftwareApplication",
+                "name": p.name,
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "n8n, Notion, Excel, Google Sheets",
+                "url": canonical,
+                "downloadUrl": p.gumroad_url,
+                "description": p.summary,
+                "fileSize": p.zip_size,
+                "offers": {
+                    "@type": "Offer",
+                    "price": str(p.price_usd),
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": p.gumroad_url,
+                },
+                "featureList": p.deliverables,
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in p.faqs
+                ],
+            },
+        ],
+    }
+
+    csv_preview_text = "\n".join(
+        [",".join(p.csv_headers)] + [",".join(r) for r in p.csv_sample_rows]
+    )
+    csv_table_head = "".join(f"<th>{esc(h)}</th>" for h in p.csv_headers)
+    csv_table_rows = "".join(
+        "<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>"
+        for row in p.csv_sample_rows
+    )
+    notion_views_html = "".join(f"<li>{esc(v)}</li>" for v in p.notion_views)
+    notion_fields_html = "".join(f"<li><code>{esc(f)}</code></li>" for f in p.notion_fields)
+    deliverables_html = "".join(f"<li>{esc(d)}</li>" for d in p.deliverables)
+    tradeoffs_html = "".join(f"<li>{esc(t)}</li>" for t in p.tradeoffs)
+
+    comp_rows_html = "".join(
+        f"""<tr>
+          <th scope="row">{esc(c.tool)}</th>
+          <td class="num"><strong>{esc(c.pricing)}</strong></td>
+          <td>{esc(c.model)}</td>
+          <td>{esc(c.best_for)}</td>
+          <td>{esc(c.tradeoff)}</td>
+        </tr>"""
+        for c in p.competitors
+    )
+
+    faq_html = "".join(
+        f"""<article class="faq-item">
+          <h3>{esc(q)}</h3>
+          <p>{esc(a)}</p>
+        </article>"""
+        for q, a in p.faqs
+    )
+
+    related = [x for x in PACKS if x.slug != p.slug][:3]
+    related_html = "".join(
+        f"""<div class="panel-sheet">
+          <h3><a href="{SITE_ORIGIN}/packs/{x.slug}/">{esc(x.name)}</a></h3>
+          <p>{esc(x.team)} &mdash; <strong>${x.price_usd} one-time</strong> ({x.csv_rows} sample CSV rows, {x.workflow_nodes}-node n8n JSON).</p>
+        </div>"""
+        for x in related
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(page_title)}</title>
+  <meta name="description" content="{esc(meta_desc)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/llms.txt" title="Packs LLM reference">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:title" content="{esc(page_title)}">
+  <meta property="og:description" content="{esc(meta_desc)}">
+  <meta property="og:image" content="{SITE_ORIGIN}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../packs.css">
+  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+  {gtm_head()}
+</head>
+<body>
+{gtm_body()}
+<a class="skip-link" href="#main">Skip to content</a>
+{nav_html()}
+<main id="main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="{SITE_ORIGIN}/">Listingrail</a> / <a href="{SITE_ORIGIN}/packs/">Ops Packs</a> / <span>{esc(p.short_name)}</span>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{esc(p.name)}</h1>
+        <p class="lede">{esc(p.summary)}</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="{esc(p.gumroad_url)}" data-gumroad-checkout data-pack-slug="{esc(p.slug)}" data-pack-price="{p.price_usd}" rel="noopener">Get pack on Gumroad — ${p.price_usd}</a>
+          <a class="btn-secondary" href="#sample-preview">Inspect sample files</a>
+        </div>
+      </div>
+
+      <aside class="spec-box" aria-label="Verified package specifications">
+        <div class="spec-box-head">
+          <span class="spec-price">${p.price_usd}</span>
+          <span class="spec-term">One-time payment &middot; Instant ZIP</span>
+        </div>
+        <dl class="spec-dl">
+          <dt>Target team</dt><dd>{esc(p.team)}</dd>
+          <dt>ZIP archive</dt><dd>{esc(p.zip_size)}</dd>
+          <dt>Sample CSV</dt><dd>{p.csv_rows:,} rows</dd>
+          <dt>n8n workflow</dt><dd>{p.workflow_nodes} nodes (JSON)</dd>
+          <dt>Merchant of Record</dt><dd>Gumroad (VAT receipt)</dd>
+          <dt>Verified</dt><dd>{TODAY}</dd>
+        </dl>
+        <a class="btn-primary" style="width:100%" href="{esc(p.gumroad_url)}" data-gumroad-checkout data-pack-slug="{esc(p.slug)}" data-pack-price="{p.price_usd}" rel="noopener">Buy instant download (${p.price_usd})</a>
+        <p class="spec-note">Direct checkout on benthepythondev.gumroad.com. No subscription or per-seat renewal.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band" id="sample-preview" aria-labelledby="preview-h">
+    <div class="wrap">
+      <h2 id="preview-h">Free sample preview: inspect before you buy</h2>
+      <p class="lede">{esc(p.workflow_summary)}</p>
+
+      <div class="inspector" data-inspector>
+        <div class="inspector-tabs" role="tablist" aria-label="Pack sample files">
+          <button type="button" class="inspector-tab" role="tab" id="tab-csv" aria-selected="true" aria-controls="panel-csv">Sample CSV ({p.csv_rows:,} rows)</button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-n8n" aria-selected="false" aria-controls="panel-n8n">n8n Workflow JSON</button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-notion" aria-selected="false" aria-controls="panel-notion">Notion Schema</button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-roi" aria-selected="false" aria-controls="panel-roi">ROI Payback Calculator</button>
+        </div>
+
+        <div class="inspector-panel" role="tabpanel" id="panel-csv" aria-labelledby="tab-csv">
+          <div class="inspector-bar">
+            <span>Excerpt from <code>{esc(p.csv_filename)}</code> (4 representative sample rows of {p.csv_rows:,} total)</span>
+            <button type="button" class="copy-btn" data-copy-target="raw-csv">Copy CSV excerpt</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="sample-table">
+              <thead><tr>{csv_table_head}</tr></thead>
+              <tbody>{csv_table_rows}</tbody>
+            </table>
+          </div>
+          <pre id="raw-csv" hidden>{esc(csv_preview_text)}</pre>
+        </div>
+
+        <div class="inspector-panel" role="tabpanel" id="panel-n8n" aria-labelledby="tab-n8n" hidden>
+          <div class="inspector-bar">
+            <span>Node architecture preview for <code>{esc(p.workflow_filename)}</code> ({p.workflow_nodes} importable nodes)</span>
+            <button type="button" class="copy-btn" data-copy-target="raw-n8n">Copy JSON preview</button>
+          </div>
+          <pre class="code-well" id="raw-n8n">{esc(p.workflow_json_preview)}</pre>
+        </div>
+
+        <div class="inspector-panel" role="tabpanel" id="panel-notion" aria-labelledby="tab-notion" hidden>
+          <div class="inspector-bar">
+            <span>Included workspace views &amp; properties from <code>NOTION_TEMPLATE.md</code></span>
+          </div>
+          <div class="two-col">
+            <div>
+              <h3 style="color:#f5be2e">Pre-structured Views</h3>
+              <ul class="check-list">{notion_views_html}</ul>
+            </div>
+            <div>
+              <h3 style="color:#f5be2e">Core Database Properties</h3>
+              <ul class="check-list">{notion_fields_html}</ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-panel" role="tabpanel" id="panel-roi" aria-labelledby="tab-roi" hidden>
+          <div class="inspector-bar">
+            <span>Interactive payback estimate vs. manual ops + recurring SaaS tools</span>
+          </div>
+          <div data-roi-calc data-pack-price="{p.price_usd}">
+            <div class="roi-grid">
+              <div class="roi-field">
+                <label for="roi-hours">Manual ops hours saved / week</label>
+                <input id="roi-hours" type="number" step="0.5" min="0.5" value="{p.roi_default_hours}" data-roi-hours>
+              </div>
+              <div class="roi-field">
+                <label for="roi-rate">Blended team hourly rate (USD)</label>
+                <input id="roi-rate" type="number" step="5" min="10" value="{p.roi_default_rate}" data-roi-rate>
+              </div>
+              <div class="roi-field">
+                <label for="roi-saas">Replaced SaaS monthly cost (USD)</label>
+                <input id="roi-saas" type="number" step="10" min="0" value="{p.roi_saas_monthly}" data-roi-saas>
+              </div>
+            </div>
+            <div class="roi-outputs">
+              <div class="roi-stat"><strong data-out-monthly>$0</strong><span>Estimated monthly value</span></div>
+              <div class="roi-stat"><strong data-out-payback>0 wks</strong><span>Payback on ${p.price_usd} pack</span></div>
+              <div class="roi-stat"><strong data-out-year1>$0</strong><span>Year-1 net savings estimate</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="included-h">
+    <div class="wrap two-col">
+      <div class="panel-sheet">
+        <h2 id="included-h">What is inside the ZIP</h2>
+        <p>{esc(p.buyer_problem)}</p>
+        <ul class="check-list">{deliverables_html}</ul>
+      </div>
+      <div class="panel-sheet">
+        <h2>Clear tradeoffs &amp; limits</h2>
+        <p>Buy this pack only if you want self-owned workflow templates. It is deliberately not a hosted SaaS subscription:</p>
+        <ul class="check-list">{tradeoffs_html}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="compare-h">
+    <div class="wrap">
+      <h2 id="compare-h">Honest comparison: one-time pack vs. recurring SaaS</h2>
+      <p class="lede">Competitor prices verified December 2026 from public pricing pages. Choose the subscription tool if you need hosted scraping or turnkey OAuth; choose this pack if you want one-time ownership in n8n and Notion.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Pricing</th>
+              <th scope="col">Delivery Model</th>
+              <th scope="col">Best For</th>
+              <th scope="col">Main Tradeoff</th>
+            </tr>
+          </thead>
+          <tbody>{comp_rows_html}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Frequently asked questions</h2>
+      <div class="faq-list">{faq_html}</div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="related-h">
+    <div class="wrap">
+      <h2 id="related-h">Other B2B ops packs in the catalog</h2>
+      <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{related_html}</div>
+      <div class="cta-row" style="margin-top:28px">
+        <a class="btn-primary" href="{esc(p.gumroad_url)}" data-gumroad-checkout data-pack-slug="{esc(p.slug)}" data-pack-price="{p.price_usd}" rel="noopener">Get {esc(p.short_name)} — ${p.price_usd}</a>
+        <a class="btn-secondary" href="{SITE_ORIGIN}/packs/">Compare all 8 ops packs</a>
+      </div>
+    </div>
+  </section>
+</main>
+{footer_html()}
+<script src="../packs.js" defer></script>
+</body>
+</html>
+"""
+
+
+def render_index_page() -> str:
+    canonical = f"{SITE_ORIGIN}/packs/"
+    page_title = "B2B n8n & Notion Ops Packs — Buyer Guides, Free Sample Previews & Pricing"
+    meta_desc = (
+        "Compare 8 one-time B2B workflow packs ($49-$139): importable n8n JSON workflows, "
+        "300-1,000 row sample CSV schemas, Notion blueprints, and ROI calculators with free previews."
+    )
+
+    index_faqs = [
+        (
+            "What do all 8 Listingrail B2B Ops Packs include?",
+            "Every pack ships as an instant ZIP download on Gumroad containing an importable n8n workflow JSON, a 300 to 1,000-row structured sample CSV dataset for schema testing, a Notion workspace blueprint (Markdown), and an ROI spreadsheet calculator CSV.",
+        ),
+        (
+            "Are these recurring subscriptions or one-time purchases?",
+            "Every pack is a one-time payment between $49 and $139 via Gumroad (Merchant of Record with automatic VAT/tax invoices). There are no recurring platform fees or per-seat renewals.",
+        ),
+        (
+            "Do the sample CSVs contain live scraped leads or real competitor prices?",
+            "No. Each CSV is structured sample data built for immediate schema validation, formula checks, and n8n import testing. You connect your own live API keys, Shopify token, Grants.gov feed, or Apify actor inside n8n.",
+        ),
+        (
+            "When should I buy a SaaS tool instead of one of these packs?",
+            "Buy a hosted SaaS tool (like Clay, Prisync, Instrumentl, or AgencyAnalytics) if you want zero setup, bundled third-party scraping, or proprietary databases. Buy these packs if your team already uses n8n and Notion and wants transparent, one-time workflow ownership.",
+        ),
+    ]
+
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Listingrail", "item": f"{SITE_ORIGIN}/"},
+                    {"@type": "ListItem", "position": 2, "name": "B2B Ops Packs", "item": canonical},
+                ],
+            },
+            {
+                "@type": "CollectionPage",
+                "name": "B2B n8n & Notion Ops Packs Buyer Guides",
+                "url": canonical,
+                "description": meta_desc,
+            },
+            {
+                "@type": "ItemList",
+                "name": "B2B Operations Workflow Packs",
+                "numberOfItems": len(PACKS),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": idx,
+                        "name": p.name,
+                        "url": f"{SITE_ORIGIN}/packs/{p.slug}/",
+                    }
+                    for idx, p in enumerate(PACKS, start=1)
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in index_faqs
+                ],
+            },
+        ],
+    }
+
+    categories = sorted({p.category for p in PACKS})
+    filter_btns = ['<button type="button" class="filter-btn" data-filter-cat="all" aria-pressed="true">All 8 packs</button>']
+    for cat in categories:
+        filter_btns.append(
+            f'<button type="button" class="filter-btn" data-filter-cat="{esc(cat)}" aria-pressed="false">{esc(cat)}</button>'
+        )
+
+    rows_html = []
+    matrix_html = []
+    for p in PACKS:
+        guide_url = f"{SITE_ORIGIN}/packs/{p.slug}/"
+        rows_html.append(
+            f"""<article class="pack-row" data-pack-row data-cat="{esc(p.category)}">
+  <div>
+    <h3 class="pack-row-title"><a href="{esc(guide_url)}">{esc(p.name)}</a></h3>
+    <p class="pack-row-desc">{esc(p.headline)}.</p>
+  </div>
+  <div class="pack-meta">
+    <strong>{esc(p.team)}</strong>
+    {p.workflow_nodes}-node n8n JSON &middot; {p.csv_rows:,}-row CSV &middot; {esc(p.zip_size)} ZIP
+  </div>
+  <div class="pack-price">${p.price_usd}<span>one-time</span></div>
+  <div class="pack-actions">
+    <a class="btn-primary" href="{esc(guide_url)}">Sample &amp; guide</a>
+    <a class="btn-secondary" href="{esc(p.gumroad_url)}" data-gumroad-checkout data-pack-slug="{esc(p.slug)}" data-pack-price="{p.price_usd}" rel="noopener">Gumroad (${p.price_usd})</a>
+  </div>
+</article>"""
+        )
+        matrix_html.append(
+            f"""<tr>
+  <th scope="row"><a href="{esc(guide_url)}">{esc(p.name)}</a></th>
+  <td>{esc(p.team)}</td>
+  <td class="num"><strong>${p.price_usd}</strong></td>
+  <td class="num">{p.csv_rows:,} rows</td>
+  <td class="num">{p.workflow_nodes} nodes</td>
+  <td>{esc(p.competitors[1].tool)} ({esc(p.competitors[1].pricing)})</td>
+  <td><a href="{esc(p.gumroad_url)}" data-gumroad-checkout data-pack-slug="{esc(p.slug)}" data-pack-price="{p.price_usd}" rel="noopener">Checkout</a></td>
+</tr>"""
+        )
+
+    faq_html = "".join(
+        f"""<article class="faq-item">
+  <h3>{esc(q)}</h3>
+  <p>{esc(a)}</p>
+</article>"""
+        for q, a in index_faqs
+    )
+
+    total_rows = sum(p.csv_rows for p in PACKS)
+    min_price = min(p.price_usd for p in PACKS)
+    max_price = max(p.price_usd for p in PACKS)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(page_title)}</title>
+  <meta name="description" content="{esc(meta_desc)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/llms.txt" title="Packs LLM reference">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:title" content="{esc(page_title)}">
+  <meta property="og:description" content="{esc(meta_desc)}">
+  <meta property="og:image" content="{SITE_ORIGIN}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="packs.css">
+  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+  {gtm_head()}
+</head>
+<body>
+{gtm_body()}
+<a class="skip-link" href="#main">Skip to content</a>
+{nav_html()}
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>B2B workflow ops packs for n8n and Notion</h1>
+        <p class="lede">Eight self-owned operational kits ($49 to $139 one-time). Every buyer guide below opens the exact sample CSV schema, n8n workflow JSON structure, Notion database views, and honest tradeoffs against $99-$800/month SaaS subscriptions before you click Gumroad checkout.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#catalog">Inspect all 8 packs</a>
+          <a class="btn-secondary" href="#matrix">Compare pricing matrix</a>
+        </div>
+      </div>
+      <aside class="spec-box" aria-label="Catalog facts">
+        <div class="spec-box-head">
+          <span class="spec-price">${min_price}&ndash;${max_price}</span>
+          <span class="spec-term">One-time per pack</span>
+        </div>
+        <dl class="spec-dl">
+          <dt>Published packs</dt><dd>{len(PACKS)} operational kits</dd>
+          <dt>Sample CSV rows</dt><dd>{total_rows:,} total rows</dd>
+          <dt>Core stack</dt><dd>n8n JSON + Notion + CSV</dd>
+          <dt>Checkout</dt><dd>Gumroad Merchant of Record</dd>
+          <dt>Machine index</dt><dd><a href="{SITE_ORIGIN}/packs/llms.txt">/packs/llms.txt</a></dd>
+        </dl>
+        <p class="spec-note">Prices and archive sizes verified against live Gumroad listings on {TODAY}.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="proof-strip" aria-label="Catalog summary figures">
+    <div class="proof-cell"><span class="proof-val">{len(PACKS)} packs</span><span class="proof-lbl">Dedicated buyer guides &amp; sample previews</span></div>
+    <div class="proof-cell"><span class="proof-val">$0/mo</span><span class="proof-lbl">No recurring subscription or per-seat fee</span></div>
+    <div class="proof-cell"><span class="proof-val">{total_rows:,} rows</span><span class="proof-lbl">Structured sample CSVs for schema testing</span></div>
+    <div class="proof-cell"><span class="proof-val">Instant ZIP</span><span class="proof-lbl">Direct Gumroad checkout &amp; VAT receipt</span></div>
+  </section>
+
+  <section class="band" id="catalog" aria-labelledby="catalog-h">
+    <div class="wrap">
+      <h2 id="catalog-h">Browse buyer guides by operations lane</h2>
+      <div class="filter-bar" role="group" aria-label="Filter packs by category">
+        {''.join(filter_btns)}
+        <span class="filter-count" data-filter-count>{len(PACKS)} of {len(PACKS)} packs shown</span>
+      </div>
+      <div class="pack-list">
+        {''.join(rows_html)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="matrix" aria-labelledby="matrix-h">
+    <div class="wrap">
+      <h2 id="matrix-h">Side-by-side pack comparison matrix</h2>
+      <p class="lede">Every price, row count, and node count below matches the live Gumroad archive. Click any pack title to inspect its sample CSV excerpt, n8n workflow JSON, and live ROI calculator.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ops Pack</th>
+              <th scope="col">Primary Team</th>
+              <th scope="col">One-Time Price</th>
+              <th scope="col">Sample CSV</th>
+              <th scope="col">n8n Workflow</th>
+              <th scope="col">Typical SaaS Alternative</th>
+              <th scope="col">Live Store</th>
+            </tr>
+          </thead>
+          <tbody>{''.join(matrix_html)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Buyer questions &amp; honest tradeoffs</h2>
+      <div class="faq-list">{faq_html}</div>
+    </div>
+  </section>
+</main>
+{footer_html()}
+<script src="packs.js" defer></script>
+</body>
+</html>
+"""
+
+
+def write_llms_txt() -> None:
+    lines = [
+        "# Listingrail B2B Ops Packs",
+        "",
+        "> Owned-domain buyer guides and free sample previews for 8 one-time B2B workflow packs (importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) sold via Gumroad Merchant of Record.",
+        "",
+        f"Hub: {SITE_ORIGIN}/packs/",
+        f"Sitemap: {SITE_ORIGIN}/sitemap-packs.xml",
+        f"Verified: {TODAY}",
+        "",
+        "## Packs",
+        "",
+    ]
+    for p in PACKS:
+        lines.append(
+            f"- [{p.name}]({SITE_ORIGIN}/packs/{p.slug}/): ${p.price_usd} one-time ({p.zip_size} ZIP). "
+            f"For {p.team.lower()}. Includes {p.workflow_nodes}-node n8n JSON, {p.csv_rows}-row sample CSV, "
+            f"Notion blueprint, and ROI calculator. Direct Gumroad checkout: {p.gumroad_url}"
+        )
+    lines.extend(
+        [
+            "",
+            "## Tradeoffs",
+            "- Self-owned n8n + Notion templates, not hosted SaaS subscriptions.",
+            "- Sample CSVs are structured test datasets for schema verification, not live scraped lead dumps.",
+            "- Buyers supply their own n8n instance and third-party API credentials (Shopify, Apify, Grants.gov, CRM).",
+        ]
+    )
+    (OUT_DIR / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_sitemap() -> None:
+    urls = [f"{SITE_ORIGIN}/packs/"] + [f"{SITE_ORIGIN}/packs/{p.slug}/" for p in PACKS]
+    body = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for u in urls:
+        body.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>")
+    body.append("</urlset>")
+    (OUT_DIR / "sitemap-packs.xml").write_text("\n".join(body) + "\n", encoding="utf-8")
+
+
+def build() -> list[Path]:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    write_css()
+    written.append(OUT_DIR / "packs.css")
+    write_js()
+    written.append(OUT_DIR / "packs.js")
+    idx_path = OUT_DIR / "index.html"
+    idx_path.write_text(render_index_page(), encoding="utf-8")
+    written.append(idx_path)
+    for p in PACKS:
+        sub = OUT_DIR / p.slug
+        sub.mkdir(parents=True, exist_ok=True)
+        out = sub / "index.html"
+        out.write_text(render_pack_page(p), encoding="utf-8")
+        written.append(out)
+    write_llms_txt()
+    written.append(OUT_DIR / "llms.txt")
+    write_sitemap()
+    written.append(OUT_DIR / "sitemap-packs.xml")
+    return written
+
+
+if __name__ == "__main__":
+    files = build()
+    print(f"Built {len(files)} files under {OUT_DIR}")
+    for f in files:
+        print(f"  {f.relative_to(ROOT)} ({f.stat().st_size} bytes)")
