@@ -1,0 +1,33 @@
+# Ben's Printable Books, Workbooks & Digital Suites (WebMCP Catalog)
+
+> Official catalog and WebMCP (W3C WebML CG Draft) client-side agent tool workbench for 15 live printable books, spreadsheet suites, and organizers sold at https://benthepythondev.gumroad.com/.
+
+## Primary Links
+- [Interactive Catalog & Free Printable Maze Generator](https://benthepythondev00.github.io/books/): Search all 15 titles, print a free solvable 8.5x11 sample maze, and inspect or invoke the 5 registered WebMCP tools.
+- [Official Gumroad Storefront](https://benthepythondev.gumroad.com/): Direct instant-download checkout for every PDF workbook, Excel/Google Sheets suite, and organizer kit.
+- [Structured Catalog JSON](https://benthepythondev00.github.io/books/catalog.json): Machine-readable inventory of all 15 live titles with verified USD prices and Gumroad URLs.
+- [WebMCP Tool Manifest](https://benthepythondev00.github.io/books/webmcp-manifest.json): W3C WebML CG Draft (w3c-webmcp/1.0) schemas for all 5 client-side tools.
+
+## Registered WebMCP Client-Side Tools (`document.modelContext.registerTool`)
+- `search_books_catalog`: Filter by keyword, category (`activity-books`, `spreadsheets`, `organizers`, `developer-kits`), audience, or `maxPriceUsd`.
+- `get_book_details`: Fetch full structured metadata for any product by `id` or Gumroad `slug`.
+- `recommend_book_bundle`: Recommend matching books or bundles by audience, goal, and budget with bundle savings math.
+- `generate_sample_maze`: Deterministically generate and verify a solvable 1-page printable SVG maze (`easy`, `medium`, `senior-large-print`) with optional answer key.
+- `prepare_gumroad_checkout_link`: Return a verified `https://benthepythondev.gumroad.com/l/...` URL for human-confirmed checkout.
+
+## Live Products
+- [Big Mazes for Kids Ages 4-8, Volume 2](https://benthepythondev.gumroad.com/l/xkmqfz) ($9.99) — Large-format, single-sided printable maze workbook for ages 4 to 8 with progressive path difficulty and full answer keys.
+- [Big Mazes for Kids Ages 4-8, Volume 3](https://benthepythondev.gumroad.com/l/dbjgjx) ($9.99) — Volume 3 of the screen-free kids maze series with wide paths, clean black-and-white vector lines, and complete solution pages.
+- [Big Mazes for Kids Ages 4-8, Volume 4](https://benthepythondev.gumroad.com/l/ennebv) ($9.99) — Volume 4 printable maze collection designed for early readers and young problem solvers, ready for US Letter home printing.
+- [Big Mazes for Kids Ages 4-8, Volume 5](https://benthepythondev.gumroad.com/l/ynzqi) ($9.99) — Volume 5 of the Big Mazes series with fresh deterministic puzzle layouts, verified single-solution paths, and answer keys.
+- [Big Mazes for Kids Ages 4-8, Volume 6](https://benthepythondev.gumroad.com/l/hchyp) ($9.99) — Volume 6 kids maze workbook built for travel, classrooms, and rainy days with crisp high-contrast print lines.
+- [Big Mazes for Kids Ages 4-8, Volume 7](https://benthepythondev.gumroad.com/l/mjssav) ($9.99) — Volume 7 printable maze book for ages 4 to 8 featuring clean single-sided pages and a complete answer section.
+- [Large Print Mazes for Adults and Seniors, Book 1, Easy](https://benthepythondev.gumroad.com/l/jtjdk) ($4.99) — Relaxing, high-contrast large-print mazes with wide corridors and bold walls built for comfortable eye tracking and easy printing.
+- [Bold & Easy Large Print Mandalas Coloring Book](https://benthepythondev.gumroad.com/l/dkonga) ($5.99) — Thick-line geometric mandala coloring pages on 8.5x11 single-sided sheets for stress-free coloring with markers or colored pencils.
+- [Cellwork — Complete Cellwork 3-Suite Collection (Excel + Google Sheets + PDF)](https://benthepythondev.gumroad.com/l/cellwork-all-three-suite) ($79.00) — All three Cellwork workbook suites in one bundle (Debt Snowball, Wedding Budget, and Trade Bookkeeping), saving $18 vs buying separately, with a 60-day guarantee.
+- [Cellwork — Debt Snowball & Annual Family Finance Suite (Excel + Google Sheets + PDF)](https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite) ($29.00) — Zero-subscription family budget and debt payoff planner with snowball vs avalanche comparison, annual cash-flow tabs, and printable summary sheets.
+- [Cellwork — Small Business & Trade Bookkeeping Suite (Excel + Google Sheets + PDF)](https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite) ($29.00) — Job-level profit tracker, material/labor ledger, and quarterly tax-ready summaries built for contractors, trades, and solo shops.
+- [Cellwork — Wedding Budget & Planning Suite (Excel + Google Sheets + PDF)](https://benthepythondev.gumroad.com/l/cellwork-wedding-suite) ($39.00) — Complete wedding budget calculator, vendor payment schedule, guest/RSVP matrix, and printable day-of timeline workbook.
+- [ClearLedger 2027 — Automated Personal Finance & Debt Freedom Spreadsheet](https://benthepythondev.gumroad.com/l/fumlx) ($39.00) — Formula-driven personal finance workbook for tracking income, recurring expenses, savings targets, and debt payoff dates without monthly fees.
+- [LegacyVault 2027 — Fillable "In Case I Die" Emergency & Estate Organizer Kit](https://benthepythondev.gumroad.com/l/azdvsl) ($27.00) — Structured emergency binder and estate checklist covering accounts, insurance policies, legal contacts, digital access notes, and family instructions.
+- [Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit](https://benthepythondev.gumroad.com/l/hwrbbv) ($39.00) — Production Manifest V3 Chrome extension template with direct Stripe license verification and Chrome Web Store API v2 publishing scripts.
