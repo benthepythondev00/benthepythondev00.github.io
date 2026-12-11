@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Casa.it API Alternative: Extract Italian Property Prices, €/m² &amp; Agency Contacts via Python or MCP</title>
+<meta name="description" content="Casa.it has no public listings API. Extract Italian property prices, €/m², condo fees, energy class, GPS coordinates, and agency phone numbers via Python (apify-client) or Apify MCP — bilingual English &amp; Italiano guide." />
+<link rel="canonical" href="https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html" />
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+<meta name="author" content="benthepythondev" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Casa.it API Alternative: Extract Italian Property Prices, €/m² &amp; Agency Contacts via Python or MCP" />
+<meta property="og:description" content="Extract Casa.it sale and rental listings across Italy with Python or Apify MCP: EUR prices, €/m², GPS, energy class, and agency phone numbers. Full English &amp; Italian guide." />
+<meta property="og:url" content="https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html" />
+<meta property="og:site_name" content="benthepythondev data pages" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Casa.it API Alternative: Extract Italian Property Prices, €/m² &amp; Agency Contacts via Python or MCP" />
+<meta name="twitter:description" content="Bilingual EN/IT tutorial for extracting Casa.it Italy real estate listings, €/m², and agency contacts via Python or Apify MCP." />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<script>(function(){try{var p=new URLSearchParams(window.location.search);var ks=['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];var st=JSON.parse(localStorage.getItem('casa_guide_attrib')||'{}');var ch=false;ks.forEach(function(k){var v=p.get(k);if(v){st[k]=v;ch=true;}});if(ch){st.captured_at=new Date().toISOString();localStorage.setItem('casa_guide_attrib',JSON.stringify(st));}window.__CASA_ATTRIB__=st;if(Object.keys(st).length){document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href*="apify.com"],a[href*="listingrail.com"]').forEach(function(a){try{var u=new URL(a.href,window.location.origin);Object.keys(st).forEach(function(k){if(k!=='captured_at'&&k.indexOf('utm_')===0&&!u.searchParams.has(k))u.searchParams.set(k,st[k]);});if(st.gclid&&!u.searchParams.has('gclid'))u.searchParams.set('gclid',st.gclid);a.href=u.toString();}catch(e){}});});}}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Casa.it API Alternative: Extract Italian Property Prices, €/m² & Agency Contacts via Python or MCP",
+  "description": "How to extract structured Italian real estate listings from Casa.it—asking prices, surface area, €/m², condo fees, energy class, GPS coordinates, and agency phone numbers—using Python (apify-client) or the Apify MCP server.",
+  "url": "https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html",
+  "mainEntityOfPage": "https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "inLanguage": ["en", "it"],
+  "proficiencyLevel": "Beginner",
+  "dependencies": "Python 3.10+ with apify-client, or any MCP client (Claude Desktop, Claude Code, Cursor)",
+  "author": {
+    "@type": "Person",
+    "name": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "benthepythondev",
+    "url": "https://benthepythondev00.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Casa.it Scraper - Italy Real Estate",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud",
+    "url": "https://apify.com/benthepythondev/casa-it-scraper",
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "description": "$5.00 per 1,000 listings on Apify Free plan, $4.00 per 1,000 on Gold and above"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "benthepythondev data pages", "item": "https://benthepythondev00.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "Casa.it API Alternative (Python & MCP)", "item": "https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html" }
+  ]
+}
+</script>
+<style>
+  :root {
+    --ground: #090a0d;
+    --surface: #101218;
+    --raise: #151923;
+    --code: #0c0e13;
+    --line: #1f2431;
+    --line-strong: #2c3447;
+    --ink: #f2f4f8;
+    --ink2: #b1bac9;
+    --ink3: #838ea3;
+    --accent: #4f83ff;
+    --accent-ink: #9bbaff;
+    --ok: #34d399;
+    --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .skip {
+    position: absolute; left: -999px; top: 8px;
+    background: var(--ink); color: var(--ground);
+    padding: 8px 12px; border-radius: 4px; font-weight: 600; text-decoration: none;
+  }
+  .skip:focus { left: 12px; z-index: 40; }
+
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    background: var(--ground);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 13px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+  }
+  .crumb {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink2);
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .crumb strong { color: var(--ink); font-weight: 500; }
+  .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.9rem; }
+  .topnav a { color: var(--ink2); text-decoration: none; }
+  .topnav a:hover { color: var(--ink); }
+  .topnav a.cta-sm {
+    background: var(--accent);
+    color: #060b16;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .topnav a.cta-sm:hover { background: #6b97ff; color: #060b16; }
+
+  .shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(220px, 280px);
+    gap: 48px;
+    align-items: start;
+  }
+  main, article, aside { min-width: 0; }
+  .meta-line {
+    font-size: 0.88rem;
+    color: var(--ink3);
+    margin: 0 0 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  h1 {
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: 1.38rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    margin: 44px 0 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  h2.first { border-top: 0; padding-top: 0; margin-top: 28px; }
+  h3 { font-size: 1.06rem; font-weight: 600; margin: 24px 0 8px; color: var(--ink); }
+  p { margin: 0 0 16px; color: var(--ink); max-width: 68ch; }
+  ul, ol { margin: 0 0 18px; padding-left: 1.25rem; max-width: 68ch; }
+  li { margin-bottom: 8px; color: var(--ink2); }
+  li strong { color: var(--ink); }
+
+  .answer-box {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 18px 20px;
+    margin: 0 0 18px;
+    border-radius: 0 6px 6px 0;
+  }
+  .answer-box p { margin: 0; font-size: 1.02rem; color: var(--ink); }
+  .answer-it {
+    background: var(--surface);
+    border-left: 3px solid var(--line-strong);
+    padding: 16px 20px;
+    margin: 0 0 26px;
+    border-radius: 0 6px 6px 0;
+  }
+  .answer-it p { margin: 0; font-size: 0.96rem; color: var(--ink2); }
+  .answer-it strong { color: var(--ink); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 32px; align-items: center; }
+  .btn {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: none;
+    transition: background 0.18s ease, transform 0.12s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #060b16; }
+  .btn-primary:hover { background: #6b97ff; color: #060b16; }
+  .btn-secondary { background: var(--raise); color: var(--ink); border: 1px solid var(--line-strong); }
+  .btn-secondary:hover { background: #1c2230; color: var(--ink); }
+
+  /* Concrete live Milan property specimen */
+  .specimen {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin: 20px 0 22px;
+  }
+  .specimen-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    align-items: baseline;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .specimen-title { font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+  .specimen-source {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .metric { background: var(--code); padding: 10px 12px; border-radius: 4px; }
+  .metric-k { display: block; font-size: 0.78rem; color: var(--ink3); margin-bottom: 2px; }
+  .metric-v {
+    display: block;
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .specimen-foot {
+    font-size: 0.88rem;
+    color: var(--ink2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  .specimen-foot code { color: var(--ink); }
+
+  /* Interactive code switcher */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+    margin: 18px 0 0;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--ink3);
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 9px 14px;
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .code-panel { margin-bottom: 22px; }
+  .code-panel[hidden] { display: none; }
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    padding: 7px 12px;
+    border-radius: 6px 6px 0 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink3);
+    margin-top: 12px;
+  }
+  .copy-btn {
+    background: var(--surface);
+    color: var(--ink2);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    padding: 4px 9px;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { color: var(--ink); border-color: var(--accent); }
+  pre {
+    margin: 0 0 18px;
+    background: var(--code);
+    border: 1px solid var(--line);
+    border-radius: 0 0 6px 6px;
+    padding: 15px 16px;
+    max-width: 100%;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: #dbe4f5;
+  }
+  pre.standalone { border-radius: 6px; }
+  code { font-family: var(--mono); font-size: 0.88em; color: #dbe4f5; }
+  p code, li code, td code {
+    background: var(--surface);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0 22px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  th { color: var(--ink); font-weight: 600; background: var(--surface); }
+  td { color: var(--ink2); }
+  td strong { color: var(--ink); }
+
+  .italian-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 24px 24px 12px;
+    margin: 36px 0 24px;
+  }
+  .italian-section h2 { border-top: 0; margin-top: 0; padding-top: 0; }
+
+  /* Right rail sticky TOC & live facts */
+  aside.rail {
+    position: sticky;
+    top: 74px;
+    font-size: 0.88rem;
+  }
+  .rail-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .rail-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc li { margin: 0 0 7px; }
+  .toc a { color: var(--ink2); text-decoration: none; font-size: 0.86rem; }
+  .toc a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .facts-list { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+  .facts-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.84rem;
+    margin: 0;
+  }
+  .facts-list li:last-child { border-bottom: 0; }
+  .facts-list span { color: var(--ink3); }
+  .facts-list strong { font-family: var(--mono); font-weight: 500; color: var(--ink); }
+
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 20px 52px;
+    border-top: 1px solid var(--line);
+    color: var(--ink3);
+    font-size: 0.86rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+  }
+  footer a { color: var(--ink2); }
+
+  @media (max-width: 980px) {
+    .topbar { position: static; }
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 26px; }
+    aside.rail { position: static; order: 2; }
+  }
+  @media (max-width: 600px) {
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .italian-section { padding: 18px 16px 10px; }
+    h1 { font-size: 1.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="crumb" href="./"><strong>benthepythondev</strong> / casa-it-api-alternative</a>
+    <nav class="topnav" aria-label="Page navigation">
+      <a href="#quickstart">Python &amp; MCP</a>
+      <a href="#schema">Fields</a>
+      <a href="#guida-italiano" lang="it">In Italiano</a>
+      <a href="#pricing">Pricing</a>
+      <a class="cta-sm" href="https://apify.com/benthepythondev/casa-it-scraper?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Open Actor</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <main id="main">
+    <article>
+      <p class="meta-line">Updated 11 Dec 2026, bilingual English and Italiano guide, verified on live Apify build 1.0.27</p>
+      <h1>Casa.it API Alternative: Extract Italian Property Prices, €/m² &amp; Agency Contacts via Python or MCP</h1>
+
+      <div class="answer-box">
+        <p><strong>Short answer:</strong> Casa.it does not publish a public real estate API. You can pull structured Italian property listings—asking price in EUR, surface in m², price per square meter (<code>price_per_sqm</code>), monthly condo fees, energy class, GPS coordinates, and the agency's phone number—by calling <code>benthepythondev/casa-it-scraper</code> from Python (<code>apify-client</code>) or directly from Claude, Cursor, and ChatGPT over the hosted Apify MCP server at <code>https://mcp.apify.com/?tools=benthepythondev/casa-it-scraper</code>.</p>
+      </div>
+
+      <div class="answer-it" lang="it">
+        <p><strong>In breve (Italiano):</strong> Casa.it non offre API pubbliche per gli annunci immobiliari. Con l'Actor Apify <code>benthepythondev/casa-it-scraper</code> puoi estrarre in JSON, CSV o Excel prezzi in euro, metratura, prezzo al metro quadro (€/m²), spese condominiali, classe energetica, coordinate GPS e numero di telefono dell'agenzia immobiliare via Python o direttamente da agenti AI (MCP), senza login né configurazione proxy. <a href="#guida-italiano">Vai alla guida completa in italiano</a>.</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://apify.com/benthepythondev/casa-it-scraper?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Run Casa.it Scraper on Apify</a>
+        <a class="btn btn-secondary" href="https://listingrail.com/?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Need 20+ EU &amp; US portals? Try Listingrail</a>
+      </div>
+
+      <h2 class="first" id="live-sample">What a real Casa.it record looks like</h2>
+      <p>Every run returns flat JSON rows parsed straight from Casa.it's embedded page state (<code>window.__INITIAL_STATE__</code> on search pages and <code>__NEXT_DATA__</code> on single listing pages). Below is a real Milan listing captured on 11 Dec 2026 from production run <code>FxgGyzCPTFj7YOK1E</code>:</p>
+
+      <div class="specimen" aria-label="Live Milan listing specimen from Casa.it">
+        <div class="specimen-head">
+          <span class="specimen-title">Trilocale in Piazzale Francesco Accursio 12 — Milano (Villapizzone)</span>
+          <span class="specimen-source"><span class="dot" aria-hidden="true"></span>Run FxgGyzCPTFj7YOK1E · 2026-12-11</span>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span class="metric-k">Asking price</span><span class="metric-v">€320,000</span></div>
+          <div class="metric"><span class="metric-k">Surface</span><span class="metric-v">85 m²</span></div>
+          <div class="metric"><span class="metric-k">Derived €/m²</span><span class="metric-v">€3,765/m²</span></div>
+          <div class="metric"><span class="metric-k">Layout</span><span class="metric-v">3 rooms · 1 bath</span></div>
+        </div>
+        <div class="specimen-foot">
+          <span>Agency: <code>Cavagni Immobiliare</code></span>
+          <span>Phone: <code>0281260231</code></span>
+          <span>GPS: <code>45.493545, 9.146361</code></span>
+          <span>Photos: <code>27</code></span>
+        </div>
+      </div>
+
+      <div class="code-head"><span>sample-milan-listing.json</span><button class="copy-btn" type="button" data-copy="json-sample">Copy</button></div>
+      <pre id="json-sample">{
+  "id": 54863555,
+  "url": "https://www.casa.it/immobili/54863555/",
+  "channel": "sale",
+  "title": "Trilocale in Piazzale Francesco Accursio 12",
+  "property_type": "appartamento",
+  "price": 320000,
+  "currency": "EUR",
+  "mortgage_estimate": "926",
+  "area_sqm": 85,
+  "rooms": 3,
+  "bathrooms": 1,
+  "availability": "libero",
+  "is_auction": false,
+  "street": "Piazzale Francesco Accursio 12",
+  "district": "Cascina Merlata, Cimitero Maggiore, Viale Certosa",
+  "zone": "Villapizzone",
+  "city": "Milano",
+  "province": "MI",
+  "region": "Lombardia",
+  "latitude": 45.493545,
+  "longitude": 9.146361,
+  "agency": "Cavagni Immobiliare",
+  "agency_phone": "0281260231",
+  "agency_address": "Milano, Piazzale Francesco Accursio 12",
+  "agency_url": "https://www.casa.it/agenzie/cavagni-immobiliare-133786/",
+  "agency_website": "http://www.cavagniimmobiliare.it/",
+  "num_images": 27
+}</pre>
+
+      <h2 id="quickstart">Quickstart: Python, Apify MCP, or REST API</h2>
+      <p>Choose how you want to query Casa.it. Every path uses the same input parameters: <code>locations</code> (Italian city slugs like <code>"milano"</code> or <code>"roma"</code>), <code>channel</code> (<code>"sale"</code> or <code>"rent"</code>), optional <code>searchUrls</code> / <code>startUrls</code> for filtered searches or single listings, and <code>includeDetails: true</code> when you also want <code>price_per_sqm</code>, <code>condo_fees</code>, <code>energy_class</code>, <code>published_or_updated_date</code>, and up to 40 photos.</p>
+
+      <div class="tabs" role="tablist" aria-label="Integration method">
+        <button class="tab-btn" type="button" role="tab" id="tab-python" aria-selected="true" aria-controls="panel-python">Python (apify-client)</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-mcp">Apify MCP (Claude / Cursor)</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-curl" aria-selected="false" aria-controls="panel-curl">REST API (cURL)</button>
+      </div>
+
+      <div class="code-panel" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
+        <div class="code-head"><span>extract_casa_sqm.py — pip install apify-client</span><button class="copy-btn" type="button" data-copy="code-python">Copy</button></div>
+        <pre id="code-python">import os
+import statistics
+from collections import defaultdict
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+
+run = client.actor("benthepythondev/casa-it-scraper").call(run_input={
+    "locations": ["milano", "roma"],
+    "channel": "sale",
+    "includeDetails": True,   # adds price_per_sqm, condo_fees, energy_class, photos
+    "maxResults": 20,
+})
+
+rows = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+by_city = defaultdict(list)
+
+for row in rows:
+    sqm_price = row.get("price_per_sqm")
+    if not sqm_price and row.get("price") and row.get("area_sqm"):
+        sqm_price = round(row["price"] / row["area_sqm"], 2)
+    if sqm_price:
+        by_city[row.get("city", "Unknown")].append(sqm_price)
+    print(
+        f"{row.get('city')} | €{row.get('price')} | {row.get('area_sqm')} m² "
+        f"| €{sqm_price}/m² | {row.get('agency')} ({row.get('agency_phone')})"
+    )
+
+for city, values in by_city.items():
+    print(f"Median €/m² in {city}: €{statistics.median(values):,.0f}/m² (n={len(values)})")</pre>
+      </div>
+
+      <div class="code-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp">
+        <div class="code-head"><span>mcp.json / claude_desktop_config.json</span><button class="copy-btn" type="button" data-copy="code-mcp-json">Copy</button></div>
+        <pre id="code-mcp-json">{
+  "mcpServers": {
+    "casa-it-scraper": {
+      "url": "https://mcp.apify.com/?tools=benthepythondev/casa-it-scraper",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</pre>
+        <div class="code-head"><span>Claude Code CLI one-liner</span><button class="copy-btn" type="button" data-copy="code-mcp-cli">Copy</button></div>
+        <pre id="code-mcp-cli">claude mcp add --transport http casa-it-scraper \
+  "https://mcp.apify.com/?tools=benthepythondev/casa-it-scraper" \
+  --header "Authorization: Bearer $APIFY_TOKEN"</pre>
+      </div>
+
+      <div class="code-panel" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl">
+        <div class="code-head"><span>run-sync-get-dataset-items.sh</span><button class="copy-btn" type="button" data-copy="code-curl">Copy</button></div>
+        <pre id="code-curl">curl -s -X POST \
+  "https://api.apify.com/v2/acts/benthepythondev~casa-it-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "locations": ["milano"],
+    "channel": "sale",
+    "includeDetails": true,
+    "maxResults": 10
+  }'</pre>
+      </div>
+
+      <h2 id="schema">Input parameters &amp; output fields</h2>
+      <p>Use search-only mode (<code>includeDetails: false</code>, the default) for fast city scans of 47 fields per row. Turn on <code>includeDetails: true</code>—or pass direct listing URLs in <code>startUrls</code>—when you need detail-page fields such as <code>price_per_sqm</code>, <code>condo_fees</code>, <code>published_or_updated_date</code>, and full photo arrays.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Group</th><th>Fields returned</th><th>When populated</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Price &amp; €/m²</strong></td>
+              <td><code>price</code>, <code>price_formatted</code>, <code>price_min</code>, <code>price_max</code>, <code>currency</code>, <code>mortgage_estimate</code>, <code>price_per_sqm</code>, <code>condo_fees</code></td>
+              <td>Base price on every search row; <code>price_per_sqm</code> and monthly EUR <code>condo_fees</code> added with <code>includeDetails: true</code> or single listing URLs.</td>
+            </tr>
+            <tr>
+              <td><strong>Property specs</strong></td>
+              <td><code>property_type</code>, <code>area_sqm</code>, <code>rooms</code>, <code>bathrooms</code>, <code>parkings</code>, <code>floor</code>, <code>energy_class</code>, <code>availability</code>, <code>is_auction</code></td>
+              <td>Parsed from search results; missing <code>energy_class</code> and <code>floor</code> are backfilled from detail pages when <code>includeDetails: true</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Location &amp; GPS</strong></td>
+              <td><code>street</code>, <code>district</code>, <code>zone</code>, <code>city</code>, <code>province</code>, <code>province_full</code>, <code>region</code>, <code>latitude</code>, <code>longitude</code></td>
+              <td>Returned on search rows and backfilled from <code>__NEXT_DATA__</code> when omitted on cards.</td>
+            </tr>
+            <tr>
+              <td><strong>Agency contacts</strong></td>
+              <td><code>agency</code>, <code>agency_name</code>, <code>agency_type</code>, <code>agency_phone</code>, <code>agency_address</code>, <code>agency_city</code>, <code>agency_url</code>, <code>agency_website</code></td>
+              <td>Populated whenever the listing publishes agency info. Missing fields stay <code>null</code>; unreadable pages never fail a row.</td>
+            </tr>
+            <tr>
+              <td><strong>Media &amp; freshness</strong></td>
+              <td><code>image</code>, <code>num_images</code>, <code>has_video</code>, <code>has_3d_tour</code>, <code>published_or_updated_date</code>, <code>photos</code></td>
+              <td>Main image and media counts on every row; ISO date and up to 40 photo URLs with <code>includeDetails: true</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="pricing">Pricing &amp; multi-portal comparison</h2>
+      <p>The Actor runs on Apify Pay-Per-Event billing. You pay per listing written to the dataset plus a $0.00005/GB run start fee on the Free plan. Empty searches do not charge result events.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Option</th><th>Coverage</th><th>Best for</th><th>Current pricing (checked 2026-12-11)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><a href="https://apify.com/benthepythondev/casa-it-scraper?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Casa.it Scraper</a></strong> (Apify)</td>
+              <td>Casa.it (Italy, sale &amp; rent)</td>
+              <td>Direct Python pipelines, agency lead lists, Claude/Cursor MCP calls, scheduled exports</td>
+              <td>$5.00 / 1,000 listings (Free), $4.50 Bronze, $4.25 Silver, $4.00 Gold+</td>
+            </tr>
+            <tr>
+              <td><strong><a href="https://listingrail.com/?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Listingrail API &amp; MCP</a></strong></td>
+              <td>20+ EU &amp; US portals (Italy, Spain, UK, US, Germany)</td>
+              <td>Cross-portal benchmarks, normalized schema across countries, free Italian city yield CSVs (<a href="https://listingrail.com/yield/it/milan/" target="_blank" rel="noopener" data-qa-skip>Milan benchmark</a>)</td>
+              <td>Free key with 250 listings; paid API plans and managed feeds</td>
+            </tr>
+            <tr>
+              <td><strong>DIY scraper</strong> (custom code)</td>
+              <td>Casa.it only</td>
+              <td>Teams already paying for Italian residential proxies and maintaining TLS/DataDome bypasses</td>
+              <td>Proxy bandwidth + engineering time when anti-bot challenges rotate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="italian-section" id="guida-italiano" lang="it">
+        <h2>Guida in Italiano: alternativa API Casa.it con Python e MCP</h2>
+        <p><strong>Casa.it non mette a disposizione un'API pubblica per estrarre annunci immobiliari.</strong> Per analizzare i prezzi al metro quadro (€/m²), monitorare l'offerta residenziale o raccogliere i contatti pubblici delle agenzie immobiliari italiane, puoi utilizzare l'Actor Apify <a href="https://apify.com/benthepythondev/casa-it-scraper?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Casa.it Scraper</a> direttamente da Python o tramite il protocollo <strong>MCP (Model Context Protocol)</strong>.</p>
+
+        <h3>Come estrarre annunci da Casa.it in 3 passaggi</h3>
+        <ol>
+          <li><strong>Scegli le città o incolla un URL filtrato:</strong> inserisci <code>"locations": ["milano", "roma", "torino"]</code> e <code>"channel": "sale"</code> (vendita) oppure <code>"rent"</code> (affitto). Se vuoi filtri avanzati di prezzo, metratura o quartiere, imposta i filtri su Casa.it e incolla l'URL in <code>searchUrls</code>.</li>
+          <li><strong>Attiva <code>includeDetails: true</code> per €/m² e spese condominiali:</strong> oltre ai 47 campi base della ricerca, l'Actor apre le schede annuncio per calcolare <code>price_per_sqm</code>, aggiungere <code>condo_fees</code> (spese condominiali mensili in EUR), <code>published_or_updated_date</code>, classe energetica, piano e galleria fotografica fino a 40 immagini.</li>
+          <li><strong>Esporta o collega il tuo agente AI:</strong> scarica i dati in JSON, CSV o Excel da Apify, chiamali con <code>apify-client</code> in Python oppure collegali a Claude Desktop, Claude Code o Cursor usando l'URL MCP <code>https://mcp.apify.com/?tools=benthepythondev/casa-it-scraper</code>.</li>
+        </ol>
+
+        <h3>Prezzi e utilizzo conforme al GDPR</h3>
+        <p>Il costo è trasparente a consumo (Pay-Per-Event): <strong>$5,00 ogni 1.000 annunci salvati</strong> sul piano Apify Free, <strong>$4,50</strong> su Bronze, <strong>$4,25</strong> su Silver e <strong>$4,00</strong> dai piani Gold in su. I dati raccolti sono annunci pubblici; se utilizzi i recapiti delle agenzie immobiliari (<code>agency_phone</code>, <code>agency_address</code>) per attività commerciali, assicurati di rispettare il GDPR e la normativa italiana sulle comunicazioni elettroniche.</p>
+        <p>Cerchi un benchmark già pronto sui rendimenti da affitto in Italia o un'API unica per più portali europei? Consulta il <a href="https://listingrail.com/yield/it/milan/" target="_blank" rel="noopener" data-qa-skip>benchmark rendimenti immobiliari Milano su Listingrail</a> oppure attiva una chiave gratuita su <a href="https://listingrail.com/?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Listingrail</a> (250 annunci inclusi).</p>
+      </section>
+
+      <h2 id="faq">Frequently asked questions / Domande frequenti</h2>
+
+      <h3>Does Casa.it have an official public API?</h3>
+      <p>No. Casa.it does not expose a public developer API for reading sale or rental search listings. <code>benthepythondev/casa-it-scraper</code> fills that role by reading Casa.it's embedded structured state and returning flat JSON, CSV, or Excel rows through Apify's REST API, Python/JS SDKs, and MCP server.</p>
+
+      <h3>Can I scrape a single Casa.it listing URL or custom price/zone filters?</h3>
+      <p>Yes. Paste filtered Casa.it search URLs into <code>searchUrls</code> and pagination runs automatically up to <code>maxResults</code>. Paste individual property URLs (<code>https://www.casa.it/immobili/&lt;id&gt;/</code>) into <code>startUrls</code> to get that single property as a complete row including detail fields.</p>
+
+      <h3>Do I need Italian proxies or a Casa.it login?</h3>
+      <p>No Casa.it account or manual proxy setup is required. The Actor runs over direct HTTPS with browser TLS fingerprinting and automatically handles Italian residential IP routing when DataDome challenges appear.</p>
+
+      <h3 lang="it">Posso ottenere il numero di telefono dell'agenzia e il prezzo al m²?</h3>
+      <p lang="it">Sì. Il campo <code>agency_phone</code> viene estratto quando pubblicato nell'annuncio (insieme a <code>agency</code>, <code>agency_address</code>, <code>agency_url</code> e <code>agency_website</code>). Impostando <code>includeDetails: true</code> ottieni inoltre <code>price_per_sqm</code> (€/m² per vendita o €/m²/mese per affitto) e <code>condo_fees</code>.</p>
+
+      <h2>Related guides and tools</h2>
+      <ul>
+        <li><a href="https://apify.com/benthepythondev/casa-it-scraper?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Casa.it Scraper - Italy Real Estate on Apify Store</a> — live Actor page, schema, and Pay-Per-Event pricing.</li>
+        <li><a href="https://listingrail.com/?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Listingrail</a> — unified REST API &amp; MCP server across 20+ EU and US property portals (free key, 250 listings).</li>
+        <li><a href="https://listingrail.com/yield/it/milan/" target="_blank" rel="noopener" data-qa-skip>Milan Rental Yield &amp; Price/m² Benchmark (Listingrail)</a> — live asking €/m² and gross yield dataset with free 25-row CSV.</li>
+        <li><a href="./real-estate-mcp.html">Real Estate MCP Server guide</a> — connect 17 global real estate portals to Claude Code, Cursor, and VS Code.</li>
+        <li><a href="./feeds/">Managed B2B Data Feeds</a> — scheduled JSON, CSV, webhook, or Snowflake delivery for recurring property datasets.</li>
+      </ul>
+    </article>
+  </main>
+
+  <aside class="rail" aria-label="Page summary and navigation">
+    <div class="rail-block">
+      <p class="rail-title">On this page</p>
+      <ul class="toc">
+        <li><a href="#live-sample">Real Milan JSON sample</a></li>
+        <li><a href="#quickstart">Python, MCP &amp; cURL setup</a></li>
+        <li><a href="#schema">Input &amp; output fields</a></li>
+        <li><a href="#pricing">Pricing &amp; comparison</a></li>
+        <li><a href="#guida-italiano" lang="it">Guida in Italiano</a></li>
+        <li><a href="#faq">FAQ (EN / IT)</a></li>
+      </ul>
+    </div>
+    <div class="rail-block">
+      <p class="rail-title">Actor snapshot (2026-12-11)</p>
+      <ul class="facts-list">
+        <li><span>Free tier</span><strong>$5.00 / 1k</strong></li>
+        <li><span>Gold+ tier</span><strong>$4.00 / 1k</strong></li>
+        <li><span>30d failed runs</span><strong>0 / 291</strong></li>
+        <li><span>Auth needed</span><strong>Apify token</strong></li>
+        <li><span>Output</span><strong>JSON / CSV / MCP</strong></li>
+      </ul>
+    </div>
+    <div class="rail-block">
+      <p class="rail-title">Multi-portal API</p>
+      <p style="margin:0 0 10px;font-size:0.86rem;color:var(--ink2);line-height:1.5;">Tracking Italy alongside Spain, UK, Germany, or the US? Query 20+ portals with one normalized schema on Listingrail.</p>
+      <a href="https://listingrail.com/?utm_source=github_pages&amp;utm_medium=tutorial&amp;utm_campaign=casa-it-scraper" target="_blank" rel="noopener" data-qa-skip style="font-size:0.86rem;font-weight:600;">Get free 250-listing key</a>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <span>Published by <a href="./">benthepythondev</a> · <a href="https://apify.com/benthepythondev/casa-it-scraper" target="_blank" rel="noopener" data-qa-skip>Casa.it Scraper</a> · <a href="https://listingrail.com/" target="_blank" rel="noopener" data-qa-skip>Listingrail</a></span>
+  <span>Public listing data only — use agency contact fields in compliance with GDPR and local regulations.</span>
+</footer>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.code-panel'));
+  function activate(id) {
+    tabs.forEach(function (t) {
+      var on = t.id === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute('aria-labelledby') !== id;
+    });
+  }
+  if (tabs.length && panels.length) {
+    activate('tab-python');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { activate(t.id); });
+    });
+  }
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy'));
+      if (!target || !navigator.clipboard) return;
+      navigator.clipboard.writeText(target.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
