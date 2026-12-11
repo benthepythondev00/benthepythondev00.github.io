@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Snowball Calculator: Free 5-Creditor Starter Sheet | Cellwork vs Tiller</title>
+<meta name="description" content="Free debt snowball starter sheet for 5 creditors (Excel and Google Sheets), with worked payoff math. Cellwork is $29 once; Tiller is $99 a year. No subscription, no sign-up to download.">
+<link rel="canonical" href="https://benthepythondev00.github.io/cellwork-debt-snowball/">
+<link rel="icon" href="/favicon.ico">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Debt snowball calculator: free 5-creditor starter sheet">
+<meta property="og:description" content="List up to 5 debts smallest-first, add what you can spare, and see the payoff month for each debt. Free download. The full Cellwork suite is $29 once, not $99 a year.">
+<meta property="og:url" content="https://benthepythondev00.github.io/cellwork-debt-snowball/">
+<meta property="og:image" content="https://benthepythondev00.github.io/covers/cellwork-debt-snowball-suite.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt snowball calculator: free 5-creditor starter sheet">
+<meta name="twitter:description" content="Pay the smallest balance first and roll each cleared minimum into the next debt. Free Excel and Google Sheets starter, worked example included.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/covers/cellwork-debt-snowball-suite.png">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "Cellwork — Debt Snowball & Annual Family Finance Suite (Excel + Google Sheets + PDF)",
+      "url": "https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite",
+      "image": "https://benthepythondev00.github.io/covers/cellwork-debt-snowball-suite.png",
+      "description": "Zero-subscription family budget and debt payoff planner with snowball vs avalanche comparison, annual cash-flow tabs, and printable summary sheets. Excel, Google Sheets and a 100-page printable PDF, in English and German.",
+      "brand": { "@type": "Brand", "name": "Cellwork" },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite",
+        "priceCurrency": "USD",
+        "price": "29.00",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the debt snowball method?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pay the minimum on every debt, then put every extra dollar toward the smallest balance first. When that debt clears, roll its whole payment into the next smallest balance. The amount you attack each debt with grows over time, which is the snowball." }
+        },
+        {
+          "@type": "Question",
+          "name": "Snowball or avalanche: which saves more interest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The avalanche (highest APR first) usually saves the most interest on paper. The snowball (smallest balance first) clears whole debts sooner, which keeps many people going. The full Cellwork suite runs both side by side so you can see the exact difference for your debts before you choose." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I open the free starter sheet in Google Sheets?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Download the .xlsx file, upload it to Google Drive, then open it with Google Sheets (double-click the file in Drive and choose Google Sheets, or use File, Import inside Sheets). All formulas carry over. In Excel you can open the file directly." }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I enter APR in the starter sheet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Enter APR as a percent number: type 19.9 for 19.9 percent, not 0.199. The formulas divide by 100 and by 12 to get the monthly interest charge." }
+        },
+        {
+          "@type": "Question",
+          "name": "Cellwork or Tiller: what is the price difference?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Cellwork is $29 once (one-time payment, no subscription). Tiller is $99 per year after a 30-day free trial, per tiller.com/pricing. Tiller connects to your bank accounts automatically; Cellwork is a spreadsheet suite you own and edit yourself, with a printable PDF included." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Cellwork calculators", "item": "https://benthepythondev00.github.io/cellwork/calculators/debt-snowball/" },
+        { "@type": "ListItem", "position": 2, "name": "Debt snowball starter sheet", "item": "https://benthepythondev00.github.io/cellwork-debt-snowball/" }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+/* Day-0 attribution: keep gclid + utm params from the landing URL for this
+   visit, and append them to Gumroad buy links so checkout keeps them. */
+(function () {
+  var KEYS = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var store = {};
+  try { store = JSON.parse(sessionStorage.getItem('cw-attrib') || '{}'); } catch (e) { store = {}; }
+  var q = new URLSearchParams(location.search);
+  KEYS.forEach(function (k) { if (q.get(k)) store[k] = q.get(k); });
+  try { sessionStorage.setItem('cw-attrib', JSON.stringify(store)); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[data-buy]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      KEYS.forEach(function (k) { if (store[k]) u.searchParams.set(k, store[k]); });
+      if (!u.searchParams.get('utm_source')) u.searchParams.set('utm_source', 'cellwork-debt-snowball');
+      a.setAttribute('href', u.href);
+    });
+  });
+})();
+</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="wrap">
+  <a class="wordmark" href="/cellwork/calculators/debt-snowball/">Cellwork<span>.</span></a>
+  <a class="collection" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite?utm_source=cellwork-debt-snowball&amp;utm_medium=header&amp;utm_campaign=debt-snowball-starter" target="_blank" rel="noopener">The full suite on Gumroad, $29 once</a>
+</header>
+
+<main class="wrap">
+  <h1>Debt snowball, worked out for your five debts</h1>
+  <p class="lede"><strong>Pay the smallest balance first, roll each cleared payment into the next debt, and the payoff amount grows on its own.</strong> The free starter sheet below does that math for up to 5 creditors in Excel or Google Sheets: no sign-up, no email gate. It is the same snowball rule as the <a href="/cellwork/calculators/debt-snowball/">free Cellwork calculator</a>. When you outgrow five debts, the full Cellwork suite is <strong>$29 once</strong> — against <strong>$99 a year</strong> for Tiller.</p>
+
+  <section class="download" aria-labelledby="starter-heading">
+    <h2 id="starter-heading">Download the free 5-creditor starter sheet</h2>
+    <p>The workbook comes pre-filled with the worked example on this page (three debts, $250 extra a month). Replace the rows with your own debts, smallest balance first, and the summary and month-by-month schedule update themselves.</p>
+    <div class="cta-row">
+      <a class="btn" href="cellwork-debt-snowball-starter-5-creditor.xlsx" download>Download the starter sheet (.xlsx)</a>
+      <a class="btn secondary" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite?utm_source=cellwork-debt-snowball&amp;utm_medium=starter&amp;utm_campaign=debt-snowball-starter" target="_blank" rel="noopener">Get all 25 debts in the full suite, $29</a>
+    </div>
+    <p class="cta-note">Works in Microsoft Excel. For Google Sheets: upload the file to Google Drive, then open it with Google Sheets — the formulas carry over.</p>
+    <ol>
+      <li>Creditor, balance, APR percent (type 19.9 for 19.9 percent), and the minimum payment from your statement.</li>
+      <li>Extra every month, on top of the minimums. Leave unused rows at 0.</li>
+      <li>Read the debt-free month, the total interest, and the month each debt clears.</li>
+    </ol>
+  </section>
+
+  <h2 class="section">The worked example, checked by hand</h2>
+  <p class="body">Three debts, $690 paid every month ($440 of minimums plus $250 extra). Smallest balance first:</p>
+  <table class="data">
+    <caption>Example debts in the starter sheet</caption>
+    <colgroup><col style="width:30%"><col style="width:17%"><col style="width:12%"><col style="width:19%"><col style="width:22%"></colgroup>
+    <thead>
+      <tr><th scope="col">Debt</th><th scope="col" class="num">Balance</th><th scope="col" class="num">APR</th><th scope="col" class="num">Minimum</th><th scope="col" class="num">Clears</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Credit card A</th><td class="num">$2,400</td><td class="num">22%</td><td class="num">$60</td><td class="num">Month 9</td></tr>
+      <tr><th scope="row">Credit card B</th><td class="num">$5,200</td><td class="num">18%</td><td class="num">$120</td><td class="num">Month 21</td></tr>
+      <tr><th scope="row">Auto loan</th><td class="num">$8,500</td><td class="num">6.5%</td><td class="num">$260</td><td class="num">Month 27</td></tr>
+      <tr class="total"><th scope="row">Total</th><td class="num">$16,100</td><td class="num">—</td><td class="num">$440 + $250 extra</td><td class="num">Debt free month 27</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure-block">
+    <svg viewBox="0 0 640 220" role="img" aria-label="Total balance falls from $16,100 today to zero in month 27 in the worked example.">
+      <line x1="20" y1="190" x2="620" y2="190" stroke="#d9d1c0" stroke-width="1"/>
+      <polyline fill="none" stroke="#23425e" stroke-width="2.5" points="20,20 42,26 64,31 86,37 108,42 130,48 152,54 174,60 196,66 218,72 240,78 262,85 284,91 306,97 328,104 350,110 372,117 394,124 416,130 438,137 460,144 482,151 504,158 526,165 548,173 570,180 592,187 614,190"/>
+      <circle cx="218" cy="72" r="3.5" fill="#23425e"/>
+      <circle cx="482" cy="151" r="3.5" fill="#23425e"/>
+      <circle cx="614" cy="190" r="3.5" fill="#2c5844"/>
+      <text x="20" y="212" font-size="13" fill="#655d4f">Today · $16,100</text>
+      <text x="196" y="58" font-size="13" fill="#1c1b17">Card A clears, month 9</text>
+      <text x="408" y="174" font-size="13" fill="#1c1b17">Card B clears, month 21</text>
+      <text x="470" y="212" font-size="13" fill="#1c1b17">Debt free, month 27</text>
+    </svg>
+    <p class="fig-cap">Total balance in the worked example, month by month. The slope steepens after month 9 and month 21 because each cleared minimum joins the attack on the next debt. Interest over the 27 months: $2,127. Interest is estimated monthly as balance × APR ÷ 100 ÷ 12.</p>
+  </div>
+
+  <h2 class="section">Cellwork vs Tiller vs Vertex42</h2>
+  <p class="body">Three different answers to the same problem. Prices checked on the sellers' own pages on 2026-12-11.</p>
+  <div class="compare-scroll">
+  <table class="compare">
+    <caption>Debt payoff tools compared</caption>
+    <thead>
+      <tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col">Cellwork Debt Snowball Suite</th><th scope="col">Tiller Money</th><th scope="col">Vertex42 Debt Reduction Calculator</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Price</th><td>$29 once, no subscription</td><td>$99 a year after a 30-day free trial (<a href="https://tiller.com/pricing/" target="_blank" rel="noopener">tiller.com/pricing</a>)</td><td>Free download; paid upgrades sold separately</td></tr>
+      <tr><th scope="row">Payoff plan</th><td>Up to 25 debts, snowball and avalanche compared side by side</td><td>Budgeting and tracking in your spreadsheet; no dedicated snowball payoff schedule</td><td>10-creditor snowball and avalanche calculator</td></tr>
+      <tr><th scope="row">File formats</th><td>Excel, Google Sheets, and a 100-page printable PDF</td><td>Your Google Sheets or Excel, fed by automatic bank connections</td><td>Excel and Google Sheets spreadsheet</td></tr>
+      <tr><th scope="row">Bank connection</th><td>None — you type the numbers, nothing leaves your device</td><td>Yes — automatic feeds from your accounts</td><td>None — you type the numbers</td></tr>
+      <tr><th scope="row">Around the payoff plan</th><td>12 linked tabs: 12-month cash flow, sinking funds, net worth, emergency fund; English and German</td><td>Full personal-finance tracking, daily account email updates, community templates</td><td>Payment schedule only</td></tr>
+      <tr><th scope="row">Free starter</th><td>5-creditor sheet on this page, ungated</td><td>30-day trial (card required at signup)</td><td>Free download on the Vertex42 site</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 class="section">When the starter is enough, and when it is not</h2>
+  <ul class="plain">
+    <li><strong>The starter is enough</strong> if you have five or fewer debts, you want the snowball order and a debt-free date, and you are happy checking the sheet once a month.</li>
+    <li><strong>You want the full suite</strong> if you have more than five debts, you want the avalanche number next to the snowball number before choosing, or you want the payoff plan tied to a 12-month cash flow, sinking funds and an emergency fund instead of living in a separate file.</li>
+    <li><strong>You want Tiller instead</strong> if manual entry is the deal-breaker and you want balances and transactions flowing in automatically. That automation is what the $99 a year pays for. If you will type your numbers anyway, there is no reason to rent the spreadsheet.</li>
+  </ul>
+
+  <img class="cover" src="/covers/cellwork-debt-snowball-suite.png" alt="Cover of the Cellwork Debt Snowball and Annual Family Finance Suite" width="1280" height="720" loading="lazy">
+
+  <h2 class="section">Questions people ask before downloading</h2>
+  <dl class="faq">
+    <dt>What is the debt snowball method?</dt>
+    <dd>Pay the minimum on every debt, then put every extra dollar toward the smallest balance first. When that debt clears, roll its whole payment into the next smallest balance. The amount you attack each debt with grows over time, which is the snowball.</dd>
+    <dt>Snowball or avalanche: which saves more interest?</dt>
+    <dd>The avalanche (highest APR first) usually saves the most interest on paper. The snowball (smallest balance first) clears whole debts sooner, which keeps many people going. The full Cellwork suite runs both side by side so you can see the exact difference for your debts before you choose.</dd>
+    <dt>How do I open the starter sheet in Google Sheets?</dt>
+    <dd>Download the .xlsx file, upload it to Google Drive, then open it with Google Sheets (double-click the file in Drive and choose Google Sheets, or use File, Import inside Sheets). All formulas carry over.</dd>
+    <dt>How should I enter APR?</dt>
+    <dd>Enter APR as a percent number: type 19.9 for 19.9 percent, not 0.199. The formulas divide by 100 and by 12.</dd>
+    <dt>Is the download really free?</dt>
+    <dd>Yes. The starter sheet is ungated: no email, no account, no trial clock. The full suite is a separate one-time $29 purchase on Gumroad.</dd>
+  </dl>
+
+  <section class="buy-band" aria-labelledby="buy-heading">
+    <h2 id="buy-heading">Five debts free. Twenty-five debts, a year of cash flow, and the printable PDF for $29 once.</h2>
+    <p>The full Cellwork Debt Snowball &amp; Annual Family Finance Suite keeps this schedule for up to 25 debts with automatic roll-over, a snowball-vs-avalanche comparison, a 12-month cash flow, sinking funds, net worth and an emergency fund: 12 linked tabs as Excel, Google Sheets and a 100-page printable PDF, in English and German. No subscription to remember, nothing synced to a bank.</p>
+    <a class="btn" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite?utm_source=cellwork-debt-snowball&amp;utm_medium=buy-band&amp;utm_campaign=debt-snowball-starter" target="_blank" rel="noopener">Get the full suite on Gumroad — $29 once</a>
+    <p style="margin-top:14px;font-size:15px;">Prefer to try the math first? The <a href="/cellwork/calculators/debt-snowball/">free calculator</a> runs the same rule in your browser, and the starter sheet above is yours to keep either way.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <nav aria-label="Cellwork">
+    <a href="/cellwork/calculators/debt-snowball/">Debt snowball calculator</a>
+    <a href="/cellwork/calculators/wedding-budget/">Wedding budget calculator</a>
+    <a href="/cellwork/calculators/trade-profit/">Trade profit calculator</a>
+    <a href="/books/">All books and templates</a>
+    <a data-buy href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite?utm_source=cellwork-debt-snowball&amp;utm_medium=footer&amp;utm_campaign=debt-snowball-starter" target="_blank" rel="noopener">Debt suite on Gumroad</a>
+  </nav>
+  <p class="fine">Cellwork starter sheet: a planning estimate, not financial advice. Tiller pricing as published at tiller.com/pricing on 2026-12-11. Nothing you type into the calculator is uploaded.</p>
+</footer>
+</body>
+</html>
