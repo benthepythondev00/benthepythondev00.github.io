@@ -1,0 +1,98 @@
+// Cellwork trade bookkeeping SSR page: free starter download, comparison
+// truth checks, attribution, and the phone-viewport CTA probe.
+import { expect, test, type Page } from '@playwright/test'
+import fs from 'node:fs'
+import path from 'node:path'
+
+const shots = process.env.SCREENSHOT_DIR || path.join('test-results', 'screens')
+
+async function snap(page: Page, name: string) {
+  fs.mkdirSync(shots, { recursive: true })
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: width > 500 ? 900 : 844 })
+    await page.screenshot({ path: path.join(shots, `${name}-${width}.png`), fullPage: false })
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+}
+
+let errors: string[] = []
+test.beforeEach(async ({ page }) => {
+  errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
+})
+test.afterEach(() => expect([...new Set(errors)]).toEqual([]))
+
+test('trade bookkeeping page: answer, starter, comparison and FAQ as a visitor reads them', async ({ page }) => {
+  await page.goto('/cellwork/trade-bookkeeping/')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Trade bookkeeping for contractors')
+  // Self-contained answer block is front-loaded and in the 130-170 word band.
+  const answer = await page.locator('#answer').innerText()
+  const words = answer.split(/\s+/).filter(Boolean).length
+  expect(words).toBeGreaterThanOrEqual(130)
+  expect(words).toBeLessThanOrEqual(170)
+  await expect(page.locator('#answer')).toContainText('$29')
+  await expect(page.locator('#answer')).toContainText('$19 per month')
+
+  // Ungated starter: a real .xlsx download, not a checkout or a form.
+  const downloadPromise = page.waitForEvent('download')
+  await page.getByRole('link', { name: /Download the free starter/ }).first().click()
+  const download = await downloadPromise
+  expect(download.suggestedFilename()).toBe('cellwork-trade-pl-starter.xlsx')
+  await expect(page.locator('a[href*="docs.google.com/spreadsheets"]')).toBeVisible()
+
+  // Worked numbers a visitor can check by hand (see python truth test).
+  await expect(page.locator('.facts')).toContainText('$49,200')
+  await expect(page.locator('.facts')).toContainText('$12,000')
+  await expect(page.locator('body')).toContainText('32.5% margin')
+
+  // Comparison: Wave $19/$190 and Vertex42 private-use claims, sourced on-page.
+  const table = page.locator('table').first()
+  await expect(table).toContainText('$19/month or $190/year')
+  await expect(table).toContainText('$684')
+  await expect(table).toContainText('Private use')
+  expect(await page.locator('a[href="https://www.waveapps.com/pricing"]').count()).toBeGreaterThanOrEqual(1)
+  expect(await page.locator('a[href*="vertex42.com/ExcelTemplates/business-budget"]').count()).toBeGreaterThanOrEqual(1)
+
+  // FAQ objections are real page content, not JS-injected.
+  await expect(page.getByRole('heading', { name: 'What happens if I break a formula?' })).toBeVisible()
+  await snap(page, 'cellwork-trade-bookkeeping-1')
+
+  // Both Gumroad CTAs present with the page's own UTM source.
+  const buy = page.locator('a[data-buy][href*="cellwork-trade-bookkeeping-suite"]')
+  await expect(buy.first()).toHaveAttribute('href', /utm_source=cellwork_trade_bookkeeping/)
+  expect(await page.locator('a[data-buy][href*="cellwork-all-three-suite"]').count()).toBeGreaterThanOrEqual(2)
+})
+
+test('an ad click is kept on the Gumroad link on this page', async ({ page }) => {
+  await page.goto('/cellwork/trade-bookkeeping/?gclid=qa123&utm_source=qa&utm_medium=test&utm_campaign=probe')
+  const stored = await page.evaluate(() => (window as unknown as { __CELLWORK_ATTRIB__: Record<string, string> }).__CELLWORK_ATTRIB__)
+  expect(stored).toMatchObject({ gclid: 'qa123', utm_source: 'qa', utm_medium: 'test', utm_campaign: 'probe' })
+  const buy = await page.locator('a[data-buy]').first().getAttribute('href')
+  expect(buy).toContain('gclid=qa123')
+  expect(buy).toContain('utm_source=cellwork_trade_bookkeeping')
+})
+
+test('the buy link is inside the phone viewport without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/cellwork/trade-bookkeeping/')
+  const buy = page.locator('a[data-buy]').first()
+  await expect(buy).toBeVisible()
+  const box = await buy.boundingBox()
+  expect(box).not.toBeNull()
+  expect(box!.y + box!.height).toBeLessThanOrEqual(844)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1)
+  await snap(page, 'cellwork-trade-bookkeeping-cta')
+})
+
+test('@live trade bookkeeping page is indexable SSR with the starter download', async ({ page }) => {
+  // Relative goto: local server in the suite, the live URL after deploy.
+  const res = await page.goto('/cellwork/trade-bookkeeping/', { waitUntil: 'domcontentloaded' })
+  expect(res?.status()).toBe(200)
+  // Raw (non-JS-rendered) copy: the answer is in the initial HTML.
+  const html = await res!.text()
+  expect(html).toContain('id="answer"')
+  expect(html).toContain('cellwork-trade-pl-starter.xlsx')
+  expect(html).toContain('GTM-PQG7BMFT')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Trade bookkeeping')
+})
