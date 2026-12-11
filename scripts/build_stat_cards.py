@@ -545,13 +545,13 @@ def top_nav(up: str = "") -> str:
 """
 
 
-def footer(snapshot: str) -> str:
+def footer(snapshot: str, extra: str = "") -> str:
     return f"""<div class="wrap"><footer>
   <p>Numbers are read from the public SocialBlade profile pages through the open-source
   <a href="{ACTOR}" target="_blank" rel="noopener" data-qa-skip>socialblade-scraper Actor</a> and saved on
   {esc(nice_date(snapshot))}. SocialBlade can revise a figure after that; the card shows what the page said when it was read.
   This tool is not affiliated with SocialBlade, YouTube, TikTok, Twitch, Instagram or any creator named here.</p>
-  <p>Typefaces: Anton and Public Sans, SIL Open Font License. Cards are free to post; keep the numbers as printed.</p>
+  <p>Typefaces: Anton and Public Sans, SIL Open Font License. Cards are free to post; keep the numbers as printed.</p>{extra}
 </footer></div>
 <script>{ATTRIBUTION_JS}</script>
 </body>
@@ -815,7 +815,10 @@ def hub_page(channels: list[dict]) -> str:
 </main>
 </div>
 <script>{PICKER_JS}</script>
-""" + footer(fresh)
+""" + footer(
+        fresh,
+        '\n  <p>Managing brand deals and rate cards? See the <a href="https://benthepythondev.gumroad.com/l/scekld" target="_blank" rel="noopener" data-qa-skip>Creator UGC Sponsorship &amp; Rate-Card Ops Pack</a> (n8n workflow template, 350-row dataset, Notion blueprint, and ROI calculator).</p>',
+    )
 
 
 def channel_page(channel: dict, shared: bool, channels: list[dict]) -> str:
