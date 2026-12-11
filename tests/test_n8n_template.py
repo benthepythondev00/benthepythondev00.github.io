@@ -112,6 +112,10 @@ class PageTest(unittest.TestCase):
             'href="https://benthepythondev.gumroad.com/l/ncfbzg" target="_blank" rel="noopener" data-qa-skip',
             self.html,
         )
+        self.assertIn(
+            'href="https://benthepythondev.gumroad.com/l/rdpjif" target="_blank" rel="noopener" data-qa-skip',
+            self.html,
+        )
 
     def test_no_placeholder_text(self):
         self.assertNotIn("lorem ipsum", self.html.lower())

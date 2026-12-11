@@ -169,6 +169,10 @@ class CommittedCatalogTest(unittest.TestCase):
             'href="https://benthepythondev.gumroad.com/l/ncfbzg" target="_blank" rel="noopener" data-qa-skip',
             page,
         )
+        self.assertIn(
+            'href="https://benthepythondev.gumroad.com/l/rdpjif" target="_blank" rel="noopener" data-qa-skip',
+            page,
+        )
         self.assertNotRegex(page, r"\{\w+\}|\bundefined\b|\bNaN\b")
 
     def test_markdown_index_and_llms_txt_list_every_skill(self):
