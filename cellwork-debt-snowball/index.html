@@ -112,11 +112,11 @@
 
   <section class="download" aria-labelledby="starter-heading">
     <h2 id="starter-heading">Download the free 5-creditor starter sheet</h2>
-    <p>The workbook comes pre-filled with the worked example on this page (three debts, $250 extra a month). Replace the rows with your own debts, smallest balance first, and the summary and month-by-month schedule update themselves.</p>
     <div class="cta-row">
-      <a class="btn" href="cellwork-debt-snowball-starter-5-creditor.xlsx" download>Download the starter sheet (.xlsx)</a>
+      <a class="btn" href="cellwork-debt-snowball-starter-5-creditor.xlsx" download data-qa-skip>Download the starter sheet (.xlsx)</a>
       <a class="btn secondary" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite?utm_source=cellwork-debt-snowball&amp;utm_medium=starter&amp;utm_campaign=debt-snowball-starter" target="_blank" rel="noopener">Get all 25 debts in the full suite, $29</a>
     </div>
+    <p>The workbook comes pre-filled with the worked example on this page (three debts, $250 extra a month). Replace the rows with your own debts, smallest balance first, and the summary and month-by-month schedule update themselves.</p>
     <p class="cta-note">Works in Microsoft Excel. For Google Sheets: upload the file to Google Drive, then open it with Google Sheets — the formulas carry over.</p>
     <ol>
       <li>Creditor, balance, APR percent (type 19.9 for 19.9 percent), and the minimum payment from your statement.</li>
@@ -127,9 +127,10 @@
 
   <h2 class="section">The worked example, checked by hand</h2>
   <p class="body">Three debts, $690 paid every month ($440 of minimums plus $250 extra). Smallest balance first:</p>
+  <div class="data-scroll">
   <table class="data">
     <caption>Example debts in the starter sheet</caption>
-    <colgroup><col style="width:30%"><col style="width:17%"><col style="width:12%"><col style="width:19%"><col style="width:22%"></colgroup>
+    <colgroup><col style="width:19%"><col style="width:22%"><col style="width:13%"><col style="width:20%"><col style="width:26%"></colgroup>
     <thead>
       <tr><th scope="col">Debt</th><th scope="col" class="num">Balance</th><th scope="col" class="num">APR</th><th scope="col" class="num">Minimum</th><th scope="col" class="num">Clears</th></tr>
     </thead>
@@ -140,6 +141,7 @@
       <tr class="total"><th scope="row">Total</th><td class="num">$16,100</td><td class="num">—</td><td class="num">$440 + $250 extra</td><td class="num">Debt free month 27</td></tr>
     </tbody>
   </table>
+  </div>
 
   <div class="figure-block">
     <svg viewBox="0 0 640 220" role="img" aria-label="Total balance falls from $16,100 today to zero in month 27 in the worked example.">
@@ -150,7 +152,7 @@
       <circle cx="614" cy="190" r="3.5" fill="#2c5844"/>
       <text x="20" y="212" font-size="13" fill="#655d4f">Today · $16,100</text>
       <text x="196" y="58" font-size="13" fill="#1c1b17">Card A clears, month 9</text>
-      <text x="408" y="174" font-size="13" fill="#1c1b17">Card B clears, month 21</text>
+      <text x="350" y="96" font-size="13" fill="#1c1b17">Card B clears, month 21</text>
       <text x="470" y="212" font-size="13" fill="#1c1b17">Debt free, month 27</text>
     </svg>
     <p class="fig-cap">Total balance in the worked example, month by month. The slope steepens after month 9 and month 21 because each cleared minimum joins the attack on the next debt. Interest over the 27 months: $2,127. Interest is estimated monthly as balance × APR ÷ 100 ÷ 12.</p>
