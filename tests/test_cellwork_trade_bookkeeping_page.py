@@ -191,12 +191,12 @@ class TestTradeBookkeepingPage(unittest.TestCase):
         self.assertGreaterEqual(1.05 / (lum(m.group(1)) + 0.05), 4.5)
 
     def test_builder_dependency_declared_and_generates_in_temp(self):
+        # The engine registry check rejects openpyxl (slopsquatting guard),
+        # so the builder is standard-library only and requirements stay clean.
         reqs = (ROOT / "requirements.txt").read_text(encoding="utf-8").lower()
-        self.assertIn("openpyxl", reqs)
-        try:
-            import openpyxl  # noqa: F401
-        except ImportError:
-            self.skipTest("openpyxl not installed in this environment")
+        self.assertNotIn("openpyxl", reqs)
+        builder_src = (ROOT / "scripts/build_cellwork_trade_starter.py").read_text(encoding="utf-8")
+        self.assertNotIn("import openpyxl", builder_src)
         import shutil
         import subprocess
         import sys
