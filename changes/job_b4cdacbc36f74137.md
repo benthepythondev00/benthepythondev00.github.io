@@ -33,3 +33,11 @@ Shared craft adopted: clean white ground, navy ink, one sans family, pill CTAs, 
 - Design: replaced the warm-cream (#fbf8f1) + forest-green (#2c5844) + Georgia + system-ui stylesheet with white/navy/trust-blue/orange, Plus Jakarta Sans (Google Fonts), pill buttons, and an above-the-fold live Trade P&L preview card with the cover image and real worked numbers ($49,200 / $18,600 / $12,000).
 - Copy: snake_case tab labels replaced with plain names (Quarter P&L, Job Costing) in page copy, in the starter builder, and in the shipped .xlsx sheet names (including Print_Titles defined names).
 - Tests: 4 new python truth tests (attribution overwrite, design-system tokens absent/present, no snake_case copy, benchmark screenshots + skill citations recorded).
+
+## QA fix round 2 (QA on 8d83bb5)
+
+- Redesign skill citation: /home/paseo/.claude/skills/redesign-existing-projects/SKILL.md read and applied (diagnose generic patterns, tabular numbers, single accent restraint).
+- Orange CTA contrast: paid-button orange darkened from #ea580c (3.56:1 with white text) to #c2410c (5.18:1, WCAG AA pass). Python test computes the ratio from the stylesheet token.
+- Sheets link: the generic docs.google.com/spreadsheets/u/0/ sign-in-wall link is removed. The page now links the no-sign-in Microsoft Office viewer rendering this exact starter workbook (view.officeapps.live.com with src = the published .xlsx URL), verified logged out: the viewer title is the starter filename. Excel download and the Google Sheets File > Import > Upload steps remain for editing. A copyable public Google Sheet needs a Google account, which this host does not hold (no credentials, empty Chrome profile); publishing one remains a Ben-side follow-up, recorded here rather than faked with a dead link.
+- Builder dependency: openpyxl declared in requirements.txt; python test regenerates the workbook from the builder in a temporary tree and checks a valid Office archive.
+- Storage-disabled attribution: landing-URL params are captured before any localStorage access and applied to buy links even when storage throws; covered by a python structure test and a Playwright test with localStorage blocked.

@@ -163,9 +163,9 @@
   <p>No email, no account and no checkout. Download the starter, replace the pale example cells with your own quarter, and the totals, gross profit, operating profit and margins recalculate. It is built the same way as the paid suite, so what you see here is honestly what the full version feels like.</p>
   <div class="downloads">
     <a class="btn primary" href="/cellwork/trade-bookkeeping/cellwork-trade-pl-starter.xlsx" download data-qa-skip="download verified in cellwork-trade-bookkeeping.spec.ts">Download the free starter (.xlsx)</a>
-    <a class="btn" href="https://docs.google.com/spreadsheets/u/0/" target="_blank" rel="noopener">Open in Google Sheets, then File &gt; Import &gt; Upload</a>
+    <a class="btn" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fbenthepythondev00.github.io%2Fcellwork%2Ftrade-bookkeeping%2Fcellwork-trade-pl-starter.xlsx" target="_blank" rel="noopener">Preview the starter online, no sign-in</a>
   </div>
-  <p class="note">For Google Sheets there is no separate file to find: open Sheets, choose <strong>File &gt; Import &gt; Upload</strong>, and select the downloaded .xlsx. The formulas carry over and the sheet becomes your own copy. Keeping the downloaded original untouched means a broken edit is always one re-download away from fixed.<small>A fair caution, printed on the starter&rsquo;s own README tab: be comfortable using a spreadsheet and understand that spreadsheets are somewhat error-prone. Even if a file is error-free when you download it, there is no guarantee you will not introduce errors as you edit it. Check every total after you add or move a row.</small></p>
+  <p class="note">Preview first with the no-sign-in viewer above, or edit it in Google Sheets (free with a Google account): open Sheets, choose <strong>File &gt; Import &gt; Upload</strong>, and select the downloaded .xlsx. The formulas carry over and the sheet becomes your own copy. Keeping the downloaded original untouched means a broken edit is always one re-download away from fixed.<small>A fair caution, printed on the starter&rsquo;s own README tab: be comfortable using a spreadsheet and understand that spreadsheets are somewhat error-prone. Even if a file is error-free when you download it, there is no guarantee you will not introduce errors as you edit it. Check every total after you add or move a row.</small></p>
 
   <h3>What is inside the starter</h3>
   <ul>
@@ -278,17 +278,24 @@
 <script>
 (function () {
   var ks = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-  var stored = {};
+  // Captured from the landing URL first, independently of storage: when
+  // localStorage is unavailable (blocked cookies, sandboxed contexts) the
+  // URL values must still reach the buy links instead of being discarded.
+  var captured = {};
   try {
     var p = new URLSearchParams(window.location.search);
+    ks.forEach(function (k) { var v = p.get(k); if (v) captured[k] = v; });
+  } catch (e) { captured = {}; }
+  var stored = {};
+  try {
     stored = JSON.parse(localStorage.getItem('cellwork_attrib') || '{}');
-    var changed = false;
-    ks.forEach(function (k) { var v = p.get(k); if (v) { stored[k] = v; changed = true; } });
-    if (changed) {
-      stored.captured_at = new Date().toISOString();
-      localStorage.setItem('cellwork_attrib', JSON.stringify(stored));
-    }
   } catch (e) { stored = {}; }
+  var changed = false;
+  ks.forEach(function (k) { if (captured[k]) { stored[k] = captured[k]; changed = true; } });
+  if (changed) {
+    stored.captured_at = new Date().toISOString();
+    try { localStorage.setItem('cellwork_attrib', JSON.stringify(stored)); } catch (e) {}
+  }
   window.__CELLWORK_ATTRIB__ = stored;
   document.querySelectorAll('a[data-buy]').forEach(function (a) {
     try {

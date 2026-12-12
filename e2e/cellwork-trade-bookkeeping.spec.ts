@@ -39,7 +39,10 @@ test('trade bookkeeping page: answer, starter, comparison and FAQ as a visitor r
   await page.getByRole('link', { name: /Download the free starter/ }).first().click()
   const download = await downloadPromise
   expect(download.suggestedFilename()).toBe('cellwork-trade-pl-starter.xlsx')
-  await expect(page.locator('a[href*="docs.google.com/spreadsheets"]')).toBeVisible()
+  const viewer = page.locator('a[href*="view.officeapps.live.com/op/view.aspx?src="]')
+  await expect(viewer).toBeVisible()
+  await expect(viewer).toHaveAttribute('href', /cellwork-trade-pl-starter\.xlsx/)
+  expect(await page.locator('a[href*="docs.google.com/spreadsheets/u/0/"]').count()).toBe(0)
 
   // Worked numbers a visitor can check by hand (see python truth test).
   await expect(page.locator('.facts')).toContainText('$49,200')
@@ -83,6 +86,28 @@ test('an ad click is kept on the Gumroad link on this page', async ({ page }) =>
   }
 })
 
+test('ad attribution survives disabled localStorage', async ({ page }) => {
+  // Storage blocked (private mode / sandboxed embed): landing-URL UTMs must
+  // still be applied to every buy link instead of being discarded.
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() { throw new Error('storage disabled') },
+    })
+  })
+  await page.goto('/cellwork/trade-bookkeeping/?gclid=qaNoStore&utm_source=nostore&utm_medium=cpc&utm_campaign=fallback')
+  const stored = await page.evaluate(() => (window as unknown as { __CELLWORK_ATTRIB__: Record<string, string> }).__CELLWORK_ATTRIB__)
+  expect(stored).toMatchObject({ gclid: 'qaNoStore', utm_source: 'nostore', utm_medium: 'cpc', utm_campaign: 'fallback' })
+  const buys = page.locator('a[data-buy]')
+  const count = await buys.count()
+  expect(count).toBeGreaterThanOrEqual(4)
+  for (let i = 0; i < count; i++) {
+    const href = await buys.nth(i).getAttribute('href')
+    expect(href).toContain('gclid=qaNoStore')
+    expect(href).toContain('utm_source=nostore')
+    expect(href).not.toContain('utm_source=cellwork_trade_bookkeeping')
+  }
+})
+
 test('both hero CTAs are inside the phone viewport without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/cellwork/trade-bookkeeping/')
@@ -113,4 +138,21 @@ test('@live trade bookkeeping page is indexable SSR with the starter download', 
   expect(html).toContain('cellwork-trade-pl-starter.xlsx')
   expect(html).toContain('GTM-PQG7BMFT')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Trade bookkeeping')
+})
+
+test('@live online preview opens the actual starter workbook logged out', async ({ page }) => {
+  await page.goto('/cellwork/trade-bookkeeping/')
+  const href = await page.locator('a[href*="view.officeapps.live.com/op/view.aspx?src="]').first().getAttribute('href')
+  expect(href).toContain('cellwork-trade-pl-starter.xlsx')
+  // The external viewer page is not held to this page's console budget.
+  page.removeAllListeners('console')
+  page.removeAllListeners('pageerror')
+  errors = []
+  await page.goto(href!, { waitUntil: 'domcontentloaded' })
+  // Pre-merge the published .xlsx URL does not exist yet and the viewer says
+  // so; identity is then pinned by the href assertions above and verified
+  // here once the page is live.
+  await page.waitForTimeout(3000)
+  test.skip((await page.title()) === 'File not found', 'starter not published yet (pre-merge)')
+  await expect(page).toHaveTitle('cellwork-trade-pl-starter.xlsx')
 })

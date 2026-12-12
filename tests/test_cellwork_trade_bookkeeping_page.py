@@ -92,7 +92,11 @@ class TestTradeBookkeepingPage(unittest.TestCase):
 
     def test_free_starter_links_ungated(self):
         self.assertIn('href="/cellwork/trade-bookkeeping/cellwork-trade-pl-starter.xlsx" download', self.html)
-        self.assertIn("docs.google.com/spreadsheets", self.html)
+        # No generic Google Sheets homepage link (sign-in wall, no workbook).
+        self.assertNotIn("docs.google.com/spreadsheets/u/0/", self.html)
+        # No-sign-in public viewer rendering this exact starter workbook.
+        self.assertIn("view.officeapps.live.com/op/view.aspx?src=", self.html)
+        self.assertIn("cellwork-trade-pl-starter.xlsx", self.html)
         self.assertTrue(XLSX.exists() and XLSX.stat().st_size > 2000)
         # A real Office ZIP, not an HTML error page saved as .xlsx.
         self.assertTrue(zipfile.is_zipfile(XLSX))
@@ -148,7 +152,7 @@ class TestTradeBookkeepingPage(unittest.TestCase):
         css = (ROOT / "cellwork/trade-bookkeeping/style.css").read_text(encoding="utf-8")
         for bad in ("#fbf8f1", "#2c5844", "Georgia", "system-ui", '"Times New Roman"'):
             self.assertNotIn(bad, css, bad)
-        for good in ("Plus Jakarta Sans", "#ffffff", "#2563eb", "#ea580c", ".preview", ".hero"):
+        for good in ("Plus Jakarta Sans", "#ffffff", "#2563eb", "#c2410c", ".preview", ".hero"):
             self.assertIn(good, css, good)
         # Above-the-fold product visual + both CTAs live in the hero markup.
         hero = re.search(r'class="hero".*?</div>\s*<section class="answer"', self.html, re.S)
@@ -164,6 +168,52 @@ class TestTradeBookkeepingPage(unittest.TestCase):
         for good in ("Quarter P&amp;L", "Job Costing"):
             self.assertIn(good, self.body)
 
+    def test_attribution_fallback_when_storage_disabled(self):
+        # URL params are captured before any localStorage access, so a
+        # throwing/absent localStorage cannot discard ad attribution.
+        cap = self.html.index("var captured = {}")
+        store = self.html.index("localStorage.getItem")
+        self.assertLess(cap, store)
+        self.assertIn("stored[k] = captured[k]", self.html)
+
+    def test_cta_orange_contrast_passes_aa(self):
+        # White on the paid-CTA orange must reach 4.5:1 (#ea580c was 3.56:1).
+        css = (ROOT / "cellwork/trade-bookkeeping/style.css").read_text(encoding="utf-8")
+        self.assertNotIn("#ea580c", css.lower())
+
+        def lum(hexc):
+            rgb = [int(hexc[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+            rgb = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+            return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+
+        m = re.search(r"--cta:\s*#([0-9a-fA-F]{6})", css)
+        self.assertIsNotNone(m)
+        self.assertGreaterEqual(1.05 / (lum(m.group(1)) + 0.05), 4.5)
+
+    def test_builder_dependency_declared_and_generates_in_temp(self):
+        reqs = (ROOT / "requirements.txt").read_text(encoding="utf-8").lower()
+        self.assertIn("openpyxl", reqs)
+        try:
+            import openpyxl  # noqa: F401
+        except ImportError:
+            self.skipTest("openpyxl not installed in this environment")
+        import shutil
+        import subprocess
+        import sys
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "scripts").mkdir()
+            shutil.copy(ROOT / "scripts/build_cellwork_trade_starter.py",
+                        root / "scripts/build_cellwork_trade_starter.py")
+            r = subprocess.run([sys.executable, "scripts/build_cellwork_trade_starter.py"],
+                               cwd=root, capture_output=True, text=True, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            made = root / "cellwork/trade-bookkeeping/cellwork-trade-pl-starter.xlsx"
+            self.assertTrue(made.exists() and made.stat().st_size > 2000)
+            self.assertTrue(zipfile.is_zipfile(made))
+
     def test_benchmark_screenshots_and_skill_citations_recorded(self):
         bench = ROOT / "changes/job_b4cdacbc36f74137-benchmark"
         for name in ("wave-1440.png", "freshbooks-1440.png", "xero-1440.png"):
@@ -172,7 +222,7 @@ class TestTradeBookkeepingPage(unittest.TestCase):
         record = (ROOT / "changes/job_b4cdacbc36f74137.md").read_text(encoding="utf-8")
         for skill in ("impeccable/SKILL.md", "design-taste-frontend/SKILL.md",
                       "design-anti-slop/SKILL.md", "frontend-design/SKILL.md",
-                      "ui-ux-pro-max/SKILL.md"):
+                      "ui-ux-pro-max/SKILL.md", "redesign-existing-projects/SKILL.md"):
             self.assertIn(skill, record, skill)
         for comp in ("Wave", "FreshBooks", "Xero"):
             self.assertIn(comp, record, comp)
