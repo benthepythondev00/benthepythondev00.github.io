@@ -136,6 +136,47 @@ class TestTradeBookkeepingPage(unittest.TestCase):
         for bad in ("Lorem ipsum", "TODO", "placeholder text"):
             self.assertNotIn(bad, self.html)
 
+    def test_attribution_captured_utms_overwrite_hardcoded(self):
+        # QA defect: !u.searchParams.has(k) let hardcoded page UTMs win and
+        # silently dropped paid gclid/utm values from the landing URL.
+        self.assertNotIn("!u.searchParams.has(k)", self.html)
+        self.assertIn("if (stored[k]) u.searchParams.set(k, stored[k])", self.html)
+        for k in ("gclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"):
+            self.assertIn(f"'{k}'", self.html)
+
+    def test_design_system_is_category_grounded_not_recycled_template(self):
+        css = (ROOT / "cellwork/trade-bookkeeping/style.css").read_text(encoding="utf-8")
+        for bad in ("#fbf8f1", "#2c5844", "Georgia", "system-ui", '"Times New Roman"'):
+            self.assertNotIn(bad, css, bad)
+        for good in ("Plus Jakarta Sans", "#ffffff", "#2563eb", "#ea580c", ".preview", ".hero"):
+            self.assertIn(good, css, good)
+        # Above-the-fold product visual + both CTAs live in the hero markup.
+        hero = re.search(r'class="hero".*?</div>\s*<section class="answer"', self.html, re.S)
+        self.assertIsNotNone(hero)
+        self.assertIn('class="preview"', hero.group(0))
+        self.assertIn('btn primary', hero.group(0))
+        self.assertIn('btn buy', hero.group(0))
+        self.assertIn("Plus+Jakarta+Sans", self.html)
+
+    def test_no_snake_case_labels_in_user_facing_copy(self):
+        for bad in ("P&L_Q1", "Job_Costing", "P&amp;L_Q1"):
+            self.assertNotIn(bad, self.body)
+        for good in ("Quarter P&amp;L", "Job Costing"):
+            self.assertIn(good, self.body)
+
+    def test_benchmark_screenshots_and_skill_citations_recorded(self):
+        bench = ROOT / "changes/job_b4cdacbc36f74137-benchmark"
+        for name in ("wave-1440.png", "freshbooks-1440.png", "xero-1440.png"):
+            p = bench / name
+            self.assertTrue(p.exists() and p.stat().st_size > 20000, name)
+        record = (ROOT / "changes/job_b4cdacbc36f74137.md").read_text(encoding="utf-8")
+        for skill in ("impeccable/SKILL.md", "design-taste-frontend/SKILL.md",
+                      "design-anti-slop/SKILL.md", "frontend-design/SKILL.md",
+                      "ui-ux-pro-max/SKILL.md"):
+            self.assertIn(skill, record, skill)
+        for comp in ("Wave", "FreshBooks", "Xero"):
+            self.assertIn(comp, record, comp)
+
 
 
 if __name__ == "__main__":

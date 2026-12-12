@@ -79,8 +79,8 @@ def main():
         ws.row_dimensions[row].height = 42
         row += 1
 
-    # --- P&L_Q1 ---------------------------------------------------------------
-    ws = wb.create_sheet("P&L_Q1")
+    # --- Quarter P&L ---------------------------------------------------------------
+    ws = wb.create_sheet("Quarter P&L")
     sheet_setup(ws, [38, 18, 44])
     put(ws, "A1", "Trade profit and loss - one quarter (EXAMPLE figures)", HEAD_FONT)
     put(ws, "B1", "Amount ($)", Font(bold=True))
@@ -132,8 +132,8 @@ def main():
     put(ws, "C31", "Estimate only - not tax advice")
     ws.freeze_panes = "A3"
 
-    # --- Job_Costing ----------------------------------------------------------
-    ws = wb.create_sheet("Job_Costing")
+    # --- Job Costing ----------------------------------------------------------
+    ws = wb.create_sheet("Job Costing")
     sheet_setup(ws, [24, 13, 13, 11, 13, 13, 13, 13, 13, 11])
     put(ws, "A1", "Job costing - worked examples (EXAMPLE jobs)", HEAD_FONT)
     heads = ["Job", "Price", "Materials", "Crew hrs", "Crew rate", "Crew cost",

@@ -47,7 +47,7 @@ test('trade bookkeeping page: answer, starter, comparison and FAQ as a visitor r
   await expect(page.locator('body')).toContainText('32.5% margin')
 
   // Comparison: Wave $19/$190 and Vertex42 private-use claims, sourced on-page.
-  const table = page.locator('table').first()
+  const table = page.locator('table').filter({ has: page.locator('caption', { hasText: 'compared' }) })
   await expect(table).toContainText('$19/month or $190/year')
   await expect(table).toContainText('$684')
   await expect(table).toContainText('Private use')
@@ -65,22 +65,40 @@ test('trade bookkeeping page: answer, starter, comparison and FAQ as a visitor r
 })
 
 test('an ad click is kept on the Gumroad link on this page', async ({ page }) => {
-  await page.goto('/cellwork/trade-bookkeeping/?gclid=qa123&utm_source=qa&utm_medium=test&utm_campaign=probe')
+  await page.goto('/cellwork/trade-bookkeeping/?gclid=qa123&utm_source=qa&utm_medium=test&utm_campaign=probe&utm_term=contractor%20books&utm_content=ad1')
   const stored = await page.evaluate(() => (window as unknown as { __CELLWORK_ATTRIB__: Record<string, string> }).__CELLWORK_ATTRIB__)
-  expect(stored).toMatchObject({ gclid: 'qa123', utm_source: 'qa', utm_medium: 'test', utm_campaign: 'probe' })
-  const buy = await page.locator('a[data-buy]').first().getAttribute('href')
-  expect(buy).toContain('gclid=qa123')
-  expect(buy).toContain('utm_source=cellwork_trade_bookkeeping')
+  expect(stored).toMatchObject({ gclid: 'qa123', utm_source: 'qa', utm_medium: 'test', utm_campaign: 'probe', utm_term: 'contractor books', utm_content: 'ad1' })
+  // Captured ad UTMs must overwrite the hardcoded page UTMs on every buy link,
+  // or paid attribution is silently dropped at checkout.
+  const buys = page.locator('a[data-buy]')
+  const count = await buys.count()
+  expect(count).toBeGreaterThanOrEqual(4)
+  for (let i = 0; i < count; i++) {
+    const href = await buys.nth(i).getAttribute('href')
+    expect(href).toContain('gclid=qa123')
+    expect(href).toContain('utm_source=qa')
+    expect(href).toContain('utm_medium=test')
+    expect(href).toContain('utm_campaign=probe')
+    expect(href).not.toContain('utm_source=cellwork_trade_bookkeeping')
+  }
 })
 
-test('the buy link is inside the phone viewport without scrolling', async ({ page }) => {
+test('both hero CTAs are inside the phone viewport without scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/cellwork/trade-bookkeeping/')
-  const buy = page.locator('a[data-buy]').first()
+  // The real primary buttons, not the small header text link.
+  const starter = page.locator('.hero .btn.primary').first()
+  await expect(starter).toBeVisible()
+  const sBox = await starter.boundingBox()
+  expect(sBox).not.toBeNull()
+  expect(sBox!.y + sBox!.height).toBeLessThanOrEqual(844)
+  const buy = page.locator('.hero .btn.buy').first()
   await expect(buy).toBeVisible()
-  const box = await buy.boundingBox()
-  expect(box).not.toBeNull()
-  expect(box!.y + box!.height).toBeLessThanOrEqual(844)
+  const bBox = await buy.boundingBox()
+  expect(bBox).not.toBeNull()
+  expect(bBox!.y + bBox!.height).toBeLessThanOrEqual(844)
+  // Above-the-fold live spreadsheet preview is present on mobile too.
+  await expect(page.locator('.preview')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1)
   await snap(page, 'cellwork-trade-bookkeeping-cta')
 })

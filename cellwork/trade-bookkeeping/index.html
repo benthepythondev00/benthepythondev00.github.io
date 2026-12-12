@@ -20,6 +20,9 @@
 <meta name="twitter:description" content="Free Excel and Google Sheets trade P&L starter, Cellwork vs Wave Pro vs Vertex42 comparison, and contractor bookkeeping FAQ.">
 <meta name="twitter:image" content="https://benthepythondev00.github.io/covers/cellwork-trade-bookkeeping-suite.png">
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/cellwork/trade-bookkeeping/style.css">
 <script type="application/ld+json">
 {
@@ -126,9 +129,30 @@
   <a class="collection" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite?utm_source=cellwork_trade_bookkeeping&amp;utm_medium=header&amp;utm_campaign=trade-pl-starter" target="_blank" rel="noopener">The bookkeeping suite on Gumroad</a>
 </header>
 <main class="wrap">
-  <h1>Trade bookkeeping for contractors, with a free quarter to prove it</h1>
-  <p class="lede">A free one-quarter Trade P&amp;L &amp; Job-Costing starter sheet you can keep, and an honest side-by-side against Wave Pro and the free Vertex42 templates before you pay anything.</p>
-  <p class="meta">By benthepythondev &middot; Published and last checked 11 December 2026 &middot; Prices below were read on the sellers&rsquo; own pages on that date.</p>
+  <div class="hero">
+    <div>
+      <h1>Trade bookkeeping for contractors, with a free quarter to prove it</h1>
+      <p class="lede">A free one-quarter Trade P&amp;L &amp; Job-Costing starter sheet you can keep, and an honest side-by-side against Wave Pro and the free Vertex42 templates before you pay anything.</p>
+      <div class="downloads">
+        <a class="btn primary" href="/cellwork/trade-bookkeeping/cellwork-trade-pl-starter.xlsx" download data-qa-skip="download verified in cellwork-trade-bookkeeping.spec.ts">Download the free starter (.xlsx)</a>
+        <a class="btn buy" data-buy href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite?utm_source=cellwork_trade_bookkeeping&amp;utm_medium=hero&amp;utm_campaign=trade-pl-starter" target="_blank" rel="noopener">Get the suite, $29 once</a>
+      </div>
+      <p class="trust"><span><span class="check">&#10003;</span> $29 once, no subscription</span><span><span class="check">&#10003;</span> 60-day money-back guarantee</span><span><span class="check">&#10003;</span> No account needed</span></p>
+      <p class="meta">By benthepythondev &middot; Published and last checked 11 December 2026 &middot; Prices below were read on the sellers&rsquo; own pages on that date.</p>
+    </div>
+    <figure class="preview" aria-label="Live preview of the free Trade P and L starter">
+      <div class="sheet-bar"><span>Trade P&amp;L starter &mdash; example quarter</span><span class="live">Live formulas</span></div>
+      <img class="cover-thumb" src="/covers/cellwork-trade-bookkeeping-suite.png" width="1280" height="720" alt="Cellwork Small Business and Trade Bookkeeping Suite cover">
+      <table>
+        <tbody>
+          <tr><th scope="row">Total income</th><td>$49,200</td></tr>
+          <tr><th scope="row">Gross profit</th><td>$18,600 &middot; 37.8%</td></tr>
+          <tr class="total"><th scope="row">Operating profit</th><td>$12,000 &middot; 24.4%</td></tr>
+        </tbody>
+      </table>
+      <figcaption>The free starter&rsquo;s own example quarter. Change a yellow cell and every total moves.</figcaption>
+    </figure>
+  </div>
 
   <section class="answer" id="answer" aria-label="Short answer">
     <p>Cellwork is a small-business and trade bookkeeping suite sold as Excel, Google Sheets and a printable PDF, for a one-time $29 on Gumroad, with a 60-day money-back guarantee. It links job costing, an estimate calculator, income and expense ledgers, a monthly profit and loss, a VAT and tax reserve, invoices, receivables and a crew timesheet across 11 tabs, in English and German. This page gives away the first quarter free: a Trade P&amp;L and job-costing starter (.xlsx, importable into Google Sheets) with worked example jobs.</p>
@@ -146,8 +170,8 @@
   <h3>What is inside the starter</h3>
   <ul>
     <li><strong>README</strong> &mdash; how to use the file, the Google Sheets import steps, and the caution above.</li>
-    <li><strong>P&amp;L_Q1</strong> &mdash; one quarter: job revenue and other income, direct costs (materials, subcontractors, crew wages), gross profit and margin, seven overhead lines, operating profit and margin, and a tax-reserve estimate at a rate you set.</li>
-    <li><strong>Job_Costing</strong> &mdash; three worked jobs with crew cost, overhead dollars, total cost, profit and margin as live formulas.</li>
+    <li><strong>Quarter P&amp;L</strong> &mdash; one quarter: job revenue and other income, direct costs (materials, subcontractors, crew wages), gross profit and margin, seven overhead lines, operating profit and margin, and a tax-reserve estimate at a rate you set.</li>
+    <li><strong>Job Costing</strong> &mdash; three worked jobs with crew cost, overhead dollars, total cost, profit and margin as live formulas.</li>
   </ul>
 
   <h3>The example quarter, worked by hand</h3>
@@ -271,7 +295,7 @@
       var u = new URL(a.href, window.location.origin);
       ks.forEach(function (k) {
         if (stored[k]) document.cookie = 'cellwork_' + k + '=' + encodeURIComponent(stored[k]) + '; max-age=7776000; path=/; SameSite=Lax';
-        if (stored[k] && !u.searchParams.has(k)) u.searchParams.set(k, stored[k]);
+        if (stored[k]) u.searchParams.set(k, stored[k]);
       });
       a.href = u.toString();
     } catch (e) {}
