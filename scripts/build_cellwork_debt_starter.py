@@ -41,6 +41,8 @@ def cell(ref: str, value=None, formula: str | None = None, style: int | None = N
     if style is not None:
         attrs += f' s="{style}"'
     if formula is not None:
+        # ECMA-376: <f> content never carries the leading '=' the UI shows.
+        formula = formula[1:] if formula.startswith("=") else formula
         return f"<c{attrs}><f>{escape(formula)}</f></c>"
     if kind == "str" or isinstance(value, str):
         return f'<c{attrs} t="inlineStr"><is><t>{escape(str(value))}</t></is></c>'
@@ -58,9 +60,10 @@ STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <numFmt numFmtId="164" formatCode="#,##0.00"/>
 <numFmt numFmtId="165" formatCode="#,##0.0"/>
 </numFmts>
-<fonts count="2">
+<fonts count="3">
 <font><sz val="11"/><name val="Calibri"/></font>
 <font><b/><sz val="11"/><name val="Calibri"/></font>
+<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
 </fonts>
 <fills count="3">
 <fill><patternFill patternType="none"/></fill>
@@ -73,7 +76,7 @@ STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
-<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>
+<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>
 <xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
 </cellXfs>
 </styleSheet>"""
@@ -150,8 +153,8 @@ def schedule_sheet() -> str:
     # Month 0 row (row 3): starting balances straight from the inputs.
     m0 = [cell("A3", 0)]
     for i in range(5):
-        m0.append(cell(f"{col(1+i)}3", formula=f"='Snowball_Starter'!C{5+i}", style=2))
-    m0.append(cell("G3", formula="='Snowball_Starter'!B11", style=2))
+        m0.append(cell(f"{col(1+i)}3", formula=f"'Snowball_Starter'!C{5+i}", style=2))
+    m0.append(cell("G3", formula="'Snowball_Starter'!B11", style=2))
     m0.append(cell("H3", 0, style=2))
     rows.append(row_xml(3, m0))
     inp = "Snowball_Starter"
@@ -159,8 +162,8 @@ def schedule_sheet() -> str:
         r = 3 + m
         p = r - 1  # previous row
         # Pool: extra + minimums of debts already cleared before this month.
-        pool = f"={inp}!$B$11+SUMPRODUCT(--({col(1)}{p}:{col(5)}{p}<0.01),{inp}!$E$5:$E$9)"
-        cells = [cell(f"A{r}", m), cell(f"G{r}", formula=pool, style=2)]
+        pool = f"{inp}!$B$11+SUMPRODUCT(--({col(1)}{p}:{col(5)}{p}<0.01),{inp}!$E$5:$E$9)"
+        by_col = {0: cell(f"A{r}", m), 6: cell(f"G{r}", formula=pool, style=2)}
         after_mins = []
         for i in range(5):
             c = col(1 + i)
@@ -183,14 +186,14 @@ def schedule_sheet() -> str:
                     prev_extras.append(f"MIN({remaining},{after_mins[j]})")
                     remaining = f"({remaining}-{prev_extras[-1]})"
                 extra_i = f"MIN({remaining},{after_min})"
-            bal = f"=MAX({after_min}-({extra_i}),0)"
-            cells.append((1 + i, cell(f"{c}{r}", formula=bal, style=2)))
+            bal = f"MAX({after_min}-({extra_i}),0)"
+            by_col[1 + i] = cell(f"{c}{r}", formula=bal, style=2)
             _ = prev
-        interest_total = "=" + "+".join(
+        interest_total = "+".join(
             f"MAX({col(1+i)}{p},0)*{inp}!$D${5+i}/100/12" for i in range(5)
         )
-        ordered = [cells[0], cells[1]] + [c for _, c in sorted(cells[2:], key=lambda t: t[0])]
-        ordered.append(cell(f"H{r}", formula=interest_total, style=2))
+        # OOXML rows list cells strictly in column order A..H (G after F).
+        ordered = [by_col[i] for i in range(7)] + [cell(f"H{r}", formula=interest_total, style=2)]
         rows.append(row_xml(r, ordered))
     return (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
