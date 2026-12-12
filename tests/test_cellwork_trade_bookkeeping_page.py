@@ -119,6 +119,30 @@ class TestTradeBookkeepingPage(unittest.TestCase):
         self.assertEqual(18600 - 6600, 12000)
         self.assertEqual(1320 + 32 * 45 + 480, 3240)
 
+    def test_starter_preview_matches_downloaded_quarter(self):
+        preview = self.html.split('<figure class="preview">', 1)[1].split('</figure>', 1)[0]
+        # The paid suite cover shows a different example and belongs only in its own section.
+        self.assertNotIn("<img", preview)
+        with zipfile.ZipFile(XLSX) as workbook:
+            quarter = ET.fromstring(workbook.read("xl/worksheets/sheet2.xml"))
+
+        def amount(row):
+            return int(quarter.findtext(f".//{{*}}c[@r='B{row}']/{{*}}v"))
+
+        jobs, other = amount(4), amount(5)
+        income = jobs + other
+        direct = sum(amount(r) for r in range(9, 12))
+        gross = income - direct
+        overhead = sum(amount(r) for r in range(18, 25))
+        operating = gross - overhead
+        rows = [text_of(row) for row in re.findall(r"<tr[^>]*>(.*?)</tr>", preview)]
+        self.assertEqual(rows, [
+            f"Job revenue ${jobs:,}", f"Other income ${other:,}", f"Total income ${income:,}",
+            f"Less direct job costs ${direct:,}", f"Gross profit ${gross:,}",
+            f"Gross margin {gross / income:.1%}", f"Less overhead ${overhead:,}",
+            f"Operating profit ${operating:,}", f"Operating margin {operating / income:.1%}",
+        ])
+
     def test_cover_image_dimensions_and_alt(self):
         m = re.search(r'<img src="/covers/cellwork-trade-bookkeeping-suite\.png"([^>]*)>', self.html)
         self.assertIsNotNone(m)

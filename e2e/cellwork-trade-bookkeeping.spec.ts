@@ -45,6 +45,11 @@ test('trade bookkeeping page: answer, starter, comparison and FAQ as a visitor r
   expect(await page.locator('a[href*="docs.google.com/spreadsheets/u/0/"]').count()).toBe(0)
 
   // Worked numbers a visitor can check by hand (see python truth test).
+  const preview = page.locator('.preview')
+  await expect(preview.locator('img')).toHaveCount(0)
+  await expect(preview.locator('td')).toHaveText([
+    '$48,000', '$1,200', '$49,200', '$30,600', '$18,600', '37.8%', '$6,600', '$12,000', '24.4%',
+  ])
   await expect(page.locator('.facts')).toContainText('$49,200')
   await expect(page.locator('.facts')).toContainText('$12,000')
   await expect(page.locator('body')).toContainText('32.5% margin')
@@ -122,7 +127,7 @@ test('both hero CTAs are inside the phone viewport without scrolling', async ({ 
   const bBox = await buy.boundingBox()
   expect(bBox).not.toBeNull()
   expect(bBox!.y + bBox!.height).toBeLessThanOrEqual(844)
-  // Above-the-fold live spreadsheet preview is present on mobile too.
+  // The starter preview begins below the CTAs on mobile.
   await expect(page.locator('.preview')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1)
   await snap(page, 'cellwork-trade-bookkeeping-cta')
