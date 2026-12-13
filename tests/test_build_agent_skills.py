@@ -182,10 +182,11 @@ class CommittedCatalogTest(unittest.TestCase):
                 with self.subTest(file=rel, skill=name):
                     self.assertIn(name, text)
 
-    def test_root_llms_and_sitemap_point_at_the_catalog(self):
+    def test_root_llms_points_at_the_catalog_and_sitemap_excludes_dead_host(self):
         self.assertIn("https://benthepythondev00.github.io/skills/", (ROOT / "llms.txt").read_text(encoding="utf-8"))
-        self.assertIn("<loc>https://benthepythondev00.github.io/skills/</loc>",
-                      (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn('content="noindex,follow"', (ROOT / "skills" / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("<loc>https://benthepythondev00.github.io/skills/</loc>",
+                         (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_hub_html_escapes_actor_text(self):
         row = B.render_row({"name": "x", "actor": "o/a<b>", "what": "a & b", "price": "$1",

@@ -97,18 +97,16 @@ class StatCardTest(unittest.TestCase):
                 _, page = self.page_of(channel)
                 robots = re.search(r'<meta name="robots" content="([^"]+)"', page)
                 self.assertIsNotNone(robots)
-                key = f"{channel['platform']}/{channel['handle']}"
-                expected = "index,follow,max-image-preview:large" if key in self.shared else "noindex,follow"
-                self.assertEqual(robots.group(1), expected)
+                self.assertEqual(robots.group(1), "noindex,follow")
                 canonical = re.search(r'<link rel="canonical" href="([^"]+)"', page).group(1)
                 self.assertEqual(canonical, f"{SITE}/stat-card/{channel['platform']}/{channel['handle']}/")
                 og = re.search(r'<meta property="og:image" content="([^"]+)"', page).group(1)
                 self.assertEqual(og, canonical + "card.png")
 
-    def test_hub_is_indexable_and_names_the_work(self):
+    def test_hub_is_retired_from_dead_host_index_and_names_the_work(self):
         links = Links()
         links.feed(self.hub)
-        self.assertEqual(links.metas.get("robots"), "index,follow,max-image-preview:large")
+        self.assertEqual(links.metas.get("robots"), "noindex,follow")
         self.assertEqual(links.metas.get("og:image"), SITE + "/stat-card/og.png")
         self.assertIn("<title>Channel stat cards", self.hub)
         self.assertIn('rel="canonical" href="https://benthepythondev00.github.io/stat-card/"', self.hub)
@@ -151,9 +149,9 @@ class StatCardTest(unittest.TestCase):
             self.assertTrue(record["handle"] in record["alt"] or record["name"] in record["alt"])
             self.assertLessEqual(len(record["alt"]), 125, record["alt"])
 
-    def test_sitemap_lists_only_the_hub(self):
+    def test_sitemap_excludes_retired_stat_cards(self):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn("<loc>https://benthepythondev00.github.io/stat-card/</loc>", sitemap)
+        self.assertNotIn("<loc>https://benthepythondev00.github.io/stat-card/</loc>", sitemap)
         for channel in self.channels:
             self.assertNotIn(f"stat-card/{channel['platform']}/", sitemap, "noindexed cards stay out of the sitemap")
 

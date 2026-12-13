@@ -94,9 +94,10 @@ class TestGtaClippingRates(unittest.TestCase):
             self.assertTrue(row["join_url"].startswith("https://contentrewards.com/c/campaigns/"))
             self.assertTrue(row["campaign"].strip())
 
-    def test_sitemap_and_llms_list_the_page(self):
+    def test_llms_lists_page_and_dead_host_sitemap_excludes_it(self):
         page = "https://benthepythondev00.github.io/gta-6-clipping-rates/"
-        self.assertIn(page, (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn('content="noindex,follow"', self.html)
+        self.assertNotIn(page, (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn(page, (ROOT / "llms.txt").read_text(encoding="utf-8"))
 
 

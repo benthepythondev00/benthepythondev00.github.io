@@ -86,9 +86,9 @@ class PageTest(unittest.TestCase):
         self.assertTrue(PAGE.exists(), f"missing {PAGE.name}")
         self.html = PAGE.read_text(encoding="utf-8")
 
-    def test_page_has_one_h1_and_indexable_metadata(self):
+    def test_page_has_one_h1_and_retired_dead_host_metadata(self):
         self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
-        self.assertIn('<meta name="robots" content="index,follow"', self.html)
+        self.assertIn('<meta name="robots" content="noindex,follow"', self.html)
         self.assertIn('<link rel="canonical" href="https://benthepythondev00.github.io/n8n-craigslist-price-alert-template.html"', self.html)
 
     def test_jsonld_parses_and_is_typed(self):

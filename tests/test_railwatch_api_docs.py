@@ -213,13 +213,14 @@ class AgreementTest(unittest.TestCase):
             self.assertIn(path, text)
         self.assertIn("no API key", text)
 
-    def test_sitemap_lists_the_page_once(self):
+    def test_page_retired_from_dead_host_sitemap_and_kept_in_llms(self):
         import xml.etree.ElementTree as ET
 
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [e.text.strip() for e in ET.parse(ROOT / "sitemap.xml").getroot().findall("./sm:url/sm:loc", ns) if e.text]
         target = "https://benthepythondev00.github.io/railwatch/"
-        self.assertEqual(locs.count(target), 1)
+        self.assertEqual(locs.count(target), 0)
+        self.assertIn('content="noindex,follow"', PAGE.read_text(encoding="utf-8"))
         self.assertIn(target, (ROOT / "llms.txt").read_text(encoding="utf-8"))
 
 

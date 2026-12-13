@@ -499,7 +499,6 @@ def render_outputs() -> dict[Path, str]:
         BOOKS_DIR / "webmcp-manifest.json": json.dumps(build_webmcp_manifest(), indent=2, ensure_ascii=False) + "\n",
         BOOKS_DIR / "llms.txt": build_llms_txt(),
         BOOKS_DIR / "README.md": build_readme_md(),
-        ROOT / "sitemap-books.xml": build_sitemap_xml(),
     }
 
 

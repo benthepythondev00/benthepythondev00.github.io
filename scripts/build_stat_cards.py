@@ -672,7 +672,7 @@ def hub_page(channels: list[dict]) -> str:
         "Channel stat cards: free subscriber count cards for creators",
         ("Pick a creator and download a 1200x630 card with their subscribers or followers, lifetime views, "
          "the change over two weeks and rank. Free PNG, no login."),
-        HUB_URL, schema, f"{HUB_URL}og.png", "index,follow,max-image-preview:large",
+        HUB_URL, schema, f"{HUB_URL}og.png", "noindex,follow",
     ) + top_nav("../") + f"""
 <div class="wrap">
 <main id="main">
@@ -855,7 +855,7 @@ def channel_page(channel: dict, shared: bool, channels: list[dict]) -> str:
                 {"@type": "ListItem", "position": 3, "name": channel["display_name"], "item": canonical}]},
         ],
     }
-    robots = "index,follow,max-image-preview:large" if shared else "noindex,follow"
+    robots = "noindex,follow"  # benthepythondev00.github.io is retired from search indexing
     up = "../../../"
     return head(
         f"{channel['display_name']} {platform['tag']}: {channel['value']:,}",

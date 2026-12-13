@@ -13,10 +13,9 @@ class CasaItGuideTest(unittest.TestCase):
     def setUpClass(cls):
         cls.html = PAGE.read_text(encoding="utf-8")
 
-    def test_indexable_with_canonical_and_gtm_attribution(self):
+    def test_retired_from_dead_host_index_with_gtm_attribution(self):
         self.assertIn('<link rel="canonical" href="https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html"', self.html)
-        self.assertIn('content="index,follow', self.html)
-        self.assertNotIn("noindex", self.html)
+        self.assertIn('content="noindex,follow"', self.html)
         self.assertEqual(self.html.count("GTM-PQG7BMFT"), 2)
         self.assertIn("gclid", self.html)
         self.assertIn("utm_campaign", self.html)
@@ -38,7 +37,7 @@ class CasaItGuideTest(unittest.TestCase):
         self.assertIn("https://apify.com/benthepythondev/casa-it-scraper", self.html)
         self.assertIn("https://listingrail.com/", self.html)
         self.assertIn("./casa-it-api-alternative-python-mcp.html", (ROOT / "index.html").read_text(encoding="utf-8"))
-        self.assertIn("https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertNotIn("https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

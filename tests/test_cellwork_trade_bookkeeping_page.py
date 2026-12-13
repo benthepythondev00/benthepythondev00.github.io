@@ -154,11 +154,12 @@ class TestTradeBookkeepingPage(unittest.TestCase):
         for ua in ("Googlebot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot"):
             self.assertIn(f"User-agent: {ua}", robots)
 
-    def test_sitemap_lists_page_once(self):
+    def test_page_retired_from_dead_host_sitemap(self):
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [e.text for e in ET.parse(ROOT / "sitemap.xml").getroot().findall(".//sm:loc", ns)]
         url = "https://benthepythondev00.github.io/cellwork/trade-bookkeeping/"
-        self.assertEqual(locs.count(url), 1)
+        self.assertEqual(locs.count(url), 0)
+        self.assertIn('content="noindex,follow"', self.html)
 
     def test_no_slop_markers(self):
         for bad in ("Lorem ipsum", "TODO", "placeholder text"):

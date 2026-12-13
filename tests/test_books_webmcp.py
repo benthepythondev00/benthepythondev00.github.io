@@ -94,11 +94,13 @@ class BooksWebMcpTests(unittest.TestCase):
     def test_discovery_files_exist(self) -> None:
         llms = (BOOKS_DIR / "llms.txt").read_text(encoding="utf-8")
         readme = (BOOKS_DIR / "README.md").read_text(encoding="utf-8")
-        sitemap = (ROOT / "sitemap-books.xml").read_text(encoding="utf-8")
+        html = (BOOKS_DIR / "index.html").read_text(encoding="utf-8")
         self.assertIn("https://benthepythondev.gumroad.com/", llms)
         self.assertIn("search_books_catalog", llms)
         self.assertIn("document.modelContext.registerTool", readme)
-        self.assertIn("https://benthepythondev00.github.io/books/", sitemap)
+        # benthepythondev00.github.io is retired from search indexing: page stays live, sitemap-books.xml removed
+        self.assertIn('content="noindex,follow"', html)
+        self.assertFalse((ROOT / "sitemap-books.xml").exists())
 
 
 if __name__ == "__main__":

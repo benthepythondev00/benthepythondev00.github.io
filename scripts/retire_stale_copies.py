@@ -56,6 +56,7 @@ CANONICAL = {
     "/historical-reddit-rag-pack.html": f"{OWNED}/custom/",
     "/feeds/": f"{OWNED}/feeds/",
     "/sf-rental-price-drops.html": f"{OWNED}/monitors/",
+    "/ecom-catalog-pricing-pack/": f"{OWNED}/packs/ecommerce-competitor-pricing-sku-audit/",
 }
 
 # path -> no owned page is the same page: retire it from the index, keep it reachable
@@ -104,6 +105,23 @@ NOINDEX = (
     "/maps-berlin-contacts.html",
     "/creator-stats-feed/",
     "/",
+    # Added Dec 7-13 after the host was declared dead: reachable, out of the dead index and every sitemap.
+    "/books/",
+    "/casa-it-api-alternative-python-mcp.html",
+    "/cellwork/calculators/debt-snowball/",
+    "/cellwork/calculators/trade-profit/",
+    "/cellwork/calculators/wedding-budget/",
+    "/cellwork/trade-bookkeeping/",
+    "/cellwork-debt-snowball/",
+    "/dev-site-intel/",
+    "/github-competitor-burn-radar/",
+    "/gta-6-clipping-rates/",
+    "/hn-buying-intent-radar/",
+    "/n8n-craigslist-price-alert-template.html",
+    "/railwatch/",
+    "/skills/",
+    "/stat-card/",
+    "/telegram-captcha-bot/",
 )
 
 # The jobs boards were kept while the jobs product had no other web surface; the host has 0 of 162 pages in
@@ -167,8 +185,43 @@ def sitemap_problems(xml: str) -> list[str]:
     return out
 
 
+ALLOWED_INDEXABLE_PREFIXES = ("roofsquare/", "welcome-path/", "forge-cve-watch/", "forge-app-review-triage/")
+ALLOWED_INDEXABLE_FILES = ("google487bb2426604bda0.html", "products/proptech-deal-ops-pack/cover.html")
+ALLOWED_SITEMAP_PREFIXES = ("/roofsquare/",)
+SKIP_SCAN_PREFIXES = ("previews/", "tests/", "node_modules/", ".git/")
+
+
+def scan_unretired_pages() -> list[str]:
+    """Catch-all guard: fail if any non-legal HTML page asks to be indexed on this dead host."""
+    out = []
+    for f in sorted(ROOT.rglob("*.html")):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel.startswith(SKIP_SCAN_PREFIXES) or rel in ALLOWED_INDEXABLE_FILES or rel.startswith(ALLOWED_INDEXABLE_PREFIXES):
+            continue
+        html = f.read_text(encoding="utf-8", errors="replace")
+        robots = re.findall(r'<meta[^>]+name=["\']robots["\'][^>]*content=["\']([^"\']+)', html, re.I)
+        if any("noindex" in r.lower() for r in robots):
+            continue
+        c = canonicals(html)
+        if c and all(not u.startswith(BASE) for u in c):
+            continue
+        out.append(f"/{rel}: unretired indexable page on dead host (add to CANONICAL or NOINDEX)")
+    return out
+
+
+def scan_all_sitemaps() -> list[str]:
+    """Catch-all guard: no sitemap on the dead host may list non-legal URLs."""
+    out = []
+    for sm in sorted(ROOT.glob("sitemap*.xml")):
+        locs = re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))
+        bad = [u for u in locs if not any(u.replace(BASE, "").startswith(p) for p in ALLOWED_SITEMAP_PREFIXES)]
+        if bad:
+            out.append(f"{sm.name} lists {len(bad)} non-legal URL(s) on dead host: {', '.join(bad[:3])}")
+    return out
+
+
 def problems() -> list[str]:
-    """Every retired page still claiming the index, every retired URL still in the sitemap, and every kept page gone."""
+    """Every retired page still claiming the index, every unretired page, and every dead-host sitemap leak."""
     out = []
     for path in RETIRED:
         f = page_of(path)
@@ -186,7 +239,7 @@ def problems() -> list[str]:
     for path in KEPT:
         if not page_of(path).is_file():
             out.append(f"{path}: kept page file is missing")
-    return out + sitemap_problems((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+    return out + sitemap_problems((ROOT / "sitemap.xml").read_text(encoding="utf-8")) + scan_unretired_pages() + scan_all_sitemaps()
 
 
 def main(argv: list[str]) -> int:

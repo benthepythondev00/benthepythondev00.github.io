@@ -386,7 +386,7 @@ def html_page(snapshot: dict) -> str:
   <title>GTA 6 clipping rates: {s['campaigns']} open campaigns, {day}</title>
   <meta name="description" content="Every open GTA 6 clipping campaign with its rate per 1,000 views, minimum, cap, platforms and budget left. Read from the Content Rewards feed on {day}." />
   <link rel="canonical" href="{PAGE_URL}" />
-  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+  <meta name="robots" content="noindex,follow" />
   <meta name="author" content="benthepythondev" />
   <link rel="alternate" type="text/markdown" href="{MD_URL}" title="Markdown version" />
   <meta property="og:type" content="article" />
