@@ -16,6 +16,9 @@ test('@live debt snowball page: worked example, free download and $29-once CTA',
   await expect(page.locator('body')).toContainText('Month 9')
   await expect(page.locator('body')).toContainText('Month 21')
   await expect(page.locator('body')).toContainText('$2,127')
+  const purchase = page.locator('.buy-band')
+  await expect(purchase.getByText('60-day money-back guarantee', { exact: true })).toBeVisible()
+  await expect(purchase).toContainText('within 60 days of purchase, no questions asked')
 
   const download = page.getByRole('link', { name: /Download the starter sheet/ })
   await expect(download).toHaveAttribute('href', /cellwork-debt-snowball-starter-5-creditor\.xlsx$/)
@@ -34,11 +37,45 @@ test('@live debt snowball page: worked example, free download and $29-once CTA',
     expect(href).toContain('benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite')
     expect(href).toContain('utm_source=')
   }
+})
 
-  for (const width of [1440, 390]) {
+test('@live the worksheet, balance chart and purchase area follow the system theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/cellwork-debt-snowball/')
+  const body = page.locator('body')
+  const chart = page.locator('.figure-block svg')
+  const band = page.locator('.buy-band')
+  const buy = band.locator('.btn')
+  const snap = async (width: number, suffix = '') => {
     await page.setViewportSize({ width, height: width > 500 ? 900 : 844 })
-    await page.screenshot({ path: path.join(shots, `cellwork-debt-snowball-${width}.png`), fullPage: false })
+    await page.locator('.cover').evaluate((img: HTMLImageElement) => { img.loading = 'eager'; return img.decode() })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await page.screenshot({ path: path.join(shots, `cellwork-debt-snowball-${width}${suffix}.png`), fullPage: true })
   }
+  await expect(body).toHaveCSS('background-color', 'rgb(251, 248, 241)')
+  await expect(chart.locator('polyline')).toHaveCSS('stroke', 'rgb(35, 66, 94)')
+  for (const width of [375, 390, 430, 768, 1024, 1440]) await snap(width)
+
+  await page.emulateMedia({ colorScheme: 'dark' })
+  const paper = 'rgb(20, 22, 26)'
+  const ink = 'rgb(241, 236, 225)'
+  const accent = 'rgb(157, 192, 220)'
+  await expect(body).toHaveCSS('background-color', paper)
+  await expect(body).toHaveCSS('color', ink)
+  await expect(chart.locator('line')).toHaveCSS('stroke', 'rgb(51, 57, 64)')
+  await expect(chart.locator('polyline')).toHaveCSS('stroke', accent)
+  await expect(chart.locator('circle').first()).toHaveCSS('fill', accent)
+  await expect(chart.locator('circle').last()).toHaveCSS('fill', 'rgb(156, 201, 175)')
+  await expect(chart.locator('text').first()).toHaveCSS('fill', 'rgb(179, 171, 155)')
+  await expect(chart.locator('text').last()).toHaveCSS('fill', ink)
+  await expect(band).toHaveCSS('background-color', ink)
+  await expect(band).toHaveCSS('color', paper)
+  await expect(buy).toHaveCSS('background-color', paper)
+  await expect(buy).toHaveCSS('color', ink)
+  for (const width of [1440, 390]) await snap(width, '-dark')
+  await buy.hover()
+  await expect(buy).toHaveCSS('background-color', accent)
+  await expect(buy).toHaveCSS('color', paper)
 })
 
 test('@live layout QA: no 375px overflow, wordmark spill, mobile CTA in fold', async ({ page }) => {
@@ -79,7 +116,7 @@ test('@live layout QA: no 375px overflow, wordmark spill, mobile CTA in fold', a
   const cta = await page.getByRole('link', { name: /Download the starter sheet/ }).boundingBox()
   expect(cta).not.toBeNull()
   expect(cta!.y + cta!.height).toBeLessThanOrEqual(844)
-  await page.screenshot({ path: path.join(shots, 'cellwork-debt-snowball-375.png'), fullPage: true })
+  await expect(page.locator('.download [data-buy]')).toBeInViewport({ ratio: 1 })
 })
 
 test('@live gclid and utm params survive onto the Gumroad CTA', async ({ page }) => {

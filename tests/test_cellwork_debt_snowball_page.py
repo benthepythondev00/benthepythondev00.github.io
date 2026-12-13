@@ -14,6 +14,10 @@ import re
 import unittest
 import zipfile
 from pathlib import Path
+from xml.etree import ElementTree as ET
+
+from scripts import build_cellwork_debt_starter as builder
+from scripts.update_gumroad_listing import DEBT_CENTS, DEBT_DESCRIPTION, GUARANTEE
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE_DIR = ROOT / "cellwork-debt-snowball"
@@ -73,7 +77,29 @@ class TestStarterWorkbook(unittest.TestCase):
         self.assertIn("Snowball_Starter!$B$11", schedule.replace("&amp;", "&"))
         # Formulas divide APR percent by 100 and 12 (no 100x error).
         self.assertIn("/100/12", schedule)
-        self.assertIn("SUMPRODUCT(--(", schedule)
+
+    def test_pool_pairs_each_previous_balance_with_its_own_minimum(self):
+        # Inspect the download itself. A mirrored schedule cannot catch Excel
+        # returning #VALUE! for a horizontal row times a vertical column.
+        with zipfile.ZipFile(XLSX) as z:
+            xml = z.read("xl/worksheets/sheet3.xml").decode()
+        self.assertEqual(xml, builder.schedule_sheet())
+        sheet = ET.fromstring(xml)
+        pools = {c.attrib["r"]: c.findtext("{*}f") for c in sheet.iterfind(".//{*}c")
+                 if c.attrib["r"].startswith("G")}
+        for row in range(4, 124):
+            with self.subTest(row=row):
+                expected = ["Snowball_Starter!$B$11"]
+                for balance, minimum in zip("BCDEF", range(5, 10)):
+                    expected.append(f"IF({balance}{row-1}<0.01,Snowball_Starter!$E${minimum},0)")
+                self.assertEqual(pools[f"G{row}"], "+".join(expected))
+
+    def test_default_style_resolves_for_spreadsheet_importers(self):
+        with zipfile.ZipFile(XLSX) as z:
+            styles = ET.fromstring(z.read("xl/styles.xml"))
+        normal = styles.find("{*}cellStyles/{*}cellStyle[@name='Normal']")
+        self.assertIsNotNone(normal)
+        self.assertLess(int(normal.attrib["xfId"]), len(styles.find("{*}cellStyleXfs")))
 
     def test_formulas_have_no_leading_equals_and_rows_are_column_sorted(self):
         # ECMA-376 SS18.3.1.40: <f> content never starts with '='. Excel
@@ -120,6 +146,16 @@ class TestStarterWorkbook(unittest.TestCase):
 
 
 class TestPage(unittest.TestCase):
+    def test_suite_terms_at_purchase_match_listing(self):
+        band = HTML.split('<section class="buy-band"', 1)[1].split('</section>', 1)[0]
+        for term in (GUARANTEE, "within 60 days of purchase", "no questions asked",
+                     "Google Sheets", "Excel", "ZIP file", "after checkout", "English and German"):
+            self.assertIn(term, DEBT_DESCRIPTION)
+            self.assertIn(term, band)
+        self.assertIn(f"${DEBT_CENTS // 100} once", band)
+        self.assertIn("No subscription", band)
+        self.assertIn("If it doesn’t work as described", band)
+
     def test_answer_first_and_prices(self):
         self.assertIn("$29 once", HTML)
         self.assertIn("$99 a year", HTML)

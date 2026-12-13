@@ -79,6 +79,7 @@ STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>
 <xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
 </cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
 </styleSheet>"""
 
 
@@ -162,7 +163,11 @@ def schedule_sheet() -> str:
         r = 3 + m
         p = r - 1  # previous row
         # Pool: extra + minimums of debts already cleared before this month.
-        pool = f"{inp}!$B$11+SUMPRODUCT(--({col(1)}{p}:{col(5)}{p}<0.01),{inp}!$E$5:$E$9)"
+        # Balances run across a row, while minimums run down a column.
+        # Pair them individually so Excel and Sheets never multiply unlike arrays.
+        pool = f"{inp}!$B$11+" + "+".join(
+            f"IF({col(1+i)}{p}<0.01,{inp}!$E${5+i},0)" for i in range(5)
+        )
         by_col = {0: cell(f"A{r}", m), 6: cell(f"G{r}", formula=pool, style=2)}
         after_mins = []
         for i in range(5):

@@ -10,6 +10,18 @@
   --accent: #23425e;
   --good: #2c5844;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #14161a;
+    --ink: #f1ece1;
+    --muted: #b3ab9b;
+    --rule: #333940;
+    --line: #7c7567;
+    --accent: #9dc0dc;
+    --good: #9cc9af;
+  }
+}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -82,7 +94,8 @@ dl.faq dd { margin: 6px 0 0; max-width: 62ch; }
 .buy-band p { margin: 12px 0 0; max-width: 58ch; }
 .buy-band a { color: var(--paper); }
 .buy-band .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); margin-top: 18px; }
-.buy-band .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.buy-band a:focus-visible { outline-color: var(--paper); }
+.buy-band .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .cover { margin: 22px 0 0; max-width: 100%; height: auto; border: 1px solid var(--rule); display: block; }
 footer.wrap { padding-top: 40px; padding-bottom: 48px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid var(--rule); padding-top: 18px; }
