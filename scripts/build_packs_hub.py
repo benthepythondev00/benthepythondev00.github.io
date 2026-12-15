@@ -532,75 +532,103 @@ PACKS: list[PackSpec] = [
         csv_filename="creator-ugc-sponsorship-ops-pack_sample_350.csv",
         workflow_filename="creator-ugc-sponsorship-ops-pack_workflow.json",
         workflow_nodes=3,
-        headline="Run UGC creator rate cards and sponsorship deliverables without $199-$999/month influencer platforms",
+        headline="Run UGC creator rate cards and sponsorship deliverables without $199-$1,500/month influencer platforms",
         summary=(
-            "A one-time $59 operational kit for creator partnerships and UGC brand teams combining an importable "
-            "3-node n8n workflow, a 350-row structured sample CSV, a Notion campaign blueprint, and an ROI calculator."
+            "A one-time $59 UGC creator rate-card and sponsorship ops kit for creator partnerships teams: an importable "
+            "3-node n8n workflow, a 350-row sample CSV, a Notion dashboard blueprint, an ROI calculator and a setup playbook."
         ),
         buyer_problem=(
-            "DTC brands and UGC agencies managing 20 to 150 creators pay $199 to $999+/month for influencer "
+            "DTC brands and UGC agencies managing 20 to 150 creators pay $199 to $1,500+/month for influencer "
             "CRMs like Modash or Grin just to track creator rate cards, usage-rights windows, and deliverable "
-            "approvals that fit cleanly inside Notion and n8n."
+            "approvals that fit cleanly inside a spreadsheet and n8n."
         ),
         workflow_summary=(
-            "Importable 3-node n8n workflow structured to sync creator campaign rows, rate-card figures, and "
-            "deliverable check-ins into your Notion creator partnerships workspace."
+            "Importable 3-node n8n workflow (Schedule Trigger -> HTTP Request Fetch Data -> Google Sheets Upsert Sheet) "
+            "that pulls creator metric rows on a schedule and upserts them into a Google Sheet."
         ),
         workflow_json_preview=json.dumps(
             {
-                "name": "Creator UGC Sponsorship & Rate-Card Pipeline",
+                "name": "Creator UGC Sponsorship & Rate-Card Ops Pack Daily Sync",
+                "active": False,
                 "nodes": [
-                    {"name": "Campaign Check Schedule", "type": "n8n-nodes-base.scheduleTrigger"},
-                    {"name": "Pull Creator Metrics Endpoint", "type": "n8n-nodes-base.httpRequest"},
-                    {"name": "Format Rate-Card Record", "type": "n8n-nodes-base.set"},
+                    {"name": "Schedule Trigger", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Fetch Data", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Upsert Sheet", "type": "n8n-nodes-base.googleSheets"},
                 ],
                 "connections": {
-                    "Campaign Check Schedule": {"main": [[{"node": "Pull Creator Metrics Endpoint"}]]},
-                    "Pull Creator Metrics Endpoint": {"main": [[{"node": "Format Rate-Card Record"}]]},
+                    "Schedule Trigger": {"main": [[{"node": "Fetch Data", "type": "main", "index": 0}]]},
+                    "Fetch Data": {"main": [[{"node": "Upsert Sheet", "type": "main", "index": 0}]]},
                 },
+                "settings": {"executionOrder": "v1"},
             },
             indent=2,
         ),
         csv_headers=["id", "entity_name", "metric_value", "currency", "captured_at"],
         csv_sample_rows=[
-            ["UGC-101", "@maya.kitchen — 3x TikTok Hooks + Raw", "1250", "USD", "2026-12-01T10:00:00Z"],
-            ["UGC-102", "@devonruns — YouTube Integration 60s", "2800", "USD", "2026-12-01T10:10:00Z"],
-            ["UGC-103", "@claraskin — IG Reel + 90d Whitelisting", "950", "USD", "2026-12-01T10:20:00Z"],
-            ["UGC-104", "@tomasgear — Unboxing Bundle (4 Clips)", "1400", "EUR", "2026-12-01T10:30:00Z"],
+            ["creator-ugc-sponsorship-ops-pack-0001", "Creator Partnerships Record 1", "52.75", "USD", "2026-12-01T09:15:00Z"],
+            ["creator-ugc-sponsorship-ops-pack-0002", "Creator Partnerships Record 2", "56.50", "USD", "2026-12-01T09:30:00Z"],
+            ["creator-ugc-sponsorship-ops-pack-0003", "Creator Partnerships Record 3", "60.25", "USD", "2026-12-01T09:45:00Z"],
+            ["creator-ugc-sponsorship-ops-pack-0004", "Creator Partnerships Record 4", "64.00", "USD", "2026-12-01T10:00:00Z"],
         ],
         notion_views=[
-            "Creator Rate-Card Directory (sortable by deliverable rate and currency)",
-            "Sponsorship Production Board (Briefed -> Filming -> Review -> Paid)",
-            "Campaign Spend & Deliverable Tracker",
+            "Master Dashboard — Table view",
+            "Master Dashboard — Pipeline view",
+            "Master Dashboard — Alerts view",
         ],
-        notion_fields=["Deal ID", "Creator & Deliverable Scope", "Rate Card Fee", "Currency", "Captured Timestamp", "Usage Rights"],
+        notion_fields=[],
         roi_default_hours=4.0,
         roi_default_rate=70,
         roi_saas_monthly=199,
         deliverables=[
-            "Importable n8n Workflow (creator-ugc-sponsorship-ops-pack_workflow.json) — 3-node automation pipeline",
-            "Structured Sample Dataset (creator-ugc-sponsorship-ops-pack_sample_350.csv) — 350 populated rows for schema checks",
-            "Notion Workspace Blueprint (NOTION_TEMPLATE.md) — pre-structured database views for creator tables and campaign pipelines",
-            "ROI Spreadsheet Calculator CSV — compare one-time ops ownership vs monthly influencer SaaS",
+            "Importable n8n Workflow (creator-ugc-sponsorship-ops-pack_workflow.json) — 3 nodes: Schedule Trigger, HTTP Request, Google Sheets upsert",
+            "Structured Sample Dataset (creator-ugc-sponsorship-ops-pack_sample_350.csv) — 350 rows for schema checks",
+            "Notion Workspace Blueprint (NOTION_TEMPLATE.md) — Master Dashboard with Table, Pipeline and Alerts views",
+            "ROI Spreadsheet Calculator (creator-ugc-sponsorship-ops-pack_calculator.csv) — hours-saved and monthly ROI model",
+            "Quickstart Setup Playbook (PLAYBOOK.md) — rollout checklist for credentials and schedule activation",
         ],
         tradeoffs=[
             "Does not include a searchable database of millions of influencer profiles (use Modash or TikTok Creator Marketplace for cold discovery).",
             "Does not process creator payouts or 1099/W-9 tax forms natively; keep Stripe, Wise, or Bill.com for disbursements.",
             "The 350-row CSV uses a 5-column schema-check structure (id, entity_name, metric_value, currency, captured_at) for immediate testing.",
+            "The Notion blueprint is a lightweight Markdown starter (one Master Dashboard with Table, Pipeline and Alerts views), not a multi-database CRM.",
+            "The n8n workflow imports with empty node parameters; connect your own HTTP source and Google Sheets credentials before activating it.",
         ],
         competitors=[
             CompetitorRow("This Pack (Gumroad)", "$59 one-time", "n8n JSON + Notion + 350-row CSV", "DTC brands & UGC agencies managing active creator rosters and rate cards", "No built-in influencer discovery database or payout rail"),
-            CompetitorRow("Modash", "$199-$499/mo", "Hosted SaaS", "Brands needing audience-demographics search across 250M+ profiles", "Recurring monthly spend even during off-season months"),
-            CompetitorRow("Grin", "$999+/mo", "Enterprise Creator Platform", "Large consumer brands running Shopify gifting + affiliate payouts at scale", "Annual contract lock-in; overkill for lean UGC teams"),
+            CompetitorRow("Modash", "$199-$499/mo (billed yearly)", "Hosted SaaS", "Brands needing audience-demographics search across 250M+ profiles", "Recurring monthly spend even during off-season months"),
+            CompetitorRow("Grin", "$200-$1,500/mo + 5-10% fee", "Creator marketing platform", "Large consumer brands running gifting + affiliate payouts at scale", "Plan minimum plus a management fee on creator wallet deposits"),
             CompetitorRow("Aspire", "Custom annual", "Enterprise Creator Platform", "High-volume ambassador programs with managed marketplace", "High platform fee and multi-week onboarding"),
         ],
         faqs=[
-            ("Who is the Creator UGC Sponsorship & Rate-Card Ops Pack built for?", "DTC marketing leads, talent managers, and UGC agencies who already source creators and want a structured Notion + n8n system for rate cards, deliverables, and campaign tracking without paying $199+/month."),
-            ("What files are included in the 5.31 KB ZIP?", "creator-ugc-sponsorship-ops-pack_workflow.json (3-node n8n workflow), creator-ugc-sponsorship-ops-pack_sample_350.csv (350 rows across id, entity_name, metric_value, currency, captured_at), NOTION_TEMPLATE.md, and the ROI spreadsheet calculator CSV."),
-            ("Can I pair this with automated creator stats?", "Yes. You can connect the n8n HTTP Request node to a creator stats API (such as our SocialBlade MCP or TikTok/Instagram profile endpoints) to refresh follower counts automatically."),
-            ("Is this a one-time purchase?", "Yes — $59 once on Gumroad with instant ZIP download and no recurring subscription."),
+            ("What is the Creator UGC Sponsorship & Rate-Card Ops Pack and who is it for?", "It is a one-time $59 operational kit for DTC brands, talent managers and UGC agencies that already source creators and want a repeatable rate-card and sponsorship workflow. It ships an importable 3-node n8n workflow, a 350-row sample CSV, a Notion dashboard blueprint, an ROI calculator and a setup playbook."),
+            ("What files are included in the 5.31 KB ZIP?", "creator-ugc-sponsorship-ops-pack_workflow.json (3-node n8n workflow), creator-ugc-sponsorship-ops-pack_sample_350.csv (350 rows across id, entity_name, metric_value, currency, captured_at), NOTION_TEMPLATE.md (Master Dashboard with Table, Pipeline and Alerts views), creator-ugc-sponsorship-ops-pack_calculator.csv (ROI model) and PLAYBOOK.md (setup checklist)."),
+            ("Does this pack include influencer discovery or a database of creator profiles?", "No. It is the operations layer after discovery: a sample CSV schema, n8n workflow, Notion dashboard blueprint, ROI calculator and playbook. Use Modash, TikTok Creator Marketplace or your own outreach list to find creators, and use a creator stats source to refresh follower metrics inside the n8n HTTP Request node."),
+            ("How do I connect live creator stats to the n8n workflow?", "Point the Fetch Data HTTP Request node at your own creator stats source, such as our Agency Creator Stats Data Feed or SocialBlade MCP endpoints, then map the response into the Google Sheets Upsert Sheet node. The 350-row CSV is a schema-check sample, not a live dump of creator profiles."),
+            ("Does the pack process creator payouts or 1099/W-9 tax forms?", "No. It does not move money or file tax forms. Keep Stripe, Wise, Bill.com or your accounts-payable tool for creator disbursements and tax reporting."),
+            ("What is inside the Notion blueprint?", "NOTION_TEMPLATE.md is a lightweight starter blueprint with one Master Dashboard and three views (Table, Pipeline and Alerts). It is not a pre-built multi-database CRM, so you can adapt the views to your own rate-card and deliverable fields in a few minutes."),
+            ("How does the n8n workflow work?", "The workflow has three nodes: Schedule Trigger, Fetch Data (HTTP Request) and Upsert Sheet (Google Sheets), wired in that order. The JSON imports with empty parameters, so you connect your HTTP source and Google Sheets credentials, test the mapping with the sample CSV, and then activate the schedule."),
+            ("Is this a one-time purchase or a subscription?", "It is a one-time $59 purchase on Gumroad with instant ZIP download and no recurring subscription. Gumroad is the Merchant of Record and issues the VAT or sales-tax receipt at checkout."),
         ],
-        keywords=["ugc creator rate card notion template", "influencer sponsorship n8n workflow", "modash grin alternative notion"],
+        keywords=[
+            "UGC creator rate card template",
+            "influencer sponsorship tracker Notion",
+            "creator rate card Notion template",
+            "influencer rate card spreadsheet",
+            "UGC campaign tracker template",
+            "creator partnership management n8n",
+            "n8n UGC sponsorship workflow",
+            "Modash alternative spreadsheet",
+            "creator rate card calculator",
+            "influencer sponsorship tracker",
+        ],
+        meta_title="Creator UGC Rate-Card Ops Pack: n8n Workflow & Notion ($59)",
+        meta_description="Inspect Creator UGC Rate-Card Ops Pack ($59): n8n workflow, 350-row sample CSV, Notion dashboard, ROI calculator, buyer FAQ and Gumroad checkout.",
+        resource_links=[
+            ("Agency Creator Stats Data Feed for YouTube, TikTok and Instagram growth data", "https://benthepythondev00.github.io/creator-stats-feed/"),
+            ("Free creator stat card generator", "https://benthepythondev00.github.io/stat-card/"),
+            ("SocialBlade MCP FAQ and creator data endpoints", "https://benthepythondev00.github.io/socialblade-mcp.html"),
+            ("All 8 B2B ops packs", "https://listingrail.com/packs/"),
+        ],
     ),
     PackSpec(
         slug="ecommerce-competitor-pricing-sku-audit",
@@ -1510,6 +1538,14 @@ def render_pack_page(p: PackSpec) -> str:
     )
     notion_views_html = "".join(f"<li>{esc(v)}</li>" for v in p.notion_views)
     notion_fields_html = "".join(f"<li><code>{esc(f)}</code></li>" for f in p.notion_fields)
+    notion_fields_block = (
+        f"""<div>
+              <h3 style="color:#f5be2e">Core Database Properties</h3>
+              <ul class="check-list">{notion_fields_html}</ul>
+            </div>"""
+        if p.notion_fields
+        else ""
+    )
     deliverables_html = "".join(f"<li>{esc(d)}</li>" for d in p.deliverables)
     tradeoffs_html = "".join(f"<li>{esc(t)}</li>" for t in p.tradeoffs)
 
@@ -1554,7 +1590,6 @@ def render_pack_page(p: PackSpec) -> str:
     </div>
   </section>
 """
-
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1664,10 +1699,7 @@ def render_pack_page(p: PackSpec) -> str:
               <h3 style="color:#f5be2e">Pre-structured Views</h3>
               <ul class="check-list">{notion_views_html}</ul>
             </div>
-            <div>
-              <h3 style="color:#f5be2e">Core Database Properties</h3>
-              <ul class="check-list">{notion_fields_html}</ul>
-            </div>
+            {notion_fields_block}
           </div>
         </div>
 
