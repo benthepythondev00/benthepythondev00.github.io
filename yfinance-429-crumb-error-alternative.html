@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>yfinance 429 &amp; Crumb Error Alternative (2026): Yahoo Finance Data Without the Rate Limit</title>
+  <meta name="description" content="yfinance failing with 429 Too Many Requests or crumb errors? A managed alternative that returns one Yahoo Finance record per ticker, with a real 2026 AAPL run, live pricing and an MCP config for AI assistants." />
+  <link rel="canonical" href="https://benthepythondev00.github.io/yfinance-429-crumb-error-alternative.html" />
+  <meta name="author" content="benthepythondev" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://benthepythondev00.github.io/yfinance-429-crumb-error-alternative.html" />
+  <meta property="og:title" content="yfinance 429 &amp; Crumb Error Alternative (2026)" />
+  <meta property="og:description" content="One record per ticker with quote, fundamentals, financials, history and news. Real AAPL output, live pricing, no Yahoo login." />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    :root { --bg:#0b1220; --card:#121a2b; --ink:#e8eefc; --muted:#9db0d0; --accent:#6ea8ff; --line:#243149; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width:720px; margin:0 auto; padding:28px 18px 72px; }
+    a { color:var(--accent); }
+    h1 { font-size:1.7rem; margin:0 0 10px; line-height:1.25; }
+    h2 { font-size:1.15rem; margin:28px 0 10px; }
+    p, li { line-height:1.6; }
+    .sub, .note { color:var(--muted); }
+    .note { font-size:.9rem; }
+    pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; font-size:.88rem; }
+    code { font-size:.9em; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:10px; text-decoration:none; font-weight:600; background:var(--accent); color:#061018; margin:8px 8px 0 0; }
+    .btn-ghost { background:transparent; border:1px solid var(--line); color:var(--ink); }
+    code { overflow-wrap:anywhere; }
+    pre code { overflow-wrap:normal; }
+    table { border-collapse:collapse; width:100%; font-size:.95rem; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+    ol, ul { padding-left:1.2rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "yfinance 429 & Crumb Error Alternative (2026): Yahoo Finance Data Without the Rate Limit",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "author": { "@type": "Person", "name": "benthepythondev", "url": "https://apify.com/benthepythondev" },
+    "mainEntityOfPage": "https://benthepythondev00.github.io/yfinance-429-crumb-error-alternative.html",
+    "description": "Why yfinance returns 429 Too Many Requests and crumb errors, and a managed alternative that returns one Yahoo Finance record per ticker with real AAPL output and live pricing."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Why does yfinance say Too Many Requests (429)?", "acceptedAnswer": { "@type": "Answer", "text": "Yahoo rate-limits by IP address and publishes no fixed limit. After enough requests from one address, yfinance raises YFRateLimitError or returns HTTP 429 until the throttle lifts. Upgrading yfinance, batching tickers and backing off help, but they do not remove the IP ceiling." } },
+      { "@type": "Question", "name": "How much does the alternative cost?", "acceptedAnswer": { "@type": "Answer", "text": "One charge per ticker record, whatever blocks it contains: $0.00375 on the Free plan ($3.75 per 1,000 records), $0.003375 Bronze, $0.0031875 Silver and $0.003 Gold and up, plus one Actor Start charge per run ($0.00005 Free until 2026-12-16, then $0.005 Free). Live pricing checked 2026-12-15 on the Apify Store page." } },
+      { "@type": "Question", "name": "Can an AI assistant call it without code?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Apify's hosted MCP server exposes the Actor at https://mcp.apify.com/?tools=benthepythondev/yahoo-finance-scraper. Add that URL to an MCP client and ask for quotes and financial statements in plain words; the assistant gets one record per ticker." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <article class="wrap">
+    <p class="note"><a href="./">← Catalog</a> · <a href="https://apify.com/benthepythondev/yahoo-finance-scraper">Actor</a></p>
+    <h1>yfinance 429 &amp; Crumb Error Alternative (2026)</h1>
+    <p class="note">15 Dec 2026 · benthepythondev · Pricing checked against the live Apify Store page the same day</p>
+
+    <p>If your <code>yfinance</code> script dies with <code>Too Many Requests. Rate limited. Try after a while.</code>, a crumb error, or an empty DataFrame that worked yesterday, the script is usually not at fault. Yahoo throttles and changes its endpoints in waves, and every self-hosted script feels it from the same IP. This page explains the two failures, shows a managed alternative with real output from a run today, and states its limits honestly.</p>
+
+    <h2>Why does yfinance say “Too Many Requests” (429)?</h2>
+    <p>Yahoo rate-limits by IP address and publishes no fixed limit. Once one address sends enough requests, Yahoo answers 429 and yfinance raises <code>YFRateLimitError</code>. The throttle lifts on Yahoo's schedule, not yours. Upgrading yfinance, fetching many tickers in one call, caching what you already have and retrying slowly all reduce pressure, but none of them removes the ceiling, because the limit follows your IP.</p>
+    <p>Users report the same wall in the open: “I want to cache the yfinance response … But I am getting Too Many Requests. Rate limited. Try after a while.” (<a href="https://github.com/ranaroussi/yfinance/issues/2486">yfinance issue 2486</a>). When a whole script depends on one home or office IP, one throttle wave stalls every ticker.</p>
+
+    <h2>What is the crumb error, and why does it keep coming back?</h2>
+    <p>Yahoo's quote endpoints expect a cookie plus a short-lived “crumb” token. yfinance manages that dance for you, but when Yahoo changes the endpoints or the token rules, requests fail with crumb or 401 errors until the library is patched. The pattern repeats: endpoint changes in 2023 and again in 2025 broke scripts that had run fine for months. You cannot fix a missing crumb by retrying harder; you either wait for a library release or move the requests somewhere they are maintained for you.</p>
+
+    <h2>What is the fastest fix that does not depend on your IP?</h2>
+    <p>Run the same Yahoo requests from managed infrastructure and keep your code shape. The <a href="https://apify.com/benthepythondev/yahoo-finance-scraper">Yahoo Finance Scraper</a> does exactly that: it runs the Yahoo fetch on Apify, handles cookies, crumbs and pacing there, and returns <strong>one record per ticker</strong> holding only the blocks you ask for: quote, company info and valuation, history, financial statements, holders, analyst recommendations, earnings, dividends, splits and news. Your IP is out of the path, so a throttle wave on your address no longer decides whether the run works. You still need an Apify token, but no Yahoo account and no Yahoo API key.</p>
+    <pre><code>from apify_client import ApifyClient
+client = ApifyClient("&lt;YOUR_APIFY_TOKEN&gt;")
+run = client.actor("benthepythondev/yahoo-finance-scraper").call(
+    run_input={"tickers": "AAPL", "dataTypes": ["quote", "info", "financials"]})
+info = client.dataset(run.default_dataset_id).list_items().items[0]["info"]</code></pre>
+    <p>The keys are cleaned up compared with raw yfinance: <code>longName</code> becomes <code>name</code>, <code>trailingPE</code> becomes <code>pe_ratio</code>, and <code>fullTimeEmployees</code> becomes <code>employees</code>.</p>
+
+    <h2>What does the alternative return for AAPL? (real run, 15 Dec 2026)</h2>
+    <p>Today's live run asked for <code>quote</code>, <code>info</code>, <code>history</code> (1y, daily), <code>financials</code> and <code>news</code> for AAPL. It returned one record with 11 quote fields, 43 info fields, 251 daily OHLCV bars, five periods each of income statement, balance sheet and cash flow, and 10 news items. Excerpt of the quote and info blocks (full float precision kept, as returned):</p>
+    <pre><code>{
+  "symbol": "AAPL",
+  "quote": {
+    "price": 332.6700134277344,
+    "previous_close": 339.0827,
+    "open": 339.7300109863281,
+    "day_high": 340.4599914550781,
+    "day_low": 331.2799987792969,
+    "volume": 46720200,
+    "market_cap": 4834421181074.279,
+    "fifty_day_average": 345.97020080566404,
+    "two_hundred_day_average": 308.9589498901367,
+    "year_high": 360.8299865722656,
+    "year_low": 243.4199981689453
+  },
+  "info": {
+    "name": "Apple Inc.",
+    "sector": "Technology",
+    "industry": "Consumer Electronics",
+    "pe_ratio": 37.045662,
+    "forward_pe": 31.464287,
+    "dividend_yield": 0.32,
+    "target_mean_price": 350.33212,
+    "recommendation": "buy",
+    "analyst_count": 38
+  }
+}</code></pre>
+    <p>The statements sit under <code>financials.income_statement</code>, <code>financials.balance_sheet</code> and <code>financials.cash_flow</code> in the same record. A symbol Yahoo does not know writes no record and costs nothing, so a missing <code>symbol</code> in the output means “not found”, not “failed run”.</p>
+
+    <h2>How much does it cost?</h2>
+    <p>One charge per ticker record, whatever blocks the record contains, plus one Actor Start charge per run. Live Store pricing checked 2026-12-15:</p>
+    <table>
+      <thead><tr><th>Plan</th><th>Per ticker record</th><th>Actor Start</th></tr></thead>
+      <tbody>
+        <tr><td>Free</td><td>$0.00375 ($3.75 / 1,000)</td><td>$0.00005</td></tr>
+        <tr><td>Bronze</td><td>$0.003375</td><td>$0.000045</td></tr>
+        <tr><td>Silver</td><td>$0.0031875</td><td>$0.0000425</td></tr>
+        <tr><td>Gold and up</td><td>$0.003</td><td>$0.00004</td></tr>
+      </tbody>
+    </table>
+    <p>One scheduled change is already on the Store pricing page: from 2026-12-16 the Actor Start charge becomes $0.005 on Free ($0.0045 Bronze, $0.00425 Silver, $0.004 Gold and up) while the per-ticker price stays $0.00375 Free. Example: 100 tickers on Free cost $0.37505 today and $0.38 from 2026-12-16. For the AAPL run above, one record carried the quote, 251 bars and the statements together; a tool that bills per row would count each bar and statement line as its own result.</p>
+
+    <h2>How is it different from Financial Modeling Prep and per-row scrapers?</h2>
+    <p>Financial Modeling Prep is a licensed-data subscription: its own feed, its own field names, an API key, and per-plan call limits. That fits teams that need an official vendor feed. Per-row Yahoo scrapers on Apify bill every result row separately, which is cheaper for a quote-only snapshot of many tickers (as low as $0.00038 per quote row among current Store listings) but adds up when one ticker also needs a year of bars and statements. This Actor charges once per ticker record, so the heavy record is the cheap case. For a plain quote list, say so yourself and pick the per-row tool; honesty here is cheaper than a surprise invoice.</p>
+
+    <h2>Can an AI assistant call it without code?</h2>
+    <p>Yes. Apify's hosted MCP server exposes the Actor as a tool. Add this to an MCP client once:</p>
+    <pre><code>{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com/?tools=benthepythondev/yahoo-finance-scraper",
+      "headers": { "Authorization": "Bearer &lt;YOUR_APIFY_TOKEN&gt;" }
+    }
+  }
+}</code></pre>
+    <p>Then ask in plain words, for example “get the quote, info and financial statements for AAPL, MSFT and GOOGL”. The assistant receives one record per ticker with <code>quote.price</code>, <code>info.pe_ratio</code>, <code>info.target_mean_price</code> and the statements under <code>financials</code>.</p>
+
+    <h2>What are the honest limits?</h2>
+    <ul>
+      <li><strong>Quote-only is cheaper elsewhere.</strong> If you only need prices for many tickers, a per-row tool costs less per ticker. This one pays off when you also want history, statements, holders or news per ticker.</li>
+      <li><strong>Numbers come back raw.</strong> Prices keep full float precision, so round them yourself. Check units before comparing fields; in the excerpt above <code>dividend_yield</code> is 0.32 while ratios are fractions.</li>
+      <li><strong>Coverage follows Yahoo.</strong> What Yahoo shows for a ticker is what you get. Smaller or non-US listings may have fewer filled fields than AAPL.</li>
+      <li><strong>Up to 50 tickers per run.</strong> Larger lists need several runs.</li>
+    </ul>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li>Want what Reddit thinks of a ticker? <a href="https://apify.com/benthepythondev/stock-sentiment-intelligence">Stock Sentiment Intelligence</a> counts stock mentions and bullish or bearish tone on Reddit.</li>
+      <li>Need crypto instead? <a href="https://apify.com/benthepythondev/crypto-intelligence">Crypto Intelligence</a> covers the CoinGecko crypto market.</li>
+      <li>Field-by-field tour with an older AAPL record: <a href="./how-to-get-yahoo-finance-stock-data.html">How to get Yahoo Finance stock data without running yfinance</a>.</li>
+      <li>Watchlist to spreadsheet walkthrough: <a href="./yfinance-alternative-watchlist-fundamentals-to-spreadsheet.html">yfinance alternative: watchlist fundamentals to a spreadsheet</a>.</li>
+    </ul>
+    <p>
+      <a class="btn" href="https://apify.com/benthepythondev/yahoo-finance-scraper">Open the actor</a>
+    </p>
+    <p class="note">Affiliate if you still need an Apify account: <a href="https://apify.com/?fpr=qolupv">apify.com/?fpr=qolupv</a>. I may earn a commission; the price you pay does not change.</p>
+  </article>
+</body>
+</html>

@@ -123,17 +123,17 @@ info = client.dataset(run.default_dataset_id).list_items().items[0]["info"]</cod
     <p><strong>As an API on RapidAPI:</strong> the same scraper is listed at <a href="https://rapidapi.com/benthepythondev0/api/yahoo-finance-scraper3">rapidapi.com/benthepythondev0/api/yahoo-finance-scraper3</a>. Use that listing if you already handle API keys and billing through RapidAPI.</p>
 
     <h2>Pricing on Apify</h2>
-    <p>You pay once per ticker record, no matter how many blocks the record contains, plus one Actor Start charge per run. These are the README prices from 2026-11-04:</p>
+    <p>You pay once per ticker record, no matter how many blocks the record contains, plus one Actor Start charge per run. These are the live Store prices, checked 2026-12-15:</p>
     <table>
       <thead><tr><th>Plan</th><th>Per ticker record</th><th>Actor Start</th></tr></thead>
       <tbody>
-        <tr><td>Free</td><td>$0.005</td><td>$0.00005</td></tr>
-        <tr><td>Bronze</td><td>$0.0045</td><td>$0.000045</td></tr>
-        <tr><td>Silver</td><td>$0.00425</td><td>$0.0000425</td></tr>
-        <tr><td>Gold and up</td><td>$0.004</td><td>$0.00004</td></tr>
+        <tr><td>Free</td><td>$0.00375</td><td>$0.00005</td></tr>
+        <tr><td>Bronze</td><td>$0.003375</td><td>$0.000045</td></tr>
+        <tr><td>Silver</td><td>$0.0031875</td><td>$0.0000425</td></tr>
+        <tr><td>Gold and up</td><td>$0.003</td><td>$0.00004</td></tr>
       </tbody>
     </table>
-    <p>Errors and empty results cost nothing.</p>
+    <p>Errors and empty results cost nothing. Scheduled change: from 2026-12-16 the Actor Start charge becomes $0.005 on Free ($0.0045 Bronze, $0.00425 Silver, $0.004 Gold and up); the per-ticker price is unchanged. For the 429 and crumb-error failure specifically, see <a href="./yfinance-429-crumb-error-alternative.html">yfinance 429 &amp; Crumb Error Alternative (2026)</a>.</p>
 
     <h2>Honest limits</h2>
     <ul>
