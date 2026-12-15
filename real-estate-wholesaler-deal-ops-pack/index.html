@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesaler Deal Pipeline CLI, Free 70% Rule Analyzer</title>
+<meta name="description" content="Free MIT Python CLI and local JSON API for real estate wholesalers: score a deal pipeline CSV with the 70% rule, spread, end-buyer equity and follow-up flags.">
+<link rel="canonical" href="https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/llms.txt" title="LLM reference">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="benthepythondev">
+<meta property="og:title" content="Wholesaler Deal Pipeline CLI, Free 70% Rule Analyzer">
+<meta property="og:description" content="Score a wholesale deal pipeline CSV with the 70% rule, end-buyer equity and follow-up flags. Free MIT Python CLI and local JSON API.">
+<meta property="og:url" content="https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real Estate Wholesaler Deal Pipeline CLI and 70% rule analyzer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wholesaler Deal Pipeline CLI, Free 70% Rule Analyzer">
+<meta name="twitter:description" content="Free MIT Python CLI and local API for wholesale deal pipelines: MAO, spread, end-buyer equity and follow-up flags.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "benthepythondev", "item": "https://benthepythondev00.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "Real Estate Wholesaler Deal Pipeline Starter", "item": "https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/"}
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Real Estate Wholesaler Deal Pipeline CLI",
+      "description": "Zero-dependency Python CLI and local read-only HTTP API that scores a real estate wholesaler deal pipeline CSV with the 70% rule: maximum allowable offer, spread, end-buyer equity, ARV ratios, days since contact and follow-up flags.",
+      "codeRepository": "https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.9+",
+      "license": "https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/blob/main/LICENSE",
+      "url": "https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/",
+      "author": {"@type": "Organization", "name": "benthepythondev", "url": "https://benthepythondev.gumroad.com/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Real Estate Wholesaler Deal Pipeline Ops Pack",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n, Notion, Excel, Google Sheets",
+      "url": "https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/jlyufu",
+      "description": "One-time $89 operational kit for real estate wholesalers: 500-row sample dataset, importable 3-node n8n workflow, Notion workspace blueprint, ROI spreadsheet calculator and setup playbook.",
+      "offers": {
+        "@type": "Offer",
+        "price": "89.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/jlyufu"
+      },
+      "featureList": [
+        "500-row structured sample dataset with id, entity_name, metric_value, currency and captured_at columns",
+        "Importable 3-node n8n workflow JSON",
+        "Notion workspace blueprint for tables, pipeline stages and operational alerts",
+        "Editable ROI spreadsheet calculator",
+        "Quickstart setup playbook"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the free wholesaler CLI fetch ARV or comparable sales?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The CLI computes from the CSV you supply. You enter contract price, ARV, repair estimate and assignment fee from your own research or CRM export. It does not scrape listing sites or pull owner contacts."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does the 70% rule calculator do?",
+          "acceptedAnswer": {"@type": "Answer", "text": "It computes maximum allowable offer as ARV times 0.70 minus repairs minus assignment fee, then spread as MAO minus contract price and end-buyer equity as ARV minus repairs minus contract price minus assignment fee. The CLI uses the same formulas on every row."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sample data real?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The 12 example deals use fictional addresses, sellers and numbers so you can test the schema and every flag before loading your own pipeline."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does the $89 pack add?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The paid pack adds a 500-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $89 purchase on Gumroad with a 60-day money-back guarantee."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#F3F5F7;
+    --ink:#10161F;
+    --muted:#4B5563;
+    --line:#D6DCE3;
+    --card:#FFFFFF;
+    --accent:#B93C09;
+    --accent-ink:#FFFFFF;
+    --teal:#0F6B63;
+    --term-bg:#0F172A;
+    --term-ink:#E2E8F0;
+    --term-muted:#94A3B8;
+    --warn:#8A3B00;
+    --ok:#166534;
+    --gutter:clamp(18px,4vw,44px);
+    --max:1160px;
+    --display:"Sora",system-ui,sans-serif;
+    --text:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6}
+  a{color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--accent)}
+  code,pre{font-family:var(--mono)}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:20}
+  .skip-link:focus{left:12px;top:12px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  header.site{border-bottom:1px solid var(--line);background:rgba(243,245,247,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  .brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px}
+  .site-nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
+  .site-nav a{color:var(--ink);text-decoration:none}
+  .site-nav a:hover{color:var(--accent);text-decoration:underline}
+  .nav-cta{background:var(--accent);color:var(--accent-ink)!important;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none!important}
+  .nav-cta:hover{background:#93300A;color:#fff}
+  .hero{padding:clamp(36px,6vw,72px) 0 30px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,48px);align-items:start}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+  h1{font-family:var(--display);font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px}
+  .lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin:0 0 22px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#93300A;color:#fff}
+  .btn-quiet{background:var(--card);border-color:var(--line);color:var(--ink)}
+  .btn-quiet:hover{border-color:var(--ink);color:var(--ink)}
+  .meta-row{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-family:var(--mono)}
+  .terminal{background:var(--term-bg);color:var(--term-ink);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.16);border:1px solid #1E293B}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#111C33;border-bottom:1px solid #1E293B;font-family:var(--mono);font-size:12px;color:var(--term-muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#475569;display:inline-block}
+  .dot.g{background:#22C55E}.dot.y{background:#EAB308}.dot.r{background:#EF4444}
+  .terminal pre{margin:0;padding:18px 18px 20px;font-size:13.5px;line-height:1.65;overflow-x:auto;color:var(--term-ink)}
+  .prompt{color:#7DD3FC}
+  .ok{color:#86EFAC}
+  .warnc{color:#FDBA74}
+  section{padding:clamp(30px,5vw,54px) 0;border-top:1px solid var(--line)}
+  h2{font-family:var(--display);font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+  h3{font-family:var(--display);font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+  .section-lede{color:var(--muted);max-width:72ch;margin:0 0 24px}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .step-num{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;display:block;margin-bottom:8px}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#EEF1F4}
+  tr:last-child td{border-bottom:0}
+  td code{font-size:13.5px;background:#EEF1F4;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+  .table-scroll{overflow-x:auto}
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--ink)}
+  input[type=number]{width:100%;min-height:42px;padding:8px 10px;border:1px solid #B9C2CC;border-radius:8px;font-family:var(--mono);font-size:15px;background:#fff;color:var(--ink)}
+  input[type=number]:focus{outline:3px solid rgba(185,60,9,.25);border-color:var(--accent)}
+  .calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:16px}
+  .stat{background:#EEF1F4;border-radius:10px;padding:12px}
+  .stat .k{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .stat .v{display:block;font-family:var(--display);font-size:22px;font-weight:700;line-height:1.1}
+  .verdict{margin:14px 0 0;font-size:14px;color:var(--muted)}
+  .verdict strong{color:var(--ok)}
+  .verdict.bad strong{color:var(--warn)}
+  .flags{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:14px 0 0;list-style:none}
+  .flags li{font-family:var(--mono);font-size:12.5px;background:#EEF1F4;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--ink)}
+  .code-block{background:var(--term-bg);color:var(--term-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+  .code-block + .code-block{margin-top:12px}
+  .stack{display:grid;gap:14px}
+  .pack-box{background:var(--ink);color:#E8EDF3;border-radius:14px;padding:24px}
+  .pack-box h3,.pack-box h2{color:#fff}
+  .pack-box p{color:#C7D0DB}
+  .pack-box ul{padding-left:20px;margin:12px 0 18px;color:#DCE4EC}
+  .pack-box li{margin-bottom:6px}
+  .pack-box a{color:#FDBA74}
+  .pack-box .btn-primary{color:#fff}
+  .pack-box .btn-quiet{background:transparent;border-color:#475569;color:#E8EDF3}
+  .pack-box .btn-quiet:hover{border-color:#CBD5E1;color:#fff}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600;padding:14px 0;font-size:16px}
+  .faq details p{margin:0 0 14px;color:var(--muted)}
+  .foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+  .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot-links{display:flex;flex-direction:column;gap:8px}
+  .foot-links a{color:var(--ink)}
+  @media (max-width:900px){
+    .hero-grid,.two-col{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .site-nav{gap:12px;font-size:13px}
+    .site-inner{flex-wrap:wrap;padding:8px 0}
+    .calc-grid,.calc-out{grid-template-columns:1fr}
+    .actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BP</span><span>benthepythondev</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">GitHub</a>
+      <a href="llms.txt">llms.txt</a>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-nav" target="_blank" rel="noopener">Get the pack, $89</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Free MIT starter + local API</p>
+        <h1>Real Estate Wholesaler Deal Pipeline CLI</h1>
+        <p class="lede">Score a wholesale deal pipeline CSV with the 70% rule in one command. The free Python CLI validates every row, computes maximum allowable offer, spread, end-buyer equity and ARV ratios, flags stale follow-ups, and serves the same scored rows from a local read-only JSON API. No packages, no account, no scrape.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">Open the CLI on GitHub</a>
+          <a class="btn btn-quiet" href="#calculator">Try the 70% rule calculator</a>
+        </div>
+        <div class="meta-row">
+          <span>Python 3.9+</span>
+          <span>Zero dependencies</span>
+          <span>MIT license</span>
+          <span>OpenAPI 3.1 + Postman</span>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Example CLI run">
+        <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>deal_pipeline.py</span></div>
+<pre><span class="prompt">$</span> python3 deal_pipeline.py examples/pipeline.csv \
+    --as-of 2026-12-15 \
+    --csv reports/audit.csv --md reports/summary.md
+
+# Wholesale Deal Pipeline Summary
+
+- Deals scored: 12
+- Working deals (70% rule): <span class="ok">8</span>
+- Projected assignment fees: <span class="ok">$90,000.00</span>
+- Total working spread: <span class="ok">$137,000.00</span>
+- Thin-spread deals: <span class="warnc">2</span>
+- Follow-ups due (7+ days): <span class="warnc">2</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Three ways the starter saves time</h2>
+      <p class="section-lede">Every row is checked before any output file is written. Bad numbers stop the run with the CSV line number, so the pipeline you send to a buyer or a partner is not silently wrong.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="step-num">01 / SCORE</span>
+          <h3>70% rule math on every deal</h3>
+          <p>Computes maximum allowable offer, spread, end-buyer equity and contract and repair ratios. Writes an enriched CSV and a Markdown summary you can send without opening a spreadsheet.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">02 / TRIAGE</span>
+          <h3>Flags that map to next action</h3>
+          <p>Flags negative spread, thin spread, negative buyer equity, repair over 40% of ARV, missing assignment fee, unknown stage and stale seller contact. Filter the flags column and work the list.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">03 / AUTOMATE</span>
+          <h3>Local API, OpenAPI and Postman</h3>
+          <p>Run <code>deal_pipeline.py serve</code> and call <code>/deals</code>, <code>/summary</code> and <code>/schema</code> from n8n, Postman or a script. The repo ships an OpenAPI 3.1 spec, a Postman Collection v2.1 and an Agent Skill.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="wrap two-col">
+      <div>
+        <h2>70% rule calculator</h2>
+        <p class="section-lede">Enter the numbers you already have. The page computes the same values as the CLI: MAO is ARV times 0.70 minus repairs minus assignment fee. Spread is MAO minus contract price. End-buyer equity is ARV minus repairs minus contract price minus assignment fee.</p>
+        <ul class="flags" aria-label="Flags the CLI can emit">
+          <li>negative_spread</li>
+          <li>thin_spread</li>
+          <li>negative_buyer_equity</li>
+          <li>repair_over_40pct</li>
+          <li>missing_assignment_fee</li>
+          <li>unknown_stage</li>
+          <li>follow_up_due</li>
+        </ul>
+      </div>
+      <form class="calc" id="mao-calc" aria-label="70% rule calculator" novalidate>
+        <div class="calc-grid">
+          <div>
+            <label for="calc-arv">After repair value (ARV) $</label>
+            <input id="calc-arv" name="arv" type="number" min="0" step="1000" value="260000" inputmode="decimal">
+          </div>
+          <div>
+            <label for="calc-repairs">Repair estimate $</label>
+            <input id="calc-repairs" name="repairs" type="number" min="0" step="1000" value="35000" inputmode="decimal">
+          </div>
+          <div>
+            <label for="calc-fee">Assignment fee $</label>
+            <input id="calc-fee" name="fee" type="number" min="0" step="500" value="15000" inputmode="decimal">
+          </div>
+          <div>
+            <label for="calc-price">Contract price $</label>
+            <input id="calc-price" name="price" type="number" min="0" step="1000" value="120000" inputmode="decimal">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="stat"><span class="k">Max offer</span><span class="v" id="out-mao">$132,000</span></div>
+          <div class="stat"><span class="k">Spread</span><span class="v" id="out-spread">$12,000</span></div>
+          <div class="stat"><span class="k">Buyer equity</span><span class="v" id="out-equity">$90,000</span></div>
+        </div>
+        <p class="verdict" id="out-verdict" role="status">Deal works under the 70% rule with a $12,000 spread.</p>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What the paid Ops Pack adds</h2>
+      <p class="section-lede">The CLI is free and covers the arithmetic and triage. The paid pack is built for teams that want the repeatable workspace around the same numbers.</p>
+      <div class="two-col">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Included in the $89 pack</th><th>What it is for</th></tr></thead>
+            <tbody>
+              <tr><td>500-row sample dataset</td><td>Structured rows with <code>id</code>, <code>entity_name</code>, <code>metric_value</code>, <code>currency</code> and <code>captured_at</code> for schema checks.</td></tr>
+              <tr><td>3-node n8n workflow</td><td>Importable JSON for a scheduled pipeline that reads an HTTP source and appends rows to Google Sheets.</td></tr>
+              <tr><td>Notion workspace blueprint</td><td>Database views for tables, pipeline stages and operational alerts.</td></tr>
+              <tr><td>ROI spreadsheet calculator</td><td>Editable capacity and monthly savings model for your ops team.</td></tr>
+              <tr><td>Quickstart setup playbook</td><td>Rollout checklist for credential wiring and schedule activation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pack-box">
+          <h3>Real Estate Wholesaler Deal Pipeline Ops Pack</h3>
+          <p>One-time $89. Instant ZIP download after checkout. Gumroad handles VAT and sales tax. 60-day money-back guarantee.</p>
+          <ul>
+            <li>500-row structured sample dataset</li>
+            <li>Importable 3-node n8n workflow JSON</li>
+            <li>Notion workspace blueprint</li>
+            <li>ROI spreadsheet calculator</li>
+            <li>Quickstart setup playbook</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-pack" target="_blank" rel="noopener">Buy the pack, $89</a>
+            <a class="btn btn-quiet" href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">Use the free CLI first</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Developer files</h2>
+      <p class="section-lede">Every file is public in the GitHub starter repo. Import the Postman collection after you start the local server, or point an agent at the Skill and llms.txt files.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>File</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/deals</code>, <code>/deals/{deal_id}</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/postman_collection.json" target="_blank" rel="noopener">postman_collection.json</a></td><td>Postman Collection v2.1 with every request and response test.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td><td>Agent Skill for coding assistants and skills directories.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/context7.json" target="_blank" rel="noopener">context7.json</a></td><td>Context7 docs configuration for the starter repository.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/apis.json" target="_blank" rel="noopener">apis.json</a></td><td>APIs.io manifest pointing to the OpenAPI spec, Postman collection and Skill.</td></tr>
+            <tr><td><a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/tree/main/examples" target="_blank" rel="noopener">examples/pipeline.csv</a></td><td>12 fictional deals that exercise every flag and formula.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack" style="margin-top:18px">
+        <div class="code-block"><span class="prompt">$</span> python3 deal_pipeline.py serve examples/pipeline.csv --port 8765
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/deals
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How the CLI scores a row</h2>
+      <p class="section-lede">The same formulas are written in the README and the agent Skill, so a spreadsheet, the CLI and the local API agree on one number. Money rounds to 2 decimals and percents to 1 decimal.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Column</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td><code>mao_usd</code></td><td><code>arv_usd * mao_factor - repair_estimate_usd - assignment_fee_usd</code></td></tr>
+            <tr><td><code>spread_usd</code></td><td><code>mao_usd - contract_price_usd</code></td></tr>
+            <tr><td><code>end_buyer_equity_usd</code></td><td><code>arv_usd - repair_estimate_usd - contract_price_usd - assignment_fee_usd</code></td></tr>
+            <tr><td><code>contract_to_arv_pct</code></td><td><code>contract_price_usd / arv_usd * 100</code></td></tr>
+            <tr><td><code>repair_to_arv_pct</code></td><td><code>repair_estimate_usd / arv_usd * 100</code></td></tr>
+            <tr><td><code>deal_works</code></td><td><code>yes</code> when <code>spread_usd &gt;= 0</code> and <code>end_buyer_equity_usd &gt; 0</code>, else <code>no</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details open>
+        <summary>Does the free CLI fetch ARV or comparable sales?</summary>
+        <p>No. The CLI computes from the CSV you supply. You enter contract price, ARV, repair estimate and assignment fee from your own research or CRM export. It does not scrape listing sites or pull owner contacts.</p>
+      </details>
+      <details>
+        <summary>What input columns are required?</summary>
+        <p><code>deal_id</code>, <code>address</code>, <code>contract_price_usd</code>, <code>arv_usd</code> and <code>repair_estimate_usd</code>. Optional columns include <code>assignment_fee_usd</code>, <code>stage</code>, <code>lead_source</code>, <code>seller_name</code>, <code>buyer_name</code>, <code>market</code> and <code>last_contact_date</code>. Extra columns you add are preserved in the enriched CSV.</p>
+      </details>
+      <details>
+        <summary>Is the sample data real?</summary>
+        <p>No. The 12 example deals use fictional addresses, sellers and numbers so you can test the schema and every flag before loading your own pipeline.</p>
+      </details>
+      <details>
+        <summary>What does the $89 pack add?</summary>
+        <p>The paid pack adds a 500-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $89 purchase on <a href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-faq" target="_blank" rel="noopener">Gumroad</a> with a 60-day money-back guarantee.</p>
+      </details>
+      <details>
+        <summary>How is the starter licensed?</summary>
+        <p>The CLI, docs, OpenAPI spec, Postman collection and Skill in <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">the starter repository</a> are MIT licensed. The paid pack is a separate one-time purchase.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p><b style="color:var(--ink)">Real Estate Wholesaler Deal Pipeline Ops Pack</b><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>. Sample rows are fictional, not live market data. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.</p>
+      <p style="margin-top:12px">The 70% rule is a screening heuristic. Confirm ARV, repair costs and local contract rules before making an offer.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-footer" target="_blank" rel="noopener">Buy the pack, $89</a>
+      <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">Free CLI on GitHub</a>
+      <a href="llms.txt">llms.txt for AI crawlers</a>
+      <a href="/">Other tools</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function capture(){
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    try{
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
+  }
+  var attr = capture();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:"pricing_view", product:"real-estate-wholesaler-deal-ops-pack", price:89, currency:"USD"}, attr));
+  document.querySelectorAll("a[data-cta]").forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:"checkout_start", cta:link.getAttribute("data-cta"), product:"real-estate-wholesaler-deal-ops-pack", price:89, currency:"USD"}, attr));
+    });
+  });
+
+  var form = document.getElementById("mao-calc");
+  if(!form) return;
+  var els = {
+    arv: document.getElementById("calc-arv"),
+    repairs: document.getElementById("calc-repairs"),
+    fee: document.getElementById("calc-fee"),
+    price: document.getElementById("calc-price")
+  };
+  var out = {
+    mao: document.getElementById("out-mao"),
+    spread: document.getElementById("out-spread"),
+    equity: document.getElementById("out-equity"),
+    verdict: document.getElementById("out-verdict")
+  };
+  function money(n){
+    var sign = n < 0 ? "-" : "";
+    return sign + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
+  }
+  function render(){
+    var arv = parseFloat(els.arv.value), repairs = parseFloat(els.repairs.value), fee = parseFloat(els.fee.value), price = parseFloat(els.price.value);
+    if(!(arv > 0) || !(repairs >= 0) || !(fee >= 0) || !(price > 0)){
+      out.mao.textContent = "n/a"; out.spread.textContent = "n/a"; out.equity.textContent = "n/a";
+      out.verdict.className = "verdict bad";
+      out.verdict.innerHTML = "Enter an ARV and contract price above 0 with repairs and fee at 0 or more.";
+      return;
+    }
+    var mao = arv * 0.70 - repairs - fee;
+    var spread = mao - price;
+    var equity = arv - repairs - price - fee;
+    out.mao.textContent = money(mao);
+    out.spread.textContent = money(spread);
+    out.equity.textContent = money(equity);
+    var works = spread >= 0 && equity > 0;
+    out.verdict.className = works ? "verdict" : "verdict bad";
+    if(works){
+      out.verdict.innerHTML = "Deal works under the 70% rule with a <strong>" + money(spread) + "</strong> spread.";
+    } else if(spread < 0){
+      out.verdict.innerHTML = "Above the 70% ceiling by <strong>" + money(-spread) + "</strong>. Renegotiate or pass.";
+    } else {
+      out.verdict.innerHTML = "No end-buyer equity at this contract and fee.";
+    }
+  }
+  [els.arv, els.repairs, els.fee, els.price].forEach(function(el){ el.addEventListener("input", render); });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Real Estate Wholesaler Deal Pipeline Ops Pack
+
+> Free MIT Python CLI and local JSON API for real estate wholesalers, plus a $89 one-time Ops Pack with a 500-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup playbook.
+
+## Facts
+
+- Free starter repository: https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter
+- Free CLI license: MIT, Python 3.9+, standard library only
+- Paid pack: $89 one time, instant ZIP download, 60-day money-back guarantee
+- Store page: https://benthepythondev.gumroad.com/l/jlyufu
+- Landing page: https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Command: `python3 deal_pipeline.py your-pipeline.csv --csv reports/audit.csv --md reports/summary.md`
+- Local API: `python3 deal_pipeline.py serve examples/pipeline.csv --port 8765`
+- Routes: `GET /deals`, `GET /deals/{deal_id}`, `GET /summary`, `GET /schema`, `GET /health`
+- Required columns: `deal_id`, `address`, `contract_price_usd`, `arv_usd`, `repair_estimate_usd`
+- Optional columns: `assignment_fee_usd`, `stage`, `lead_source`, `seller_name`, `buyer_name`, `market`, `last_contact_date`
+- Formulas: `mao_usd = arv_usd * 0.70 - repair_estimate_usd - assignment_fee_usd`; `spread_usd = mao_usd - contract_price_usd`; `end_buyer_equity_usd = arv_usd - repair_estimate_usd - contract_price_usd - assignment_fee_usd`
+- Flags: `missing_assignment_fee`, `negative_spread`, `thin_spread`, `negative_buyer_equity`, `repair_over_40pct`, `unknown_stage`, `follow_up_due`
+- Example data: 12 fictional deals. The sample is not live market data.
+
+## Paid pack files
+
+- `real-estate-wholesaler-deal-ops-pack_workflow.json`: 3-node importable n8n workflow
+- `real-estate-wholesaler-deal-ops-pack_sample_500.csv`: 500 rows across `id`, `entity_name`, `metric_value`, `currency`, `captured_at`
+- `NOTION_TEMPLATE.md`: Notion workspace blueprint
+- `real-estate-wholesaler-deal-ops-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup playbook
+
+## Limits
+
+- The CLI computes from the CSV you supply. It does not fetch ARV, comparable sales, repair quotes or owner contacts.
+- The 70% rule is a screening heuristic, not a valuation. Confirm numbers before making an offer.
+- No legal, tax or lending advice.
