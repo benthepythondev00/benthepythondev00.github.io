@@ -187,4 +187,7 @@ It is a one-time $59 purchase on Gumroad with instant ZIP delivery and no recurr
 - All 13 B2B ops packs (HTML): https://listingrail.com/packs/
 - Markdown index: https://listingrail.com/packs/index.md
 - Agent index (llms.txt): https://listingrail.com/packs/llms.txt
+- Conversational NLWeb API (POST /ask): https://factory-bundles-nlweb.netlify.app/ask
+- Schema.org MCP server (POST /mcp): https://factory-bundles-nlweb.netlify.app/mcp
+- Agent API guide: https://factory-bundles-nlweb.netlify.app/llms.txt
 - Official Gumroad storefront: https://benthepythondev.gumroad.com/

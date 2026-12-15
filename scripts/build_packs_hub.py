@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "packs"
 SITE_ORIGIN = "https://listingrail.com"
+NLWEB_ORIGIN = "https://factory-bundles-nlweb.netlify.app"
 TODAY = "2026-12-15"
 GTM_ID = "GTM-PQG7BMFT"
 ATTRIBUTION_QUERY = "utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles"
@@ -2480,6 +2481,7 @@ def render_index_page() -> str:
           <dt>Core stack</dt><dd>n8n JSON + Notion + CSV</dd>
           <dt>Checkout</dt><dd>Gumroad Merchant of Record</dd>
           <dt>Machine index</dt><dd><a href="{SITE_ORIGIN}/packs/llms.txt">/packs/llms.txt</a></dd>
+          <dt>Agent API</dt><dd><a href="{NLWEB_ORIGIN}/">NLWeb /ask + MCP /mcp</a></dd>
         </dl>
         <p class="spec-note">Prices and archive sizes verified against live Gumroad listings on {TODAY}.</p>
       </aside>
@@ -2677,6 +2679,9 @@ def render_pack_markdown(p: PackSpec) -> str:
         f"- All {len(PACKS)} B2B ops packs (HTML): {SITE_ORIGIN}/packs/",
         f"- Markdown index: {SITE_ORIGIN}/packs/index.md",
         f"- Agent index (llms.txt): {SITE_ORIGIN}/packs/llms.txt",
+        f"- Conversational NLWeb API (POST /ask): {NLWEB_ORIGIN}/ask",
+        f"- Schema.org MCP server (POST /mcp): {NLWEB_ORIGIN}/mcp",
+        f"- Agent API guide: {NLWEB_ORIGIN}/llms.txt",
         "- Official Gumroad storefront: https://benthepythondev.gumroad.com/",
         "",
     ]
@@ -2693,6 +2698,7 @@ def render_index_markdown() -> str:
         "",
         f"- **HTML hub:** {SITE_ORIGIN}/packs/",
         f"- **Agent index (llms.txt):** {SITE_ORIGIN}/packs/llms.txt",
+        f"- **Agent API (NLWeb /ask + Schema.org MCP /mcp):** {NLWEB_ORIGIN}/",
         f"- **Sitemap:** {SITE_ORIGIN}/sitemap-packs.xml",
         "- **Official Gumroad storefront:** https://benthepythondev.gumroad.com/",
         f"- **Verified:** {TODAY}",
@@ -2754,6 +2760,8 @@ def write_llms_txt() -> None:
         f"Hub: {SITE_ORIGIN}/packs/",
         f"Markdown index: {SITE_ORIGIN}/packs/index.md",
         f"Sitemap: {SITE_ORIGIN}/sitemap-packs.xml",
+        f"Agent API (NLWeb POST /ask + Schema.org MCP POST /mcp): {NLWEB_ORIGIN}/",
+        f"Agent API guide: {NLWEB_ORIGIN}/llms.txt",
         f"Verified: {TODAY}",
         "",
         "## Packs",
