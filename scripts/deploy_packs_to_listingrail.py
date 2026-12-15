@@ -33,12 +33,13 @@ PACK_SLUGS = [
     "fmcsa-freight-broker-intake-pack",
     "remote-jobs-ops-pack",
     "best-best-buy-price-change-monitor-ops-n8n-workflow-template",
+    "best-arbeitsagentur-jobs-ops-n8n-workflow-template",
 ]
 
 LLMS_SECTION_START = "## B2B ops workflow packs"
 LLMS_BLOCK = """## B2B ops workflow packs
 
-Owned-domain buyer guides and free sample previews for 12 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
+Owned-domain buyer guides and free sample previews for 12 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record, plus an Apify actor guide for Arbeitsagentur jobs in n8n. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
 
 - [Agency Automated Client KPI & Alerting Pack](https://listingrail.com/packs/agency-client-kpi-alerting/): $49 one-time, 300-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/vqblwh)
 - [B2B Data Ops & Enrichment Automation Pack](https://listingrail.com/packs/b2b-data-ops-enrichment/): $129 one-time, 1,000-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/rdpjif)
@@ -52,6 +53,7 @@ Owned-domain buyer guides and free sample previews for 12 one-time B2B workflow 
 - [FMCSA Freight Broker Intake & Carrier Ops Pack](https://listingrail.com/packs/fmcsa-freight-broker-intake-pack/): $99 one-time, 600-row 17-col carrier vetting CSV, 7-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/wycmc)
 - [Remote Jobs Ops Pack](https://listingrail.com/packs/remote-jobs-ops-pack/): $99 one-time, 500-row 13-col Jobicy remote jobs CSV, 4-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/wbpri)
 - [Best Buy & Price Change Monitor Ops Pack](https://listingrail.com/packs/best-best-buy-price-change-monitor-ops-n8n-workflow-template/): $79 one-time, 500-row sample CSV, 3-node n8n workflow template, Notion blueprint, live Apify Best Buy actor link (Gumroad: https://benthepythondev.gumroad.com/l/opwcmp)
+- [Best Arbeitsagentur Jobs Ops n8n Workflow Template](https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/): Apify actor buyer guide and n8n sample preview for benthepythondev/arbeitsagentur-jobs-scraper (188 total users, 52 monthly active users, from $0.90/1,000 results, built-in onlyChanges + monitorId deduplication; live store: https://apify.com/benthepythondev/arbeitsagentur-jobs-scraper)
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
