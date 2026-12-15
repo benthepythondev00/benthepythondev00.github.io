@@ -1,0 +1,273 @@
+{
+  "name": "FMCSA Freight Broker Intake & Carrier Ops Pack Daily Sync",
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Daily Intake Sync",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-2",
+      "name": "Vetting Rules",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "as_of_date",
+              "name": "as_of_date",
+              "value": "2026-12-15",
+              "type": "string"
+            },
+            {
+              "id": "min_insurance_limit_usd",
+              "name": "min_insurance_limit_usd",
+              "value": 750000,
+              "type": "number"
+            },
+            {
+              "id": "target_insurance_limit_usd",
+              "name": "target_insurance_limit_usd",
+              "value": 1000000,
+              "type": "number"
+            },
+            {
+              "id": "max_new_authority_days",
+              "name": "max_new_authority_days",
+              "value": 90,
+              "type": "number"
+            },
+            {
+              "id": "min_fleet_size",
+              "name": "min_fleet_size",
+              "value": 3,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Read Carrier Intake",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Carrier Intake",
+          "mode": "name"
+        },
+        "options": {
+          "headerRow": 1
+        }
+      }
+    },
+    {
+      "id": "node-4",
+      "name": "Score & Decide",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const rules = $('Vetting Rules').first().json;\nconst today = new Date(rules.as_of_date || '2026-12-15');\n\nfunction daysBetween(a, b) {\n  return Math.floor((b.getTime() - a.getTime()) / 86400000);\n}\n\nreturn $input.all().map((item) => {\n  const r = item.json;\n  const hard = [];\n  const soft = [];\n  let score = 0;\n  const status = String(r.authority_status || '').trim().toUpperCase();\n  if (status !== 'ACTIVE') {\n    hard.push(`authority ${status.toLowerCase() || 'missing'}`);\n    score += 40;\n  }\n  if (String(r.insurance_on_file || '').trim().toLowerCase() !== 'yes') {\n    hard.push('missing insurance certificate');\n    score += 25;\n  }\n  const expiry = new Date(r.insurance_expiry);\n  if (!isNaN(expiry.getTime()) && expiry < today) {\n    hard.push('insurance expired');\n    score += 30;\n  }\n  const limit = Number(r.insurance_limit_usd || 0);\n  if (limit < Number(rules.min_insurance_limit_usd || 750000)) {\n    hard.push('insurance limit below $750k');\n    score += 15;\n  } else if (limit < Number(rules.target_insurance_limit_usd || 1000000)) {\n    soft.push('insurance limit below $1M underwriting target');\n    score += 10;\n  }\n  const granted = new Date(r.authority_granted_date);\n  const authorityDays = isNaN(granted.getTime()) ? 9999 : daysBetween(granted, today);\n  if (authorityDays < Number(rules.max_new_authority_days || 90)) {\n    soft.push(`new authority under ${rules.max_new_authority_days || 90} days`);\n    score += 20;\n  }\n  const fleet = Number(r.fleet_size || 0);\n  if (fleet < Number(rules.min_fleet_size || 3)) {\n    soft.push(`small fleet under ${rules.min_fleet_size || 3} power units`);\n    score += 10;\n  }\n  score = Math.min(100, score);\n  const decision = hard.length ? 'HOLD' : (soft.length ? 'REVIEW' : 'PASS');\n  return {\n    json: {\n      ...r,\n      authority_days: authorityDays,\n      risk_score: score,\n      vetting_decision: decision,\n      hold_reason: hard.concat(soft).join('; '),\n    },\n  };\n});"
+      }
+    },
+    {
+      "id": "node-5",
+      "name": "Is Hold?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.vetting_decision }}",
+              "rightValue": "HOLD",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-6",
+      "name": "Append Hold Queue",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Hold Queue",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-7",
+      "name": "Append Vetting Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        400
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Vetting Log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Daily Intake Sync": {
+      "main": [
+        [
+          {
+            "node": "Vetting Rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vetting Rules": {
+      "main": [
+        [
+          {
+            "node": "Read Carrier Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Carrier Intake": {
+      "main": [
+        [
+          {
+            "node": "Score & Decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score & Decide": {
+      "main": [
+        [
+          {
+            "node": "Is Hold?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Hold?": {
+      "main": [
+        [
+          {
+            "node": "Append Hold Queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append Vetting Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

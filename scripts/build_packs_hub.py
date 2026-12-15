@@ -7,7 +7,7 @@ Generates:
   packs/packs.js
   packs/llms.txt
   packs/sitemap-packs.xml
-  packs/<slug>/index.html  (for all 8 live factory_bundles Gumroad packs)
+  packs/<slug>/index.html  (for all 9 live factory_bundles Gumroad packs)
 
 All pricing, file sizes, row counts, and Gumroad URLs are verified against live
 Gumroad product pages (2026-12-11). Zero invented claims, zero bare Product schema.
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "packs"
 SITE_ORIGIN = "https://listingrail.com"
-TODAY = "2026-12-11"
+TODAY = "2026-12-15"
 GTM_ID = "GTM-PQG7BMFT"
 
 
@@ -745,6 +745,121 @@ PACKS: list[PackSpec] = [
         ],
         keywords=["federal grant pipeline notion template", "sled grant tracking n8n workflow", "instrumentl alternative one time"],
     ),
+    PackSpec(
+        slug="fmcsa-freight-broker-intake-pack",
+        name="FMCSA Freight Broker Intake & Carrier Ops Pack",
+        short_name="FMCSA Carrier Ops",
+        category="Freight & Logistics",
+        team="US freight brokers & carrier onboarding teams",
+        price_usd=99,
+        gumroad_url="https://benthepythondev.gumroad.com/l/wycmc",
+        zip_size="25.1 KB",
+        csv_rows=600,
+        csv_filename="fmcsa-freight-broker-intake-pack_sample_600.csv",
+        workflow_filename="fmcsa-freight-broker-intake-pack_workflow.json",
+        workflow_nodes=7,
+        headline="Score carrier intake rows into PASS, REVIEW or HOLD without a $500/month onboarding portal",
+        summary=(
+            "A one-time $99 operating kit for US freight brokers: a 7-node n8n workflow that scores carrier intake "
+            "rows against editable authority and insurance rules, a 600-row 17-column carrier vetting CSV, a "
+            "Notion pipeline blueprint, an ROI calculator and a setup playbook."
+        ),
+        buyer_problem=(
+            "Freight brokers and 3PL carrier onboarding teams check authority status, insurance limits, certificate "
+            "expiry and fleet size by hand for every inbound carrier, or pay a hosted portal starting at $500 per "
+            "month for a team that still needs its own written vetting rules applied consistently."
+        ),
+        workflow_summary=(
+            "Daily n8n workflow that reads your Carrier Intake Google Sheet, applies editable hard and soft vetting "
+            "rules in a Code node, routes failed rows to a Hold Queue sheet and logs every scored row to a Vetting Log."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "FMCSA Freight Broker Intake & Carrier Ops Pack Daily Sync",
+                "nodes": [
+                    {"name": "Daily Intake Sync", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Vetting Rules", "type": "n8n-nodes-base.set"},
+                    {"name": "Read Carrier Intake", "type": "n8n-nodes-base.googleSheets"},
+                    {"name": "Score & Decide", "type": "n8n-nodes-base.code"},
+                    {"name": "Is Hold?", "type": "n8n-nodes-base.if"},
+                    {"name": "Append Hold Queue", "type": "n8n-nodes-base.googleSheets"},
+                    {"name": "Append Vetting Log", "type": "n8n-nodes-base.googleSheets"},
+                ],
+                "connections": {
+                    "Daily Intake Sync": {"main": [[{"node": "Vetting Rules"}]]},
+                    "Vetting Rules": {"main": [[{"node": "Read Carrier Intake"}]]},
+                    "Read Carrier Intake": {"main": [[{"node": "Score & Decide"}]]},
+                    "Score & Decide": {"main": [[{"node": "Is Hold?"}]]},
+                    "Is Hold?": {
+                        "main": [
+                            [{"node": "Append Hold Queue"}],
+                            [{"node": "Append Vetting Log"}],
+                        ]
+                    },
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=[
+            "intake_id", "carrier_legal_name", "mc_number", "dot_number", "state", "fleet_size",
+            "authority_status", "authority_granted_date", "insurance_on_file", "insurance_limit_usd",
+            "insurance_expiry", "commodity", "intake_source", "last_verified_at",
+            "vetting_decision", "risk_score", "hold_reason",
+        ],
+        csv_sample_rows=[
+            ["CI-0004", "Redwood Express Transport LLC", "MC-123757", "2314187", "OK", "26", "ACTIVE", "2025-08-15", "yes", "1000000", "2027-06-04", "General Freight", "Referral", "2026-12-06", "PASS", "0", ""],
+            ["CI-0005", "Twin Logistics Haul LLC", "MC-131676", "2418916", "TX", "3", "ACTIVE", "2026-10-19", "yes", "1000000", "2027-07-11", "Flatbed", "Load Board", "2026-12-03", "REVIEW", "20", "new authority under 90 days"],
+            ["CI-0014", "Timberline Transport Logistics LLC", "MC-202947", "3361477", "OH", "36", "ACTIVE", "2024-10-29", "yes", "1000000", "2026-12-01", "Flatbed", "Referral", "2026-12-06", "HOLD", "30", "insurance expired"],
+            ["CI-0018", "Riverbend Trucking Transport LLC", "MC-234623", "3780393", "OH", "64", "ACTIVE", "2024-07-05", "no", "1000000", "2028-11-03", "LTL", "Carrier Packet", "2026-11-24", "HOLD", "25", "missing insurance certificate"],
+        ],
+        notion_views=[
+            "Needs Review Board (Vetting Decision = REVIEW, sorted by Risk Score)",
+            "Hold Queue (Vetting Decision = HOLD, sorted by Insurance Expiry)",
+            "Insurance Expiring Soon (Days To Insurance Expiry <= 30)",
+            "Active Passed Carriers (PASS + ACTIVE authority)",
+            "Intake Source Breakdown (board grouped by Intake Source)",
+            "High-Risk New Authorities (Authority Age < 90 days and Risk Score >= 40)",
+        ],
+        notion_fields=["Carrier Legal Name", "MC Number", "DOT Number", "Authority Status", "Insurance Limit USD", "Insurance Expiry", "Vetting Decision", "Risk Score"],
+        roi_default_hours=25.0,
+        roi_default_rate=32,
+        roi_saas_monthly=500,
+        deliverables=[
+            "Importable 7-node n8n Workflow JSON — daily schedule, editable Vetting Rules, Google Sheets read, scoring Code node, Hold branch and two Google Sheets append targets",
+            "600-Row Carrier Intake Sample CSV, 17 columns — synthetic records covering PASS, REVIEW and HOLD decisions for schema and workflow testing",
+            "Notion Workspace Blueprint — three linked databases, property types, formula text and six saved views",
+            "ROI Calculator CSV — live spreadsheet formulas for review minutes, hourly rate and avoided SaaS cost",
+            "Quickstart Playbook (Markdown) — 15-minute setup, scoring rules, column dictionary, live-lookup wiring and limits",
+        ],
+        tradeoffs=[
+            "Not a hosted onboarding portal or live FMCSA database — the workflow scores rows in your own Google Sheet, and you connect any lookup API key or Apify actor.",
+            "Does not bundle an FMCSA QCMobile API key; the sample CSV is synthetic data with fictional company names and numbers, not live carrier leads.",
+            "Rule thresholds are editable operating defaults, not legal advice; verify authority and insurance on official FMCSA SAFER / QCMobile sources before tendering a load.",
+            "Requires n8n (Cloud or self-hosted) and a Google Sheets credential; the Notion blueprint is optional.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$99 one-time", "Self-hosted n8n + Google Sheets + Notion + CSV", "Brokers wanting a self-owned carrier intake and vetting queue", "You supply n8n, Google Sheets and any lookup API key"),
+            CompetitorRow("Descartes MyCarrierPortal", "From $500/mo", "Hosted carrier onboarding + FMCSA/DOT monitoring", "Brokers needing turnkey identity, insurance validation and TMS integration", "Recurring cost; hosted portal rather than self-owned workflow"),
+            CompetitorRow("Truckstop Carrier Hub", "Quote-based", "Carrier data + monitoring inside Truckstop", "Brokers already running loads through Truckstop", "Public page lists no standalone price; tied to a Truckstop account"),
+            CompetitorRow("Manual Sheets + FMCSA SAFER", "$0 software", "Manual authority and insurance lookups", "Occasional intakes or very small brokerages", "Roughly 12 minutes of re-keying and checking per carrier"),
+        ],
+        faqs=[
+            ("What exact files are inside the FMCSA Freight Broker Intake & Carrier Ops Pack ZIP?", "The 25.1 KB instant download ZIP contains a 7-node n8n workflow JSON, a 600-row 17-column carrier intake sample CSV, a three-database Notion blueprint in Markdown, an ROI calculator CSV with live formulas, and a quickstart setup playbook."),
+            ("Does this pack pull live FMCSA carrier records automatically?", "No. The workflow scores rows in your Carrier Intake Google Sheet against editable rules. Connect your own FMCSA QCMobile API key through an HTTP Request node or map output from your own lookup tool or Apify actor. The 600-row CSV is synthetic sample data with fictional company names and numbers, not real FMCSA carrier records."),
+            ("How are PASS, REVIEW and HOLD decisions calculated?", "HOLD fires on any hard rule: authority status not ACTIVE, insurance not on file, insurance expired before the as-of date, or insurance limit below $750,000. REVIEW fires on soft rules: limit below $1,000,000, authority granted under 90 days ago, or fleet size under 3 power units. PASS fires when no rule matched. Every threshold is editable in the Vetting Rules node and the risk score ranges from 0 to 100."),
+            ("Do I need n8n Cloud or a Notion account?", "No Notion account is required to run the workflow; the blueprint is optional. You need n8n (Cloud or self-hosted) and a Google Sheets credential. The workflow ships inactive so the first test run does not write to your sheet until you connect it."),
+            ("Is this pack legal or compliance advice?", "No. It is a workflow template with editable rule-of-thumb thresholds. Verify authority, insurance and safety records on the official FMCSA SAFER or QCMobile sources and follow your brokerage's written vetting policy before tendering a load."),
+            ("What is the license and refund policy?", "One team, unlimited internal carriers; resale or redistribution of the files is not allowed. The pack carries a 60-day money-back guarantee: email benthepythondev0@gmail.com within 60 days of purchase with your Gumroad receipt and the full amount is refunded."),
+        ],
+        keywords=[
+            "fmcsa freight broker intake pack",
+            "freight broker carrier onboarding n8n workflow",
+            "fmcsa carrier vetting checklist template",
+            "carrier intake automation spreadsheet",
+            "freight broker compliance workflow",
+            "mc number lookup automation n8n",
+        ],
+    ),
 ]
 
 
@@ -774,7 +889,7 @@ def gtm_body() -> str:
 
 
 def nav_html(active: str = "packs") -> str:
-    return """<header class="site-header">
+    return f"""<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="https://listingrail.com/">
       <span class="brand-mark" aria-hidden="true">LR</span>
@@ -787,7 +902,7 @@ def nav_html(active: str = "packs") -> str:
       <a href="https://listingrail.com/packs/" aria-current="page">Ops Packs</a>
       <a href="https://listingrail.com/pricing/">Pricing</a>
     </nav>
-    <a class="nav-cta" href="https://listingrail.com/packs/#catalog">Browse 8 packs</a>
+    <a class="nav-cta" href="https://listingrail.com/packs/#catalog">Browse {len(PACKS)} packs</a>
   </div>
 </header>"""
 
@@ -803,7 +918,7 @@ def footer_html() -> str:
       <div>
         <h3>Hub &amp; Machine Index</h3>
         <ul>
-          <li><a href="https://listingrail.com/packs/">All 8 Ops Packs</a></li>
+          <li><a href="https://listingrail.com/packs/">All {len(PACKS)} Ops Packs</a></li>
           <li><a href="https://listingrail.com/packs/llms.txt">Packs llms.txt</a></li>
           <li><a href="https://listingrail.com/llms.txt">Listingrail llms.txt</a></li>
           <li><a href="https://listingrail.com/sitemap.xml">Sitemap Index</a></li>
@@ -1344,6 +1459,7 @@ def render_pack_page(p: PackSpec) -> str:
                     "url": p.gumroad_url,
                 },
                 "featureList": p.deliverables,
+                **({"keywords": ", ".join(p.keywords)} if p.keywords else {}),
             },
             {
                 "@type": "FAQPage",
@@ -1595,7 +1711,7 @@ def render_pack_page(p: PackSpec) -> str:
       <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{related_html}</div>
       <div class="cta-row" style="margin-top:28px">
         <a class="btn-primary" href="{esc(p.gumroad_url)}" data-gumroad-checkout data-pack-slug="{esc(p.slug)}" data-pack-price="{p.price_usd}" rel="noopener">Get {esc(p.short_name)} — ${p.price_usd}</a>
-        <a class="btn-secondary" href="{SITE_ORIGIN}/packs/">Compare all 8 ops packs</a>
+        <a class="btn-secondary" href="{SITE_ORIGIN}/packs/">Compare all {len(PACKS)} ops packs</a>
       </div>
     </div>
   </section>
@@ -1611,13 +1727,13 @@ def render_index_page() -> str:
     canonical = f"{SITE_ORIGIN}/packs/"
     page_title = "B2B n8n & Notion Ops Packs — Buyer Guides, Free Sample Previews & Pricing"
     meta_desc = (
-        "Compare 8 one-time B2B workflow packs ($49-$139): importable n8n JSON workflows, "
+        f"Compare {len(PACKS)} one-time B2B workflow packs ($49-$139): importable n8n JSON workflows, "
         "300-1,000 row sample CSV schemas, Notion blueprints, and ROI calculators with free previews."
     )
 
     index_faqs = [
         (
-            "What do all 8 Listingrail B2B Ops Packs include?",
+            f"What do all {len(PACKS)} Listingrail B2B Ops Packs include?",
             "Every pack ships as an instant ZIP download on Gumroad containing an importable n8n workflow JSON, a 300 to 1,000-row structured sample CSV dataset for schema testing, a Notion workspace blueprint (Markdown), and an ROI spreadsheet calculator CSV.",
         ),
         (
@@ -1679,7 +1795,7 @@ def render_index_page() -> str:
     }
 
     categories = sorted({p.category for p in PACKS})
-    filter_btns = ['<button type="button" class="filter-btn" data-filter-cat="all" aria-pressed="true">All 8 packs</button>']
+    filter_btns = [f'<button type="button" class="filter-btn" data-filter-cat="all" aria-pressed="true">All {len(PACKS)} packs</button>']
     for cat in categories:
         filter_btns.append(
             f'<button type="button" class="filter-btn" data-filter-cat="{esc(cat)}" aria-pressed="false">{esc(cat)}</button>'
@@ -1763,9 +1879,9 @@ def render_index_page() -> str:
     <div class="wrap hero-grid">
       <div>
         <h1>B2B workflow ops packs for n8n and Notion</h1>
-        <p class="lede">Eight self-owned operational kits ($49 to $139 one-time). Every buyer guide below opens the exact sample CSV schema, n8n workflow JSON structure, Notion database views, and honest tradeoffs against $99-$800/month SaaS subscriptions before you click Gumroad checkout.</p>
+        <p class="lede">{len(PACKS)} self-owned operational kits ($49 to $139 one-time). Every buyer guide below opens the exact sample CSV schema, n8n workflow JSON structure, Notion database views, and honest tradeoffs against $99-$800/month SaaS subscriptions before you click Gumroad checkout.</p>
         <div class="cta-row">
-          <a class="btn-primary" href="#catalog">Inspect all 8 packs</a>
+          <a class="btn-primary" href="#catalog">Inspect all {len(PACKS)} packs</a>
           <a class="btn-secondary" href="#matrix">Compare pricing matrix</a>
         </div>
       </div>
@@ -1847,7 +1963,7 @@ def write_llms_txt() -> None:
     lines = [
         "# Listingrail B2B Ops Packs",
         "",
-        "> Owned-domain buyer guides and free sample previews for 8 one-time B2B workflow packs (importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) sold via Gumroad Merchant of Record.",
+        f"> Owned-domain buyer guides and free sample previews for {len(PACKS)} one-time B2B workflow packs (importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) sold via Gumroad Merchant of Record.",
         "",
         f"Hub: {SITE_ORIGIN}/packs/",
         f"Sitemap: {SITE_ORIGIN}/sitemap-packs.xml",
@@ -1862,13 +1978,15 @@ def write_llms_txt() -> None:
             f"For {p.team.lower()}. Includes {p.workflow_nodes}-node n8n JSON, {p.csv_rows}-row sample CSV, "
             f"Notion blueprint, and ROI calculator. Direct Gumroad checkout: {p.gumroad_url}"
         )
+        if p.keywords:
+            lines.append(f"  - Tracked keywords: {', '.join(p.keywords)}")
     lines.extend(
         [
             "",
             "## Tradeoffs",
             "- Self-owned n8n + Notion templates, not hosted SaaS subscriptions.",
             "- Sample CSVs are structured test datasets for schema verification, not live scraped lead dumps.",
-            "- Buyers supply their own n8n instance and third-party API credentials (Shopify, Apify, Grants.gov, CRM).",
+            "- Buyers supply their own n8n instance and third-party API credentials (Shopify, Apify, Grants.gov, FMCSA QCMobile, CRM).",
         ]
     )
     (OUT_DIR / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
