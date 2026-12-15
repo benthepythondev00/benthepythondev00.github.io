@@ -3,6 +3,7 @@ import re
 import subprocess
 import sys
 import unittest
+from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,12 @@ class BooksWebMcpTests(unittest.TestCase):
             )
             self.assertGreater(float(item["priceUsd"]), 0)
             self.assertTrue(item["formats"])
+            self.assertTrue(
+                item["markdownUrl"].startswith("https://benthepythondev00.github.io/books/"),
+                item["markdownUrl"],
+            )
+            twin = BOOKS_DIR / item["markdownUrl"].rsplit("/", 1)[-1]
+            self.assertTrue(twin.is_file(), f"missing Markdown twin {twin}")
 
     def test_webmcp_manifest_tools_and_safety(self) -> None:
         manifest = json.loads((BOOKS_DIR / "webmcp-manifest.json").read_text(encoding="utf-8"))
@@ -101,6 +108,54 @@ class BooksWebMcpTests(unittest.TestCase):
         # benthepythondev00.github.io is retired from search indexing: page stays live, sitemap-books.xml removed
         self.assertIn('content="noindex,follow"', html)
         self.assertFalse((ROOT / "sitemap-books.xml").exists())
+        self.assertIn('rel="alternate" type="text/markdown"', html)
+        self.assertIn("https://benthepythondev00.github.io/books/index.md", html)
+
+    def test_markdown_twins_cover_every_product_with_attribution(self) -> None:
+        catalog = json.loads((BOOKS_DIR / "catalog.json").read_text(encoding="utf-8"))
+        llms = (BOOKS_DIR / "llms.txt").read_text(encoding="utf-8")
+        index_md = (BOOKS_DIR / "index.md").read_text(encoding="utf-8")
+        self.assertIn("https://benthepythondev00.github.io/books/index.md", llms)
+        for item in catalog["products"]:
+            twin_name = item["markdownUrl"].rsplit("/", 1)[-1]
+            twin = (BOOKS_DIR / twin_name).read_text(encoding="utf-8")
+            self.assertIn(item["title"], twin)
+            self.assertIn(f"${item['priceUsd']:.2f}", twin)
+            self.assertIn(
+                item["gumroadUrl"] + "?utm_source=llms_txt",
+                twin,
+                f"{twin_name} lacks attributed checkout link",
+            )
+            self.assertIn("How to set it up and use it", twin)
+            self.assertIn("## FAQ", twin)
+            self.assertIn(f"https://benthepythondev00.github.io/books/{twin_name}", llms)
+            self.assertIn(item["title"], index_md)
+        # The six maze volumes share one series twin, not six near-duplicate files.
+        maze_twins = {
+            item["markdownUrl"].rsplit("/", 1)[-1]
+            for item in catalog["products"]
+            if item["id"].startswith("big-mazes-kids-4-8-vol-")
+        }
+        self.assertEqual(maze_twins, {"big-mazes-kids-4-8.md"})
+        self.assertFalse((BOOKS_DIR / "big-mazes-kids-4-8-vol-2.md").exists())
+
+    def test_markdown_twins_are_not_near_duplicates(self) -> None:
+        twins = [p for p in BOOKS_DIR.glob("*.md") if p.name != "README.md"]
+        self.assertGreaterEqual(len(twins), 11)
+        words = {
+            p.name: set(re.findall(r"[a-z0-9]+", p.read_text(encoding="utf-8").lower()))
+            for p in twins
+        }
+        for (a, wa), (b, wb) in combinations(words.items(), 2):
+            similarity = len(wa & wb) / len(wa | wb)
+            self.assertLess(similarity, 0.8, f"{a} and {b} are too similar ({similarity:.2f})")
+
+    def test_markdown_relative_links_resolve(self) -> None:
+        twins = [p for p in BOOKS_DIR.glob("*.md") if p.name != "README.md"]
+        for path in twins:
+            text = path.read_text(encoding="utf-8")
+            for target in re.findall(r"\((\./[^)]+)\)", text):
+                self.assertTrue((BOOKS_DIR / target[2:]).exists(), f"{path.name} -> {target}")
 
 
 if __name__ == "__main__":

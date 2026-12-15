@@ -1,15 +1,23 @@
-# Printable Books & Digital Suites — WebMCP Client-Side Agent Tools
+# Printable Books & Digital Suites: WebMCP and Markdown Agent Assets
 
 Live catalog & interactive tool page: **https://benthepythondev00.github.io/books/**  
 Official Gumroad storefront: **https://benthepythondev.gumroad.com/**
 
 ## What This Asset Provides
 
-This directory ships a production-ready **WebMCP** (W3C Web Machine Learning Community Group Draft, checked 2026-12-11) client-side tool rollout for all **15 live products** in Ben's books, printables, spreadsheet suites, and organizers catalog:
+This directory ships a production-ready **WebMCP** (W3C Web Machine Learning Community Group Draft, checked 2026-12-15) and machine-readable discovery rollout for all **15 live products** in Ben's books, printables, spreadsheet suites, organizers, and developer kit catalog:
 
-1. **Interactive Web Page (`index.html`)** — Searchable 15-title catalog, a free deterministic 1-page printable 8.5×11 SVG maze generator with verified BFS answer key, and a live WebMCP Tool Inspector.
-2. **Client-Side Tool Registration (`webmcp.js`)** — Registers 5 structured JSON-Schema tools via `document.modelContext.registerTool` (with `navigator.modelContext` legacy fallback) plus declarative `<form toolname="...">` progressive enhancement.
-3. **Machine-Readable Discovery** — `catalog.json`, `webmcp-manifest.json`, `llms.txt`, and `sitemap-books.xml`.
+1. **Interactive Web Page (`index.html`)**: Searchable 15-title catalog, a free deterministic 1-page printable 8.5x11 SVG maze generator with verified BFS answer key, and a live WebMCP Tool Inspector.
+2. **Client-Side Tool Registration (`webmcp.js`)**: Registers 5 structured JSON-Schema tools via `document.modelContext.registerTool` (with `navigator.modelContext` legacy fallback) plus declarative `<form toolname="...">` progressive enhancement.
+3. **Machine-Readable Discovery**: `catalog.json`, `webmcp-manifest.json`, `llms.txt`, `index.md`, and one Markdown twin per product (the six maze volumes share a series twin).
+
+## Markdown Twins
+
+- `books/index.md` mirrors the catalog page with all 15 products, prices, formats, buying steps, and links to every twin.
+- Product twins live at `books/<id>.md` and cover what is inside, who it is for, setup steps, FAQ, and a Gumroad checkout link with `utm_source=llms_txt` attribution.
+- The Big Mazes volumes 2 to 7 share `books/big-mazes-kids-4-8.md`, which lists all six volume checkout links and avoids six near-identical pages.
+- `books/catalog.json` gives every product a `markdownUrl` field pointing at its twin.
+- `books/llms.txt` indexes every twin and every live product.
 
 ## Registered WebMCP Tools
 
@@ -41,6 +49,7 @@ This directory ships a production-ready **WebMCP** (W3C Web Machine Learning Com
 
 ```bash
 python3 scripts/build_books_webmcp.py --check
+python3 scripts/build_books_webmcp.py --dry-run
 python3 -m unittest tests/test_books_webmcp.py
 npx playwright test e2e/books-webmcp.spec.ts --workers=1
 ```
