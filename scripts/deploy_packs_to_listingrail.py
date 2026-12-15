@@ -30,12 +30,13 @@ PACK_SLUGS = [
     "ecommerce-competitor-pricing-sku-audit",
     "federal-sled-grant-pipeline",
     "fmcsa-freight-broker-intake-pack",
+    "remote-jobs-ops-pack",
 ]
 
 LLMS_SECTION_START = "## B2B ops workflow packs"
 LLMS_BLOCK = """## B2B ops workflow packs
 
-Owned-domain buyer guides and free sample previews for 9 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
+Owned-domain buyer guides and free sample previews for 10 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
 
 - [Agency Automated Client KPI & Alerting Pack](https://listingrail.com/packs/agency-client-kpi-alerting/): $49 one-time, 300-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/vqblwh)
 - [B2B Data Ops & Enrichment Automation Pack](https://listingrail.com/packs/b2b-data-ops-enrichment/): $129 one-time, 1,000-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/rdpjif)
@@ -46,6 +47,7 @@ Owned-domain buyer guides and free sample previews for 9 one-time B2B workflow k
 - [E-Commerce Competitor Pricing & SKU Audit Pack](https://listingrail.com/packs/ecommerce-competitor-pricing-sku-audit/): $59 one-time, 750-row 16-col CSV, 5-node Shopify n8n workflow, Notion tracker (Gumroad: https://benthepythondev.gumroad.com/l/oncwp)
 - [Federal & SLED Grant Pipeline Ops Pack](https://listingrail.com/packs/federal-sled-grant-pipeline/): $89 one-time, 500-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/cjbfx)
 - [FMCSA Freight Broker Intake & Carrier Ops Pack](https://listingrail.com/packs/fmcsa-freight-broker-intake-pack/): $99 one-time, 600-row 17-col carrier vetting CSV, 7-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/wycmc)
+- [Remote Jobs Ops Pack](https://listingrail.com/packs/remote-jobs-ops-pack/): $99 one-time, 500-row 13-col Jobicy remote jobs CSV, 4-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/wbpri)
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
