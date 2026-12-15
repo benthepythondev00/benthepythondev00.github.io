@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Agency Client KPI Alerting CLI (Python) | kpi-ops Starter</title>
+<meta name="description" content="Free MIT-licensed Python CLI that evaluates agency client KPI CSV or JSON rows, computes CPL from spend and leads, flags target breaches and writes Slack, email and JSON alert digests. Standard library only.">
+<link rel="canonical" href="https://benthepythondev00.github.io/oss/agency-client-reporting-pack/">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Agency Client KPI Alerting CLI (Python)">
+<meta property="og:description" content="Evaluate agency client KPI rows, compare CPL with target, and write Slack, email and JSON alert digests with one Python command.">
+<meta property="og:url" content="https://benthepythondev00.github.io/oss/agency-client-reporting-pack/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Agency Client KPI Alerting CLI (Python)">
+<meta name="twitter:description" content="Python CLI for agency ops: compute CPL, flag target breaches, and export Slack, email and JSON alert digests.">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Free Agency Client KPI Alerting CLI",
+      "url": "https://benthepythondev00.github.io/oss/agency-client-reporting-pack/",
+      "description": "Free MIT-licensed Python CLI that evaluates agency client KPI rows and writes alert digests.",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "kpi-ops",
+      "alternateName": "Agency Automated Client KPI & Alerting Pack free starter CLI",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "softwareVersion": "1.0.0",
+      "description": "Python 3.11+ command line tool that reads agency client KPI rows from CSV or JSON, computes cost per lead from spend and leads, compares each row with its target CPL, flags data problems, and writes normalized CSV, alerts JSON, a Slack Block Kit payload and an email digest.",
+      "url": "https://benthepythondev00.github.io/oss/agency-client-reporting-pack/",
+      "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack",
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "Read agency client KPI rows from CSV or JSON with header aliases",
+        "Compute CPL from spend and leads and flag values that disagree",
+        "Classify rows as OK, WARN, BREACH, NO_DATA or UNKNOWN against target CPL",
+        "Write normalized.csv, alerts.csv, alerts.json, report.json, slack_payload.json and email_digest.txt",
+        "Run a strict mode for CI or scheduled checks",
+        "Model payback from hours saved, hourly rate and replaced SaaS cost"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to evaluate agency client KPI rows and generate alert digests",
+      "totalTime": "PT2M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Clone the repository",
+          "text": "Clone the public GitHub repository and change into the oss/agency-client-reporting-pack directory. Python 3.11 or newer is required and there are no third-party dependencies."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Run evaluate on your KPI export",
+          "text": "Run python3 kpi_ops.py evaluate your_kpis.csv --out out. The command reads CSV or JSON and prints a one-line JSON summary."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Review alerts and route the digest",
+          "text": "Open out/report.json for data warnings and out/alerts.json for breach and warn rows, then route out/slack_payload.json to Slack or out/email_digest.txt to email from your own n8n workflow."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does kpi-ops do?",
+          "acceptedAnswer": {"@type": "Answer", "text": "kpi-ops reads agency client KPI rows from CSV or JSON, computes cost per lead from spend and leads, compares each row with its target CPL, classifies rows as OK, WARN, BREACH, NO_DATA or UNKNOWN, and writes normalized CSV, alerts JSON, a Slack Block Kit payload and an email digest."}
+        },
+        {
+          "@type": "Question",
+          "name": "What input columns does kpi-ops accept?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The canonical fields are client_id, account_name, channel, spend_usd, leads, cpl_usd, target_cpl_usd and alert_state. Header aliases such as spend, ad_spend, cpl, target_cpl and conversions are accepted, and JSON input can be an array or an object with a rows array."}
+        },
+        {
+          "@type": "Question",
+          "name": "How are alert states calculated?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The CLI divides derived CPL by target_cpl_usd. A ratio at or below 1.0 is OK, above 1.0 and below 1.2 is WARN, and at or above 1.2 is BREACH. Both thresholds can be overridden with --warn-ratio and --breach-ratio. Zero leads become NO_DATA and a missing or invalid target becomes UNKNOWN."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does kpi-ops need n8n, API keys or an account?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The CLI uses only the Python standard library and makes no network calls. It writes local files that you can route to Slack, email or your own n8n workflow. The paid $49 pack adds the importable 4-node n8n workflow, a 300-row sample CSV, a Notion blueprint, an ROI calculator and a setup playbook."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does the paid Agency Automated Client KPI & Alerting Pack add?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The $49 one-time Gumroad pack adds an importable n8n workflow JSON, a 300-row structured sample CSV, a Notion dashboard blueprint, an ROI calculator CSV and a quickstart setup playbook. The free MIT-licensed kpi-ops CLI stays free whether or not you buy the pack."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--paper:#f3f5f7;--panel:#fff;--ink:#14181d;--muted:#4a5561;--line:#c9d1d9;--accent:#0d4ea6;--accent-dark:#083571;--soft:#e8edf3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+  a{color:var(--accent-dark)}
+  .wrap{width:min(100% - 36px,980px);margin:0 auto}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border:2px solid var(--accent);z-index:10}
+  header{border-bottom:1px solid var(--line);background:var(--panel)}
+  .bar{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
+  .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent);color:#fff;font:700 13px/1 var(--mono)}
+  .bar nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+  main{padding:44px 0 56px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.9fr);gap:28px;align-items:start}
+  h1{margin:0 0 12px;font-size:clamp(29px,4vw,44px);line-height:1.08;letter-spacing:-.02em}
+  .lede{margin:0 0 22px;color:var(--muted);font-size:18px;max-width:64ch}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 16px;border-radius:7px;font-weight:650;text-decoration:none;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-secondary{background:var(--panel);border-color:var(--line);color:var(--ink)}
+  .btn-secondary:hover{border-color:var(--accent)}
+  .spec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .spec h2{margin:0 0 12px;font-size:17px}
+  .spec dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0 0 16px;font-size:14px}
+  .spec dt{color:var(--muted)}
+  .spec dd{margin:0;font-weight:600}
+  .spec .btn{width:100%;text-align:center}
+  section{margin-top:44px}
+  h2{margin:0 0 10px;font-size:clamp(22px,2.8vw,30px);line-height:1.18;letter-spacing:-.01em}
+  h3{margin:22px 0 8px;font-size:18px}
+  p{margin:0 0 14px}
+  .answer{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;border-radius:0 8px 8px 0;max-width:78ch}
+  ul.checks{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  ul.checks li{padding-left:24px;position:relative}
+  ul.checks li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+  pre{margin:0 0 16px;background:#111820;color:#e9f0f7;border-radius:8px;padding:16px;overflow-x:auto;font:13.5px/1.55 var(--mono);max-width:100%}
+  code{font-family:var(--mono);font-size:.92em}
+  p code,li code,td code{background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+  pre code{background:none;padding:0}
+  .table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 16px;margin-bottom:9px}
+  summary{cursor:pointer;font-weight:650}
+  details p{margin:10px 0 0;color:var(--muted)}
+  .cta-band{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+  .cta-band h2{margin-bottom:8px}
+  .foot{margin-top:30px;color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:14px}
+  footer a{color:var(--muted)}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}.hero .spec{order:2}main{padding-top:28px}.btn{width:100%;text-align:center}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.table-wrap{border:0;background:transparent;overflow:visible}table{min-width:0;width:100%;font-size:14px}thead{display:none}tr{display:block;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-bottom:10px;padding:8px 12px}td,th{display:block;border:0;padding:6px 0}td::before{content:attr(data-label);display:block;font:600 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}th[scope=row]{font-size:17px;padding:4px 0 6px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://benthepythondev00.github.io/"><span class="mark" aria-hidden="true">bp</span><span>benthepythondev / OSS starters</span></a>
+    <nav aria-label="Primary">
+      <a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack">Source</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="SKILL.md">SKILL.md</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Free agency client KPI alerting CLI</h1>
+      <p class="lede"><code>kpi-ops</code> is a free, MIT-licensed Python 3.11+ command line tool that reads agency client KPI rows, computes cost per lead from spend and leads, compares each row with its target CPL, and writes Slack, email and JSON alert digests. It runs on the standard library only, with no account, no API key and no network call.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=page&amp;utm_campaign=factory_bundles">Get the $49 n8n pack on Gumroad</a>
+        <a class="btn btn-secondary" href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack">View source on GitHub</a>
+      </div>
+    </div>
+    <aside class="spec" aria-label="Starter facts">
+      <h2>Starter facts</h2>
+      <dl>
+        <dt>Price</dt><dd>$0, MIT licensed</dd>
+        <dt>Runtime</dt><dd>Python 3.11+</dd>
+        <dt>Dependencies</dt><dd>None</dd>
+        <dt>Outputs</dt><dd>6 files per run</dd>
+        <dt>Sample</dt><dd>12 KPI rows, 8 clients</dd>
+        <dt>Published</dt><dd>2026-12-15</dd>
+      </dl>
+      <a class="btn btn-primary" href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack">Clone and run free</a>
+    </aside>
+  </div>
+
+  <section aria-labelledby="what-h">
+    <h2 id="what-h">What kpi-ops does</h2>
+    <p class="answer">kpi-ops turns a raw client KPI export into a weekly alert digest. For each row it derives CPL as <code>spend_usd / leads</code>, compares that with <code>target_cpl_usd</code>, flags data problems without crashing, and writes a normalized CSV, an alerts JSON payload, a Slack Block Kit payload, a plain-text email digest and a full JSON report.</p>
+    <ul class="checks">
+      <li>Reads CSV or JSON with header aliases such as <code>spend</code>, <code>ad_spend</code>, <code>cpl</code>, <code>target_cpl</code> and <code>conversions</code>.</li>
+      <li>Classifies every row as <code>OK</code>, <code>WARN</code>, <code>BREACH</code>, <code>NO_DATA</code> or <code>UNKNOWN</code> using configurable ratios.</li>
+      <li>Deduplicates rows by client and channel, and reports invalid spend, leads, CPL, target and timestamp-free data issues with row numbers.</li>
+      <li>Produces deterministic files for the same input, so a scheduler or n8n run can diff them safely.</li>
+      <li>Includes a strict mode that exits 1 when alerts, warnings or duplicates exist.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="try-h">
+    <h2 id="try-h">Try it in two minutes</h2>
+    <p>The repository ships a 12-row sample with 8 clients, 3 breaches, 4 warnings and 1 zero-lead row. Clone the repo, change into the starter folder and run the CLI.</p>
+<pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss/agency-client-reporting-pack
+python3 kpi_ops.py evaluate examples/sample_kpis.csv --out out</code></pre>
+    <p>The command prints a one-line summary:</p>
+<pre><code>{"accepted": 12, "breaches": 3, "duplicates": 0, "no_data": 1, "out": "out", "rows_read": 12, "warnings_count": 1, "warns": 4}</code></pre>
+    <p>Audit without writing files, or model the paid pack's payback:</p>
+<pre><code>python3 kpi_ops.py audit examples/sample_kpis.csv
+python3 kpi_ops.py payback</code></pre>
+    <p>The default payback model returns $1,841.67 monthly time value, $1,990.67 monthly benefit, 0.74 days payback and $23,839.00 first-year net after the $49 pack price. Every input can be overridden with CLI flags.</p>
+  </section>
+
+  <section aria-labelledby="states-h">
+    <h2 id="states-h">Alert states and thresholds</h2>
+    <p>CPL ratio is derived CPL divided by target CPL. Defaults are <code>--warn-ratio 1.0</code> and <code>--breach-ratio 1.2</code>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">State</th><th scope="col">Rule</th><th scope="col">What the agency does next</th></tr></thead>
+        <tbody>
+          <tr><td data-label="State"><code>OK</code></td><td data-label="Rule">Ratio at or below 1.0</td><td data-label="What the agency does next">No action. Keep the client in the weekly report.</td></tr>
+          <tr><td data-label="State"><code>WARN</code></td><td data-label="Rule">Ratio above 1.0 and below 1.2</td><td data-label="What the agency does next">Review the channel before the client call and watch the next period.</td></tr>
+          <tr><td data-label="State"><code>BREACH</code></td><td data-label="Rule">Ratio at or above 1.2</td><td data-label="What the agency does next">Alert the account manager now and document the fix.</td></tr>
+          <tr><td data-label="State"><code>NO_DATA</code></td><td data-label="Rule">Leads are 0 or CPL cannot be derived</td><td data-label="What the agency does next">Check tracking or the campaign spend before reporting a number.</td></tr>
+          <tr><td data-label="State"><code>UNKNOWN</code></td><td data-label="Rule">Target CPL is missing or invalid</td><td data-label="What the agency does next">Fix the config row so future runs can classify it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="compare-h">
+    <h2 id="compare-h">Free CLI vs hosted reporting tools</h2>
+    <p>Hosted reporting suites win on native OAuth connectors, white-label client portals and scheduled deck delivery. This free CLI fits teams that already export KPI rows or run their own n8n workflow and want alert logic they own. Competitor prices were read from public pricing pages on 2026-12-15.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Price checked</th><th scope="col">Delivery model</th><th scope="col">Tradeoff</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">kpi-ops CLI (this starter)</th><td data-label="Price checked">$0, MIT</td><td data-label="Delivery model">Local Python CLI, files only</td><td data-label="Tradeoff">No connectors or hosted dashboard; you supply the export and routing.</td></tr>
+          <tr><th scope="row"><a href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=compare_table&amp;utm_campaign=factory_bundles">Agency KPI &amp; Alerting Pack</a></th><td data-label="Price checked">$49 one-time</td><td data-label="Delivery model">n8n workflow, CSV, Notion blueprint, ROI calculator</td><td data-label="Tradeoff">Self-hosted; you connect your own ad and sheet credentials.</td></tr>
+          <tr><th scope="row"><a href="https://agencyanalytics.com/pricing">AgencyAnalytics</a></th><td data-label="Price checked">From $20 per client/month billed annually ($25 monthly)</td><td data-label="Delivery model">Hosted SaaS with 90+ integrations and client portals</td><td data-label="Tradeoff">Cost scales with client count; reports and alerts are inside the hosted product.</td></tr>
+          <tr><th scope="row"><a href="https://dashthis.com/pricing/">DashThis</a></th><td data-label="Price checked">From $44/mo billed yearly (3 dashboards, 15 sources)</td><td data-label="Delivery model">Hosted SaaS with preset dashboard templates</td><td data-label="Tradeoff">Plan limits on dashboards and sources; pricing moved to source-based tiers in 2026.</td></tr>
+          <tr><th scope="row"><a href="https://whatagraph.com/reviews/whatagraph">Whatagraph</a></th><td data-label="Price checked">From $812/mo billed annually</td><td data-label="Delivery model">Hosted SaaS for agencies and multi-location teams</td><td data-label="Tradeoff">No free plan and a much higher starting price than a one-time pack.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="files-h">
+    <h2 id="files-h">Committed files and docs</h2>
+    <ul class="checks">
+      <li><a href="kpi_ops.py">kpi_ops.py</a>: the MIT-licensed CLI.</li>
+      <li><a href="README.md">README.md</a>: full column table, output schema, thresholds and payback defaults.</li>
+      <li><a href="SKILL.md">SKILL.md</a>: agent skill file for coding assistants.</li>
+      <li><a href="llms.txt">llms.txt</a>: compact machine reference.</li>
+      <li><a href="examples/sample_kpis.csv">examples/sample_kpis.csv</a> and <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>: sample inputs.</li>
+      <li><a href="LICENSE">LICENSE</a>: MIT license text.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Frequently asked questions</h2>
+    <details open>
+      <summary>What does kpi-ops do?</summary>
+      <p>kpi-ops reads agency client KPI rows from CSV or JSON, computes cost per lead from spend and leads, compares each row with its target CPL, classifies rows as OK, WARN, BREACH, NO_DATA or UNKNOWN, and writes normalized CSV, alerts JSON, a Slack Block Kit payload and an email digest.</p>
+    </details>
+    <details>
+      <summary>What input columns does kpi-ops accept?</summary>
+      <p>The canonical fields are <code>client_id</code>, <code>account_name</code>, <code>channel</code>, <code>spend_usd</code>, <code>leads</code>, <code>cpl_usd</code>, <code>target_cpl_usd</code> and <code>alert_state</code>. Header aliases such as <code>spend</code>, <code>ad_spend</code>, <code>cpl</code>, <code>target_cpl</code> and <code>conversions</code> are accepted, and JSON input can be an array or an object with a <code>rows</code> array.</p>
+    </details>
+    <details>
+      <summary>How are alert states calculated?</summary>
+      <p>The CLI divides derived CPL by <code>target_cpl_usd</code>. A ratio at or below 1.0 is OK, above 1.0 and below 1.2 is WARN, and at or above 1.2 is BREACH. Both thresholds can be overridden with <code>--warn-ratio</code> and <code>--breach-ratio</code>. Zero leads become NO_DATA and a missing or invalid target becomes UNKNOWN.</p>
+    </details>
+    <details>
+      <summary>Does kpi-ops need n8n, API keys or an account?</summary>
+      <p>No. The CLI uses only the Python standard library and makes no network calls. It writes local files that you can route to Slack, email or your own n8n workflow. The paid $49 pack adds the importable 4-node n8n workflow, a 300-row sample CSV, a Notion blueprint, an ROI calculator and a setup playbook.</p>
+    </details>
+    <details>
+      <summary>What does the paid Agency Automated Client KPI &amp; Alerting Pack add?</summary>
+      <p>The $49 one-time Gumroad pack adds an importable n8n workflow JSON, a 300-row structured sample CSV, a Notion dashboard blueprint, an ROI calculator CSV and a quickstart setup playbook. The free MIT-licensed kpi-ops CLI stays free whether or not you buy the pack.</p>
+    </details>
+  </section>
+
+  <div class="cta-band">
+    <h2>Want the full n8n workflow and Notion blueprint?</h2>
+    <p>The Agency Automated Client KPI &amp; Alerting Pack is $49 one-time on Gumroad. It includes the importable 4-node n8n workflow, 300-row sample CSV, Notion dashboard blueprint, ROI calculator and setup playbook.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=page&amp;utm_campaign=factory_bundles">Get the pack on Gumroad ($49)</a>
+      <a class="btn btn-secondary" href="https://listingrail.com/packs/agency-client-kpi-alerting/">Read the buyer guide</a>
+    </div>
+  </div>
+
+  <p class="foot">Published 2026-12-15 by benthepythondev. The free CLI is MIT-licensed and has no telemetry, no account system and no hosted storage.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://benthepythondev00.github.io/">benthepythondev</a> / <a href="https://benthepythondev00.github.io/llms.txt">site llms.txt</a> / <a href="llms.txt">starter llms.txt</a>
+  </div>
+</footer>
+</body>
+</html>

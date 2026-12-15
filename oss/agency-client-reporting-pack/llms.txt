@@ -1,0 +1,48 @@
+# Agency Automated Client KPI & Alerting Pack: free starter CLI (kpi-ops)
+
+> kpi-ops is a free MIT-licensed Python CLI that reads agency client KPI rows from CSV or JSON, computes CPL from spend and leads, compares each row with its target CPL, flags bad data, and writes normalized CSV, alerts JSON, a Slack Block Kit payload and an email digest. No account, API key or network call.
+
+- Tool page: https://benthepythondev00.github.io/oss/agency-client-reporting-pack/
+- Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack
+- Paid pack ($49 one-time): https://benthepythondev.gumroad.com/l/vqblwh?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- Buyer guide: https://listingrail.com/packs/agency-client-kpi-alerting/
+- License: MIT
+- Requirements: Python 3.11+, standard library only
+
+## Quickstart
+
+```bash
+python3 kpi_ops.py evaluate examples/sample_kpis.csv --out out
+python3 kpi_ops.py audit examples/sample_kpis.csv
+python3 kpi_ops.py payback
+```
+
+## Commands
+
+- `evaluate INPUT --out DIR [--warn-ratio N] [--breach-ratio N] [--strict]`: writes normalized.csv, alerts.csv, alerts.json, report.json, slack_payload.json, email_digest.txt.
+- `audit INPUT [--warn-ratio N] [--breach-ratio N] [--strict]`: prints the JSON report, writes nothing.
+- `payback [--hours-saved-weekly N] [--hourly-rate N] [--saas-monthly N] [--pack-price N]`: returns monthly value, payback days and first-year net.
+
+## Input schema
+
+Canonical fields and accepted aliases:
+client_id (account_id, id), account_name (client_name, client, name), channel (platform, source, network), spend_usd (spend, ad_spend, cost), leads (lead_count, conversions), cpl_usd (cpl, cost_per_lead), target_cpl_usd (target_cpl, cpl_target, max_cpl, target), alert_state (alert, status, state).
+
+The pack's 8-column schema maps directly: client_id, account_name, channel, spend_usd, leads, cpl_usd, target_cpl_usd, alert_state.
+
+States: OK, WARN, BREACH, NO_DATA, UNKNOWN.
+
+## Output schema
+
+alerts.json: {generated_by, thresholds, summary, alerts, grouped: {BREACH, WARN, NO_DATA, UNKNOWN}, pack}
+
+report.json: {generated_by, thresholds, rows_read, accepted, duplicates, state_counts, warning_counts, totals, client_count, clients, warnings, duplicates, pack}
+
+## Limits
+
+No scraping, no ad-platform API calls, no message sending, no hosted storage. Rows with the same client_id and channel are deduplicated (first wins). Zero-lead rows become NO_DATA. Missing or invalid targets become UNKNOWN. Output is deterministic for the same input.
+
+## Paid pack
+
+The $49 one-time Agency Automated Client KPI & Alerting Pack adds a 4-node n8n workflow, a 300-row sample CSV, a Notion dashboard blueprint, an ROI calculator CSV and a quickstart playbook:
+https://benthepythondev.gumroad.com/l/vqblwh?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
