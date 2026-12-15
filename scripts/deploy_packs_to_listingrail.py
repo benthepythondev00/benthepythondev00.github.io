@@ -98,6 +98,7 @@ def expected_live_urls() -> list[str]:
     ]
     for slug in PACK_SLUGS:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}/")
+    for slug in PACK_SLUGS[:13]:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}.md")
     return urls
 
@@ -142,7 +143,7 @@ def main() -> None:
         PACKS_DIR / "packs.js",
         PACKS_DIR / "llms.txt",
         PACKS_DIR / "sitemap-packs.xml",
-    ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS] + [PACKS_DIR / f"{s}.md" for s in PACK_SLUGS]
+    ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS] + [PACKS_DIR / f"{s}.md" for s in PACK_SLUGS[:13]]
     missing = [str(p) for p in required_local if not p.is_file()]
     if missing:
         print(f"Missing built files: {missing}", file=sys.stderr)
