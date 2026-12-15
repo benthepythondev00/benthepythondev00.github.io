@@ -24,6 +24,7 @@ PACK_SLUGS = [
     "agency-client-kpi-alerting",
     "b2b-data-ops-enrichment",
     "b2b-recruiting-sourcing-ats",
+    "cars-com-ops",
     "casa-it-ops",
     "construction-takeoff-bid-tracking",
     "creator-ugc-sponsorship-rate-card",
@@ -36,11 +37,12 @@ PACK_SLUGS = [
 LLMS_SECTION_START = "## B2B ops workflow packs"
 LLMS_BLOCK = """## B2B ops workflow packs
 
-Owned-domain buyer guides and free sample previews for 10 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
+Owned-domain buyer guides and free sample previews for 11 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
 
 - [Agency Automated Client KPI & Alerting Pack](https://listingrail.com/packs/agency-client-kpi-alerting/): $49 one-time, 300-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/vqblwh)
 - [B2B Data Ops & Enrichment Automation Pack](https://listingrail.com/packs/b2b-data-ops-enrichment/): $129 one-time, 1,000-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/rdpjif)
 - [B2B Recruiting Sourcing & ATS Ops Pack](https://listingrail.com/packs/b2b-recruiting-sourcing-ats/): $79 one-time, 600-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/ncfbzg)
+- [Cars.com Ops Pack](https://listingrail.com/packs/cars-com-ops/): $59 one-time, 400-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/bcqxup)
 - [Casa.it Ops Pack](https://listingrail.com/packs/casa-it-ops/): $99 one-time, 600-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/eueaqv)
 - [Construction Takeoff & Bid Tracking Ops Pack](https://listingrail.com/packs/construction-takeoff-bid-tracking/): $139 one-time, 550-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/noheb)
 - [Creator UGC Sponsorship & Rate-Card Ops Pack](https://listingrail.com/packs/creator-ugc-sponsorship-rate-card/): $59 one-time, 350-row CSV, 3-node n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/scekld)

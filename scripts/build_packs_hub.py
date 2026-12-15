@@ -7,7 +7,7 @@ Generates:
   packs/packs.js
   packs/llms.txt
   packs/sitemap-packs.xml
-  packs/<slug>/index.html  (for all 10 live factory_bundles Gumroad packs)
+  packs/<slug>/index.html  (for all 11 live factory_bundles Gumroad packs)
 
 All pricing, file sizes, row counts, and Gumroad URLs are verified against live
 Gumroad product pages (2026-12-11). Zero invented claims, zero bare Product schema.
@@ -328,6 +328,120 @@ PACKS: list[PackSpec] = [
             ("Is there a recurring subscription?", "No. It is a single $79 one-time payment on Gumroad with instant ZIP download (7.39 KB)."),
         ],
         keywords=["recruiting ops n8n template", "b2b sourcing ats workflow", "notion recruiting pipeline blueprint"],
+    ),
+    PackSpec(
+        slug="cars-com-ops",
+        name="Cars.com Ops Pack",
+        short_name="Cars.com Vehicle Ops",
+        category="Automotive & Dealer Ops",
+        team="automotive data & dealership ops teams",
+        price_usd=59,
+        gumroad_url="https://benthepythondev.gumroad.com/l/bcqxup",
+        zip_size="5.39 KB",
+        csv_rows=400,
+        csv_filename="cars-com-ops-pack_sample_400.csv",
+        workflow_filename="cars-com-ops-pack_workflow.json",
+        workflow_nodes=3,
+        headline="Run a self-owned Cars.com vehicle listing sync without a recurring data platform",
+        summary=(
+            "A one-time $59 Cars.com ops kit for automotive data and dealership teams: an importable "
+            "3-node n8n workflow, a 400-row sample CSV, a Notion dashboard blueprint, an ROI calculator "
+            "and a setup playbook."
+        ),
+        buyer_problem=(
+            "Automotive data teams and dealership analysts tracking Cars.com vehicle listings either rebuild "
+            "a spreadsheet pipeline by hand or pay recurring fees for extraction tools, while still needing "
+            "their own workflow to normalize rows, store history and alert on changes."
+        ),
+        workflow_summary=(
+            "Importable 3-node n8n workflow (Schedule Trigger -> HTTP Request Fetch Data -> Google Sheets "
+            "Upsert Sheet) wired to pull vehicle rows from your own HTTP data source on a schedule and "
+            "upsert them into a Google Sheet."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "Cars.com Ops Pack Daily Sync",
+                "active": False,
+                "nodes": [
+                    {"name": "Schedule Trigger", "type": "n8n-nodes-base.scheduleTrigger"},
+                    {"name": "Fetch Data", "type": "n8n-nodes-base.httpRequest"},
+                    {"name": "Upsert Sheet", "type": "n8n-nodes-base.googleSheets"},
+                ],
+                "connections": {
+                    "Schedule Trigger": {"main": [[{"node": "Fetch Data", "type": "main", "index": 0}]]},
+                    "Fetch Data": {"main": [[{"node": "Upsert Sheet", "type": "main", "index": 0}]]},
+                },
+                "settings": {"executionOrder": "v1"},
+            },
+            indent=2,
+        ),
+        csv_headers=["id", "entity_name", "metric_value", "currency", "captured_at"],
+        csv_sample_rows=[
+            ["cars-com-ops-pack-0001", "Dev Data Record 1", "52.75", "USD", "2026-12-01T09:15:00Z"],
+            ["cars-com-ops-pack-0002", "Dev Data Record 2", "56.50", "USD", "2026-12-01T09:30:00Z"],
+            ["cars-com-ops-pack-0003", "Dev Data Record 3", "60.25", "USD", "2026-12-01T09:45:00Z"],
+            ["cars-com-ops-pack-0004", "Dev Data Record 4", "64.00", "USD", "2026-12-01T10:00:00Z"],
+        ],
+        notion_views=[
+            "Master Dashboard - Table view",
+            "Master Dashboard - Pipeline view",
+            "Master Dashboard - Alerts view",
+        ],
+        notion_fields=[],
+        roi_default_hours=14.0,
+        roi_default_rate=65,
+        roi_saas_monthly=99,
+        deliverables=[
+            "Importable n8n Workflow (cars-com-ops-pack_workflow.json): 3 nodes, Schedule Trigger, HTTP Request and Google Sheets upsert",
+            "Structured Sample Dataset (cars-com-ops-pack_sample_400.csv): 400 rows across id, entity_name, metric_value, currency, captured_at for schema checks",
+            "Notion Workspace Blueprint (NOTION_TEMPLATE.md): Master Dashboard with Table, Pipeline and Alerts views",
+            "ROI Spreadsheet Calculator (cars-com-ops-pack_calculator.csv): 14 hours saved at $65/hr default model",
+            "Quickstart Setup Playbook (PLAYBOOK.md): rollout checklist for credentials and schedule activation",
+        ],
+        tradeoffs=[
+            "Does not include live Cars.com scraping, proxies or a Cars.com API key. Connect your own HTTP source, such as the Cars.com Scraper on Apify or your own endpoint.",
+            "The 400-row CSV uses a 5-column schema-check format (id, entity_name, metric_value, currency, captured_at) with placeholder rows for import testing, not live Cars.com listings.",
+            "The Notion blueprint is a lightweight Markdown starter with one Master Dashboard and three views, not a pre-built multi-database CRM.",
+            "The n8n workflow imports inactive with empty node parameters. Connect your HTTP source and Google Sheets credentials before activating the schedule.",
+            "Independent kit, not affiliated with or endorsed by Cars.com.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$59 one-time", "n8n JSON + Notion + 400-row CSV", "Automotive data and dealership teams wanting a self-owned workflow layer", "Starter 3-node workflow with empty parameters; no bundled scraper or live feed"),
+            CompetitorRow("Cars.com Scraper - Vehicle Data & Deal Finder (benthepythondev)", "$2.00 / 1,000 results", "Apify Actor (pay per result)", "Live Cars.com listing extraction with price, mileage, VIN, deal ratings and flip scores", "Pay-per-result extraction; the workflow, Notion and ROI layer is not included"),
+            CompetitorRow("Cars.com Scraper (datascrapers)", "$1.00 / 1,000 cars", "Apify Actor (pay per event)", "Scraping Cars.com search-result URLs into price, specs and dealer rows", "Search-URL input only; no n8n, Notion or ROI operations kit"),
+            CompetitorRow("Cars.com Scraper (crawloop)", "Apify Actor pricing", "Apify Actor", "Listing extraction with VIN lookup and optional new-ad monitor mode", "Hosted actor only; no spreadsheet, Notion or ROI workflow"),
+            CompetitorRow("Car Sales AI Agent (william-ekholm)", "Free community workflow", "n8n community template", "Email-to-inventory AI sales assistant for car dealerships", "Sales-reply demo, not a Cars.com data operations kit"),
+        ],
+        faqs=[
+            ("What is Cars.com Ops Pack and who is it for?", "Cars.com Ops Pack is a one-time $59 operations kit for automotive data and dealership teams that collect Cars.com vehicle listing rows and want a repeatable n8n, Google Sheets and Notion workflow. It includes a 3-node n8n workflow, a 400-row sample CSV, a Notion dashboard blueprint, an ROI calculator and a setup playbook."),
+            ("Does this pack include live scraping, proxies or a Cars.com API key?", "No. It is the workflow and operations layer. Connect your own HTTP data source in the Fetch Data node, such as the Cars.com Scraper on Apify or your own endpoint. The 400-row CSV is a schema-check sample, not a live dump of Cars.com listings, and the pack does not include scraping compute or proxy credits."),
+            ("What exact files are in the 5.39 KB ZIP?", "cars-com-ops-pack_workflow.json (3-node n8n workflow), cars-com-ops-pack_sample_400.csv (400 rows across id, entity_name, metric_value, currency, captured_at), NOTION_TEMPLATE.md (Master Dashboard with Table, Pipeline and Alerts views), cars-com-ops-pack_calculator.csv (ROI model) and PLAYBOOK.md (setup checklist)."),
+            ("How do I connect live Cars.com listing data to the n8n workflow?", "Connect your own live source in the Fetch Data HTTP Request node, map the response into your Google Sheet columns, connect Google Sheets credentials to Upsert Sheet, test the mapping with the 400-row sample CSV, and then activate the schedule trigger. The pack does not bundle a scraper or live Cars.com data."),
+            ("What is inside the Notion blueprint?", "NOTION_TEMPLATE.md is a lightweight starter blueprint with one Master Dashboard and three views (Table, Pipeline and Alerts). It is not a pre-built multi-database CRM, so you can adapt the views to your own vehicle listing and pricing fields."),
+            ("Is the n8n workflow ready to run as-is?", "The workflow has three wired nodes (Schedule Trigger, Fetch Data HTTP Request and Upsert Sheet Google Sheets) and imports inactive with empty node parameters. You connect your HTTP source and Google Sheets credentials, map fields and then activate it."),
+            ("Does the pack track dealer inventory, prices or price drops for me?", "No. It supplies the workflow, schema sample, Notion starter and ROI model. Tracking coverage and price-drop logic depend on the data source you connect and how you map its fields in n8n."),
+            ("Is this a one-time purchase or a subscription?", "It is a one-time $59 purchase on Gumroad with instant ZIP delivery and no recurring subscription. Gumroad is the Merchant of Record and issues the VAT or sales-tax receipt at checkout."),
+        ],
+        keywords=[
+            "Cars.com scraper",
+            "Cars.com API alternative",
+            "Cars.com vehicle data",
+            "Cars.com Ops Pack",
+            "car dealership inventory n8n workflow",
+            "Cars.com listing monitor",
+            "vehicle listing automation template",
+            "car price tracking spreadsheet",
+            "Notion vehicle inventory template",
+            "used car market data CSV",
+        ],
+        meta_title="Cars.com Ops Pack: Vehicle Data n8n Workflow & Notion ($59)",
+        meta_description="Inspect Cars.com Ops Pack ($59): 3-node n8n workflow, 400-row sample CSV schema, Notion dashboard, ROI calculator, buyer FAQ and Gumroad checkout.",
+        resource_links=[
+            ("Cars.com Scraper on Apify for live vehicle listings", "https://apify.com/benthepythondev/cars-com-scraper?utm_source=listingrail&utm_medium=packs_cars_com_ops"),
+            ("Cars.com Scraper agent skill (input schema, pricing and output fields)", "https://benthepythondev00.github.io/skills/apify-cars-com/SKILL.md"),
+            ("Public Apify actor catalog for data teams", "https://benthepythondev00.github.io/"),
+            ("All B2B ops packs", "https://listingrail.com/packs/"),
+        ],
     ),
     PackSpec(
         slug="casa-it-ops",
