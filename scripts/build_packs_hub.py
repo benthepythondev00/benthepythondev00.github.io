@@ -1412,6 +1412,22 @@ EXTRA_GUIDES: list[dict[str, str]] = [
         ),
     },
     {
+        "slug": "best-fmcsa-freight-broker-intake-carrier-ops-n8n-workflow-templa",
+        "name": "Best FMCSA Freight Broker Intake Carrier Ops n8n Workflow Template",
+        "description": (
+            "Buyer guide for the FMCSA Freight Broker Intake & Carrier Ops Pack on Gumroad "
+            "(/l/wycmc), compared with n8n #22715 (daily Apify FMCSA carrier pull into Google "
+            "Sheets, phone number required in default filter), n8n #20910 (carrier scoring to "
+            "Sheets and Slack) and AlphaLoops for n8n (13 verified node operations across "
+            "carriers, contacts, fleet, crashes and inspections)."
+        ),
+        "checkout_url": "https://benthepythondev.gumroad.com/l/wycmc",
+        "keywords": (
+            "best fmcsa freight broker intake carrier ops n8n workflow template, fmcsa carrier intake n8n, "
+            "freight broker carrier ops workflow, n8n fmcsa apify google sheets, alphaloops n8n carriers"
+        ),
+    },
+    {
         "slug": "best-sec-form-d-outbound-deal-flow-spreadsheet-template",
         "name": "Best SEC Form D Outbound Deal-Flow Spreadsheet Template",
         "description": (
