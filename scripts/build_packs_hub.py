@@ -1402,6 +1402,20 @@ EXTRA_GUIDES: list[dict[str, str]] = [
             "government tenders apify n8n"
         ),
     },
+    {
+        "slug": "best-sec-form-d-outbound-deal-flow-spreadsheet-template",
+        "name": "Best SEC Form D Outbound Deal-Flow Spreadsheet Template",
+        "description": (
+            "Buyer guide to the live SEC Form D Outbound Deal-Flow Kit on Gumroad (HTTP 200) with "
+            "sourced notes on n8n workflow #12851 and the Apify Startup Funding Tracker actor "
+            "(excludes fund filings by default, sorts by raise size, 10-year backfill)."
+        ),
+        "checkout_url": "https://benthepythondev.gumroad.com/l/nzumh",
+        "keywords": (
+            "best sec form d outbound deal-flow spreadsheet template, sec form d spreadsheet template, "
+            "sec form d deal flow spreadsheet, edgar form d google sheets, sec form d leads"
+        ),
+    },
 ]
 
 
