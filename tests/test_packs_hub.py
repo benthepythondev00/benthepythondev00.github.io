@@ -25,6 +25,7 @@ EXPECTED_GUMROAD_URLS = {
     "https://benthepythondev.gumroad.com/l/cjbfx",
     "https://benthepythondev.gumroad.com/l/wycmc",
     "https://benthepythondev.gumroad.com/l/wbpri",
+    "https://benthepythondev.gumroad.com/l/opwcmp",
 }
 
 
@@ -38,7 +39,7 @@ def _extract_jsonld(html_text: str) -> list[dict]:
 
 def test_build_generates_all_pages_and_assets():
     files = build()
-    assert len(files) == 16  # css, js, index, 11 guides, llms.txt, sitemap-packs.xml
+    assert len(files) == 17  # css, js, index, 12 guides, llms.txt, sitemap-packs.xml
     assert (OUT_DIR / "index.html").is_file()
     assert (OUT_DIR / "packs.css").is_file()
     assert (OUT_DIR / "packs.js").is_file()
@@ -48,7 +49,7 @@ def test_build_generates_all_pages_and_assets():
         assert (OUT_DIR / p.slug / "index.html").is_file()
 
 
-def test_all_eleven_live_gumroad_urls_present_and_verified():
+def test_all_twelve_live_gumroad_urls_present_and_verified():
     actual = {p.gumroad_url for p in PACKS}
     assert actual == EXPECTED_GUMROAD_URLS
 
@@ -124,3 +125,20 @@ def test_deploy_merge_helpers_are_idempotent():
     sm_twice = merge_sitemap_index(sm_once)
     assert sm_once == sm_twice
     assert "https://listingrail.com/sitemap-packs.xml" in sm_once
+
+
+def test_best_buy_pack_page_links_live_actor_and_verified_facts():
+    slug = "best-best-buy-price-change-monitor-ops-n8n-workflow-template"
+    page = (OUT_DIR / slug / "index.html").read_text(encoding="utf-8")
+    assert "https://apify.com/benthepythondev/bestbuy-scraper" in page
+    assert "https://benthepythondev.gumroad.com/l/opwcmp" in page
+    assert "155 total users" in page
+    assert "43 monthly active users" in page
+    assert "$3.20 per 1,000 results" in page
+    assert "5,000 SKUs over 90 days" in page
+    assert "onlyChanges" in page and "monitorId" in page
+    assert "https://n8n.io/workflows/5219-automated-competitor-price-monitoring-with-bright-data-and-n8n/" in page
+    llms = (OUT_DIR / "llms.txt").read_text(encoding="utf-8")
+    assert f"https://listingrail.com/packs/{slug}/" in llms
+    sitemap = (OUT_DIR / "sitemap-packs.xml").read_text(encoding="utf-8")
+    assert f"https://listingrail.com/packs/{slug}/" in sitemap
