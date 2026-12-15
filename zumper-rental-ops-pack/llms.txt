@@ -1,0 +1,43 @@
+# Zumper Rental Ops Pack
+
+> Free MIT Python CLI and local JSON API for rental listing snapshots, plus a $99 one-time Ops Pack with a 600-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup playbook.
+
+## Facts
+
+- Free starter repository: https://github.com/benthepythondev00/zumper-rental-ops-pack-starter
+- Free CLI license: MIT, Python 3.9+, standard library only
+- Paid pack: $99 one time, instant ZIP download, 60-day money-back guarantee
+- Store page: https://benthepythondev.gumroad.com/l/qulzg
+- Landing page: https://benthepythondev00.github.io/zumper-rental-ops-pack/
+- Postman public collection: https://www.postman.com/benthepythondev0/real-estate-wholesaler-deal-pipeline-starter/collection/90f4912e-e017-4822-a1ea-baa642337bcc
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/zumper-rental-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/zumper-rental-ops-pack-starter/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/zumper-rental-ops-pack-starter/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/zumper-rental-ops-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/zumper-rental-ops-pack-starter/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Command: `python3 rentops.py your-listings.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json`
+- Local API: `python3 rentops.py serve examples/rentals.csv --port 8765`
+- Routes: `GET /listings`, `GET /listings/{listing_id}`, `GET /summary`, `GET /schema`, `GET /health`
+- Required columns: `listing_id`, `name`, `city`, `state`, `price_current`, `beds`
+- Optional columns: `zipcode`, `previous_price`, `baths`, `sqft`, `concession_value`, `lease_months`, `captured_at`
+- Formulas: `price_change = price_current - previous_price`; `price_change_pct = (price_current - previous_price) / previous_price * 100`; `rent_per_sqft = price_current / sqft`; `net_effective_rent = price_current - concession_value / lease_months`; `concession_pct = (price_current - net_effective_rent) / price_current * 100`; `city_median_rent` is the median `price_current` for the same city in the same snapshot
+- Flags: `price_cut`, `price_hike`, `big_price_cut`, `big_price_hike`, `below_city_median`, `above_city_median`, `high_concession`, `missing_previous_price`, `missing_sqft`, `missing_zipcode`
+- Example data: 14 fictional listings across five cities. The sample is not live listing data.
+
+## Paid pack files
+
+- `zumper-rental-ops-pack_workflow.json`: 3-node importable n8n workflow
+- `zumper-rental-ops-pack_sample_600.csv`: 600 rows across `id`, `entity_name`, `metric_value`, `currency`, `captured_at`
+- `NOTION_TEMPLATE.md`: Notion workspace blueprint
+- `zumper-rental-ops-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup playbook
+
+## Limits
+
+- The CLI computes from the CSV you supply. It does not fetch listings, scrape Zumper or call a data API.
+- The flag thresholds are screening heuristics, not appraisals or investment advice. A rent below a city median can come from a smaller unit or a different amenity set.
+- Sample rows are fictional.
