@@ -1,0 +1,44 @@
+# Healthcare Clinic Patient Intake Ops Pack
+
+> Free MIT Python CLI and local JSON API that scores a clinic patient intake CSV for readiness, plus a $119 one-time Ops Pack with a 400-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup playbook.
+
+## Facts
+
+- Free starter repository: https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter
+- Free CLI license: MIT, Python 3.9+, standard library only
+- Paid pack: $119 one time, instant ZIP download, 60-day money-back guarantee
+- Store page: https://benthepythondev.gumroad.com/l/tmwpgw
+- Landing page: https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Command: `python3 intake_ops.py your-intakes.csv --csv reports/audit.csv --md reports/summary.md`
+- Local API: `python3 intake_ops.py serve examples/intakes.csv --port 8765`
+- Routes: `GET /intakes`, `GET /intakes/{intake_id}`, `GET /summary`, `GET /schema`, `GET /health`
+- Required columns: `intake_id`, `patient_ref`, `appointment_date`, `appointment_type`, `insurance_status`, `consent_signed`, `referral_received`
+- Optional columns: `intake_completed`, `prior_records_received`, `reminder_sent`, `payer`, `clinic`, `provider`, `estimated_charge_usd`, `collected_copay_usd`, `last_contact_date`
+- Readiness weights: intake completed 30, insurance verified or self-pay 25, consent signed 20, referral received 15, prior records received 10. `ready_for_visit` is `yes` only at 100.
+- Formulas: `days_until_appointment = appointment_date - as_of`; `copay_gap_usd = estimated_charge_usd - collected_copay_usd` (blank when either is missing); `days_since_contact = as_of - last_contact_date`
+- Flags: `intake_incomplete`, `insurance_unverified`, `consent_missing`, `referral_missing`, `records_missing`, `unknown_appointment_type`, `unknown_insurance_status`, `appointment_past`, `appointment_soon`, `follow_up_due`, `copay_balance_due`
+- Example data: 12 fictional intakes at fictional clinics. The sample is not real patient data.
+
+## Paid pack files
+
+- `healthcare-clinic-intake-ops-pack_workflow.json`: 3-node importable n8n workflow
+- `healthcare-clinic-intake-ops-pack_sample_400.csv`: 400 rows across `id`, `entity_name`, `metric_value`, `currency`, `captured_at`
+- `NOTION_TEMPLATE.md`: Notion workspace blueprint
+- `healthcare-clinic-intake-ops-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup playbook
+
+## Limits
+
+- The CLI computes from the operations CSV you supply. It does not connect to an EHR, verify insurance eligibility or send reminders.
+- Do not put protected health information, full names, dates of birth, medical record numbers or clinical notes in the CSV. Use a de-identified reference code.
+- The starter is not a HIPAA certification, a security audit or a compliance program.
+- Readiness weights and flag thresholds are operational heuristics, not clinical or billing rules.
