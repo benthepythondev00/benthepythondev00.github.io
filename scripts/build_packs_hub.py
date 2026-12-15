@@ -66,6 +66,9 @@ class PackSpec:
     competitors: list[CompetitorRow]
     faqs: list[tuple[str, str]]
     keywords: list[str] = field(default_factory=list)
+    meta_title: str = ""
+    meta_description: str = ""
+    resource_links: list[tuple[str, str]] = field(default_factory=list)
 
 
 PACKS: list[PackSpec] = [
@@ -341,9 +344,9 @@ PACKS: list[PackSpec] = [
         workflow_nodes=3,
         headline="Italian property listing ops blueprint for Casa.it monitoring in n8n and Notion",
         summary=(
-            "A one-time $99 operational kit for Italian proptech and real-estate investment teams combining "
-            "an importable 3-node n8n workflow, 600-row structured sample CSV, Notion property pipeline "
-            "blueprint, and ROI calculator."
+            "A one-time $99 Casa.it ops kit for Italian proptech and real-estate teams: an importable 3-node "
+            "n8n workflow, 600-row structured sample CSV, Notion property pipeline blueprint, and ROI calculator "
+            "for monitoring Casa.it property listings."
         ),
         buyer_problem=(
             "Italian brokerages, short-term rental operators, and proptech analysts monitoring Casa.it "
@@ -404,12 +407,34 @@ PACKS: list[PackSpec] = [
             CompetitorRow("Bright Data Datasets", "$500+/mo min", "Enterprise dataset vendor", "Large institutions buying bulk historical snapshots", "High minimum spend and rigid delivery cadence"),
         ],
         faqs=[
+            ("What is the Casa.it Ops Pack and who is it for?", "Casa.it Ops Pack is a one-time $99 workflow kit for Italian brokerages, short-term rental operators and proptech analysts who monitor Casa.it property listings in n8n and Notion. It includes a 3-node n8n workflow, a 600-row sample CSV, a Notion pipeline blueprint, an ROI calculator and a setup playbook."),
             ("Does the Casa.it Ops Pack include live scraping or proxies?", "No. The pack is the operational workflow kit (importable 3-node n8n JSON, 600-row schema-check CSV, Notion blueprint, and ROI calculator). To feed live listings into it, connect your own Apify Casa.it scraper token or Listingrail Italy API key."),
             ("What exact files are in the 7.17 KB ZIP?", "casa-it-ops-pack_workflow.json (3-node n8n workflow), casa-it-ops-pack_sample_600.csv (600 rows across id, entity_name, metric_value, currency, captured_at), NOTION_TEMPLATE.md, and the ROI calculator CSV."),
             ("Is this pack useful if I also track Idealista or Immobiliare.it?", "Yes. Because the n8n workflow and Notion schema normalize listings into a uniform table, you can point the HTTP node at Listingrail's Idealista or Immobiliare.it endpoints as well."),
+            ("How do I connect live Casa.it listing data to the n8n workflow?", "Connect your own live source in the HTTP node, such as the Casa.it Scraper on Apify or Listingrail Italy feeds. The 600-row CSV is a schema-check sample, not a live dump of active Casa.it ads, and the pack does not include scraping compute or proxy credits."),
+            ("Is there a subscription or recurring fee?", "No. Casa.it Ops Pack is a one-time $99 purchase with instant ZIP delivery. Gumroad is the Merchant of Record and issues the VAT or sales-tax receipt at checkout."),
             ("How is payment and invoicing handled?", "One-time $99 purchase via Gumroad, which acts as Merchant of Record and issues a VAT-compliant invoice automatically."),
         ],
-        keywords=["casa.it n8n workflow", "casa.it real estate ops pack", "italian proptech automation template"],
+        keywords=[
+            "Casa.it n8n workflow",
+            "Casa.it Ops Pack",
+            "Casa.it property listing monitor",
+            "Casa.it Notion template",
+            "Casa.it API alternative",
+            "Italy real estate automation",
+            "Italian proptech ops pack",
+            "real estate n8n workflow template",
+            "Casa.it scraper integration",
+            "Immobiliare.it Idealista workflow",
+        ],
+        meta_title="Casa.it Ops Pack — Italy Real Estate n8n & Notion Kit ($99)",
+        meta_description="Inspect Casa.it Ops Pack ($99): Italy real estate n8n workflow, 600-row sample CSV schema, Notion property pipeline blueprint, FAQ and direct Gumroad checkout.",
+        resource_links=[
+            ("Casa.it API alternative guide for Python and MCP (English and Italian)", "https://benthepythondev00.github.io/casa-it-api-alternative-python-mcp.html"),
+            ("Casa.it Scraper on Apify for live listing data", "https://apify.com/benthepythondev/casa-it-scraper?utm_source=listingrail&utm_medium=packs_casa_it_ops"),
+            ("Listingrail Italy real estate feeds", "https://listingrail.com/feeds/"),
+            ("All B2B ops packs", "https://listingrail.com/packs/"),
+        ],
     ),
     PackSpec(
         slug="construction-takeoff-bid-tracking",
@@ -1425,8 +1450,8 @@ def write_js() -> None:
 
 def render_pack_page(p: PackSpec) -> str:
     canonical = f"{SITE_ORIGIN}/packs/{p.slug}/"
-    page_title = f"{p.name} — Buyer Guide, Sample Schema & Pricing (${p.price_usd})"
-    meta_desc = (
+    page_title = p.meta_title or f"{p.name} — Buyer Guide, Sample Schema & Pricing (${p.price_usd})"
+    meta_desc = p.meta_description or (
         f"Inspect {p.name} (${p.price_usd} one-time): {p.workflow_nodes}-node n8n JSON preview, "
         f"{p.csv_rows}-row sample CSV schema, Notion blueprint, honest SaaS comparison, and direct Gumroad checkout."
     )
@@ -1515,6 +1540,20 @@ def render_pack_page(p: PackSpec) -> str:
         </div>"""
         for x in related
     )
+    resource_links_html = ""
+    if p.resource_links:
+        resource_items = "".join(
+            f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label, url in p.resource_links
+        )
+        resource_links_html = f"""
+
+  <section class="band" aria-labelledby="resources-h">
+    <div class="wrap">
+      <h2 id="resources-h">{esc(p.name)} data sources and related guides</h2>
+      <ul class="check-list">{resource_items}</ul>
+    </div>
+  </section>
+"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1703,7 +1742,7 @@ def render_pack_page(p: PackSpec) -> str:
       <h2 id="faq-h">Frequently asked questions</h2>
       <div class="faq-list">{faq_html}</div>
     </div>
-  </section>
+  </section>{resource_links_html}
 
   <section class="band" aria-labelledby="related-h">
     <div class="wrap">
