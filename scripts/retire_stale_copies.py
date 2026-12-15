@@ -131,6 +131,7 @@ NOINDEX = (
     "/oss/b2b-recruiting-sourcing-ops-pack/",
     "/oss/relocate-me-jobs-ops-pack/",
     "/healthcare-clinic-intake-ops-pack/",
+    "/crypto-intelligence-ops-pack/",
     "/tools/ecom-catalog-pricing-pack/",
 )
 
