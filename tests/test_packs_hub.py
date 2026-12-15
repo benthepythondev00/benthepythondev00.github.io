@@ -6,7 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from scripts.build_packs_hub import GTM_ID, OUT_DIR, PACKS, SITE_ORIGIN, build
+from scripts.build_packs_hub import EXTRA_GUIDES, GTM_ID, OUT_DIR, PACKS, SITE_ORIGIN, build
 from scripts.deploy_packs_to_listingrail import (
     LLMS_SECTION_START,
     merge_llms_txt,
@@ -102,8 +102,19 @@ def test_sitemap_xml_valid_and_complete():
     root = ET.fromstring(xml_text)
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = {el.text for el in root.findall("sm:url/sm:loc", ns)}
-    expected = {f"{SITE_ORIGIN}/packs/"} | {f"{SITE_ORIGIN}/packs/{p.slug}/" for p in PACKS}
+    expected = (
+        {f"{SITE_ORIGIN}/packs/"}
+        | {f"{SITE_ORIGIN}/packs/{p.slug}/" for p in PACKS}
+        | {f"{SITE_ORIGIN}/packs/{g['slug']}/" for g in EXTRA_GUIDES}
+    )
     assert locs == expected
+
+
+def test_llms_txt_links_extra_apify_guide():
+    llms_txt = (OUT_DIR / "llms.txt").read_text(encoding="utf-8")
+    for g in EXTRA_GUIDES:
+        assert f"{SITE_ORIGIN}/packs/{g['slug']}/" in llms_txt
+        assert g["checkout_url"] in llms_txt
 
 
 def test_deploy_merge_helpers_are_idempotent():

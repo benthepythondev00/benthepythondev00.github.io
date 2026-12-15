@@ -1252,6 +1252,24 @@ PACKS: list[PackSpec] = [
     ),
 ]
 
+# Non-Gumroad guides that live under /packs/ but are built by their own script.
+EXTRA_GUIDES: list[dict[str, str]] = [
+    {
+        "slug": "best-arbeitsagentur-jobs-ops-n8n-workflow-template",
+        "name": "Best Arbeitsagentur Jobs Ops n8n Workflow Template",
+        "description": (
+            "Buyer guide and n8n sample preview for the benthepythondev/arbeitsagentur-jobs-scraper "
+            "Apify actor (188 total users, 52 monthly active users, from $0.90/1,000 results, "
+            "built-in onlyChanges/monitorId deduplication)."
+        ),
+        "checkout_url": "https://apify.com/benthepythondev/arbeitsagentur-jobs-scraper",
+        "keywords": (
+            "best arbeitsagentur jobs ops n8n workflow template, arbeitsagentur jobs n8n workflow, "
+            "bundesagentur fur arbeit jobs n8n, apify arbeitsagentur jobs scraper, n8n job alert automation"
+        ),
+    },
+]
+
 
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
@@ -2388,6 +2406,15 @@ def write_llms_txt() -> None:
         )
         if p.keywords:
             lines.append(f"  - Tracked keywords: {', '.join(p.keywords)}")
+    if EXTRA_GUIDES:
+        lines.extend(["", "## Apify actor guides", ""])
+        for g in EXTRA_GUIDES:
+            lines.append(
+                f"- [{g['name']}]({SITE_ORIGIN}/packs/{g['slug']}/): {g['description']} "
+                f"Live store: {g['checkout_url']}"
+            )
+            if g.get("keywords"):
+                lines.append(f"  - Tracked keywords: {g['keywords']}")
     lines.extend(
         [
             "",
@@ -2401,7 +2428,11 @@ def write_llms_txt() -> None:
 
 
 def write_sitemap() -> None:
-    urls = [f"{SITE_ORIGIN}/packs/"] + [f"{SITE_ORIGIN}/packs/{p.slug}/" for p in PACKS]
+    urls = (
+        [f"{SITE_ORIGIN}/packs/"]
+        + [f"{SITE_ORIGIN}/packs/{p.slug}/" for p in PACKS]
+        + [f"{SITE_ORIGIN}/packs/{g['slug']}/" for g in EXTRA_GUIDES]
+    )
     body = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
