@@ -1,0 +1,32 @@
+# cl-ops: Craigslist real estate ops starter
+
+> Free MIT-licensed Python CLI that normalizes Craigslist real estate listing exports, deduplicates rows, computes neighborhood and bedroom medians, flags deals and possible scams, scores leads and writes n8n webhook JSON plus a Notion-ready CSV. No account, API key or network call.
+
+## Free starter
+
+- [Tool page](https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/): commands, input aliases, median rules, lead score weights, sample outputs and FAQ.
+- [README](https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/craigslist-real-estate-ops-pack): full documentation and setup.
+- [Source CLI](https://github.com/benthepythondev00/benthepythondev00.github.io/blob/main/oss/craigslist-real-estate-ops-pack/craigslist_ops.py): Python 3.11+, standard library only.
+- [Agent skill](https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/SKILL.md): SKILL.md for coding agents.
+- [Sample listings](https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/examples/sample_listings.csv): 21 rows covering price formats, duplicates, median groups and malformed rows.
+- [Pack schema sample](https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/examples/pack_schema_sample.csv): 6 rows in the 5-column pack schema.
+
+## Commands
+
+- `python3 craigslist_ops.py normalize INPUT --out DIR`: write listings.jsonl, n8n_webhook.json, notion.csv, duplicates.csv and report.json.
+- `python3 craigslist_ops.py audit INPUT`: print the JSON report without writing files.
+- `python3 craigslist_ops.py payback`: model time saved against the $99 pack price.
+
+## Key facts
+
+- Sample run: 21 rows read, 19 accepted, 2 duplicates dropped, 4 warnings, 1 deal (CL-1006, -31.3% vs median), 1 possible scam flag (CL-1007, -54.2%).
+- Median groups require at least 5 comparable rows; rentals under $300 and sale listings under $25,000 are excluded from the pool.
+- Deals at or below -20% vs median; rows at or below -50% are flagged possible_scam and kept out of deals.
+- Lead score is deterministic 0 to 100 and documented on the tool page.
+- Output is byte-identical for the same input.
+
+## Paid sibling pack
+
+- [Craigslist Real Estate Ops Pack, $99 one-time](https://benthepythondev.gumroad.com/l/vsdwj?utm_source=llms_txt&utm_medium=docs&utm_campaign=factory_bundles): importable 3-node n8n workflow, 600-row sample dataset, Notion workspace blueprint, ROI spreadsheet calculator and quickstart playbook.
+- [Craigslist real estate data guide](https://benthepythondev00.github.io/how-to-get-craigslist-real-estate-listings-data.html): fields, pricing and monitor mode for the Craigslist Real Estate Scraper.
+- [n8n undervalued rental alert template](https://benthepythondev00.github.io/n8n-craigslist-price-alert-template.html): scheduled alerts using the Actor's priceVsMedianPct field.
