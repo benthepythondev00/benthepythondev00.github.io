@@ -1,0 +1,43 @@
+# Federal and SLED Grant Pipeline Ops Pack
+
+> Free MIT Python CLI and local JSON API for Federal and SLED grant pipelines, plus a $89 one-time Ops Pack with a 500-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup file.
+
+## Facts
+
+- Free starter repository: https://github.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter
+- Free CLI license: MIT, Python 3.10+, standard library only
+- Paid pack: $89 one time, instant ZIP download, 60-day money-back guarantee
+- Store page: https://benthepythondev.gumroad.com/l/cjbfx
+- Landing page: https://benthepythondev00.github.io/federal-sled-grant-pipeline-ops-pack/
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/postman_collection.json
+- Public Postman workspace: https://www.postman.com/benthepythondev0/federal-and-sled-grant-pipeline-starter/overview
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Command: `python3 grant_pipeline.py your-grants.csv --as-of 2026-12-15 --csv reports/audit.csv --md reports/summary.md`
+- Local API: `python3 grant_pipeline.py serve examples/grants.csv --port 8765 --as-of 2026-12-15`
+- Routes: `GET /grants`, `GET /grants/{grant_id}`, `GET /summary`, `GET /schema`, `GET /health`
+- Required columns: `grant_id`, `opportunity_title`, `agency_level`, `award_ceiling_usd`, `deadline_date`, `eligibility_fit`
+- Optional columns: `stage`, `owner`, `last_updated`
+- Formulas: `fit_weight` is HIGH 1.0, MEDIUM 0.5, LOW 0.2 and 0 for unknown; `weighted_award_usd = award_ceiling_usd * fit_weight`; `days_to_deadline = deadline_date - as_of`; buckets are `overdue`, `due_7`, `due_30`, `due_60`, `due_90`, `later`
+- Flags: `overdue`, `due_7`, `due_30`, `missing_amount`, `unknown_eligibility_fit`, `unknown_stage`, `stale_update`
+- Verified sample run (12 fictional opportunities, as of 2026-12-15): total award ceiling $7,595,000.00; weighted pipeline $4,314,000.00; 1 overdue ($1,250,000.00); 1 due within 7 days; 3 due in 8 to 30 days; 2 due in 31 to 60 days; 2 due in 61 to 90 days; 3 due after 90 days; 2 stale_update flags.
+
+## Paid pack files
+
+- `federal-sled-grant-ops-pack_workflow.json`: 3-node importable n8n workflow
+- `federal-sled-grant-ops-pack_sample_500.csv`: 500 rows across `grant_id`, `opportunity_title`, `agency_level`, `award_ceiling_usd`, `deadline_date`, `eligibility_fit`
+- `NOTION_TEMPLATE.md`: Notion dashboard blueprint
+- `federal-sled-grant-ops-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup file
+
+## Limits
+
+- The CLI computes from the CSV you supply. It does not search Grants.gov or state portals and does not verify eligibility.
+- The sample rows are fictional and are not live grant opportunities.
+- No legal, tax or financial advice.
