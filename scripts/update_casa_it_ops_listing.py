@@ -149,6 +149,14 @@ def live_values(product_json: dict) -> dict:
     }
 
 
+def file_identity(product_json: dict) -> list[tuple]:
+    # Gumroad signs each file URL per GET, so compare the stable file identity only.
+    return [
+        (f.get("id"), f.get("name"), f.get("size"))
+        for f in product_json.get("files") or []
+    ]
+
+
 def findings(live: dict) -> list[str]:
     out: list[str] = []
     if live.get("name") != TITLE:
@@ -216,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         "tags": after.get("tags"),
         "price": after.get("price"),
         "published": after.get("published"),
-        "files_unchanged": (after.get("files") or []) == (before.get("files") or []),
+        "files_unchanged": file_identity(after) == file_identity(before),
         "findings": findings(after),
     }
     print(json.dumps(report, indent=2, ensure_ascii=False))
