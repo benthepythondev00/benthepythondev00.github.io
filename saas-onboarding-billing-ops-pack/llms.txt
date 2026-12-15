@@ -1,0 +1,26 @@
+# SaaS Onboarding & Billing Ops Pack — Pinterest Rich Pins & Visual Search Catalog
+
+> One-time $89 B2B SaaS operational kit (6.06 KB instant ZIP on Gumroad) combining an importable 3-node n8n workflow JSON, 450-row structured billing CSV dataset, Notion workspace blueprint, ROI spreadsheet calculator, and setup playbook.
+
+## Live Storefront & Checkout
+- [Buy on Gumroad ($89 one-time)](https://benthepythondev.gumroad.com/l/iaftw): Verified live listing (`id=7ulwvZyREkiKaJZPURVBHg==`, 60-day money-back guarantee, Gumroad Merchant of Record VAT invoices).
+
+## Rich Pin & Visual Catalog Surfaces
+- [Product Rich Pin Landing Page](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/): Open Graph `product` + Schema.org `Product` / `SoftwareApplication` JSON-LD, interactive ROI calculator, sample CSV inspector, and 4 vertical 2:3 pins.
+- [Article Rich Pin Architecture Guide](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/guide/): Open Graph `article` + Schema.org `Article` JSON-LD walkthrough of the 3-node n8n `Schedule Trigger -> Fetch Data -> Upsert Sheet` sync pipeline.
+- [Pinterest Catalog RSS XML Feed](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/catalog.xml): RSS 2.0 / Google Merchant (`g:*`) feed ready for Pinterest Business Catalog ingestion.
+- [Visual Catalog JSON Manifest](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pinterest-catalog.json): Structured Pinterest API v5 syndication payloads, dHash fingerprints, and board taxonomy.
+- [Image Sitemap](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/sitemap.xml): XML sitemap with `<image:image>` metadata for visual search crawlers.
+
+## 2:3 Visual Mockup Assets (1400x2100 px)
+- [SaaS Onboarding & Billing Ops Pack — 5-File n8n, CSV & Notion Kit ($89)](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pins/pin-01-overview-2x3.png): 1400x2100 (2:3) vertical mockup for board 'SaaS Operations & Billing Templates'
+- [3-Node n8n SaaS Billing Sync Pipeline — Schedule Trigger to Google Sheets](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pins/pin-02-n8n-pipeline-2x3.png): 1400x2100 (2:3) vertical mockup for board 'n8n Workflow Automation Blueprints'
+- [450-Row SaaS Billing CSV Schema & Notion Onboarding Workspace Blueprint](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pins/pin-03-schema-notion-2x3.png): 1400x2100 (2:3) vertical mockup for board 'Notion Ops Dashboards & CSV Schemas'
+- [SaaS Billing Ops Cost Comparison — $89 One-Time Kit vs Monthly Seats](https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pins/pin-04-roi-benchmark-2x3.png): 1400x2100 (2:3) vertical mockup for board 'B2B RevOps Tools & Cost Calculators'
+
+## Verified Package Contents (6.06 KB ZIP)
+- `saas-onboarding-billing-ops-pack_workflow.json`: 3-node n8n workflow (`scheduleTrigger` -> `httpRequest` -> `googleSheets`)
+- `saas-onboarding-billing-ops-pack_sample_450.csv`: 450 populated rows (`id, entity_name, metric_value, currency, captured_at`)
+- `NOTION_TEMPLATE.md`: Notion database views for tables, pipelines, and operational alerts
+- `saas-onboarding-billing-ops-pack_calculator.csv`: Editable capacity and monthly savings ROI model
+- `PLAYBOOK.md`: Credential wiring and schedule activation checklist

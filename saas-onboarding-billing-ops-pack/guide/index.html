@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Node n8n SaaS Onboarding &amp; Billing Sync Architecture Guide</title>
+  <meta name="description" content="Technical walkthrough for B2B SaaS ops teams: wire a 3-node n8n billing pipeline into Google Sheets and Notion using a 5-column schema and 450-row test dataset.">
+  <link rel="canonical" href="https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/guide/">
+  <link rel="icon" href="/favicon.ico">
+
+  <!-- Pinterest Article Rich Pin & Open Graph Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="benthepythondev Ops Packs">
+  <meta property="og:title" content="How to Build a 3-Node n8n SaaS Onboarding and Billing Sync Pipeline">
+  <meta property="og:description" content="Architecture walkthrough covering Schedule Trigger, HTTP Request data fetch, Google Sheets upsert deduplication, 5-column CSV schema validation, and Notion ops views.">
+  <meta property="og:url" content="https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/guide/">
+  <meta property="og:image" content="https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pins/pin-02-n8n-pipeline-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="og:image:alt" content="Vertical 2:3 dark blueprint diagram showing the 3-node n8n billing pipeline: Schedule Trigger, HTTP Request Fetch Data, and Google Sheets Upsert with 5 mapped schema fields">
+  <meta property="article:published_time" content="2026-12-15T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-15T00:00:00Z">
+  <meta property="article:author" content="Ben">
+  <meta property="article:section" content="SaaS Operations">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3-Node n8n SaaS Onboarding &amp; Billing Sync Guide">
+  <meta name="twitter:description" content="Wire Schedule Trigger -> HTTP Request -> Google Sheets Upsert with a 450-row test CSV and Notion ops views.">
+  <meta name="twitter:image" content="https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pins/pin-02-n8n-pipeline-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gumroad Storefront", "item": "https://benthepythondev.gumroad.com/"}, {"@type": "ListItem", "position": 2, "name": "SaaS Onboarding & Billing Ops Pack", "item": "https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/"}, {"@type": "ListItem", "position": 3, "name": "3-Node n8n SaaS Billing Sync Architecture Guide", "item": "https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/guide/"}]}, {"@type": "Article", "headline": "How to Build a 3-Node n8n SaaS Onboarding and Billing Sync Pipeline", "description": "Step-by-step engineering guide to wiring an n8n Schedule Trigger, HTTP Request billing pull, and idempotent Google Sheets upsert backed by a 5-column CSV schema and Notion ops views.", "image": ["https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pins/pin-02-n8n-pipeline-2x3.png", "https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/pins/pin-03-schema-notion-2x3.png"], "datePublished": "2026-12-15T00:00:00Z", "dateModified": "2026-12-15T00:00:00Z", "author": {"@type": "Person", "name": "Ben", "url": "https://benthepythondev.gumroad.com/"}, "publisher": {"@type": "Organization", "name": "benthepythondev", "url": "https://benthepythondev.gumroad.com/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://benthepythondev00.github.io/saas-onboarding-billing-ops-pack/guide/"}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to article</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../">SaaS Onboarding &amp; Billing Ops Pack</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../">Product Overview</a>
+        <a href="./" aria-current="page">Architecture Guide</a>
+        <a href="../catalog.xml">Catalog XML</a>
+        <a class="btn btn-primary btn-sm" data-gumroad-checkout href="https://benthepythondev.gumroad.com/l/iaftw?utm_source=pinterest&amp;utm_medium=article_rich_pin&amp;utm_campaign=saas_onboarding_billing_ops_pack&amp;utm_content=guide_cta">Get pack &mdash; $89</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap article-layout">
+    <article class="prose">
+      <h1>Build a 3-node n8n SaaS billing sync pipeline</h1>
+      <p style="margin-top:14px;font-size:15px;color:var(--ink-muted);">By Ben &middot; Published 2026-12-15 &middot; SaaS Operations &amp; Automation</p>
+
+      <p style="margin-top:24px;">
+        <strong>Direct answer:</strong> A reliable B2B SaaS onboarding and billing ops pipeline needs only three standard n8n nodes &mdash;
+        <code>scheduleTrigger</code>, <code>httpRequest</code>, and <code>googleSheets</code> set to <code>appendOrUpdate</code> on a stable account <code>id</code>.
+        Pairing that pipeline with a strict five-column CSV schema (<code>id, entity_name, metric_value, currency, captured_at</code>) and three Notion operational views eliminates weekly manual invoice reconciliation without adding recurring per-seat iPaaS or analytics fees.
+      </p>
+
+      <h2>Why billing and onboarding handoffs break between $20k and $250k MRR</h2>
+      <p>
+        Early-stage B2B SaaS teams usually keep payment collection inside Stripe or Paddle, track customer kickoff milestones in Notion, and reconcile invoice totals in spreadsheets before finance reviews. As soon as weekly signups cross five to ten new business accounts, three failure modes show up: duplicate rows after manual CSV exports, mismatched currency totals across USD/EUR/GBP accounts, and delayed alerts when an onboarded workspace has not yet cleared its first invoice check.
+      </p>
+      <p>
+        Paying $599/month ($7,188/year) for an enterprise subscription platform or $99&ndash;$119/month for multi-seat revenue analytics tools solves reporting, but it does not automatically wire your internal Notion onboarding queue to a clean, auditable ledger you control. A small, deterministic n8n workflow running on a fixed schedule closes that operational gap in under an hour.
+      </p>
+
+      <h2>The 3-node n8n execution architecture</h2>
+      <p>
+        Keeping the workflow down to three core built-in nodes keeps failure surfaces small and makes debugging immediate for any RevOps or engineering teammate.
+      </p>
+      <pre class="code-block">{
+  &quot;name&quot;: &quot;SaaS Onboarding &amp; Billing Ops Sync&quot;,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;node-1&quot;,
+      &quot;name&quot;: &quot;Schedule Trigger&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.scheduleTrigger&quot;,
+      &quot;position&quot;: [
+        220,
+        300
+      ],
+      &quot;parameters&quot;: {
+        &quot;rule&quot;: {
+          &quot;interval&quot;: [
+            {
+              &quot;field&quot;: &quot;hours&quot;,
+              &quot;hoursInterval&quot;: 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      &quot;id&quot;: &quot;node-2&quot;,
+      &quot;name&quot;: &quot;Fetch Data&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+      &quot;position&quot;: [
+        500,
+        300
+      ],
+      &quot;parameters&quot;: {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;={{$env.BILLING_METRICS_ENDPOINT}}&quot;,
+        &quot;options&quot;: {
+          &quot;response&quot;: {
+            &quot;response&quot;: {
+              &quot;responseFormat&quot;: &quot;json&quot;
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;id&quot;: &quot;node-3&quot;,
+      &quot;name&quot;: &quot;Upsert Sheet&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.googleSheets&quot;,
+      &quot;position&quot;: [
+        780,
+        300
+      ],
+      &quot;parameters&quot;: {
+        &quot;operation&quot;: &quot;appendOrUpdate&quot;,
+        &quot;matchingColumns&quot;: [
+          &quot;id&quot;
+        ],
+        &quot;columns&quot;: {
+          &quot;mappingMode&quot;: &quot;defineBelow&quot;,
+          &quot;value&quot;: {
+            &quot;id&quot;: &quot;={{$json.id}}&quot;,
+            &quot;entity_name&quot;: &quot;={{$json.entity_name}}&quot;,
+            &quot;metric_value&quot;: &quot;={{$json.metric_value}}&quot;,
+            &quot;currency&quot;: &quot;={{$json.currency}}&quot;,
+            &quot;captured_at&quot;: &quot;={{$json.captured_at}}&quot;
+          }
+        }
+      }
+    }
+  ],
+  &quot;connections&quot;: {
+    &quot;Schedule Trigger&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Fetch Data&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    },
+    &quot;Fetch Data&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Upsert Sheet&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    }
+  }
+}</pre>
+
+      <h2>Validating your 5-column schema on 450 synthetic rows first</h2>
+      <p>
+        Never point a new upsert workflow directly at your production billing ledger on day one. Load the 450-row test dataset (<code>saas-onboarding-billing-ops-pack_sample_450.csv</code>) into a staging Google Sheet first and verify five invariants:
+      </p>
+      <ul class="plain-list">
+        <li><strong>Unique primary key (<code>id</code>):</strong> Re-running the schedule twice must update existing rows in place instead of appending duplicates.</li>
+        <li><strong>Normalized company label (<code>entity_name</code>):</strong> Confirm commas and legal suffixes (GmbH, Ltd, Inc) survive UTF-8 import cleanly.</li>
+        <li><strong>Numeric precision (<code>metric_value</code>):</strong> Verify decimal billing amounts parse as numbers rather than text strings so sheet sums stay accurate.</li>
+        <li><strong>ISO currency codes (<code>currency</code>):</strong> Separate USD, EUR, and GBP rows cleanly before calculating consolidated MRR totals.</li>
+        <li><strong>UTC timestamps (<code>captured_at</code>):</strong> Standardize ISO-8601 timestamps so your Notion alert board can spot stale syncs automatically.</li>
+      </ul>
+
+      <h2>Connecting Notion operational views and ROI tracking</h2>
+      <p>
+        Once Google Sheets holds the idempotent ledger, structure your Notion workspace (detailed in <code>NOTION_TEMPLATE.md</code>) around three focused views: an <strong>Onboarding Queue</strong> grouped by kickoff stage, a <strong>Billing Reconciliation Ledger</strong> sorted by <code>metric_value</code> and <code>currency</code>, and an <strong>Ops Alert Board</strong> filtered to accounts awaiting invoice confirmation.
+      </p>
+      <p>
+        Before rolling out across your team, plug your current weekly reconciliation hours and ops hourly rate into <code>saas-onboarding-billing-ops-pack_calculator.csv</code> (or test it live in the <a href="../#workbench">browser ROI calculator</a>). For most B2B SaaS teams spending four hours a week on manual onboarding and invoice checks, a one-time $89 kit reaches payback inside the first week.
+      </p>
+
+      <h2>Get the ready-to-import 5-file kit</h2>
+      <p>
+        Skip wiring the JSON, 450-row test sheet, Notion schema, and ROI calculator from scratch. Download the verified 6.06 KB ZIP archive directly from our Gumroad storefront with a 60-day money-back guarantee.
+      </p>
+      <p>
+        <a class="btn btn-primary" data-gumroad-checkout href="https://benthepythondev.gumroad.com/l/iaftw?utm_source=pinterest&amp;utm_medium=article_rich_pin&amp;utm_campaign=saas_onboarding_billing_ops_pack&amp;utm_content=guide_cta">Download SaaS Onboarding &amp; Billing Ops Pack &mdash; $89</a>
+      </p>
+    </article>
+
+    <aside class="article-rail">
+      <img src="../pins/pin-02-n8n-pipeline-2x3.png" alt="Vertical 2:3 dark blueprint diagram showing the 3-node n8n billing pipeline: Schedule Trigger, HTTP Request Fetch Data, and Google Sheets Upsert with 5 mapped schema fields" width="1400" height="2100">
+      <h3>Save this 3-node blueprint</h3>
+      <p style="font-size:15px;color:var(--ink-soft);margin:10px 0 16px;">Pin the 1400&times;2100 vertical diagram to your SaaS Ops or n8n board, or download the complete 5-file kit.</p>
+      <div style="display:grid;gap:10px;">
+        <a class="btn btn-primary btn-sm" data-gumroad-checkout href="https://benthepythondev.gumroad.com/l/iaftw?utm_source=pinterest&amp;utm_medium=article_rich_pin&amp;utm_campaign=saas_onboarding_billing_ops_pack&amp;utm_content=guide_cta">Buy 5-file kit &mdash; $89</a>
+        <a class="btn btn-secondary btn-sm" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Fbenthepythondev00.github.io%2Fsaas-onboarding-billing-ops-pack%2Fguide%2F&amp;media=https%3A%2F%2Fbenthepythondev00.github.io%2Fsaas-onboarding-billing-ops-pack%2Fpins%2Fpin-02-n8n-pipeline-2x3.png&amp;description=3-Node+n8n+SaaS+Billing+Sync+Pipeline+%E2%80%94+Schedule+Trigger+to+Google+Sheets+%E2%80%94+Importable+3-node+n8n+workflow+for+B2B+SaaS+onboarding+and+billing+ops%3A+Schedule+Trigger+pulls+billing+telemetry+via+HTTP+Request+and+upserts+clean+rows+%28id%2C+entity_name%2C+metric_value%2C+currency%2C+captured_at%29+into+Google+Sheets+without+monthly+iPaaS+markups." target="_blank" rel="noopener noreferrer">Save Pin on Pinterest</a>
+        <a class="btn btn-secondary btn-sm" href="../">Back to Product Overview</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <strong>SaaS Onboarding &amp; Billing Ops Pack</strong> &middot; Article Rich Pin Guide &middot; Updated 2026-12-15.
+      </div>
+      <div class="footer-links">
+        <a href="../">Product Rich Pin Page</a>
+        <a data-gumroad-checkout href="https://benthepythondev.gumroad.com/l/iaftw?utm_source=pinterest&amp;utm_medium=article_rich_pin&amp;utm_campaign=saas_onboarding_billing_ops_pack&amp;utm_content=guide_cta">Gumroad Storefront ($89)</a>
+        <a href="../catalog.xml">Pinterest Catalog XML</a>
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
