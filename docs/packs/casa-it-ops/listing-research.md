@@ -60,7 +60,7 @@ never claims to include scraping credits or live listings.
   calculator, $99 one-time price and instant ZIP.
 - Gumroad description: definition first sentence, itemized deliverables, who it is for, how to connect live data,
   price/VAT/delivery, six buyer Q&A blocks and links to the owned guide and Casa.it API alternative guide.
-- Gumroad tags: `casa.it`, `italy real estate`, `real estate automation`, `n8n workflow`, `notion template`,
+- Gumroad tags: `casa.it`, `italy real estate`, `real estate ops`, `n8n workflow`, `notion template`,
   `proptech`, `property listings`, `real estate data`, `italian proptech`, `csv dataset`.
 - Owned guide: 59-character meta title, 159-character meta description, seven visible FAQ entries mirrored in
   FAQPage JSON-LD, `keywords` in SoftwareApplication JSON-LD and meta keywords, and a related-guides section linking

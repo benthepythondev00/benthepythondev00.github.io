@@ -34,7 +34,7 @@ CUSTOM_SUMMARY = (
 TAGS = [
     "casa.it",
     "italy real estate",
-    "real estate automation",
+    "real estate ops",
     "n8n workflow",
     "notion template",
     "proptech",
