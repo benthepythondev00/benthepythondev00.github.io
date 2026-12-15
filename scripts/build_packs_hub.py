@@ -1387,6 +1387,21 @@ EXTRA_GUIDES: list[dict[str, str]] = [
             "bundesagentur fur arbeit jobs n8n, apify arbeitsagentur jobs scraper, n8n job alert automation"
         ),
     },
+    {
+        "slug": "best-federal-sled-grant-pipeline-ops-n8n-workflow-template",
+        "name": "Best Federal & SLED Grant Pipeline Ops n8n Workflow Template",
+        "description": (
+            "Buyer guide and n8n sample preview for the Federal & SLED Grant Pipeline Ops Pack "
+            "Gumroad listing (/l/cjbfx, HTTP 200), with sourced n8n templates #21571 (daily 07:00 "
+            "SpecStream federal grant digest) and #24611 (weekday 08:30 UTC Apify tenders and grants)."
+        ),
+        "checkout_url": "https://benthepythondev.gumroad.com/l/cjbfx",
+        "keywords": (
+            "best federal sled grant pipeline ops n8n workflow template, federal grant pipeline n8n workflow, "
+            "sled grant tracking n8n template, federal grant digest slack google sheets, "
+            "government tenders apify n8n"
+        ),
+    },
 ]
 
 
@@ -2526,7 +2541,7 @@ def write_llms_txt() -> None:
         if p.keywords:
             lines.append(f"  - Tracked keywords: {', '.join(p.keywords)}")
     if EXTRA_GUIDES:
-        lines.extend(["", "## Apify actor guides", ""])
+        lines.extend(["", "## Actor and n8n template guides", ""])
         for g in EXTRA_GUIDES:
             lines.append(
                 f"- [{g['name']}]({SITE_ORIGIN}/packs/{g['slug']}/): {g['description']} "
