@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Build deterministic WebMCP client-side agent tool assets for Ben's books catalog.
+"""Build deterministic WebMCP and machine-readable discovery assets for Ben's books catalog.
 
 Generates:
   - books/catalog.json          (15 live Gumroad books, suites, and starter kits)
   - books/webmcp-manifest.json  (W3C WebML CG Draft w3c-webmcp/1.0 tool manifest)
-  - books/llms.txt              (LLM discovery guide for the books catalog)
+  - books/llms.txt              (agent discovery index for the books catalog)
+  - books/index.md              (Markdown twin of the /books/ catalog page)
+  - books/<product>.md          (product Markdown twins, one series page for the six maze volumes)
   - books/README.md             (Setup, usage, and attribution documentation)
-  - sitemap-books.xml           (Standalone sitemap for /books/ assets)
 
 Supports --dry-run (prints plan without writing) and --check (verifies files are up to date).
 """
@@ -18,11 +19,13 @@ import json
 import sys
 from pathlib import Path
 
+from books_markdown import TWIN_BY_ID, render_twin_outputs
+
 ROOT = Path(__file__).resolve().parents[1]
 BOOKS_DIR = ROOT / "books"
 SITE_ORIGIN = "https://benthepythondev00.github.io"
 STORE_ORIGIN = "https://benthepythondev.gumroad.com"
-LAST_VERIFIED = "2026-12-11"
+LAST_VERIFIED = "2026-12-15"
 
 CATALOG: list[dict] = [
     {
@@ -210,6 +213,11 @@ CATALOG: list[dict] = [
 
 
 def build_catalog_payload() -> dict:
+    products = []
+    for item in CATALOG:
+        row = dict(item)
+        row["markdownUrl"] = f"{SITE_ORIGIN}/books/{TWIN_BY_ID[item['id']]}"
+        products.append(row)
     return {
         "schemaVersion": "1.0",
         "updatedAt": LAST_VERIFIED,
@@ -222,7 +230,7 @@ def build_catalog_payload() -> dict:
             {"id": "organizers", "label": "Emergency & Estate Organizers"},
             {"id": "developer-kits", "label": "Developer Starter Kits"},
         ],
-        "products": CATALOG,
+        "products": products,
     }
 
 
@@ -397,15 +405,30 @@ def build_webmcp_manifest() -> dict:
 
 def build_llms_txt() -> str:
     lines = [
-        "# Ben's Printable Books, Workbooks & Digital Suites (WebMCP Catalog)",
+        "# Ben's Printable Books, Workbooks & Digital Suites (Agent Discovery)",
         "",
-        f"> Official catalog and WebMCP (W3C WebML CG Draft) client-side agent tool workbench for 15 live printable books, spreadsheet suites, and organizers sold at {STORE_ORIGIN}/.",
+        f"> Machine-readable discovery index and WebMCP (W3C WebML CG Draft) tool workbench for 15 live printable books, spreadsheet suites, organizers, and developer kits sold at {STORE_ORIGIN}/. Prices and availability verified {LAST_VERIFIED} against the live Gumroad listings.",
         "",
         "## Primary Links",
         f"- [Interactive Catalog & Free Printable Maze Generator]({SITE_ORIGIN}/books/): Search all 15 titles, print a free solvable 8.5x11 sample maze, and inspect or invoke the 5 registered WebMCP tools.",
+        f"- [Markdown Catalog Twin]({SITE_ORIGIN}/books/index.md): Plain-text catalog of all 15 products with prices, formats, setup steps, and direct checkout links.",
         f"- [Official Gumroad Storefront]({STORE_ORIGIN}/): Direct instant-download checkout for every PDF workbook, Excel/Google Sheets suite, and organizer kit.",
-        f"- [Structured Catalog JSON]({SITE_ORIGIN}/books/catalog.json): Machine-readable inventory of all 15 live titles with verified USD prices and Gumroad URLs.",
+        f"- [Structured Catalog JSON]({SITE_ORIGIN}/books/catalog.json): Machine-readable inventory of all 15 live titles with verified USD prices, Gumroad URLs, and Markdown twin URLs.",
         f"- [WebMCP Tool Manifest]({SITE_ORIGIN}/books/webmcp-manifest.json): W3C WebML CG Draft (w3c-webmcp/1.0) schemas for all 5 client-side tools.",
+        "",
+        "## Markdown Twins",
+        "Each product has a Markdown twin with what is inside, who it is for, setup steps, FAQ, and direct checkout link. The six maze volumes share one series twin so the same contents are not repeated six times.",
+        f"- [Catalog index]({SITE_ORIGIN}/books/index.md): Full 15-product catalog, free tools, and buying steps.",
+        f"- [Big Mazes for Kids Ages 4-8, Volumes 2 to 7]({SITE_ORIGIN}/books/big-mazes-kids-4-8.md): Series page listing all six volume checkout links.",
+        f"- [Large Print Mazes for Adults and Seniors, Book 1 Easy]({SITE_ORIGIN}/books/large-print-mazes-seniors-book-1.md): 45 large-print mazes, printing sizes, answer key.",
+        f"- [Bold & Easy Large-Print Vector Mandalas]({SITE_ORIGIN}/books/bold-easy-large-print-mandalas.md): 50 vector mandala pages, paper and license details.",
+        f"- [Cellwork Complete 3-Suite Collection]({SITE_ORIGIN}/books/cellwork-complete-3-suite.md): Bundle of three spreadsheet suites, 37 tabs, $18 saving.",
+        f"- [Cellwork Debt Snowball & Annual Family Finance Suite]({SITE_ORIGIN}/books/cellwork-debt-snowball-suite.md): 12 linked tabs for debt payoff and annual budget.",
+        f"- [Cellwork Small Business & Trade Bookkeeping Suite]({SITE_ORIGIN}/books/cellwork-trade-bookkeeping-suite.md): 11 linked tabs for job costing and bookkeeping.",
+        f"- [Cellwork Wedding Budget & Planning Suite]({SITE_ORIGIN}/books/cellwork-wedding-suite.md): 14 linked tabs for wedding budget and vendor payments.",
+        f"- [ClearLedger 2027]({SITE_ORIGIN}/books/clearledger-2027.md): 8-tab personal finance and 25-debt payoff spreadsheet.",
+        f"- [LegacyVault 2027]({SITE_ORIGIN}/books/legacyvault-2027.md): Fillable emergency and estate organizer kit.",
+        f"- [Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit]({SITE_ORIGIN}/books/chrome-extension-mv3-starter-kit.md): TypeScript MV3 starter with Stripe licensing and CWS API v2 publishing.",
         "",
         "## Registered WebMCP Client-Side Tools (`document.modelContext.registerTool`)",
         "- `search_books_catalog`: Filter by keyword, category (`activity-books`, `spreadsheets`, `organizers`, `developer-kits`), audience, or `maxPriceUsd`.",
@@ -414,29 +437,45 @@ def build_llms_txt() -> str:
         "- `generate_sample_maze`: Deterministically generate and verify a solvable 1-page printable SVG maze (`easy`, `medium`, `senior-large-print`) with optional answer key.",
         "- `prepare_gumroad_checkout_link`: Return a verified `https://benthepythondev.gumroad.com/l/...` URL for human-confirmed checkout.",
         "",
+        "## Buying and Setup",
+        "- Every product is a one-time digital download from Gumroad, with no subscription.",
+        "- Checkout links in the Markdown twins carry `utm_source=llms_txt` attribution. Canonical product URLs are the same Gumroad URLs without query parameters.",
+        "- Printable books use US Letter (8.5 x 11 in) paper at 100% scale unless the product twin says otherwise.",
+        "- Spreadsheet suites include Excel (.xlsx), a Google Sheets import file, and a printable PDF in English and German.",
+        "",
         "## Live Products",
     ]
     for item in CATALOG:
+        twin = TWIN_BY_ID[item["id"]]
         lines.append(
-            f"- [{item['title']}]({item['gumroadUrl']}) (${item['priceUsd']:.2f}) — {item['summary']}"
+            f"- [{item['title']}]({item['gumroadUrl']}) (${item['priceUsd']:.2f}): {item['summary']} "
+            f"[Details]({SITE_ORIGIN}/books/{twin})"
         )
     lines.append("")
     return "\n".join(lines)
 
 
 def build_readme_md() -> str:
-    return f"""# Printable Books & Digital Suites — WebMCP Client-Side Agent Tools
+    return f"""# Printable Books & Digital Suites: WebMCP and Markdown Agent Assets
 
 Live catalog & interactive tool page: **{SITE_ORIGIN}/books/**  
 Official Gumroad storefront: **{STORE_ORIGIN}/**
 
 ## What This Asset Provides
 
-This directory ships a production-ready **WebMCP** (W3C Web Machine Learning Community Group Draft, checked {LAST_VERIFIED}) client-side tool rollout for all **15 live products** in Ben's books, printables, spreadsheet suites, and organizers catalog:
+This directory ships a production-ready **WebMCP** (W3C Web Machine Learning Community Group Draft, checked {LAST_VERIFIED}) and machine-readable discovery rollout for all **15 live products** in Ben's books, printables, spreadsheet suites, organizers, and developer kit catalog:
 
-1. **Interactive Web Page (`index.html`)** — Searchable 15-title catalog, a free deterministic 1-page printable 8.5×11 SVG maze generator with verified BFS answer key, and a live WebMCP Tool Inspector.
-2. **Client-Side Tool Registration (`webmcp.js`)** — Registers 5 structured JSON-Schema tools via `document.modelContext.registerTool` (with `navigator.modelContext` legacy fallback) plus declarative `<form toolname="...">` progressive enhancement.
-3. **Machine-Readable Discovery** — `catalog.json`, `webmcp-manifest.json`, `llms.txt`, and `sitemap-books.xml`.
+1. **Interactive Web Page (`index.html`)**: Searchable 15-title catalog, a free deterministic 1-page printable 8.5x11 SVG maze generator with verified BFS answer key, and a live WebMCP Tool Inspector.
+2. **Client-Side Tool Registration (`webmcp.js`)**: Registers 5 structured JSON-Schema tools via `document.modelContext.registerTool` (with `navigator.modelContext` legacy fallback) plus declarative `<form toolname="...">` progressive enhancement.
+3. **Machine-Readable Discovery**: `catalog.json`, `webmcp-manifest.json`, `llms.txt`, `index.md`, and one Markdown twin per product (the six maze volumes share a series twin).
+
+## Markdown Twins
+
+- `books/index.md` mirrors the catalog page with all 15 products, prices, formats, buying steps, and links to every twin.
+- Product twins live at `books/<id>.md` and cover what is inside, who it is for, setup steps, FAQ, and a Gumroad checkout link with `utm_source=llms_txt` attribution.
+- The Big Mazes volumes 2 to 7 share `books/big-mazes-kids-4-8.md`, which lists all six volume checkout links and avoids six near-identical pages.
+- `books/catalog.json` gives every product a `markdownUrl` field pointing at its twin.
+- `books/llms.txt` indexes every twin and every live product.
 
 ## Registered WebMCP Tools
 
@@ -468,6 +507,7 @@ This directory ships a production-ready **WebMCP** (W3C Web Machine Learning Com
 
 ```bash
 python3 scripts/build_books_webmcp.py --check
+python3 scripts/build_books_webmcp.py --dry-run
 python3 -m unittest tests/test_books_webmcp.py
 npx playwright test e2e/books-webmcp.spec.ts --workers=1
 ```
@@ -494,12 +534,15 @@ def build_sitemap_xml() -> str:
 
 
 def render_outputs() -> dict[Path, str]:
-    return {
+    outputs = {
         BOOKS_DIR / "catalog.json": json.dumps(build_catalog_payload(), indent=2, ensure_ascii=False) + "\n",
         BOOKS_DIR / "webmcp-manifest.json": json.dumps(build_webmcp_manifest(), indent=2, ensure_ascii=False) + "\n",
         BOOKS_DIR / "llms.txt": build_llms_txt(),
         BOOKS_DIR / "README.md": build_readme_md(),
     }
+    for filename, content in render_twin_outputs(CATALOG, SITE_ORIGIN, LAST_VERIFIED).items():
+        outputs[BOOKS_DIR / filename] = content
+    return outputs
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -513,6 +556,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         print(f"[dry-run] books catalog count: {len(CATALOG)} live products ({STORE_ORIGIN}/)")
         print(f"[dry-run] webmcp tools: {len(build_webmcp_manifest()['tools'])}")
+        print(f"[dry-run] markdown twins: {sum(1 for p in outputs if p.suffix == '.md')}")
         for path, content in outputs.items():
             rel = path.relative_to(ROOT)
             status = "update" if path.exists() else "create"
