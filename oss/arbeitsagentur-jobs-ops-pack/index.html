@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Arbeitsagentur Jobs Ops CLI (Python) | Jobs Ops Starter</title>
+<meta name="description" content="Free MIT-licensed Python CLI that normalizes Arbeitsagentur job CSV or JSON exports into a duplicate-free alert feed, Google Sheets-ready CSV and JSON audit report. No dependencies.">
+<link rel="canonical" href="https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Arbeitsagentur Jobs Ops CLI">
+<meta property="og:description" content="Normalize job exports, drop duplicate references, flag bad data and emit only new or changed jobs with one Python command.">
+<meta property="og:url" content="https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Arbeitsagentur Jobs Ops CLI">
+<meta name="twitter:description" content="Python CLI for recruiting ops: clean Arbeitsagentur job exports, dedupe, monitor changes, export Sheets-ready CSV and JSON.">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Free Arbeitsagentur Jobs Ops CLI",
+      "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/",
+      "description": "Free MIT-licensed Python CLI that normalizes Arbeitsagentur job exports into a duplicate-free alert feed.",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "job-ops",
+      "alternateName": "Arbeitsagentur Jobs Ops Pack free starter CLI",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "softwareVersion": "1.0.0",
+      "description": "Python 3.11+ command line tool that normalizes Arbeitsagentur job exports (CSV or JSON) into a duplicate-free alert feed, flags bad salaries, timestamps, URLs and booleans, exports a Google Sheets-ready CSV and emits only new or changed jobs per monitor id.",
+      "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/",
+      "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/arbeitsagentur-jobs-ops-pack",
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "Normalize CSV and JSON job exports with header aliases",
+        "Support the 5-column schema from the Arbeitsagentur Jobs Ops Pack",
+        "Drop repeated job references and list them in duplicates.csv",
+        "Flag bad salaries, timestamps, dates, URLs and booleans without crashing",
+        "Write jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv and report.json",
+        "Emit only new or changed jobs with a per-monitor state file",
+        "Compute payback from hours saved, hourly rate and replaced SaaS cost"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to normalize an Arbeitsagentur job export into an alert feed",
+      "totalTime": "PT2M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Clone the repository",
+          "text": "Clone the public GitHub repository and change into the oss/arbeitsagentur-jobs-ops-pack directory. Python 3.11 or newer is required and there are no third-party dependencies."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Run normalize on your export",
+          "text": "Run python3 job_ops.py normalize your_export.csv --out out. The command accepts CSV or JSON and prints a one-line JSON summary."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Review the report and import the handoff",
+          "text": "Open out/report.json and out/duplicates.csv to review flagged rows, then import out/sheets.csv into Google Sheets, or run the monitor command before an n8n alert step to emit only new or changed jobs."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the job-ops CLI really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download that adds an n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart playbook."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which input formats does job-ops accept?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It accepts UTF-8 CSV files, JSON arrays of objects, or JSON objects containing a rows, jobs, items or data array. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the Arbeitsagentur Jobs Ops Pack (id, entity_name, metric_value, currency, captured_at) is supported through aliases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does job-ops avoid sending duplicate job alerts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The monitor command stores one fingerprint per job id in a local state file keyed by monitor id. The fingerprint covers the job fields but not captured_at, so a fresh fetch timestamp does not trigger a false change. A job not in the state file is emitted as new, a known job whose fingerprint changed is emitted as changed, and unchanged jobs are skipped."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to rows with invalid data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The run does not crash. Invalid remote or full-time booleans become false, an invalid URL is cleared, a non-numeric salary is written as empty, a negative salary is kept and flagged, an invalid timestamp or date becomes empty, and a bad currency code is kept but flagged. Every warning appears in report.json with its row number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the free CLI scrape job boards or send data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It reads local CSV or JSON files and writes only to the directory you pass with --out and the state file you pass with --state. It does not call an API, send email, or store data in a hosted service."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--paper:#f2f4f6;--panel:#fff;--ink:#14181d;--muted:#4d5660;--line:#c9cfd6;--accent:#0d4ea6;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+  a{color:#083571}
+  .wrap{width:min(100% - 36px,960px);margin:0 auto}
+  header{border-bottom:1px solid var(--line);background:var(--panel)}
+  .bar{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
+  .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent);color:#fff;font:700 13px/1 var(--mono)}
+  main{padding:48px 0 64px}
+  h1{margin:0 0 12px;font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.02em}
+  .lead{margin:0 0 30px;color:var(--muted);max-width:64ch;font-size:18px}
+  h2{margin:40px 0 12px;font-size:23px;line-height:1.25}
+  h3{margin:22px 0 8px;font-size:18px}
+  p{margin:0 0 14px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+  .tags li{background:#e7ebef;border-radius:5px;padding:5px 8px;color:var(--muted)}
+  pre{margin:12px 0;padding:16px;background:#14181d;color:#f1f5f9;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 var(--mono)}
+  code{font-family:var(--mono);font-size:.94em}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#e7ebef;font-weight:600}
+  details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--panel);margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:10px 0 0;color:var(--muted)}
+  .cta-band{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#0d4ea6;color:#fff;border-radius:10px;padding:22px;margin:36px 0 10px}
+  .cta-band p{margin:0;max-width:56ch}
+  .cta-band a{color:#fff}
+  .btn-primary,.btn-secondary{display:inline-block;border-radius:8px;padding:11px 16px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .btn-primary{background:#fff;color:#0d4ea6!important}
+  .btn-secondary{border:1px solid #fff;color:#fff}
+  footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px}
+  footer a{color:var(--muted)}
+  @media (max-width:560px){
+    .cta-band{align-items:flex-start}
+    table{font-size:14px}
+    th,td{padding:8px 6px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://benthepythondev00.github.io/"><span class="mark" aria-hidden="true">bp</span><span>benthepythondev / OSS starters</span></a>
+    <a href="https://benthepythondev00.github.io/llms.txt">llms.txt</a>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Free Arbeitsagentur jobs ops CLI</h1>
+  <p class="lead">One Python command turns a CSV or JSON job export into a duplicate-free alert feed, a Google Sheets-ready table and a JSON report. Run it locally before you decide whether the paid n8n workflow pack is worth buying.</p>
+  <ul class="tags">
+    <li>MIT</li>
+    <li>Python 3.11+</li>
+    <li>No API key</li>
+    <li>No dependencies</li>
+    <li>5 output files</li>
+  </ul>
+
+  <div class="panel">
+    <h2>Quickstart</h2>
+    <pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack
+python3 job_ops.py normalize examples/sample_jobs.csv --out out</code></pre>
+    <p>The run reads 20 sample rows, accepts 19, drops 1 duplicate and records 10 warnings. It prints:</p>
+    <pre><code>{"accepted": 19, "duplicates": 1, "out": "out", "rows_read": 20, "warnings_count": 10}</code></pre>
+    <p>Audit without writing files, run a change-only monitor, or model payback:</p>
+    <pre><code>python3 job_ops.py audit examples/sample_jobs.csv
+python3 job_ops.py monitor examples/sample_jobs.csv --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs
+python3 job_ops.py payback</code></pre>
+  </div>
+
+  <h2>What it does</h2>
+  <p>The CLI reads Arbeitsagentur job exports or the 5-column schema from the paid pack (<code>id, entity_name, metric_value, currency, captured_at</code>). It maps common header aliases, converts timestamps to UTC, parses booleans and salaries, flags bad values instead of crashing, and writes deterministic outputs for the same input.</p>
+  <p>The <code>monitor</code> command stores one fingerprint per job id in a local state file per monitor id. The fingerprint leaves out <code>captured_at</code>, so a repeated fetch does not count as a change. New jobs are emitted as <code>new</code> and changed jobs as <code>changed</code>, matching the <code>onlyChanges</code> plus <code>monitorId</code> pattern used in an n8n run.</p>
+
+  <h2>Commands and outputs</h2>
+  <table>
+    <thead><tr><th>Command</th><th>What it writes or returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>normalize INPUT --out DIR</code></td><td><code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code></td></tr>
+      <tr><td><code>audit INPUT</code></td><td>Same report as JSON, no files written</td></tr>
+      <tr><td><code>monitor INPUT --state FILE --out DIR</code></td><td><code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>, and an atomic state update</td></tr>
+      <tr><td><code>payback</code></td><td>Monthly time value, monthly benefit, payback days and first-year net</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Payback defaults</h2>
+  <p>With 4 hours saved per week, $65 per hour, $0 per month replaced SaaS and the $99 pack price, the model returns $1,126.67 monthly time value, $1,126.67 monthly benefit, 2.67 days payback and $13,421.04 first-year net. Every input can be overridden with a CLI flag. These are editable model inputs, not a guarantee of savings.</p>
+
+  <h2>Frequently asked questions</h2>
+  <details>
+    <summary>Is the job-ops CLI really free?</summary>
+    <p>Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download that adds an n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart playbook.</p>
+  </details>
+  <details>
+    <summary>Which input formats does job-ops accept?</summary>
+    <p>It accepts UTF-8 CSV files, JSON arrays of objects, or JSON objects containing a rows, jobs, items or data array. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the Arbeitsagentur Jobs Ops Pack (id, entity_name, metric_value, currency, captured_at) is supported through aliases.</p>
+  </details>
+  <details>
+    <summary>How does job-ops avoid sending duplicate job alerts?</summary>
+    <p>The monitor command stores one fingerprint per job id in a local state file keyed by monitor id. The fingerprint covers the job fields but not captured_at, so a fresh fetch timestamp does not trigger a false change. A job not in the state file is emitted as new, a known job whose fingerprint changed is emitted as changed, and unchanged jobs are skipped.</p>
+  </details>
+  <details>
+    <summary>What happens to rows with invalid data?</summary>
+    <p>The run does not crash. Invalid remote or full-time booleans become false, an invalid URL is cleared, a non-numeric salary is written as empty, a negative salary is kept and flagged, an invalid timestamp or date becomes empty, and a bad currency code is kept but flagged. Every warning appears in report.json with its row number.</p>
+  </details>
+  <details>
+    <summary>Does the free CLI scrape job boards or send data anywhere?</summary>
+    <p>No. It reads local CSV or JSON files and writes only to the directory you pass with --out and the state file you pass with --state. It does not call an API, send email, or store data in a hosted service.</p>
+  </details>
+
+  <div class="cta-band">
+    <p><strong>Need the ready-to-import n8n workflow, 500-row sample, Notion blueprint and ROI calculator?</strong> The Arbeitsagentur Jobs Ops Pack is $99 one-time on Gumroad. The free CLI stays free either way.</p>
+    <div>
+      <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=docs&amp;utm_campaign=factory_bundles" rel="noopener">Get the $99 pack</a>
+      <a class="btn-secondary" href="https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/" rel="noopener">Read the buyer guide</a>
+    </div>
+  </div>
+
+  <h2>Source files</h2>
+  <p><a href="job_ops.py">job_ops.py</a>, <a href="README.md">README.md</a>, <a href="SKILL.md">SKILL.md</a>, <a href="llms.txt">llms.txt</a>, <a href="examples/sample_jobs.csv">examples/sample_jobs.csv</a>, <a href="examples/sample_jobs.json">examples/sample_jobs.json</a>, <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>, <a href="LICENSE">LICENSE</a>.</p>
+</main>
+<footer>
+  <div class="wrap">Published 2026-12-15 by benthepythondev. Free starter for the <a href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=footer&amp;utm_campaign=factory_bundles" rel="noopener">Arbeitsagentur Jobs Ops Pack</a>. <a href="llms.txt">Starter llms.txt</a>.</div>
+</footer>
+</body>
+</html>
