@@ -40,7 +40,7 @@ def _extract_jsonld(html_text: str) -> list[dict]:
 
 def test_build_generates_all_pages_and_assets():
     files = build()
-    assert len(files) == 18  # css, js, index, 13 guides, llms.txt, sitemap-packs.xml
+    assert len(files) == 32  # css, js, index, 13 guides, 13 md twins, index.md, llms.txt, sitemap-packs.xml
     assert (OUT_DIR / "index.html").is_file()
     assert (OUT_DIR / "packs.css").is_file()
     assert (OUT_DIR / "packs.js").is_file()
@@ -71,6 +71,12 @@ def test_every_html_page_has_gtm_attribution_canonical_and_clean_jsonld():
         assert GTM_ID in text, f"Missing GTM container on {path}"
         assert f'<link rel="canonical" href="{expected_canonical}">' in text
         assert 'href="https://listingrail.com/packs/llms.txt"' in text
+        expected_md = (
+            f"{SITE_ORIGIN}/packs/index.md"
+            if path.parent == OUT_DIR
+            else f"{SITE_ORIGIN}/packs/{path.parent.name}.md"
+        )
+        assert f'<link rel="alternate" type="text/markdown" href="{expected_md}"' in text
         assert "data-gumroad-checkout" in text
 
         # Verify clean JSON-LD: zero bare Product schema without reviews
@@ -154,3 +160,51 @@ def test_best_buy_pack_page_links_live_actor_and_verified_facts():
     assert f"https://listingrail.com/packs/{slug}/" in llms
     sitemap = (OUT_DIR / "sitemap-packs.xml").read_text(encoding="utf-8")
     assert f"https://listingrail.com/packs/{slug}/" in sitemap
+
+
+def test_markdown_twins_exist_and_are_unique():
+    import hashlib
+
+    md_files = [OUT_DIR / "index.md"] + [OUT_DIR / f"{p.slug}.md" for p in PACKS]
+    assert len(md_files) == 14
+    hashes = set()
+    for path in md_files:
+        assert path.is_file(), f"Missing Markdown twin {path}"
+        text = path.read_text(encoding="utf-8")
+        assert len(text) > 3000, f"Thin Markdown twin {path}"
+        hashes.add(hashlib.sha256(text.encode()).hexdigest())
+    assert len(hashes) == 14, "Markdown twins must be unique per product"
+
+
+def test_each_pack_markdown_twin_is_complete_and_attributed():
+    from scripts.build_packs_hub import attributed_checkout
+
+    for p in PACKS:
+        text = (OUT_DIR / f"{p.slug}.md").read_text(encoding="utf-8")
+        assert f"# {p.name}" in text
+        assert f"${p.price_usd}" in text
+        assert attributed_checkout(p.gumroad_url) in text
+        assert "utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles" in text
+        assert f"{SITE_ORIGIN}/packs/{p.slug}/" in text
+        assert p.csv_filename in text
+        assert p.workflow_filename in text
+        assert p.faqs[0][0] in text
+        assert "## FAQ" in text
+        assert "## How to set it up and use it" in text
+        assert "## Tradeoffs and limits" in text
+        assert "## Honest comparison" in text
+        assert "https://benthepythondev.gumroad.com/" in text
+        # Target asset must not point buyers at the deindexed GitHub Pages host.
+        assert "benthepythondev00.github.io" not in text
+
+
+def test_llms_txt_and_index_md_link_every_twin():
+    llms = (OUT_DIR / "llms.txt").read_text(encoding="utf-8")
+    index_md = (OUT_DIR / "index.md").read_text(encoding="utf-8")
+    assert f"Markdown index: {SITE_ORIGIN}/packs/index.md" in llms
+    assert f"{SITE_ORIGIN}/packs/" in index_md
+    for p in PACKS:
+        assert f"Markdown twin: {SITE_ORIGIN}/packs/{p.slug}.md" in llms
+        assert f"{SITE_ORIGIN}/packs/{p.slug}.md" in index_md
+        assert p.gumroad_url in index_md
+        assert p.name in index_md
