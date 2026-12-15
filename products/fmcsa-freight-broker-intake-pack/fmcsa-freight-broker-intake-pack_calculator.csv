@@ -1,0 +1,13 @@
+section,parameter,value,unit,formula_or_notes
+Input,carrier_intake_reviews_per_month,600,reviews/mo,Expected monthly carrier intake rows
+Input,hourly_ops_rate_usd,32,USD/hour,Blended broker onboarding staff hourly cost
+Input,minutes_per_manual_review,12,minutes,"Manual FMCSA authority, insurance and packet check"
+Input,minutes_per_automated_review,2,minutes,Review time after the workflow flags exceptions
+Input,carrier_vetting_saas_monthly_usd,500,USD/month,Descartes MyCarrierPortal listed starting price (verify current pricing)
+Model,hours_saved_per_month,=B2*(B4-B5)/60,hours,Saved review time
+Model,monthly_labor_saving_usd,=B7*B3,USD/month,Value of hours saved
+Model,monthly_total_value_usd,=B8+B6,USD/month,Labor saving plus avoided vetting SaaS fee
+Input,pack_price_usd,99,USD,One-time Gumroad price
+Model,payback_days,=B10/(B9/30),days,Days to recover the pack price
+Model,year1_net_saving_usd,=B9*12-B10,USD,First-year net value after pack price
+Model,rows_processed_per_year,=B2*12,rows,Annual intake volume
