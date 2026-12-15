@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factory Bundles NLWeb API &amp; Schema.org MCP Server</title>
+  <meta name="description" content="Query 13 one-time B2B ops packs through a live NLWeb POST /ask API and Schema.org MCP server. Typed JSON with prices, sample CSV schemas, n8n workflow details, and Gumroad checkout links.">
+  <link rel="canonical" href="https://factory-bundles-nlweb.netlify.app/">
+  <link rel="alternate" type="text/markdown" href="https://factory-bundles-nlweb.netlify.app/llms.txt" title="LLM reference">
+  <link rel="alternate" type="application/json" href="https://factory-bundles-nlweb.netlify.app/catalog.json" title="Catalog JSON">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Factory Bundles">
+  <meta property="og:url" content="https://factory-bundles-nlweb.netlify.app/">
+  <meta property="og:title" content="Factory Bundles NLWeb API &amp; Schema.org MCP Server">
+  <meta property="og:description" content="A public NLWeb POST /ask endpoint and Schema.org MCP server over 13 one-time B2B ops packs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#171715">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Factory Bundles", "item": "https://benthepythondev.gumroad.com/"}, {"@type": "ListItem", "position": 2, "name": "NLWeb and MCP API", "item": "https://factory-bundles-nlweb.netlify.app/"}]}, {"@type": "WebAPI", "name": "Factory Bundles NLWeb and Schema.org MCP API", "description": "Public NLWeb v0.55 conversational endpoint at POST /ask and Schema.org MCP server at POST /mcp over 13 one-time B2B ops packs.", "url": "https://factory-bundles-nlweb.netlify.app/", "documentation": "https://factory-bundles-nlweb.netlify.app/llms.txt", "provider": {"@type": "Organization", "name": "Factory Bundles", "url": "https://benthepythondev.gumroad.com/"}, "sameAs": ["https://listingrail.com/packs/", "https://factory-bundles-nlweb.netlify.app/llms.txt"], "termsOfService": "https://listingrail.com/terms/", "potentialAction": [{"@type": "SearchAction", "name": "ask", "target": {"@type": "EntryPoint", "urlTemplate": "https://factory-bundles-nlweb.netlify.app/ask", "httpMethod": "POST", "encodingType": "application/json"}, "query-input": "required name=query"}]}, {"@type": "ItemList", "name": "Factory Bundles B2B Ops Packs", "numberOfItems": 13, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Agency Automated Client KPI & Alerting Pack", "url": "https://listingrail.com/packs/agency-client-kpi-alerting/"}, {"@type": "ListItem", "position": 2, "name": "B2B Data Ops & Enrichment Automation Pack", "url": "https://listingrail.com/packs/b2b-data-ops-enrichment/"}, {"@type": "ListItem", "position": 3, "name": "B2B Recruiting Sourcing & ATS Ops Pack", "url": "https://listingrail.com/packs/b2b-recruiting-sourcing-ats/"}, {"@type": "ListItem", "position": 4, "name": "Cars.com Ops Pack", "url": "https://listingrail.com/packs/cars-com-ops/"}, {"@type": "ListItem", "position": 5, "name": "Casa.it Ops Pack", "url": "https://listingrail.com/packs/casa-it-ops/"}, {"@type": "ListItem", "position": 6, "name": "Construction Takeoff & Bid Tracking Ops Pack", "url": "https://listingrail.com/packs/construction-takeoff-bid-tracking/"}, {"@type": "ListItem", "position": 7, "name": "Creator UGC Sponsorship & Rate-Card Ops Pack", "url": "https://listingrail.com/packs/creator-ugc-sponsorship-rate-card/"}, {"@type": "ListItem", "position": 8, "name": "E-Commerce Competitor Pricing & SKU Audit Pack", "url": "https://listingrail.com/packs/ecommerce-competitor-pricing-sku-audit/"}, {"@type": "ListItem", "position": 9, "name": "Federal & SLED Grant Pipeline Ops Pack", "url": "https://listingrail.com/packs/federal-sled-grant-pipeline/"}, {"@type": "ListItem", "position": 10, "name": "FMCSA Freight Broker Intake & Carrier Ops Pack", "url": "https://listingrail.com/packs/fmcsa-freight-broker-intake-pack/"}, {"@type": "ListItem", "position": 11, "name": "Remote Jobs Ops Pack", "url": "https://listingrail.com/packs/remote-jobs-ops-pack/"}, {"@type": "ListItem", "position": 12, "name": "Best Buy & Price Change Monitor Ops Pack", "url": "https://listingrail.com/packs/best-best-buy-price-change-monitor-ops-n8n-workflow-template/"}, {"@type": "ListItem", "position": 13, "name": "Paid Search Negative-Keyword & CRO Pack", "url": "https://listingrail.com/packs/paid-search-negative-keyword-cro-pack/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Factory Bundles NLWeb endpoint?", "acceptedAnswer": {"@type": "Answer", "text": "The NLWeb endpoint at POST /ask accepts an NLWeb v0.55 JSON request with a natural-language query and returns typed Schema.org SoftwareApplication results for the 13 Factory Bundles B2B ops packs. Each result carries the pack price, deliverables, buyer-guide URL, and an attributed Gumroad checkout link."}}, {"@type": "Question", "name": "What does the Schema.org MCP server at POST /mcp return?", "acceptedAnswer": {"@type": "Answer", "text": "The MCP server speaks Streamable HTTP JSON-RPC and exposes four read-only tools: search_packs, get_pack, list_packs, and recommend_pack. Every tool returns Schema.org JSON, including ItemList and SoftwareApplication records with offers, feature lists, FAQPage data, and checkout actions."}}, {"@type": "Question", "name": "Does the API cost anything or require a key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both endpoints are public and read-only, with no API key required. The packs themselves are one-time purchases on Gumroad between $49 and $139 with a 60-day money-back guarantee."}}, {"@type": "Question", "name": "How do I connect the MCP server to Claude or Cursor?", "acceptedAnswer": {"@type": "Answer", "text": "Add https://factory-bundles-nlweb.netlify.app/mcp as a remote Streamable HTTP MCP server. Claude Code can use: claude mcp add --transport http factory-bundles https://factory-bundles-nlweb.netlify.app/mcp. Cursor and other clients use a JSON mcpServers entry with the same URL."}}, {"@type": "Question", "name": "Are the prices and pack details verified?", "acceptedAnswer": {"@type": "Answer", "text": "The catalog was built from the 13 live Gumroad listings and their Listingrail buyer guides on 2026-12-15. Prices, ZIP sizes, sample CSV row counts, and n8n workflow node counts match the live listings. Checkout links carry utm_source=nlweb and utm_campaign=factory_bundles attribution."}}]}]}</script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">FB</span>
+      <span class="brand-name">Factory Bundles</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#try">Try /ask</a>
+      <a href="#endpoints">Endpoints</a>
+      <a href="#packs">Packs</a>
+      <a href="#setup">Setup</a>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/" rel="noopener">Browse on Gumroad</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="spec-line">NLWeb v0.55 <span aria-hidden="true">/</span> MCP Streamable HTTP <span aria-hidden="true">/</span> 13 live packs</p>
+        <h1>Ask the 13-pack catalog in plain language</h1>
+        <p class="lede">A public NLWeb endpoint at <code>POST /ask</code> and a Schema.org MCP server at <code>POST /mcp</code> for the Factory Bundles B2B ops packs. Agents get typed JSON with prices, workflow details, sample CSV schemas, and direct Gumroad checkout links.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#try">Run a live query</a>
+          <a class="btn-secondary" href="#setup">Connect an MCP client</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Packs</dt><dd>13</dd></div>
+          <div><dt>Price range</dt><dd>$49 to $139 one-time</dd></div>
+          <div><dt>Auth</dt><dd>None, read-only</dd></div>
+          <div><dt>Tools</dt><dd>search_packs, get_pack, list_packs, recommend_pack</dd></div>
+        </dl>
+      </div>
+
+      <section class="console" id="try" aria-labelledby="console-title">
+        <div class="console-bar">
+          <h2 id="console-title">Live request</h2>
+          <span class="method">POST /ask</span>
+        </div>
+        <form id="ask-form" class="console-form">
+          <label for="ask-input">Natural-language query</label>
+          <div class="input-row">
+            <input id="ask-input" name="query" type="text" value="freight broker carrier onboarding under $100" autocomplete="off" spellcheck="false">
+            <button type="submit">Send</button>
+          </div>
+        </form>
+        <div class="samples" aria-label="Example queries">
+          <button type="button" class="sample" data-q="freight broker carrier onboarding under $100">Freight onboarding</button>
+          <button type="button" class="sample" data-q="construction bid tracking">Construction bids</button>
+          <button type="button" class="sample" data-q="Shopify SKU pricing audit">Shopify SKU audit</button>
+          <button type="button" class="sample" data-q="cheapest pack">Cheapest pack</button>
+        </div>
+        <div class="response-head">
+          <span id="response-meta" role="status">Response</span>
+          <button type="button" id="copy-json" class="text-btn">Copy JSON</button>
+        </div>
+        <pre id="ask-output" tabindex="0" aria-live="polite"><code>Send a query to call the endpoint.</code></pre>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="endpoints">
+    <div class="wrap">
+      <h2>What the two endpoints return</h2>
+      <p class="answer-block">The Factory Bundles NLWeb API exposes the same 13-product catalog through two agent-friendly interfaces. <strong>POST /ask</strong> follows NLWeb v0.55: send a natural-language query, receive a <code>results</code> array of Schema.org <code>SoftwareApplication</code> objects with offers, feature lists, actions, and grounding links. <strong>POST /mcp</strong> is a read-only MCP server over Streamable HTTP JSON-RPC with four tools that return Schema.org <code>ItemList</code> and <code>SoftwareApplication</code> JSON. Neither endpoint requires a key, and checkout links carry <code>utm_source=nlweb</code> attribution.</p>
+
+      <div class="endpoint-grid">
+        <article class="endpoint">
+          <h3><span class="verb">POST</span> /ask</h3>
+          <p>NLWeb v0.55 conversational search. Response formats: <code>conversational_search</code> (default) and <code>chatgpt_app</code>. Modes: <code>list</code>, <code>summarize</code>. Set <code>prefer.streaming: true</code> for Server-Sent Events.</p>
+          <pre><code>curl -s https://factory-bundles-nlweb.netlify.app/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"freight broker carrier onboarding under $100"},"prefer":{"mode":"list, summarize"}}'</code></pre>
+          <table class="spec-table">
+            <caption>Accepted query fields</caption>
+            <tbody>
+              <tr><th scope="row"><code>query.text</code></th><td>Required natural-language request.</td></tr>
+              <tr><th scope="row"><code>query.maxPrice</code></th><td>Optional maximum USD price (also parsed from text such as "under $100").</td></tr>
+              <tr><th scope="row"><code>query.category</code></th><td>Optional category substring, for example "RevOps &amp; Data".</td></tr>
+              <tr><th scope="row"><code>query.team</code></th><td>Optional team substring, for example "freight".</td></tr>
+              <tr><th scope="row"><code>prefer</code></th><td><code>response_format</code>, <code>mode</code>, <code>streaming</code>.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="endpoint">
+          <h3><span class="verb">POST</span> /mcp</h3>
+          <p>MCP Streamable HTTP server. Supported JSON-RPC methods: <code>initialize</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>, <code>resources/list</code>, <code>resources/read</code>, <code>prompts/list</code>. No session state is stored between calls.</p>
+          <pre><code>curl -s https://factory-bundles-nlweb.netlify.app/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_packs","arguments":{"query":"construction bid tracking","limit":3}}}'</code></pre>
+          <table class="spec-table">
+            <caption>MCP tools</caption>
+            <tbody>
+              <tr><th scope="row"><code>search_packs</code></th><td>Search by need, category, team, or budget. Returns a Schema.org ItemList.</td></tr>
+              <tr><th scope="row"><code>get_pack</code></th><td>Full SoftwareApplication record for one slug, with FAQPage and additional properties.</td></tr>
+              <tr><th scope="row"><code>list_packs</code></th><td>All 13 packs ordered by price as a Schema.org ItemList.</td></tr>
+              <tr><th scope="row"><code>recommend_pack</code></th><td>Up to three packs for a stated goal and budget, with matched terms.</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="packs">
+    <div class="wrap">
+      <h2>All 13 packs in the catalog</h2>
+      <p class="section-intro">Prices, workflow node counts, and sample CSV sizes come from the live Gumroad listings and Listingrail buyer guides, verified 2026-12-15. Every pack is a one-time purchase from $49 to $139 with a 60-day money-back guarantee.</p>
+      <div class="table-scroll">
+        <table class="pack-table">
+          <thead>
+            <tr><th scope="col">Pack</th><th scope="col">Team</th><th scope="col">Price</th><th scope="col">n8n workflow</th><th scope="col">Sample CSV</th><th scope="col">Checkout</th></tr>
+          </thead>
+          <tbody>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/agency-client-kpi-alerting/">Agency Automated Client KPI &amp; Alerting Pack</a></th>
+          <td>Marketing &amp; dev-data agencies</td>
+          <td>$49</td>
+          <td>4 nodes / agency-client-reporting-pack_workflow.json</td>
+          <td>300 rows / agency-client-reporting-pack_sample_300.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="agency-client-kpi-alerting" rel="noopener">Gumroad ($49)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/b2b-data-ops-enrichment/">B2B Data Ops &amp; Enrichment Automation Pack</a></th>
+          <td>RevOps &amp; B2B data teams</td>
+          <td>$129</td>
+          <td>4 nodes / b2b-data-ops-enrichment-pack_workflow.json</td>
+          <td>1,000 rows / b2b-data-ops-enrichment-pack_sample_1000.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/rdpjif?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="b2b-data-ops-enrichment" rel="noopener">Gumroad ($129)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/b2b-recruiting-sourcing-ats/">B2B Recruiting Sourcing &amp; ATS Ops Pack</a></th>
+          <td>Recruiting &amp; talent ops teams</td>
+          <td>$79</td>
+          <td>3 nodes / b2b-recruiting-sourcing-ops-pack_workflow.json</td>
+          <td>600 rows / b2b-recruiting-sourcing-ops-pack_sample_600.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/ncfbzg?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="b2b-recruiting-sourcing-ats" rel="noopener">Gumroad ($79)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/cars-com-ops/">Cars.com Ops Pack</a></th>
+          <td>automotive data &amp; dealership ops teams</td>
+          <td>$59</td>
+          <td>3 nodes / cars-com-ops-pack_workflow.json</td>
+          <td>400 rows / cars-com-ops-pack_sample_400.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/bcqxup?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="cars-com-ops" rel="noopener">Gumroad ($59)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/casa-it-ops/">Casa.it Ops Pack</a></th>
+          <td>Italian proptech &amp; brokerage teams</td>
+          <td>$99</td>
+          <td>3 nodes / casa-it-ops-pack_workflow.json</td>
+          <td>600 rows / casa-it-ops-pack_sample_600.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/eueaqv?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="casa-it-ops" rel="noopener">Gumroad ($99)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/construction-takeoff-bid-tracking/">Construction Takeoff &amp; Bid Tracking Ops Pack</a></th>
+          <td>Estimators &amp; general contractors</td>
+          <td>$139</td>
+          <td>3 nodes / construction-takeoff-bid-ops-pack_workflow.json</td>
+          <td>550 rows / construction-takeoff-bid-ops-pack_sample_550.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/noheb?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="construction-takeoff-bid-tracking" rel="noopener">Gumroad ($139)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/creator-ugc-sponsorship-rate-card/">Creator UGC Sponsorship &amp; Rate-Card Ops Pack</a></th>
+          <td>Creator partnerships &amp; UGC agencies</td>
+          <td>$59</td>
+          <td>3 nodes / creator-ugc-sponsorship-ops-pack_workflow.json</td>
+          <td>350 rows / creator-ugc-sponsorship-ops-pack_sample_350.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/scekld?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="creator-ugc-sponsorship-rate-card" rel="noopener">Gumroad ($59)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/ecommerce-competitor-pricing-sku-audit/">E-Commerce Competitor Pricing &amp; SKU Audit Pack</a></th>
+          <td>Shopify &amp; DTC catalog teams</td>
+          <td>$59</td>
+          <td>5 nodes / ecom-catalog-pricing-pack_workflow.json</td>
+          <td>750 rows / ecom-catalog-pricing-pack_sku_audit_750.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/oncwp?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="ecommerce-competitor-pricing-sku-audit" rel="noopener">Gumroad ($59)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/federal-sled-grant-pipeline/">Federal &amp; SLED Grant Pipeline Ops Pack</a></th>
+          <td>Grant writers, nonprofits &amp; SLED teams</td>
+          <td>$89</td>
+          <td>3 nodes / federal-sled-grant-ops-pack_workflow.json</td>
+          <td>500 rows / federal-sled-grant-ops-pack_sample_500.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/cjbfx?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="federal-sled-grant-pipeline" rel="noopener">Gumroad ($89)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/fmcsa-freight-broker-intake-pack/">FMCSA Freight Broker Intake &amp; Carrier Ops Pack</a></th>
+          <td>US freight brokers &amp; carrier onboarding teams</td>
+          <td>$99</td>
+          <td>7 nodes / fmcsa-freight-broker-intake-pack_workflow.json</td>
+          <td>600 rows / fmcsa-freight-broker-intake-pack_sample_600.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/wycmc?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="fmcsa-freight-broker-intake-pack" rel="noopener">Gumroad ($99)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/remote-jobs-ops-pack/">Remote Jobs Ops Pack</a></th>
+          <td>Recruiting ops, talent research teams &amp; boutique agencies</td>
+          <td>$99</td>
+          <td>4 nodes / remote-jobs-ops-pack_workflow.json</td>
+          <td>500 rows / remote-jobs-ops-pack_sample_500.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/wbpri?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="remote-jobs-ops-pack" rel="noopener">Gumroad ($99)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/best-best-buy-price-change-monitor-ops-n8n-workflow-template/">Best Buy &amp; Price Change Monitor Ops Pack</a></th>
+          <td>E-commerce merchants, pricing ops and deal-tracking teams</td>
+          <td>$79</td>
+          <td>3 nodes / best-buy-price-change-monitor-ops-pack_workflow.json</td>
+          <td>500 rows / best-buy-price-change-monitor-ops-pack_sample_500.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/opwcmp?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="best-best-buy-price-change-monitor-ops-n8n-workflow-template" rel="noopener">Gumroad ($79)</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://listingrail.com/packs/paid-search-negative-keyword-cro-pack/">Paid Search Negative-Keyword &amp; CRO Pack</a></th>
+          <td>Performance marketing, PPC and agency teams</td>
+          <td>$69</td>
+          <td>3 nodes / paid-search-neg-keyword-cro-pack_workflow.json</td>
+          <td>700 rows / paid-search-neg-keyword-cro-pack_sample_700.csv</td>
+          <td><a href="https://benthepythondev.gumroad.com/l/bdogoth?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=factory_bundles" data-checkout data-pack="paid-search-negative-keyword-cro-pack" rel="noopener">Gumroad ($69)</a></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Buyer guides with full sample previews and comparisons: <a href="https://listingrail.com/packs/">listingrail.com/packs/</a>. Storefront: <a href="https://benthepythondev.gumroad.com/" rel="noopener">benthepythondev.gumroad.com</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <div class="wrap">
+      <h2>Connect a client in two minutes</h2>
+      <div class="setup-grid">
+        <div>
+          <h3>Claude Code</h3>
+          <pre><code>claude mcp add --transport http factory-bundles https://factory-bundles-nlweb.netlify.app/mcp</code></pre>
+          <h3>Cursor / VS Code / Windsurf</h3>
+          <pre><code>{
+  "mcpServers": {
+    "factory-bundles": {
+      "url": "https://factory-bundles-nlweb.netlify.app/mcp"
+    }
+  }
+}</code></pre>
+        </div>
+        <div>
+          <h3>Call NLWeb directly</h3>
+          <pre><code>curl -s https://factory-bundles-nlweb.netlify.app/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"cheapest pack for ecommerce pricing"}}'</code></pre>
+          <h3>Read the catalog without a client</h3>
+          <p>Download <a href="/catalog.json">catalog.json</a>, read <a href="/llms.txt">llms.txt</a>, or follow <a href="/agents.md">agents.md</a>. The MCP server card lives at <a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a>.</p>
+        </div>
+      </div>
+      <p class="note">Both endpoints are read-only and serve catalog metadata only. Pack files are delivered by Gumroad after checkout. No API key is required.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="wrap">
+      <h2>Questions buyers and agents ask</h2>
+      <div class="faq">
+      <details><summary>What is the Factory Bundles NLWeb endpoint?</summary><p>The NLWeb endpoint at POST /ask accepts an NLWeb v0.55 JSON request with a natural-language query and returns typed Schema.org SoftwareApplication results for the 13 Factory Bundles B2B ops packs. Each result carries the pack price, deliverables, buyer-guide URL, and an attributed Gumroad checkout link.</p></details>
+      <details><summary>What does the Schema.org MCP server at POST /mcp return?</summary><p>The MCP server speaks Streamable HTTP JSON-RPC and exposes four read-only tools: search_packs, get_pack, list_packs, and recommend_pack. Every tool returns Schema.org JSON, including ItemList and SoftwareApplication records with offers, feature lists, FAQPage data, and checkout actions.</p></details>
+      <details><summary>Does the API cost anything or require a key?</summary><p>No. Both endpoints are public and read-only, with no API key required. The packs themselves are one-time purchases on Gumroad between $49 and $139 with a 60-day money-back guarantee.</p></details>
+      <details><summary>How do I connect the MCP server to Claude or Cursor?</summary><p>Add https://factory-bundles-nlweb.netlify.app/mcp as a remote Streamable HTTP MCP server. Claude Code can use: claude mcp add --transport http factory-bundles https://factory-bundles-nlweb.netlify.app/mcp. Cursor and other clients use a JSON mcpServers entry with the same URL.</p></details>
+      <details><summary>Are the prices and pack details verified?</summary><p>The catalog was built from the 13 live Gumroad listings and their Listingrail buyer guides on 2026-12-15. Prices, ZIP sizes, sample CSV row counts, and n8n workflow node counts match the live listings. Checkout links carry utm_source=nlweb and utm_campaign=factory_bundles attribution.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p><strong>Factory Bundles</strong> sells one-time B2B ops packs on <a href="https://benthepythondev.gumroad.com/" rel="noopener">Gumroad</a>. Buyer guides, sample previews, and comparisons live on <a href="https://listingrail.com/packs/">Listingrail</a>.</p>
+      <p class="small">Endpoint verified 2026-12-15. Checkout links include UTM attribution. Sample CSVs are structured test datasets, not live scraped leads.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/llms.txt">llms.txt</a></li>
+      <li><a href="/catalog.json">catalog.json</a></li>
+      <li><a href="/agents.md">agents.md</a></li>
+      <li><a href="/.well-known/mcp/server-card.json">MCP server card</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

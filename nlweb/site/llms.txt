@@ -1,0 +1,42 @@
+# Factory Bundles NLWeb and Schema.org MCP API
+
+> Public NLWeb v0.55 conversational endpoint at POST https://factory-bundles-nlweb.netlify.app/ask and Schema.org MCP server at POST https://factory-bundles-nlweb.netlify.app/mcp over 13 one-time B2B ops packs.
+
+Storefront: https://benthepythondev.gumroad.com/
+Buyer guides: https://listingrail.com/packs/
+Catalog JSON: https://factory-bundles-nlweb.netlify.app/catalog.json
+MCP server card: https://factory-bundles-nlweb.netlify.app/.well-known/mcp/server-card.json
+Verified: 2026-12-15
+
+## Endpoints
+
+- POST https://factory-bundles-nlweb.netlify.app/ask: NLWeb v0.55. Body: {"query":{"text":"..."}}. Optional query filters: maxPrice, minPrice, category, team, limit. Optional prefer: response_format (conversational_search or chatgpt_app), mode (list, summarize), streaming (true for SSE).
+- POST https://factory-bundles-nlweb.netlify.app/mcp: MCP Streamable HTTP JSON-RPC. Methods: initialize, ping, tools/list, tools/call, resources/list, resources/read. Tools: search_packs, get_pack, list_packs, recommend_pack.
+
+## Example requests
+
+curl -s https://factory-bundles-nlweb.netlify.app/ask -H 'Content-Type: application/json' -d '{"query":{"text":"freight broker carrier onboarding under $100"}}'
+
+curl -s https://factory-bundles-nlweb.netlify.app/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_packs","arguments":{"query":"construction bid tracking","limit":3}}}'
+
+## Packs
+
+- [Agency Automated Client KPI & Alerting Pack](https://listingrail.com/packs/agency-client-kpi-alerting/): $49 one-time, Agency Ops, 4-node n8n workflow, 300-row agency-client-reporting-pack_sample_300.csv. Checkout: https://benthepythondev.gumroad.com/l/vqblwh?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [B2B Data Ops & Enrichment Automation Pack](https://listingrail.com/packs/b2b-data-ops-enrichment/): $129 one-time, RevOps & Data, 4-node n8n workflow, 1000-row b2b-data-ops-enrichment-pack_sample_1000.csv. Checkout: https://benthepythondev.gumroad.com/l/rdpjif?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [B2B Recruiting Sourcing & ATS Ops Pack](https://listingrail.com/packs/b2b-recruiting-sourcing-ats/): $79 one-time, Recruiting Ops, 3-node n8n workflow, 600-row b2b-recruiting-sourcing-ops-pack_sample_600.csv. Checkout: https://benthepythondev.gumroad.com/l/ncfbzg?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Cars.com Ops Pack](https://listingrail.com/packs/cars-com-ops/): $59 one-time, Automotive & Dealer Ops, 3-node n8n workflow, 400-row cars-com-ops-pack_sample_400.csv. Checkout: https://benthepythondev.gumroad.com/l/bcqxup?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Casa.it Ops Pack](https://listingrail.com/packs/casa-it-ops/): $99 one-time, Real Estate & Proptech, 3-node n8n workflow, 600-row casa-it-ops-pack_sample_600.csv. Checkout: https://benthepythondev.gumroad.com/l/eueaqv?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Construction Takeoff & Bid Tracking Ops Pack](https://listingrail.com/packs/construction-takeoff-bid-tracking/): $139 one-time, Construction Ops, 3-node n8n workflow, 550-row construction-takeoff-bid-ops-pack_sample_550.csv. Checkout: https://benthepythondev.gumroad.com/l/noheb?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Creator UGC Sponsorship & Rate-Card Ops Pack](https://listingrail.com/packs/creator-ugc-sponsorship-rate-card/): $59 one-time, Creator & UGC Ops, 3-node n8n workflow, 350-row creator-ugc-sponsorship-ops-pack_sample_350.csv. Checkout: https://benthepythondev.gumroad.com/l/scekld?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [E-Commerce Competitor Pricing & SKU Audit Pack](https://listingrail.com/packs/ecommerce-competitor-pricing-sku-audit/): $59 one-time, E-Commerce Ops, 5-node n8n workflow, 750-row ecom-catalog-pricing-pack_sku_audit_750.csv. Checkout: https://benthepythondev.gumroad.com/l/oncwp?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Federal & SLED Grant Pipeline Ops Pack](https://listingrail.com/packs/federal-sled-grant-pipeline/): $89 one-time, Grants & GovTech, 3-node n8n workflow, 500-row federal-sled-grant-ops-pack_sample_500.csv. Checkout: https://benthepythondev.gumroad.com/l/cjbfx?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [FMCSA Freight Broker Intake & Carrier Ops Pack](https://listingrail.com/packs/fmcsa-freight-broker-intake-pack/): $99 one-time, Freight & Logistics, 7-node n8n workflow, 600-row fmcsa-freight-broker-intake-pack_sample_600.csv. Checkout: https://benthepythondev.gumroad.com/l/wycmc?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Remote Jobs Ops Pack](https://listingrail.com/packs/remote-jobs-ops-pack/): $99 one-time, Recruiting Ops, 4-node n8n workflow, 500-row remote-jobs-ops-pack_sample_500.csv. Checkout: https://benthepythondev.gumroad.com/l/wbpri?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Best Buy & Price Change Monitor Ops Pack](https://listingrail.com/packs/best-best-buy-price-change-monitor-ops-n8n-workflow-template/): $79 one-time, E-Commerce Ops, 3-node n8n workflow, 500-row best-buy-price-change-monitor-ops-pack_sample_500.csv. Checkout: https://benthepythondev.gumroad.com/l/opwcmp?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Paid Search Negative-Keyword & CRO Pack](https://listingrail.com/packs/paid-search-negative-keyword-cro-pack/): $69 one-time, Performance Marketing, 3-node n8n workflow, 700-row paid-search-neg-keyword-cro-pack_sample_700.csv. Checkout: https://benthepythondev.gumroad.com/l/bdogoth?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=factory_bundles
+
+## Pricing and terms
+
+- Every pack is a one-time purchase in USD through Gumroad Merchant of Record with a 60-day money-back guarantee stated on each listing.
+- Sample CSVs are structured test datasets for schema validation, not live scraped leads.
+- Buyers supply their own n8n instance and third-party API credentials.

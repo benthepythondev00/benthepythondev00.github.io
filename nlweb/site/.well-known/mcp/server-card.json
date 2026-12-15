@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "serverInfo": {
+    "name": "factory-bundles",
+    "title": "Factory Bundles B2B Ops Packs MCP Server",
+    "version": "1.0.0",
+    "description": "Read-only Schema.org MCP server over 13 one-time B2B ops packs from Factory Bundles, with prices, workflow details, sample CSV schemas, buyer guides, and attributed Gumroad checkout links.",
+    "homepage": "https://factory-bundles-nlweb.netlify.app/",
+    "documentation": "https://factory-bundles-nlweb.netlify.app/llms.txt"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://factory-bundles-nlweb.netlify.app/mcp"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "tools": [
+    {
+      "name": "search_packs",
+      "description": "Search the 13 packs by need, category, team, or budget.",
+      "readOnly": true
+    },
+    {
+      "name": "get_pack",
+      "description": "Return the full Schema.org SoftwareApplication record for one pack slug.",
+      "readOnly": true
+    },
+    {
+      "name": "list_packs",
+      "description": "List all 13 packs as a Schema.org ItemList ordered by price.",
+      "readOnly": true
+    },
+    {
+      "name": "recommend_pack",
+      "description": "Recommend up to three packs for a goal and budget.",
+      "readOnly": true
+    }
+  ],
+  "resources": [
+    {
+      "uri": "factory-bundles://catalog",
+      "name": "Factory Bundles ops catalog",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "factory-bundles://llms.txt",
+      "name": "Factory Bundles NLWeb guide",
+      "mimeType": "text/plain"
+    }
+  ],
+  "nlweb": {
+    "version": "0.55",
+    "endpoint": "https://factory-bundles-nlweb.netlify.app/ask"
+  },
+  "catalog": {
+    "count": 13,
+    "url": "https://factory-bundles-nlweb.netlify.app/catalog.json",
+    "verified": "2026-12-15"
+  }
+}

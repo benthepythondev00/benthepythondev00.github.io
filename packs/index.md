@@ -4,6 +4,7 @@
 
 - **HTML hub:** https://listingrail.com/packs/
 - **Agent index (llms.txt):** https://listingrail.com/packs/llms.txt
+- **Agent API (NLWeb /ask + Schema.org MCP /mcp):** https://factory-bundles-nlweb.netlify.app/
 - **Sitemap:** https://listingrail.com/sitemap-packs.xml
 - **Official Gumroad storefront:** https://benthepythondev.gumroad.com/
 - **Verified:** 2026-12-15
