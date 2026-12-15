@@ -1,0 +1,55 @@
+# Shopify Plus Margin & SKU Audit Kit, open-source starter (marginop)
+
+> Free MIT-licensed Python CLI that validates a Shopify or DTC product CSV, calculates gross margin per SKU, values inventory at cost and retail, flags negative and below-target margins, checks MAP floors and stock levels, and prints the price each flagged SKU needs to reach your target margin. Zero dependencies, no upload.
+
+Docs: https://benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit/
+Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit
+Paid kit ($79 one-time, Gumroad): https://benthepythondev.gumroad.com/l/rshzfi?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+License: MIT
+Verified: 2026-12-15
+
+## Install and run
+
+```bash
+git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit
+python3 -m marginop validate templates/shopify_products_sample.csv
+python3 -m marginop audit templates/shopify_products_sample.csv --config templates/audit-config.json
+python3 -m marginop skus templates/shopify_products_sample.csv --below-margin
+python3 -m marginop skus templates/shopify_products_sample.csv --below-map --format markdown
+```
+
+## Files
+
+- README.md: full guide, schema, formulas, aliases and FAQ
+- SKILL.md: agent skill instructions
+- marginop/core.py: validation, margin math and audit summary
+- marginop/cli.py: command line interface
+- templates/shopify_products_sample.csv: 20 fictional SKUs for 2026-12-15
+- templates/audit-config.json: editable margin target, low-stock threshold and currency symbol
+- examples/sample-audit.md: verified sample report
+- examples/sample-audit.json: verified sample audit JSON
+- examples/sample-skus.csv: verified per-SKU metrics CSV
+- examples/sample-below-margin.csv: verified below-target SKU rows
+- tests/test_marginop.py: unit and CLI tests
+
+## Verified sample metrics (2026-12-15)
+
+- SKUs audited: 20 (19 active, 1 draft, 0 archived)
+- Units on hand: 1,851
+- Retail value: $41,180.50
+- Inventory cost: $17,377.70
+- Gross margin value: $23,802.80
+- Blended margin: 57.8%
+- Negative margin SKUs: 1
+- Below target margin SKUs: 3
+- Below MAP SKUs: 3
+- Out of stock SKUs: 1
+- Low stock SKUs: 1
+- Zero price SKUs: 1
+- Flagged SKUs: 7
+- Price rise to hit target: $972.22
+
+## Paid companion kit
+
+The Shopify Plus Margin & SKU Audit Kit ($79 one-time) includes an importable n8n workflow JSON, a 750-row sample CSV dataset, a Notion dashboard blueprint, a spreadsheet calculator CSV and a quickstart setup file. Buy it at https://benthepythondev.gumroad.com/l/rshzfi?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles

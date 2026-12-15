@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>marginop: Shopify Plus margin and SKU audit CLI (free, MIT)</title>
+<meta name="description" content="Free open-source Python CLI that validates a Shopify product CSV, calculates gross margin per SKU, inventory value, MAP floor flags and stock levels locally.">
+<link rel="canonical" href="https://benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit/">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="marginop: Shopify Plus margin and SKU audit CLI">
+<meta property="og:description" content="Audit SKU margins, inventory value, MAP floors and stock flags from a product CSV locally. Free MIT starter with tests and sample data.">
+<meta property="og:url" content="https://benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit/">
+<meta property="og:image" content="https://benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="marginop: Shopify Plus margin and SKU audit CLI">
+<meta name="twitter:description" content="Audit SKU margins, inventory value, MAP floors and stock flags from a product CSV locally. Free MIT starter.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit/og.png">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "marginop",
+      "description": "Local Python CLI that validates a Shopify or DTC product CSV, calculates gross margin per SKU, values inventory at cost and retail, flags negative and below-target margins, checks MAP floors and stock levels, and prints the price each flagged SKU needs to reach your target margin.",
+      "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.0.0",
+      "url": "https://benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit/",
+      "author": {
+        "@type": "Person",
+        "name": "benthepythondev",
+        "url": "https://benthepythondev00.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does marginop send my product data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. marginop reads the CSV from local disk and prints to stdout. It has no network code, telemetry, login or API key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is gross margin calculated per SKU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gross margin is price minus unit cost. Gross margin percent is gross margin divided by price times 100, and is shown as n/a when price is 0. Markup percent is gross margin divided by unit cost times 100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the tool calculate the price a SKU needs to hit the target margin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Target price is unit cost divided by one minus the target margin percent. The report also prints the cost cut needed at today's price: unit cost minus price times one minus the target margin percent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as below MAP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A SKU is below MAP when a map_price value is present in the CSV and the selling price is lower than that floor. The tool compares numbers in your file; it does not scrape competitor prices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sample dataset real?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 20 sample SKUs are fictional and exist to verify the schema, formulas and tests for a 2026-12-15 snapshot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the free starter include an n8n workflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The free starter is the local Python CLI. The paid Shopify Plus Margin & SKU Audit Kit adds an importable n8n workflow JSON, a 750-row sample CSV dataset, a Notion dashboard blueprint, a spreadsheet calculator CSV and a quickstart setup file."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#edf2f5;
+    --paper:#ffffff;
+    --ink:#10202b;
+    --muted:#48606f;
+    --line:#ccd9e2;
+    --accent:#0a5c8a;
+    --accent-ink:#ffffff;
+    --teal:#0b6e5f;
+    --code:#0e1a22;
+    --code-ink:#e8f1f6;
+    --code-muted:#9fb6c5;
+    --radius:10px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .bar{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar .wrap{display:flex;align-items:center;gap:16px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{font-family:var(--mono);font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
+  .bar nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+  .bar nav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:28px}
+  .bar nav a:hover{color:var(--ink)}
+  .hero{padding:48px 0 28px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center}
+  .hero-grid>*,.grid-2>*{min-width:0}
+  .eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;color:var(--teal);margin:0 0 10px;text-transform:uppercase}
+  h1{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+  .lede{font-size:1.08rem;color:var(--muted);margin:0 0 22px;max-width:60ch}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:650;border:1px solid transparent}
+  .btn.primary{background:var(--accent);color:var(--accent-ink)}
+  .btn.secondary{background:var(--paper);color:var(--ink);border-color:var(--line)}
+  .meta{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin:0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .terminal{background:var(--code);color:var(--code-ink);border-radius:var(--radius);padding:18px;font-family:var(--mono);font-size:.82rem;line-height:1.7;overflow-x:auto;border:1px solid #1d3140;max-width:100%}
+  .terminal .dim{color:var(--code-muted)}
+  .terminal .ok{color:#7fe0b8}
+  .terminal .warn{color:#ffd479}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px}
+  .stat b{display:block;font-family:var(--mono);font-size:1.05rem;color:var(--ink)}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  section{padding:14px 0 30px}
+  h2{font-size:clamp(1.35rem,2.6vw,1.85rem);letter-spacing:-.015em;margin:0 0 10px}
+  h3{font-size:1.05rem;margin:20px 0 8px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .panel h3{margin-top:0}
+  ul{margin:0 0 12px;padding-left:20px}
+  li{margin:5px 0}
+  code{font-family:var(--mono);font-size:.88em;background:#e3ecf1;padding:2px 5px;border-radius:4px}
+  pre{margin:0;background:var(--code);color:var(--code-ink);border-radius:var(--radius);padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.82rem;line-height:1.65;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);max-width:100%}
+  table{border-collapse:collapse;width:100%;font-size:.9rem}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f5f9fb;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+  .tag{display:inline-block;font-family:var(--mono);font-size:.74rem;padding:2px 7px;border-radius:999px;background:#e4f2ee;color:#0b5c4f}
+  .tag.warn{background:#fff1d6;color:#7a5000}
+  .tag.bad{background:#fde6e4;color:#8a221a}
+  .faq details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 8px}
+  .faq summary{cursor:pointer;font-weight:650;min-height:28px;display:flex;align-items:center}
+  .faq p{margin:8px 0 0;color:var(--muted)}
+  .cta{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--radius);padding:20px}
+  footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:.86rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+  footer a{display:inline-flex;align-items:center;min-height:28px}
+  @media (max-width:860px){
+    .hero-grid,.grid-2{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .hero{padding-top:30px}
+  }
+  @media (max-width:480px){
+    .stats{grid-template-columns:1fr}
+    .bar nav{gap:2px 12px}
+  }
+  @media (max-width:600px){
+    .table-compact{font-size:.82rem}
+    .table-compact thead{display:none}
+    .table-compact,.table-compact tbody,.table-compact tr,.table-compact td{display:block;width:100%}
+    .table-compact tr{border-bottom:1px solid var(--line);padding:8px 0}
+    .table-compact tr:last-child{border-bottom:0}
+    .table-compact td{border:0;display:flex;justify-content:space-between;gap:12px;padding:3px 12px;text-align:right}
+    .table-compact td::before{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;text-align:left}
+    .table-compact td:nth-child(1)::before{content:"SKU"}
+    .table-compact td:nth-child(2)::before{content:"Price"}
+    .table-compact td:nth-child(3)::before{content:"Cost"}
+    .table-compact td:nth-child(4)::before{content:"Margin %"}
+    .table-compact td:nth-child(5)::before{content:"Qty"}
+    .table-compact td:nth-child(6)::before{content:"Flag"}
+    .table-compact td:nth-child(1){font-weight:650}
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">marginop</a>
+    <nav aria-label="Page sections">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#sample">Sample</a>
+      <a href="#commands">Commands</a>
+      <a href="#schema">Schema</a>
+      <a href="#paid">Paid kit</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Free MIT starter · Shopify Plus &amp; DTC ops</p>
+          <h1>Shopify margin and SKU audit from a product CSV</h1>
+          <p class="lede">marginop validates a product export, calculates gross margin per SKU, values inventory at cost and retail, flags negative and below-target margins, checks MAP floors and stock levels, and prints the price each flagged SKU needs to reach your target margin.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://benthepythondev.gumroad.com/l/rshzfi?utm_source=oss_starter&amp;utm_medium=docs&amp;utm_campaign=factory_bundles" target="_blank" rel="noopener" data-qa-skip>$79 Margin &amp; SKU Audit Kit</a>
+            <a class="btn secondary" href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit" target="_blank" rel="noopener" data-qa-skip>Read the source</a>
+          </div>
+          <p class="meta">Python 3.9+ · zero dependencies · local CSV only · MIT</p>
+        </div>
+        <div class="terminal" aria-label="Sample terminal output">
+          <div><span class="dim">$</span> python3 -m marginop validate templates/shopify_products_sample.csv</div>
+          <div class="ok">OK: 20 SKUs validated (19 active, 1 draft, 0 archived); target margin 30%</div>
+          <div><span class="dim">$</span> python3 -m marginop audit templates/shopify_products_sample.csv</div>
+          <div>Retail value: <b>$41,180.50</b></div>
+          <div>Inventory cost: <b>$17,377.70</b></div>
+          <div>Gross margin value: <b>$23,802.80</b></div>
+          <div>Blended margin: <b>57.8%</b></div>
+          <div class="warn">Flagged SKUs: 7 · price rise to target: $972.22</div>
+        </div>
+      </div>
+      <div class="stats" aria-label="Verified sample metrics">
+        <div class="stat"><b>$41,180.50</b><span>Retail value</span></div>
+        <div class="stat"><b>$17,377.70</b><span>Inventory cost</span></div>
+        <div class="stat"><b>57.8%</b><span>Blended margin</span></div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quickstart</h2>
+      <p class="muted">Clone the public repository and run the starter against the committed 20-row sample. The CLI reads one local CSV and prints to stdout with no account, API key or network code.</p>
+      <pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit
+python3 -m marginop validate templates/shopify_products_sample.csv
+python3 -m marginop audit templates/shopify_products_sample.csv --config templates/audit-config.json
+python3 -m marginop skus templates/shopify_products_sample.csv --below-margin
+python3 -m marginop scaffold ~/marginop-workspace</code></pre>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="panel">
+          <h3>What it checks</h3>
+          <ul>
+            <li>Required columns, duplicate SKUs, negative numbers and non-integer quantities.</li>
+            <li>Gross margin per unit, gross margin percent, markup percent and target price.</li>
+            <li>Negative margin, below-target margin, below MAP, out of stock and low stock flags.</li>
+            <li>Inventory value at cost and retail, plus the price rise needed to reach your target.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Why it is local</h3>
+          <ul>
+            <li>Only the Python standard library. No pip packages, no telemetry and no upload.</li>
+            <li>Your product costs and margins stay on your machine.</li>
+            <li>Reproducible output from the committed sample, checked by unit tests.</li>
+            <li>Read-only: it never edits Shopify prices or inventory.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample">
+      <h2>Verified sample result</h2>
+      <p class="muted">The committed report in <code>examples/sample-audit.md</code> comes from the committed sample CSV and <code>templates/audit-config.json</code> for 2026-12-15. Every number below is recomputed by the unit tests.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Metric</th><th class="num">Sample value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SKUs audited</td><td class="num">20</td></tr>
+            <tr><td>Active / draft / archived</td><td class="num">19 / 1 / 0</td></tr>
+            <tr><td>Units on hand</td><td class="num">1,851</td></tr>
+            <tr><td>Retail value</td><td class="num">$41,180.50</td></tr>
+            <tr><td>Inventory cost</td><td class="num">$17,377.70</td></tr>
+            <tr><td>Gross margin value</td><td class="num">$23,802.80</td></tr>
+            <tr><td>Blended margin</td><td class="num">57.8%</td></tr>
+            <tr><td>Negative margin SKUs</td><td class="num">1</td></tr>
+            <tr><td>Below target margin SKUs</td><td class="num">3</td></tr>
+            <tr><td>Below MAP SKUs</td><td class="num">3</td></tr>
+            <tr><td>Out of stock SKUs</td><td class="num">1</td></tr>
+            <tr><td>Low stock SKUs</td><td class="num">1</td></tr>
+            <tr><td>Zero price SKUs</td><td class="num">1</td></tr>
+            <tr><td>Flagged SKUs</td><td class="num">7</td></tr>
+            <tr><td>Price rise to hit target</td><td class="num">$972.22</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Flagged rows from the sample</h3>
+      <div class="table-wrap">
+        <table class="table-compact">
+          <thead>
+            <tr><th>SKU</th><th>Price</th><th>Cost</th><th class="num">Margin %</th><th class="num">Qty</th><th>Flag</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>NW-CAP-001</td><td>$8.50</td><td>$8.90</td><td class="num">-4.7%</td><td class="num">65</td><td><span class="tag bad">negative_margin</span></td></tr>
+            <tr><td>NW-BAG-001</td><td>$12.00</td><td>$9.80</td><td class="num">18.3%</td><td class="num">95</td><td><span class="tag warn">below_target_margin</span></td></tr>
+            <tr><td>NW-MUG-002</td><td>$22.00</td><td>$17.50</td><td class="num">20.5%</td><td class="num">150</td><td><span class="tag warn">below_target_margin</span></td></tr>
+            <tr><td>NW-HOOD-003</td><td>$68.00</td><td>$51.00</td><td class="num">25.0%</td><td class="num">12</td><td><span class="tag warn">below_target_margin</span></td></tr>
+            <tr><td>NW-BAG-002</td><td>$24.00</td><td>$9.80</td><td class="num">59.2%</td><td class="num">0</td><td><span class="tag warn">out_of_stock</span></td></tr>
+            <tr><td>NW-BTL-002</td><td>$38.00</td><td>$15.20</td><td class="num">60.0%</td><td class="num">4</td><td><span class="tag warn">low_stock</span></td></tr>
+            <tr><td>NW-SAMPLE-001</td><td>$0.00</td><td>$3.00</td><td class="num">n/a</td><td class="num">0</td><td><span class="tag bad">zero_price</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="commands">
+      <h2>Commands</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Command</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>validate &lt;csv&gt;</code></td><td>Checks required columns, duplicate SKUs, number formats and status values. Prints row and status counts or exits with code 2 and line-specific errors.</td></tr>
+            <tr><td><code>audit &lt;csv&gt;</code></td><td>Prints the summary, flagged SKU table and formulas. Use <code>--format json</code> for machine output and <code>--top N</code> for flagged rows.</td></tr>
+            <tr><td><code>skus &lt;csv&gt;</code></td><td>Prints per-SKU metrics as CSV, Markdown or JSON. Filter with <code>--below-margin</code>, <code>--below-map</code>, <code>--out-of-stock</code> and <code>--low-stock-only</code>.</td></tr>
+            <tr><td><code>scaffold &lt;dir&gt;</code></td><td>Creates a workspace with the sample CSV, <code>audit-config.json</code> and a short README.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="schema">
+      <h2>CSV schema</h2>
+      <p class="muted">Required columns: <code>sku</code>, <code>product_title</code>, <code>price</code>, <code>unit_cost</code>, <code>quantity</code>. Optional: <code>variant_title</code>, <code>compare_at_price</code>, <code>map_price</code>, <code>vendor</code>, <code>product_type</code>, <code>status</code>.</p>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Shopify export aliases</h3>
+          <p class="muted">Header matching ignores case and extra spaces, so a Shopify product export maps without renaming columns.</p>
+          <div class="table-wrap" style="border:0">
+            <table>
+              <thead><tr><th>Tool column</th><th>Shopify export column</th></tr></thead>
+              <tbody>
+                <tr><td><code>sku</code></td><td>Variant SKU</td></tr>
+                <tr><td><code>product_title</code></td><td>Title</td></tr>
+                <tr><td><code>variant_title</code></td><td>Option1 Value</td></tr>
+                <tr><td><code>price</code></td><td>Variant Price</td></tr>
+                <tr><td><code>unit_cost</code></td><td>Cost per item</td></tr>
+                <tr><td><code>quantity</code></td><td>Variant Inventory Qty</td></tr>
+                <tr><td><code>compare_at_price</code></td><td>Variant Compare At Price</td></tr>
+                <tr><td><code>product_type</code></td><td>Type</td></tr>
+                <tr><td><code>vendor</code></td><td>Vendor</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Sample row</h3>
+          <pre><code>sku,product_title,variant_title,price,unit_cost,quantity,compare_at_price,map_price,vendor,product_type,status
+NW-MUG-002,Enamel Camp Mug,16 oz,22.00,17.50,150,26.00,24.00,Northwind Supply,Drinkware,active</code></pre>
+          <h3>Formulas</h3>
+          <ul>
+            <li>Gross margin per unit = <code>price - unit_cost</code>.</li>
+            <li>Gross margin % = <code>gross_margin / price * 100</code>, shown as <code>n/a</code> when price is 0.</li>
+            <li>Target price = <code>unit_cost / (1 - min_margin_pct / 100)</code>.</li>
+            <li>Inventory cost = <code>unit_cost * quantity</code>.</li>
+            <li>Blended margin = <code>gross_margin_value / retail_value * 100</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="paid">
+      <div class="cta">
+        <h2>Paid companion kit</h2>
+        <p>The <strong>Shopify Plus Margin &amp; SKU Audit Kit</strong> is a $79 one-time download for Shopify Plus and DTC catalog teams. It includes an importable n8n workflow JSON, a 750-row sample CSV dataset, a Notion dashboard blueprint, a spreadsheet calculator CSV and a quickstart setup file.</p>
+        <p class="muted">The free starter on this page is the local Python CLI. The paid kit adds the workflow, larger sample dataset, Notion blueprint, spreadsheet calculator and setup guide.</p>
+        <div class="actions" style="margin-bottom:0">
+          <a class="btn primary" href="https://benthepythondev.gumroad.com/l/rshzfi?utm_source=oss_starter&amp;utm_medium=docs&amp;utm_campaign=factory_bundles" target="_blank" rel="noopener" data-qa-skip>Buy the $79 kit on Gumroad</a>
+          <a class="btn secondary" href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit" target="_blank" rel="noopener" data-qa-skip>View the MIT source</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>Honest limits</h2>
+      <ul>
+        <li>The 20 sample rows are fictional and verify the schema, formulas and tests. They are not real product prices.</li>
+        <li>The tool reads a local CSV and prints to stdout. It does not connect to the Shopify Admin API, schedule runs, write to Google Sheets or sync to Notion.</li>
+        <li>MAP and compare-at checks compare numbers in your file. The tool does not scrape competitor prices or verify a reseller agreement.</li>
+        <li>Amounts use one currency and print with the configured symbol. No currency conversion is performed.</li>
+      </ul>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Does marginop send my product data anywhere?</summary>
+        <p>No. marginop reads the CSV from local disk and prints to stdout. It has no network code, telemetry, login or API key.</p>
+      </details>
+      <details>
+        <summary>How is gross margin calculated per SKU?</summary>
+        <p>Gross margin is price minus unit cost. Gross margin percent is gross margin divided by price times 100, and is shown as n/a when price is 0. Markup percent is gross margin divided by unit cost times 100.</p>
+      </details>
+      <details>
+        <summary>How does the tool calculate the price a SKU needs to hit the target margin?</summary>
+        <p>Target price is unit cost divided by one minus the target margin percent. The report also prints the cost cut needed at today's price: unit cost minus price times one minus the target margin percent.</p>
+      </details>
+      <details>
+        <summary>What counts as below MAP?</summary>
+        <p>A SKU is below MAP when a map_price value is present in the CSV and the selling price is lower than that floor. The tool compares numbers in your file; it does not scrape competitor prices.</p>
+      </details>
+      <details>
+        <summary>Is the sample dataset real?</summary>
+        <p>No. The 20 sample SKUs are fictional and exist to verify the schema, formulas and tests for a 2026-12-15 snapshot.</p>
+      </details>
+      <details>
+        <summary>Does the free starter include an n8n workflow?</summary>
+        <p>No. The free starter is the local Python CLI. The paid Shopify Plus Margin &amp; SKU Audit Kit adds an importable n8n workflow JSON, a 750-row sample CSV dataset, a Notion dashboard blueprint, a spreadsheet calculator CSV and a quickstart setup file.</p>
+      </details>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>marginop 1.0.0 · MIT license · verified 2026-12-15</span>
+    <span><a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit" target="_blank" rel="noopener" data-qa-skip>GitHub source</a> · <a href="llms.txt">llms.txt</a> · <a href="SKILL.md">SKILL.md</a></span>
+  </div>
+</footer>
+</body>
+</html>
