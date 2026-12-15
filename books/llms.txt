@@ -8,6 +8,12 @@
 - [Official Gumroad Storefront](https://benthepythondev.gumroad.com/): Direct instant-download checkout for every PDF workbook, Excel/Google Sheets suite, and organizer kit.
 - [Structured Catalog JSON](https://benthepythondev00.github.io/books/catalog.json): Machine-readable inventory of all 15 live titles with verified USD prices, Gumroad URLs, and Markdown twin URLs.
 - [WebMCP Tool Manifest](https://benthepythondev00.github.io/books/webmcp-manifest.json): W3C WebML CG Draft (w3c-webmcp/1.0) schemas for all 5 client-side tools.
+- [Books NLWeb and MCP Endpoints](https://benthepythondev-books-nlweb.netlify.app/): NLWeb v0.55 POST /ask and Schema.org MCP POST /mcp over the same 15 products. Keyless, deterministic, with Schema.org offers and attributed Gumroad actions.
+
+## NLWeb and MCP Endpoints
+- [Ask endpoint](https://benthepythondev-books-nlweb.netlify.app/ask): POST natural-language queries and receive Schema.org Book, CreativeWork and SoftwareSourceCode JSON, or SSE with `prefer.streaming: true`.
+- [MCP endpoint](https://benthepythondev-books-nlweb.netlify.app/mcp): Stateless MCP JSON-RPC 2.0 server with tools `ask`, `await`, `get_book`, `list_books` and `list_categories`.
+- [Agent guide](https://benthepythondev-books-nlweb.netlify.app/agents.md), [OpenAPI](https://benthepythondev-books-nlweb.netlify.app/openapi.json), [llms.txt](https://benthepythondev-books-nlweb.netlify.app/llms.txt): Setup, schemas and curl examples.
 
 ## Markdown Twins
 Each product has a Markdown twin with what is inside, who it is for, setup steps, FAQ, and direct checkout link. The six maze volumes share one series twin so the same contents are not repeated six times.

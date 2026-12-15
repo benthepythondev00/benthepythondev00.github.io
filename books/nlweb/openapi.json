@@ -1,0 +1,201 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ben's Books NLWeb API",
+    "version": "1.0.0",
+    "description": "NLWeb v0.55 /ask and Schema.org MCP /mcp endpoints for 15 live printable books, spreadsheet suites, organizers and developer kits. No API key."
+  },
+  "servers": [
+    { "url": "https://benthepythondev-books-nlweb.netlify.app", "description": "Live production endpoint" }
+  ],
+  "paths": {
+    "/ask": {
+      "post": {
+        "operationId": "askPost",
+        "summary": "Natural-language query over the books catalog",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NLWebAskRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "NLWeb answer or application-level failure",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/NLWebResponse" } },
+              "text/event-stream": { "schema": { "type": "string" } }
+            }
+          },
+          "400": { "description": "Malformed request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NLWebFailure" } } } }
+        }
+      },
+      "get": {
+        "operationId": "askGet",
+        "summary": "Read-only natural-language query using query parameters",
+        "parameters": [
+          { "name": "query", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50 } },
+          { "name": "mode", "in": "query", "schema": { "type": "string", "enum": ["list", "summarize", "generate"] } },
+          { "name": "category", "in": "query", "schema": { "type": "string" } },
+          { "name": "maxPriceUsd", "in": "query", "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "200": { "description": "NLWeb answer or failure", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NLWebResponse" } } } },
+          "400": { "description": "Missing query text", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NLWebFailure" } } } }
+        }
+      }
+    },
+    "/await": {
+      "post": {
+        "operationId": "awaitPromise",
+        "summary": "Check or cancel an NLWeb promise token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "promise_token": { "type": "string" },
+                  "action": { "type": "string", "enum": ["checkin", "cancel"] },
+                  "meta": { "type": "object" }
+                },
+                "required": ["promise_token", "action"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Promise status or failure", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NLWebResponse" } } } },
+          "400": { "description": "Malformed request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NLWebFailure" } } } }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "mcpJsonRpc",
+        "summary": "MCP JSON-RPC 2.0 server over HTTP",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": { "const": "2.0" },
+                  "id": { "type": ["string", "number", "null"] },
+                  "method": { "type": "string" },
+                  "params": { "type": "object" }
+                },
+                "required": ["jsonrpc", "method"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "JSON-RPC response", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/JsonRpcResponse" } } } },
+          "202": { "description": "Notification accepted with no response body" },
+          "400": { "description": "Parse error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/JsonRpcResponse" } } } }
+        }
+      }
+    },
+    "/who": {
+      "get": {
+        "operationId": "who",
+        "summary": "Schema.org WebAPI description of this NLWeb service",
+        "responses": { "200": { "description": "WebAPI JSON-LD", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    },
+    "/sites": {
+      "get": {
+        "operationId": "sites",
+        "summary": "List the corpus served by this instance",
+        "responses": { "200": { "description": "Site inventory", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Liveness check",
+        "responses": { "200": { "description": "Status JSON", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NLWebAskRequest": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "object",
+            "properties": {
+              "text": { "type": "string", "maxLength": 1000 },
+              "site": { "type": "string" },
+              "itemType": { "type": "string", "enum": ["Book", "CreativeWork", "SoftwareSourceCode"] },
+              "category": { "type": "string", "enum": ["activity-books", "spreadsheets", "organizers", "developer-kits"] },
+              "audience": { "type": "string" },
+              "maxPriceUsd": { "type": "number", "exclusiveMinimum": 0 },
+              "price": { "type": ["string", "number"] }
+            },
+            "required": ["text"]
+          },
+          "context": { "type": "object" },
+          "prefer": {
+            "type": "object",
+            "properties": {
+              "streaming": { "type": "boolean" },
+              "response_format": { "type": "string", "enum": ["conversational_search", "chatgpt_app"] },
+              "mode": { "type": "string" },
+              "accept-language": { "type": "string" }
+            }
+          },
+          "meta": { "type": "object" }
+        },
+        "required": ["query"]
+      },
+      "NLWebResponse": {
+        "type": "object",
+        "properties": {
+          "query_id": { "type": "string" },
+          "_meta": {
+            "type": "object",
+            "properties": {
+              "response_type": { "type": "string", "enum": ["answer", "failure", "promise", "elicitation"] },
+              "response_format": { "type": "string" },
+              "version": { "type": "string", "const": "0.55" },
+              "processing_time_ms": { "type": "integer" }
+            },
+            "required": ["response_type", "version"]
+          },
+          "results": { "type": "array", "items": { "type": "object" } },
+          "content": { "type": "array", "items": { "type": "object" } },
+          "structuredData": { "type": "array", "items": { "type": "object" } },
+          "error": {
+            "type": "object",
+            "properties": { "code": { "type": "string" }, "message": { "type": "string" } }
+          }
+        },
+        "required": ["_meta"]
+      },
+      "NLWebFailure": {
+        "type": "object",
+        "properties": {
+          "_meta": { "type": "object", "properties": { "response_type": { "const": "failure" }, "version": { "const": "0.55" } } },
+          "error": { "type": "object", "properties": { "code": { "type": "string" }, "message": { "type": "string" } } }
+        }
+      },
+      "JsonRpcResponse": {
+        "type": "object",
+        "properties": {
+          "jsonrpc": { "const": "2.0" },
+          "id": { "type": ["string", "number", "null"] },
+          "result": { "type": "object" },
+          "error": { "type": "object" }
+        }
+      }
+    }
+  }
+}
