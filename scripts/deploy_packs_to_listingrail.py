@@ -34,13 +34,14 @@ PACK_SLUGS = [
     "remote-jobs-ops-pack",
     "best-best-buy-price-change-monitor-ops-n8n-workflow-template",
     "best-arbeitsagentur-jobs-ops-n8n-workflow-template",
+    "best-federal-sled-grant-pipeline-ops-n8n-workflow-template",
     "paid-search-negative-keyword-cro-pack",
 ]
 
 LLMS_SECTION_START = "## B2B ops workflow packs"
 LLMS_BLOCK = """## B2B ops workflow packs
 
-Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record, plus an Apify actor guide for Arbeitsagentur jobs in n8n. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
+Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record, plus an Apify actor guide for Arbeitsagentur jobs in n8n and an n8n workflow guide for the Federal & SLED Grant Pipeline Ops Pack. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
 
 - [Agency Automated Client KPI & Alerting Pack](https://listingrail.com/packs/agency-client-kpi-alerting/): $49 one-time, 300-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/vqblwh)
 - [B2B Data Ops & Enrichment Automation Pack](https://listingrail.com/packs/b2b-data-ops-enrichment/): $129 one-time, 1,000-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/rdpjif)
@@ -56,6 +57,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Best Buy & Price Change Monitor Ops Pack](https://listingrail.com/packs/best-best-buy-price-change-monitor-ops-n8n-workflow-template/): $79 one-time, 500-row sample CSV, 3-node n8n workflow template, Notion blueprint, live Apify Best Buy actor link (Gumroad: https://benthepythondev.gumroad.com/l/opwcmp)
 - [Paid Search Negative-Keyword & CRO Pack](https://listingrail.com/packs/paid-search-negative-keyword-cro-pack/): $69 one-time, 700-row sample CSV, 3-node n8n workflow template, Notion blueprint, ROI calculator (Gumroad: https://benthepythondev.gumroad.com/l/bdogoth)
 - [Best Arbeitsagentur Jobs Ops n8n Workflow Template](https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/): Apify actor buyer guide and n8n sample preview for benthepythondev/arbeitsagentur-jobs-scraper (188 total users, 52 monthly active users, from $0.90/1,000 results, built-in onlyChanges + monitorId deduplication; live store: https://apify.com/benthepythondev/arbeitsagentur-jobs-scraper)
+- [Best Federal & SLED Grant Pipeline Ops n8n Workflow Template](https://listingrail.com/packs/best-federal-sled-grant-pipeline-ops-n8n-workflow-template/): buyer guide and n8n sample preview for the Federal & SLED Grant Pipeline Ops Pack Gumroad listing (/l/cjbfx, HTTP 200), with sourced n8n templates #21571 (daily 07:00 SpecStream federal grant digest to Google Sheets and Slack) and #24611 (weekday 08:30 UTC Apify tenders and grants, Google Sheets upsert, top-10 Slack digest); live store: https://benthepythondev.gumroad.com/l/cjbfx
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
