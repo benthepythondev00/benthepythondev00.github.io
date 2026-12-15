@@ -1426,6 +1426,23 @@ EXTRA_GUIDES: list[dict[str, str]] = [
         ),
     },
     {
+        "slug": "best-shopify-plus-margin-sku-audit-workflow-template",
+        "name": "Best Shopify Plus Margin & SKU Audit Workflow Template",
+        "description": (
+            "Buyer guide to the live Shopify Plus Margin & SKU Audit Kit on Gumroad (HTTP 200) "
+            "with sourced notes on n8n workflow #24637 (multi-SKU Shopify order audit for carrier "
+            "surcharges and DIM weight, margin holds, approval routing, CFO digest), the read-only "
+            "shopify-admin-cogs-completeness-audit skill (scans variants whose inventoryItem.unitCost "
+            "is missing or zero), and Mixtable's gross profit, gross margin and COGS definitions."
+        ),
+        "checkout_url": "https://benthepythondev.gumroad.com/l/rshzfi",
+        "keywords": (
+            "best shopify plus margin sku audit workflow template, shopify plus margin sku audit, "
+            "shopify order margin n8n workflow, shopify cogs completeness audit, "
+            "shopify dim weight surcharge audit, shopify gross margin template"
+        ),
+    },
+    {
         "slug": "real-estate-wholesaler-deal-ops-pack",
         "name": "Real Estate Wholesaler Deal Pipeline Ops Pack",
         "description": (

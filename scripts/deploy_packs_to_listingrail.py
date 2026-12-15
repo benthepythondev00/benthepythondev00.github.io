@@ -54,6 +54,7 @@ PACK_SLUGS = [
     "best-federal-sled-grant-pipeline-ops-n8n-workflow-template",
     "paid-search-negative-keyword-cro-pack",
     "best-sec-form-d-outbound-deal-flow-spreadsheet-template",
+    "best-shopify-plus-margin-sku-audit-workflow-template",
     "real-estate-wholesaler-deal-ops-pack",
 ]
 
@@ -78,6 +79,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Best Arbeitsagentur Jobs Ops n8n Workflow Template](https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/): Apify actor buyer guide and n8n sample preview for benthepythondev/arbeitsagentur-jobs-scraper (188 total users, 52 monthly active users, from $0.90/1,000 results, built-in onlyChanges + monitorId deduplication; live store: https://apify.com/benthepythondev/arbeitsagentur-jobs-scraper)
 - [Best Federal & SLED Grant Pipeline Ops n8n Workflow Template](https://listingrail.com/packs/best-federal-sled-grant-pipeline-ops-n8n-workflow-template/): buyer guide and n8n sample preview for the Federal & SLED Grant Pipeline Ops Pack Gumroad listing (/l/cjbfx, HTTP 200), with sourced n8n templates #21571 (daily 07:00 SpecStream federal grant digest to Google Sheets and Slack) and #24611 (weekday 08:30 UTC Apify tenders and grants, Google Sheets upsert, top-10 Slack digest); live store: https://benthepythondev.gumroad.com/l/cjbfx
 - [Best SEC Form D Outbound Deal-Flow Spreadsheet Template](https://listingrail.com/packs/best-sec-form-d-outbound-deal-flow-spreadsheet-template/): buyer guide to the live SEC Form D Outbound Deal-Flow Kit on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/nzumh), with sourced notes on n8n workflow #12851 (EDGAR Form D to Google Sheets) and the Apify Startup Funding Tracker actor (excludes fund filings by default, sorts by raise size, 10-year backfill; https://apify.com/resonating_quoll/sec-form-d-leads)
+- [Best Shopify Plus Margin & SKU Audit Workflow Template](https://listingrail.com/packs/best-shopify-plus-margin-sku-audit-workflow-template/): buyer guide to the live Shopify Plus Margin & SKU Audit Kit on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/rshzfi), with sourced notes on n8n workflow #24637 (multi-SKU Shopify order audit for carrier surcharges and DIM weight, margin holds, approval routing, CFO digest), the read-only shopify-admin-cogs-completeness-audit skill (scans variants whose inventoryItem.unitCost is missing or zero), and Mixtable's gross profit, gross margin and COGS definitions
 - [Real Estate Wholesaler Deal Pipeline Ops Pack](https://listingrail.com/packs/real-estate-wholesaler-deal-ops-pack/): $89 one-time, 3-node n8n workflow JSON, 500-row sample CSV, Notion Master Dashboard blueprint, ROI calculator, and Pinterest Product Rich Pin 2:3 visual catalog (Gumroad: https://benthepythondev.gumroad.com/l/jlyufu)
 """
 
