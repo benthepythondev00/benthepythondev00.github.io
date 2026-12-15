@@ -122,6 +122,8 @@ NOINDEX = (
     "/skills/",
     "/stat-card/",
     "/telegram-captcha-bot/",
+    # Published 2026-12-15 on the dead host after the first sweep: reachable, out of the dead index and sitemap.
+    "/yfinance-429-crumb-error-alternative.html",
 )
 
 # The jobs boards were kept while the jobs product had no other web surface; the host has 0 of 162 pages in
