@@ -20,6 +20,22 @@ REMOTE_SITE = "/opt/listingrail/app/site"
 SITE_ORIGIN = "https://listingrail.com"
 TODAY = "2026-12-15"
 
+MD_TWIN_SLUGS = [
+    "agency-client-kpi-alerting",
+    "b2b-data-ops-enrichment",
+    "b2b-recruiting-sourcing-ats",
+    "cars-com-ops",
+    "casa-it-ops",
+    "construction-takeoff-bid-tracking",
+    "creator-ugc-sponsorship-rate-card",
+    "ecommerce-competitor-pricing-sku-audit",
+    "federal-sled-grant-pipeline",
+    "fmcsa-freight-broker-intake-pack",
+    "remote-jobs-ops-pack",
+    "best-best-buy-price-change-monitor-ops-n8n-workflow-template",
+    "paid-search-negative-keyword-cro-pack",
+]
+
 PACK_SLUGS = [
     "agency-client-kpi-alerting",
     "b2b-data-ops-enrichment",
@@ -98,7 +114,7 @@ def expected_live_urls() -> list[str]:
     ]
     for slug in PACK_SLUGS:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}/")
-    for slug in PACK_SLUGS[:13]:
+    for slug in MD_TWIN_SLUGS:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}.md")
     return urls
 
@@ -143,7 +159,7 @@ def main() -> None:
         PACKS_DIR / "packs.js",
         PACKS_DIR / "llms.txt",
         PACKS_DIR / "sitemap-packs.xml",
-    ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS] + [PACKS_DIR / f"{s}.md" for s in PACK_SLUGS[:13]]
+    ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS] + [PACKS_DIR / f"{s}.md" for s in MD_TWIN_SLUGS]
     missing = [str(p) for p in required_local if not p.is_file()]
     if missing:
         print(f"Missing built files: {missing}", file=sys.stderr)
