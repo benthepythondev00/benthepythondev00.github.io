@@ -1,0 +1,50 @@
+# SaaS Churn & Renewal Ops Pack, open-source starter (churnops)
+
+> Free MIT-licensed Python CLI that validates a subscription CSV, calculates MRR churn, NRR and GRR, lists upcoming renewals and ranks renewal risk locally. Zero dependencies, no upload.
+
+Docs: https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/
+Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-saas-churn-renewal-ops-pack
+Paid ops pack ($119 one-time, Gumroad): https://benthepythondev.gumroad.com/l/pclgsc?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+License: MIT
+Verified: 2026-12-15
+
+## Install and run
+
+```bash
+git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack
+python3 -m churnops validate templates/subscriptions.csv --as-of 2026-12-15
+python3 -m churnops analyze templates/subscriptions.csv --as-of 2026-12-15
+python3 -m churnops renewals templates/subscriptions.csv --as-of 2026-12-15 --days 30
+python3 -m churnops risk templates/subscriptions.csv --as-of 2026-12-15 --days 90
+```
+
+## Files
+
+- README.md: full guide, schema, formulas and FAQ
+- SKILL.md: agent skill instructions
+- churnops/core.py: validation, metrics and risk scoring
+- churnops/cli.py: command line interface
+- templates/subscriptions.csv: 20 fictional accounts for 2026-12-15
+- templates/risk-config.json: editable weights and thresholds
+- examples/sample-report.md: verified sample report
+- examples/sample-analysis.json: verified sample metrics JSON
+- examples/sample-renewals.json: verified 30-day renewals JSON
+- examples/sample-risk.json: verified 90-day risk JSON
+- tests/test_churnops.py: unit and CLI tests
+
+## Verified sample metrics (2026-12-15)
+
+- Active customers: 16
+- Active MRR: $16,250.00
+- ARR: $195,000.00
+- Gross revenue churn (30d): 10.47%
+- Logo churn (30d): 15.79%
+- NRR (30d): 90.43%
+- GRR (30d): 88.12%
+- Renewals due in 30 days: 7 accounts / $6,600.00
+- High-risk accounts: 2 accounts / $2,400.00
+
+## Paid companion pack
+
+The SaaS Churn & Renewal Ops Pack ($119 one-time) includes a 3-node n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a setup playbook. Buy it at https://benthepythondev.gumroad.com/l/pclgsc?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles

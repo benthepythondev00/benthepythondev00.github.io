@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>churnops: SaaS churn and renewal risk CLI (free, MIT)</title>
+<meta name="description" content="Free open-source Python CLI that validates a subscription CSV, calculates MRR churn, NRR and GRR, and ranks renewal risk locally. Zero dependencies, no upload.">
+<link rel="canonical" href="https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="churnops: SaaS churn and renewal risk CLI">
+<meta property="og:description" content="Calculate MRR churn, NRR, GRR and renewal risk from a subscription CSV locally. Free MIT starter with tests and sample data.">
+<meta property="og:url" content="https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="churnops: SaaS churn and renewal risk CLI">
+<meta name="twitter:description" content="Calculate MRR churn, NRR, GRR and renewal risk from a subscription CSV locally. Free MIT starter.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/og.png">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "churnops",
+      "description": "Local Python CLI that validates a subscription CSV, calculates MRR churn, NRR and GRR, lists upcoming renewals and ranks renewal risk.",
+      "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-saas-churn-renewal-ops-pack",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.0.0",
+      "url": "https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/",
+      "author": {
+        "@type": "Person",
+        "name": "benthepythondev",
+        "url": "https://benthepythondev00.github.io/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does churnops send my subscription data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. churnops reads the CSV from local disk and prints to stdout. It has no network code, telemetry, login or API key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are NRR and GRR calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both use the cohort that started on or before the trailing 30-day window. NRR is starting MRR plus expansion minus contraction minus churned starting MRR, divided by starting MRR. GRR keeps expansion out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is renewal risk scored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A deterministic 0 to 100 score adds points for payment failures, low usage, stale logins, heavy support volume, month-to-month contracts and new accounts. Bands are high at 60 or more, medium at 30 to 59 and low below 30."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sample dataset real?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 20 sample accounts are fictional and exist to verify the schema, formulas and tests for a 2026-12-15 snapshot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the free starter include an n8n workflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The free starter is the local Python CLI. The paid SaaS Churn and Renewal Ops Pack adds a 3-node n8n workflow, a 500-row sample dataset, a Notion blueprint, an ROI calculator and a setup playbook."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#eef1f5;
+    --paper:#ffffff;
+    --ink:#0f1720;
+    --muted:#46525f;
+    --line:#d3dae3;
+    --accent:#0b57d0;
+    --accent-ink:#ffffff;
+    --green:#0a7a5a;
+    --code:#0d141c;
+    --code-ink:#e6edf3;
+    --code-muted:#93a4b5;
+    --radius:10px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .bar{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar .wrap{display:flex;align-items:center;gap:16px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{font-family:var(--mono);font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
+  .bar nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+  .bar nav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:24px}
+  .bar nav a:hover{color:var(--ink)}
+  .hero{padding:48px 0 28px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;color:var(--green);margin:0 0 10px;text-transform:uppercase}
+  h1{font-size:clamp(2rem,4.6vw,3.25rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:60ch;margin:0 0 22px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem}
+  .btn:hover{border-color:#9fb0c3}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{background:#0949b0}
+  .terminal{background:var(--code);color:var(--code-ink);border-radius:var(--radius);box-shadow:0 18px 40px rgba(15,23,32,.18);overflow:hidden;border:1px solid #1d2a38}
+  .term-head{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #1d2a38;font-family:var(--mono);font-size:.78rem;color:var(--code-muted)}
+  .term-head i{width:9px;height:9px;border-radius:50%;background:#3a4a5c;display:inline-block}
+  .term-head i:first-child{background:#c85a4a}
+  .term-head i:nth-child(2){background:#d1a24a}
+  .term-head i:nth-child(3){background:#4a9d6b}
+  .terminal pre{margin:0;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.83rem;line-height:1.55}
+  .terminal .ok{color:#7ee2b8}
+  .terminal .dim{color:var(--code-muted)}
+  section{padding:30px 0}
+  h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.15;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+  h3{font-size:1.05rem;margin:0 0 6px}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card p{font-size:.93rem;color:var(--muted);margin:0}
+  .metric{font-family:var(--mono);font-size:1.25rem;font-weight:700;color:var(--ink);margin:0 0 4px}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f6f8fb;font-weight:650}
+  tr:last-child td{border-bottom:0}
+  code{font-family:var(--mono);font-size:.9em;background:#e7ecf2;padding:1px 4px;border-radius:4px}
+  pre{background:var(--code);color:var(--code-ink);border-radius:var(--radius);padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.84rem;line-height:1.55;margin:12px 0}
+  pre code{background:transparent;padding:0;color:inherit;font-size:inherit}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:.76rem;padding:3px 8px;border-radius:999px;background:#e2f1ea;color:var(--green);font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--code);color:var(--code-ink);border-radius:var(--radius);padding:22px;gap:16px}
+  .cta h2{margin:0 0 4px;font-size:1.35rem}
+  .cta p{margin:0;color:var(--code-muted);font-size:.93rem;max-width:58ch}
+  .cta .btn{background:#ffffff;border-color:#ffffff;color:var(--ink)}
+  .faq dt{font-weight:650;margin:14px 0 4px}
+  .faq dd{margin:0 0 10px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:.88rem;color:var(--muted)}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+  footer nav a{display:inline-flex;align-items:center;min-height:24px}
+  @media (max-width:860px){
+    .hero-grid,.split{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .hero{padding-top:30px}
+  }
+  @media (max-width:520px){
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
+    .terminal pre{font-size:.76rem}
+    .btn{width:100%;justify-content:center}
+    .cta{padding:18px}
+  }
+  @media (max-width:640px){
+    table{min-width:0;font-size:.84rem}
+    th,td{padding:8px 6px;overflow-wrap:anywhere}
+    pre,.terminal pre{white-space:pre-wrap;overflow-wrap:anywhere}
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">churnops</a>
+    <nav aria-label="Page sections">
+      <a href="#what">What it calculates</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#schema">Schema</a>
+      <a href="#risk">Risk rules</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Open-source starter · MIT · Python 3.9+ · zero dependencies</p>
+        <h1>SaaS churn and renewal risk from a subscription CSV</h1>
+        <p class="lede">churnops validates a subscription export, calculates MRR churn, NRR and GRR, lists upcoming renewals and ranks accounts by renewal risk. It runs locally with the Python standard library. No account, no API key, no upload.</p>
+        <div class="actions">
+          <a class="btn primary" href="#quickstart">Quick start</a>
+          <a class="btn" href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-saas-churn-renewal-ops-pack" target="_blank" rel="noopener" data-qa-skip>View source on GitHub</a>
+          <a class="btn" href="https://benthepythondev.gumroad.com/l/pclgsc?utm_source=oss_starter&amp;utm_medium=docs&amp;utm_campaign=factory_bundles" target="_blank" rel="noopener" data-qa-skip>Paid ops pack ($119)</a>
+        </div>
+      </div>
+      <aside class="terminal" aria-label="Example terminal output with verified sample metrics">
+        <div class="term-head"><i></i><i></i><i></i><span>churnops 1.0.0</span></div>
+        <pre><code>$ python3 -m churnops validate templates/subscriptions.csv --as-of 2026-12-15
+<span class="ok">OK: 20 subscriptions (16 active, 4 churned)</span>
+
+$ python3 -m churnops analyze templates/subscriptions.csv --as-of 2026-12-15
+Active customers   16
+Active MRR         $16,250.00
+ARR                $195,000.00
+Gross rev churn    10.47%
+NRR (30d)          90.43%
+GRR (30d)          88.12%
+Renewals due 30d   7 accounts / $6,600.00
+High risk          2 accounts / $2,400.00</code></pre>
+      </aside>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What it calculates</h2>
+      <p class="muted">One CSV in, an auditable set of retention numbers out. The formulas are plain arithmetic, so you can check every result against your own spreadsheet.</p>
+      <div class="grid">
+        <div class="card">
+          <p class="metric">MRR and ARR</p>
+          <p>Sum of <code>mrr</code> for active accounts on the as-of date, multiplied by 12 for ARR.</p>
+        </div>
+        <div class="card">
+          <p class="metric">NRR and GRR</p>
+          <p>Trailing 30-day cohort using <code>previous_mrr</code> for expansion, contraction and churn. New accounts inside the window are excluded.</p>
+        </div>
+        <div class="card">
+          <p class="metric">Renewal risk</p>
+          <p>Deterministic 0 to 100 score from payment failures, usage, login recency, support load, contract length and account age.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Rule</th><th>Sample value (2026-12-15)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Active MRR</td><td>Sum of <code>mrr</code> where <code>status=active</code> and <code>started_at</code> is on or before <code>--as-of</code></td><td>$16,250.00</td></tr>
+            <tr><td>Gross revenue churn (30d)</td><td>Churned MRR in the trailing 30 days / (active MRR + churned MRR)</td><td>10.47%</td></tr>
+            <tr><td>Logo churn (30d)</td><td>Churned accounts in the trailing 30 days / (active accounts + churned accounts)</td><td>15.79%</td></tr>
+            <tr><td>NRR (30d)</td><td>(Starting MRR + expansion - contraction - churned starting MRR) / starting MRR</td><td>90.43%</td></tr>
+            <tr><td>GRR (30d)</td><td>(Starting MRR - contraction - churned starting MRR) / starting MRR</td><td>88.12%</td></tr>
+            <tr><td>Renewals due in 30d</td><td>Active accounts with <code>renews_at</code> in the next 30 days</td><td>7 accounts / $6,600.00</td></tr>
+            <tr><td>High-risk accounts</td><td>Active accounts scoring 60 or more on the renewal risk model</td><td>2 accounts / $2,400.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="wrap">
+      <h2>Quick start</h2>
+      <p class="muted">Clone the public repository, run the validator, then point <code>analyze</code> at your own export. Python 3.9 or newer is the only prerequisite.</p>
+<pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack
+python3 -m churnops validate templates/subscriptions.csv --as-of 2026-12-15
+python3 -m churnops analyze templates/subscriptions.csv --as-of 2026-12-15
+python3 -m churnops renewals templates/subscriptions.csv --as-of 2026-12-15 --days 30
+python3 -m churnops risk templates/subscriptions.csv --as-of 2026-12-15 --days 90
+python3 -m churnops scaffold ~/churnops-workspace</code></pre>
+      <div class="split">
+        <div class="panel">
+          <h3>Run it on your export</h3>
+          <p class="muted">Export subscriptions from Stripe, Chargebee, Recurly or your warehouse. Keep the column names in the table below and pass your snapshot date with <code>--as-of</code>. The CLI reads the file from disk and writes JSON, Markdown, CSV or a terminal table.</p>
+        </div>
+        <div class="panel">
+          <h3>Install the command</h3>
+          <p class="muted">Prefer a console command? <code>python3 -m pip install ./oss-saas-churn-renewal-ops-pack</code> installs <code>churnops</code> with no third-party dependencies. The unit tests run with <code>python3 -m unittest discover -s tests -v</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schema">
+    <div class="wrap">
+      <h2>CSV schema and commands</h2>
+      <p class="muted">Required columns are <code>customer_id</code>, <code>mrr</code>, <code>status</code> and <code>started_at</code>. Active rows need <code>renews_at</code>; churned rows need <code>churned_at</code>. Optional signal columns enable the risk score.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Column</th><th>Required</th><th>Type</th><th>Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>customer_id</code></td><td>Yes</td><td>text</td><td>Unique account identifier</td></tr>
+            <tr><td><code>mrr</code></td><td>Yes</td><td>number</td><td>Monthly recurring revenue in one currency</td></tr>
+            <tr><td><code>status</code></td><td>Yes</td><td><code>active</code> / <code>churned</code></td><td>Current state on the as-of date</td></tr>
+            <tr><td><code>started_at</code></td><td>Yes</td><td>YYYY-MM-DD</td><td>Tenure start</td></tr>
+            <tr><td><code>renews_at</code></td><td>Active</td><td>YYYY-MM-DD</td><td>Next renewal date</td></tr>
+            <tr><td><code>churned_at</code></td><td>Churned</td><td>YYYY-MM-DD</td><td>Churn date for trailing 30-day rates</td></tr>
+            <tr><td><code>previous_mrr</code></td><td>No</td><td>number</td><td>Prior-period MRR for expansion, contraction and NRR</td></tr>
+            <tr><td><code>usage_score</code></td><td>No</td><td>0-100</td><td>Lower values add renewal risk</td></tr>
+            <tr><td><code>support_tickets_30d</code></td><td>No</td><td>integer</td><td>Support volume in the last 30 days</td></tr>
+            <tr><td><code>payment_failures_30d</code></td><td>No</td><td>integer</td><td>Failed charges in the last 30 days</td></tr>
+            <tr><td><code>days_since_login</code></td><td>No</td><td>integer</td><td>Stale login signal</td></tr>
+            <tr><td><code>contract_months</code></td><td>No</td><td>integer</td><td>1 or less is treated as month-to-month</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead>
+            <tr><th>Command</th><th>Output</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>churnops validate FILE --as-of DATE</code></td><td>Schema check with row-level errors and exit code 2 on failure</td></tr>
+            <tr><td><code>churnops analyze FILE --as-of DATE --format json</code></td><td>Metrics, renewal windows and top risk accounts as JSON</td></tr>
+            <tr><td><code>churnops analyze FILE --as-of DATE</code></td><td>Markdown report with summary table and formulas</td></tr>
+            <tr><td><code>churnops renewals FILE --as-of DATE --days 30</code></td><td>Renewals due in date order as table, JSON or CSV</td></tr>
+            <tr><td><code>churnops risk FILE --as-of DATE --days 90 --band high</code></td><td>Ranked risk rows with signals and next step</td></tr>
+            <tr><td><code>churnops scaffold DIR --force</code></td><td>Starter folder with sample CSV, config and workspace README</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="wrap">
+      <h2>Renewal risk scoring</h2>
+      <p class="muted">The score is explainable on purpose. Every point comes from a named signal in the CSV, and every row prints the signals that fired. The total caps at 100. Bands are <code>high</code> at 60 or more, <code>medium</code> at 30 to 59 and <code>low</code> below 30.</p>
+      <div class="split">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Signal</th><th>Points</th></tr></thead>
+            <tbody>
+              <tr><td>Payment failure in the last 30 days</td><td>35, plus 10 per extra failure</td></tr>
+              <tr><td>Usage score below 25</td><td>20</td></tr>
+              <tr><td>Usage score below 50</td><td>10</td></tr>
+              <tr><td>No login for more than 60 days</td><td>20</td></tr>
+              <tr><td>No login for more than 30 days</td><td>10</td></tr>
+              <tr><td>5 or more support tickets in 30 days</td><td>15</td></tr>
+              <tr><td>3 or 4 support tickets in 30 days</td><td>10</td></tr>
+              <tr><td>Month-to-month contract</td><td>10</td></tr>
+              <tr><td>Account younger than 90 days</td><td>10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Adjust the weights</h3>
+          <p class="muted">Copy <code>templates/risk-config.json</code>, change the weights, thresholds or band cutoffs, then pass <code>--config risk-config.json</code>. The parser rejects unknown keys so a typo fails loudly instead of silently changing the score.</p>
+          <h3 style="margin-top:18px">Read the next step</h3>
+          <p class="muted">Each active account also gets a plain next step: payment recovery, executive renewal review, CSM health review, usage check-in or standard renewal touch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paid">
+    <div class="wrap">
+      <h2>Free CLI vs paid ops pack</h2>
+      <p class="muted">The free starter is the calculation engine and audit trail. The paid pack is for teams that want the scheduled automation and rollout templates without wiring them by hand.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Piece</th><th>Free churnops starter</th><th>Paid SaaS Churn &amp; Renewal Ops Pack ($119 once)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Local CLI and metrics</td><td>Yes, MIT licensed</td><td>Included as the same starter</td></tr>
+            <tr><td>Sample data</td><td>20-row fictional CSV</td><td>500-row sample CSV</td></tr>
+            <tr><td>Automation</td><td>Run commands yourself</td><td>3-node n8n workflow, HTTP fetch to Google Sheets upsert</td></tr>
+            <tr><td>Workspace template</td><td>Starter folder</td><td>Notion workspace blueprint with table, pipeline and alerts views</td></tr>
+            <tr><td>Business case</td><td>Formula list</td><td>ROI spreadsheet calculator</td></tr>
+            <tr><td>Rollout guide</td><td>README and SKILL.md</td><td>Quickstart setup playbook</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cta" style="margin-top:18px">
+        <div>
+          <h2>Get the paid ops pack</h2>
+          <p>Instant ZIP download through Gumroad. The page lists every file, the 500-row dataset and the workflow steps, and Gumroad handles VAT and sales tax invoices.</p>
+        </div>
+        <a class="btn" href="https://benthepythondev.gumroad.com/l/pclgsc?utm_source=oss_starter&amp;utm_medium=docs&amp;utm_campaign=factory_bundles" target="_blank" rel="noopener" data-qa-skip>Buy on Gumroad, $119</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <dl class="faq">
+        <dt>Does churnops send my subscription data anywhere?</dt>
+        <dd>No. It reads the CSV from local disk and prints to stdout. The package has no network code, telemetry, login or API key.</dd>
+        <dt>How are NRR and GRR calculated?</dt>
+        <dd>Both use the cohort that started on or before the trailing 30-day window. NRR is starting MRR plus expansion minus contraction minus churned starting MRR, divided by starting MRR. GRR keeps expansion out of the numerator.</dd>
+        <dt>How is renewal risk scored?</dt>
+        <dd>A deterministic 0 to 100 score adds points for payment failures, low usage, stale logins, heavy support volume, month-to-month contracts and new accounts. High is 60 or more, medium is 30 to 59 and low is below 30.</dd>
+        <dt>Is the sample dataset real?</dt>
+        <dd>No. The 20 sample accounts are fictional and exist to verify the schema, formulas and tests for a 2026-12-15 snapshot. The committed report and JSON files are regenerated and compared by the test suite.</dd>
+        <dt>Does the free starter include an n8n workflow?</dt>
+        <dd>No. The free starter is the local Python CLI. The paid pack adds a 3-node n8n workflow, a 500-row sample dataset, a Notion blueprint, an ROI calculator and a setup playbook. The Gumroad page is the only checkout.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Project links">
+      <a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-saas-churn-renewal-ops-pack" target="_blank" rel="noopener" data-qa-skip>Source on GitHub</a>
+      <a href="https://benthepythondev.gumroad.com/l/pclgsc?utm_source=oss_starter&amp;utm_medium=footer&amp;utm_campaign=factory_bundles" target="_blank" rel="noopener" data-qa-skip>SaaS Churn &amp; Renewal Ops Pack</a>
+      <a href="llms.txt">llms.txt</a>
+    </nav>
+    <p>MIT licensed starter by benthepythondev. Page updated 2026-12-15. Sample data is fictional. No analytics or tracking on this page.</p>
+  </div>
+</footer>
+</body>
+</html>
