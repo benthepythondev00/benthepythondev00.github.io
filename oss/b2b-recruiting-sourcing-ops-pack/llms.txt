@@ -1,0 +1,48 @@
+# B2B Recruiting Sourcing & ATS Ops Pack: free starter CLI (ats-ops)
+
+> ats-ops is a free MIT-licensed Python CLI that normalizes recruiting sourcing exports (CSV or JSON) into a duplicate-free ATS handoff. It maps stage aliases onto one pipeline, flags bad emails and comp values, writes a Notion-ready CSV and keeps no data.
+
+- Tool page: https://benthepythondev00.github.io/oss/b2b-recruiting-sourcing-ops-pack/
+- Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/b2b-recruiting-sourcing-ops-pack
+- Paid pack ($79 one-time): https://benthepythondev.gumroad.com/l/ncfbzg?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- Buyer guide: https://listingrail.com/packs/b2b-recruiting-sourcing-ats/
+- License: MIT
+- Requirements: Python 3.11+, standard library only
+
+## Quickstart
+
+```bash
+python3 ats_ops.py normalize examples/sample_candidates.csv --out out
+python3 ats_ops.py audit examples/sample_candidates.csv
+python3 ats_ops.py payback
+```
+
+## Commands
+
+- `normalize INPUT --out DIR [--strict]`: writes candidates.jsonl, ats_handoff.json, notion.csv, duplicates.csv, report.json.
+- `audit INPUT [--strict]`: prints the JSON report, writes nothing.
+- `payback [--hours-saved-weekly N] [--hourly-rate N] [--saas-monthly N] [--pack-price N]`: returns monthly value, payback days and first-year net.
+
+## Input schema
+
+Canonical fields and accepted aliases:
+candidate_id (id), candidate_name (entity_name, name, full_name), role (job_title), requisition_id, stage (status, pipeline_stage), email, source, comp_amount (metric_value, salary), currency, captured_at.
+
+The pack's 5-column schema maps as: id to candidate_id, entity_name to candidate_name, metric_value to comp_amount.
+
+Stages: sourced, screened, submitted, interview, offer, hired, rejected, unknown.
+
+## Output schema
+
+ats_handoff.json: {generated_by, count, candidates: [{candidate_id, candidate_name, role, requisition_id, stage, email, source, comp_amount, currency, captured_at}]}
+
+notion.csv headers: Requisition ID, Role / Entity, Comp Metric, Currency, Captured Timestamp, Pipeline Stage
+
+## Limits
+
+No scraping, no ATS API calls, no outreach, no hosted storage. Invalid emails are dropped and flagged. Non-numeric or negative comp values are flagged. Duplicate rows are written to duplicates.csv and dropped from the handoff. Output is deterministic for the same input.
+
+## Paid pack
+
+The $79 one-time B2B Recruiting Sourcing & ATS Ops Pack adds a 3-node n8n workflow, a 600-row sample CSV, a Notion workspace blueprint and an ROI spreadsheet:
+https://benthepythondev.gumroad.com/l/ncfbzg?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
