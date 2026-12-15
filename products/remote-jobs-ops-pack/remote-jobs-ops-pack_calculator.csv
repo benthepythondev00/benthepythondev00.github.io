@@ -1,0 +1,19 @@
+section,item,value,unit,note
+Inputs,New remote job postings reviewed per month,500,postings,How many listings your team triages in a month
+Inputs,Minutes to review one posting by hand,1.5,minutes,"Skim title, location, job type and log the row"
+Inputs,Share of review time the workflow covers,0.8,share 0-1,Time the scheduled pull and append replaces
+Inputs,Analyst or VA hourly cost,65,USD/hour,Loaded hourly cost
+Inputs,Monthly n8n Cloud Starter cost,24,USD/month,Set to 0 if you self-host n8n
+Inputs,Monthly Google Workspace seat cost,0,USD/month,Set to 0 if your team already has a seat
+Inputs,Price paid for this pack,99,USD,One-time Gumroad price
+Model,Postings reviewed per year,=C2*12,postings/year,
+Model,Manual review hours per month,=C2*C3/60,hours/month,
+Model,Hours saved per month,=C10*C4,hours/month,
+Model,Time value saved per month,=C11*C5,USD/month,
+Model,Time value saved per year,=C12*12,USD/year,
+Model,Monthly tool cost,=C6+C7,USD/month,
+Model,Annual tool cost,=C14*12,USD/year,
+Model,Net annual value,=C13-C15,USD/year,Time value minus tool cost
+Model,Payback days,=C8/(C16/365),days,Days to recover the $99 pack price from net value
+Model,First-year net after pack,=C16-C8,USD,Net annual value minus the pack price
+Model,First-year ROI,=C18/C8,ratio,First-year net after pack divided by the pack price

@@ -1,0 +1,145 @@
+{
+  "name": "Remote Jobs Ops Pack \u2014 daily Jobicy remote jobs sync",
+  "active": false,
+  "nodes": [
+    {
+      "id": "d3f4a1b2-5c6d-4e7f-8a9b-0c1d2e3f4a01",
+      "name": "Daily remote jobs sync",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -220,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d3f4a1b2-5c6d-4e7f-8a9b-0c1d2e3f4a02",
+      "name": "Fetch Jobicy remote jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://jobicy.com/api/v2/remote-jobs?count=100",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "remote-jobs-ops-pack/1.0 (n8n)"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "d3f4a1b2-5c6d-4e7f-8a9b-0c1d2e3f4a03",
+      "name": "Normalize Jobicy rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Normalize Jobicy's JSON response into one item per remote job for Google Sheets.\nfunction asList(value) {\n  if (Array.isArray(value)) return value.flatMap(asList);\n  if (typeof value !== 'string') return [];\n  const text = value.trim();\n  if (!text) return [];\n  if (text.startsWith('[')) {\n    try {\n      const parsed = JSON.parse(text.replace(/'/g, '\"'));\n      if (Array.isArray(parsed)) return parsed.flatMap(asList);\n    } catch (e) {\n      const inner = text.replace(/^\\[|\\]$/g, '');\n      return inner.split(',').map((s) => s.trim().replace(/^['\"]|['\"]$/g, '')).filter(Boolean);\n    }\n  }\n  return [text];\n}\nfunction joinList() {\n  const seen = [];\n  for (const value of arguments) {\n    for (const part of asList(value)) {\n      const s = String(part).trim();\n      if (s && !seen.includes(s)) seen.push(s);\n    }\n  }\n  return seen.join('; ');\n}\nconst items = $input.all();\nconst response = items.length ? (items[0].json || {}) : {};\nconst jobs = Array.isArray(response.jobs) ? response.jobs : [];\nif (!jobs.length) {\n  throw new Error('Jobicy returned no jobs. Check the HTTP Request response and try again.');\n}\nconst today = new Date().toISOString().slice(0, 10);\nreturn jobs.map((job) => ({\n  json: {\n    job_id: String(job.id || '').trim(),\n    title: String(job.jobTitle || '').trim(),\n    company: String(job.companyName || '').trim(),\n    category: joinList(job.jobIndustry),\n    job_type: joinList(job.jobType),\n    experience_level: String(job.jobLevel || '').trim(),\n    location: String(job.jobGeo || 'Worldwide').trim(),\n    published_at: String(job.pubDate || '').trim(),\n    expires_at: String(job.expiryDate || '').trim(),\n    url: String(job.url || '').trim(),\n    source: 'jobicy',\n    tags: joinList(job.jobIndustry, job.jobType, job.jobLevel),\n    fetched_at: today,\n  },\n}));\n"
+      }
+    },
+    {
+      "id": "d3f4a1b2-5c6d-4e7f-8a9b-0c1d2e3f4a04",
+      "name": "Append to Remote Jobs sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Remote Jobs",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Daily remote jobs sync": {
+      "main": [
+        [
+          {
+            "node": "Fetch Jobicy remote jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Jobicy remote jobs": {
+      "main": [
+        [
+          {
+            "node": "Normalize Jobicy rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Jobicy rows": {
+      "main": [
+        [
+          {
+            "node": "Append to Remote Jobs sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "remote-jobs-ops-pack"
+  }
+}

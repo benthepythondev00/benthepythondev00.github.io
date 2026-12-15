@@ -23,6 +23,7 @@ EXPECTED_GUMROAD_URLS = {
     "https://benthepythondev.gumroad.com/l/oncwp",
     "https://benthepythondev.gumroad.com/l/cjbfx",
     "https://benthepythondev.gumroad.com/l/wycmc",
+    "https://benthepythondev.gumroad.com/l/wbpri",
 }
 
 
@@ -36,7 +37,7 @@ def _extract_jsonld(html_text: str) -> list[dict]:
 
 def test_build_generates_all_pages_and_assets():
     files = build()
-    assert len(files) == 14  # css, js, index, 9 guides, llms.txt, sitemap-packs.xml
+    assert len(files) == 15  # css, js, index, 10 guides, llms.txt, sitemap-packs.xml
     assert (OUT_DIR / "index.html").is_file()
     assert (OUT_DIR / "packs.css").is_file()
     assert (OUT_DIR / "packs.js").is_file()
@@ -46,7 +47,7 @@ def test_build_generates_all_pages_and_assets():
         assert (OUT_DIR / p.slug / "index.html").is_file()
 
 
-def test_all_nine_live_gumroad_urls_present_and_verified():
+def test_all_ten_live_gumroad_urls_present_and_verified():
     actual = {p.gumroad_url for p in PACKS}
     assert actual == EXPECTED_GUMROAD_URLS
 

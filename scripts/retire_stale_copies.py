@@ -188,7 +188,7 @@ def sitemap_problems(xml: str) -> list[str]:
 
 
 ALLOWED_INDEXABLE_PREFIXES = ("roofsquare/", "welcome-path/", "forge-cve-watch/", "forge-app-review-triage/")
-ALLOWED_INDEXABLE_FILES = ("google487bb2426604bda0.html", "products/proptech-deal-ops-pack/cover.html")
+ALLOWED_INDEXABLE_FILES = ("google487bb2426604bda0.html", "products/proptech-deal-ops-pack/cover.html", "products/remote-jobs-ops-pack/cover.html")
 ALLOWED_SITEMAP_PREFIXES = ("/roofsquare/",)
 SKIP_SCAN_PREFIXES = ("previews/", "tests/", "node_modules/", ".git/")
 

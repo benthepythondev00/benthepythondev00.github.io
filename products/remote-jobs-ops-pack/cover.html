@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 2000px; height: 2000px; }
+  body { background: #f8ebe6; color: #3d1020; font-family: "Helvetica Neue", Arial, sans-serif; padding: 78px; }
+  .hero { background: #300a18; color: #fff7f2; border-radius: 30px; padding: 46px 58px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .pill { display: inline-block; background: #b31b3c; color: #fff; font-weight: 800; letter-spacing: 2px; font-size: 30px; padding: 20px 38px; border-radius: 999px; }
+  .kicker { font-family: "Courier New", monospace; font-size: 29px; letter-spacing: 6px; color: #eaa7b8; text-align: right; margin-top: 22px; }
+  h1 { font-size: 112px; line-height: 1.02; margin: 26px 0 8px; letter-spacing: -2px; }
+  .sub { font-size: 38px; color: #ffe4ea; text-align: right; margin-top: 8px; }
+  .flow { margin-top: 70px; background: #fff; border: 2px solid #eed6d0; border-radius: 26px; padding: 34px 40px 44px; }
+  .flow-head { display: flex; justify-content: space-between; font-family: "Courier New", monospace; font-size: 26px; letter-spacing: 3px; color: #8a2a43; margin-bottom: 28px; }
+  .nodes { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .node { flex: 1; border-radius: 20px; padding: 26px 24px; min-height: 170px; }
+  .node.dark { background: #300a18; color: #fff; }
+  .node.light { background: #f1e2dc; color: #3d1020; }
+  .node .num { display: inline-block; background: #b31b3c; color: #fff; font-family: "Courier New", monospace; font-size: 24px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+  .node .kind { float: right; font-family: "Courier New", monospace; font-size: 22px; color: #d99aac; }
+  .node.light .kind { color: #8a2a43; }
+  .node h3 { font-size: 36px; margin: 24px 0 8px; line-height: 1.08; }
+  .node p { font-size: 23px; margin: 0; color: #e7c5cf; line-height: 1.25; }
+  .node.light p { color: #6c3c4a; }
+  .arrow { font-size: 62px; color: #b31b3c; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 42px; }
+  .card { border-radius: 22px; padding: 34px 38px; min-height: 172px; display: flex; justify-content: space-between; align-items: center; }
+  .card.dark { background: #300a18; color: #fff; }
+  .card.light { background: #fff; border: 2px solid #eed6d0; color: #3d1020; }
+  .card h3 { font-size: 40px; margin: 0 0 10px; }
+  .card p { font-size: 27px; margin: 0; color: #e7c5cf; }
+  .card.light p { color: #6c3c4a; }
+  .tag { font-family: "Courier New", monospace; font-size: 24px; font-weight: 700; background: #b31b3c; color: #fff; border-radius: 10px; padding: 9px 16px; }
+  .footer { margin-top: 40px; background: #fff; border: 2px solid #eed6d0; border-radius: 22px; padding: 28px 40px; display: flex; justify-content: space-between; font-family: "Courier New", monospace; font-size: 28px; font-weight: 700; color: #8a1c36; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <div>
+      <span class="pill">$99 ONE-TIME</span>
+      <h1>Remote Jobs<br>Ops Pack</h1>
+    </div>
+    <div>
+      <div class="kicker">RECRUITING OPS PACK</div>
+      <div class="sub">n8n workflow · 500 Jobicy rows<br>Notion tracker · ROI calculator</div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <div class="flow-head"><span>REMOTE-JOBS-OPS-PACK_WORKFLOW.JSON</span><span>AUTOMATION PIPELINE · 4 CONNECTED NODES</span></div>
+    <div class="nodes">
+      <div class="node dark"><span class="num">01</span><span class="kind">scheduleTrigger</span><h3>Daily Sync</h3><p>Runs at 07:00 every day</p></div>
+      <div class="arrow">›</div>
+      <div class="node light"><span class="num">02</span><span class="kind">httpRequest</span><h3>Fetch Jobicy</h3><p>Public API, no key</p></div>
+      <div class="arrow">›</div>
+      <div class="node dark"><span class="num">03</span><span class="kind">code</span><h3>Normalize Rows</h3><p>13 columns per job</p></div>
+      <div class="arrow">›</div>
+      <div class="node light"><span class="num">04</span><span class="kind">googleSheets</span><h3>Append Sheet</h3><p>Writes to Remote Jobs tab</p></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card dark"><div><h3>4-Node n8n Workflow</h3><p>Importable JSON, ships inactive</p></div><span class="tag">JSON</span></div>
+    <div class="card light"><div><h3>500-Row Jobicy Snapshot</h3><p>13 columns, fetched 2026-12-15</p></div><span class="tag">CSV</span></div>
+    <div class="card dark"><div><h3>Notion Tracker Blueprint</h3><p>Two databases, three views</p></div><span class="tag">NOTION</span></div>
+    <div class="card light"><div><h3>ROI Calculator</h3><p>Live formulas, 10 hours saved</p></div><span class="tag">CSV</span></div>
+  </section>
+
+  <section class="footer">
+    <span>60-DAY MONEY-BACK GUARANTEE</span>
+    <span>500 REAL JOBICY ROWS</span>
+    <span>INSTANT ZIP DOWNLOAD</span>
+  </section>
+</body>
+</html>
