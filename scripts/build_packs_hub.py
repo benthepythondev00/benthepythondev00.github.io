@@ -1474,6 +1474,23 @@ EXTRA_GUIDES: list[dict[str, str]] = [
             "proptech deal pipeline automation kit"
         ),
     },
+    {
+        "slug": "best-multi-portal-rental-comps-yield-spreadsheet-template",
+        "name": "Best Multi-Portal Rental Comps & Yield Spreadsheet Template",
+        "description": (
+            "Buyer guide to the live Multi-Portal Rental Comps & Yield Kit on Gumroad "
+            "(HTTP 200) with sourced notes on Yieldzo's free rental comp worksheet, "
+            "10xbnb's free rental arbitrage analyzer, and MonsterOne's multi-portal "
+            "rental management template."
+        ),
+        "checkout_url": "https://benthepythondev.gumroad.com/l/yphvuz",
+        "keywords": (
+            "best multi-portal rental comps yield spreadsheet template, multi-portal "
+            "rental comps spreadsheet, rental comps yield spreadsheet template, "
+            "rental arbitrage spreadsheet, rental property management spreadsheet, "
+            "rental yield calculator"
+        ),
+    },
 ]
 
 
