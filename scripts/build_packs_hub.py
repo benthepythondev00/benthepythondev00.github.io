@@ -7,7 +7,7 @@ Generates:
   packs/packs.js
   packs/llms.txt
   packs/sitemap-packs.xml
-  packs/<slug>/index.html  (for all 11 live factory_bundles Gumroad packs)
+  packs/<slug>/index.html  (for all 12 live factory_bundles Gumroad packs)
 
 All pricing, file sizes, row counts, and Gumroad URLs are verified against live
 Gumroad product pages (2026-12-11). Zero invented claims, zero bare Product schema.
@@ -69,6 +69,8 @@ class PackSpec:
     meta_title: str = ""
     meta_description: str = ""
     resource_links: list[tuple[str, str]] = field(default_factory=list)
+    source_url: str = ""
+    source_label: str = ""
 
 
 PACKS: list[PackSpec] = [
@@ -1131,6 +1133,123 @@ PACKS: list[PackSpec] = [
             "remote job listings export",
         ],
     ),
+    PackSpec(
+        slug="best-best-buy-price-change-monitor-ops-n8n-workflow-template",
+        name="Best Buy & Price Change Monitor Ops Pack",
+        short_name="Best Buy Price Monitor",
+        category="E-Commerce Ops",
+        team="E-commerce merchants, pricing ops and deal-tracking teams",
+        price_usd=79,
+        gumroad_url="https://benthepythondev.gumroad.com/l/opwcmp",
+        zip_size="6.7 KB",
+        csv_rows=500,
+        csv_filename="best-buy-price-change-monitor-ops-pack_sample_500.csv",
+        workflow_filename="best-buy-price-change-monitor-ops-pack_workflow.json",
+        workflow_nodes=3,
+        headline="An n8n workflow template and tracking kit for Best Buy price-change monitoring",
+        summary=(
+            "A one-time $79 operating kit for Best Buy price tracking: a 3-node n8n workflow template "
+            "(Schedule Trigger, HTTP Request and Google Sheets Upsert), a 500-row 5-column sample CSV, "
+            "a Notion workspace blueprint, an ROI calculator and a setup playbook. Pair it with "
+            "benthepythondev/bestbuy-scraper on Apify: 155 total users, 43 monthly active users, pricing "
+            "from $3.20 per 1,000 results, and a built-in onlyChanges/monitorId price-change monitor "
+            "that tracks up to 5,000 SKUs over 90 days without browser scraping."
+        ),
+        buyer_problem=(
+            "n8n has no dedicated Best Buy template. AI search results for n8n price monitoring point to "
+            "generic Bright Data and ScrapeGraphAI templates instead. A Best Buy price-change workflow "
+            "still needs a Best Buy data source and a sheet for the changes, so this pack supplies the "
+            "importable n8n skeleton, sample schema and tracking blueprint, and links to the live "
+            "benthepythondev/bestbuy-scraper on Apify for the Best Buy rows."
+        ),
+        workflow_summary=(
+            "The included 3-node n8n workflow starts on a schedule, sends one HTTP request, and writes "
+            "returned rows to Google Sheets. It ships with empty node parameters; you connect your own "
+            "Best Buy data source (for example the Apify actor) and your Google Sheets credential."
+        ),
+        workflow_json_preview=json.dumps(
+            {
+                "name": "Best Buy & Price Change Monitor Ops Pack Daily Sync",
+                "active": False,
+                "nodes": [
+                    {"id": "node-1", "name": "Schedule Trigger", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1, "parameters": {}},
+                    {"id": "node-2", "name": "Fetch Data", "type": "n8n-nodes-base.httpRequest", "typeVersion": 1, "parameters": {}},
+                    {"id": "node-3", "name": "Upsert Sheet", "type": "n8n-nodes-base.googleSheets", "typeVersion": 1, "parameters": {}},
+                ],
+                "connections": {
+                    "Schedule Trigger": {"main": [[{"node": "Fetch Data", "type": "main", "index": 0}]]},
+                    "Fetch Data": {"main": [[{"node": "Upsert Sheet", "type": "main", "index": 0}]]},
+                },
+            },
+            indent=2,
+        ),
+        csv_headers=["id", "entity_name", "metric_value", "currency", "captured_at"],
+        csv_sample_rows=[
+            ["best-buy-price-change-monitor-ops-pack-0001", "Ecom Merchants Record 1", "52.75", "USD", "2026-12-01T09:15:00Z"],
+            ["best-buy-price-change-monitor-ops-pack-0002", "Ecom Merchants Record 2", "56.50", "USD", "2026-12-01T09:30:00Z"],
+            ["best-buy-price-change-monitor-ops-pack-0003", "Ecom Merchants Record 3", "60.25", "USD", "2026-12-01T09:45:00Z"],
+            ["best-buy-price-change-monitor-ops-pack-0004", "Ecom Merchants Record 4", "64.00", "USD", "2026-12-01T10:00:00Z"],
+        ],
+        notion_views=[
+            "Table",
+            "Pipeline",
+            "Alerts",
+        ],
+        notion_fields=[],
+        roi_default_hours=3.2,
+        roi_default_rate=65,
+        roi_saas_monthly=0,
+        deliverables=[
+            "Importable 3-node n8n Workflow JSON — Schedule Trigger, HTTP Request, and Google Sheets Upsert nodes; connect your own source and sheet",
+            "500-Row Sample CSV, 5 columns — id, entity_name, metric_value, currency and captured_at for schema, mapping and import checks",
+            "Notion Workspace Blueprint — three pre-structured views: Table, Pipeline and Alerts",
+            "ROI Calculator CSV — monthly records, hourly analyst rate and an estimated monthly savings line (14 hours saved per month at $65/hour = $910 estimated monthly ROI in the file)",
+            "Quickstart Setup Playbook (Markdown) — import, credential wiring and schedule activation checklist",
+        ],
+        tradeoffs=[
+            "The workflow JSON ships with empty HTTP Request and Google Sheets parameters; it is a template skeleton, not a hosted scraper or a pre-wired Best Buy connection.",
+            "The 500-row CSV is a structured sample dataset with five generic columns, not live Best Buy prices; use the live Apify actor for real SKUs, prices and change rows.",
+            "The pack does not include Apify credits; benthepythondev/bestbuy-scraper bills separately from $3.20 per 1,000 results.",
+            "You need an n8n instance (Cloud or self-hosted) and a Google Sheets credential to run the template.",
+            "The ROI calculator is an editable model with a $910 monthly example, not a guarantee of savings.",
+        ],
+        competitors=[
+            CompetitorRow("This Pack (Gumroad)", "$79 one-time", "Self-owned n8n template + CSV + Notion + ROI calculator", "Teams that want an importable n8n skeleton and tracking kit without a subscription", "Workflow nodes ship unconfigured; you supply a Best Buy data source and Google Sheets credential"),
+            CompetitorRow("Best Buy Scraper + Price Change Monitor (Apify)", "From $3.20 per 1,000 results", "Hosted Apify actor (155 total users, 43 monthly active users)", "Getting live Best Buy SKUs, prices and changes with onlyChanges/monitorId tracking up to 5,000 SKUs over 90 days", "Pay per result and separate from the $79 pack"),
+            CompetitorRow("n8n Bright Data price-monitoring template", "Free template", "n8n + Bright Data account", "Generic competitor price monitoring when you already use Bright Data", "Not a dedicated Best Buy template; you configure the retailer and account"),
+            CompetitorRow("Generic ScrapeGraphAI / Bright Data templates", "Free template", "n8n + scraping account", "Starting from a generic price-monitoring workflow", "No Best Buy-specific input schema or change monitor"),
+            CompetitorRow("Manual spreadsheet", "$0 software", "Manual copy and paste", "Occasional spot checks or very small lists", "Someone re-checks every SKU and price by hand"),
+        ],
+        faqs=[
+            ("What is the Best Buy & Price Change Monitor Ops Pack?", "It is a $79 one-time Gumroad kit with a 3-node n8n workflow template, a 500-row 5-column sample CSV, a Notion workspace blueprint with Table, Pipeline and Alerts views, an ROI calculator CSV, and a quickstart setup playbook. It is a template kit, not a hosted Best Buy scraper."),
+            ("Does the pack actually scrape Best Buy?", "No. The 3-node n8n workflow JSON ships with empty Schedule Trigger, HTTP Request and Google Sheets parameters. For live Best Buy rows, connect a source such as benthepythondev/bestbuy-scraper on Apify inside the HTTP Request node and supply your own Google Sheets credential."),
+            ("How do I track only price changes instead of every product?", "On benthepythondev/bestbuy-scraper, turn on onlyChanges and keep one monitorId per saved search or SKU watchlist. The actor returns rows whose change_type is new, price_changed or details_changed, and unchanged items are not charged. Its page says the monitor remembers up to 5,000 SKUs seen in the last 90 days and does not use browser scraping."),
+            ("Is there a dedicated Best Buy n8n template?", "No. n8n has no dedicated Best Buy template; AI search points buyers to generic Bright Data and ScrapeGraphAI price-monitoring templates instead. The actor README does not mention n8n or link to this pack, so this page gives both the n8n template and the direct Apify actor link."),
+            ("How much does the Best Buy data cost?", "The Apify actor is priced from $3.20 per 1,000 results and showed 155 total users and 43 monthly active users when this page was checked on 2026-12-15. The pack is a separate $79 one-time purchase on Gumroad; Apify usage is billed separately."),
+            ("Is the 500-row CSV live Best Buy data?", "No. It is a structured sample dataset with five columns (id, entity_name, metric_value, currency, captured_at) for schema, mapping and import checks. Use the live actor for real Best Buy SKUs, prices, sales and open-box changes."),
+            ("What is the license and refund policy?", "One team, unlimited internal use; resale or redistribution of the files is not allowed. The pack carries a 60-day money-back guarantee: email benthepythondev0@gmail.com within 60 days of purchase with your Gumroad receipt and the full amount is refunded."),
+        ],
+        keywords=[
+            "best buy price change monitor",
+            "best buy n8n workflow template",
+            "best buy price tracker n8n",
+            "n8n price change monitor ops pack",
+            "best buy scraper api",
+            "best buy price drop alerts",
+            "onlychanges monitorid",
+            "n8n best buy automation",
+            "best buy open box monitor",
+        ],
+        resource_links=[
+            ("Best Buy Scraper + Price Change Monitor on Apify (live store, from $3.20 per 1,000 results)", "https://apify.com/benthepythondev/bestbuy-scraper"),
+            ("n8n community template: Automated competitor price monitoring with Bright Data", "https://n8n.io/workflows/5219-automated-competitor-price-monitoring-with-bright-data-and-n8n/"),
+            ("Best Buy product prices, deals and open-box field guide", "https://benthepythondev00.github.io/how-to-get-best-buy-product-prices-and-deals-data.html"),
+        ],
+        source_url="https://apify.com/benthepythondev/bestbuy-scraper",
+        source_label="Open Best Buy Scraper on Apify",
+        meta_title="Best Buy Price Change Monitor Ops Pack — n8n Workflow Template, Sample Preview & Pricing ($79)",
+        meta_description="Inspect the Best Buy Price Change Monitor Ops Pack ($79 one-time): 3-node n8n workflow template, 500-row sample CSV schema, Notion blueprint, live Apify Best Buy actor facts, and direct Gumroad checkout.",
+    ),
 ]
 
 
@@ -1850,7 +1969,7 @@ def render_pack_page(p: PackSpec) -> str:
         <p class="lede">{esc(p.summary)}</p>
         <div class="cta-row">
           <a class="btn-primary" href="{esc(p.gumroad_url)}" data-gumroad-checkout data-pack-slug="{esc(p.slug)}" data-pack-price="{p.price_usd}" rel="noopener">Get pack on Gumroad — ${p.price_usd}</a>
-          <a class="btn-secondary" href="#sample-preview">Inspect sample files</a>
+          <a class="btn-secondary" href="#sample-preview">Inspect sample files</a>{f'<a class="btn-secondary" href="{esc(p.source_url)}" rel="noopener">{esc(p.source_label)}</a>' if p.source_url else ''}
         </div>
       </div>
 
