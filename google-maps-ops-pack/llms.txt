@@ -1,0 +1,45 @@
+# Google Maps Ops Pack
+
+> Free MIT Python CLI and local JSON API that audits a Google Maps business snapshot CSV: profile completeness, category and city review and rating medians, review tiers, opportunity score, next action and data-quality flags, plus a $79 one-time Ops Pack with a 450-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup playbook.
+
+## Facts
+
+- Free starter repository: https://github.com/benthepythondev00/google-maps-ops-pack-starter
+- Free CLI license: MIT, Python 3.9+, standard library only
+- Paid pack: $79 one time, instant ZIP download, 60-day money-back guarantee
+- Store page: https://benthepythondev.gumroad.com/l/boyksz
+- Landing page: https://benthepythondev00.github.io/google-maps-ops-pack/
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/postman_collection.json
+- Postman public collection: https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/e8194de6-cabc-4563-ba1c-b2c7c93a21d3
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Command: `python3 mapsops.py your-businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json`
+- Local API: `python3 mapsops.py serve examples/businesses.csv --port 8765`
+- Routes: `GET /businesses`, `GET /businesses/{place_id}`, `GET /summary`, `GET /schema`, `GET /health`
+- Required columns: `place_id`, `name`, `city`, `category`, `rating`, `review_count`
+- Optional columns: `state`, `phone`, `website`, `address`, `has_hours`, `latitude`, `longitude`, `captured_at`
+- Formulas: `category_city_median_reviews` is the median `review_count` for the same category and city; `category_city_median_rating` is the median `rating` for the same category and city, ignoring blank ratings; `reviews_gap = review_count - category_city_median_reviews`; `rating_gap = rating - category_city_median_rating`
+- Profile score: category 10, phone 15, website 15, address 15, hours 10, coordinates 10, state 5, rating present 10, at least one review 10
+- Review tiers: `none` (0), `low` (1-9), `building` (10-49), `established` (50-199), `authority` (200+)
+- Flags: `missing_phone`, `missing_website`, `missing_address`, `missing_hours`, `missing_coordinates`, `missing_rating`, `low_reviews`, `no_reviews`, `below_market_reviews`, `rating_risk`, `below_market_rating`, `duplicate_phone`, `duplicate_website`
+- Example data: 14 fictional businesses across four cities and three categories. The sample is not live business data.
+
+## Paid pack files
+
+- `google-maps-ops-pack_workflow.json`: 3-node importable n8n workflow
+- `google-maps-ops-pack_sample_450.csv`: 450 rows across `id`, `entity_name`, `metric_value`, `currency`, `captured_at`
+- `NOTION_TEMPLATE.md`: Notion workspace blueprint
+- `google-maps-ops-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup playbook
+
+## Limits
+
+- The CLI computes from the CSV you supply. It does not fetch listings, scrape Google Maps or call a data API.
+- The flags and scores are screening heuristics, not rankings, appraisals or a promise of ranking changes. A low review count can reflect a newer business or a small category.
+- Sample rows are fictional.

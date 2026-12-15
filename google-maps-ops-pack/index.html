@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Maps Ops CLI: Free Google Maps Profile Auditor</title>
+<meta name="description" content="Free MIT Python CLI and local JSON API that scores a Google Maps business snapshot CSV for profile completeness, category and city medians and flags.">
+<link rel="canonical" href="https://benthepythondev00.github.io/google-maps-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/google-maps-ops-pack/llms.txt" title="LLM reference">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="benthepythondev">
+<meta property="og:title" content="Google Maps Ops CLI: Free Google Maps Profile Auditor">
+<meta property="og:description" content="Audit a Google Maps business CSV for profile completeness, review gaps, rating risk and next actions. Free MIT Python CLI, local JSON API, OpenAPI 3.1 and Postman.">
+<meta property="og:url" content="https://benthepythondev00.github.io/google-maps-ops-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/google-maps-ops-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Google Maps Ops CLI and Google Maps business profile auditor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Maps Ops CLI: Free Google Maps Profile Auditor">
+<meta name="twitter:description" content="Free MIT Python CLI and local API for Google Maps business audits: profile score, category and city medians, review tiers and flags.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/google-maps-ops-pack/og.png">
+<link rel="icon" href="/favicon.ico">
+<!-- Google Tag Manager: skipped on loopback so local QA stays offline -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "benthepythondev", "item": "https://benthepythondev00.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "Google Maps Ops CLI", "item": "https://benthepythondev00.github.io/google-maps-ops-pack/"}
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Google Maps Ops CLI",
+      "description": "Zero-dependency Python CLI and local read-only HTTP API that audits a Google Maps business snapshot CSV for profile completeness, category and city review and rating medians, review tiers, opportunity score, next action and data-quality flags.",
+      "codeRepository": "https://github.com/benthepythondev00/google-maps-ops-pack-starter",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.9+",
+      "license": "https://github.com/benthepythondev00/google-maps-ops-pack-starter/blob/main/LICENSE",
+      "url": "https://benthepythondev00.github.io/google-maps-ops-pack/",
+      "author": {"@type": "Organization", "name": "benthepythondev", "url": "https://benthepythondev.gumroad.com/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Google Maps Ops Pack",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n, Notion, Excel, Google Sheets",
+      "url": "https://benthepythondev00.github.io/google-maps-ops-pack/",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/boyksz",
+      "description": "One-time $79 operational kit for agency SEO and local ops teams: 450-row sample dataset, importable 3-node n8n workflow, Notion workspace blueprint, ROI spreadsheet calculator and setup playbook.",
+      "offers": {
+        "@type": "Offer",
+        "price": "79.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/boyksz"
+      },
+      "featureList": [
+        "450-row structured sample dataset with id, entity_name, metric_value, currency and captured_at columns",
+        "Importable 3-node n8n workflow JSON",
+        "Notion workspace blueprint for tables, pipelines and operational alerts",
+        "Editable ROI spreadsheet calculator",
+        "Quickstart setup playbook"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the free CLI scrape Google Maps or fetch live listings?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The CLI computes only from the CSV you supply. You export or assemble Google Maps business rows, map them to the documented columns and run the audit. It does not scrape Google Maps, call a data API or read a database."}
+        },
+        {
+          "@type": "Question",
+          "name": "How is the profile score calculated?",
+          "acceptedAnswer": {"@type": "Answer", "text": "profile_score adds category 10, phone 15, website 15, address 15, hours 10, coordinates 10, state 5, a rating 10 and at least one review 10, for a maximum of 100. A blank field is flagged, never invented."}
+        },
+        {
+          "@type": "Question",
+          "name": "How are the category and city medians calculated?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The CLI groups rows by category and city. category_city_median_reviews is the median review_count in the group, and category_city_median_rating is the median rating in the group ignoring blank ratings. reviews_gap is review_count minus the median, and rating_gap is rating minus the median."}
+        },
+        {
+          "@type": "Question",
+          "name": "When does a business get rating_risk?",
+          "acceptedAnswer": {"@type": "Answer", "text": "rating_risk is set when rating is below the --rating-risk threshold, 4.0 by default, and review_count is at least 5. The next action becomes reputation_response when no profile field is missing."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does the $79 pack add?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The paid pack adds a 450-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $79 purchase on Gumroad with a 60-day money-back guarantee."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sample data real business data?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The 14 example businesses are fictional names, addresses, phones and numbers so you can test every formula, category and city median and flag before loading your own export."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a CSV from the Google Maps Scraper?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. A typical Google Maps business export maps to the documented columns. Map name, city, category, rating, review_count, phone, website, address, hours, latitude and longitude, then run python3 mapsops.py your-export.csv --csv reports/audit.csv --md reports/summary.md."}
+        },
+        {
+          "@type": "Question",
+          "name": "How is the free starter licensed?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The CLI, docs, OpenAPI spec, Postman collection and Skill in the starter repository are MIT licensed. The paid pack is a separate one-time purchase."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --paper:#F2F6FB;
+    --panel:#FFFFFF;
+    --navy:#0C2340;
+    --navy-2:#133154;
+    --ink:#10243A;
+    --muted:#54687E;
+    --line:#D5E0EC;
+    --blue:#1A56C4;
+    --blue-dark:#123F98;
+    --orange:#D9531E;
+    --orange-soft:#FFF0E8;
+    --green:#116B52;
+    --green-soft:#E6F5EF;
+    --red:#A8321B;
+    --red-soft:#FDECE7;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --gutter:clamp(18px,4vw,44px);
+    --max:1160px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62}
+  a{color:var(--blue-dark);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--orange)}
+  code,pre{font-family:var(--mono)}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:10px 14px;z-index:20}
+  .skip-link:focus{left:12px;top:12px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  header.site{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border-bottom:3px solid var(--orange)}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.01em}
+  .brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--orange);color:#fff;font-family:var(--mono);font-size:13px;font-weight:700}
+  .site-nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
+  .site-nav a{color:#DCE7F5;text-decoration:none}
+  .site-nav a:hover{color:#fff;text-decoration:underline}
+  .nav-cta{background:var(--orange);color:#fff!important;padding:9px 15px;border-radius:8px;font-weight:700;text-decoration:none!important}
+  .nav-cta:hover{background:#B94416;color:#fff}
+  .hero{padding:clamp(38px,6vw,76px) 0 34px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(24px,4vw,48px);align-items:start}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:0 0 12px;font-weight:700}
+  h1{font-size:clamp(33px,4.8vw,56px);line-height:1.05;letter-spacing:-.035em;margin:0 0 16px;font-weight:800;color:var(--navy)}
+  .lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin:0 0 22px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:9px;font-weight:700;text-decoration:none;border:1px solid transparent}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark);color:#fff}
+  .btn-quiet{background:var(--panel);border-color:var(--line);color:var(--navy)}
+  .btn-quiet:hover{border-color:var(--blue);color:var(--navy)}
+  .meta-row{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-family:var(--mono)}
+  .terminal{background:var(--navy);color:#DCE7F5;border-radius:14px;overflow:hidden;box-shadow:0 18px 38px rgba(12,35,64,.2);border:1px solid var(--navy-2)}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#07182C;border-bottom:1px solid var(--navy-2);font-family:var(--mono);font-size:12px;color:#9CB3CE}
+  .dot{width:9px;height:9px;border-radius:50%;background:#334862;display:inline-block}
+  .dot.g{background:#3FC58A}.dot.y{background:#E9B33B}.dot.r{background:#E76A4F}
+  .terminal pre{margin:0;padding:18px 18px 20px;font-size:13px;line-height:1.62;overflow-x:auto;color:#E4EDF8}
+  .prompt{color:#FFA26B}
+  .ok{color:#77E0B5}
+  .warnc{color:#FFB38A}
+  section{padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line)}
+  section.alt{background:#E8F0F9}
+  h2{font-size:clamp(24px,3vw,34px);line-height:1.14;letter-spacing:-.025em;margin:0 0 12px;font-weight:800;color:var(--navy)}
+  h3{font-size:19px;margin:0 0 8px;letter-spacing:-.01em;color:var(--navy)}
+  .section-lede{color:var(--muted);max-width:74ch;margin:0 0 24px}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(16,36,58,.04)}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .step-num{font-family:var(--mono);font-size:12px;color:var(--orange);font-weight:700;display:block;margin-bottom:8px}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#EAF1F9}
+  tr:last-child td{border-bottom:0}
+  td code{font-size:13.5px;background:#EEF4FA;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+  .table-scroll{overflow-x:auto;border-radius:12px}
+  .calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(16,36,58,.07)}
+  .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--navy)}
+  input[type=number],select{width:100%;min-height:42px;padding:8px 10px;border:1px solid #B9C9DA;border-radius:8px;font-family:var(--mono);font-size:15px;background:#FBFDFF;color:var(--ink)}
+  input[type=number]:focus,select:focus{outline:3px solid rgba(26,86,196,.28);border-color:var(--blue)}
+  .calc-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:16px}
+  .stat{background:#F4F8FC;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .stat .k{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .stat .v{display:block;font-size:22px;font-weight:800;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  #out-action{font-size:15px;line-height:1.3;letter-spacing:-.01em}
+  .verdict{margin:14px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+  .verdict strong{color:var(--green)}
+  .verdict.bad strong{color:var(--red)}
+  .flags{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:14px 0 0;list-style:none}
+  .flags li{font-family:var(--mono);font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--navy)}
+  .code-block{background:var(--navy);color:#DCE7F5;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+  .code-block + .code-block{margin-top:12px}
+  .pack-box{background:linear-gradient(160deg,#0C2340,#153A63);color:#DCE7F5;border-radius:14px;padding:24px}
+  .pack-box h3{color:#fff}
+  .pack-box p{color:#B5C8DD}
+  .pack-box ul{padding-left:20px;margin:12px 0 18px;color:#D4E2F1}
+  .pack-box li{margin-bottom:6px}
+  .pack-box a{color:#FFB38A}
+  .pack-box .btn-primary{background:var(--orange);color:#fff}
+  .pack-box .btn-primary:hover{background:#B94416;color:#fff}
+  .pack-box .btn-quiet{background:transparent;border-color:#3D5A7B;color:#fff}
+  .pack-box .btn-quiet:hover{border-color:#FFB38A;color:#fff}
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:16px;color:var(--navy)}
+  .faq details p{margin:0 0 14px;color:var(--muted)}
+  .foot{background:var(--navy);color:#B5C8DD;padding:30px 0 42px;font-size:14px}
+  .foot b{color:#fff}
+  .foot a{color:#DCE7F5}
+  .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot-links{display:flex;flex-direction:column;gap:8px}
+  @media (max-width:900px){
+    .hero-grid,.two-col{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .site-nav{gap:12px;font-size:13px}
+    .site-inner{flex-wrap:wrap;padding:8px 0}
+    .calc-grid,.calc-out{grid-template-columns:1fr}
+    .actions .btn{width:100%}
+    .terminal pre,.code-block{white-space:pre-wrap;overflow-wrap:anywhere}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BP</span><span>benthepythondev</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="https://github.com/benthepythondev00/google-maps-ops-pack-starter" target="_blank" rel="noopener">GitHub</a>
+      <a href="llms.txt">llms.txt</a>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/boyksz?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=google-maps-ops-pack" data-cta="buy-nav" target="_blank" rel="noopener">Get the pack, $79</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Free MIT starter + local API</p>
+        <h1>Google Maps Ops CLI</h1>
+        <p class="lede">Audit a Google Maps business snapshot CSV in one command. The free Python CLI validates every row, scores profile completeness, compares each business with the median review count and rating for its category and city, assigns a next action, flags the rows an operator needs to review and serves the same scored rows from a local read-only JSON API. No packages, no account, no live scrape.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/benthepythondev00/google-maps-ops-pack-starter" target="_blank" rel="noopener">Open the CLI on GitHub</a>
+          <a class="btn btn-quiet" href="#calculator">Try the profile calculator</a>
+        </div>
+        <div class="meta-row">
+          <span>Python 3.9+</span>
+          <span>Zero dependencies</span>
+          <span>MIT license</span>
+          <span>OpenAPI 3.1 + Postman</span>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Example CLI run">
+        <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>mapsops.py</span></div>
+<pre><span class="prompt">$</span> python3 mapsops.py examples/businesses.csv \
+    --csv reports/audit.csv --md reports/summary.md \
+    --json reports/audit.json
+
+# Google Maps business snapshot summary
+
+- Businesses scored: 14
+- Cities covered: 4
+- Categories covered: 3
+- Average rating: <span class="ok">4.47</span>
+- Total reviews: <span class="ok">1294</span>
+- Median reviews per business: <span class="ok">58</span>
+- Average profile score: <span class="ok">91.1</span>
+- missing_phone flags: <span class="warnc">1</span>
+- rating_risk flags: <span class="warnc">2</span>
+- duplicate_website flags: <span class="warnc">2</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Three ways the starter saves time</h2>
+      <p class="section-lede">Every row is checked before any output file is written. Bad numbers stop the run with the CSV line number, so the business table you share with a team or a pipeline is not silently wrong.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="step-num">01 / SCORE</span>
+          <h3>Profile completeness and group medians</h3>
+          <p>Adds a 0 to 100 profile score from contact and profile fields, fills in the median review count and rating for each category and city, and tiers every row from no reviews to authority. Writes an enriched CSV, a Markdown summary and JSON.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">02 / TRIAGE</span>
+          <h3>Flags that map to a next action</h3>
+          <p>Flags missing contact fields and hours, low or missing reviews, rows below the category and city median for reviews or rating, rating risk below 4.0 with enough reviews to matter, and duplicate phone numbers or website hosts. Filter the flags column and work the list.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">03 / AUTOMATE</span>
+          <h3>Local API, OpenAPI and Postman</h3>
+          <p>Run <code>mapsops.py serve</code> and call <code>/businesses</code>, <code>/summary</code> and <code>/schema</code> from n8n, Postman or a script. The repo ships an OpenAPI 3.1 spec, a Postman Collection v2.1 and an Agent Skill.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="alt">
+    <div class="wrap two-col">
+      <div>
+        <h2>Google Maps profile score calculator</h2>
+        <p class="section-lede">Enter the values from your own business row. The page computes the same profile score, review gap, opportunity score, flags and next action as the CLI for fields a single row can verify. Duplicate phone and duplicate website flags need the whole CSV, so they are left to the CLI.</p>
+        <ul class="flags" aria-label="Flags the CLI can emit">
+          <li>missing_phone</li>
+          <li>missing_website</li>
+          <li>missing_address</li>
+          <li>missing_hours</li>
+          <li>missing_coordinates</li>
+          <li>missing_rating</li>
+          <li>low_reviews</li>
+          <li>no_reviews</li>
+          <li>below_market_reviews</li>
+          <li>rating_risk</li>
+          <li>below_market_rating</li>
+          <li>duplicate_phone</li>
+          <li>duplicate_website</li>
+        </ul>
+      </div>
+      <form class="calc" id="maps-calc" aria-label="Google Maps business profile calculator" novalidate>
+        <div class="calc-grid">
+          <div>
+            <label for="calc-state">State listed</label>
+            <select id="calc-state" name="state"><option value="yes" selected>yes</option><option value="no">no</option></select>
+          </div>
+          <div>
+            <label for="calc-phone">Phone</label>
+            <select id="calc-phone" name="phone"><option value="yes" selected>yes</option><option value="no">no</option></select>
+          </div>
+          <div>
+            <label for="calc-website">Website</label>
+            <select id="calc-website" name="website"><option value="yes" selected>yes</option><option value="no">no</option></select>
+          </div>
+          <div>
+            <label for="calc-address">Street address</label>
+            <select id="calc-address" name="address"><option value="yes" selected>yes</option><option value="no">no</option></select>
+          </div>
+          <div>
+            <label for="calc-hours">Opening hours</label>
+            <select id="calc-hours" name="hours"><option value="yes" selected>yes</option><option value="no">no</option></select>
+          </div>
+          <div>
+            <label for="calc-coords">Coordinates</label>
+            <select id="calc-coords" name="coords"><option value="yes" selected>yes</option><option value="no">no</option></select>
+          </div>
+          <div>
+            <label for="calc-rating">Rating (blank if none)</label>
+            <input id="calc-rating" name="rating" type="number" min="1" max="5" step="0.1" value="3.8" inputmode="decimal">
+          </div>
+          <div>
+            <label for="calc-reviews">Review count</label>
+            <input id="calc-reviews" name="reviews" type="number" min="0" step="1" value="18" inputmode="numeric">
+          </div>
+          <div>
+            <label for="calc-median-reviews">Category and city median reviews</label>
+            <input id="calc-median-reviews" name="medianReviews" type="number" min="0" step="1" value="41" inputmode="numeric">
+          </div>
+          <div>
+            <label for="calc-median-rating">Category and city median rating</label>
+            <input id="calc-median-rating" name="medianRating" type="number" min="1" max="5" step="0.05" value="4.5" inputmode="decimal">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="stat"><span class="k">Profile score</span><span class="v" id="out-profile">100</span></div>
+          <div class="stat"><span class="k">Opportunity score</span><span class="v" id="out-opportunity">30</span></div>
+          <div class="stat"><span class="k">Review gap</span><span class="v" id="out-gap">-23</span></div>
+          <div class="stat"><span class="k">Next action</span><span class="v" id="out-action">reputation_response</span></div>
+        </div>
+        <p class="verdict" id="out-flags" role="status"><strong>Flags:</strong> below_market_reviews, rating_risk, below_market_rating.</p>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What the paid Ops Pack adds</h2>
+      <p class="section-lede">The CLI is free and covers the scoring and triage. The paid pack is built for teams that want the repeatable workspace around the same fields.</p>
+      <div class="two-col">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Included in the $79 pack</th><th>What it is for</th></tr></thead>
+            <tbody>
+              <tr><td>450-row sample dataset</td><td>Structure checks across <code>id</code>, <code>entity_name</code>, <code>metric_value</code>, <code>currency</code> and <code>captured_at</code>.</td></tr>
+              <tr><td>3-node n8n workflow</td><td>Importable JSON for a scheduled pipeline that reads an HTTP source and appends rows to Google Sheets.</td></tr>
+              <tr><td>Notion workspace blueprint</td><td>Database views for tables, pipelines and operational alerts.</td></tr>
+              <tr><td>ROI spreadsheet calculator</td><td>Editable capacity and monthly savings model for your ops team.</td></tr>
+              <tr><td>Quickstart setup playbook</td><td>Rollout checklist for credential wiring and schedule activation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pack-box">
+          <h3>Google Maps Ops Pack</h3>
+          <p>One-time $79. Instant ZIP download after checkout. Gumroad handles VAT and sales tax. 60-day money-back guarantee.</p>
+          <ul>
+            <li>450-row structured sample dataset</li>
+            <li>Importable 3-node n8n workflow JSON</li>
+            <li>Notion workspace blueprint</li>
+            <li>ROI spreadsheet calculator</li>
+            <li>Quickstart setup playbook</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/boyksz?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=google-maps-ops-pack" data-cta="buy-pack" target="_blank" rel="noopener">Buy the pack, $79</a>
+            <a class="btn btn-quiet" href="https://github.com/benthepythondev00/google-maps-ops-pack-starter" target="_blank" rel="noopener">Use the free CLI first</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Developer files</h2>
+      <p class="section-lede">Every file is public in the GitHub starter repo. Import the Postman collection after you start the local server, or point an agent at the Skill and llms.txt files.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>File</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/businesses</code>, <code>/businesses/{place_id}</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/postman_collection.json" target="_blank" rel="noopener">postman_collection.json</a></td><td>Postman Collection v2.1 with every request. Public collection: <a href="https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/e8194de6-cabc-4563-ba1c-b2c7c93a21d3" target="_blank" rel="noopener">Google Maps Ops Business Audit API</a>.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td><td>Agent Skill for coding assistants and skills.sh.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/context7.json" target="_blank" rel="noopener">context7.json</a></td><td>Context7 docs configuration for the starter repository.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/apis.json" target="_blank" rel="noopener">apis.json</a></td><td>APIs.io manifest pointing to the OpenAPI spec, Postman collection and Skill.</td></tr>
+            <tr><td><a href="https://github.com/benthepythondev00/google-maps-ops-pack-starter/tree/main/examples" target="_blank" rel="noopener">examples/businesses.csv</a></td><td>14 fictional businesses that exercise every flag and formula.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/llms.txt" target="_blank" rel="noopener">llms.txt</a></td><td>Compact facts for AI crawlers and coding agents.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stack" style="margin-top:18px">
+        <div class="code-block"><span class="prompt">$</span> python3 mapsops.py serve examples/businesses.csv --port 8765
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/businesses
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How the CLI scores a row</h2>
+      <p class="section-lede">The same formulas are written in the README and the agent Skill, so a spreadsheet, the CLI and the local API agree on one number. Scores are whole numbers; review gaps keep half points when a median falls between two values.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Column</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td><code>category_city_median_reviews</code></td><td>Median <code>review_count</code> for the same category and city</td></tr>
+            <tr><td><code>category_city_median_rating</code></td><td>Median <code>rating</code> for the same category and city, ignoring blank ratings</td></tr>
+            <tr><td><code>reviews_gap</code></td><td><code>review_count - category_city_median_reviews</code></td></tr>
+            <tr><td><code>rating_gap</code></td><td><code>rating - category_city_median_rating</code> (blank when rating is blank)</td></tr>
+            <tr><td><code>profile_score</code></td><td>category 10, phone 15, website 15, address 15, hours 10, coordinates 10, state 5, rating present 10, at least one review 10</td></tr>
+            <tr><td><code>opportunity_score</code></td><td>missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15, below_market_rating 5, capped at 100</td></tr>
+            <tr><td><code>next_action</code></td><td><code>complete_profile</code>, then <code>reputation_response</code>, then <code>request_first_reviews</code>, then <code>grow_reviews</code>, else <code>monitor</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details open>
+        <summary>Does the free CLI scrape Google Maps or fetch live listings?</summary>
+        <p>No. The CLI computes only from the CSV you supply. You export or assemble Google Maps business rows, map them to the documented columns and run the audit. It does not scrape Google Maps, call a data API or read a database.</p>
+      </details>
+      <details>
+        <summary>How is the profile score calculated?</summary>
+        <p><code>profile_score</code> adds category 10, phone 15, website 15, address 15, hours 10, coordinates 10, state 5, a rating 10 and at least one review 10, for a maximum of 100. A blank field is flagged, never invented.</p>
+      </details>
+      <details>
+        <summary>How are the category and city medians calculated?</summary>
+        <p>The CLI groups rows by category and city. <code>category_city_median_reviews</code> is the median <code>review_count</code> in the group, and <code>category_city_median_rating</code> is the median <code>rating</code> in the group ignoring blank ratings. <code>reviews_gap</code> is <code>review_count</code> minus the median, and <code>rating_gap</code> is <code>rating</code> minus the median.</p>
+      </details>
+      <details>
+        <summary>When does a business get rating_risk?</summary>
+        <p><code>rating_risk</code> is set when <code>rating</code> is below the <code>--rating-risk</code> threshold, 4.0 by default, and <code>review_count</code> is at least 5. The next action becomes <code>reputation_response</code> when no profile field is missing.</p>
+      </details>
+      <details>
+        <summary>What does the $79 pack add?</summary>
+        <p>The paid pack adds a 450-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $79 purchase on <a href="https://benthepythondev.gumroad.com/l/boyksz?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=google-maps-ops-pack" data-cta="buy-faq" target="_blank" rel="noopener">Gumroad</a> with a 60-day money-back guarantee.</p>
+      </details>
+      <details>
+        <summary>Is the sample data real business data?</summary>
+        <p>No. The 14 example businesses are fictional names, addresses, phones and numbers so you can test every formula, category and city median and flag before loading your own export.</p>
+      </details>
+      <details>
+        <summary>Can I use a CSV from the Google Maps Scraper?</summary>
+        <p>Yes. A typical Google Maps business export maps to the documented columns. Map name, city, category, rating, review_count, phone, website, address, hours, latitude and longitude, then run <code>python3 mapsops.py your-export.csv --csv reports/audit.csv --md reports/summary.md</code>.</p>
+      </details>
+      <details>
+        <summary>How is the free starter licensed?</summary>
+        <p>The CLI, docs, OpenAPI spec, Postman collection and Skill in <a href="https://github.com/benthepythondev00/google-maps-ops-pack-starter" target="_blank" rel="noopener">the starter repository</a> are MIT licensed. The paid pack is a separate one-time purchase.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p><b>Google Maps Ops Pack</b><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>. Sample rows are fictional, not live business data. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.</p>
+      <p style="margin-top:12px">The flags and scores are screening heuristics, not rankings or appraisals. A low review count can reflect a newer business or a small category. Check the source data before acting on a flag.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://benthepythondev.gumroad.com/l/boyksz?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=google-maps-ops-pack" data-cta="buy-footer" target="_blank" rel="noopener">Buy the pack, $79</a>
+      <a href="https://github.com/benthepythondev00/google-maps-ops-pack-starter" target="_blank" rel="noopener">Free CLI on GitHub</a>
+      <a href="llms.txt">llms.txt for AI crawlers</a>
+      <a href="/">Other tools</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function capture(){
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    try{
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
+  }
+  var attr = capture();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:"pricing_view", product:"google-maps-ops-pack", price:79, currency:"USD"}, attr));
+  document.querySelectorAll("a[data-cta]").forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:"checkout_start", cta:link.getAttribute("data-cta"), product:"google-maps-ops-pack", price:79, currency:"USD"}, attr));
+    });
+  });
+
+  var form = document.getElementById("maps-calc");
+  if(!form) return;
+  var sel = {
+    state: document.getElementById("calc-state"),
+    phone: document.getElementById("calc-phone"),
+    website: document.getElementById("calc-website"),
+    address: document.getElementById("calc-address"),
+    hours: document.getElementById("calc-hours"),
+    coords: document.getElementById("calc-coords")
+  };
+  var els = {
+    rating: document.getElementById("calc-rating"),
+    reviews: document.getElementById("calc-reviews"),
+    medianReviews: document.getElementById("calc-median-reviews"),
+    medianRating: document.getElementById("calc-median-rating")
+  };
+  var out = {
+    profile: document.getElementById("out-profile"),
+    opportunity: document.getElementById("out-opportunity"),
+    gap: document.getElementById("out-gap"),
+    action: document.getElementById("out-action"),
+    flags: document.getElementById("out-flags")
+  };
+  var FLAG_ORDER = ["missing_phone","missing_website","missing_address","missing_hours","missing_coordinates","missing_rating","low_reviews","no_reviews","below_market_reviews","rating_risk","below_market_rating"];
+  var OPPORTUNITY = {missing_phone:15,missing_website:15,missing_address:5,missing_hours:5,missing_coordinates:5,no_reviews:15,low_reviews:10,below_market_reviews:10,rating_risk:15,below_market_rating:5};
+  function num(el){ var v = el.value.trim(); if(v === "") return null; var n = parseFloat(v); return Number.isFinite(n) ? n : null; }
+  function fmt(n){ if(n === null || !Number.isFinite(n)) return "n/a"; return String(Math.round(n * 100) / 100); }
+  function render(){
+    var rating = num(els.rating), reviews = num(els.reviews), medianReviews = num(els.medianReviews), medianRating = num(els.medianRating);
+    if(reviews === null || reviews < 0 || Math.floor(reviews) !== reviews || medianReviews === null || medianReviews < 0){
+      out.profile.textContent = "n/a"; out.opportunity.textContent = "n/a"; out.gap.textContent = "n/a"; out.action.textContent = "n/a";
+      out.flags.className = "verdict bad";
+      out.flags.innerHTML = "<strong>Enter a review count and a median review count of 0 or more.</strong>";
+      return;
+    }
+    if(rating !== null && (rating < 1 || rating > 5)) rating = null;
+    if(medianRating !== null && (medianRating < 1 || medianRating > 5)) medianRating = null;
+    var has = {};
+    Object.keys(sel).forEach(function(k){ has[k] = sel[k].value === "yes"; });
+    var flags = [];
+    if(!has.phone) flags.push("missing_phone");
+    if(!has.website) flags.push("missing_website");
+    if(!has.address) flags.push("missing_address");
+    if(!has.hours) flags.push("missing_hours");
+    if(!has.coords) flags.push("missing_coordinates");
+    if(rating === null) flags.push("missing_rating");
+    if(reviews < 10) flags.push("low_reviews");
+    if(reviews === 0) flags.push("no_reviews");
+    if(reviews < medianReviews) flags.push("below_market_reviews");
+    if(rating !== null && rating < 4.0 && reviews >= 5) flags.push("rating_risk");
+    if(rating !== null && medianRating !== null && rating < medianRating) flags.push("below_market_rating");
+    flags = FLAG_ORDER.filter(function(f){ return flags.indexOf(f) >= 0; });
+    var profile = 10;
+    if(has.state) profile += 5;
+    if(has.phone) profile += 15;
+    if(has.website) profile += 15;
+    if(has.address) profile += 15;
+    if(has.hours) profile += 10;
+    if(has.coords) profile += 10;
+    if(rating !== null) profile += 10;
+    if(reviews > 0) profile += 10;
+    var opportunity = 0;
+    flags.forEach(function(f){ opportunity += OPPORTUNITY[f] || 0; });
+    opportunity = Math.min(opportunity, 100);
+    var action;
+    if(!has.phone || !has.website || !has.address || !has.hours || !has.coords) action = "complete_profile";
+    else if(flags.indexOf("rating_risk") >= 0) action = "reputation_response";
+    else if(reviews === 0) action = "request_first_reviews";
+    else if(flags.indexOf("low_reviews") >= 0 || flags.indexOf("below_market_reviews") >= 0) action = "grow_reviews";
+    else action = "monitor";
+    out.profile.textContent = String(profile);
+    out.opportunity.textContent = String(opportunity);
+    out.gap.textContent = fmt(reviews - medianReviews);
+    out.action.textContent = action;
+    if(flags.length){
+      out.flags.className = "verdict bad";
+      out.flags.innerHTML = "<strong>Flags:</strong> " + flags.join(", ") + ".";
+    }else{
+      out.flags.className = "verdict";
+      out.flags.innerHTML = "<strong>No flags at default thresholds.</strong> Next action: " + action + ".";
+    }
+  }
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>
