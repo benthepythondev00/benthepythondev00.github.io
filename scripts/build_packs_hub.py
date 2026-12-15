@@ -1425,6 +1425,22 @@ EXTRA_GUIDES: list[dict[str, str]] = [
             "sec form d deal flow spreadsheet, edgar form d google sheets, sec form d leads"
         ),
     },
+    {
+        "slug": "real-estate-wholesaler-deal-ops-pack",
+        "name": "Real Estate Wholesaler Deal Pipeline Ops Pack",
+        "description": (
+            "One-time $89 real estate wholesaling deal pipeline ops kit on Gumroad (/l/jlyufu): "
+            "importable 3-node n8n workflow JSON, 500-row structured sample CSV, Notion Master "
+            "Dashboard blueprint (Table, Pipeline, Alerts), ROI calculator, setup playbook, and "
+            "Pinterest Product Rich Pin + 2:3 visual search catalog feeds."
+        ),
+        "checkout_url": "https://benthepythondev.gumroad.com/l/jlyufu",
+        "keywords": (
+            "real estate wholesaler deal pipeline ops pack, real estate wholesaling n8n workflow template, "
+            "wholesaler deal pipeline spreadsheet csv, real estate wholesaler notion dashboard blueprint, "
+            "proptech deal pipeline automation kit"
+        ),
+    },
 ]
 
 
