@@ -115,6 +115,11 @@ def api_request(method: str, path: str, token: str, *, body: bytes | None = None
 
 
 def get_site_id(token: str) -> str | None:
+    status, body = api_request("GET", "/sites?per_page=100", token)
+    if status == 200:
+        for site in json.loads(body):
+            if site.get("name") == SITE_NAME or site.get("custom_domain") == SITE_NAME:
+                return site.get("id")
     status, body = api_request("GET", f"/sites/{SITE_NAME}", token)
     if status == 200:
         return json.loads(body).get("id")
@@ -131,12 +136,21 @@ def deploy(token: str) -> dict:
         if status not in (200, 201):
             status, body = api_request("POST", "/sites", token, body=payload, content_type="application/json")
         if status not in (200, 201):
+            existing = get_site_id(token)
+            if existing:
+                site_id = existing
+                print(f"Using existing Netlify site {SITE_NAME} ({site_id})")
+                return _deploy_to_site(token, site_id)
             raise RuntimeError(f"Could not create Netlify site {SITE_NAME}: HTTP {status}: {body[:300]!r}")
         site_id = json.loads(body)["id"]
         print(f"Created Netlify site {SITE_NAME} ({site_id})")
     else:
         print(f"Using existing Netlify site {SITE_NAME} ({site_id})")
 
+    return _deploy_to_site(token, site_id)
+
+
+def _deploy_to_site(token: str, site_id: str) -> dict:
     files = site_files_digest()
     funcs = function_zips()
     manifest = {
