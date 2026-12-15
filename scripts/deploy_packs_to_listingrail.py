@@ -36,12 +36,13 @@ PACK_SLUGS = [
     "best-arbeitsagentur-jobs-ops-n8n-workflow-template",
     "best-federal-sled-grant-pipeline-ops-n8n-workflow-template",
     "paid-search-negative-keyword-cro-pack",
+    "best-sec-form-d-outbound-deal-flow-spreadsheet-template",
 ]
 
 LLMS_SECTION_START = "## B2B ops workflow packs"
 LLMS_BLOCK = """## B2B ops workflow packs
 
-Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record, plus an Apify actor guide for Arbeitsagentur jobs in n8n and an n8n workflow guide for the Federal & SLED Grant Pipeline Ops Pack. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
+Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow kits (n8n JSON, sample CSV schema, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record, plus an Apify actor guide for Arbeitsagentur jobs in n8n, an n8n workflow guide for the Federal & SLED Grant Pipeline Ops Pack, and a buyer guide for the SEC Form D Outbound Deal-Flow Kit. Hub: [B2B Ops Packs](https://listingrail.com/packs/). Full packs index: [packs/llms.txt](https://listingrail.com/packs/llms.txt).
 
 - [Agency Automated Client KPI & Alerting Pack](https://listingrail.com/packs/agency-client-kpi-alerting/): $49 one-time, 300-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/vqblwh)
 - [B2B Data Ops & Enrichment Automation Pack](https://listingrail.com/packs/b2b-data-ops-enrichment/): $129 one-time, 1,000-row CSV, n8n workflow, Notion blueprint (Gumroad: https://benthepythondev.gumroad.com/l/rdpjif)
@@ -58,6 +59,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Paid Search Negative-Keyword & CRO Pack](https://listingrail.com/packs/paid-search-negative-keyword-cro-pack/): $69 one-time, 700-row sample CSV, 3-node n8n workflow template, Notion blueprint, ROI calculator (Gumroad: https://benthepythondev.gumroad.com/l/bdogoth)
 - [Best Arbeitsagentur Jobs Ops n8n Workflow Template](https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/): Apify actor buyer guide and n8n sample preview for benthepythondev/arbeitsagentur-jobs-scraper (188 total users, 52 monthly active users, from $0.90/1,000 results, built-in onlyChanges + monitorId deduplication; live store: https://apify.com/benthepythondev/arbeitsagentur-jobs-scraper)
 - [Best Federal & SLED Grant Pipeline Ops n8n Workflow Template](https://listingrail.com/packs/best-federal-sled-grant-pipeline-ops-n8n-workflow-template/): buyer guide and n8n sample preview for the Federal & SLED Grant Pipeline Ops Pack Gumroad listing (/l/cjbfx, HTTP 200), with sourced n8n templates #21571 (daily 07:00 SpecStream federal grant digest to Google Sheets and Slack) and #24611 (weekday 08:30 UTC Apify tenders and grants, Google Sheets upsert, top-10 Slack digest); live store: https://benthepythondev.gumroad.com/l/cjbfx
+- [Best SEC Form D Outbound Deal-Flow Spreadsheet Template](https://listingrail.com/packs/best-sec-form-d-outbound-deal-flow-spreadsheet-template/): buyer guide to the live SEC Form D Outbound Deal-Flow Kit on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/nzumh), with sourced notes on n8n workflow #12851 (EDGAR Form D to Google Sheets) and the Apify Startup Funding Tracker actor (excludes fund filings by default, sorts by raise size, 10-year backfill; https://apify.com/resonating_quoll/sec-form-d-leads)
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
