@@ -1,0 +1,57 @@
+# Creator UGC Sponsorship & Rate-Card Ops Pack: free starter CLI (ugc-rate-ops)
+
+> ugc-rate-ops is a free MIT-licensed Python CLI that builds UGC sponsorship rate-card quotes, audits campaign CSV or JSON exports, and calculates campaign ROAS and break-even numbers. It maps status aliases, flags bad values, drops duplicates and writes a Notion-ready CSV.
+
+- Tool page: https://benthepythondev00.github.io/oss-creator-ugc-sponsorship-ops-pack/
+- Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-creator-ugc-sponsorship-ops-pack
+- Paid pack ($59 one-time): https://benthepythondev.gumroad.com/l/scekld?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- Buyer guide: https://listingrail.com/packs/creator-ugc-sponsorship-rate-card/
+- License: MIT
+- Requirements: Python 3.9+, standard library only
+
+## Quickstart
+
+```bash
+python3 ugc_rate_ops.py audit examples/sample_campaigns.csv --out audit-out
+python3 ugc_rate_ops.py quote --deliverable video=2 --deliverable story=3 --usage-days 60 --exclusivity-days 30 --rush --discount-pct 10 --agency-markup-pct 15 --out quote-out
+python3 ugc_rate_ops.py roi --spend 1200 --revenue 4800 --margin 0.6 --views 250000 --conversions 40
+python3 ugc_rate_ops.py payback
+```
+
+## Commands
+
+- `audit INPUT [--out DIR] [--strict]`: writes campaigns.jsonl, notion.csv, duplicates.csv and report.json.
+- `quote [--deliverable TYPE=QTY ...] [--out DIR]`: writes quote.json and rate-card.md.
+- `roi --spend N --revenue N [--margin 0.6] [--views N] [--conversions N] [--out DIR]`: returns net profit, ROAS, ROI, break-even revenue, CPM and CPA.
+- `payback`: returns monthly value, payback weeks and first-year net for the $59 pack.
+- `scaffold DIR`: writes starter campaigns.csv and quote.json.
+
+## Input schema
+
+Canonical fields and accepted aliases:
+campaign_id (id, deal_id), creator_name (entity_name, creator, name, handle), platform, deliverable, followers, avg_views (views), engagement_rate (er), fee (metric_value, rate, amount), currency, status (stage), due_date (captured_at, deadline), paid_amount (paid).
+
+The pack's 5-column schema maps as: id to campaign_id, entity_name to creator_name, metric_value to fee, captured_at to due_date.
+
+Statuses: quoted, negotiating, contracted, in_production, delivered, posted, paid, declined, canceled, unknown.
+
+## Output schema
+
+campaigns.jsonl: {campaign_id, creator_name, platform, deliverable, followers, avg_views, engagement_rate, fee, currency, status, status_raw, due_date, paid_amount, fee_per_1k_views}
+
+notion.csv headers: Campaign ID, Creator, Platform, Deliverable, Fee, Currency, Status, Due Date, Paid Amount, Fee per 1k views
+
+quote.json: base_fee, deliverables, deliverables_total, usage_fee, exclusivity_fee, subtotal, rush_fee, discount_amount, agency_markup, total, deposit_due, balance_due
+
+## Rate rules
+
+Base video fee is 10000 avg views times $25 CPM = $250 unless overridden. Multipliers: video 1.00, story 0.25, photo 0.40, carousel 0.60, blog 0.80. Paid usage and exclusivity each add 25% of the deliverables total per started 30-day block, capped at 100%. Rush adds 20% of the subtotal. Deposit defaults to 50% of the total.
+
+## Limits
+
+No creator discovery, no scraping, no API calls, no outreach, no payments, no hosted storage, no currency conversion. Invalid values are flagged and keep the row in the output. Duplicate rows are written to duplicates.csv and dropped. Output is deterministic for the same input.
+
+## Paid pack
+
+The $59 one-time Creator UGC Sponsorship & Rate-Card Ops Pack adds a 3-node n8n workflow, a 350-row sample CSV, a Notion dashboard blueprint, an ROI spreadsheet calculator and a setup playbook:
+https://benthepythondev.gumroad.com/l/scekld?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
