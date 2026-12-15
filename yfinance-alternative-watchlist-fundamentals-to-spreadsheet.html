@@ -170,6 +170,9 @@ XOM,ExxonMobil Holdings Corporation,179.91000366210938,739774095781.8713,23.1544
 
     <p>For every data block the Actor returns (holders, earnings, dividends, news and more) and the full price table, see <a href="./how-to-get-yahoo-finance-stock-data.html">how to get Yahoo Finance stock data without running yfinance</a>.</p>
 
+    <h2>Audit the snapshot before you act on it</h2>
+    <p>Once the CSV lands, the <a href="https://github.com/benthepythondev00/yahoo-finance-ops-pack-starter" target="_blank" rel="noopener">free Yahoo Finance Ops Snapshot Audit CLI</a> validates each row, computes change against the previous capture for the same entity and metric, and flags stale feeds, large moves, currency changes, duplicate snapshots, zero previous values and negative metrics. It is MIT licensed, needs Python 3.9 or later and has no dependencies. The <a href="https://benthepythondev.gumroad.com/l/fdgec?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=yahoo-finance-ops-pack" target="_blank" rel="noopener">Yahoo Finance Ops Pack</a> ($129 one time) adds the 800-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup playbook.</p>
+
     <h2>Honest limits</h2>
     <ul>
       <li><strong>Check your symbols.</strong> An unknown or delisted symbol still comes back as a row, with an empty <code>quote</code> block and every <code>info</code> field set to null, and today that row is charged like the others. The test symbol <code>ZZZZQX</code> did exactly that on 27 Oct 2026.</li>

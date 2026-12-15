@@ -135,6 +135,9 @@ info = client.dataset(run.default_dataset_id).list_items().items[0]["info"]</cod
     </table>
     <p>Errors and empty results cost nothing. Scheduled change: from 2026-12-16 the Actor Start charge becomes $0.005 on Free ($0.0045 Bronze, $0.00425 Silver, $0.004 Gold and up); the per-ticker price is unchanged. For the 429 and crumb-error failure specifically, see <a href="./yfinance-429-crumb-error-alternative.html">yfinance 429 &amp; Crumb Error Alternative (2026)</a>.</p>
 
+    <h2>Audit the snapshot before you act on it</h2>
+    <p>The <a href="https://github.com/benthepythondev00/yahoo-finance-ops-pack-starter" target="_blank" rel="noopener">free Yahoo Finance Ops Snapshot Audit CLI</a> validates a CSV export, computes change against the previous capture per entity and metric, and flags stale feeds, large moves, currency changes, duplicate snapshots, zero previous values and negative metrics. It is MIT licensed with no dependencies, and ships an OpenAPI 3.1 spec, Postman collection and SKILL.md. The <a href="https://benthepythondev.gumroad.com/l/fdgec?utm_source=site&amp;utm_medium=guide&amp;utm_campaign=yahoo-finance-ops-pack" target="_blank" rel="noopener">Yahoo Finance Ops Pack</a> ($129 one time) adds the 800-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup playbook.</p>
+
     <h2>Honest limits</h2>
     <ul>
       <li><strong>Plain quotes for a large list are cheaper elsewhere.</strong> The README says so directly: if you only need prices for many tickers, a per-row tool costs less. This one pays off when you also want financials, news or history for each ticker.</li>
