@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Books NLWeb API: /ask &amp; MCP for 15 Printable Books</title>
+  <meta name="description" content="Query Ben's 15 Gumroad books, spreadsheet suites, and organizers in natural language with NLWeb POST /ask and MCP POST /mcp. Free, no API key." />
+  <link rel="canonical" href="https://benthepythondev-books-nlweb.netlify.app/" />
+  <link rel="alternate" type="text/markdown" href="https://benthepythondev-books-nlweb.netlify.app/agents.md" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Books NLWeb API: /ask &amp; MCP for 15 Printable Books" />
+  <meta property="og:description" content="Natural-language POST /ask and Schema.org MCP POST /mcp over 15 live Gumroad books, spreadsheet suites, organizers and developer kits. No API key." />
+  <meta property="og:url" content="https://benthepythondev-books-nlweb.netlify.app/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../style.css" />
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l !== "dataLayer" ? "&l=" + l : "";
+      j.async = true;
+      j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, "script", "dataLayer", "GTM-PQG7BMFT");
+  </script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://benthepythondev-books-nlweb.netlify.app/#website","url":"https://benthepythondev-books-nlweb.netlify.app/","name":"Ben's Books NLWeb API","description":"NLWeb v0.55 /ask and Schema.org MCP /mcp endpoints for 15 live printable books, spreadsheet suites, organizers and developer kits."},{"@type":"SoftwareApplication","@id":"https://benthepythondev-books-nlweb.netlify.app/#nlweb","name":"Ben's Books NLWeb API","applicationCategory":"DeveloperApplication","operatingSystem":"Web","url":"https://benthepythondev-books-nlweb.netlify.app/","softwareVersion":"1.0","description":"Natural-language POST /ask and Schema.org MCP POST /mcp endpoints over the 15-title Gumroad books catalog. Returns typed Schema.org JSON without an API key.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["NLWeb v0.55 POST /ask with Schema.org JSON and SSE streaming","MCP JSON-RPC 2.0 POST /mcp with ask, await, get_book, list_books and list_categories tools","Deterministic retrieval over a verified 15-product catalog snapshot","No API key and no external model call"]},{"@type":"ItemList","@id":"https://benthepythondev-books-nlweb.netlify.app/#catalog","name":"Live Gumroad printable books and digital suites","numberOfItems":15,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Book","name":"Big Mazes for Kids Ages 4-8, Volume 2","url":"https://benthepythondev.gumroad.com/l/xkmqfz","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/xkmqfz"}}},{"@type":"ListItem","position":2,"item":{"@type":"Book","name":"Big Mazes for Kids Ages 4-8, Volume 3","url":"https://benthepythondev.gumroad.com/l/dbjgjx","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/dbjgjx"}}},{"@type":"ListItem","position":3,"item":{"@type":"Book","name":"Big Mazes for Kids Ages 4-8, Volume 4","url":"https://benthepythondev.gumroad.com/l/ennebv","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/ennebv"}}},{"@type":"ListItem","position":4,"item":{"@type":"Book","name":"Big Mazes for Kids Ages 4-8, Volume 5","url":"https://benthepythondev.gumroad.com/l/ynzqi","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/ynzqi"}}},{"@type":"ListItem","position":5,"item":{"@type":"Book","name":"Big Mazes for Kids Ages 4-8, Volume 6","url":"https://benthepythondev.gumroad.com/l/hchyp","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/hchyp"}}},{"@type":"ListItem","position":6,"item":{"@type":"Book","name":"Big Mazes for Kids Ages 4-8, Volume 7","url":"https://benthepythondev.gumroad.com/l/mjssav","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/mjssav"}}},{"@type":"ListItem","position":7,"item":{"@type":"Book","name":"Large Print Mazes for Adults and Seniors, Book 1, Easy","url":"https://benthepythondev.gumroad.com/l/jtjdk","offers":{"@type":"Offer","price":"4.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/jtjdk"}}},{"@type":"ListItem","position":8,"item":{"@type":"Book","name":"Bold & Easy Large Print Mandalas Coloring Book","url":"https://benthepythondev.gumroad.com/l/dkonga","offers":{"@type":"Offer","price":"5.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/dkonga"}}},{"@type":"ListItem","position":9,"item":{"@type":"CreativeWork","name":"Cellwork — Complete Cellwork 3-Suite Collection (Excel + Google Sheets + PDF)","url":"https://benthepythondev.gumroad.com/l/cellwork-all-three-suite","offers":{"@type":"Offer","price":"79.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/cellwork-all-three-suite"}}},{"@type":"ListItem","position":10,"item":{"@type":"CreativeWork","name":"Cellwork — Debt Snowball & Annual Family Finance Suite (Excel + Google Sheets + PDF)","url":"https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite","offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite"}}},{"@type":"ListItem","position":11,"item":{"@type":"CreativeWork","name":"Cellwork — Small Business & Trade Bookkeeping Suite (Excel + Google Sheets + PDF)","url":"https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite","offers":{"@type":"Offer","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite"}}},{"@type":"ListItem","position":12,"item":{"@type":"CreativeWork","name":"Cellwork — Wedding Budget & Planning Suite (Excel + Google Sheets + PDF)","url":"https://benthepythondev.gumroad.com/l/cellwork-wedding-suite","offers":{"@type":"Offer","price":"39.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/cellwork-wedding-suite"}}},{"@type":"ListItem","position":13,"item":{"@type":"CreativeWork","name":"ClearLedger 2027 — Automated Personal Finance & Debt Freedom Spreadsheet","url":"https://benthepythondev.gumroad.com/l/fumlx","offers":{"@type":"Offer","price":"39.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/fumlx"}}},{"@type":"ListItem","position":14,"item":{"@type":"Book","name":"LegacyVault 2027 — Fillable \"In Case I Die\" Emergency & Estate Organizer Kit","url":"https://benthepythondev.gumroad.com/l/azdvsl","offers":{"@type":"Offer","price":"27.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/azdvsl"}}},{"@type":"ListItem","position":15,"item":{"@type":"SoftwareSourceCode","name":"Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit","url":"https://benthepythondev.gumroad.com/l/hwrbbv","offers":{"@type":"Offer","price":"39.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://benthepythondev.gumroad.com/l/hwrbbv"}}}]}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Books NLWeb API?","acceptedAnswer":{"@type":"Answer","text":"It is an NLWeb v0.55 endpoint that answers natural-language questions about Ben's 15 live Gumroad books, spreadsheet suites, organizers and developer kits. POST /ask returns typed Schema.org JSON, and POST /mcp exposes the same catalog as MCP tools."}},{"@type":"Question","name":"Does the API require an API key?","acceptedAnswer":{"@type":"Answer","text":"No. Both POST /ask and POST /mcp are public and keyless. Retrieval runs over a local snapshot of the 15-product catalog, so no external model or network call is needed at request time."}},{"@type":"Question","name":"How do I buy a book returned by the API?","acceptedAnswer":{"@type":"Answer","text":"Every result includes a Gumroad URL and a BuyAction endpoint with utm_source=nlweb attribution. Open the link on benthepythondev.gumroad.com to complete checkout on Gumroad."}},{"@type":"Question","name":"Which MCP tools are exposed?","acceptedAnswer":{"@type":"Answer","text":"The /mcp server exposes ask, await, get_book, list_books and list_categories tools, plus resources for the catalog JSON and llms.txt. All tools are read-only."}},{"@type":"Question","name":"Can I self-host the server?","acceptedAnswer":{"@type":"Answer","text":"Yes. The books/nlweb directory includes a dependency-free Node.js server, the generated catalog snapshot, tests and a Netlify deployment script. Run node books/nlweb/server.cjs to start it locally."}}]}
+  </script>
+</head>
+<body>
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+      title="Google Tag Manager"
+    ></iframe>
+  </noscript>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">Ben's Books NLWeb</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#endpoints">Endpoints</a>
+        <a href="#mcp">MCP tools</a>
+        <a href="#catalog">Catalog (15)</a>
+        <a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/books/nlweb">Source</a>
+        <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Browse on Gumroad</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>NLWeb and MCP endpoints for Ben's books</h1>
+          <p class="hero-lead">
+            This site exposes Ben's 15 live printable books, spreadsheet suites, organizers and developer kits as an NLWeb v0.55 endpoint:
+            POST /ask returns Schema.org JSON, and POST /mcp is a stateless MCP JSON-RPC server. Every result comes from the verified
+            Gumroad catalog. No API key is required.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Browse all 15 titles on Gumroad</a>
+            <a class="btn btn-secondary" href="https://benthepythondev-books-nlweb.netlify.app/agents.md">Read the agent guide</a>
+          </div>
+          <div class="hero-facts">
+            <div>
+              <span class="fact-value">15</span>
+              <span class="fact-label">live titles indexed</span>
+            </div>
+            <div>
+              <span class="fact-value">2</span>
+              <span class="fact-label">endpoints: /ask and /mcp</span>
+            </div>
+            <div>
+              <span class="fact-value">$0</span>
+              <span class="fact-label">API key or model cost</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="maze-panel" aria-label="Live NLWeb query demo">
+          <div class="maze-panel-head">
+            <h2 class="maze-panel-title">Try POST /ask</h2>
+            <span class="maze-meta">NLWeb v0.55</span>
+          </div>
+          <form id="nlweb-demo" class="field" style="margin-bottom:12px">
+            <label for="nlweb-query">Ask about the catalog</label>
+            <input id="nlweb-query" name="query" type="text" value="printable maze book for kids under $10" autocomplete="off" />
+            <div class="maze-toolbar">
+              <button class="btn btn-primary" type="submit">Run query</button>
+              <span class="maze-meta" id="nlweb-status">Live request to /ask</span>
+            </div>
+          </form>
+          <pre class="json-out" id="nlweb-output">POST https://benthepythondev-books-nlweb.netlify.app/ask
+Content-Type: application/json
+
+{"query":{"text":"printable maze book for kids under $10"}}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="endpoints">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Two endpoints, one verified catalog</h2>
+          <p>
+            The service implements the NLWeb v0.55 HTTP binding and a Schema.org MCP server. Responses are deterministic and traceable
+            to the 15-product snapshot verified on 2026-12-15.
+          </p>
+        </div>
+
+        <div class="catalog-table-wrap" style="margin-bottom:28px">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Method</th>
+                <th>Purpose</th>
+                <th>Response</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/ask</code></td>
+                <td>POST or GET</td>
+                <td>Natural-language query over the books catalog. Optional itemType, category, audience and price filters.</td>
+                <td>NLWeb v0.55 Schema.org JSON, or SSE with <code>prefer.streaming: true</code></td>
+              </tr>
+              <tr>
+                <td><code>/mcp</code></td>
+                <td>POST</td>
+                <td>MCP JSON-RPC 2.0 server with ask, await, get_book, list_books and list_categories tools.</td>
+                <td>JSON-RPC result with text and structuredContent</td>
+              </tr>
+              <tr>
+                <td><code>/await</code></td>
+                <td>POST</td>
+                <td>Check or cancel an NLWeb promise token. Every books query resolves immediately.</td>
+                <td>NLWeb failure JSON explaining no pending promise</td>
+              </tr>
+              <tr>
+                <td><code>/who</code></td>
+                <td>GET</td>
+                <td>Schema.org WebAPI description of this NLWeb service.</td>
+                <td>JSON-LD WebAPI object</td>
+              </tr>
+              <tr>
+                <td><code>/sites</code></td>
+                <td>GET</td>
+                <td>List the corpus served by this instance.</td>
+                <td>Site inventory with /ask and /mcp URLs</td>
+              </tr>
+              <tr>
+                <td><code>/health</code></td>
+                <td>GET</td>
+                <td>Liveness check with product count and snapshot date.</td>
+                <td>Status JSON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="aeo-grid">
+          <div class="aeo-block">
+            <h3>Ask with plain JSON</h3>
+            <pre class="json-out">curl -s -X POST https://benthepythondev-books-nlweb.netlify.app/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"printable maze book for kids under $10"},"prefer":{"mode":"summarize"}}'</pre>
+          </div>
+          <div class="aeo-block">
+            <h3>Stream with server-sent events</h3>
+            <pre class="json-out">curl -s -N -X POST https://benthepythondev-books-nlweb.netlify.app/ask \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: text/event-stream' \
+  -d '{"query":{"text":"wedding budget spreadsheet"},"prefer":{"streaming":true}}'</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mcp">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>MCP tools for Claude, Cursor and other agents</h2>
+          <p>
+            Point any MCP client at the HTTP endpoint <code>https://benthepythondev-books-nlweb.netlify.app/mcp</code>. The server is
+            stateless, read-only and keyless, and every tool returns the same Schema.org product objects as /ask.
+          </p>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="tool-list">
+            <div class="tool-item">
+              <div class="tool-item-head">
+                <span class="tool-name">ask</span>
+                <span class="tool-hint">readOnlyHint: true</span>
+              </div>
+              <p>Natural-language search with query.text, category, audience, itemType and maxPriceUsd filters.</p>
+            </div>
+            <div class="tool-item">
+              <div class="tool-item-head">
+                <span class="tool-name">get_book</span>
+                <span class="tool-hint">readOnlyHint: true</span>
+              </div>
+              <p>Fetch one title by catalog id or Gumroad slug, with price, formats, offers and attributed checkout action.</p>
+            </div>
+            <div class="tool-item">
+              <div class="tool-item-head">
+                <span class="tool-name">list_books</span>
+                <span class="tool-hint">readOnlyHint: true</span>
+              </div>
+              <p>List titles filtered by category, audience, maxPriceUsd or limit.</p>
+            </div>
+            <div class="tool-item">
+              <div class="tool-item-head">
+                <span class="tool-name">list_categories</span>
+                <span class="tool-hint">readOnlyHint: true</span>
+              </div>
+              <p>Show all four catalog categories with product counts and price ranges.</p>
+            </div>
+            <div class="tool-item">
+              <div class="tool-item-head">
+                <span class="tool-name">await</span>
+                <span class="tool-hint">readOnlyHint: true</span>
+              </div>
+              <p>NLWeb promise helper. All books queries are synchronous, so no pending promises remain.</p>
+            </div>
+          </div>
+
+          <div class="tool-console">
+            <div class="console-status">
+              <strong>Add to an MCP client config</strong>
+              <span>HTTP transport</span>
+            </div>
+            <pre class="json-out">{
+  "mcpServers": {
+    "books-nlweb": {
+      "type": "http",
+      "url": "https://benthepythondev-books-nlweb.netlify.app/mcp"
+    }
+  }
+}</pre>
+            <div class="console-status" style="margin-top:16px">
+              <strong>Call tools/list and tools/call</strong>
+            </div>
+            <pre class="json-out">curl -s -X POST https://benthepythondev-books-nlweb.netlify.app/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"ask","arguments":{"query":{"text":"budget spreadsheet for wedding"}}}}'</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>All 15 live titles in the index</h2>
+          <p>
+            Prices, formats and links were verified on 2026-12-15 against benthepythondev.gumroad.com. Checkout links carry
+            <code>utm_source=nlweb</code> attribution. The six maze volumes share one detailed series guide.
+          </p>
+        </div>
+
+        <div class="catalog-table-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Format</th>
+                <th>Guide</th>
+              </tr>
+            </thead>
+            <tbody>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/xkmqfz?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Big Mazes for Kids Ages 4-8, Volume 2</a></td><td>Printable Activity &amp; Puzzle Books</td><td class="num">$9.99</td><td>PDF (8.5x11 print-at-home)</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/big-mazes-kids-4-8.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/dbjgjx?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Big Mazes for Kids Ages 4-8, Volume 3</a></td><td>Printable Activity &amp; Puzzle Books</td><td class="num">$9.99</td><td>PDF (8.5x11 print-at-home)</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/big-mazes-kids-4-8.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/ennebv?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Big Mazes for Kids Ages 4-8, Volume 4</a></td><td>Printable Activity &amp; Puzzle Books</td><td class="num">$9.99</td><td>PDF (8.5x11 print-at-home)</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/big-mazes-kids-4-8.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/ynzqi?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Big Mazes for Kids Ages 4-8, Volume 5</a></td><td>Printable Activity &amp; Puzzle Books</td><td class="num">$9.99</td><td>PDF (8.5x11 print-at-home)</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/big-mazes-kids-4-8.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/hchyp?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Big Mazes for Kids Ages 4-8, Volume 6</a></td><td>Printable Activity &amp; Puzzle Books</td><td class="num">$9.99</td><td>PDF (8.5x11 print-at-home)</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/big-mazes-kids-4-8.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/mjssav?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Big Mazes for Kids Ages 4-8, Volume 7</a></td><td>Printable Activity &amp; Puzzle Books</td><td class="num">$9.99</td><td>PDF (8.5x11 print-at-home)</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/big-mazes-kids-4-8.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/jtjdk?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Large Print Mazes for Adults and Seniors, Book 1, Easy</a></td><td>Printable Activity &amp; Puzzle Books</td><td class="num">$4.99</td><td>PDF (8.5x11 large print)</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/large-print-mazes-seniors-book-1.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/dkonga?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Bold &amp; Easy Large Print Mandalas Coloring Book</a></td><td>Printable Activity &amp; Puzzle Books</td><td class="num">$5.99</td><td>PDF (8.5x11 vector print)</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/bold-easy-large-print-mandalas.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/cellwork-all-three-suite?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Cellwork — Complete Cellwork 3-Suite Collection (Excel + Google Sheets + PDF)</a></td><td>Excel &amp; Google Sheets Suites</td><td class="num">$79.00</td><td>Excel (.xlsx); Google Sheets; Printable PDF</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/cellwork-complete-3-suite.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Cellwork — Debt Snowball &amp; Annual Family Finance Suite (Excel + Google Sheets + PDF)</a></td><td>Excel &amp; Google Sheets Suites</td><td class="num">$29.00</td><td>Excel (.xlsx); Google Sheets; Printable PDF</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/cellwork-debt-snowball-suite.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Cellwork — Small Business &amp; Trade Bookkeeping Suite (Excel + Google Sheets + PDF)</a></td><td>Excel &amp; Google Sheets Suites</td><td class="num">$29.00</td><td>Excel (.xlsx); Google Sheets; Printable PDF</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/cellwork-trade-bookkeeping-suite.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/cellwork-wedding-suite?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Cellwork — Wedding Budget &amp; Planning Suite (Excel + Google Sheets + PDF)</a></td><td>Excel &amp; Google Sheets Suites</td><td class="num">$39.00</td><td>Excel (.xlsx); Google Sheets; Printable PDF</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/cellwork-wedding-suite.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/fumlx?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">ClearLedger 2027 — Automated Personal Finance &amp; Debt Freedom Spreadsheet</a></td><td>Excel &amp; Google Sheets Suites</td><td class="num">$39.00</td><td>Excel (.xlsx); Google Sheets</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/clearledger-2027.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/azdvsl?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">LegacyVault 2027 — Fillable "In Case I Die" Emergency &amp; Estate Organizer Kit</a></td><td>Emergency &amp; Estate Organizers</td><td class="num">$27.00</td><td>Fillable PDF; Printable Binder Pages</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/legacyvault-2027.md">details</a></td></tr>
+<tr><td><a href="https://benthepythondev.gumroad.com/l/hwrbbv?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit</a></td><td>Developer Starter Kits</td><td class="num">$39.00</td><td>Source Code (.zip); Markdown Docs</td><td><a href="https://benthepythondev-books-nlweb.netlify.app/books/chrome-extension-mv3-starter-kit.md">details</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How the index works</h2>
+          <p>
+            The server runs deterministic retrieval over a generated snapshot of the live Gumroad catalog. It never calls an external
+            model, stores no user data and returns no invented prices.
+          </p>
+        </div>
+        <div class="aeo-grid">
+          <div class="aeo-block">
+            <h3>Verified snapshot</h3>
+            <p>
+              All 15 products come from <code>books/catalog.json</code> and the Markdown product guides. Each response includes
+              grounding links to the guide and the catalog snapshot, plus an <code>offers</code> object with the exact USD price and
+              Gumroad URL.
+            </p>
+            <ul>
+              <li>15 live titles, four categories, one-time USD prices from $4.99 to $79.00.</li>
+              <li>Six maze volumes share one series guide to avoid near-duplicate pages.</li>
+              <li>Checkout actions carry <code>utm_source=nlweb</code> attribution.</li>
+            </ul>
+          </div>
+          <div class="aeo-block">
+            <h3>Run it yourself</h3>
+            <p>
+              The source lives in the <code>books/nlweb</code> directory of the public site repository. It uses only the Node.js
+              standard library and ships with tests and a Netlify deploy script.
+            </p>
+            <pre class="json-out">node books/nlweb/server.cjs --port 8080
+curl -s -X POST http://127.0.0.1:8080/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"query":{"text":"chrome extension starter kit"}}'</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Questions buyers and agents ask</h2>
+          <p>Short answers about access, pricing, attribution and self-hosting.</p>
+        </div>
+        <div class="aeo-grid">
+          <div class="aeo-block">
+            <h3>What is the Books NLWeb API?</h3>
+            <p>
+              It is an NLWeb v0.55 endpoint that answers natural-language questions about Ben's 15 live Gumroad books, spreadsheet
+              suites, organizers and developer kits. POST /ask returns typed Schema.org JSON, and POST /mcp exposes the same catalog
+              as MCP tools.
+            </p>
+            <h3>Does the API require an API key?</h3>
+            <p>
+              No. Both POST /ask and POST /mcp are public and keyless. Retrieval runs over a local snapshot of the 15-product catalog,
+              so no external model or network call is needed at request time.
+            </p>
+            <h3>How do I buy a book returned by the API?</h3>
+            <p>
+              Every result includes a Gumroad URL and a BuyAction endpoint with <code>utm_source=nlweb</code> attribution. Open the
+              link on benthepythondev.gumroad.com to complete checkout on Gumroad.
+            </p>
+          </div>
+          <div class="aeo-block">
+            <h3>Which MCP tools are exposed?</h3>
+            <p>
+              The /mcp server exposes ask, await, get_book, list_books and list_categories tools, plus resources for the catalog JSON
+              and llms.txt. All tools are read-only.
+            </p>
+            <h3>Can I self-host the server?</h3>
+            <p>
+              Yes. The books/nlweb directory includes a dependency-free Node.js server, the generated catalog snapshot, tests and a
+              Netlify deployment script. Run <code>node books/nlweb/server.cjs</code> to start it locally.
+            </p>
+            <h3>Where is the source?</h3>
+            <p>
+              Public source and tests: <a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/books/nlweb">books/nlweb on GitHub</a>.
+              Agent guide: <a href="https://benthepythondev-books-nlweb.netlify.app/agents.md">agents.md</a>. OpenAPI:
+              <a href="https://benthepythondev-books-nlweb.netlify.app/openapi.json">openapi.json</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">Ben's Books NLWeb</p>
+        <p class="footer-note">
+          NLWeb v0.55 and Schema.org MCP endpoints for 15 live printable books, spreadsheet suites, organizers and developer kits.
+          Prices verified 2026-12-15. Checkout runs on Gumroad.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://benthepythondev.gumroad.com/?utm_source=nlweb&amp;utm_medium=agent_discovery&amp;utm_campaign=books">Gumroad storefront</a>
+        <a href="https://benthepythondev-books-nlweb.netlify.app/llms.txt">llms.txt</a>
+        <a href="https://benthepythondev-books-nlweb.netlify.app/agents.md">agents.md</a>
+        <a href="https://benthepythondev-books-nlweb.netlify.app/openapi.json">openapi.json</a>
+        <a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/books/nlweb">Source on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../attrib.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("nlweb-demo");
+      var input = document.getElementById("nlweb-query");
+      var out = document.getElementById("nlweb-output");
+      var status = document.getElementById("nlweb-status");
+      if (!form || !input || !out || !status) return;
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        status.textContent = "Querying...";
+        fetch("https://benthepythondev-books-nlweb.netlify.app/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: { text: text }, prefer: { mode: "summarize" } })
+        })
+          .then(function (response) { return response.json(); })
+          .then(function (data) {
+            out.textContent = JSON.stringify(data, null, 2);
+            status.textContent = data && data._meta ? data._meta.response_type : "response";
+          })
+          .catch(function (error) {
+            out.textContent = String(error);
+            status.textContent = "request failed";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

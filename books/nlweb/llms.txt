@@ -1,0 +1,42 @@
+# Ben's Books NLWeb API
+
+> NLWeb v0.55 /ask and Schema.org MCP /mcp endpoints for 15 live printable books, spreadsheet suites, organizers and developer kits sold at https://benthepythondev.gumroad.com/. Prices and availability verified 2026-12-15. No API key, no external model and no network call at request time.
+
+## Endpoints
+- [Live docs](https://benthepythondev-books-nlweb.netlify.app/): Examples, tool list, full 15-title catalog and setup instructions.
+- [Agent guide](https://benthepythondev-books-nlweb.netlify.app/agents.md): Markdown reference with curl and MCP examples.
+- [OpenAPI 3.1](https://benthepythondev-books-nlweb.netlify.app/openapi.json): Machine-readable route and schema definitions.
+- [Catalog snapshot](https://benthepythondev-books-nlweb.netlify.app/catalog.json): Verified 15-product data used by the server.
+- [Official Gumroad storefront](https://benthepythondev.gumroad.com/?utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=books): Instant-download checkout.
+
+## API
+- `POST https://benthepythondev-books-nlweb.netlify.app/ask`: NLWeb v0.55 natural-language query. Returns Schema.org Book, CreativeWork and SoftwareSourceCode results with offers, grounding and Gumroad actions. Supports JSON, SSE streaming, chatgpt_app format and list, summarize, generate modes.
+- `POST https://benthepythondev-books-nlweb.netlify.app/mcp`: Stateless MCP JSON-RPC 2.0 server with tools `ask`, `await`, `get_book`, `list_books` and `list_categories`, plus resources `books://catalog` and `books://llms` and the `recommend_books` prompt.
+- `POST /await`, `GET /who`, `GET /sites`, `GET /health`: NLWeb helper and discovery routes.
+- `GET /ask?query=printable+maze+book+for+kids&limit=3`: Read-only GET convenience binding.
+
+## Tools
+- `ask`: Natural-language catalog search with optional `itemType`, `category`, `audience`, `maxPriceUsd` and `price` filters.
+- `get_book`: Fetch one title by catalog id or Gumroad slug.
+- `list_books`: List titles filtered by category, audience, maximum price or limit.
+- `list_categories`: Return the four categories with counts and price ranges.
+- `await`: NLWeb promise helper (all books queries resolve immediately).
+
+## Catalog
+15 live one-time digital products from https://benthepythondev.gumroad.com/:
+- Big Mazes for Kids Ages 4-8, Volumes 2 to 7 ($9.99 each, PDF)
+- Large Print Mazes for Adults and Seniors, Book 1, Easy ($4.99, PDF)
+- Bold & Easy Large Print Mandalas Coloring Book ($5.99, PDF)
+- Cellwork Complete 3-Suite Collection ($79.00, Excel + Google Sheets + PDF)
+- Cellwork Debt Snowball & Annual Family Finance Suite ($29.00)
+- Cellwork Small Business & Trade Bookkeeping Suite ($29.00)
+- Cellwork Wedding Budget & Planning Suite ($39.00)
+- ClearLedger 2027 ($39.00)
+- LegacyVault 2027 ($27.00, fillable organizer kit)
+- Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit ($39.00)
+
+## Attribution and limits
+- Checkout links in API actions carry `utm_source=nlweb&utm_medium=agent_discovery&utm_campaign=books`.
+- Every result is grounded in the catalog snapshot and the matching Markdown guide.
+- The server returns only data present in the snapshot. It does not invent prices, reviews or inventory.
+- Public source and tests: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/books/nlweb

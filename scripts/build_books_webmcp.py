@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOKS_DIR = ROOT / "books"
 SITE_ORIGIN = "https://benthepythondev00.github.io"
 STORE_ORIGIN = "https://benthepythondev.gumroad.com"
+NLWEB_ORIGIN = "https://benthepythondev-books-nlweb.netlify.app"
 LAST_VERIFIED = "2026-12-15"
 
 CATALOG: list[dict] = [
@@ -415,6 +416,12 @@ def build_llms_txt() -> str:
         f"- [Official Gumroad Storefront]({STORE_ORIGIN}/): Direct instant-download checkout for every PDF workbook, Excel/Google Sheets suite, and organizer kit.",
         f"- [Structured Catalog JSON]({SITE_ORIGIN}/books/catalog.json): Machine-readable inventory of all 15 live titles with verified USD prices, Gumroad URLs, and Markdown twin URLs.",
         f"- [WebMCP Tool Manifest]({SITE_ORIGIN}/books/webmcp-manifest.json): W3C WebML CG Draft (w3c-webmcp/1.0) schemas for all 5 client-side tools.",
+        f"- [Books NLWeb and MCP Endpoints]({NLWEB_ORIGIN}/): NLWeb v0.55 POST /ask and Schema.org MCP POST /mcp over the same 15 products. Keyless, deterministic, with Schema.org offers and attributed Gumroad actions.",
+        "",
+        "## NLWeb and MCP Endpoints",
+        f"- [Ask endpoint]({NLWEB_ORIGIN}/ask): POST natural-language queries and receive Schema.org Book, CreativeWork and SoftwareSourceCode JSON, or SSE with `prefer.streaming: true`.",
+        f"- [MCP endpoint]({NLWEB_ORIGIN}/mcp): Stateless MCP JSON-RPC 2.0 server with tools `ask`, `await`, `get_book`, `list_books` and `list_categories`.",
+        f"- [Agent guide]({NLWEB_ORIGIN}/agents.md), [OpenAPI]({NLWEB_ORIGIN}/openapi.json), [llms.txt]({NLWEB_ORIGIN}/llms.txt): Setup, schemas and curl examples.",
         "",
         "## Markdown Twins",
         "Each product has a Markdown twin with what is inside, who it is for, setup steps, FAQ, and direct checkout link. The six maze volumes share one series twin so the same contents are not repeated six times.",
@@ -468,6 +475,7 @@ This directory ships a production-ready **WebMCP** (W3C Web Machine Learning Com
 1. **Interactive Web Page (`index.html`)**: Searchable 15-title catalog, a free deterministic 1-page printable 8.5x11 SVG maze generator with verified BFS answer key, and a live WebMCP Tool Inspector.
 2. **Client-Side Tool Registration (`webmcp.js`)**: Registers 5 structured JSON-Schema tools via `document.modelContext.registerTool` (with `navigator.modelContext` legacy fallback) plus declarative `<form toolname="...">` progressive enhancement.
 3. **Machine-Readable Discovery**: `catalog.json`, `webmcp-manifest.json`, `llms.txt`, `index.md`, and one Markdown twin per product (the six maze volumes share a series twin).
+4. **NLWeb and MCP Endpoints**: `books/nlweb/` ships a dependency-free Node.js NLWeb v0.55 `POST /ask` and Schema.org MCP `POST /mcp` server over the same 15 products, live at {NLWEB_ORIGIN}/.
 
 ## Markdown Twins
 

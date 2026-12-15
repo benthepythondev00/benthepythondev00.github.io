@@ -10,6 +10,7 @@ This directory ships a production-ready **WebMCP** (W3C Web Machine Learning Com
 1. **Interactive Web Page (`index.html`)**: Searchable 15-title catalog, a free deterministic 1-page printable 8.5x11 SVG maze generator with verified BFS answer key, and a live WebMCP Tool Inspector.
 2. **Client-Side Tool Registration (`webmcp.js`)**: Registers 5 structured JSON-Schema tools via `document.modelContext.registerTool` (with `navigator.modelContext` legacy fallback) plus declarative `<form toolname="...">` progressive enhancement.
 3. **Machine-Readable Discovery**: `catalog.json`, `webmcp-manifest.json`, `llms.txt`, `index.md`, and one Markdown twin per product (the six maze volumes share a series twin).
+4. **NLWeb and MCP Endpoints**: `books/nlweb/` ships a dependency-free Node.js NLWeb v0.55 `POST /ask` and Schema.org MCP `POST /mcp` server over the same 15 products, live at https://benthepythondev-books-nlweb.netlify.app/.
 
 ## Markdown Twins
 
