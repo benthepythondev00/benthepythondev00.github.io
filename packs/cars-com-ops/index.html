@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cars.com Ops Pack: Vehicle Data n8n Workflow &amp; Notion ($59)</title>
+  <meta name="description" content="Inspect Cars.com Ops Pack ($59): 3-node n8n workflow, 400-row sample CSV schema, Notion dashboard, ROI calculator, buyer FAQ and Gumroad checkout.">
+  <link rel="canonical" href="https://listingrail.com/packs/cars-com-ops/">
+  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/llms.txt" title="Packs LLM reference">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/cars-com-ops/">
+  <meta property="og:title" content="Cars.com Ops Pack: Vehicle Data n8n Workflow &amp; Notion ($59)">
+  <meta property="og:description" content="Inspect Cars.com Ops Pack ($59): 3-node n8n workflow, 400-row sample CSV schema, Notion dashboard, ROI calculator, buyer FAQ and Gumroad checkout.">
+  <meta property="og:image" content="https://listingrail.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../packs.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "B2B Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Cars.com Ops Pack", "item": "https://listingrail.com/packs/cars-com-ops/"}]}, {"@type": "SoftwareApplication", "name": "Cars.com Ops Pack", "applicationCategory": "BusinessApplication", "operatingSystem": "n8n, Notion, Excel, Google Sheets", "url": "https://listingrail.com/packs/cars-com-ops/", "downloadUrl": "https://benthepythondev.gumroad.com/l/bcqxup", "description": "A one-time $59 Cars.com ops kit for automotive data and dealership teams: an importable 3-node n8n workflow, a 400-row sample CSV, a Notion dashboard blueprint, an ROI calculator and a setup playbook.", "fileSize": "5.39 KB", "offers": {"@type": "Offer", "price": "59", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://benthepythondev.gumroad.com/l/bcqxup"}, "featureList": ["Importable n8n Workflow (cars-com-ops-pack_workflow.json): 3 nodes, Schedule Trigger, HTTP Request and Google Sheets upsert", "Structured Sample Dataset (cars-com-ops-pack_sample_400.csv): 400 rows across id, entity_name, metric_value, currency, captured_at for schema checks", "Notion Workspace Blueprint (NOTION_TEMPLATE.md): Master Dashboard with Table, Pipeline and Alerts views", "ROI Spreadsheet Calculator (cars-com-ops-pack_calculator.csv): 14 hours saved at $65/hr default model", "Quickstart Setup Playbook (PLAYBOOK.md): rollout checklist for credentials and schedule activation"], "keywords": "Cars.com scraper, Cars.com API alternative, Cars.com vehicle data, Cars.com Ops Pack, car dealership inventory n8n workflow, Cars.com listing monitor, vehicle listing automation template, car price tracking spreadsheet, Notion vehicle inventory template, used car market data CSV"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Cars.com Ops Pack and who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Cars.com Ops Pack is a one-time $59 operations kit for automotive data and dealership teams that collect Cars.com vehicle listing rows and want a repeatable n8n, Google Sheets and Notion workflow. It includes a 3-node n8n workflow, a 400-row sample CSV, a Notion dashboard blueprint, an ROI calculator and a setup playbook."}}, {"@type": "Question", "name": "Does this pack include live scraping, proxies or a Cars.com API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is the workflow and operations layer. Connect your own HTTP data source in the Fetch Data node, such as the Cars.com Scraper on Apify or your own endpoint. The 400-row CSV is a schema-check sample, not a live dump of Cars.com listings, and the pack does not include scraping compute or proxy credits."}}, {"@type": "Question", "name": "What exact files are in the 5.39 KB ZIP?", "acceptedAnswer": {"@type": "Answer", "text": "cars-com-ops-pack_workflow.json (3-node n8n workflow), cars-com-ops-pack_sample_400.csv (400 rows across id, entity_name, metric_value, currency, captured_at), NOTION_TEMPLATE.md (Master Dashboard with Table, Pipeline and Alerts views), cars-com-ops-pack_calculator.csv (ROI model) and PLAYBOOK.md (setup checklist)."}}, {"@type": "Question", "name": "How do I connect live Cars.com listing data to the n8n workflow?", "acceptedAnswer": {"@type": "Answer", "text": "Connect your own live source in the Fetch Data HTTP Request node, map the response into your Google Sheet columns, connect Google Sheets credentials to Upsert Sheet, test the mapping with the 400-row sample CSV, and then activate the schedule trigger. The pack does not bundle a scraper or live Cars.com data."}}, {"@type": "Question", "name": "What is inside the Notion blueprint?", "acceptedAnswer": {"@type": "Answer", "text": "NOTION_TEMPLATE.md is a lightweight starter blueprint with one Master Dashboard and three views (Table, Pipeline and Alerts). It is not a pre-built multi-database CRM, so you can adapt the views to your own vehicle listing and pricing fields."}}, {"@type": "Question", "name": "Is the n8n workflow ready to run as-is?", "acceptedAnswer": {"@type": "Answer", "text": "The workflow has three wired nodes (Schedule Trigger, Fetch Data HTTP Request and Upsert Sheet Google Sheets) and imports inactive with empty node parameters. You connect your HTTP source and Google Sheets credentials, map fields and then activate it."}}, {"@type": "Question", "name": "Does the pack track dealer inventory, prices or price drops for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. It supplies the workflow, schema sample, Notion starter and ROI model. Tracking coverage and price-drop logic depend on the data source you connect and how you map its fields in n8n."}}, {"@type": "Question", "name": "Is this a one-time purchase or a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "It is a one-time $59 purchase on Gumroad with instant ZIP delivery and no recurring subscription. Gumroad is the Merchant of Record and issues the VAT or sales-tax receipt at checkout."}}]}]}</script>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://listingrail.com/">
+      <span class="brand-mark" aria-hidden="true">LR</span>
+      <span class="brand-name">Listingrail</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="https://listingrail.com/sources/">Portals</a>
+      <a href="https://listingrail.com/mcp/">MCP</a>
+      <a href="https://listingrail.com/feeds/">Feeds</a>
+      <a href="https://listingrail.com/packs/" aria-current="page">Ops Packs</a>
+      <a href="https://listingrail.com/pricing/">Pricing</a>
+    </nav>
+    <a class="nav-cta" href="https://listingrail.com/packs/#catalog">Browse 11 packs</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="https://listingrail.com/">Listingrail</a> / <a href="https://listingrail.com/packs/">Ops Packs</a> / <span>Cars.com Vehicle Ops</span>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Cars.com Ops Pack</h1>
+        <p class="lede">A one-time $59 Cars.com ops kit for automotive data and dealership teams: an importable 3-node n8n workflow, a 400-row sample CSV, a Notion dashboard blueprint, an ROI calculator and a setup playbook.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/bcqxup" data-gumroad-checkout data-pack-slug="cars-com-ops" data-pack-price="59" rel="noopener">Get pack on Gumroad — $59</a>
+          <a class="btn-secondary" href="#sample-preview">Inspect sample files</a>
+        </div>
+      </div>
+
+      <aside class="spec-box" aria-label="Verified package specifications">
+        <div class="spec-box-head">
+          <span class="spec-price">$59</span>
+          <span class="spec-term">One-time payment &middot; Instant ZIP</span>
+        </div>
+        <dl class="spec-dl">
+          <dt>Target team</dt><dd>automotive data &amp; dealership ops teams</dd>
+          <dt>ZIP archive</dt><dd>5.39 KB</dd>
+          <dt>Sample CSV</dt><dd>400 rows</dd>
+          <dt>n8n workflow</dt><dd>3 nodes (JSON)</dd>
+          <dt>Merchant of Record</dt><dd>Gumroad (VAT receipt)</dd>
+          <dt>Verified</dt><dd>2026-12-15</dd>
+        </dl>
+        <a class="btn-primary" style="width:100%" href="https://benthepythondev.gumroad.com/l/bcqxup" data-gumroad-checkout data-pack-slug="cars-com-ops" data-pack-price="59" rel="noopener">Buy instant download ($59)</a>
+        <p class="spec-note">Direct checkout on benthepythondev.gumroad.com. No subscription or per-seat renewal.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band" id="sample-preview" aria-labelledby="preview-h">
+    <div class="wrap">
+      <h2 id="preview-h">Free sample preview: inspect before you buy</h2>
+      <p class="lede">Importable 3-node n8n workflow (Schedule Trigger -&gt; HTTP Request Fetch Data -&gt; Google Sheets Upsert Sheet) wired to pull vehicle rows from your own HTTP data source on a schedule and upsert them into a Google Sheet.</p>
+
+      <div class="inspector" data-inspector>
+        <div class="inspector-tabs" role="tablist" aria-label="Pack sample files">
+          <button type="button" class="inspector-tab" role="tab" id="tab-csv" aria-selected="true" aria-controls="panel-csv">Sample CSV (400 rows)</button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-n8n" aria-selected="false" aria-controls="panel-n8n">n8n Workflow JSON</button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-notion" aria-selected="false" aria-controls="panel-notion">Notion Schema</button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-roi" aria-selected="false" aria-controls="panel-roi">ROI Payback Calculator</button>
+        </div>
+
+        <div class="inspector-panel" role="tabpanel" id="panel-csv" aria-labelledby="tab-csv">
+          <div class="inspector-bar">
+            <span>Excerpt from <code>cars-com-ops-pack_sample_400.csv</code> (4 representative sample rows of 400 total)</span>
+            <button type="button" class="copy-btn" data-copy-target="raw-csv">Copy CSV excerpt</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="sample-table">
+              <thead><tr><th>id</th><th>entity_name</th><th>metric_value</th><th>currency</th><th>captured_at</th></tr></thead>
+              <tbody><tr><td>cars-com-ops-pack-0001</td><td>Dev Data Record 1</td><td>52.75</td><td>USD</td><td>2026-12-01T09:15:00Z</td></tr><tr><td>cars-com-ops-pack-0002</td><td>Dev Data Record 2</td><td>56.50</td><td>USD</td><td>2026-12-01T09:30:00Z</td></tr><tr><td>cars-com-ops-pack-0003</td><td>Dev Data Record 3</td><td>60.25</td><td>USD</td><td>2026-12-01T09:45:00Z</td></tr><tr><td>cars-com-ops-pack-0004</td><td>Dev Data Record 4</td><td>64.00</td><td>USD</td><td>2026-12-01T10:00:00Z</td></tr></tbody>
+            </table>
+          </div>
+          <pre id="raw-csv" hidden>id,entity_name,metric_value,currency,captured_at
+cars-com-ops-pack-0001,Dev Data Record 1,52.75,USD,2026-12-01T09:15:00Z
+cars-com-ops-pack-0002,Dev Data Record 2,56.50,USD,2026-12-01T09:30:00Z
+cars-com-ops-pack-0003,Dev Data Record 3,60.25,USD,2026-12-01T09:45:00Z
+cars-com-ops-pack-0004,Dev Data Record 4,64.00,USD,2026-12-01T10:00:00Z</pre>
+        </div>
+
+        <div class="inspector-panel" role="tabpanel" id="panel-n8n" aria-labelledby="tab-n8n" hidden>
+          <div class="inspector-bar">
+            <span>Node architecture preview for <code>cars-com-ops-pack_workflow.json</code> (3 importable nodes)</span>
+            <button type="button" class="copy-btn" data-copy-target="raw-n8n">Copy JSON preview</button>
+          </div>
+          <pre class="code-well" id="raw-n8n">{
+  &quot;name&quot;: &quot;Cars.com Ops Pack Daily Sync&quot;,
+  &quot;active&quot;: false,
+  &quot;nodes&quot;: [
+    {
+      &quot;name&quot;: &quot;Schedule Trigger&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.scheduleTrigger&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Fetch Data&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Upsert Sheet&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.googleSheets&quot;
+    }
+  ],
+  &quot;connections&quot;: {
+    &quot;Schedule Trigger&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Fetch Data&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    },
+    &quot;Fetch Data&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Upsert Sheet&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    }
+  },
+  &quot;settings&quot;: {
+    &quot;executionOrder&quot;: &quot;v1&quot;
+  }
+}</pre>
+        </div>
+
+        <div class="inspector-panel" role="tabpanel" id="panel-notion" aria-labelledby="tab-notion" hidden>
+          <div class="inspector-bar">
+            <span>Included workspace views &amp; properties from <code>NOTION_TEMPLATE.md</code></span>
+          </div>
+          <div class="two-col">
+            <div>
+              <h3 style="color:#f5be2e">Pre-structured Views</h3>
+              <ul class="check-list"><li>Master Dashboard - Table view</li><li>Master Dashboard - Pipeline view</li><li>Master Dashboard - Alerts view</li></ul>
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="inspector-panel" role="tabpanel" id="panel-roi" aria-labelledby="tab-roi" hidden>
+          <div class="inspector-bar">
+            <span>Interactive payback estimate vs. manual ops + recurring SaaS tools</span>
+          </div>
+          <div data-roi-calc data-pack-price="59">
+            <div class="roi-grid">
+              <div class="roi-field">
+                <label for="roi-hours">Manual ops hours saved / week</label>
+                <input id="roi-hours" type="number" step="0.5" min="0.5" value="14.0" data-roi-hours>
+              </div>
+              <div class="roi-field">
+                <label for="roi-rate">Blended team hourly rate (USD)</label>
+                <input id="roi-rate" type="number" step="5" min="10" value="65" data-roi-rate>
+              </div>
+              <div class="roi-field">
+                <label for="roi-saas">Replaced SaaS monthly cost (USD)</label>
+                <input id="roi-saas" type="number" step="10" min="0" value="99" data-roi-saas>
+              </div>
+            </div>
+            <div class="roi-outputs">
+              <div class="roi-stat"><strong data-out-monthly>$0</strong><span>Estimated monthly value</span></div>
+              <div class="roi-stat"><strong data-out-payback>0 wks</strong><span>Payback on $59 pack</span></div>
+              <div class="roi-stat"><strong data-out-year1>$0</strong><span>Year-1 net savings estimate</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="included-h">
+    <div class="wrap two-col">
+      <div class="panel-sheet">
+        <h2 id="included-h">What is inside the ZIP</h2>
+        <p>Automotive data teams and dealership analysts tracking Cars.com vehicle listings either rebuild a spreadsheet pipeline by hand or pay recurring fees for extraction tools, while still needing their own workflow to normalize rows, store history and alert on changes.</p>
+        <ul class="check-list"><li>Importable n8n Workflow (cars-com-ops-pack_workflow.json): 3 nodes, Schedule Trigger, HTTP Request and Google Sheets upsert</li><li>Structured Sample Dataset (cars-com-ops-pack_sample_400.csv): 400 rows across id, entity_name, metric_value, currency, captured_at for schema checks</li><li>Notion Workspace Blueprint (NOTION_TEMPLATE.md): Master Dashboard with Table, Pipeline and Alerts views</li><li>ROI Spreadsheet Calculator (cars-com-ops-pack_calculator.csv): 14 hours saved at $65/hr default model</li><li>Quickstart Setup Playbook (PLAYBOOK.md): rollout checklist for credentials and schedule activation</li></ul>
+      </div>
+      <div class="panel-sheet">
+        <h2>Clear tradeoffs &amp; limits</h2>
+        <p>Buy this pack only if you want self-owned workflow templates. It is deliberately not a hosted SaaS subscription:</p>
+        <ul class="check-list"><li>Does not include live Cars.com scraping, proxies or a Cars.com API key. Connect your own HTTP source, such as the Cars.com Scraper on Apify or your own endpoint.</li><li>The 400-row CSV uses a 5-column schema-check format (id, entity_name, metric_value, currency, captured_at) with placeholder rows for import testing, not live Cars.com listings.</li><li>The Notion blueprint is a lightweight Markdown starter with one Master Dashboard and three views, not a pre-built multi-database CRM.</li><li>The n8n workflow imports inactive with empty node parameters. Connect your HTTP source and Google Sheets credentials before activating the schedule.</li><li>Independent kit, not affiliated with or endorsed by Cars.com.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="compare-h">
+    <div class="wrap">
+      <h2 id="compare-h">Honest comparison: one-time pack vs. recurring SaaS</h2>
+      <p class="lede">Competitor prices verified December 2026 from public pricing pages. Choose the subscription tool if you need hosted scraping or turnkey OAuth; choose this pack if you want one-time ownership in n8n and Notion.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Pricing</th>
+              <th scope="col">Delivery Model</th>
+              <th scope="col">Best For</th>
+              <th scope="col">Main Tradeoff</th>
+            </tr>
+          </thead>
+          <tbody><tr>
+          <th scope="row">This Pack (Gumroad)</th>
+          <td class="num"><strong>$59 one-time</strong></td>
+          <td>n8n JSON + Notion + 400-row CSV</td>
+          <td>Automotive data and dealership teams wanting a self-owned workflow layer</td>
+          <td>Starter 3-node workflow with empty parameters; no bundled scraper or live feed</td>
+        </tr><tr>
+          <th scope="row">Cars.com Scraper - Vehicle Data &amp; Deal Finder (benthepythondev)</th>
+          <td class="num"><strong>$2.00 / 1,000 results</strong></td>
+          <td>Apify Actor (pay per result)</td>
+          <td>Live Cars.com listing extraction with price, mileage, VIN, deal ratings and flip scores</td>
+          <td>Pay-per-result extraction; the workflow, Notion and ROI layer is not included</td>
+        </tr><tr>
+          <th scope="row">Cars.com Scraper (datascrapers)</th>
+          <td class="num"><strong>$1.00 / 1,000 cars</strong></td>
+          <td>Apify Actor (pay per event)</td>
+          <td>Scraping Cars.com search-result URLs into price, specs and dealer rows</td>
+          <td>Search-URL input only; no n8n, Notion or ROI operations kit</td>
+        </tr><tr>
+          <th scope="row">Cars.com Scraper (crawloop)</th>
+          <td class="num"><strong>Apify Actor pricing</strong></td>
+          <td>Apify Actor</td>
+          <td>Listing extraction with VIN lookup and optional new-ad monitor mode</td>
+          <td>Hosted actor only; no spreadsheet, Notion or ROI workflow</td>
+        </tr><tr>
+          <th scope="row">Car Sales AI Agent (william-ekholm)</th>
+          <td class="num"><strong>Free community workflow</strong></td>
+          <td>n8n community template</td>
+          <td>Email-to-inventory AI sales assistant for car dealerships</td>
+          <td>Sales-reply demo, not a Cars.com data operations kit</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Frequently asked questions</h2>
+      <div class="faq-list"><article class="faq-item">
+          <h3>What is Cars.com Ops Pack and who is it for?</h3>
+          <p>Cars.com Ops Pack is a one-time $59 operations kit for automotive data and dealership teams that collect Cars.com vehicle listing rows and want a repeatable n8n, Google Sheets and Notion workflow. It includes a 3-node n8n workflow, a 400-row sample CSV, a Notion dashboard blueprint, an ROI calculator and a setup playbook.</p>
+        </article><article class="faq-item">
+          <h3>Does this pack include live scraping, proxies or a Cars.com API key?</h3>
+          <p>No. It is the workflow and operations layer. Connect your own HTTP data source in the Fetch Data node, such as the Cars.com Scraper on Apify or your own endpoint. The 400-row CSV is a schema-check sample, not a live dump of Cars.com listings, and the pack does not include scraping compute or proxy credits.</p>
+        </article><article class="faq-item">
+          <h3>What exact files are in the 5.39 KB ZIP?</h3>
+          <p>cars-com-ops-pack_workflow.json (3-node n8n workflow), cars-com-ops-pack_sample_400.csv (400 rows across id, entity_name, metric_value, currency, captured_at), NOTION_TEMPLATE.md (Master Dashboard with Table, Pipeline and Alerts views), cars-com-ops-pack_calculator.csv (ROI model) and PLAYBOOK.md (setup checklist).</p>
+        </article><article class="faq-item">
+          <h3>How do I connect live Cars.com listing data to the n8n workflow?</h3>
+          <p>Connect your own live source in the Fetch Data HTTP Request node, map the response into your Google Sheet columns, connect Google Sheets credentials to Upsert Sheet, test the mapping with the 400-row sample CSV, and then activate the schedule trigger. The pack does not bundle a scraper or live Cars.com data.</p>
+        </article><article class="faq-item">
+          <h3>What is inside the Notion blueprint?</h3>
+          <p>NOTION_TEMPLATE.md is a lightweight starter blueprint with one Master Dashboard and three views (Table, Pipeline and Alerts). It is not a pre-built multi-database CRM, so you can adapt the views to your own vehicle listing and pricing fields.</p>
+        </article><article class="faq-item">
+          <h3>Is the n8n workflow ready to run as-is?</h3>
+          <p>The workflow has three wired nodes (Schedule Trigger, Fetch Data HTTP Request and Upsert Sheet Google Sheets) and imports inactive with empty node parameters. You connect your HTTP source and Google Sheets credentials, map fields and then activate it.</p>
+        </article><article class="faq-item">
+          <h3>Does the pack track dealer inventory, prices or price drops for me?</h3>
+          <p>No. It supplies the workflow, schema sample, Notion starter and ROI model. Tracking coverage and price-drop logic depend on the data source you connect and how you map its fields in n8n.</p>
+        </article><article class="faq-item">
+          <h3>Is this a one-time purchase or a subscription?</h3>
+          <p>It is a one-time $59 purchase on Gumroad with instant ZIP delivery and no recurring subscription. Gumroad is the Merchant of Record and issues the VAT or sales-tax receipt at checkout.</p>
+        </article></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="resources-h">
+    <div class="wrap">
+      <h2 id="resources-h">Cars.com Ops Pack data sources and related guides</h2>
+      <ul class="check-list"><li><a href="https://apify.com/benthepythondev/cars-com-scraper?utm_source=listingrail&amp;utm_medium=packs_cars_com_ops">Cars.com Scraper on Apify for live vehicle listings</a></li><li><a href="https://benthepythondev00.github.io/skills/apify-cars-com/SKILL.md">Cars.com Scraper agent skill (input schema, pricing and output fields)</a></li><li><a href="https://benthepythondev00.github.io/">Public Apify actor catalog for data teams</a></li><li><a href="https://listingrail.com/packs/">All B2B ops packs</a></li></ul>
+    </div>
+  </section>
+
+
+  <section class="band" aria-labelledby="related-h">
+    <div class="wrap">
+      <h2 id="related-h">Other B2B ops packs in the catalog</h2>
+      <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="panel-sheet">
+          <h3><a href="https://listingrail.com/packs/agency-client-kpi-alerting/">Agency Automated Client KPI &amp; Alerting Pack</a></h3>
+          <p>Marketing &amp; dev-data agencies &mdash; <strong>$49 one-time</strong> (300 sample CSV rows, 4-node n8n JSON).</p>
+        </div><div class="panel-sheet">
+          <h3><a href="https://listingrail.com/packs/b2b-data-ops-enrichment/">B2B Data Ops &amp; Enrichment Automation Pack</a></h3>
+          <p>RevOps &amp; B2B data teams &mdash; <strong>$129 one-time</strong> (1000 sample CSV rows, 4-node n8n JSON).</p>
+        </div><div class="panel-sheet">
+          <h3><a href="https://listingrail.com/packs/b2b-recruiting-sourcing-ats/">B2B Recruiting Sourcing &amp; ATS Ops Pack</a></h3>
+          <p>Recruiting &amp; talent ops teams &mdash; <strong>$79 one-time</strong> (600 sample CSV rows, 3-node n8n JSON).</p>
+        </div></div>
+      <div class="cta-row" style="margin-top:28px">
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/bcqxup" data-gumroad-checkout data-pack-slug="cars-com-ops" data-pack-price="59" rel="noopener">Get Cars.com Vehicle Ops — $59</a>
+        <a class="btn-secondary" href="https://listingrail.com/packs/">Compare all 11 ops packs</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">Listingrail Ops Packs</p>
+      <p class="footer-note">One-time B2B workflow kits (n8n JSON, sample CSV, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Verified 2026-12-15.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h3>Hub &amp; Machine Index</h3>
+        <ul>
+          <li><a href="https://listingrail.com/packs/">All 11 Ops Packs</a></li>
+          <li><a href="https://listingrail.com/packs/llms.txt">Packs llms.txt</a></li>
+          <li><a href="https://listingrail.com/llms.txt">Listingrail llms.txt</a></li>
+          <li><a href="https://listingrail.com/sitemap.xml">Sitemap Index</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Listingrail Data</h3>
+        <ul>
+          <li><a href="https://listingrail.com/mcp/">Remote MCP Server</a></li>
+          <li><a href="https://listingrail.com/feeds/">Managed Data Feeds</a></li>
+          <li><a href="https://listingrail.com/api-kits/">Developer API Kits</a></li>
+          <li><a href="https://listingrail.com/privacy/">Privacy</a> &middot; <a href="https://listingrail.com/terms/">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../packs.js" defer></script>
+</body>
+</html>
