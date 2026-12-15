@@ -90,6 +90,7 @@ def merge_sitemap_index(current: str) -> str:
 def expected_live_urls() -> list[str]:
     urls = [
         f"{SITE_ORIGIN}/packs/",
+        f"{SITE_ORIGIN}/packs/index.md",
         f"{SITE_ORIGIN}/packs/llms.txt",
         f"{SITE_ORIGIN}/sitemap-packs.xml",
         f"{SITE_ORIGIN}/llms.txt",
@@ -97,6 +98,7 @@ def expected_live_urls() -> list[str]:
     ]
     for slug in PACK_SLUGS:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}/")
+        urls.append(f"{SITE_ORIGIN}/packs/{slug}.md")
     return urls
 
 
@@ -135,11 +137,12 @@ def main() -> None:
 
     required_local = [
         PACKS_DIR / "index.html",
+        PACKS_DIR / "index.md",
         PACKS_DIR / "packs.css",
         PACKS_DIR / "packs.js",
         PACKS_DIR / "llms.txt",
         PACKS_DIR / "sitemap-packs.xml",
-    ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS]
+    ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS] + [PACKS_DIR / f"{s}.md" for s in PACK_SLUGS]
     missing = [str(p) for p in required_local if not p.is_file()]
     if missing:
         print(f"Missing built files: {missing}", file=sys.stderr)

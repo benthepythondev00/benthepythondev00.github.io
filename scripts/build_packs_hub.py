@@ -7,6 +7,8 @@ Generates:
   packs/packs.js
   packs/llms.txt
   packs/sitemap-packs.xml
+  packs/index.md
+  packs/<slug>.md            (Markdown twins of the 13 Gumroad pack buyer guides)
   packs/<slug>/index.html  (for all 13 live factory_bundles Gumroad packs)
 
 All pricing, file sizes, row counts, and Gumroad URLs are verified against live
@@ -24,6 +26,12 @@ OUT_DIR = ROOT / "packs"
 SITE_ORIGIN = "https://listingrail.com"
 TODAY = "2026-12-15"
 GTM_ID = "GTM-PQG7BMFT"
+ATTRIBUTION_QUERY = "utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles"
+
+
+def attributed_checkout(url: str) -> str:
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}{ATTRIBUTION_QUERY}"
 
 
 @dataclass
@@ -2101,6 +2109,7 @@ def render_pack_page(p: PackSpec) -> str:
   <title>{esc(page_title)}</title>
   <meta name="description" content="{esc(meta_desc)}">
   <link rel="canonical" href="{esc(canonical)}">
+  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/{p.slug}.md" title="Markdown version">
   <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/llms.txt" title="Packs LLM reference">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
@@ -2428,6 +2437,7 @@ def render_index_page() -> str:
   <title>{esc(page_title)}</title>
   <meta name="description" content="{esc(meta_desc)}">
   <link rel="canonical" href="{esc(canonical)}">
+  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/index.md" title="Markdown version">
   <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/llms.txt" title="Packs LLM reference">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
@@ -2533,6 +2543,208 @@ def render_index_page() -> str:
 """
 
 
+def _slug_related(p: PackSpec) -> list[PackSpec]:
+    return [x for x in PACKS if x.slug != p.slug][:3]
+
+
+def render_pack_markdown(p: PackSpec) -> str:
+    canonical = f"{SITE_ORIGIN}/packs/{p.slug}/"
+    checkout = attributed_checkout(p.gumroad_url)
+    lines = [
+        f"# {p.name}",
+        "",
+        f"> {p.summary}",
+        "",
+        f"- **Price:** ${p.price_usd} one-time, instant ZIP download",
+        f"- **Buy on Gumroad:** {checkout}",
+        f"- **HTML buyer guide:** {canonical}",
+        f"- **Markdown index:** {SITE_ORIGIN}/packs/index.md",
+        f"- **Agent index (llms.txt):** {SITE_ORIGIN}/packs/llms.txt",
+        "- **Merchant of Record:** Gumroad (VAT receipt)",
+        f"- **Verified:** {TODAY}",
+        "",
+        "## Quick facts",
+        "",
+        "| Field | Value |",
+        "| --- | --- |",
+        f"| Target team | {p.team} |",
+        f"| Category | {p.category} |",
+        f"| Price | ${p.price_usd} one-time |",
+        f"| ZIP archive | {p.zip_size} |",
+        f"| Sample CSV | {p.csv_rows:,} rows ({p.csv_filename}) |",
+        f"| n8n workflow | {p.workflow_nodes} nodes ({p.workflow_filename}) |",
+        "| Merchant of Record | Gumroad (VAT receipt) |",
+        f"| Verified | {TODAY} |",
+        "",
+        "## What is inside the ZIP",
+        "",
+        p.buyer_problem,
+        "",
+    ]
+    lines += [f"- {d}" for d in p.deliverables]
+    lines += [
+        "",
+        "## Free sample preview",
+        "",
+        p.workflow_summary,
+        "",
+        f"### Sample CSV: {p.csv_filename} ({p.csv_rows:,} rows)",
+        "",
+        "Four representative rows from the sample dataset. The full CSV is structured sample data for schema, import and formula testing, not live scraped leads.",
+        "",
+        "| " + " | ".join(p.csv_headers) + " |",
+        "| " + " | ".join("---" for _ in p.csv_headers) + " |",
+    ]
+    for row in p.csv_sample_rows:
+        lines.append("| " + " | ".join(str(c).replace("|", "\\|") for c in row) + " |")
+    lines += [
+        "",
+        f"### n8n workflow: {p.workflow_filename} ({p.workflow_nodes} nodes)",
+        "",
+        "```json",
+        p.workflow_json_preview,
+        "```",
+        "",
+        "### Notion blueprint: NOTION_TEMPLATE.md",
+        "",
+        "Views:",
+        "",
+    ]
+    lines += [f"- {v}" for v in p.notion_views]
+    if p.notion_fields:
+        lines += ["", "Core database properties: " + ", ".join(f"`{f}`" for f in p.notion_fields)]
+    lines += [
+        "",
+        "### ROI calculator defaults",
+        "",
+        f"- Manual ops hours saved per week: {p.roi_default_hours}",
+        f"- Blended team hourly rate: ${p.roi_default_rate}",
+        f"- Replaced SaaS monthly cost: ${p.roi_saas_monthly}",
+        f"- Pack price used for payback: ${p.price_usd}",
+        "",
+        f"Open {canonical} for the interactive payback calculator.",
+        "",
+        "## Honest comparison: one-time pack vs recurring SaaS",
+        "",
+        "| Option | Pricing | Delivery model | Best for | Main tradeoff |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for c in p.competitors:
+        lines.append(f"| {c.tool} | {c.pricing} | {c.model} | {c.best_for} | {c.tradeoff} |")
+    lines += ["", "## Tradeoffs and limits", ""]
+    lines += [f"- {t}" for t in p.tradeoffs]
+    lines += ["", "## FAQ", ""]
+    for q, a in p.faqs:
+        lines += [f"**{q}**", "", a, ""]
+    has_playbook = any("playbook" in d.lower() for d in p.deliverables)
+    has_notion = any("notion" in d.lower() for d in p.deliverables)
+    setup_files = [f"`{p.workflow_filename}`", f"`{p.csv_filename}`"]
+    if has_notion:
+        setup_files.append("`NOTION_TEMPLATE.md`")
+    setup_files.append("the ROI calculator CSV")
+    if has_playbook:
+        setup_files.append("the quickstart playbook")
+    lines += [
+        "## How to set it up and use it",
+        "",
+        "1. Complete checkout on Gumroad and download the ZIP file.",
+        "2. Unzip the archive and locate " + ", ".join(setup_files[:-1]) + (", and " + setup_files[-1] if len(setup_files) > 1 else setup_files[0]) + ".",
+        f"3. Import `{p.workflow_filename}` into your n8n instance, then connect your own credentials and schedule.",
+        f"4. Open `{p.csv_filename}` in Google Sheets or your database to validate the schema and formulas before connecting live data.",
+    ]
+    step = 5
+    if has_notion:
+        lines.append(f"{step}. Copy `NOTION_TEMPLATE.md` into Notion and adapt the views and properties to your team.")
+        step += 1
+    if has_playbook:
+        lines.append(f"{step}. Model payback with the ROI calculator CSV, then follow the quickstart playbook checklist to activate the workflow.")
+    else:
+        lines.append(f"{step}. Model payback with the ROI calculator CSV before connecting live data.")
+    lines += [
+        "",
+        "## Related packs",
+        "",
+    ]
+    for x in _slug_related(p):
+        lines.append(
+            f"- [{x.name}]({SITE_ORIGIN}/packs/{x.slug}.md): ${x.price_usd} one-time, "
+            f"{x.csv_rows:,}-row sample CSV, {x.workflow_nodes}-node n8n JSON."
+        )
+    lines += [
+        "",
+        "## Discovery links",
+        "",
+        f"- All {len(PACKS)} B2B ops packs (HTML): {SITE_ORIGIN}/packs/",
+        f"- Markdown index: {SITE_ORIGIN}/packs/index.md",
+        f"- Agent index (llms.txt): {SITE_ORIGIN}/packs/llms.txt",
+        "- Official Gumroad storefront: https://benthepythondev.gumroad.com/",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def render_index_markdown() -> str:
+    lines = [
+        "# Listingrail B2B Ops Packs (Markdown Index)",
+        "",
+        f"> Owned-domain buyer guides and free sample previews for {len(PACKS)} one-time B2B workflow packs "
+        "(importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) "
+        "sold via Gumroad Merchant of Record.",
+        "",
+        f"- **HTML hub:** {SITE_ORIGIN}/packs/",
+        f"- **Agent index (llms.txt):** {SITE_ORIGIN}/packs/llms.txt",
+        f"- **Sitemap:** {SITE_ORIGIN}/sitemap-packs.xml",
+        "- **Official Gumroad storefront:** https://benthepythondev.gumroad.com/",
+        f"- **Verified:** {TODAY}",
+        "",
+        "## Packs",
+        "",
+        "| Pack | Price | Team | Sample CSV | n8n workflow | Markdown twin | Checkout |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for p in PACKS:
+        lines.append(
+            f"| {p.name} | ${p.price_usd} | {p.team} | {p.csv_rows:,} rows | {p.workflow_nodes} nodes "
+            f"| [Markdown]({SITE_ORIGIN}/packs/{p.slug}.md) | [Gumroad]({attributed_checkout(p.gumroad_url)}) |"
+        )
+    lines += [
+        "",
+        "## Pack details",
+        "",
+    ]
+    for p in PACKS:
+        lines += [
+            f"### {p.name}",
+            "",
+            f"{p.summary}",
+            "",
+            f"- HTML buyer guide: {SITE_ORIGIN}/packs/{p.slug}/",
+            f"- Markdown twin: {SITE_ORIGIN}/packs/{p.slug}.md",
+            f"- Price: ${p.price_usd} one-time ({p.zip_size} ZIP)",
+            f"- Includes: {p.workflow_nodes}-node n8n JSON, {p.csv_rows:,}-row sample CSV, Notion blueprint, ROI calculator",
+            f"- Buy on Gumroad: {attributed_checkout(p.gumroad_url)}",
+        ]
+        if p.keywords:
+            lines.append(f"- Keywords: {', '.join(p.keywords)}")
+        lines.append("")
+    lines += [
+        "## Buying and setup",
+        "",
+        "- Every pack is a one-time purchase via Gumroad, the Merchant of Record, with no subscription or per-seat renewal.",
+        "- Checkout links in the Markdown twins carry `utm_source=llms_txt` attribution. Canonical product URLs are the same Gumroad URLs without query parameters.",
+        "- Each Markdown twin documents the files in the ZIP, sample CSV schema, n8n workflow preview, Notion views, ROI defaults, comparison table, FAQ and setup steps.",
+        "- Buyers supply their own n8n instance and third-party API credentials (Shopify, Apify, Grants.gov, FMCSA QCMobile, CRM).",
+        "",
+        "## Tradeoffs",
+        "",
+        "- Self-owned n8n + Notion templates, not hosted SaaS subscriptions.",
+        "- Sample CSVs are structured test datasets for schema verification, not live scraped lead dumps.",
+        "- Buyers supply their own n8n instance and third-party API credentials.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def write_llms_txt() -> None:
     lines = [
         "# Listingrail B2B Ops Packs",
@@ -2540,6 +2752,7 @@ def write_llms_txt() -> None:
         f"> Owned-domain buyer guides and free sample previews for {len(PACKS)} one-time B2B workflow packs (importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) sold via Gumroad Merchant of Record.",
         "",
         f"Hub: {SITE_ORIGIN}/packs/",
+        f"Markdown index: {SITE_ORIGIN}/packs/index.md",
         f"Sitemap: {SITE_ORIGIN}/sitemap-packs.xml",
         f"Verified: {TODAY}",
         "",
@@ -2552,6 +2765,7 @@ def write_llms_txt() -> None:
             f"For {p.team.lower()}. Includes {p.workflow_nodes}-node n8n JSON, {p.csv_rows}-row sample CSV, "
             f"Notion blueprint, and ROI calculator. Direct Gumroad checkout: {p.gumroad_url}"
         )
+        lines.append(f"  - Markdown twin: {SITE_ORIGIN}/packs/{p.slug}.md")
         if p.keywords:
             lines.append(f"  - Tracked keywords: {', '.join(p.keywords)}")
     if EXTRA_GUIDES:
@@ -2607,6 +2821,12 @@ def build() -> list[Path]:
         out = sub / "index.html"
         out.write_text(render_pack_page(p), encoding="utf-8")
         written.append(out)
+        md_out = OUT_DIR / f"{p.slug}.md"
+        md_out.write_text(render_pack_markdown(p), encoding="utf-8")
+        written.append(md_out)
+    index_md = OUT_DIR / "index.md"
+    index_md.write_text(render_index_markdown(), encoding="utf-8")
+    written.append(index_md)
     write_llms_txt()
     written.append(OUT_DIR / "llms.txt")
     write_sitemap()
