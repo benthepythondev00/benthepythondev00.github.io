@@ -9,7 +9,12 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote
 
-import pytest
+try:
+    import pytest
+except ModuleNotFoundError:  # pragma: no cover - stdlib unittest discovery without pytest
+    import unittest
+
+    raise unittest.SkipTest("pytest is not installed; skipping pytest-only test_packs_hub")
 
 from scripts.build_packs_hub import EXTRA_GUIDES, GTM_ID, OUT_DIR, PACKS, SITE_ORIGIN, build, stage_listingrail
 from scripts.deploy_packs_to_listingrail import (

@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "Marketplace Seller Fee & Margin Audit API",
+    "description": "Requests for the local read-only API served by feeaudit.py serve. Run python3 feeaudit.py serve examples/settlements.csv --port 8766 first, then send these requests or fork the collection. OpenAPI spec: https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter/blob/main/openapi-3.1.json. Paid Marketplace Seller Fee & Margin Audit Pack: https://benthepythondev.gumroad.com/l/zsrqge",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8766",
+      "type": "string"
+    },
+    {
+      "key": "skuId",
+      "value": "AMZ-1002",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Skus",
+      "item": [
+        {
+          "name": "List scored SKUs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/skus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "skus"
+              ]
+            },
+            "description": "Returns count and every scored SKU row from the loaded CSV."
+          }
+        },
+        {
+          "name": "Get one SKU",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/skus/{{skuId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "skus",
+                "{{skuId}}"
+              ]
+            },
+            "description": "Returns one scored SKU from the loaded CSV."
+          }
+        },
+        {
+          "name": "SKU summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "summary"
+              ]
+            },
+            "description": "Returns blended fee rate, net margin, flag counts, marketplace summary and margin extremes."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "item": [
+        {
+          "name": "Input and output schema",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "schema"
+              ]
+            },
+            "description": "Returns JSON Schema for the input CSV row and the scored output row."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Returns status ok when the local server is running."
+          }
+        }
+      ]
+    }
+  ]
+}

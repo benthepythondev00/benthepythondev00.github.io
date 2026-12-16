@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Marketplace Seller Fee & Margin Audit CLI",
+  "description": "Zero-dependency Python CLI and local JSON API that audits a marketplace seller settlement CSV for total seller fees, fee rate, take rate, net revenue, net profit, net margin, profit per unit, marketplace summaries and data-quality flags.",
+  "rules": [
+    "Run python3 feeaudit.py <settlements.csv> --csv reports/audit.csv --md reports/summary.md --json reports/audit.json. Python 3.9+ and the standard library only.",
+    "Required input columns are sku_id, marketplace, product_name, units, gross_revenue, marketplace_fees and fulfillment_fees. Optional columns are other_fees, cogs, ad_spend, shipping_cost, returns_refunds and captured_at (YYYY-MM-DD).",
+    "total_fees = marketplace_fees + fulfillment_fees + other_fees. fee_rate_pct = total_fees / gross_revenue * 100. net_revenue = gross_revenue - total_fees - returns_refunds. total_cost = cogs + ad_spend + shipping_cost. net_profit = net_revenue - total_cost. net_margin_pct = net_profit / gross_revenue * 100. profit_per_unit = net_profit / units. take_rate_pct = (total_fees + returns_refunds) / gross_revenue * 100.",
+    "A blank cogs stays blank and adds missing_cogs; net_profit, net_margin_pct and profit_per_unit remain null instead of being invented. Invalid numbers stop the run with the CSV line number and exit code 2 before any output file is written. Duplicate sku_id values are rejected.",
+    "Serve scored rows locally with python3 feeaudit.py serve <settlements.csv> --port 8766. Routes are GET /skus, GET /skus/{sku_id}, GET /summary, GET /schema and GET /health. The OpenAPI 3.1 spec is openapi-3.1.json and the Postman Collection v2.1 is postman_collection.json."
+  ]
+}
