@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Threads User Posts Ops CLI",
+  "description": "Zero-dependency Python CLI and local JSON API that audits a Threads user posts CSV or JSON export for engagement totals, rates and operational flags, and flags material percent changes in 5-column metric observations.",
+  "rules": [
+    "Run python3 threads_ops.py audit <posts.csv> --as-of YYYY-MM-DD --csv reports/audit.csv --md reports/summary.md. Python 3.9+ and the standard library only.",
+    "Audit required columns are post_id, username and posted_at. Optional columns are record_type, likes, replies, reposts, quotes, shares, views, text, url, is_reply and is_repost. Header aliases are matched case-insensitively.",
+    "total_engagement = likes + replies + reposts + quotes + shares. engagement_rate_pct = total_engagement / views * 100, blank when views is 0. days_since_post = as_of - post date. engagement_per_day = total_engagement / max(days_since_post, 1), blank for future posts.",
+    "Flags: future_post, zero_engagement, no_views, low_engagement_rate, high_engagement, reply_post, repost. Thresholds are --high-engagement (default 1000) and --min-rate (default 1.0).",
+    "Invalid numbers, dates, record_type or duplicate post_id stop the run with the CSV line number and exit code 2 before any output file is written.",
+    "Run python3 threads_ops.py changes <observations.csv> --threshold 10 --json reports/changes.json for the 5-column schema id, entity_name, metric_value, currency, captured_at. Material changes are at or above the threshold; conflicting values at the same timestamp stop the run.",
+    "Serve scored posts locally with python3 threads_ops.py serve <posts.csv> --port 8765. Routes are GET /posts, GET /posts/{post_id}, GET /summary, GET /schema and GET /health. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The CLI does not scrape Threads, call Meta APIs or use cookies. Sample rows are fictional. The tool is not affiliated with Meta or Threads."
+  ]
+}

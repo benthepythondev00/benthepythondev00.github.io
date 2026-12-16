@@ -1,0 +1,75 @@
+# Threads User Posts Ops Pack: free starter CLI (threads-ops)
+
+> threads-ops is a free MIT-licensed Python CLI that audits a Threads user posts CSV or JSON export for engagement totals, rates and flags, reviews metric observations for material percent changes, and serves scored rows from a local read-only JSON API.
+
+- Repository and source: https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter
+- Paid pack ($59 one-time): https://benthepythondev.gumroad.com/l/fcdxen?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=threads-user-posts-ops-pack
+- License: MIT
+- Requirements: Python 3.9+, standard library only
+
+## Quickstart
+
+```bash
+python3 threads_ops.py audit examples/threads_posts.csv --as-of 2026-12-15 --csv reports/audit.csv --md reports/summary.md
+python3 threads_ops.py changes examples/pack_schema_sample.csv --threshold 10 --json reports/changes.json
+python3 threads_ops.py serve examples/threads_posts.csv --port 8765 --as-of 2026-12-15
+python3 threads_ops.py payback
+```
+
+## Commands
+
+- `audit INPUT [--as-of YYYY-MM-DD] [--high-engagement N] [--min-rate PCT] [--csv PATH] [--md PATH] [--json PATH] [--quiet]`: scores posts and writes the enriched CSV, Markdown summary and JSON report.
+- `changes INPUT [--threshold PCT] [--csv PATH] [--md PATH] [--json PATH] [--quiet]`: flags material percent changes between consecutive observations per id and currency.
+- `serve INPUT [--port 8765] [--as-of YYYY-MM-DD]`: local read-only JSON API.
+- `payback`: monthly time savings, net savings, payback days and first-year net for the $59 pack.
+- `scaffold DIR [--force]`: copies the two example CSV files.
+
+## Audit input schema
+
+Required: `post_id`, `username`, `posted_at`. Optional: `record_type` (post, reply, repost), `likes`, `replies`, `reposts`, `quotes`, `shares`, `views`, `text`, `url`, `is_reply`, `is_repost`. Aliases are matched case-insensitively, with spaces, hyphens and slashes treated as underscores. Extra columns are preserved in the enriched CSV.
+
+Computed columns: `total_engagement`, `engagement_rate_pct`, `days_since_post`, `engagement_per_day`, `flags`.
+
+Flags: `future_post`, `zero_engagement`, `no_views`, `low_engagement_rate`, `high_engagement`, `reply_post`, `repost`.
+
+## Change review schema
+
+Required: `id`, `entity_name`, `metric_value`, `currency`, `captured_at`. Group by `(id, currency)`, sort by `captured_at`, and compute `change_percent = (value - previous) / previous * 100` rounded to 2 decimals. A change is material when the absolute percent change is at or above `--threshold` (default 10). Duplicate identical observations are ignored and counted. Conflicting values at the same timestamp stop the run with the line number. `metric_value` must be greater than 0.
+
+## Outputs
+
+- `audit --csv`: enriched rows with canonical columns, extra columns and computed columns.
+- `audit --md`: Markdown summary with counts, totals, rates, top post and flag counts.
+- `audit --json`: `generated_by`, `as_of`, `summary`, `posts`, `attribution`.
+- `changes --csv`: material changes only.
+- `changes --md`: Markdown change review.
+- `changes --json`: `generated_by`, `summary`, `changes`, `attribution`.
+
+## Local API routes
+
+`GET /posts`, `GET /posts/{post_id}`, `GET /summary`, `GET /schema`, `GET /health`.
+
+OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/threads-user-posts-ops-pack-starter/main/openapi-3.1.json
+
+Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/threads-user-posts-ops-pack-starter/main/postman_collection.json
+
+Public Postman workspace: https://www.postman.com/benthepythondev0/threads-user-posts-ops-pack-starter/overview
+
+Agent Skill: https://raw.githubusercontent.com/benthepythondev00/threads-user-posts-ops-pack-starter/main/SKILL.md
+
+APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/threads-user-posts-ops-pack-starter/main/apis.json
+
+## Committed examples
+
+- `examples/threads_posts.csv` and `examples/sample_report.json`: 16 fictional posts, 3 accounts, total engagement 7,951 on 786,500 views, weighted engagement rate 1.01%, 2 high-engagement posts, top post TH-1004 (3,985).
+- `examples/pack_schema_sample.csv` and `examples/sample_changes.json`: 9 observations, 3 series, 6 comparisons, 4 material changes at 10% threshold (2 up, 2 down), top increase +20.00%, top decrease -25.45%.
+- `payback` defaults: 600 records, $65/hour, 1 minute per record, $50 monthly cost, $59 pack: 10.00 hours saved, $650.00 labor savings, $600.00 net monthly, 2.95 day payback, $7,141.00 first-year net.
+
+## Limits
+
+No scraping, no Threads or Meta API calls, no cookie use, no posting, no messages and no hosted storage. The example rows are fictional. The tool is not affiliated with Meta or Threads. Flag thresholds are operational heuristics. The local API binds 127.0.0.1 only and has no authentication.
+
+## Paid pack
+
+The $59 one-time Threads User Posts Ops Pack adds a 400-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a setup playbook:
+https://benthepythondev.gumroad.com/l/fcdxen?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=threads-user-posts-ops-pack

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Run the example audit and change review
+        run: |
+          python3 threads_ops.py audit examples/threads_posts.csv --as-of 2026-12-15 --csv reports/audit.csv --md reports/summary.md --quiet
+          python3 threads_ops.py changes examples/pack_schema_sample.csv --threshold 10 --json reports/changes.json --quiet
