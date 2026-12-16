@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marginop"
+version = "1.0.0"
+description = "Local CLI for Shopify Plus margin and SKU audit from a product CSV."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "benthepythondev" }]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit"
+
+[project.scripts]
+marginop = "marginop.cli:main"
+
+[tool.setuptools]
+packages = ["marginop"]
