@@ -1,0 +1,49 @@
+# Construction Takeoff & Bid Tracking Ops Pack, open-source starter (takeoffops)
+
+> Free MIT-licensed Python CLI that validates a construction bid log CSV, calculates weighted pipeline and win rate, lists overdue and upcoming bid deadlines, and audits takeoff quantity x unit cost margin locally. Zero dependencies, no upload.
+
+Guide and source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-construction-takeoff-bid-ops-pack
+Paid ops pack ($139 one-time, Gumroad): https://benthepythondev.gumroad.com/l/noheb?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+Buyer guide: https://listingrail.com/packs/construction-takeoff-bid-tracking/
+License: MIT
+Verified: 2026-12-15
+
+## Install and run
+
+```bash
+git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-construction-takeoff-bid-ops-pack
+python3 -m takeoffops validate templates/bid-log.csv --as-of 2026-12-15
+python3 -m takeoffops pipeline templates/bid-log.csv --as-of 2026-12-15
+python3 -m takeoffops deadlines templates/bid-log.csv --as-of 2026-12-15 --days 30
+python3 -m takeoffops takeoff templates/bid-log.csv --as-of 2026-12-15
+```
+
+## Files
+
+- README.md: full guide, schema, formulas and FAQ
+- SKILL.md: agent skill instructions
+- takeoffops/core.py: validation, pipeline, deadline and takeoff calculations
+- takeoffops/cli.py: command line interface
+- templates/bid-log.csv: 20 fictional bids for 2026-12-15
+- templates/bid-config.json: editable stage probabilities and deadline windows
+- examples/sample-report.md: verified sample pipeline report
+- examples/sample-pipeline.json: verified sample pipeline metrics JSON
+- examples/sample-deadlines.json: verified 30-day deadline window JSON
+- examples/sample-takeoff.json: verified takeoff margin audit JSON
+- tests/test_takeoffops.py: unit and CLI tests
+
+## Verified sample metrics (2026-12-15)
+
+- Bids validated: 20 (16 active, 2 awarded, 2 lost)
+- Active bid value: $7,957,500.00
+- Weighted pipeline: $2,316,025.00
+- Due in 7 days: 7 bids / $3,260,000.00
+- Overdue submissions: 4 bids / $2,310,000.00
+- Win rate: 50.00%
+- Takeoff margin: $1,047,890.00 (12.96%) across 18 covered bids
+- Negative-margin bids: 1 (BID-417)
+
+## Paid companion pack
+
+The Construction Takeoff & Bid Tracking Ops Pack ($139 one-time) includes a 3-node n8n workflow, a 550-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a setup playbook. Buy it at https://benthepythondev.gumroad.com/l/noheb?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
