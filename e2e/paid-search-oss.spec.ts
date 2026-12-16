@@ -61,7 +61,7 @@ test.describe('Free paid search negative keyword and CRO starter', () => {
     await expect(buy).toHaveAttribute('href', new RegExp(`^${PACK.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?utm_source=github_oss`))
     await expect(buy).toContainText('$69')
     await expect(page.locator('a.btn-secondary[href*="listingrail.com/packs/paid-search-negative-keyword-cro-pack/"]').last()).toBeVisible()
-    for (const href of ['negkw_ops.py', 'SKILL.md', 'llms.txt', 'attrib.js', 'examples/sample_search_terms.csv', 'examples/existing_negatives.txt', 'examples/sample_landing.html', 'LICENSE', 'fonts/ibm-plex-sans-latin-400-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2']) {
+    for (const href of ['README.md', 'negkw_ops.py', 'SKILL.md', 'llms.txt', 'attrib.js', 'examples/sample_search_terms.csv', 'examples/existing_negatives.txt', 'examples/sample_landing.html', 'LICENSE', 'fonts/ibm-plex-sans-latin-400-normal.woff2', 'fonts/ibm-plex-mono-latin-400-normal.woff2']) {
       const response = await page.request.get(new URL(href, page.url()).toString())
       expect(response.status(), href).toBe(200)
     }
