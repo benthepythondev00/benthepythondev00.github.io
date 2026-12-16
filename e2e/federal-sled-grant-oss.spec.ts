@@ -50,6 +50,14 @@ test.describe('Federal and SLED grant pipeline OSS starter docs', () => {
         })
         expect(tiny, `${width}px tiny controls`).toEqual([])
       }
+      const clipped = await page.evaluate(() => {
+        const out: string[] = []
+        for (const element of Array.from(document.querySelectorAll('.table-scroll, .ledger figcaption, .stat .v'))) {
+          if (element.scrollWidth > element.clientWidth + 1) out.push(`${element.className || element.tagName}:${element.textContent?.trim().slice(0, 30)}`)
+        }
+        return out
+      })
+      expect(clipped, `${width}px clipped text`).toEqual([])
       await page.screenshot({ path: path.join(shots, `federal-sled-grant-oss-${width}.png`), fullPage: true })
     }
 

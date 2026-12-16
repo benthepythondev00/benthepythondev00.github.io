@@ -103,6 +103,12 @@ class FederalSledGrantOssPageTest(unittest.TestCase):
     def test_calculator_fit_column_can_hold_selected_label(self):
         self.assertIn("grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.75fr)", self.html)
 
+    def test_responsive_tables_and_stat_values_never_clip(self):
+        self.assertNotIn(".ledger figcaption{white-space:nowrap", self.html)
+        self.assertIn("td:nth-child(2) code{overflow-wrap:anywhere}", self.html)
+        self.assertIn("grid-template-columns:repeat(auto-fit,minmax(125px,1fr))", self.html)
+        self.assertIn(".ledger th,.ledger td{padding:5px 4px}", self.html)
+
     def test_calculator_and_attribution_script_present(self):
         for el_id in ("grant-calc", "calc-award", "calc-fit", "calc-days",
                       "out-weighted", "out-bucket", "out-flag", "out-verdict"):
