@@ -8,7 +8,6 @@ description: "Audit Shopify Plus or DTC product margins, inventory value, MAP fl
 A local, zero-dependency Python CLI that turns a product export CSV into margin metrics, stock flags, MAP checks and a ranked list of SKUs that need a price or cost change. It is the free open-source starter for the Shopify Plus Margin & SKU Audit Kit.
 
 - Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit
-- Docs: https://benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit/
 - Paid kit ($79 one-time): https://benthepythondev.gumroad.com/l/rshzfi?utm_source=oss_starter&utm_medium=agent_skill&utm_campaign=factory_bundles
 
 ## When to use

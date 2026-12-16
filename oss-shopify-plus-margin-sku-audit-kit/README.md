@@ -2,7 +2,6 @@
 
 `marginop` is a local Python CLI for Shopify and DTC merchants. Point it at a product export CSV and it validates the rows, calculates gross margin per SKU, values your inventory at cost and retail, flags negative and below-target margins, checks MAP floors and stock levels, and prints the price each flagged SKU needs to reach your target margin. It uses only the Python standard library, needs no account or API key, and never uploads your data.
 
-- Live docs page: https://benthepythondev00.github.io/oss-shopify-plus-margin-sku-audit-kit/
 - Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit
 - Paid kit ($79 one-time): https://benthepythondev.gumroad.com/l/rshzfi?utm_source=oss_starter&utm_medium=readme&utm_campaign=factory_bundles
 - License: MIT
