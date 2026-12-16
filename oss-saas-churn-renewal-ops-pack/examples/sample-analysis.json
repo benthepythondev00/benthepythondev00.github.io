@@ -1,0 +1,168 @@
+{
+  "as_of": "2026-12-15",
+  "metrics": {
+    "active_customers": 16,
+    "active_mrr": 16250.0,
+    "arr": 195000.0,
+    "churned_customers_30d": 3,
+    "churned_mrr_30d": 1900.0,
+    "gross_revenue_churn_rate_pct": 10.47,
+    "logo_churn_rate_pct": 15.79,
+    "nrr_pct": 90.43,
+    "grr_pct": 88.12,
+    "renewals_due_30d": {
+      "customers": 7,
+      "mrr": 6600.0
+    },
+    "renewals_due_60d": {
+      "customers": 10,
+      "mrr": 8550.0
+    },
+    "renewals_due_90d": {
+      "customers": 13,
+      "mrr": 12550.0
+    },
+    "high_risk_customers": 2,
+    "high_risk_mrr": 2400.0
+  },
+  "top_risk_accounts": [
+    {
+      "customer_id": "lumen-grid",
+      "customer_name": "Lumen Grid",
+      "plan": "Growth",
+      "mrr": 1500.0,
+      "renews_at": "2026-12-22",
+      "days_to_renewal": 7,
+      "risk_score": 100,
+      "risk_band": "high",
+      "next_step": "Payment recovery: confirm card and retry charge",
+      "signals": [
+        {
+          "reason": "2 failed payment(s) in 30d",
+          "points": 45
+        },
+        {
+          "reason": "usage score 35 below 50",
+          "points": 10
+        },
+        {
+          "reason": "no login for 70 days",
+          "points": 20
+        },
+        {
+          "reason": "6 support tickets in 30d",
+          "points": 15
+        },
+        {
+          "reason": "month-to-month contract",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "customer_id": "cobalt-health",
+      "customer_name": "Cobalt Health",
+      "plan": "Growth",
+      "mrr": 900.0,
+      "renews_at": "2026-12-20",
+      "days_to_renewal": 5,
+      "risk_score": 85,
+      "risk_band": "high",
+      "next_step": "Payment recovery: confirm card and retry charge",
+      "signals": [
+        {
+          "reason": "1 failed payment(s) in 30d",
+          "points": 35
+        },
+        {
+          "reason": "usage score 12 below 25",
+          "points": 20
+        },
+        {
+          "reason": "no login for 45 days",
+          "points": 10
+        },
+        {
+          "reason": "4 support tickets in 30d",
+          "points": 10
+        },
+        {
+          "reason": "month-to-month contract",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "customer_id": "granite-ai",
+      "customer_name": "Granite AI",
+      "plan": "Growth",
+      "mrr": 1800.0,
+      "renews_at": "2026-12-30",
+      "days_to_renewal": 15,
+      "risk_score": 30,
+      "risk_band": "medium",
+      "next_step": "Check in on usage and open tickets",
+      "signals": [
+        {
+          "reason": "usage score 20 below 25",
+          "points": 20
+        },
+        {
+          "reason": "no login for 40 days",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "customer_id": "fern-co",
+      "customer_name": "Fern Co",
+      "plan": "Starter",
+      "mrr": 450.0,
+      "renews_at": "2027-02-01",
+      "days_to_renewal": 48,
+      "risk_score": 30,
+      "risk_band": "medium",
+      "next_step": "Check in on usage and open tickets",
+      "signals": [
+        {
+          "reason": "usage score 40 below 50",
+          "points": 10
+        },
+        {
+          "reason": "no login for 35 days",
+          "points": 10
+        },
+        {
+          "reason": "3 support tickets in 30d",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "customer_id": "northstar-bi",
+      "customer_name": "Northstar BI",
+      "plan": "Growth",
+      "mrr": 800.0,
+      "renews_at": "2027-05-01",
+      "days_to_renewal": 137,
+      "risk_score": 30,
+      "risk_band": "medium",
+      "next_step": "Check in on usage and open tickets",
+      "signals": [
+        {
+          "reason": "usage score 48 below 50",
+          "points": 10
+        },
+        {
+          "reason": "no login for 32 days",
+          "points": 10
+        },
+        {
+          "reason": "3 support tickets in 30d",
+          "points": 10
+        }
+      ]
+    }
+  ],
+  "risk_rule_version": "weights-v1"
+}

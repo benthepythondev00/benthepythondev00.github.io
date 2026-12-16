@@ -1,0 +1,151 @@
+[
+  {
+    "customer_id": "oakline-crm",
+    "customer_name": "Oakline CRM",
+    "plan": "Growth",
+    "mrr": 950.0,
+    "renews_at": "2026-12-18",
+    "days_to_renewal": 3,
+    "risk_score": 0,
+    "risk_band": "low",
+    "next_step": "Standard renewal touch",
+    "signals": []
+  },
+  {
+    "customer_id": "cobalt-health",
+    "customer_name": "Cobalt Health",
+    "plan": "Growth",
+    "mrr": 900.0,
+    "renews_at": "2026-12-20",
+    "days_to_renewal": 5,
+    "risk_score": 85,
+    "risk_band": "high",
+    "next_step": "Payment recovery: confirm card and retry charge",
+    "signals": [
+      {
+        "reason": "1 failed payment(s) in 30d",
+        "points": 35
+      },
+      {
+        "reason": "usage score 12 below 25",
+        "points": 20
+      },
+      {
+        "reason": "no login for 45 days",
+        "points": 10
+      },
+      {
+        "reason": "4 support tickets in 30d",
+        "points": 10
+      },
+      {
+        "reason": "month-to-month contract",
+        "points": 10
+      }
+    ]
+  },
+  {
+    "customer_id": "lumen-grid",
+    "customer_name": "Lumen Grid",
+    "plan": "Growth",
+    "mrr": 1500.0,
+    "renews_at": "2026-12-22",
+    "days_to_renewal": 7,
+    "risk_score": 100,
+    "risk_band": "high",
+    "next_step": "Payment recovery: confirm card and retry charge",
+    "signals": [
+      {
+        "reason": "2 failed payment(s) in 30d",
+        "points": 45
+      },
+      {
+        "reason": "usage score 35 below 50",
+        "points": 10
+      },
+      {
+        "reason": "no login for 70 days",
+        "points": 20
+      },
+      {
+        "reason": "6 support tickets in 30d",
+        "points": 15
+      },
+      {
+        "reason": "month-to-month contract",
+        "points": 10
+      }
+    ]
+  },
+  {
+    "customer_id": "acme-analytics",
+    "customer_name": "Acme Analytics",
+    "plan": "Starter",
+    "mrr": 500.0,
+    "renews_at": "2026-12-28",
+    "days_to_renewal": 13,
+    "risk_score": 0,
+    "risk_band": "low",
+    "next_step": "Standard renewal touch",
+    "signals": []
+  },
+  {
+    "customer_id": "granite-ai",
+    "customer_name": "Granite AI",
+    "plan": "Growth",
+    "mrr": 1800.0,
+    "renews_at": "2026-12-30",
+    "days_to_renewal": 15,
+    "risk_score": 30,
+    "risk_band": "medium",
+    "next_step": "Check in on usage and open tickets",
+    "signals": [
+      {
+        "reason": "usage score 20 below 25",
+        "points": 20
+      },
+      {
+        "reason": "no login for 40 days",
+        "points": 10
+      }
+    ]
+  },
+  {
+    "customer_id": "keystone-qa",
+    "customer_name": "Keystone QA",
+    "plan": "Starter",
+    "mrr": 350.0,
+    "renews_at": "2027-01-01",
+    "days_to_renewal": 17,
+    "risk_score": 20,
+    "risk_band": "low",
+    "next_step": "Standard renewal touch",
+    "signals": [
+      {
+        "reason": "month-to-month contract",
+        "points": 10
+      },
+      {
+        "reason": "new account (14 days)",
+        "points": 10
+      }
+    ]
+  },
+  {
+    "customer_id": "juniper-data",
+    "customer_name": "Juniper Data",
+    "plan": "Growth",
+    "mrr": 600.0,
+    "renews_at": "2027-01-05",
+    "days_to_renewal": 21,
+    "risk_score": 20,
+    "risk_band": "low",
+    "next_step": "Standard renewal touch",
+    "signals": [
+      {
+        "reason": "usage score 15 below 25",
+        "points": 20
+      }
+    ]
+  }
+]

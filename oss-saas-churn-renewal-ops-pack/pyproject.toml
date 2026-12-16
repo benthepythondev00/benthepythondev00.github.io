@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "churnops"
+version = "1.0.0"
+description = "Local CLI for SaaS churn, retention and renewal risk from a subscription CSV."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "benthepythondev" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/"
+Repository = "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-saas-churn-renewal-ops-pack"
+
+[project.scripts]
+churnops = "churnops.cli:main"
+
+[tool.setuptools]
+packages = ["churnops"]

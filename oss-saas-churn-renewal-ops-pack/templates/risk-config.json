@@ -1,0 +1,27 @@
+{
+  "weights": {
+    "payment_failure": 35,
+    "payment_failure_extra": 10,
+    "usage_low": 20,
+    "usage_mid": 10,
+    "login_stale": 20,
+    "login_warm": 10,
+    "support_heavy": 15,
+    "support_mid": 10,
+    "month_to_month": 10,
+    "new_account": 10
+  },
+  "thresholds": {
+    "usage_low": 25,
+    "usage_mid": 50,
+    "login_stale_days": 60,
+    "login_warm_days": 30,
+    "support_heavy": 5,
+    "support_mid": 3,
+    "new_account_days": 90
+  },
+  "bands": {
+    "high": 60,
+    "medium": 30
+  }
+}
