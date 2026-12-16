@@ -1,0 +1,222 @@
+{
+  "info": {
+    "_postman_id": "6d0e1c9a-4a2d-4c8e-9c6f-snapchat-story-ops",
+    "name": "Snapchat Story Metric Change Review API",
+    "description": "Requests for the local read-only API served by story_ops.py serve. Run python3 story_ops.py serve examples/story_metrics.csv --port 8765 first, then send these requests or fork the collection. OpenAPI spec: https://github.com/benthepythondev00/snapchat-stories-ops-pack-starter/blob/main/openapi-3.1.json. Paid Snapchat Stories Ops Pack: https://benthepythondev.gumroad.com/l/plwkgl",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765",
+      "type": "string"
+    },
+    {
+      "key": "observationId",
+      "value": "story-001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Observations",
+      "item": [
+        {
+          "name": "List reviewed observations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns counted rows', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(body.observations.length); pm.expect(body.count).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/observations",
+              "host": ["{{baseUrl}}"],
+              "path": ["observations"]
+            },
+            "description": "Every reviewed row with previous_metric_value, change_percent, material_change and flags."
+          }
+        },
+        {
+          "name": "Get observations for one id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('matches requested id', function () { var body = pm.response.json(); pm.expect(body.id).to.eql(pm.collectionVariables.get('observationId')); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/observations/{{observationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["observations", "{{observationId}}"]
+            },
+            "description": "All reviewed rows for one id. Returns JSON 404 observation_not_found when the id is missing."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Changes",
+      "item": [
+        {
+          "name": "List material changes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('changes are marked material', function () { var body = pm.response.json(); body.changes.forEach(function (row) { pm.expect(row.material_change).to.eql('yes'); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/changes",
+              "host": ["{{baseUrl}}"],
+              "path": ["changes"]
+            },
+            "description": "Material changes only, sorted by absolute change_percent descending."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "item": [
+        {
+          "name": "Get review summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('has counts and threshold', function () { var body = pm.response.json(); pm.expect(body).to.have.property('material_changes'); pm.expect(body).to.have.property('min_percent'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary"]
+            },
+            "description": "Totals for the loaded CSV: observations, series, changes, material_changes, within_threshold, currencies, date range and extremes."
+          }
+        },
+        {
+          "name": "List series rollups",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns counted series', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(body.series.length); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/series",
+              "host": ["{{baseUrl}}"],
+              "path": ["series"]
+            },
+            "description": "One rollup per id and currency series."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "item": [
+        {
+          "name": "Get input schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('lists required columns', function () { var body = pm.response.json(); pm.expect(body.required).to.include('metric_value'); pm.expect(body.required).to.include('captured_at'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schema",
+              "host": ["{{baseUrl}}"],
+              "path": ["schema"]
+            },
+            "description": "JSON Schema for one input observation row."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Check health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('reports ok', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Server status, observation count, series count and active threshold."
+          }
+        }
+      ]
+    }
+  ]
+}

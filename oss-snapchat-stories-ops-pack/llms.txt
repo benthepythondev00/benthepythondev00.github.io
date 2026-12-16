@@ -1,0 +1,78 @@
+# Snapchat Story Metric Change Review CLI
+
+> Zero-dependency Python CLI and local JSON API that validates a story metrics CSV and flags material percent changes between consecutive observations per id and currency series, with an enriched CSV, Markdown summary and JSON.
+
+## Quick facts
+
+- Repository: https://github.com/benthepythondev00/snapchat-stories-ops-pack-starter
+- License: MIT
+- Runtime: Python 3.9+, standard library only
+- Public Postman workspace: https://www.postman.com/benthepythondev0/snapchat-stories-ops-pack-starter/overview
+- Paid pack: https://benthepythondev.gumroad.com/l/plwkgl ($59 one time)
+- Skill: https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/SKILL.md
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/postman_collection.json
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/apis.json
+
+## Files
+
+- story_ops.py: CLI, validation, change review engine and local HTTP API
+- examples/story_metrics.csv: 12 synthetic observations across 5 fictional series
+- tests/test_story_ops.py: unit, CLI, API and asset tests
+- openapi-3.1.json: OpenAPI 3.1 spec for the local API
+- postman_collection.json: Postman Collection v2.1 for the local API
+- .github/workflows/ci.yml: unit tests on Python 3.9 to 3.12
+- .github/workflows/story-review.yml: scheduled or manual review with artifact upload
+
+## Commands
+
+python3 story_ops.py review examples/story_metrics.csv --min-percent 10 --csv reports/review.csv --md reports/summary.md --json reports/review.json
+
+python3 story_ops.py validate examples/story_metrics.csv
+
+python3 story_ops.py serve examples/story_metrics.csv --port 8765
+
+python3 story_ops.py scaffold ./my-review
+
+## Input columns
+
+Required: id, entity_name, metric_value, currency, captured_at
+Optional: extra columns such as story_status or notes are preserved
+
+## Output columns
+
+previous_metric_value, change_percent, material_change, flags
+
+## Flags
+
+baseline, material_change, within_threshold, duplicate_observation
+
+## Rules
+
+- Series are grouped by id and currency and sorted by captured_at.
+- change_percent = (metric_value - previous_metric_value) / previous_metric_value * 100, rounded half-up to 2 decimals.
+- material_change is yes when the absolute raw percent change is at or above --min-percent, default 10.
+- metric_value must be greater than 0. captured_at must be ISO 8601 with a timezone.
+- Conflicting values at one timestamp stop the run with the CSV line number and exit code 2 before writing files.
+- Exact duplicate observations at one timestamp are collapsed, flagged duplicate_observation and counted in duplicate_observations.
+- Example summary: 12 observations, 5 series, 7 changes, 5 material changes, largest increase +10.00%, largest decrease -25.45%.
+
+## Local API routes
+
+GET /observations, GET /observations/{id}, GET /changes, GET /series, GET /summary, GET /schema, GET /health
+
+## Paid pack files
+
+- snapchat-stories-ops-pack_workflow.json: importable 3-node n8n workflow (manual trigger, sample observations, material change flags)
+- snapchat-stories-ops-pack_sample_400.csv: 400 synthetic observations across id, entity_name, metric_value, currency, captured_at
+- NOTION_TEMPLATE.md: Notion workspace blueprint with master dashboard, table, pipeline and alerts views
+- snapchat-stories-ops-pack_calculator.csv: ROI spreadsheet calculator with hours saved and net monthly savings formulas
+- PLAYBOOK.md: quickstart setup playbook with manual test and expected output
+
+## Limits
+
+- Reviews only the CSV supplied. Does not connect to Snapchat, scrape profiles, call external services or verify platform numbers.
+- Sample rows are synthetic and fictional.
+- Percent change is a two-point operational heuristic, not a statistical anomaly detector.
+- Not affiliated with Snap Inc. Snapchat is a trademark of Snap Inc.

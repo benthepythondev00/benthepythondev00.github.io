@@ -1,0 +1,361 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Snapchat Story Metric Change Review API",
+    "version": "1.0.0",
+    "description": "Local read-only HTTP API served by story_ops.py serve. Returns reviewed story metric observations with previous value, percent change, material_change and flags, plus per-series and summary counts. Zero dependencies. Start it with: python3 story_ops.py serve examples/story_metrics.csv --port 8765",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/plwkgl"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local server started by story_ops.py serve"
+    }
+  ],
+  "tags": [
+    {"name": "Observations", "description": "Reviewed story metric observations"},
+    {"name": "Changes", "description": "Material changes only"},
+    {"name": "Series", "description": "Per-series rollups"},
+    {"name": "Summary", "description": "Aggregate review counts"},
+    {"name": "Schema", "description": "Input CSV schema"},
+    {"name": "Health", "description": "Server status"}
+  ],
+  "paths": {
+    "/observations": {
+      "get": {
+        "operationId": "listObservations",
+        "tags": ["Observations"],
+        "summary": "List every reviewed observation",
+        "description": "Returns all rows from the CSV in input order with previous_metric_value, change_percent, material_change and flags.",
+        "responses": {
+          "200": {
+            "description": "Reviewed observations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "observations"],
+                  "properties": {
+                    "count": {"type": "integer"},
+                    "observations": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Observation"}
+                    }
+                  }
+                },
+                "example": {
+                  "count": 12,
+                  "observations": [
+                    {
+                      "id": "story-001",
+                      "entity_name": "Example Creator A",
+                      "metric_value": 110.0,
+                      "currency": "USD",
+                      "captured_at": "2026-12-01T11:00:00Z",
+                      "previous_metric_value": 100.0,
+                      "change_percent": 10.0,
+                      "material_change": "yes",
+                      "flags": ["material_change"],
+                      "story_status": "active"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations/{id}": {
+      "get": {
+        "operationId": "getObservationsById",
+        "tags": ["Observations"],
+        "summary": "Get every reviewed observation for one id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "The id value from the CSV.",
+            "example": "story-001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reviewed observations for the requested id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "count", "observations"],
+                  "properties": {
+                    "id": {"type": "string"},
+                    "count": {"type": "integer"},
+                    "observations": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Observation"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Observation id not found",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "example": {"error": "observation_not_found", "id": "NO-SUCH"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes": {
+      "get": {
+        "operationId": "listMaterialChanges",
+        "tags": ["Changes"],
+        "summary": "List material changes only",
+        "description": "Returns rows where material_change is yes, sorted by absolute change_percent descending.",
+        "responses": {
+          "200": {
+            "description": "Material changes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "min_percent", "changes"],
+                  "properties": {
+                    "count": {"type": "integer"},
+                    "min_percent": {"type": "number"},
+                    "changes": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Observation"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/series": {
+      "get": {
+        "operationId": "listSeries",
+        "tags": ["Series"],
+        "summary": "List per-series rollups",
+        "responses": {
+          "200": {
+            "description": "One row per id and currency series",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "series"],
+                  "properties": {
+                    "count": {"type": "integer"},
+                    "series": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Series"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "tags": ["Summary"],
+        "summary": "Get the review summary",
+        "description": "Observation and series counts, material and within-threshold counts, currencies, date range, largest increase and largest decrease.",
+        "responses": {
+          "200": {
+            "description": "Review summary",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Summary"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getInputSchema",
+        "tags": ["Schema"],
+        "summary": "Get the input CSV column schema",
+        "responses": {
+          "200": {
+            "description": "JSON Schema for one input observation row",
+            "content": {
+              "application/json": {
+                "schema": {"type": "object"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": ["Health"],
+        "summary": "Check whether the local API is running",
+        "responses": {
+          "200": {
+            "description": "Server is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status"],
+                  "properties": {
+                    "status": {"type": "string", "const": "ok"},
+                    "observations": {"type": "integer"},
+                    "series": {"type": "integer"},
+                    "min_percent": {"type": "number"}
+                  }
+                },
+                "example": {"status": "ok", "observations": 12, "series": 5, "min_percent": 10.0}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ObservationInput": {
+        "type": "object",
+        "required": ["id", "entity_name", "metric_value", "currency", "captured_at"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "metric_value": {"type": "number", "exclusiveMinimum": 0},
+          "currency": {"type": "string"},
+          "captured_at": {"type": "string", "format": "date-time"}
+        },
+        "additionalProperties": true
+      },
+      "Observation": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_name",
+          "metric_value",
+          "currency",
+          "captured_at",
+          "previous_metric_value",
+          "change_percent",
+          "material_change",
+          "flags"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "metric_value": {"type": "number"},
+          "currency": {"type": "string"},
+          "captured_at": {"type": "string"},
+          "previous_metric_value": {"type": ["number", "null"]},
+          "change_percent": {"type": ["number", "null"]},
+          "material_change": {"type": "string", "enum": ["yes", "no"]},
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["baseline", "material_change", "within_threshold", "duplicate_observation"]
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "Series": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_name",
+          "currency",
+          "observations",
+          "changes",
+          "material_changes",
+          "first_captured_at",
+          "last_captured_at",
+          "latest_metric_value"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "currency": {"type": "string"},
+          "observations": {"type": "integer"},
+          "changes": {"type": "integer"},
+          "material_changes": {"type": "integer"},
+          "first_captured_at": {"type": "string"},
+          "last_captured_at": {"type": "string"},
+          "latest_metric_value": {"type": "number"}
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "required": [
+          "observations",
+          "series",
+          "changes",
+          "material_changes",
+          "within_threshold",
+          "baselines",
+          "duplicate_observations",
+          "min_percent",
+          "currencies",
+          "date_range"
+        ],
+        "properties": {
+          "observations": {"type": "integer"},
+          "series": {"type": "integer"},
+          "changes": {"type": "integer"},
+          "material_changes": {"type": "integer"},
+          "within_threshold": {"type": "integer"},
+          "baselines": {"type": "integer"},
+          "duplicate_observations": {"type": "integer"},
+          "min_percent": {"type": "number"},
+          "currencies": {"type": "array", "items": {"type": "string"}},
+          "date_range": {
+            "type": "object",
+            "required": ["start", "end"],
+            "properties": {
+              "start": {"type": "string"},
+              "end": {"type": "string"}
+            }
+          },
+          "largest_increase": {"type": ["object", "null"]},
+          "largest_decrease": {"type": ["object", "null"]},
+          "flag_counts": {"type": "object"}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"},
+          "id": {"type": "string"},
+          "path": {"type": "string"}
+        }
+      }
+    }
+  }
+}

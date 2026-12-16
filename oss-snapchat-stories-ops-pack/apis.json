@@ -1,0 +1,59 @@
+{
+  "aid": "benthepythondev:snapchat-stories-ops-pack",
+  "name": "Snapchat Story Metric Change Review API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that validates a story metrics CSV and flags material percent changes between consecutive observations per id and currency series. The open-source starter for the Snapchat Stories Ops Pack.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/apis.json",
+  "created": "2026-12-16",
+  "modified": "2026-12-16",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Snapchat",
+    "Social Media",
+    "Story Metrics",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:snapchat-stories-ops-pack",
+      "name": "Snapchat Story Metric Change Review API",
+      "description": "Serves reviewed story metric observations from a local CSV: previous_metric_value, change_percent, material_change and flags, plus per-series rollups and summary counts. Routes: /observations, /observations/{id}, /changes, /series, /summary, /schema, /health.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/plwkgl",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Snapchat",
+        "Social Media",
+        "Story Metrics",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/snapchat-stories-ops-pack-starter"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/snapchat-stories-ops-pack-starter"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/snapchat-stories-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/snapchat-stories-ops-pack-starter/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

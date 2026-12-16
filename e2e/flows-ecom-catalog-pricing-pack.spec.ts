@@ -20,9 +20,23 @@ const rows = PREVIEW.trim().split('\n').slice(1).map((line) => {
   return cells
 })
 
+const frame = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))))
+
 async function shot(page: Page, name: string) {
   fs.mkdirSync(SHOTS, { recursive: true })
-  await page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: true })
+  await frame(page)
+  const file = path.join(SHOTS, `${name}.png`)
+  for (let attempt = 1; ; attempt++) {
+    // Headless Chromium can refuse a full-page capture before a resized viewport is composited; retry briefly.
+    try {
+      await page.screenshot({ path: file, fullPage: true })
+      break
+    } catch (e) {
+      if (attempt === 4) throw e
+      await page.waitForTimeout(400 * attempt)
+      await frame(page)
+    }
+  }
 }
 
 test.describe('E-Commerce Competitor Pricing & SKU Audit Pack page', () => {
@@ -32,7 +46,7 @@ test.describe('E-Commerce Competitor Pricing & SKU Audit Pack page', () => {
     await expect(page).toHaveTitle(new RegExp(`SKU Audit Pack, \\$${CONFIG.priceUsd}`))
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.locator('h1')).toHaveText('Every SKU, one price gap.')
-    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://benthepythondev00.github.io/ecom-catalog-pricing-pack/')
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://listingrail.com/packs/ecommerce-competitor-pricing-sku-audit/')
     await expect(page.locator('.priceline b')).toHaveText(`$${CONFIG.priceUsd}`)
     await expect(page.locator('a[data-cta="buy-top"]')).toHaveAttribute('href', new RegExp(`^${CONFIG.checkoutUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://benthepythondev00.github.io/ecom-catalog-pricing-pack/og.png')
