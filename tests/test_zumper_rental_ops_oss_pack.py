@@ -192,6 +192,12 @@ class ZumperRentalOpsOssPageTest(unittest.TestCase):
         self.assertIn('var FLAG_LABELS = {', self.html)
         self.assertIn('FLAG_LABELS[k] + " (" + k + ")"', self.html)
 
+    def test_no_unfilled_placeholders_or_offscreen_skip_control(self):
+        body = self.html.split("<body>", 1)[1].split("<script>", 1)[0]
+        visible = re.sub(r"<[^>]+>", " ", body)
+        self.assertEqual(re.findall(r"\{\w+\}|\bundefined\b|\bNaN\b", visible), [])
+        self.assertIn('<a class="skip-link" href="#main" data-qa-skip>Skip to content</a>', self.html)
+
     def test_mobile_table_and_nav_accessibility_rules(self):
         self.assertEqual(self.html.count('class="col-name"'), 6)
         self.assertIn('.col-name,.col-name code{white-space:nowrap;overflow-wrap:normal}', self.html)
