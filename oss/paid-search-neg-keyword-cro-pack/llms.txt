@@ -1,0 +1,57 @@
+# Paid Search Negative-Keyword & CRO Pack: free starter CLI (negkw-ops)
+
+> negkw-ops is a free MIT-licensed Python CLI that reads a Google Ads search term CSV or JSON export, flags wasteful terms, recommends exact and phrase negative keywords with cost evidence, skips terms already covered by an existing negative list, audits a local landing page HTML file on ten CRO checks, and models payback for the paid pack. It keeps no data and makes no network call.
+
+- Tool page: https://benthepythondev00.github.io/oss/paid-search-neg-keyword-cro-pack/
+- Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/paid-search-neg-keyword-cro-pack
+- Paid pack ($69 one-time): https://benthepythondev.gumroad.com/l/bdogoth?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- Buyer guide: https://listingrail.com/packs/paid-search-negative-keyword-cro-pack/
+- License: MIT
+- Requirements: Python 3.11+, standard library only
+
+## Quickstart
+
+```bash
+python3 negkw_ops.py negatives examples/sample_search_terms.csv --existing examples/existing_negatives.txt --out out
+python3 negkw_ops.py audit examples/sample_search_terms.csv
+python3 negkw_ops.py cro examples/sample_landing.html
+python3 negkw_ops.py payback
+```
+
+## Commands
+
+- `negatives INPUT --out DIR [--existing FILE] [--min-cost N] [--max-cpa N] [--min-impressions N] [--strict]`: writes flagged_terms.csv, clean_terms.csv, recommended_negatives.csv, report.json.
+- `audit INPUT [options]`: prints the JSON report, writes nothing.
+- `cro PAGE [--out FILE] [--strict]`: parses a local HTML file and scores ten CRO checks.
+- `payback [--hours-saved-monthly N] [--hourly-rate N] [--saas-monthly N] [--pack-price N]`: returns monthly time value, payback days and first-year net.
+
+## Input schema
+
+Canonical fields and accepted aliases: search_term (search term, query, term, keyword, entity_name), campaign, ad_group, match_type, impressions (impr), clicks, cost (spend, cost_usd, amount spent, metric_value), conversions (conv), currency (currency code, curr).
+
+Input can be CSV, JSON array, JSON object with a rows/search_terms/terms/items/data array, or `-` for stdin.
+
+## Rules
+
+Flagged rows use three conditions: cost_no_conversions (cost >= 25 and conversions = 0), cpa_above_target (cost >= 25 and cost / conversions > 100), no_clicks (impressions >= 1000 and clicks = 0). Each flagged search term becomes an Exact candidate. Two or three word phrases shared by two or more flagged terms become Phrase candidates. A three word phrase is dropped when a two word sub-phrase covers the same terms.
+
+## Sample run
+
+The committed sample has 22 rows: 21 accepted, 1 skipped, 2 warnings, 13 flagged, 8 clean, $1,494.00 wasted cost, 11 exact candidates, 3 phrase candidates (drain cleaning, emergency plumber, plumber austin), and 2 exact candidates skipped as already covered.
+
+## Output schema
+
+recommended_negatives.csv: negative, match_type, reason, wasted_cost, terms_count, evidence_terms
+
+report.json includes generated_by, rows_read, rows_accepted, rows_skipped, flagged_rows, clean_rows, warnings_count, warning_counts, warnings, totals, wasted_cost, thresholds, exact_recommendations, phrase_recommendations, already_covered, recommended_negatives, attribution.
+
+## Limits
+
+No scraping, no Google Ads API calls, no automatic campaign changes, no hosted storage. Numeric errors are flagged, not fatal. Recommendations are for human review. Output is deterministic for the same input.
+
+## Paid pack
+
+The $69 one-time Paid Search Negative-Keyword & CRO Pack adds a 3-node n8n workflow, a 700-row sample CSV, a Notion dashboard blueprint, an ROI calculator CSV and a setup playbook:
+https://benthepythondev.gumroad.com/l/bdogoth?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+
+Not affiliated with or endorsed by Google.
