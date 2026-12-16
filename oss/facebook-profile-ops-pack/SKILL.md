@@ -7,7 +7,7 @@ description: Audit a Facebook Page or profile export (CSV or JSON) with a free P
 
 `facebook_profile_ops.py` is a Python 3.9+ standard-library CLI and local read-only HTTP API that turns raw Facebook Page or profile exports into a scored operations worklist. No account, API key, Facebook login or network call.
 
-- Free CLI and docs: https://benthepythondev00.github.io/facebook-profile-ops-pack/
+- Free CLI docs: https://github.com/benthepythondev00/oss-facebook-profile-ops-pack/blob/main/README.md
 - Source: https://github.com/benthepythondev00/oss-facebook-profile-ops-pack
 - Paid sibling pack ($59 one-time: 3-node n8n workflow, 400-row sample dataset, Notion blueprint, ROI calculator, setup playbook): https://benthepythondev.gumroad.com/l/kltowm?utm_source=agent-skill&utm_medium=skill-md&utm_campaign=factory_bundles
 

@@ -4,8 +4,6 @@
 
 It is the free open-source starter for the [Facebook Profile Ops Pack](https://benthepythondev.gumroad.com/l/kltowm?utm_source=github_oss&utm_medium=readme&utm_campaign=factory_bundles) ($59 one-time). The paid pack adds the importable 3-node n8n workflow, a 400-row structured sample dataset, the Notion workspace blueprint, the ROI spreadsheet calculator and the quickstart setup playbook. This CLI works on its own with no account, no API key, no Facebook login and no network call.
 
-Landing page and docs: https://benthepythondev00.github.io/facebook-profile-ops-pack/
-
 ## Quickstart
 
 Requires Python 3.9 or newer. There are no third-party dependencies.

@@ -21,7 +21,6 @@ SAMPLE = ROOT / "examples" / "sample_profiles.csv"
 PACK_SAMPLE = ROOT / "examples" / "pack_schema_sample.csv"
 PRODUCT_URL = "https://benthepythondev.gumroad.com/l/kltowm"
 STARTER = "https://github.com/benthepythondev00/oss-facebook-profile-ops-pack"
-LANDING = "https://benthepythondev00.github.io/facebook-profile-ops-pack/"
 
 
 def load_module():
@@ -416,8 +415,6 @@ class FacebookProfileOpsAssetTest(unittest.TestCase):
         self.assertIn("$59", readme)
         self.assertIn("$59", skill)
         self.assertIn("$59", llms)
-        self.assertIn(LANDING, readme)
-        self.assertIn(LANDING, llms)
         self.assertIn(STARTER, readme)
         self.assertIn(STARTER, skill)
         self.assertIn(STARTER, llms)
