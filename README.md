@@ -38,6 +38,7 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - RailWatch HTTP API reference: `railwatch/` (HTML, `api.md`, `llms.txt`, `openapi-3.1.json`; root `context7.json` scopes the Context7 docs index to this folder)
 - Local SEO & AEO Agency Audit Pack free starter: https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/ (landing page and `llms.txt` for the MIT `local_audit.py` CLI and local JSON API; source https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack)
 - Free OSS starter CLI for the B2B Recruiting Sourcing & ATS Ops Pack: `oss/b2b-recruiting-sourcing-ops-pack/` (`ats_ops.py`, README, SKILL.md, llms.txt, docs page; MIT)
+- Free OSS starter CLI for the Relocate.me Jobs Ops Pack: `oss/relocate-me-jobs-ops-pack/` (`relocate_ops.py`, README, SKILL.md, llms.txt, docs page; MIT)
 - `sitemap.xml` + `robots.txt`
 - CI: hourly GitHub Action + manual dispatch
 
