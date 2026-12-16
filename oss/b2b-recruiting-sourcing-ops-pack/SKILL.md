@@ -54,7 +54,7 @@ Stages map to: `sourced`, `screened`, `submitted`, `interview`, `offer`, `hired`
 ## Limits
 
 - No scraping, no ATS API calls, no email sending, no persistent storage.
-- Invalid emails are dropped from the handoff and flagged in `report.json`; non-numeric or negative comp values are flagged and written as empty.
+- Invalid emails are dropped from the handoff and flagged in `report.json`; non-numeric comp values are written as empty while negative values are kept and flagged.
 - The output is deterministic for the same input. Unknown stage names are never guessed.
 
 ## Attribution

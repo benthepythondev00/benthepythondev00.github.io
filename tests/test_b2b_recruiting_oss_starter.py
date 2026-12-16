@@ -6,6 +6,7 @@ warnings, files, arithmetic and documentation that a reader is told to expect.
 from __future__ import annotations
 
 import csv
+import html as html_lib
 import importlib.util
 import io
 import json
@@ -313,7 +314,8 @@ class DocsAndSeoTest(unittest.TestCase):
         self.assertRegex(html, r'<meta name="description" content="[^"]{80,200}"')
         self.assertIn('<link rel="canonical" href="https://benthepythondev00.github.io/oss/b2b-recruiting-sourcing-ops-pack/">', html)
         self.assertIn('<meta name="robots" content="noindex,follow">', html)
-        self.assertNotRegex(html, r"fonts\.googleapis|fonts\.gstatic|<script src=")
+        self.assertNotRegex(html, r"fonts\.googleapis|fonts\.gstatic|<script src=\"https?://")
+        self.assertIn('<script src="../attrib.js" defer></script>', html)
 
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         self.assertEqual(len(blocks), 1)
@@ -327,9 +329,10 @@ class DocsAndSeoTest(unittest.TestCase):
         self.assertEqual(len(types["HowTo"]["step"]), 3)
         faqs = types["FAQPage"]["mainEntity"]
         self.assertEqual(len(faqs), 5)
+        plain = html_lib.unescape(re.sub(r"<[^>]+>", " ", html))
         for faq in faqs:
             self.assertIn(faq["name"], html)
-            self.assertIn(faq["acceptedAnswer"]["text"].replace("&", "&amp;") if "&" not in html else faq["acceptedAnswer"]["text"], html)
+            self.assertIn(faq["acceptedAnswer"]["text"], plain)
 
     def test_every_relative_link_on_the_pages_resolves_to_a_committed_file(self):
         for page in (PAGE, HUB):
@@ -353,6 +356,46 @@ class DocsAndSeoTest(unittest.TestCase):
         data = json.loads(block.group(1))
         self.assertEqual(data["@type"], "CollectionPage")
         self.assertEqual(data["hasPart"][0]["name"], "ats-ops")
+
+    def test_pages_avoid_ai_slop_tells_and_support_dark_mode(self):
+        css = (ROOT / "oss" / "oss.css").read_text(encoding="utf-8")
+        self.assertIn("@media (prefers-color-scheme: dark)", css)
+        self.assertIn("@font-face", css)
+        self.assertIn('font-family: "Newsreader"', css)
+        self.assertIn('font-family: "IBM Plex Sans"', css)
+        self.assertNotIn("linear-gradient", css)
+        self.assertNotIn("text-transform: uppercase", css)
+        self.assertRegex(css, r"\.nav a[^{]*\{[^}]*min-height:\s*44px")
+        self.assertRegex(css, r"\.foot-links a[^{]*\{[^}]*min-height:\s*44px")
+        for page in (PAGE, HUB):
+            html = page.read_text(encoding="utf-8")
+            self.assertNotIn("<details", html, page.name)
+            self.assertNotIn("&middot;", html, page.name)
+            self.assertNotIn("fonts.googleapis.com", html, page.name)
+            self.assertIn("GTM-PQG7BMFT", html, page.name)
+            self.assertIn("attrib.js", html, page.name)
+            self.assertIn('data-cta=', html, page.name)
+
+    def test_first_party_attribution_script_captures_and_propagates(self):
+        js = (ROOT / "oss" / "attrib.js").read_text(encoding="utf-8")
+        for key in ("gclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"):
+            self.assertIn(f'"{key}"', js)
+        self.assertIn("sessionStorage", js)
+        self.assertIn("document.cookie", js)
+        self.assertIn("searchParams.set", js)
+        self.assertIn('event: "pricing_view"', js)
+        self.assertIn('event: "checkout_start"', js)
+        self.assertIn("benthepythondev.gumroad.com", js)
+
+    def test_both_new_routes_are_in_the_committed_crawler_list(self):
+        routes = json.loads((ROOT / "e2e" / "routes.json").read_text(encoding="utf-8"))
+        self.assertIn("/oss/", routes)
+        self.assertIn("/oss/b2b-recruiting-sourcing-ops-pack/", routes)
+
+    def test_skill_md_matches_cli_negative_comp_behavior(self):
+        skill = (STARTER / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("non-numeric comp values are written as empty while negative values are kept and flagged", skill)
+        self.assertNotIn("non-numeric or negative comp values are flagged and written as empty", skill)
 
     def test_llms_txt_and_page_facts_agree(self):
         llms = (STARTER / "llms.txt").read_text(encoding="utf-8")
