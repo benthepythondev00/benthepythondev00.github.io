@@ -1,0 +1,37 @@
+# Free E-Commerce SKU Competitor Price Gap, Margin & MAP Audit Calculator
+
+> Client-side browser workbench for Shopify and DTC catalog teams to audit SKU gross margins, competitor price gaps, and MAP floor compliance from any CSV or spreadsheet paste, with zero signup and zero server uploads.
+
+## URLs
+
+- Interactive free micro-tool: https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/
+- Downloadable 24-row sample CSV: https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/sample-24-skus.csv
+- Companion paid pack ($59 one-time on Gumroad): https://benthepythondev.gumroad.com/l/oncwp
+- Companion pack overview page: https://benthepythondev00.github.io/ecom-catalog-pricing-pack/
+- Companion buyer guide (Listingrail): https://listingrail.com/packs/ecommerce-competitor-pricing-sku-audit/
+- Companion free MIT CLI on GitHub: https://github.com/benthepythondev00/ecom-catalog-pricing-pack-starter
+
+## Capabilities
+
+- Accepts uploaded CSV/TSV files or pasted rows from Shopify, Excel, or Google Sheets.
+- Auto-maps common pricing columns (`sku`, `product_name`, `our_price_usd`, `unit_cost_usd`, `competitor_price_usd`, `map_price_usd`, `stock_status`).
+- Runs 100% locally in the browser; pricing and cost data never leaves the user's device.
+- Triage views: All SKUs, Below MAP, Margin squeeze (configurable floor, default 30%), Above rival (5%+), and Low / Out of stock.
+- Interactive simulations: inline price edits, one-click snap below-MAP SKUs to their MAP floor, one-click lift margin-squeeze SKUs to target margin floor, and instant reset.
+- Exports: enriched 16-column CSV download, Markdown audit brief copy, and clean 1-page printable report.
+- Includes a manual SKU audit ROI and payback calculator comparing manual labor and monthly SaaS monitors ($99 to $499/mo) against the $59 one-time pack.
+
+## Exact Formulas
+
+- `gross_margin_usd = round(our_price_usd - unit_cost_usd, 2)`
+- `margin_pct = round((gross_margin_usd / our_price_usd) * 100, 1)`
+- `price_gap_usd = round(our_price_usd - competitor_price_usd, 2)`
+- `gap_pct = round((price_gap_usd / competitor_price_usd) * 100, 1)`
+- `below_map = "yes" if our_price_usd < map_price_usd - 0.005 else "no"`
+
+## Limits and Truth Notes
+
+- The 24 preloaded sample rows are generated sample data for schema testing; every product, brand, and rival store in the sample is fictional.
+- Neither the free browser tool nor the $59 Gumroad pack scrapes third-party competitor websites.
+- Competitor subscription pricing cited (Prisync $99 to $399/mo, Priceva free tier or $99 to $199/mo, Repricer.com $99 to $499/mo) was read on 9 December 2026.
+- Paid pack refund policy: 60-day money-back guarantee via benthepythondev0@gmail.com.

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free E-Commerce SKU Competitor Price Gap, Margin &amp; MAP Audit Calculator</title>
+  <meta name="description" content="Audit Shopify and DTC product catalogs in your browser for free. Paste or upload a CSV to flag MAP violations, gross margin squeeze under 30%, and competitor price gaps, then export an enriched CSV or 1-page report.">
+  <link rel="canonical" href="https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/">
+  <link rel="alternate" type="text/plain" href="https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/llms.txt" title="LLM tool summary">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free E-Commerce SKU Price Gap, Margin &amp; MAP Audit Tool">
+  <meta property="og:description" content="Client-side SKU pricing workbench: upload or paste any catalog CSV, detect MAP violations and margin squeeze, simulate repricing, and export an enriched CSV free.">
+  <meta property="og:url" content="https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/">
+  <meta property="og:image" content="https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free E-Commerce SKU Price Gap, Margin &amp; MAP Audit Tool">
+  <meta name="twitter:description" content="Flag MAP violations, margin squeeze, and competitor price gaps across your catalog CSV in the browser. Zero signup, instant CSV export.">
+  <meta name="twitter:image" content="https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/og.png">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Catalog",
+            "item": "https://benthepythondev00.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "E-Commerce Pricing & SKU Audit Pack",
+            "item": "https://benthepythondev00.github.io/ecom-catalog-pricing-pack/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Free SKU Pricing & MAP Audit Calculator",
+            "item": "https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "E-Commerce SKU Competitor Price Gap, Margin & MAP Audit Calculator",
+        "url": "https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires JavaScript enabled. Runs locally in browser with no file upload to external servers.",
+        "description": "Free interactive browser tool for e-commerce and Shopify catalog teams to audit SKU gross margin, competitor price gap percentage, and MAP floor compliance from any CSV or spreadsheet paste.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Client-side CSV upload and spreadsheet paste with automatic column mapping",
+          "Exact gross margin ($ and %), competitor price gap ($ and %), and MAP violation detection",
+          "Interactive what-if repricing simulator with one-click snap to MAP floor and margin floor lift",
+          "Instant enriched 16-column CSV download, Markdown audit brief copy, and 1-page print report",
+          "Manual SKU audit ROI and payback calculator comparing one-time workflows to monthly monitoring SaaS"
+        ],
+        "isPartOf": {
+          "@type": "SoftwareApplication",
+          "name": "E-Commerce Competitor Pricing & SKU Audit Pack",
+          "url": "https://benthepythondev.gumroad.com/l/oncwp",
+          "offers": {
+            "@type": "Offer",
+            "price": "59.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://benthepythondev.gumroad.com/l/oncwp"
+          }
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to audit an e-commerce SKU catalog for MAP violations and margin squeeze",
+        "description": "Run a full competitor price gap, gross margin, and Minimum Advertised Price (MAP) audit in four steps using a CSV export.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Load your catalog CSV",
+            "text": "Upload a CSV or paste tab-separated rows from Shopify, Excel, or Google Sheets containing SKU, selling price, unit cost, competitor price, and MAP floor."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Triage MAP breaches and low-margin SKUs",
+            "text": "Filter the audit ledger by Below MAP or Margin Squeeze to isolate SKUs priced under your supplier floor or below your target gross margin percentage."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Simulate price corrections before publishing",
+            "text": "Edit individual prices inline or run the one-click Snap to MAP Floor simulator to preview exact unit-margin gains and competitive price gap impact."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Export the enriched audit sheet",
+            "text": "Download the 16-column enriched CSV for bulk store import, copy the Markdown summary for Slack or Notion, or print a 1-page review sheet."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this free SKU audit tool send my catalog CSV to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All CSV parsing, margin formulas, MAP violation checks, and exports execute locally in your browser using JavaScript. Your pricing and unit cost data never leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are gross margin percentage and competitor price gap calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gross margin percent equals (our_price - unit_cost) / our_price * 100. Competitor price gap percent uses the competitor price as the denominator: (our_price - competitor_price) / competitor_price * 100, so negative values mean you are cheaper than the rival."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the MAP violation check handle rounding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A SKU is flagged below_map = yes whenever our_price_usd is strictly below map_price_usd minus $0.005, preventing false flags from floating-point cent rounding while catching every genuine MAP breach."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the 24 preloaded sample rows live retail prices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The 24 preloaded rows are generated sample data matching the 16-column schema of the E-Commerce Competitor Pricing & SKU Audit Pack. Every product, brand, and rival store in the sample is fictional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What columns do I need in my own CSV upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only a selling price column (our_price_usd or price) is strictly required. Including sku, product_name, unit_cost_usd (or cost), competitor_price_usd (or rival_price), map_price_usd (or map), and stock_status unlocks all margin, gap, MAP, and inventory triage views."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I upgrade from this free browser tool to the $59 pack or a monthly monitor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use this free tool for ad-hoc CSV audits. Get the $59 one-time pack if you want the 750-row test dataset, an importable 5-node n8n workflow that fetches your Shopify catalog into Google Sheets daily, a 2-database Notion tracker blueprint, and an ROI workbook. Subscribe to Prisync, Priceva, or Repricer.com ($99 to $499/mo) if you need automated third-party competitor scraping."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#workbench">Skip to SKU audit workbench</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/tools/ecom-catalog-pricing-pack/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <rect x="1" y="2" width="12" height="2" fill="currentColor"/>
+            <rect x="1" y="6" width="8" height="2" fill="currentColor"/>
+            <rect x="1" y="10" width="10" height="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>SKU Audit Workbench</span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#workbench">Workbench</a>
+        <a href="#roi">ROI calculator</a>
+        <a href="#formulas">Formulas</a>
+        <a href="#pack">Full $59 pack</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-nav" href="https://benthepythondev.gumroad.com/l/oncwp" data-cta="buy-nav" target="_blank" rel="noopener">Get full pack ($59)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Audit SKU margins, gaps, and MAP.</h1>
+          <p class="hero-sub">Paste or upload a store catalog CSV to flag MAP violations, low-margin SKUs, and competitor price gaps locally in your browser. Preloaded with 24 generated sample rows so you can test formulas and repricing immediately.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="btn-upload-trigger">Upload CSV file</button>
+            <button type="button" class="btn btn-secondary" id="btn-toggle-import" aria-expanded="false" aria-controls="import-drawer">Paste CSV / TSV</button>
+            <a class="btn btn-ghost" href="sample-24-skus.csv" download="sample-24-skus.csv">Download 24-row sample CSV</a>
+          </div>
+        </div>
+
+        <div class="kpi-strip" aria-label="Live catalog audit summary">
+          <div class="kpi-cell kpi-danger">
+            <span class="kpi-label">Below MAP floor</span>
+            <strong class="kpi-value" id="kpi-map">6</strong>
+            <span class="kpi-note" id="kpi-map-note">6 of 24 below floor</span>
+          </div>
+          <div class="kpi-cell kpi-warn">
+            <span class="kpi-label">Margin squeeze</span>
+            <strong class="kpi-value" id="kpi-squeeze">1</strong>
+            <span class="kpi-note" id="kpi-squeeze-note">Below 30% margin floor</span>
+          </div>
+          <div class="kpi-cell kpi-ok">
+            <span class="kpi-label">Avg gross margin</span>
+            <strong class="kpi-value" id="kpi-avg-margin">43.7%</strong>
+            <span class="kpi-note" id="kpi-avg-gap">-1.5% avg gap vs rival</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Loaded catalog</span>
+            <strong class="kpi-value" id="kpi-total">24 SKUs</strong>
+            <span class="kpi-note" id="source-label">24-SKU generated sample</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench-section" id="workbench" aria-label="Interactive SKU pricing audit workbench">
+      <div class="wrap">
+        <div class="workbench" data-ui>
+          <div class="wb-controls">
+            <div class="filter-tabs" role="group" aria-label="Audit triage views">
+              <button type="button" class="tab-btn" data-filter-view="all" aria-pressed="true">All SKUs <span class="tab-count" id="count-all">24</span></button>
+              <button type="button" class="tab-btn tab-danger" data-filter-view="below_map" aria-pressed="false">Below MAP <span class="tab-count" id="count-map">6</span></button>
+              <button type="button" class="tab-btn" data-filter-view="margin_squeeze" aria-pressed="false">Margin squeeze <span class="tab-count" id="count-squeeze">1</span></button>
+              <button type="button" class="tab-btn" data-filter-view="above_rival" aria-pressed="false">Above rival 5%+ <span class="tab-count" id="count-rival">8</span></button>
+              <button type="button" class="tab-btn" data-filter-view="stock_watch" aria-pressed="false">Low / OOS <span class="tab-count" id="count-stock">10</span></button>
+            </div>
+            <div class="wb-right">
+              <label class="field-inline" for="margin-floor-input">
+                Margin floor %
+                <input id="margin-floor-input" class="input-floor" type="number" min="0" max="95" step="1" value="30">
+              </label>
+              <label class="field-inline" for="sku-search">
+                Filter
+                <input id="sku-search" class="input-search" type="search" placeholder="SKU, product, rival...">
+              </label>
+            </div>
+          </div>
+
+          <div class="import-drawer" id="import-drawer" hidden>
+            <div class="import-grid">
+              <div>
+                <label for="csv-paste-input">Paste CSV or spreadsheet rows (Shopify, Google Sheets, Excel)</label>
+                <textarea id="csv-paste-input" placeholder="sku,product_name,our_price_usd,unit_cost_usd,competitor_price_usd,map_price_usd,stock_status&#10;SKU-201,Canvas Tote,28.00,12.50,31.00,29.50,in_stock&#10;SKU-202,Travel Mug,24.00,17.20,22.00,24.00,low_stock"></textarea>
+                <div class="import-error" id="import-error" role="alert" hidden></div>
+                <div class="import-bar">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-run-paste">Audit pasted rows</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-load-sample">Reload 24-SKU sample</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-close-import">Close</button>
+                </div>
+              </div>
+              <div class="dropzone" id="csv-dropzone">
+                <strong>Drop a CSV file here</strong>
+                <p>Runs 100% in your browser. Accepts comma, tab, or semicolon delimiters and auto-maps common price, cost, competitor, and MAP column names.</p>
+                <div class="import-bar">
+                  <input id="csv-file-input" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden>
+                  <label for="csv-file-input" class="btn btn-secondary btn-sm">Choose CSV file</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-actions">
+            <div class="sim-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-snap-map">Snap below-MAP to floor</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-lift-margin">Lift margin squeeze to floor</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-sim" disabled>Reset prices</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-add-row">+ Add SKU row</button>
+              <span class="sim-status" id="sim-status" aria-live="polite">Edit any price cell or run a bulk simulation below.</span>
+            </div>
+            <div class="export-group">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-export-csv">Export enriched CSV</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-md">Copy Markdown brief</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-print">Print 1-page report</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table" aria-label="SKU pricing, margin, competitor gap, and MAP audit table">
+              <thead>
+                <tr>
+                  <th scope="col">SKU</th>
+                  <th scope="col">Product &amp; Rival</th>
+                  <th scope="col" class="num">Rival $</th>
+                  <th scope="col" class="num">Our $ (edit)</th>
+                  <th scope="col" class="num col-hide-sm">Cost $</th>
+                  <th scope="col" class="num">Gap %</th>
+                  <th scope="col" class="num">Margin %</th>
+                  <th scope="col" class="num col-hide-sm">MAP $</th>
+                  <th scope="col">Below MAP</th>
+                  <th scope="col" class="col-hide-sm">Price position</th>
+                  <th scope="col" class="col-hide-sm">Stock</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden>
+              <p>No SKUs match the current filter view or search term.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-filters">Show all loaded SKUs</button>
+            </div>
+          </div>
+
+          <div class="rail-legend">
+            <span class="legend-item"><span class="swatch-cost" aria-hidden="true"></span>Unit cost span</span>
+            <span class="legend-item"><span class="swatch-map" aria-hidden="true"></span>MAP floor</span>
+            <span class="legend-item"><span class="swatch-rival" aria-hidden="true"></span>Rival price</span>
+            <span class="legend-item"><span class="swatch-dot" aria-hidden="true"></span>Our price (red when below MAP)</span>
+            <span style="margin-left:auto">Preloaded rows are generated sample data for schema testing, not live retail prices.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-tinted" id="roi">
+      <div class="wrap">
+        <h2>Manual SKU audit ROI &amp; payback calculator</h2>
+        <p class="section-lede">Estimate how many hours your team spends checking competitor prices and MAP compliance by hand each month, and how quickly a one-time $59 audit workflow pays back compared with a monthly monitoring subscription.</p>
+        <div class="roi-grid">
+          <form class="roi-form" id="roi-form" novalidate>
+            <div class="roi-field">
+              <label for="roi-skus">SKU checks per month</label>
+              <input id="roi-skus" type="number" min="1" step="10" value="350">
+            </div>
+            <div class="roi-field">
+              <label for="roi-mins">Minutes per manual SKU check</label>
+              <input id="roi-mins" type="number" min="0.5" step="0.5" value="2.5">
+            </div>
+            <div class="roi-field">
+              <label for="roi-rate">Team hourly rate (USD)</label>
+              <input id="roi-rate" type="number" min="1" step="5" value="45">
+            </div>
+            <div class="roi-field">
+              <label for="roi-saas">Monitoring SaaS alternative ($/mo)</label>
+              <input id="roi-saas" type="number" min="0" step="10" value="99">
+            </div>
+          </form>
+
+          <div class="roi-results" aria-live="polite">
+            <div class="roi-row">
+              <span>Manual audit time per month</span>
+              <strong id="roi-hours">14.6 hrs / mo</strong>
+            </div>
+            <div class="roi-row">
+              <span>Monthly labor value audited</span>
+              <strong id="roi-value">$657.00</strong>
+            </div>
+            <div class="roi-row is-highlight">
+              <span>Payback period on $59 one-time pack</span>
+              <strong id="roi-payback">3 days</strong>
+            </div>
+            <div class="roi-row">
+              <span>Year-1 cash difference vs subscription</span>
+              <strong id="roi-savings">$1,129 saved vs SaaS</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="formulas">
+      <div class="wrap">
+        <h2>Exact audit formulas &amp; market comparison</h2>
+        <p class="section-lede">Every number in this workbench uses the same 16-column arithmetic shipped in the E-Commerce Competitor Pricing &amp; SKU Audit Pack and its MIT-licensed Python CLI.</p>
+        <div class="formula-grid">
+          <div class="formula-list">
+            <div class="formula-item">
+              <h3>Gross margin ($ and %)</h3>
+              <code>gross_margin_usd = our_price_usd - unit_cost_usd</code><br>
+              <code>margin_pct = (gross_margin_usd / our_price_usd) * 100</code>
+              <p>Divided by selling price (true gross margin, not markup on cost). Any SKU below your configurable floor (default 30%) is flagged for margin squeeze.</p>
+            </div>
+            <div class="formula-item">
+              <h3>Competitor price gap ($ and %)</h3>
+              <code>price_gap_usd = our_price_usd - competitor_price_usd</code><br>
+              <code>gap_pct = (price_gap_usd / competitor_price_usd) * 100</code>
+              <p>Uses competitor price as the denominator so a $2 gap on a $10 accessory ranks above a $2 gap on a $90 appliance. Negative means cheaper than the rival.</p>
+            </div>
+            <div class="formula-item">
+              <h3>Below-MAP floor check</h3>
+              <code>below_map = our_price_usd &lt; (map_price_usd - 0.005)</code>
+              <p>Includes a half-cent tolerance so cent-rounded prices equal to MAP never trigger false positives, while catching every genuine supplier channel conflict.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="compare-box">
+              <table class="compare-table" aria-label="Comparison of free browser tool, one-time pack, and monthly price monitors">
+                <thead>
+                  <tr>
+                    <th scope="col">Option</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Best fit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">This free browser workbench</th>
+                    <td>$0, no signup</td>
+                    <td>Instant CSV audit, MAP snap simulation, and 1-page printable report</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SKU Audit Pack (Gumroad)</th>
+                    <td>$59 one time</td>
+                    <td>750-row schema CSV, 5-node Shopify to Sheets n8n workflow, Notion tracker, ROI sheet</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prisync</th>
+                    <td>$99 to $399/mo</td>
+                    <td>Automated 3x/day competitor scraping for 100 to 5,000 products</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Priceva</th>
+                    <td>Free tier, $99 to $199/mo</td>
+                    <td>Metered competitor site checks (35,000 to 100,000/mo) and repricing</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Repricer.com</th>
+                    <td>$99 to $499/mo</td>
+                    <td>Real-time Amazon, eBay, and Walmart Buy Box repricing</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="compare-note">Competitor subscription prices were read on 9 December 2026 from <a href="https://prisync.com/compare-plans/" target="_blank" rel="noopener">Prisync</a>, <a href="https://priceva.com/subscription" target="_blank" rel="noopener">Priceva</a>, and <a href="https://www.repricer.com/pricing/" target="_blank" rel="noopener">Repricer.com</a>. Neither this tool nor the $59 pack scrapes third-party competitor websites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pack">
+      <div class="wrap">
+        <div class="pack-panel">
+          <div>
+            <h2>Automate the weekly pull with the full $59 pack</h2>
+            <p>When you outgrow manual CSV uploads, the E-Commerce Competitor Pricing &amp; SKU Audit Pack wires this exact 16-column schema into n8n, Google Sheets, and Notion with zero monthly software fee.</p>
+            <ul class="pack-bullets">
+              <li><strong>750-row generated SKU audit CSV</strong> covering all 16 columns for schema and formula testing.</li>
+              <li><strong>5-node n8n workflow JSON</strong> that reads your own Shopify catalog via <code>read_products</code> and appends variant rows to Google Sheets.</li>
+              <li><strong>2-database Notion tracker blueprint</strong> with copy-paste formulas and three saved triage views.</li>
+              <li><strong>ROI calculator CSV &amp; 10-minute setup playbook</strong> with honest limits and 60-day refund terms.</li>
+            </ul>
+          </div>
+          <div class="pack-cta-box">
+            <div class="pack-price">$59</div>
+            <span class="pack-term">One-time purchase on Gumroad. Instant ZIP download, 60-day money-back guarantee.</span>
+            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/oncwp" data-cta="buy-pack-panel" target="_blank" rel="noopener">Get the SKU Audit Pack ($59)</a>
+            <div class="pack-links">
+              <a href="https://github.com/benthepythondev00/ecom-catalog-pricing-pack-starter" target="_blank" rel="noopener">Free MIT CLI on GitHub</a>
+              <a href="https://listingrail.com/packs/ecommerce-competitor-pricing-sku-audit/" target="_blank" rel="noopener">Full buyer guide</a>
+              <a href="/ecom-catalog-pricing-pack/">Pack landing page</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="faq">
+      <div class="wrap">
+        <h2>Questions teams ask before auditing a catalog</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Does this tool upload my pricing or cost CSV anywhere?</h3>
+            <p>No. Parsing, margin math, MAP checks, and CSV exports run entirely inside your local browser tab. Close or reload the tab and your catalog data is gone.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What column names work with the CSV uploader?</h3>
+            <p>Any header row with a selling price column (<code>our_price_usd</code> or <code>price</code>) works immediately. Adding <code>sku</code>, <code>product_name</code>, <code>unit_cost_usd</code>, <code>competitor_price_usd</code>, <code>map_price_usd</code>, and <code>stock_status</code> activates all triage views.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Are the 24 preloaded SKUs real market prices?</h3>
+            <p>No. They are generated sample rows using fictional products, brands, and competitor names so you can inspect the schema and test MAP-snap simulations before loading your own export.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does the companion $59 pack scrape competitor websites?</h3>
+            <p>No. Its 5-node n8n workflow reads your own Shopify catalog and writes variant rows to Google Sheets. You supply competitor prices from your own supplier sheet, distributor feed, or approved data source.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I run the same audit automatically in CI or a terminal?</h3>
+            <p>Yes. The free MIT-licensed <a href="https://github.com/benthepythondev00/ecom-catalog-pricing-pack-starter" target="_blank" rel="noopener">SKU Audit CLI on GitHub</a> uses Python 3.9+ with zero dependencies and outputs the exact same enriched CSV and Markdown summary.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does the 60-day refund work on the paid pack?</h3>
+            <p>Email <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a> within 60 days of purchase with your Gumroad receipt for a full refund.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong style="color:var(--ink)">SKU Pricing, Margin &amp; MAP Audit Workbench</strong><br>
+        Free browser utility companion to the <a href="https://benthepythondev.gumroad.com/l/oncwp" data-cta="buy-footer" target="_blank" rel="noopener">E-Commerce Competitor Pricing &amp; SKU Audit Pack ($59)</a> on <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev.gumroad.com</a>. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.
+      </div>
+      <div class="footer-links">
+        <a href="sample-24-skus.csv" download="sample-24-skus.csv">Sample CSV (24 rows)</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="/ecom-catalog-pricing-pack/">Pack overview</a>
+        <a href="https://github.com/benthepythondev00/ecom-catalog-pricing-pack-starter" target="_blank" rel="noopener">MIT CLI starter</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script id="sample-csv-data" type="text/csv">sku,product_name,category,brand,competitor,competitor_price_usd,our_price_usd,unit_cost_usd,gross_margin_usd,margin_pct,price_gap_usd,gap_pct,map_price_usd,below_map,stock_status,captured_at
+BE-1001,"Whipped Shea Jar, Chalk",Beauty,Northline,Juniper Row,17.15,15.99,7.85,8.14,50.9,-1.16,-6.8,16.43,yes,in_stock,2026-12-01T06:10:00Z
+EL-1002,"Travel Charger 45 W, Rust",Electronics,Northline,Tinhouse Store,32.77,33.10,19.84,13.26,40.1,0.33,1.0,33.41,yes,low_stock,2026-12-01T06:20:00Z
+BB-1003,"Muslin Swaddle, Moss",Baby,Northline,Bluecrest Goods,20.32,21.36,10.36,11.00,51.5,1.04,5.1,21.70,yes,out_of_stock,2026-12-01T06:30:00Z
+PS-1004,"Rope Tug Toy, Clay",Pet Supplies,Northline,Anchor and Oak,7.11,7.72,4.77,2.95,38.2,0.61,8.6,7.37,no,in_stock,2026-12-01T06:40:00Z
+SO-1005,"Waxed Canvas Pouch, Oat",Sports & Outdoors,Northline,Saltmarsh Co.,32.33,30.67,15.28,15.39,50.2,-1.66,-5.1,30.56,no,in_stock,2026-12-01T06:50:00Z
+OF-1006,"Felt Desk Mat, Ink",Office,Northline,Fieldnote Market,32.56,30.97,16.59,14.38,46.4,-1.59,-4.9,29.81,no,low_stock,2026-12-01T07:00:00Z
+KT-1007,"Beech Spatula, Olive",Kitchen Tools,Northline,Marrow Lane,5.97,6.35,3.86,2.49,39.2,0.38,6.4,6.06,no,in_stock,2026-12-01T07:10:00Z
+BE-1008,"Cedar Body Brush, Sand",Beauty,Northline,Rivergate Supply,13.90,13.86,7.39,6.47,46.7,-0.04,-0.3,14.14,yes,in_stock,2026-12-01T07:20:00Z
+EL-1009,"Desk Lamp Shade, Chalk",Electronics,Northline,Juniper Row,37.21,30.92,17.84,13.08,42.3,-6.29,-16.9,30.67,no,low_stock,2026-12-01T07:30:00Z
+GD-1010,"Copper Plant Marker Set, Rust",Garden,Northline,Tinhouse Store,19.86,19.78,10.87,8.91,45.0,-0.08,-0.4,18.93,no,in_stock,2026-12-01T07:40:00Z
+HK-1011,"Olive Wood Board, Moss",Home & Kitchen,Northline,Bluecrest Goods,37.55,37.35,23.09,14.26,38.2,-0.20,-0.5,35.38,no,in_stock,2026-12-01T07:50:00Z
+SO-1012,"Trail Bottle 750 ml, Clay",Sports & Outdoors,Northline,Anchor and Oak,19.31,21.20,12.16,9.04,42.6,1.89,9.8,21.67,yes,low_stock,2026-12-01T08:00:00Z
+OF-1013,"Brass Clip Set, Oat",Office,Northline,Saltmarsh Co.,3.99,4.39,3.51,0.88,20.0,0.40,10.0,4.32,no,out_of_stock,2026-12-01T08:10:00Z
+BB-1014,"Cotton Sleep Sack, Ink",Baby,Northline,Fieldnote Market,31.76,33.54,14.90,18.64,55.6,1.78,5.6,31.86,no,in_stock,2026-12-01T08:20:00Z
+PS-1015,"Reflective Lead, Olive",Pet Supplies,Northline,Marrow Lane,14.54,15.31,8.81,6.50,42.5,0.77,5.3,14.45,no,in_stock,2026-12-01T08:30:00Z
+EL-1016,"Braided USB-C Cable 2 m, Sand",Electronics,Northline,Rivergate Supply,12.81,11.84,6.88,4.96,41.9,-0.97,-7.6,12.05,yes,low_stock,2026-12-01T08:40:00Z
+GD-1017,"Beeswax Wrap Roll, Chalk",Garden,Northline,Juniper Row,11.80,11.86,5.93,5.93,50.0,0.06,0.5,11.77,no,in_stock,2026-12-01T08:50:00Z
+HK-1018,"Linen Tea Towel Pair, Rust",Home & Kitchen,Northline,Tinhouse Store,13.36,12.80,5.76,7.04,55.0,-0.56,-4.2,12.80,no,in_stock,2026-12-01T09:00:00Z
+BE-1019,"Linen Wash Bag, Moss",Beauty,Northline,Bluecrest Goods,7.72,6.48,4.20,2.28,35.2,-1.24,-16.1,6.24,no,low_stock,2026-12-01T09:10:00Z
+OF-1020,"A5 Dot Grid Notebook, Clay",Office,Northline,Anchor and Oak,10.79,9.56,5.97,3.59,37.6,-1.23,-11.4,9.38,no,in_stock,2026-12-01T09:20:00Z
+BB-1021,"Silicone Bib, Oat",Baby,Northline,Saltmarsh Co.,7.51,7.64,4.33,3.31,43.3,0.13,1.7,7.45,no,in_stock,2026-12-01T09:30:00Z
+PS-1022,"Ceramic Slow Feeder, Ink",Pet Supplies,Northline,Fieldnote Market,13.18,12.14,7.29,4.85,40.0,-1.04,-7.9,11.83,no,low_stock,2026-12-01T09:40:00Z
+SO-1023,"Cork Yoga Block, Olive",Sports & Outdoors,Northline,Marrow Lane,15.47,13.89,7.04,6.85,49.3,-1.58,-10.2,13.57,no,out_of_stock,2026-12-01T09:50:00Z
+GD-1024,"Terracotta Herb Pot, Sand",Garden,Northline,Rivergate Supply,12.24,13.02,7.08,5.94,45.6,0.78,6.4,12.29,no,in_stock,2026-12-01T10:00:00Z</script>
+  <script src="audit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
