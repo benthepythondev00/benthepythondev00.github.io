@@ -1,0 +1,55 @@
+{
+  "aid": "benthepythondev:facebook-profile-ops-pack",
+  "name": "Facebook Profile Ops API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that audits a Facebook Page or profile export: normalizes headers, merges duplicates, scores profile completeness (0-100), computes engagement rate and grade, and flags missing fields, stale or inactive profiles and invalid contact data. The open-source starter for the Facebook Profile Ops Pack.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/apis.json",
+  "created": "2026-12-16",
+  "modified": "2026-12-16",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Facebook",
+    "Profile Operations",
+    "Marketing Ops",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:facebook-profile-ops-pack",
+      "name": "Facebook Profile Ops API",
+      "description": "Serves normalized, deduplicated and scored Facebook Page or profile rows from a local CSV or JSON export: completeness score out of 100, grade, engagement rate, days since last post, priority-ordered flags and a summary report. Routes: /profiles (flag, category, grade, q, follower and paging filters), /profiles/{profile_id}, /summary, /schema, /health.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/kltowm",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Facebook",
+        "Profile Audit",
+        "Marketing Ops",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-facebook-profile-ops-pack/blob/main/README.md"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-facebook-profile-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

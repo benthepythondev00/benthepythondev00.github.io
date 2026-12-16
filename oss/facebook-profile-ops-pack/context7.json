@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Facebook Profile Ops CLI",
+  "description": "Zero-dependency Python CLI and local read-only JSON API that audits a Facebook Page or profile export: normalizes headers, merges duplicates, scores completeness (0-100), computes engagement rate and grade, and flags missing fields, stale or inactive profiles and invalid contact data.",
+  "rules": [
+    "Run python3 facebook_profile_ops.py normalize <profiles.csv> --out reports to write profiles_enriched.csv, profiles.jsonl, notion_handoff.csv, duplicates.csv, report.json and report.md. Python 3.9+ and the standard library only.",
+    "Input needs at least one identifier per row: profile_id, username, profile_url or profile_name. Header aliases are accepted case-insensitively. The 5-column pack schema maps id to profile_id, entity_name to profile_name and metric_value to followers.",
+    "Completeness weights: profile_url 15, username 10, category 10, followers > 0 10, posts_count > 0 5, valid contact channel 15, last post within 30 days 15, engagement metrics with followers 10, verified yes 10. Grades are A 90-100, B 75-89, C 60-74, D 40-59 and F below 40.",
+    "Formulas: avg_interactions is the sum of non-blank avg_post_reactions, avg_post_comments and avg_post_shares rounded to 2 decimals; engagement_rate_pct is avg_interactions / followers * 100 rounded to 2 decimals and blank when followers is missing or 0; days_since_last_post is as_of - last_post_date.",
+    "Flags in priority order: missing_profile_url, missing_username, missing_category, missing_followers, missing_engagement_metrics, low_engagement, missing_contact, no_post_date, stale_profile, inactive_profile, unverified_profile, invalid_email, invalid_website.",
+    "Invalid numbers, malformed dates, malformed profile URLs and rows with no identifier stop the run with the row line number and exit code 2 before any output file is written. --strict exits 1 when duplicates or warnings exist.",
+    "Serve scored rows locally with python3 facebook_profile_ops.py serve <profiles.csv> --port 8765. Routes are GET /profiles, GET /profiles/{profile_id}, GET /summary, GET /schema and GET /health. The OpenAPI 3.1 spec is openapi-3.1.json and the Postman Collection v2.1 is postman_collection.json.",
+    "Scores and flags are transparent heuristics from the supplied export, not Meta ranking factors. The CLI does not scrape Facebook, call the Meta Graph API or verify pages."
+  ]
+}

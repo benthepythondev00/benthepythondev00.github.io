@@ -1,0 +1,50 @@
+# Facebook Profile Ops CLI
+
+> Free MIT Python CLI and local read-only JSON API that audits a Facebook Page or profile export (CSV or JSON): normalizes headers, merges duplicates, computes a 0-100 completeness score, engagement rate and grade, and flags missing fields, stale or inactive profiles and invalid contact data.
+
+## Facts
+
+- Repository: https://github.com/benthepythondev00/oss-facebook-profile-ops-pack
+- License: MIT, Python 3.9+, standard library only
+- Docs: https://github.com/benthepythondev00/oss-facebook-profile-ops-pack/blob/main/README.md
+- Paid pack: https://benthepythondev.gumroad.com/l/kltowm ($59 one time, instant ZIP download, 60-day money-back guarantee)
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-facebook-profile-ops-pack/main/apis.json
+
+## Commands
+
+- `python3 facebook_profile_ops.py normalize examples/sample_profiles.csv --out reports`
+- `python3 facebook_profile_ops.py audit examples/sample_profiles.csv --as-of 2026-12-15`
+- `python3 facebook_profile_ops.py serve examples/sample_profiles.csv --port 8765`
+- `python3 facebook_profile_ops.py payback`
+
+## Local API routes
+
+GET /profiles, GET /profiles/{profile_id}, GET /summary, GET /schema, GET /health
+
+## Verified sample result
+
+12 fictional rows, 10 profiles accepted, 2 duplicates dropped, 1 warning, average completeness 75.0 / 100, grades A 3, B 4, C 1, D 2, F 0, average engagement rate 3.16%, low engagement 2, missing contact 3, inactive 90+ days 2, unverified 7.
+
+## Input columns
+
+Required: at least one of profile_id, username, profile_url or profile_name. Common aliases are accepted case-insensitively. Pack schema mapping: id to profile_id, entity_name to profile_name, metric_value to followers, currency to currency, captured_at to captured_at.
+
+## Output files
+
+profiles_enriched.csv, profiles.jsonl, notion_handoff.csv, duplicates.csv, report.json, report.md
+
+## Completeness weights
+
+profile_url 15, username 10, category 10, followers greater than 0 10, posts_count greater than 0 5, valid contact channel 15, last post within 30 days 15, engagement metrics with followers 10, verified yes 10. Grades: A 90-100, B 75-89, C 60-74, D 40-59, F below 40.
+
+## Flags
+
+missing_profile_url, missing_username, missing_category, missing_followers, missing_engagement_metrics, low_engagement, missing_contact, no_post_date, stale_profile, inactive_profile, unverified_profile, invalid_email, invalid_website.
+
+## Limits
+
+Computes only from the CSV or JSON supplied by the user. Does not scrape Facebook, log in, call the Meta Graph API or verify pages. Scores and flags are transparent heuristics, not Meta ranking factors. Sample rows are fictional.
