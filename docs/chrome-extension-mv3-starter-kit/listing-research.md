@@ -29,7 +29,7 @@ Store: Whop
 - Zero ongoing third-party transaction cut (direct Stripe Payment Links + HMAC-SHA256 webhooks): differentiator (vs ExtensionPay 5% fee); ours: yes, tested by `starter-kit/server/tests/server.test.ts`
 - Clean canceled-subscription-to-lifetime upgrade + billing-email multi-device restore: differentiator (fixes ExtensionPay #362); ours: yes, tested by `starter-kit/server/tests/server.test.ts`
 - Chrome Web Store API v2 async upload/poll/publish CLI + permission-diff guard + GitHub Actions workflow: differentiator (fixes CWS API v1 retirement and WXT #2211 upload gap); ours: yes, tested by `starter-kit/cws/tests/cws-v2.test.ts`
-- Playwright unpacked Chrome extension E2E test suite: differentiator; ours: yes, tested by `e2e/run-extension-e2e.mjs`
+- Playwright unpacked Chrome extension E2E test suite: differentiator (none of the rivals); ours: yes, tested by `e2e/run-extension-e2e.mjs` and `tests/test_chrome_mv3_crosslist_package.py`
 
 ## AI search (GEO/AEO)
 - How do I monetize a Chrome Manifest V3 extension with Stripe without paying ExtensionPay's 5% fee?: answered by the opening summary and FAQ explaining direct Stripe Payment Links (`?client_reference_id=<installKey>`) and the self-hosted Node 22+ HMAC-SHA256 webhook server.
@@ -38,4 +38,4 @@ Store: Whop
 - Can I inspect the MV3 install-key licensing code before buying?: answered by the included MIT sample (`license-client-sample.ts` and `github.com/benthepythondev00/mv3-stripe-license-lite`).
 
 ## Rank after live
-(day 7 and day 30 reads are appended here by the engine after the Whop listing is approved and verified public)
+(day 7 and day 30 reads are appended here by the engine)
