@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check the committed examples
+        run: |
+          python3 douyin_ops.py audit examples/pack_schema_sample.csv --strict >/dev/null
+          python3 douyin_ops.py normalize examples/sample_posts.json --out out
+          test -s out/posts_handoff.json
+          python3 douyin_ops.py plan examples/sample_posts.json --out plan-out --kind all
+          test -s plan-out/download.sh

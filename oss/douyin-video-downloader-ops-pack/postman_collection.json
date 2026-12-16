@@ -1,0 +1,110 @@
+{
+  "info": {
+    "_postman_id": "d0a1b2c3-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+    "name": "Douyin Video & Downloader Ops Local API",
+    "description": "Postman Collection v2.1 for the free douyin-ops local JSON API. Start the server with `python3 douyin_ops.py serve examples/sample_posts.json --port 8765` and run the requests against http://127.0.0.1:8765. Read-only, no API key, no network calls. Source and docs: https://github.com/benthepythondev00/oss-douyin-video-downloader-ops-pack. Paid Douyin Video & Downloader Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/uandnc?utm_source=postman&utm_medium=collection&utm_campaign=factory_bundles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8765"},
+    {"key": "post_id", "value": "7000000000000000001"}
+  ],
+  "item": [
+    {
+      "name": "Health and schema",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"]},
+            "description": "Check that the local server is running."
+          }
+        },
+        {
+          "name": "Schema and aliases",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/schema", "host": ["{{baseUrl}}"], "path": ["schema"]},
+            "description": "Canonical fields, header aliases and warning codes."
+          }
+        },
+        {
+          "name": "Audit summary",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/summary", "host": ["{{baseUrl}}"], "path": ["summary"]},
+            "description": "Counts, quality mix, totals and warnings for the loaded export."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "List all posts",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/posts", "host": ["{{baseUrl}}"], "path": ["posts"]},
+            "description": "All accepted normalized posts in input order."
+          }
+        },
+        {
+          "name": "Filter video posts with at least 1000 likes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/posts?type=video&min_likes=1000",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts"],
+              "query": [
+                {"key": "type", "value": "video"},
+                {"key": "min_likes", "value": "1000"}
+              ]
+            },
+            "description": "Combine type and min_likes filters."
+          }
+        },
+        {
+          "name": "Search posts by keyword",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/posts?q=noodles",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts"],
+              "query": [{"key": "q", "value": "noodles"}]
+            },
+            "description": "Case-insensitive substring match over id, text, author, music and hashtags."
+          }
+        },
+        {
+          "name": "Filter by status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/posts?status=ok",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts"],
+              "query": [{"key": "status", "value": "ok"}]
+            },
+            "description": "Accepted posts whose outcome status matches."
+          }
+        },
+        {
+          "name": "Read one post",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{post_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts", "{{post_id}}"]
+            },
+            "description": "One normalized post by post_id, or 404 when the id is unknown."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Douyin Video & Downloader Ops CLI",
+  "description": "Zero-dependency Python CLI and local JSON API that normalizes Douyin post exports (Apify douyin-video-scraper datasets, flat CSV or JSON, 5-column pack schema) into canonical records, flags bad fields, drops duplicate post ids, monitors new or changed posts and builds a curl download manifest.",
+  "folders": [
+    "."
+  ],
+  "rules": [
+    "Run python3 douyin_ops.py normalize examples/sample_posts.json --out out. Python 3.11+ and the standard library only. The sample has 13 rows: 12 accepted, 1 duplicate and 10 warnings.",
+    "The 5-column pack schema (id, entity_name, metric_value, currency, captured_at) maps id to post_id, entity_name to author_name, metric_value to digg_count, currency to currency and captured_at to captured_at. Nested statistics, authorMeta, musicMeta and videoMeta objects from the Apify actor dataset are read directly; createTime and createDate both map to create_time.",
+    "normalize writes posts.jsonl, posts_handoff.json, sheets.csv, duplicates.csv and report.json. audit prints the same report and writes nothing. --strict exits 1 when duplicates or warnings exist.",
+    "monitor keeps one fingerprint per post_id in a local state file keyed by monitor id. The fingerprint covers post content and excludes statistics, media links and captured_at, so refreshed counts or signed links do not count as a change.",
+    "plan writes download_plan.json, download_plan.csv and download.sh for status ok posts with a valid media URL (--kind video, audio, cover, images or all). It never downloads media.",
+    "serve runs a local read-only JSON API on 127.0.0.1:8765 with GET /health, /schema, /summary, /posts (filters q, type, status, quality, author, min_likes) and /posts/{post_id}. OpenAPI 3.1: openapi-3.1.json. Postman Collection v2.1: postman_collection.json.",
+    "payback defaults: 4 hours saved per week, $65 per hour, $0 replaced SaaS and $59 pack price, giving $1,126.67 monthly benefit, 1.59 payback days and $13,461.04 first-year net. These are editable model inputs, not a guarantee of savings."
+  ]
+}
