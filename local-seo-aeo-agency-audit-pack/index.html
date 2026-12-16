@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local SEO &amp; AEO Audit CLI, Free Python Scorer</title>
+<meta name="description" content="Free MIT Python CLI and local JSON API that scores a local business audit CSV for Local SEO and AEO gaps: GBP, NAP, schema, reviews, crawlers and speed.">
+<link rel="canonical" href="https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/">
+<meta name="robots" content="noindex,follow">
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/llms.txt" title="LLM reference">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="benthepythondev">
+<meta property="og:title" content="Local SEO &amp; AEO Audit CLI, Free Python Scorer">
+<meta property="og:description" content="Score a local business audit CSV for Local SEO and AEO gaps with a free MIT Python CLI and local JSON API. GBP, NAP, schema, reviews, crawlers, speed.">
+<meta property="og:url" content="https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Local SEO and AEO audit CLI with a 67.0 average sample score">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local SEO &amp; AEO Audit CLI, Free Python Scorer">
+<meta name="twitter:description" content="Free MIT Python CLI and local JSON API for local SEO and AEO audit snapshots: GBP, NAP, schema, reviews, crawlers, speed.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/og.png">
+<link rel="icon" href="/favicon.ico">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "benthepythondev", "item": "https://benthepythondev00.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "Local SEO & AEO Agency Audit Pack Starter", "item": "https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/"}
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "local_audit.py",
+      "description": "Zero-dependency Python CLI and local read-only HTTP API that scores a local business snapshot CSV for Local SEO (60 points) and AEO readiness (40 points): Google Business Profile, NAP, LocalBusiness schema, reviews, citations, FAQPage, AI search crawler access, metadata, page speed, image alt coverage and freshness.",
+      "codeRepository": "https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.9+",
+      "license": "https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/blob/main/LICENSE",
+      "url": "https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/",
+      "author": {"@type": "Organization", "name": "benthepythondev", "url": "https://benthepythondev.gumroad.com/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Local SEO & AEO Agency Audit Pack",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n, Notion, Excel, Google Sheets",
+      "url": "https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/pmtpup",
+      "description": "One-time $69 operational kit for local SEO agency teams: a 450-row structured sample dataset, importable 3-node n8n workflow, Notion workspace blueprint, ROI spreadsheet calculator and quickstart setup playbook.",
+      "offers": {
+        "@type": "Offer",
+        "price": "69.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/pmtpup"
+      },
+      "featureList": [
+        "450-row structured sample dataset with id, entity_name, metric_value, currency and captured_at columns",
+        "Importable 3-node n8n workflow JSON",
+        "Notion workspace blueprint for tables, pipelines and operational alerts",
+        "Editable ROI spreadsheet calculator",
+        "Quickstart setup playbook"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the free Local SEO and AEO audit CLI do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "local_audit.py reads a CSV of local business snapshot measurements, validates every value and computes a 0-100 score: 60 points for Local SEO signals and 40 points for AEO and AI-search readiness. It adds priority-ordered flags and a priority fix, then writes an enriched CSV, a Markdown report or JSON."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does local_audit.py crawl my clients' websites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The starter scores the measurements you put in the CSV. It does not fetch websites, query Google Business Profile, call Google Search Console or measure page speed by itself. That keeps every run deterministic and avoids sending client data to a service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the score calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Local SEO is 60 points across Google Business Profile, NAP consistency, LocalBusiness schema, review depth, rating, citations, local content pages and mobile readiness. AEO is 40 points across FAQPage schema, AI search crawler access, Googlebot access, title and meta lengths, single H1, page speed, llms.txt, image alt coverage, review schema and content freshness. Every rule is printed in the README and returned by the /schema route. The score is a transparent heuristic, not a Google ranking factor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI crawlers does it check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ai_search_crawlers_allowed counts how many of OAI-SearchBot, Claude-SearchBot and PerplexityBot are allowed in robots.txt. These are the search-citability crawlers for ChatGPT Search, Claude search and Perplexity. Training-only bots such as GPTBot and ClaudeBot are separate signals and are not counted in the score."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is llms.txt required for Google Search?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Google states that llms.txt and other AI text files are optional and do not affect Google Search visibility. The starter gives llms.txt only 2 optional points out of 100 and is useful mainly as a map for other agent tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sample CSV real client data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The 12 example businesses are fictional and exist to verify the schema, scoring rules, flags and tests. Replace them with your own snapshot export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run the local JSON API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run python3 local_audit.py serve examples/local_businesses.csv --port 8765. Then call GET /audits, GET /audits/AUDIT_ID, GET /summary, GET /schema and GET /health. The repository includes an OpenAPI 3.1 spec, a Postman Collection v2.1, SKILL.md, context7.json and an APIs.io manifest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the $69 paid pack add?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The paid Local SEO & AEO Agency Audit Pack is $69 one time with a 60-day money-back guarantee. It adds a 450-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. The free starter is MIT licensed."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f2f6f4;
+    --paper:#ffffff;
+    --ink:#0d1b17;
+    --muted:#4a5d57;
+    --line:#d4e0dc;
+    --accent:#0b6e57;
+    --accent-dark:#075443;
+    --warm:#9a4f07;
+    --warm-bg:#fdf1df;
+    --code:#0e211c;
+    --code-ink:#e6f2ed;
+    --code-muted:#95b1a7;
+    --radius:12px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+  a{color:var(--accent-dark);text-underline-offset:3px;overflow-wrap:anywhere}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .top{background:var(--ink);color:var(--code-ink);border-bottom:1px solid #1d3a31;position:sticky;top:0;z-index:10}
+  .top .wrap{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{font-family:var(--mono);font-weight:700;font-size:1.02rem;text-decoration:none;color:#fff;margin-right:auto;letter-spacing:-.01em}
+  .brand span{color:#83d9bd}
+  .top nav{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:.9rem}
+  .top nav a{color:#c8dfd6;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+  .top nav a:hover{color:#fff}
+  .nav-cta{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:8px;background:#83d9bd;color:#082019;text-decoration:none;font-weight:700;font-size:.88rem}
+  .nav-cta:hover{background:#a5e9d3}
+  .hero{padding:52px 0 34px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:34px;align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--accent);margin:0 0 12px;text-transform:uppercase}
+  h1{font-size:clamp(2.05rem,4.7vw,3.35rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:59ch;margin:0 0 22px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;font-size:.93rem}
+  .btn:hover{border-color:#8aa99e}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark)}
+  .btn.light{background:#fff;border-color:#fff;color:var(--ink)}
+  .report{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 20px 46px rgba(13,27,23,.12);overflow:hidden}
+  .report-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:#f8fbfa;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+  .report-head b{color:var(--ink)}
+  .report-body{padding:16px}
+  .metric-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .metric{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfdfc}
+  .metric .num{font-family:var(--mono);font-size:1.45rem;font-weight:700;line-height:1;margin:0 0 5px;color:var(--ink)}
+  .metric .lab{font-size:.76rem;color:var(--muted);margin:0}
+  .grade-row{display:flex;align-items:center;gap:6px;margin:0 0 14px;font-family:var(--mono);font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+  .grade{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;border-radius:6px;font-weight:700;font-size:.8rem;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .grade.a{background:#dcf3e9;border-color:#9fd8c1;color:#075443}
+  .grade.b{background:#e8f3d7;border-color:#bdd99b;color:#33520e}
+  .grade.c{background:#fdf1df;border-color:#e7c99b;color:#7a4105}
+  .grade.d{background:#fbe6de;border-color:#e6b6a4;color:#7d2e17}
+  .grade.f{background:#f7d9d5;border-color:#dfa39c;color:#6e1b12}
+  .report pre{margin:0;background:var(--code);color:var(--code-ink);border-radius:9px;padding:14px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:.8rem;line-height:1.55}
+  .report pre .ok{color:#83d9bd}
+  .report pre .dim{color:var(--code-muted)}
+  section{padding:34px 0}
+  .section-head{max-width:720px;margin-bottom:18px}
+  h2{font-size:clamp(1.5rem,2.7vw,2.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}
+  h3{font-size:1.06rem;margin:0 0 6px;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;border-top:3px solid var(--accent)}
+  .card.warm{border-top-color:#d6933a}
+  .card p{font-size:.93rem;color:var(--muted);margin:0}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+  .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);margin:14px 0 0}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8fbfa;font-weight:700}
+  tr:last-child td{border-bottom:0}
+  th:last-child,td.points{width:66px;white-space:nowrap}
+  td.points{font-family:var(--mono);font-weight:700}
+  code{font-family:var(--mono);font-size:.88em;background:#e4ede9;padding:1px 5px;border-radius:4px;color:#12342a}
+  pre{background:var(--code);color:var(--code-ink);border-radius:var(--radius);padding:16px;overflow-x:auto;font-family:var(--mono);font-size:.82rem;line-height:1.55;margin:12px 0}
+  pre code{background:transparent;padding:0;color:inherit;font-size:inherit}
+  .step-list{margin:0;padding:0;list-style:none;counter-reset:step}
+  .step-list li{counter-increment:step;position:relative;padding:0 0 14px 40px;color:var(--muted)}
+  .step-list li::before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#dff0e9;color:var(--accent-dark);font-family:var(--mono);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+  .step-list b{color:var(--ink)}
+  .api-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  .api-item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:.88rem}
+  .api-item code{display:inline-block;margin-bottom:4px;font-weight:700}
+  .api-item p{margin:0;color:var(--muted);font-size:.86rem}
+  .file-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .file-links a{display:inline-flex;align-items:center;min-height:34px;padding:5px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);text-decoration:none;font-family:var(--mono);font-size:.78rem}
+  .file-links a:hover{border-color:#8aa99e}
+  .cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--code);color:var(--code-ink);border-radius:var(--radius);padding:24px}
+  .cta h2{margin:0 0 5px;font-size:1.4rem}
+  .cta p{margin:0;color:var(--code-muted);font-size:.93rem;max-width:60ch}
+  .cta .actions{flex-shrink:0}
+  .faq details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+  .faq details + details{margin-top:8px}
+  .faq summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:24px;list-style-position:inside}
+  .faq details p{color:var(--muted);font-size:.94rem;padding-bottom:6px}
+  .note{font-size:.86rem;color:var(--muted);background:#f8fbfa;border-left:3px solid var(--accent);padding:12px 14px;border-radius:0 8px 8px 0}
+  footer{border-top:1px solid var(--line);padding:26px 0 42px;font-size:.88rem;color:var(--muted)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 16px;align-content:flex-start}
+  .foot-links a{display:inline-flex;align-items:center;min-height:28px}
+  @media (max-width:860px){
+    .hero-grid,.split{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .api-grid{grid-template-columns:1fr}
+    .hero{padding-top:32px}
+  }
+  @media (max-width:560px){
+    .top nav{gap:2px 12px;font-size:.84rem}
+    .top .wrap{gap:8px}
+    .nav-cta{width:100%;justify-content:center}
+    .metric-row{grid-template-columns:1fr}
+    .btn{width:100%}
+    .cta{padding:18px}
+    .report pre{font-size:.74rem}
+    table{min-width:0;font-size:.82rem}
+    th,td{padding:8px 7px;overflow-wrap:anywhere}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere}
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">local<span>_audit.py</span></a>
+    <nav aria-label="Page sections">
+      <a href="#scores">Scores</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#api">API</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/pmtpup?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=local-seo-aeo-agency-audit-pack" data-cta="buy-nav" target="_blank" rel="noopener">Get the pack, $69</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Open-source starter · MIT · Python 3.9+ · no dependencies</p>
+        <h1>Local SEO and AEO audits you can score offline</h1>
+        <p class="lede">local_audit.py validates a local business snapshot CSV, scores Local SEO and answer engine readiness, flags every gap and picks the first fix. It runs on the Python standard library with no account, no API key and no client data uploaded.</p>
+        <div class="actions">
+          <a class="btn primary" href="#quickstart">Quick start</a>
+          <a class="btn" href="https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack" target="_blank" rel="noopener" data-qa-skip>View source on GitHub</a>
+          <a class="btn" href="https://benthepythondev.gumroad.com/l/pmtpup?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=local-seo-aeo-agency-audit-pack" data-cta="buy-hero" target="_blank" rel="noopener">Paid pack, $69</a>
+        </div>
+      </div>
+      <aside class="report" aria-label="Verified sample audit report from the included 12 fictional businesses">
+        <div class="report-head"><b>12-audit sample</b><span>local_audit.py 1.0.0</span></div>
+        <div class="report-body">
+          <div class="metric-row">
+            <div class="metric"><p class="num">67.0</p><p class="lab">Average total / 100</p></div>
+            <div class="metric"><p class="num">41.7</p><p class="lab">Local SEO / 60</p></div>
+            <div class="metric"><p class="num">25.3</p><p class="lab">AEO / 40</p></div>
+          </div>
+          <div class="grade-row" aria-label="Grade distribution for the 12 sample audits">
+            <span>Grades</span>
+            <span class="grade a">A 4</span>
+            <span class="grade b">B 3</span>
+            <span class="grade c">C 1</span>
+            <span class="grade d">D 2</span>
+            <span class="grade f">F 2</span>
+          </div>
+          <pre><code><span class="dim">$ python3 local_audit.py audit examples/local_businesses.csv</span>
+<span class="ok">✓</span> LS-1001  Sample Dental Studio  100  A
+<span class="ok">✓</span> LS-1005  Sample Law Office     100  A
+<span class="ok">✓</span> LS-1011  Sample Landscaping     91  A
+  LS-1004  Sample Pet Grooming      0  F
+  flags: 19 priority-ordered checks
+  priority_fix: Claim and complete the GBP</code></pre>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="scores">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One score for local search and AI search</h2>
+        <p class="muted">The starter turns the measurements your agency already collects into an auditable 0-100 score. Every rule is printed in the README and returned by the API, so a client can check the arithmetic.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Local SEO, 60 points</h3>
+          <p>Google Business Profile claim, NAP consistency, LocalBusiness JSON-LD, review depth, rating, citation coverage, local content pages and mobile readiness.</p>
+        </div>
+        <div class="card">
+          <h3>AEO, 40 points</h3>
+          <p>FAQPage schema, OAI-SearchBot, Claude-SearchBot and PerplexityBot access, Googlebot access, title and meta lengths, single H1, page speed, image alt coverage, review schema and freshness.</p>
+        </div>
+        <div class="card warm">
+          <h3>Priority fix, every row</h3>
+          <p>Flags are ordered by weight. The first failed check becomes <code>priority_fix</code>, so a long client list sorts into the next action for each account.</p>
+        </div>
+      </div>
+
+      <div class="stack" style="margin-top:18px">
+        <div class="panel">
+          <h3>Local SEO scoring</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Check</th><th>Rule</th><th>Points</th></tr></thead>
+              <tbody>
+                <tr><td>Google Business Profile</td><td>Claimed and managed</td><td class="points">10</td></tr>
+                <tr><td>NAP consistency</td><td>Matches across site and citations</td><td class="points">10</td></tr>
+                <tr><td>Local schema</td><td>LocalBusiness JSON-LD present</td><td class="points">10</td></tr>
+                <tr><td>Review depth</td><td>50+: 10, 20 to 49: 7, 5 to 19: 4</td><td class="points">10</td></tr>
+                <tr><td>Rating</td><td>4.5+: 5, 4.0 to 4.4: 3</td><td class="points">5</td></tr>
+                <tr><td>Citations</td><td>50+: 5, 20 to 49: 3, 10 to 19: 1</td><td class="points">5</td></tr>
+                <tr><td>Local content pages</td><td>5+: 5, 2 to 4: 3, 1: 1</td><td class="points">5</td></tr>
+                <tr><td>Mobile friendly</td><td>Manual mobile review passes</td><td class="points">5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>AEO scoring</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Check</th><th>Rule</th><th>Points</th></tr></thead>
+              <tbody>
+                <tr><td>FAQ schema</td><td>FAQPage JSON-LD present</td><td class="points">8</td></tr>
+                <tr><td>AI search crawlers</td><td>3 allowed: 8, 2: 5, 1: 2</td><td class="points">8</td></tr>
+                <tr><td>Googlebot allowed</td><td>Allowed in robots.txt</td><td class="points">4</td></tr>
+                <tr><td>Title length</td><td>30 to 60 characters</td><td class="points">3</td></tr>
+                <tr><td>Meta description</td><td>70 to 160 characters</td><td class="points">3</td></tr>
+                <tr><td>H1 count</td><td>Exactly one H1</td><td class="points">3</td></tr>
+                <tr><td>Page speed</td><td>80+: 3, 50 to 79: 1</td><td class="points">3</td></tr>
+                <tr><td>llms.txt</td><td>Optional file present</td><td class="points">2</td></tr>
+                <tr><td>Image alt coverage</td><td>80%+: 2, 50 to 79%: 1</td><td class="points">2</td></tr>
+                <tr><td>Review schema</td><td>Present where eligible</td><td class="points">2</td></tr>
+                <tr><td>Freshness</td><td>90 days or less: 2, 91 to 180: 1</td><td class="points">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:16px">Grades: A 90 to 100, B 75 to 89, C 60 to 74, D 40 to 59, F below 40. These are transparent heuristics from the supplied snapshot, not Google ranking factors or predicted citation rates. Google states that <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">optimizing for generative AI search is still SEO</a>, and that <code>llms.txt</code> is optional and does not affect Google Search.</p>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="section-head">
+            <h2>Run it in one command</h2>
+            <p class="muted">Clone the public repository, score the 12 fictional example businesses and inspect every output before you load a client snapshot.</p>
+          </div>
+          <pre><code>git clone https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack.git
+cd oss-local-seo-aeo-agency-audit-pack
+python3 local_audit.py audit examples/local_businesses.csv \
+  --csv reports/audit.csv \
+  --md reports/summary.md \
+  --json reports/audit.json</code></pre>
+          <p class="muted" style="font-size:.9rem">Requires Python 3.9 or newer. No packages to install. Invalid values stop the run with the CSV line number and exit code 2 before any output file is written.</p>
+        </div>
+        <div class="panel">
+          <h3>What you get back</h3>
+          <ol class="step-list" style="margin-top:12px">
+            <li><b>Enriched CSV.</b> Your original columns plus <code>local_seo_score</code>, <code>aeo_score</code>, <code>total_score</code>, <code>grade</code>, <code>flags</code> and <code>priority_fix</code>.</li>
+            <li><b>Markdown report.</b> A per-audit table and the most common priority fixes, ready to paste into a client update.</li>
+            <li><b>JSON report.</b> Audits and summary for n8n, a Google Sheet importer or another script.</li>
+            <li><b>Local JSON API.</b> <code>serve</code> exposes the same scored rows over <code>127.0.0.1</code> with filters for grade, city and flag.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="api">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Developer files included in the repo</h2>
+        <p class="muted">The starter is built as an open-core funnel, not a stub: working CLI, tests, OpenAPI 3.1, Postman Collection v2.1, an agent skill, Context7 rules and an APIs.io manifest. Start the server with <code>python3 local_audit.py serve examples/local_businesses.csv --port 8765</code>.</p>
+      </div>
+      <div class="api-grid">
+        <div class="api-item"><code>GET /audits</code><p>All scored audits. Optional filters <code>grade</code>, <code>city</code> and <code>flag</code>.</p></div>
+        <div class="api-item"><code>GET /audits/AUDIT_ID</code><p>One scored audit, or a JSON 404 when the id is unknown.</p></div>
+        <div class="api-item"><code>GET /summary</code><p>Average scores, grade counts, flag counts and priority fix counts.</p></div>
+        <div class="api-item"><code>GET /schema</code><p>Required columns, weights, grade bands, checks and routes.</p></div>
+      </div>
+      <div class="file-links" aria-label="Developer files">
+        <a href="https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack" target="_blank" rel="noopener">GitHub repo</a>
+        <a href="https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a>
+        <a href="https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/postman_collection.json" target="_blank" rel="noopener">postman_collection.json</a>
+        <a href="https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+        <a href="https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/context7.json" target="_blank" rel="noopener">context7.json</a>
+        <a href="https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/apis.json" target="_blank" rel="noopener">apis.json</a>
+        <a href="https://www.postman.com/benthepythondev0/workspace/local-seo-aeo-agency-audit-pack/overview" target="_blank" rel="noopener">Postman public workspace</a>
+      </div>
+      <p class="note" style="margin-top:16px">The API binds to <code>127.0.0.1</code> and has no authentication. It is for local automation, not public hosting. Signals follow the official <a href="https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers" target="_blank" rel="noopener">Google crawler documentation</a>, <a href="https://platform.openai.com/docs/bots" target="_blank" rel="noopener">OpenAI crawler documentation</a> and <a href="https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Anthropic crawler support notes</a>. Search-citability bots are kept separate from training-only bots.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Need the full agency kit?</h2>
+          <p>The $69 one-time Local SEO &amp; AEO Agency Audit Pack adds a 450-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. Instant ZIP download on Gumroad, 60-day money-back guarantee.</p>
+        </div>
+        <div class="actions">
+          <a class="btn light" href="https://benthepythondev.gumroad.com/l/pmtpup?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=local-seo-aeo-agency-audit-pack" data-cta="buy-band" target="_blank" rel="noopener">Buy the pack, $69</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions agencies ask before they run it</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What does the free Local SEO and AEO audit CLI do?</summary>
+          <p>local_audit.py reads a CSV of local business snapshot measurements, validates every value and computes a 0-100 score: 60 points for Local SEO signals and 40 points for AEO and AI-search readiness. It adds priority-ordered flags and a priority fix, then writes an enriched CSV, a Markdown report or JSON.</p>
+        </details>
+        <details>
+          <summary>Does local_audit.py crawl my clients' websites?</summary>
+          <p>No. The starter scores the measurements you put in the CSV. It does not fetch websites, query Google Business Profile, call Google Search Console or measure page speed by itself. That keeps every run deterministic and avoids sending client data to a service.</p>
+        </details>
+        <details>
+          <summary>How is the score calculated?</summary>
+          <p>Local SEO is 60 points across Google Business Profile, NAP consistency, LocalBusiness schema, review depth, rating, citations, local content pages and mobile readiness. AEO is 40 points across FAQPage schema, AI search crawler access, Googlebot access, title and meta lengths, single H1, page speed, llms.txt, image alt coverage, review schema and content freshness. Every rule is printed in the README and returned by the <code>/schema</code> route. The score is a transparent heuristic, not a Google ranking factor.</p>
+        </details>
+        <details>
+          <summary>Which AI crawlers does it check?</summary>
+          <p><code>ai_search_crawlers_allowed</code> counts how many of OAI-SearchBot, Claude-SearchBot and PerplexityBot are allowed in robots.txt. These are the search-citability crawlers for ChatGPT Search, Claude search and Perplexity. Training-only bots such as GPTBot and ClaudeBot are separate signals and are not counted in the score.</p>
+        </details>
+        <details>
+          <summary>Is llms.txt required for Google Search?</summary>
+          <p>No. Google states that llms.txt and other AI text files are optional and do not affect Google Search visibility. The starter gives llms.txt only 2 optional points out of 100 and is useful mainly as a map for other agent tools.</p>
+        </details>
+        <details>
+          <summary>Is the sample CSV real client data?</summary>
+          <p>No. The 12 example businesses are fictional and exist to verify the schema, scoring rules, flags and tests. Replace them with your own snapshot export.</p>
+        </details>
+        <details>
+          <summary>How do I run the local JSON API?</summary>
+          <p>Run <code>python3 local_audit.py serve examples/local_businesses.csv --port 8765</code>. Then call <code>GET /audits</code>, <code>GET /audits/AUDIT_ID</code>, <code>GET /summary</code>, <code>GET /schema</code> and <code>GET /health</code>. The repository includes an OpenAPI 3.1 spec, a Postman Collection v2.1, SKILL.md, context7.json and an APIs.io manifest.</p>
+        </details>
+        <details>
+          <summary>What does the $69 paid pack add?</summary>
+          <p>The paid Local SEO &amp; AEO Agency Audit Pack is $69 one time with a 60-day money-back guarantee. It adds a 450-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. The free starter is MIT licensed.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p><b style="color:var(--ink)">Local SEO &amp; AEO Agency Audit Pack</b><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>. Sample rows are fictional, not live client data. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.</p>
+      <p style="margin-top:12px">Scores are transparent heuristics from the supplied snapshot columns, not Google ranking factors or a guarantee of rankings.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://benthepythondev.gumroad.com/l/pmtpup?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=local-seo-aeo-agency-audit-pack" data-cta="buy-footer" target="_blank" rel="noopener">Buy the pack, $69</a>
+      <a href="https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack" target="_blank" rel="noopener">Free CLI on GitHub</a>
+      <a href="llms.txt">llms.txt for AI crawlers</a>
+      <a href="/">Other tools</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function capture(){
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    try{
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
+  }
+  var attr = capture();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:"pricing_view", product:"local-seo-aeo-agency-audit-pack", price:69, currency:"USD"}, attr));
+  document.querySelectorAll("a[data-cta]").forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:"checkout_start", cta:link.getAttribute("data-cta"), product:"local-seo-aeo-agency-audit-pack", price:69, currency:"USD"}, attr));
+    });
+  });
+})();
+</script>
+</body>
+</html>

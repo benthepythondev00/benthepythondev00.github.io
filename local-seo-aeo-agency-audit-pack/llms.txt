@@ -1,0 +1,45 @@
+# Local SEO & AEO Agency Audit Pack
+
+> Free MIT Python CLI and local JSON API that scores a local business snapshot CSV for Local SEO (60 points) and AEO readiness (40 points), plus a $69 one-time kit with a 450-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup playbook.
+
+## Facts
+
+- Free starter repository: https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack
+- Free CLI license: MIT, Python 3.9+, standard library only
+- Paid pack: $69 one time, instant ZIP download, 60-day money-back guarantee
+- Store page: https://benthepythondev.gumroad.com/l/pmtpup
+- Landing page: https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/postman_collection.json
+- Postman public workspace: https://www.postman.com/benthepythondev0/workspace/local-seo-aeo-agency-audit-pack/overview
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Command: `python3 local_audit.py audit examples/local_businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json`
+- Local API: `python3 local_audit.py serve examples/local_businesses.csv --port 8765`
+- Routes: `GET /audits`, `GET /audits/{audit_id}`, `GET /summary`, `GET /schema`, `GET /health`
+- Filters on `/audits`: `grade`, `city`, `flag`
+- Local SEO points: 60 across Google Business Profile, NAP consistency, LocalBusiness schema, review depth, rating, citations, local content pages and mobile readiness.
+- AEO points: 40 across FAQPage schema, AI search crawler access, Googlebot access, title and meta lengths, single H1, page speed, llms.txt, image alt coverage, review schema and content freshness.
+- Grades: A 90 to 100, B 75 to 89, C 60 to 74, D 40 to 59, F below 40.
+- Example data: 12 fictional local businesses covering all 19 flags. Not live client data.
+- Verified sample result: average total 67.0 / 100, average Local SEO 41.7 / 60, average AEO 25.3 / 40, grades A 4, B 3, C 1, D 2, F 2.
+
+## Paid pack files
+
+- `local-seo-aeo-agency-audit-pack_workflow.json`: 3-node importable n8n workflow
+- `local-seo-aeo-agency-audit-pack_sample_450.csv`: 450 rows across `id`, `entity_name`, `metric_value`, `currency`, `captured_at`
+- `NOTION_TEMPLATE.md`: Notion workspace blueprint
+- `local-seo-aeo-agency-audit-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup playbook
+
+## Limits
+
+- The CLI computes from the CSV you supply. It does not crawl websites, query Google Business Profile or Google Search Console, fetch robots.txt or measure page speed by itself.
+- Scores are transparent heuristics based on the supplied snapshot columns, not Google ranking factors or predicted citation rates.
+- Google states that llms.txt is optional and does not affect Google Search.
+- No legal, tax or marketing-performance guarantee.
