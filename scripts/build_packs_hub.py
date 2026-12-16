@@ -1507,6 +1507,21 @@ EXTRA_GUIDES: list[dict[str, str]] = [
             "ecommerce pricing audit template"
         ),
     },
+    {
+        "slug": "yahoo-finance-ops-pack",
+        "name": "Yahoo Finance Ops Pack (Rich Pins & Visual Catalog)",
+        "description": (
+            "Owned-domain Pinterest Product & Article Rich Pin landing page, 3 bespoke 2:3 "
+            "visual search mockups (1400x2100 PNG + WebP), RSS/CSV/JSON Pinterest Catalog "
+            "feeds, and interactive Private Capital Ops ROI workbench for the $129 one-time "
+            "Yahoo Finance Ops Pack on Gumroad (/l/fdgec)."
+        ),
+        "checkout_url": "https://benthepythondev.gumroad.com/l/fdgec",
+        "keywords": (
+            "yahoo finance ops pack, yahoo finance n8n workflow template, private capital ops "
+            "csv schema, yahoo finance google sheets automation, koyfin one time alternative"
+        ),
+    },
 ]
 
 

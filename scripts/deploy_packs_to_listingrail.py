@@ -36,6 +36,7 @@ MD_TWIN_SLUGS = [
     "paid-search-negative-keyword-cro-pack",
     "real-estate-wholesaler-deal-ops-pack",
     "ecom-catalog-pricing-pack",
+    "yahoo-finance-ops-pack",
 ]
 
 PACK_SLUGS = [
@@ -60,6 +61,7 @@ PACK_SLUGS = [
     "best-multi-portal-rental-comps-yield-spreadsheet-template",
     "real-estate-wholesaler-deal-ops-pack",
     "ecom-catalog-pricing-pack",
+    "yahoo-finance-ops-pack",
 ]
 
 LLMS_SECTION_START = "## B2B ops workflow packs"
@@ -88,6 +90,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Best Multi-Portal Rental Comps & Yield Spreadsheet Template](https://listingrail.com/packs/best-multi-portal-rental-comps-yield-spreadsheet-template/): buyer guide to the live Multi-Portal Rental Comps & Yield Kit on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/yphvuz), with sourced notes on Yieldzo's free rental comp worksheet, 10xbnb's free rental arbitrage analyzer, and MonsterOne's multi-portal rental management template
 - [Real Estate Wholesaler Deal Pipeline Ops Pack](https://listingrail.com/packs/real-estate-wholesaler-deal-ops-pack/): $89 one-time, 3-node n8n workflow JSON, 500-row sample CSV, Notion Master Dashboard blueprint, ROI calculator, and Pinterest Product Rich Pin 2:3 visual catalog (Gumroad: https://benthepythondev.gumroad.com/l/jlyufu)
 - [E-Commerce Competitor Pricing & SKU Audit Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/ecom-catalog-pricing-pack/): $59 one-time, 750-row 16-col SKU audit CSV, 5-node Shopify n8n workflow JSON, Notion 3-view blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/oncwp)
+- [Yahoo Finance Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/yahoo-finance-ops-pack/): $129 one-time, 800-row 5-col sample CSV, 3-node n8n daily sync JSON, Notion 3-view Master Dashboard blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/fdgec)
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"

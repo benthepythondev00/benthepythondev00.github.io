@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Node n8n Yahoo Finance Daily Sync &amp; Notion Setup Guide</title>
+  <meta name="description" content="Step-by-step setup guide for the Yahoo Finance Ops Pack: import the 3-node n8n daily sync JSON, wire a live HTTP ticker feed into Google Sheets, configure Notion alerts, and audit snapshots.">
+  <link rel="canonical" href="https://listingrail.com/packs/yahoo-finance-ops-pack/guide/">
+  <meta name="robots" content="index,follow">
+  <meta name="pinterest-rich-pin" content="true">
+
+  <!-- Open Graph Article Rich Pin Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/yahoo-finance-ops-pack/guide/">
+  <meta property="og:title" content="3-Node n8n Yahoo Finance Daily Sync &amp; Notion Setup Guide">
+  <meta property="og:description" content="Step-by-step setup guide for the Yahoo Finance Ops Pack: import the 3-node n8n daily sync JSON, wire a live HTTP ticker feed into Google Sheets, configure Notion alerts, and audit snapshots.">
+  <meta property="og:image" content="https://listingrail.com/packs/yahoo-finance-ops-pack/pin-n8n-sync-architecture-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="og:image:alt" content="Vertical 2:3 dark slate-navy blueprint illustrating the 3-node Yahoo Finance Ops Pack Daily Sync n8n pipeline, Notion Master Dashboard 3 views, and free MIT snapshot audit CLI companion.">
+  <meta property="article:author" content="Ben (benthepythondev)">
+  <meta property="article:section" content="Private Capital Operations">
+  <meta property="article:published_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3-Node n8n Yahoo Finance Daily Sync &amp; Notion Setup Guide">
+  <meta name="twitter:description" content="Step-by-step setup guide for the Yahoo Finance Ops Pack: import the 3-node n8n daily sync JSON, wire a live HTTP ticker feed into Google Sheets, configure Notion alerts, and audit snapshots.">
+  <meta name="twitter:image" content="https://listingrail.com/packs/yahoo-finance-ops-pack/pin-n8n-sync-architecture-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap">
+  <link rel="stylesheet" href="../../packs.css">
+  <style>
+    :root {
+      --paper: #F6F7F4;
+      --surface: #FFFFFF;
+      --surface-tint: #ECEFE9;
+      --ink: #111820;
+      --ink-muted: #42505D;
+      --rule: #111820;
+      --rule-soft: #CFD6D0;
+      --accent: #0E4D64;
+      --accent-hover: #0A3A4C;
+      --code-bg: #111820;
+      --code-ink: #EEF2F5;
+      --link: #0E4D64;
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    ::selection { background: #0E4D64; color: #FFFFFF; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+    h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; }
+    .site-header { border-bottom: 2px solid var(--rule); background: var(--paper); }
+    .brand-link { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .top-nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .btn-primary, .top-nav a.btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 11px 22px; background: var(--accent); color: #FFFFFF;
+      font-weight: 600; text-decoration: none; border: 2px solid var(--accent);
+    }
+    .btn-primary:hover, .top-nav a.btn-primary:hover { background: var(--accent-hover); color: #FFFFFF; text-decoration: none; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 11px 18px; background: var(--surface); color: var(--ink);
+      font-weight: 600; text-decoration: none; border: 2px solid var(--rule);
+    }
+    .guide-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr); gap: 40px; padding: 48px 0 64px; align-items: start; }
+    .guide-grid > article, .guide-grid > aside { min-width: 0; max-width: 100%; }
+    code { overflow-wrap: anywhere; }
+    article h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.08; margin: 0 0 18px; }
+    .byline { font-size: 0.92rem; color: var(--ink-muted); margin: 0 0 28px; }
+    article h2 { font-size: 1.7rem; margin: 36px 0 12px; }
+    article p, article li { font-size: 1.02rem; line-height: 1.62; color: var(--ink); max-width: 68ch; overflow-wrap: break-word; }
+    article ol { padding-left: 22px; }
+    article li { margin-bottom: 10px; }
+    .code-pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 18px 20px; overflow-x: auto; max-width: 100%;
+      font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.55; margin: 18px 0;
+    }
+    .pin-aside { background: var(--surface); border: 2px solid var(--rule); padding: 18px; position: sticky; top: 24px; }
+    .pin-aside img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border: 1px solid var(--rule-soft); }
+    .pin-aside p { font-size: 0.9rem; color: var(--ink-muted); margin: 12px 0 14px; }
+    .aside-actions { display: flex; flex-direction: column; gap: 10px; }
+    .site-footer { border-top: 2px solid var(--rule); padding: 30px 0; background: var(--paper); font-size: 0.9rem; color: var(--ink-muted); }
+    .site-footer a { color: var(--accent); font-weight: 500; }
+    @media (max-width: 900px) {
+      .guide-grid { grid-template-columns: 1fr; padding: 32px 0 48px; }
+      .pin-aside { position: static; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://listingrail.com/packs/yahoo-finance-ops-pack/guide/#article","headline":"How to Wire a 3-Node n8n Yahoo Finance Daily Sync into Google Sheets & Notion","description":"Step-by-step setup guide for the Yahoo Finance Ops Pack: import the 3-node n8n daily sync JSON, wire a live HTTP ticker feed into Google Sheets, configure Notion alerts, and audit snapshots.","url":"https://listingrail.com/packs/yahoo-finance-ops-pack/guide/","datePublished":"2026-12-16T00:00:00Z","dateModified":"2026-12-16T00:00:00Z","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"publisher":{"@type":"Organization","name":"Listingrail","url":"https://listingrail.com"},"image":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-n8n-sync-architecture-2x3.png","articleSection":"Private Capital Operations","mainEntityOfPage":"https://listingrail.com/packs/yahoo-finance-ops-pack/guide/"},{"@type":"HowTo","name":"Set up the Yahoo Finance Ops Pack 3-node n8n daily sync","description":"Step-by-step setup guide for the Yahoo Finance Ops Pack: import the 3-node n8n daily sync JSON, wire a live HTTP ticker feed into Google Sheets, configure Notion alerts, and audit snapshots.","step":[{"@type":"HowToStep","position":1,"name":"Import the 3-node n8n workflow JSON","text":"Unzip yahoo-finance-ops-pack.zip and import yahoo-finance-ops-pack_workflow.json into n8n Cloud or self-hosted n8n."},{"@type":"HowToStep","position":2,"name":"Bind your HTTP Yahoo Finance feed and Google Sheets credentials","text":"Configure the Schedule Trigger interval, set Fetch Data to your Yahoo Finance HTTP endpoint (such as benthepythondev/yahoo-finance-scraper on Apify), and connect Google Sheets OAuth on Upsert Sheet."},{"@type":"HowToStep","position":3,"name":"Verify column mapping against the 800-row CSV and Notion views","text":"Load yahoo-finance-ops-pack_sample_800.csv to validate id, entity_name, metric_value, currency, and captured_at mapping, create the Table, Pipeline, and Alerts views in Notion, and optionally run the MIT snapshot audit CLI."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Listingrail","item":"https://listingrail.com/"},{"@type":"ListItem","position":2,"name":"Ops Packs","item":"https://listingrail.com/packs/"},{"@type":"ListItem","position":3,"name":"Yahoo Finance Ops Pack","item":"https://listingrail.com/packs/yahoo-finance-ops-pack/"},{"@type":"ListItem","position":4,"name":"Setup Guide","item":"https://listingrail.com/packs/yahoo-finance-ops-pack/guide/"}]},{"@type":"ImageObject","name":"3-Node n8n Yahoo Finance Daily Sync & Notion 3-View Ops Guide","description":"Vertical 2:3 dark slate-navy blueprint illustrating the 3-node Yahoo Finance Ops Pack Daily Sync n8n pipeline, Notion Master Dashboard 3 views, and free MIT snapshot audit CLI companion.","contentUrl":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-n8n-sync-architecture-2x3.png","thumbnailUrl":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-n8n-sync-architecture-2x3.webp","width":1400,"height":2100,"encodingFormat":"image/png"}]}</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <a class="skip-link" href="#main">Skip to guide</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../">Yahoo Finance Ops Pack</a>
+      <nav class="top-nav" aria-label="Guide navigation">
+        <a href="../">Product Overview</a>
+        <a href="../../">All Ops Packs</a>
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/fdgec" data-gumroad-checkout data-pack-slug="yahoo-finance-ops-pack" data-pack-price="129" target="_blank" rel="noopener">Get Pack ($129)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap guide-grid">
+    <article>
+      <h1>Wire a 3-node n8n Yahoo Finance daily sync into Google Sheets and Notion.</h1>
+      <p class="byline">By Ben (benthepythondev) / Private Capital Operations / Updated 2026-12-16</p>
+
+      <p>Private capital and portfolio operations teams often spend hours copying watchlist prices, valuation ratios, or daily mark-to-market snapshots into spreadsheets by hand. This walkthrough shows how to roll out the five plain files in the <strong>Yahoo Finance Ops Pack</strong> ($129 one-time on Gumroad) and pair them with our free MIT snapshot audit CLI.</p>
+
+      <h2>1. Import the 3-node n8n workflow JSON</h2>
+      <p>After downloading and unzipping <code>yahoo-finance-ops-pack.zip</code> (9.11 KB), open your self-hosted n8n or n8n Cloud workspace, choose <strong>Import from File</strong>, and select <code>yahoo-finance-ops-pack_workflow.json</code>. The workflow arrives inactive so nothing fires before credentials are verified:</p>
+      <pre class="code-pre">{
+  &quot;name&quot;: &quot;Yahoo Finance Ops Pack Daily Sync&quot;,
+  &quot;active&quot;: false,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;node-1&quot;,
+      &quot;name&quot;: &quot;Schedule Trigger&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.scheduleTrigger&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [
+        240,
+        300
+      ],
+      &quot;parameters&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;node-2&quot;,
+      &quot;name&quot;: &quot;Fetch Data&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [
+        500,
+        300
+      ],
+      &quot;parameters&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;node-3&quot;,
+      &quot;name&quot;: &quot;Upsert Sheet&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.googleSheets&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [
+        760,
+        300
+      ],
+      &quot;parameters&quot;: {}
+    }
+  ],
+  &quot;connections&quot;: {
+    &quot;Schedule Trigger&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Fetch Data&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    },
+    &quot;Fetch Data&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Upsert Sheet&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    }
+  },
+  &quot;settings&quot;: {
+    &quot;executionOrder&quot;: &quot;v1&quot;
+  },
+  &quot;meta&quot;: {
+    &quot;instanceId&quot;: &quot;factory-core-yahoo-finance-ops-pack&quot;
+  }
+}</pre>
+
+      <h2>2. Connect your HTTP market data feed and Google Sheets</h2>
+      <ol>
+        <li>Open <strong>Schedule Trigger</strong> (<code>n8n-nodes-base.scheduleTrigger</code>) and choose your market-close or morning cadence.</li>
+        <li>Open <strong>Fetch Data</strong> (<code>n8n-nodes-base.httpRequest</code>) and paste your HTTP data endpoint URL and auth header. Teams that want live Yahoo Finance quotes, fundamentals, and OHLCV history without managing crumbling cookies can point this node at <a href="https://apify.com/benthepythondev/yahoo-finance-scraper" target="_blank" rel="noopener">benthepythondev/yahoo-finance-scraper</a> on Apify.</li>
+        <li>Open <strong>Upsert Sheet</strong> (<code>n8n-nodes-base.googleSheets</code>), attach your Google Sheets OAuth credential, and select your target ledger tab.</li>
+      </ol>
+
+      <h2>3. Validate the 5-column schema and Notion 3-view dashboard</h2>
+      <p>Before activating the trigger on live holdings, import <code>yahoo-finance-ops-pack_sample_800.csv</code> into a staging tab to confirm the five target columns: <code>id</code>, <code>entity_name</code>, <code>metric_value</code>, <code>currency</code>, and <code>captured_at</code>. Then recreate the three views listed in <code>NOTION_TEMPLATE.md</code> inside your workspace: <strong>Table</strong> (full ledger), <strong>Pipeline</strong> (review queue), and <strong>Alerts</strong> (threshold exceptions).</p>
+
+      <h2>4. Run automated snapshot drift checks with the free MIT CLI</h2>
+      <p>Before acting on a newly synced sheet, run the companion open-source <a href="https://github.com/benthepythondev00/yahoo-finance-ops-pack-starter" target="_blank" rel="noopener">yahoo-finance-ops-pack-starter</a> CLI (zero third-party dependencies, MIT license) to catch stale feeds, duplicate timestamps, currency switches, and large single-period moves:</p>
+      <pre class="code-pre">git clone https://github.com/benthepythondev00/yahoo-finance-ops-pack-starter.git
+cd yahoo-finance-ops-pack-starter
+python3 yf_ops.py audit --input examples/sample_snapshots.csv --move-threshold 15</pre>
+
+      <h2>5. Model team payback with the included ROI CSV</h2>
+      <p>Open <code>yahoo-finance-ops-pack_calculator.csv</code> in Google Sheets or Excel and replace the three default inputs (<code>monthly_records = 800</code>, <code>hourly_analyst_rate_usd = 65.00</code>, <code>hours_saved_per_month = 14.0</code>) with your own analyst time and replaced terminal subscription fees.</p>
+    </article>
+
+    <aside class="pin-aside" aria-label="Article Rich Pin visual">
+      <img src="../pin-n8n-sync-architecture-2x3.webp" alt="Vertical 2:3 dark slate-navy blueprint illustrating the 3-node Yahoo Finance Ops Pack Daily Sync n8n pipeline, Notion Master Dashboard 3 views, and free MIT snapshot audit CLI companion." width="1000" height="1500" loading="eager">
+      <p>Article Rich Pin 2:3 blueprint showing the 3-node n8n daily sync pipeline, Notion views, and MIT audit CLI.</p>
+      <div class="aside-actions">
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/fdgec" data-gumroad-checkout data-pack-slug="yahoo-finance-ops-pack" data-pack-price="129" target="_blank" rel="noopener">Buy on Gumroad ($129)</a>
+        <a class="btn-secondary" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fyahoo-finance-ops-pack%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Drich_pin%26utm_campaign%3Dyahoo-finance-ops-pack%26utm_content%3Dpin_02_n8n_sync_architecture&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fyahoo-finance-ops-pack%2Fpin-n8n-sync-architecture-2x3.png&amp;description=3-Node+n8n+Yahoo+Finance+Daily+Sync+to+Google+Sheets+%26+Notion+Guide+%7C+Step-by-step+rollout+guide+for+the+Yahoo+Finance+Ops+Pack%3A+import+the+3-node+n8n+daily+sync+JSON+%28Schedule+Trigger%2C+Fetch+Data+HTTP+Request%2C+Upsert+Sheet%29%2C+map+the+5-column+schema%2C+set+up+Notion+Table%2C+Pipeline%2C+and+Alerts+views%2C+and+run+the+free+MIT+snapshot+audit+CLI." target="_blank" rel="noopener">Save Blueprint to Pinterest</a>
+        <a class="btn-secondary" href="../">Back to Product Page</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Listingrail Ops Packs by benthepythondev. <a href="../">Product page</a> | <a href="../../yahoo-finance-ops-pack.md">Markdown twin</a> | <a href="mailto:benthepythondev0@gmail.com">Support</a></span>
+    </div>
+  </footer>
+
+  <script src="../../packs.js" defer></script>
+</body>
+</html>

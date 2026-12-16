@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yahoo Finance Ops Pack ($129 One-Time) | Private Capital Ops n8n &amp; CSV Kit</title>
+  <meta name="description" content="Private Capital Ops workflow kit for Yahoo Finance metric syncs: 3-node n8n JSON, 800-row 5-col sample CSV, Notion 3-view blueprint, ROI calculator, and playbook. $129 one-time.">
+  <link rel="canonical" href="https://listingrail.com/packs/yahoo-finance-ops-pack/">
+  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/yahoo-finance-ops-pack.md" title="Markdown version">
+  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/llms.txt" title="Packs LLM reference">
+  <meta name="robots" content="index,follow">
+  <meta name="pinterest-rich-pin" content="true">
+
+  <!-- Open Graph Product Rich Pin & Visual Search Metadata -->
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/yahoo-finance-ops-pack/">
+  <meta property="og:title" content="Yahoo Finance Ops Pack ($129 One-Time)">
+  <meta property="og:description" content="Private Capital Ops workflow kit for Yahoo Finance metric syncs: 3-node n8n JSON, 800-row 5-col sample CSV, Notion 3-view blueprint, ROI calculator, and playbook. $129 one-time.">
+  <meta property="og:image" content="https://listingrail.com/packs/yahoo-finance-ops-pack/pin-ledger-schema-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="og:image:alt" content="Vertical 2:3 financial ledger preview of the Yahoo Finance Ops Pack showing the 5-column 800-row sample dataset schema, 5 included files, and $129 one-time pricing on mineral alabaster paper.">
+  <meta property="og:availability" content="instock">
+  <meta property="product:price:amount" content="129.00">
+  <meta property="product:price:currency" content="USD">
+  <meta property="product:availability" content="instock">
+  <meta property="product:condition" content="new">
+  <meta property="product:brand" content="benthepythondev">
+  <meta property="product:retailer_item_id" content="yahoo-finance-ops-pack">
+  <meta property="article:published_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yahoo Finance Ops Pack ($129 One-Time)">
+  <meta name="twitter:description" content="3-node n8n daily sync JSON, 800-row 5-col sample CSV, Notion 3-view blueprint, ROI calculator, and playbook. $129 one-time.">
+  <meta name="twitter:image" content="https://listingrail.com/packs/yahoo-finance-ops-pack/pin-ledger-schema-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap">
+  <link rel="stylesheet" href="../packs.css">
+  <style>
+    :root {
+      --paper: #F6F7F4;
+      --surface: #FFFFFF;
+      --surface-tint: #ECEFE9;
+      --ink: #111820;
+      --ink-muted: #42505D;
+      --ink-subtle: #566573;
+      --rule: #111820;
+      --rule-soft: #CFD6D0;
+      --accent: #0E4D64;
+      --accent-hover: #0A3A4C;
+      --accent-soft: #E1EFF3;
+      --ok: #166534;
+      --warn: #9A3412;
+      --code-bg: #111820;
+      --code-ink: #EEF2F5;
+      --link: #0E4D64;
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    ::selection { background: #0E4D64; color: #FFFFFF; }
+    body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+    h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+    .site-header { border-bottom: 2px solid var(--rule); background: var(--paper); }
+    .brand-link { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .top-nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    .top-nav a:hover { color: var(--accent); text-decoration: underline; }
+    .btn-primary, .top-nav a.btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 24px; background: var(--accent); color: #FFFFFF;
+      font-weight: 600; font-size: 1rem; text-decoration: none; border: 2px solid var(--accent);
+      transition: background 180ms ease, transform 160ms ease;
+    }
+    .btn-primary:hover, .top-nav a.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; text-decoration: none; }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 20px; background: var(--surface); color: var(--ink);
+      font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 2px solid var(--rule);
+      transition: background 180ms ease;
+    }
+    .btn-secondary:hover { background: var(--surface-tint); color: var(--ink); }
+
+    .hero-section { padding: 56px 0 48px; border-bottom: 2px solid var(--rule); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 40px; align-items: start; }
+    .hero-copy, .ledger-panel, .calc-panel, .inspector-box, .pin-card, .deliverable-row > div { min-width: 0; max-width: 100%; }
+    code { overflow-wrap: anywhere; }
+    .hero-copy h1 { font-size: clamp(2.4rem, 4.4vw, 3.65rem); line-height: 1.04; margin: 0 0 20px; max-width: 18ch; }
+    .hero-lead { font-size: 1.12rem; line-height: 1.58; color: var(--ink-muted); max-width: 56ch; margin: 0 0 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 22px; }
+    .hero-terms { font-size: 0.92rem; color: var(--ink-muted); max-width: 56ch; margin: 0; }
+    .answer-box {
+      margin-top: 22px; padding: 16px 20px; background: var(--surface-tint);
+      max-width: 58ch; font-size: 0.95rem; line-height: 1.55;
+    }
+    .answer-box p { margin: 0; }
+
+    .ledger-panel {
+      background: var(--surface); border: 2px solid var(--rule); padding: 22px 24px;
+    }
+    .ledger-panel-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      border-bottom: 2px solid var(--rule); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .ledger-panel-head strong { font-family: var(--font-mono); font-size: 0.92rem; color: var(--accent); }
+    .ledger-panel-head span { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted); }
+    .ledger-mini-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 16px; }
+    .ledger-mini-table th { text-align: left; padding: 8px 8px; background: var(--surface-tint); border-bottom: 2px solid var(--rule); font-weight: 600; }
+    .ledger-mini-table td { padding: 8px 8px; border-bottom: 1px solid var(--rule-soft); font-variant-numeric: tabular-nums; }
+    .ledger-mini-table .num { text-align: right; }
+    .ledger-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .ledger-stats div { background: var(--surface-tint); padding: 10px 12px; }
+    .ledger-stats b { display: block; font-family: var(--font-mono); font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .ledger-stats span { display: block; font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+
+    .section-block { padding: 64px 0; border-bottom: 1px solid var(--rule-soft); }
+    .section-block.tinted { background: var(--surface-tint); }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .section-head h2 { font-size: clamp(1.8rem, 3vw, 2.45rem); line-height: 1.1; margin: 0; }
+    .section-intro { font-size: 1.02rem; color: var(--ink-muted); max-width: 66ch; margin: 0 0 28px; }
+
+    .workbench-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); gap: 36px; align-items: start; }
+    .calc-panel { background: var(--code-bg); color: var(--code-ink); padding: 28px; border: 2px solid var(--rule); }
+    .calc-panel h3 { font-family: var(--font-display); font-size: 1.5rem; color: #FFFFFF; margin: 0 0 8px; }
+    .calc-panel .hint { color: #B8C7D4; font-size: 0.92rem; margin: 0 0 18px; }
+    .calc-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .calc-inputs label { display: block; font-size: 0.86rem; color: #D3DFE8; margin-bottom: 6px; }
+    .calc-inputs input, .calc-inputs select {
+      width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #3C5366;
+      background: #1A2633; color: #FFFFFF; font-family: var(--font-mono); font-size: 0.98rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-outputs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+      margin-top: 20px; padding-top: 18px; border-top: 1px solid #2D3D4E;
+    }
+    .calc-outputs b { display: block; font-family: var(--font-mono); font-size: 1.45rem; color: #8BD3E6; font-variant-numeric: tabular-nums; }
+    .calc-outputs span { display: block; font-size: 0.82rem; color: #B8C7D4; margin-top: 4px; }
+    .calc-verdict { margin: 16px 0 0; font-size: 0.94rem; color: #E2EBF2; }
+
+    .inspector-box { background: var(--surface); border: 2px solid var(--rule); }
+    .tab-bar { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--rule); background: var(--surface-tint); }
+    .tab-bar button {
+      appearance: none; border: 0; border-right: 1px solid var(--rule-soft); background: transparent;
+      padding: 12px 16px; min-height: 44px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+      color: var(--ink-muted); cursor: pointer;
+    }
+    .tab-bar button[aria-selected="true"] { background: var(--ink); color: #FFFFFF; }
+    .tab-panel { padding: 20px 22px; }
+    .tab-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-panel-head span { font-family: var(--font-mono); font-size: 0.86rem; color: var(--ink-muted); }
+    .copy-btn {
+      min-height: 40px; padding: 6px 14px; border: 2px solid var(--rule); background: var(--surface);
+      color: var(--ink); font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--surface-tint); }
+    .code-pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 16px 18px; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.55; margin: 0;
+    }
+    .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+    .data-table th { text-align: left; padding: 11px 12px; background: var(--surface-tint); border-bottom: 2px solid var(--rule); font-weight: 600; white-space: nowrap; }
+    .data-table td { padding: 11px 12px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+    .data-table td.mono { white-space: nowrap; }
+    .data-table tr.is-ours td { background: var(--accent-soft); }
+    .data-table .num { text-align: right; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .pin-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .pin-card { margin: 0; background: var(--surface); border: 2px solid var(--rule); display: flex; flex-direction: column; }
+    .pin-frame { background: var(--surface-tint); border-bottom: 2px solid var(--rule); overflow: hidden; }
+    .pin-frame img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+    .pin-meta { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
+    .pin-meta h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 0 0 8px; line-height: 1.24; }
+    .pin-meta p { font-size: 0.92rem; color: var(--ink-muted); margin: 0 0 16px; flex: 1; }
+    .pin-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .pin-save { min-height: 44px; padding: 9px 14px; font-size: 0.88rem; }
+    .pin-raw { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
+    .feed-strip {
+      margin-top: 24px; padding: 16px 20px; background: var(--surface); border: 2px solid var(--rule);
+      display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font-size: 0.92rem;
+    }
+    .feed-strip a { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600; }
+
+    .deliverable-list { border-top: 2px solid var(--rule); }
+    .deliverable-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 16px 32px;
+      padding: 20px 0; border-bottom: 1px solid var(--rule-soft);
+    }
+    .deliverable-row h3 { font-family: var(--font-body); font-size: 1.04rem; font-weight: 700; margin: 0 0 4px; }
+    .deliverable-row p { margin: 0; color: var(--ink-muted); }
+    .spec-meta { font-family: var(--font-mono); font-size: 0.84rem; color: var(--accent); }
+
+    .two-col-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+    .tradeoff-item, .faq-item { border-top: 2px solid var(--rule); padding-top: 16px; }
+    .tradeoff-item h3, .faq-item h3 { font-family: var(--font-body); font-size: 1.04rem; font-weight: 700; margin: 0 0 8px; }
+    .tradeoff-item p, .faq-item p { margin: 0; color: var(--ink-muted); font-size: 0.95rem; }
+
+    .cta-close { background: #111820; color: #F6F7F4; padding: 64px 0; }
+    .cta-close h2 { color: #FFFFFF; font-size: clamp(2rem, 3.4vw, 2.7rem); margin: 0 0 14px; max-width: 24ch; }
+    .cta-close p { color: #C5D3DF; max-width: 60ch; margin: 0 0 26px; font-size: 1.02rem; }
+    .cta-close .btn-primary { background: #8BD3E6; color: #111820; border-color: #8BD3E6; }
+    .cta-close .btn-primary:hover { background: #A9E1F0; border-color: #A9E1F0; color: #111820; }
+    .cta-close .btn-secondary { background: transparent; color: #F6F7F4; border-color: #6B8296; }
+    .cta-close .btn-secondary:hover { background: #1A2633; color: #FFFFFF; }
+
+    .site-footer { padding: 36px 0; background: var(--paper); color: var(--ink-muted); border-top: 2px solid var(--rule); font-size: 0.9rem; }
+    .site-footer a { color: var(--accent); font-weight: 500; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 28px; align-items: center; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .workbench-grid, .deliverable-row, .two-col-list, .pin-gallery { grid-template-columns: 1fr; }
+      .calc-inputs { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 18px; }
+      .hero-section { padding: 36px 0 36px; }
+      .section-block { padding: 44px 0; }
+      .ledger-stats, .calc-outputs { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","@id":"https://listingrail.com/packs/yahoo-finance-ops-pack/#product","name":"Yahoo Finance Ops Pack","sku":"yahoo-finance-ops-pack","category":"Business & Industrial > Software > Workflow Automation Templates","description":"Private Capital Ops workflow kit for Yahoo Finance metric syncs: 3-node n8n JSON, 800-row 5-col sample CSV, Notion 3-view blueprint, ROI calculator, and playbook. $129 one-time.","image":["https://listingrail.com/packs/yahoo-finance-ops-pack/pin-ledger-schema-2x3.png","https://listingrail.com/packs/yahoo-finance-ops-pack/pin-n8n-sync-architecture-2x3.png","https://listingrail.com/packs/yahoo-finance-ops-pack/pin-year1-cost-benchmark-2x3.png"],"brand":{"@type":"Brand","name":"benthepythondev"},"offers":{"@type":"Offer","url":"https://benthepythondev.gumroad.com/l/fdgec","price":"129.00","priceCurrency":"USD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"benthepythondev","url":"https://benthepythondev.gumroad.com/"}}},{"@type":"SoftwareApplication","@id":"https://listingrail.com/packs/yahoo-finance-ops-pack/#software","name":"Yahoo Finance Ops Pack","applicationCategory":"BusinessApplication","operatingSystem":"n8n, Google Sheets, Microsoft Excel, Notion","softwareVersion":"1.0","url":"https://listingrail.com/packs/yahoo-finance-ops-pack/","offers":{"@type":"Offer","price":"129.00","priceCurrency":"USD","url":"https://benthepythondev.gumroad.com/l/fdgec"}},{"@type":"TechArticle","@id":"https://listingrail.com/packs/yahoo-finance-ops-pack/#article","headline":"Yahoo Finance Ops Pack: Private Capital Ops n8n Workflow, 800-Row CSV & Notion Blueprint","description":"Private Capital Ops workflow kit for Yahoo Finance metric syncs: 3-node n8n JSON, 800-row 5-col sample CSV, Notion 3-view blueprint, ROI calculator, and playbook. $129 one-time.","url":"https://listingrail.com/packs/yahoo-finance-ops-pack/","datePublished":"2026-12-16T00:00:00Z","dateModified":"2026-12-16T00:00:00Z","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"publisher":{"@type":"Organization","name":"Listingrail","url":"https://listingrail.com"},"image":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-ledger-schema-2x3.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Listingrail","item":"https://listingrail.com/"},{"@type":"ListItem","position":2,"name":"Ops Packs","item":"https://listingrail.com/packs/"},{"@type":"ListItem","position":3,"name":"Yahoo Finance Ops Pack","item":"https://listingrail.com/packs/yahoo-finance-ops-pack/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What exact files come inside the Yahoo Finance Ops Pack ZIP?","acceptedAnswer":{"@type":"Answer","text":"The 9.11 KB instant download ZIP contains five files: yahoo-finance-ops-pack_workflow.json (3-node n8n workflow), yahoo-finance-ops-pack_sample_800.csv (800-row 5-column sample CSV), NOTION_TEMPLATE.md (Master Dashboard blueprint with Table, Pipeline, and Alerts views), yahoo-finance-ops-pack_calculator.csv (4-row ROI model), and PLAYBOOK.md (3-step setup checklist)."}},{"@type":"Question","name":"Does the pack include a live Yahoo Finance API key or live stock prices?","acceptedAnswer":{"@type":"Answer","text":"No. The 800-row CSV is synthetic benchmark data for verifying column mapping, and the n8n Fetch Data HTTP Request node ships ready for your own endpoint URL and credentials. For live Yahoo Finance quotes, fundamentals, and OHLCV history without API keys, teams commonly point the HTTP node at the benthepythondev/yahoo-finance-scraper Apify actor."}},{"@type":"Question","name":"How does the one-time $129 price compare to Koyfin, FMP, or Alpha Vantage?","acceptedAnswer":{"@type":"Answer","text":"Koyfin ($39-$299/mo billed annually), Financial Modeling Prep ($19-$99/mo annual, $29-$139/mo monthly), and Alpha Vantage Premium ($49.99-$249.99/mo) are recurring subscriptions for hosted terminals or raw API feeds. Yahoo Finance Ops Pack is a one-time $129 operational workflow template pack sold via Gumroad Merchant of Record with EU VAT and tax invoicing handled at checkout."}},{"@type":"Question","name":"Can I test the snapshot audit workflow for free before paying $129?","acceptedAnswer":{"@type":"Answer","text":"Yes. The companion open-source yahoo-finance-ops-pack-starter on GitHub (MIT license, zero third-party Python dependencies) lets you audit metric snapshot CSVs for stale feeds, large moves, currency changes, and duplicates locally before purchasing the n8n, Notion, and ROI bundle."}},{"@type":"Question","name":"What is the license and refund policy?","acceptedAnswer":{"@type":"Answer","text":"Gumroad acts as Merchant of Record with instant ZIP delivery and automatic VAT or sales tax invoices. One purchase covers internal team use inside your organization; resale or redistribution of the files is not permitted. Email benthepythondev0@gmail.com with your Gumroad receipt within 60 days for a refund."}}]},{"@type":"ImageObject","name":"Yahoo Finance Ops Pack: 800-Row Ledger Schema & n8n Kit ($129 One-Time)","description":"Vertical 2:3 financial ledger preview of the Yahoo Finance Ops Pack showing the 5-column 800-row sample dataset schema, 5 included files, and $129 one-time pricing on mineral alabaster paper.","contentUrl":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-ledger-schema-2x3.png","thumbnailUrl":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-ledger-schema-2x3.webp","width":1400,"height":2100,"encodingFormat":"image/png"},{"@type":"ImageObject","name":"3-Node n8n Yahoo Finance Daily Sync & Notion 3-View Ops Guide","description":"Vertical 2:3 dark slate-navy blueprint illustrating the 3-node Yahoo Finance Ops Pack Daily Sync n8n pipeline, Notion Master Dashboard 3 views, and free MIT snapshot audit CLI companion.","contentUrl":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-n8n-sync-architecture-2x3.png","thumbnailUrl":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-n8n-sync-architecture-2x3.webp","width":1400,"height":2100,"encodingFormat":"image/png"},{"@type":"ImageObject","name":"$129 One-Time Financial Ops Pack vs $468-$3,588/Yr Market Data SaaS","description":"Vertical 2:3 Year-1 cost comparison bar chart comparing the $129 one-time Yahoo Finance Ops Pack against Financial Modeling Prep, Koyfin, and Alpha Vantage annual subscription totals.","contentUrl":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-year1-cost-benchmark-2x3.png","thumbnailUrl":"https://listingrail.com/packs/yahoo-finance-ops-pack/pin-year1-cost-benchmark-2x3.webp","width":1400,"height":2100,"encodingFormat":"image/png"}]}</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../">Listingrail Ops Packs</a>
+      <nav class="top-nav" aria-label="Pack navigation">
+        <a href="#workbench">ROI Workbench</a>
+        <a href="#visual-catalog">2:3 Visual Pins</a>
+        <a href="#deliverables">Inside the ZIP</a>
+        <a href="#compare">Cost Benchmark</a>
+        <a href="guide/">Setup Guide</a>
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/fdgec" data-gumroad-checkout data-pack-slug="yahoo-finance-ops-pack" data-pack-price="129" target="_blank" rel="noopener">Get Pack ($129)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-section">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Own your Yahoo Finance ops pipeline for $129 once.</h1>
+          <p class="hero-lead">A compact Private Capital Ops kit pairing a 3-node n8n daily sync workflow, an 800-row 5-column schema benchmark CSV, a 3-view Notion Master Dashboard blueprint, an editable ROI calculator, and a quickstart setup playbook.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/fdgec" data-gumroad-checkout data-pack-slug="yahoo-finance-ops-pack" data-pack-price="129" target="_blank" rel="noopener">Buy on Gumroad ($129 one-time)</a>
+            <a class="btn-secondary" href="https://github.com/benthepythondev00/yahoo-finance-ops-pack-starter" target="_blank" rel="noopener">Try free MIT audit CLI</a>
+          </div>
+          <p class="hero-terms">Instant 9.11 KB ZIP download via Gumroad Merchant of Record (automatic EU VAT and tax invoices). Zero recurring per-seat fee. 60-day refund guarantee.</p>
+          <div class="answer-box">
+            <p><strong>Direct summary:</strong> Yahoo Finance Ops Pack gives finance and private capital ops teams a self-owned n8n Schedule Trigger -> HTTP Request -> Google Sheets upsert template plus an 800-row validation dataset and Notion alert blueprint. You connect your own live HTTP feed and Google Sheets credentials.</p>
+          </div>
+        </div>
+
+        <aside class="ledger-panel" aria-label="Sample dataset preview">
+          <div class="ledger-panel-head">
+            <strong>yahoo-finance-ops-pack_sample_800.csv</strong>
+            <span>5 cols / 800 rows</span>
+          </div>
+          <div class="table-scroll">
+            <table class="ledger-mini-table">
+              <thead>
+                <tr>
+                  <th>id</th>
+                  <th>entity_name</th>
+                  <th class="num">metric_value</th>
+                  <th>currency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">yahoo-finance-ops-pack-0001</td><td>Private Capital Ops Record 1</td><td class="num mono">$52.75</td><td class="mono">USD</td></tr>
+                <tr><td class="mono">yahoo-finance-ops-pack-0002</td><td>Private Capital Ops Record 2</td><td class="num mono">$56.50</td><td class="mono">USD</td></tr>
+                <tr><td class="mono">yahoo-finance-ops-pack-0003</td><td>Private Capital Ops Record 3</td><td class="num mono">$60.25</td><td class="mono">USD</td></tr>
+                <tr><td class="mono">yahoo-finance-ops-pack-0004</td><td>Private Capital Ops Record 4</td><td class="num mono">$64.00</td><td class="mono">USD</td></tr>
+                <tr><td class="mono">yahoo-finance-ops-pack-0005</td><td>Private Capital Ops Record 5</td><td class="num mono">$67.75</td><td class="mono">USD</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ledger-stats">
+            <div><b>3 nodes</b><span>n8n daily sync JSON</span></div>
+            <div><b>$910/mo</b><span>Default ROI model</span></div>
+            <div><b>9.11 KB</b><span>5 verified ZIP files</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="workbench" class="section-block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Interactive Payback Workbench &amp; Artifact Inspector</h2>
+        </div>
+        <p class="section-intro">Model your analyst hours and recurring tool spend using the exact default formula inside <code>yahoo-finance-ops-pack_calculator.csv</code>, then inspect all five files shipped in the ZIP before checkout.</p>
+
+        <div class="workbench-grid">
+          <div class="calc-panel" aria-label="Interactive Private Capital Ops ROI Calculator">
+            <h3>Private Capital Ops Payback Model</h3>
+            <p class="hint">Pre-loaded with the pack calculator defaults (800 monthly records, 14.0 hours saved/month, $65/hr analyst cost).</p>
+            <div class="calc-inputs">
+              <div>
+                <label for="yf-records">Monthly records synced</label>
+                <input id="yf-records" type="number" min="50" step="50" value="800">
+              </div>
+              <div>
+                <label for="yf-hours">Analyst hours saved / month</label>
+                <input id="yf-hours" type="number" min="1" step="0.5" value="14">
+              </div>
+              <div>
+                <label for="yf-rate">Blended analyst rate ($/hr)</label>
+                <input id="yf-rate" type="number" min="15" step="5" value="65">
+              </div>
+              <div>
+                <label for="yf-rival">Replaced SaaS seat ($/mo)</label>
+                <select id="yf-rival">
+                  <option value="0">$0/mo (manual spreadsheets only)</option>
+                  <option value="49">FMP Premium ($49/mo annual)</option>
+                  <option value="79" selected>Koyfin Premium ($79/mo annual)</option>
+                  <option value="99.99">Alpha Vantage 150 req/m ($99.99/mo)</option>
+                  <option value="209">Koyfin Advisor Core ($209/mo annual)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-outputs">
+              <div><b id="yf-out-monthly">$989</b><span>Monthly value + avoided SaaS</span></div>
+              <div><b id="yf-out-payback">0.6 wks</b><span>Payback on $129 pack</span></div>
+              <div><b id="yf-out-year1">$11,739</b><span>Year-1 net impact</span></div>
+            </div>
+            <p id="yf-verdict" class="calc-verdict">At 14.0 hrs/month ($65/hr) plus $79/mo avoided terminal seats, the $129 one-time pack breaks even in under one week.</p>
+          </div>
+
+          <div class="inspector-box" data-inspector>
+            <div class="tab-bar" role="tablist" aria-label="ZIP artifact preview tabs">
+              <button id="tab-csv" type="button" role="tab" aria-selected="true" aria-controls="panel-csv">Sample CSV (800)</button>
+              <button id="tab-n8n" type="button" role="tab" aria-selected="false" aria-controls="panel-n8n">n8n JSON (3 nodes)</button>
+              <button id="tab-notion" type="button" role="tab" aria-selected="false" aria-controls="panel-notion">Notion Blueprint</button>
+              <button id="tab-roi" type="button" role="tab" aria-selected="false" aria-controls="panel-roi">ROI Calculator</button>
+              <button id="tab-play" type="button" role="tab" aria-selected="false" aria-controls="panel-play">Playbook</button>
+            </div>
+
+            <div id="panel-csv" class="tab-panel" role="tabpanel" aria-labelledby="tab-csv">
+              <div class="tab-panel-head">
+                <span>yahoo-finance-ops-pack_sample_800.csv (first 8 of 800 rows)</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>id</th><th>entity_name</th><th class="num">metric_value</th><th>currency</th><th>captured_at</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="mono">yahoo-finance-ops-pack-0001</td><td>Private Capital Ops Record 1</td><td class="num mono">$52.75</td><td class="mono">USD</td><td class="mono">2026-12-01T09:15:00Z</td></tr><tr><td class="mono">yahoo-finance-ops-pack-0002</td><td>Private Capital Ops Record 2</td><td class="num mono">$56.50</td><td class="mono">USD</td><td class="mono">2026-12-01T09:30:00Z</td></tr><tr><td class="mono">yahoo-finance-ops-pack-0003</td><td>Private Capital Ops Record 3</td><td class="num mono">$60.25</td><td class="mono">USD</td><td class="mono">2026-12-01T09:45:00Z</td></tr><tr><td class="mono">yahoo-finance-ops-pack-0004</td><td>Private Capital Ops Record 4</td><td class="num mono">$64.00</td><td class="mono">USD</td><td class="mono">2026-12-01T10:00:00Z</td></tr><tr><td class="mono">yahoo-finance-ops-pack-0005</td><td>Private Capital Ops Record 5</td><td class="num mono">$67.75</td><td class="mono">USD</td><td class="mono">2026-12-01T10:15:00Z</td></tr><tr><td class="mono">yahoo-finance-ops-pack-0006</td><td>Private Capital Ops Record 6</td><td class="num mono">$71.50</td><td class="mono">USD</td><td class="mono">2026-12-01T10:30:00Z</td></tr><tr><td class="mono">yahoo-finance-ops-pack-0007</td><td>Private Capital Ops Record 7</td><td class="num mono">$75.25</td><td class="mono">USD</td><td class="mono">2026-12-01T10:45:00Z</td></tr><tr><td class="mono">yahoo-finance-ops-pack-0008</td><td>Private Capital Ops Record 8</td><td class="num mono">$79.00</td><td class="mono">USD</td><td class="mono">2026-12-01T11:00:00Z</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="panel-n8n" class="tab-panel" role="tabpanel" aria-labelledby="tab-n8n" hidden>
+              <div class="tab-panel-head">
+                <span>yahoo-finance-ops-pack_workflow.json (verbatim 3-node skeleton)</span>
+                <button class="copy-btn" type="button" data-copy-target="code-n8n">Copy JSON</button>
+              </div>
+              <pre id="code-n8n" class="code-pre">{
+  &quot;name&quot;: &quot;Yahoo Finance Ops Pack Daily Sync&quot;,
+  &quot;active&quot;: false,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;node-1&quot;,
+      &quot;name&quot;: &quot;Schedule Trigger&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.scheduleTrigger&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [
+        240,
+        300
+      ],
+      &quot;parameters&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;node-2&quot;,
+      &quot;name&quot;: &quot;Fetch Data&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [
+        500,
+        300
+      ],
+      &quot;parameters&quot;: {}
+    },
+    {
+      &quot;id&quot;: &quot;node-3&quot;,
+      &quot;name&quot;: &quot;Upsert Sheet&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.googleSheets&quot;,
+      &quot;typeVersion&quot;: 1,
+      &quot;position&quot;: [
+        760,
+        300
+      ],
+      &quot;parameters&quot;: {}
+    }
+  ],
+  &quot;connections&quot;: {
+    &quot;Schedule Trigger&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Fetch Data&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    },
+    &quot;Fetch Data&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Upsert Sheet&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    }
+  },
+  &quot;settings&quot;: {
+    &quot;executionOrder&quot;: &quot;v1&quot;
+  },
+  &quot;meta&quot;: {
+    &quot;instanceId&quot;: &quot;factory-core-yahoo-finance-ops-pack&quot;
+  }
+}</pre>
+            </div>
+
+            <div id="panel-notion" class="tab-panel" role="tabpanel" aria-labelledby="tab-notion" hidden>
+              <div class="tab-panel-head">
+                <span>NOTION_TEMPLATE.md (3 Master Dashboard views)</span>
+                <button class="copy-btn" type="button" data-copy-target="code-notion">Copy Markdown</button>
+              </div>
+              <pre id="code-notion" class="code-pre"># Yahoo Finance Ops Pack - Notion Workspace Blueprint
+
+## Yahoo Finance Ops Pack - Master Dashboard
+- View: Table
+- View: Pipeline
+- View: Alerts</pre>
+            </div>
+
+            <div id="panel-roi" class="tab-panel" role="tabpanel" aria-labelledby="tab-roi" hidden>
+              <div class="tab-panel-head">
+                <span>yahoo-finance-ops-pack_calculator.csv (4-row model)</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>section</th><th>parameter</th><th class="num">default_value</th><th>formula_or_notes</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Inputs</td><td class="mono">monthly_records</td><td class="num mono">800</td><td>Expected records processed per month</td></tr><tr><td>Inputs</td><td class="mono">hourly_analyst_rate_usd</td><td class="num mono">65.00</td><td>Blended ops team hourly cost</td></tr><tr><td>Model</td><td class="mono">hours_saved_per_month</td><td class="num mono">14.0</td><td>Automated sync and alerting time savings</td></tr><tr><td>Summary</td><td class="mono">estimated_monthly_roi_usd</td><td class="num mono">910.00</td><td>=hours_saved_per_month * hourly_analyst_rate_usd</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="panel-play" class="tab-panel" role="tabpanel" aria-labelledby="tab-play" hidden>
+              <div class="tab-panel-head">
+                <span>PLAYBOOK.md (3-step setup sequence)</span>
+                <button class="copy-btn" type="button" data-copy-target="code-play">Copy Playbook</button>
+              </div>
+              <pre id="code-play" class="code-pre"># Yahoo Finance Ops Pack - Setup Playbook
+
+- Vertical: private_capital_ops
+- Included workflow: yahoo-finance-ops-pack_workflow.json (import directly into n8n)
+- Included dataset: yahoo-finance-ops-pack_sample_800.csv (800 rows)
+- Included Notion blueprint: NOTION_TEMPLATE.md
+- Included spreadsheet calculator: yahoo-finance-ops-pack_calculator.csv
+
+## Quickstart
+1. Open n8n and import the JSON workflow file.
+2. Connect your HTTP source and Google Sheets credentials.
+3. Load the sample CSV and calculator CSV to verify schema mapping before enabling the schedule trigger.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visual-catalog" class="section-block tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Pinterest 2:3 Visual Search Catalog</h2>
+          <a href="guide/">Read the 3-node n8n walkthrough guide</a>
+        </div>
+        <p class="section-intro">Three high-resolution 2:3 vertical mockups built for Pinterest Product and Article Rich Pins. Save any card directly to your operations board or ingest the structured catalog feeds below.</p>
+        <div class="pin-gallery">
+        <figure class="pin-card">
+          <div class="pin-frame">
+            <img src="pin-ledger-schema-2x3.webp" alt="Vertical 2:3 financial ledger preview of the Yahoo Finance Ops Pack showing the 5-column 800-row sample dataset schema, 5 included files, and $129 one-time pricing on mineral alabaster paper." width="1000" height="1500" loading="eager">
+          </div>
+          <figcaption class="pin-meta">
+            <h3>Yahoo Finance Ops Pack: 800-Row Ledger Schema &amp; n8n Kit ($129 One-Time)</h3>
+            <p>Product Rich Pin mockup: 5-column 800-row sample CSV ledger and 5-file ZIP manifest.</p>
+            <div class="pin-actions">
+              <a class="btn-secondary pin-save" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fyahoo-finance-ops-pack%2F%3Futm_source%3Dpinterest%26utm_medium%3Drich_pin%26utm_campaign%3Dyahoo-finance-ops-pack%26utm_content%3Dpin_01_ledger_schema&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fyahoo-finance-ops-pack%2Fpin-ledger-schema-2x3.png&amp;description=Yahoo+Finance+Ops+Pack%3A+800-Row+CSV%2C+n8n+JSON+%26+Notion+Kit+%28%24129%29+%7C+Structured+Private+Capital+Ops+workflow+pack+for+Yahoo+Finance+metric+tracking%3A+800-row+5-column+sample+CSV%2C+3-node+n8n+daily+sync+JSON%2C+Notion+3-view+Master+Dashboard+blueprint%2C+ROI+savings+calculator+CSV%2C+and+quickstart+playbook.+Instant+9.11+KB+ZIP+on+Gumroad+%28%24129+one-time%29." target="_blank" rel="noopener">Save to Pinterest</a>
+              <a class="pin-raw" href="pin-ledger-schema-2x3.png" target="_blank" rel="noopener">1400x2100 PNG</a>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="pin-card">
+          <div class="pin-frame">
+            <img src="pin-n8n-sync-architecture-2x3.webp" alt="Vertical 2:3 dark slate-navy blueprint illustrating the 3-node Yahoo Finance Ops Pack Daily Sync n8n pipeline, Notion Master Dashboard 3 views, and free MIT snapshot audit CLI companion." width="1000" height="1500" loading="eager">
+          </div>
+          <figcaption class="pin-meta">
+            <h3>3-Node n8n Yahoo Finance Daily Sync &amp; Notion 3-View Ops Guide</h3>
+            <p>Article Rich Pin mockup: 3-node n8n daily sync blueprint and Notion Master Dashboard setup.</p>
+            <div class="pin-actions">
+              <a class="btn-secondary pin-save" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fyahoo-finance-ops-pack%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Drich_pin%26utm_campaign%3Dyahoo-finance-ops-pack%26utm_content%3Dpin_02_n8n_sync_architecture&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fyahoo-finance-ops-pack%2Fpin-n8n-sync-architecture-2x3.png&amp;description=3-Node+n8n+Yahoo+Finance+Daily+Sync+to+Google+Sheets+%26+Notion+Guide+%7C+Step-by-step+rollout+guide+for+the+Yahoo+Finance+Ops+Pack%3A+import+the+3-node+n8n+daily+sync+JSON+%28Schedule+Trigger%2C+Fetch+Data+HTTP+Request%2C+Upsert+Sheet%29%2C+map+the+5-column+schema%2C+set+up+Notion+Table%2C+Pipeline%2C+and+Alerts+views%2C+and+run+the+free+MIT+snapshot+audit+CLI." target="_blank" rel="noopener">Save to Pinterest</a>
+              <a class="pin-raw" href="pin-n8n-sync-architecture-2x3.png" target="_blank" rel="noopener">1400x2100 PNG</a>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="pin-card">
+          <div class="pin-frame">
+            <img src="pin-year1-cost-benchmark-2x3.webp" alt="Vertical 2:3 Year-1 cost comparison bar chart comparing the $129 one-time Yahoo Finance Ops Pack against Financial Modeling Prep, Koyfin, and Alpha Vantage annual subscription totals." width="1000" height="1500" loading="eager">
+          </div>
+          <figcaption class="pin-meta">
+            <h3>$129 One-Time Financial Ops Pack vs $468-$3,588/Yr Market Data SaaS</h3>
+            <p>Visual search benchmark pin: verified Dec 2026 Year-1 cost comparison and ROI payback math.</p>
+            <div class="pin-actions">
+              <a class="btn-secondary pin-save" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fyahoo-finance-ops-pack%2F%3Futm_source%3Dpinterest%26utm_medium%3Drich_pin%26utm_campaign%3Dyahoo-finance-ops-pack%26utm_content%3Dpin_03_year1_cost_benchmark%23compare&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fyahoo-finance-ops-pack%2Fpin-year1-cost-benchmark-2x3.png&amp;description=%24129+One-Time+Yahoo+Finance+Ops+Pack+vs+%24468-%243%2C588%2FYr+Data+SaaS+%7C+Verified+Dec+2026+Year-1+cost+comparison+pitting+the+one-time+%24129+Yahoo+Finance+Ops+Pack+against+recurring+subscriptions+%28Koyfin+%2439-%24299%2Fmo%2C+Financial+Modeling+Prep+%2419-%2499%2Fmo+annual%2C+Alpha+Vantage+%2449.99-%24249.99%2Fmo%29+with+editable+14+hrs%2Fmonth+analyst+ROI+payback+math." target="_blank" rel="noopener">Save to Pinterest</a>
+              <a class="pin-raw" href="pin-year1-cost-benchmark-2x3.png" target="_blank" rel="noopener">1400x2100 PNG</a>
+            </div>
+          </figcaption>
+        </figure>
+        </div>
+        <div class="feed-strip">
+          <strong>Machine-readable catalog feeds:</strong>
+          <a href="pinterest-catalog.csv">pinterest-catalog.csv</a>
+          <a href="catalog.xml">catalog.xml (RSS 2.0)</a>
+          <a href="pinterest-catalog.json">pinterest-catalog.json</a>
+          <a href="../yahoo-finance-ops-pack.md">Markdown twin</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="deliverables" class="section-block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Exact contents of the 9.11 KB ZIP archive</h2>
+        </div>
+        <p class="section-intro">Every filename, byte count, row total, and node count below matches the live Gumroad download archive verified directly on disk.</p>
+        <div class="deliverable-list">
+        <div class="deliverable-row">
+          <div>
+            <h3>Importable n8n Workflow (yahoo-finance-ops-pack_workflow.json)</h3>
+            <p class="spec-meta">1,234 B, 3 connected nodes</p>
+          </div>
+          <p>Named Yahoo Finance Ops Pack Daily Sync. Connects Schedule Trigger -&gt; Fetch Data (HTTP Request) -&gt; Upsert Sheet (Google Sheets) so you plug in your preferred Yahoo Finance HTTP endpoint and sheet ID.</p>
+        </div>
+        <div class="deliverable-row">
+          <div>
+            <h3>Structured Sample Dataset (yahoo-finance-ops-pack_sample_800.csv)</h3>
+            <p class="spec-meta">73,445 B, 800 rows, 5 columns</p>
+          </div>
+          <p>Populated synthetic schema benchmark across id, entity_name, metric_value (49.00 to 495.25), currency (USD), and ISO-8601 captured_at timestamps (2026-12-01 to 2026-12-09) for dry-run sheet mapping.</p>
+        </div>
+        <div class="deliverable-row">
+          <div>
+            <h3>Notion Workspace Blueprint (NOTION_TEMPLATE.md)</h3>
+            <p class="spec-meta">Master Dashboard, 3 views</p>
+          </div>
+          <p>Defines the core Master Dashboard structure for Private Capital Ops teams: Table ledger, Pipeline review board, and Alerts view for exception triage.</p>
+        </div>
+        <div class="deliverable-row">
+          <div>
+            <h3>ROI Spreadsheet Calculator (yahoo-finance-ops-pack_calculator.csv)</h3>
+            <p class="spec-meta">Editable 4-row savings model</p>
+          </div>
+          <p>Models monthly_records (800), hourly_analyst_rate_usd ($65.00), hours_saved_per_month (14.0), and estimated_monthly_roi_usd ($910.00) in Excel or Google Sheets.</p>
+        </div>
+        <div class="deliverable-row">
+          <div>
+            <h3>Quickstart Setup Playbook (PLAYBOOK.md)</h3>
+            <p class="spec-meta">3-step rollout checklist</p>
+          </div>
+          <p>Covers n8n JSON import, HTTP data source plus Google Sheets credential wiring, and sample CSV validation before activating your recurring schedule.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section-block tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Year-1 Cost Comparison (Verified Dec 16, 2026)</h2>
+        </div>
+        <p class="section-intro">Transparent benchmark against leading hosted market terminals and financial data APIs. Recurring platforms make sense when you need licensed multi-decade fundamentals out of the box; this pack wins when you already have a Yahoo Finance HTTP feed and want clean workflow ownership.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Listed Price</th>
+                <th>Year-1 Total</th>
+                <th>Delivery Model</th>
+                <th>Best Fit</th>
+                <th>Key Tradeoff</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr class="is-ours"><td><strong>Yahoo Finance Ops Pack (Gumroad)</strong></td><td class="mono">$129 once</td><td class="mono"><strong>$129</strong></td><td>3-node n8n JSON + 800-row CSV + Notion + ROI CSV</td><td>Private capital and finance ops teams wiring a self-owned sheet and alert workflow without seat fees</td><td>You supply your own n8n instance and live HTTP market data source</td></tr>
+          <tr><td><strong>Financial Modeling Prep API</strong></td><td class="mono">$19-$99/mo (annual)</td><td class="mono"><strong>$228-$1,188</strong></td><td>Hosted equity &amp; fundamentals REST API ($29-$139/mo monthly)</td><td>Developers needing licensed 5Y-30Y historical financials, ratios, and 13F endpoints</td><td>API subscription only; commercial display license separate; no n8n or Notion ops boilerplate</td></tr>
+          <tr><td><strong>Koyfin</strong></td><td class="mono">$39-$299/mo (annual)</td><td class="mono"><strong>$468-$3,588</strong></td><td>Hosted web terminal (Plus $39, Premium $79, Advisor $209-$299)</td><td>Analysts and RIAs wanting interactive charting, 10Y estimates, and client PDF decks</td><td>Recurring per-seat SaaS inside Koyfin; no self-hosted n8n JSON pipeline</td></tr>
+          <tr><td><strong>Alpha Vantage Premium</strong></td><td class="mono">$49.99-$249.99/mo</td><td class="mono"><strong>$499-$2,499</strong></td><td>Hosted market &amp; options API key (75 to 1,200 req/min)</td><td>Quant and data teams needing high-throughput US equity and options API keys</td><td>Raw API access only; ops teams still build schedule sync, sheet upsert, and alert tracking</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tradeoffs" class="section-block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Honest scope, prerequisites, and free alternatives</h2>
+        </div>
+        <p class="section-intro">Read these four boundaries before purchasing so there are zero surprises after unzipping.</p>
+        <div class="two-col-list">
+        <div class="tradeoff-item">
+          <h3>Bring your own HTTP market data source</h3>
+          <p>The Fetch Data node in yahoo-finance-ops-pack_workflow.json ships with empty parameters so you can bind your own HTTP feed (such as the benthepythondev/yahoo-finance-scraper Apify actor, an internal gateway, or a licensed market API) without hard-coded secrets.</p>
+        </div>
+        <div class="tradeoff-item">
+          <h3>800-row CSV is synthetic schema test data</h3>
+          <p>Every record in yahoo-finance-ops-pack_sample_800.csv uses structured benchmark rows (Private Capital Ops Record 1 through 800, 49.00 to 495.25 USD) so you can validate Google Sheets upsert columns and downstream formulas before attaching live tickers.</p>
+        </div>
+        <div class="tradeoff-item">
+          <h3>Lightweight starter scaffold, not a hosted terminal</h3>
+          <p>The entire ZIP is 9.11 KB across 5 plain files (JSON, CSV, Markdown). There is no hosted dashboard, no bundled OAuth connectors, and no per-seat cloud login on our servers.</p>
+        </div>
+        <div class="tradeoff-item">
+          <h3>Pair with our free MIT snapshot audit CLI before buying</h3>
+          <p>If you want to verify snapshot drift, stale feeds, duplicate timestamps, or currency flips in Python right now at $0, start with the open-source yahoo-finance-ops-pack-starter repository first.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-block tinted">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="two-col-list">
+        <div class="faq-item">
+          <h3>What exact files come inside the Yahoo Finance Ops Pack ZIP?</h3>
+          <p>The 9.11 KB instant download ZIP contains five files: yahoo-finance-ops-pack_workflow.json (3-node n8n workflow), yahoo-finance-ops-pack_sample_800.csv (800-row 5-column sample CSV), NOTION_TEMPLATE.md (Master Dashboard blueprint with Table, Pipeline, and Alerts views), yahoo-finance-ops-pack_calculator.csv (4-row ROI model), and PLAYBOOK.md (3-step setup checklist).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the pack include a live Yahoo Finance API key or live stock prices?</h3>
+          <p>No. The 800-row CSV is synthetic benchmark data for verifying column mapping, and the n8n Fetch Data HTTP Request node ships ready for your own endpoint URL and credentials. For live Yahoo Finance quotes, fundamentals, and OHLCV history without API keys, teams commonly point the HTTP node at the benthepythondev/yahoo-finance-scraper Apify actor.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does the one-time $129 price compare to Koyfin, FMP, or Alpha Vantage?</h3>
+          <p>Koyfin ($39-$299/mo billed annually), Financial Modeling Prep ($19-$99/mo annual, $29-$139/mo monthly), and Alpha Vantage Premium ($49.99-$249.99/mo) are recurring subscriptions for hosted terminals or raw API feeds. Yahoo Finance Ops Pack is a one-time $129 operational workflow template pack sold via Gumroad Merchant of Record with EU VAT and tax invoicing handled at checkout.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I test the snapshot audit workflow for free before paying $129?</h3>
+          <p>Yes. The companion open-source yahoo-finance-ops-pack-starter on GitHub (MIT license, zero third-party Python dependencies) lets you audit metric snapshot CSVs for stale feeds, large moves, currency changes, and duplicates locally before purchasing the n8n, Notion, and ROI bundle.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the license and refund policy?</h3>
+          <p>Gumroad acts as Merchant of Record with instant ZIP delivery and automatic VAT or sales tax invoices. One purchase covers internal team use inside your organization; resale or redistribution of the files is not permitted. Email benthepythondev0@gmail.com with your Gumroad receipt within 60 days for a refund.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-close">
+      <div class="wrap">
+        <h2>Import the 3-node sync and own your market ledger today.</h2>
+        <p>Instant 9.11 KB ZIP archive via Gumroad Merchant of Record ($129 one-time). Or inspect the free open-source Python snapshot auditor and live Apify Yahoo Finance actor first.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/fdgec" data-gumroad-checkout data-pack-slug="yahoo-finance-ops-pack" data-pack-price="129" target="_blank" rel="noopener">Buy Yahoo Finance Ops Pack ($129)</a>
+          <a class="btn-secondary" href="https://github.com/benthepythondev00/yahoo-finance-ops-pack-starter" target="_blank" rel="noopener">Free MIT Snapshot Audit CLI</a>
+          <a class="btn-secondary" href="https://apify.com/benthepythondev/yahoo-finance-scraper" target="_blank" rel="noopener">Live Apify Yahoo Finance Actor</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Listingrail Ops Packs by benthepythondev. Sold via Gumroad Merchant of Record.</span>
+      <div class="footer-links">
+        <a href="../">All Ops Packs</a>
+        <a href="guide/">Setup Guide</a>
+        <a href="../yahoo-finance-ops-pack.md">Markdown</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="mailto:benthepythondev0@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../packs.js" defer></script>
+  <script>
+    (function () {
+      var recEl = document.getElementById('yf-records');
+      var hrsEl = document.getElementById('yf-hours');
+      var rateEl = document.getElementById('yf-rate');
+      var rivalEl = document.getElementById('yf-rival');
+      var outMonthly = document.getElementById('yf-out-monthly');
+      var outPayback = document.getElementById('yf-out-payback');
+      var outYear1 = document.getElementById('yf-out-year1');
+      var verdict = document.getElementById('yf-verdict');
+      var packCost = 129;
+
+      function fmtUsd(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function recalc() {
+        var hrs = Math.max(0.5, Number(hrsEl && hrsEl.value) || 0);
+        var rate = Math.max(10, Number(rateEl && rateEl.value) || 0);
+        var rival = Math.max(0, Number(rivalEl && rivalEl.value) || 0);
+        var laborMonthly = hrs * rate;
+        var totalMonthly = laborMonthly + rival;
+        var weeklyVal = totalMonthly / 4.33;
+        var paybackWeeks = packCost / Math.max(1, weeklyVal);
+        var year1Net = (totalMonthly * 12) - packCost;
+
+        if (outMonthly) outMonthly.textContent = fmtUsd(totalMonthly);
+        if (outPayback) outPayback.textContent = paybackWeeks < 1 ? paybackWeeks.toFixed(1) + ' wks' : paybackWeeks.toFixed(1) + ' wks';
+        if (outYear1) outYear1.textContent = fmtUsd(year1Net);
+        if (verdict) {
+          verdict.textContent = 'At ' + hrs.toFixed(1) + ' hrs/month ($' + rate.toFixed(0) + '/hr) plus $' + Math.round(rival) +
+            '/mo avoided subscription spend, the $' + packCost + ' one-time pack breaks even in ' +
+            (paybackWeeks < 1 ? 'under one week (' + paybackWeeks.toFixed(1) + ' wks).' : paybackWeeks.toFixed(1) + ' weeks.');
+        }
+      }
+
+      [recEl, hrsEl, rateEl, rivalEl].forEach(function (el) {
+        if (el) el.addEventListener('input', recalc);
+        if (el) el.addEventListener('change', recalc);
+      });
+      recalc();
+    })();
+  </script>
+</body>
+</html>
