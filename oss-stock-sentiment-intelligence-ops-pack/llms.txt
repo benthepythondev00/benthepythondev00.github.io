@@ -1,0 +1,57 @@
+# Stock Sentiment Intelligence Ops Pack, open-source starter (sentimentops)
+
+> Free MIT-licensed Python CLI that validates a stock sentiment observation CSV, calculates a mentions-weighted sentiment index against the prior window, ranks tickers and scores explainable alert priority locally. Zero dependencies, no upload.
+
+Docs: https://benthepythondev00.github.io/oss-stock-sentiment-intelligence-ops-pack/
+Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-stock-sentiment-intelligence-ops-pack
+Paid ops pack ($59 one-time, Gumroad): https://benthepythondev.gumroad.com/l/wacqv?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+License: MIT
+Verified: 2026-12-16
+
+## Install and run
+
+```bash
+git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-stock-sentiment-intelligence-ops-pack
+python3 -m sentimentops validate templates/sentiment.csv --as-of 2026-12-16
+python3 -m sentimentops analyze templates/sentiment.csv --as-of 2026-12-16
+python3 -m sentimentops entities templates/sentiment.csv --as-of 2026-12-16 --sort delta
+python3 -m sentimentops alerts templates/sentiment.csv --as-of 2026-12-16 --band medium
+```
+
+## Files
+
+- README.md: full guide, accepted CSV schemas, formulas and FAQ
+- SKILL.md: agent skill instructions
+- sentimentops/core.py: parsing, validation, weighted index and alert scoring
+- sentimentops/cli.py: command line interface
+- sentimentops/render.py: Markdown, table, JSON and CSV output
+- templates/sentiment.csv: 20 synthetic observations for 6 fictional tickers dated around 2026-12-16
+- templates/alert-config.json: editable weights, thresholds and bands
+- examples/sample-report.md: verified sample report
+- examples/sample-analysis.json: verified sample metrics JSON
+- examples/sample-entities.json: verified ticker ranking JSON
+- examples/sample-alerts.json: verified alert ranking JSON
+- tests/test_sentimentops.py: unit and CLI tests
+
+## Accepted columns
+
+Required: one of `ticker` or `entity_name`; one of `scraped_at` or `captured_at`; and either `sentiment_signal` (`BULLISH`, `NEUTRAL`, `BEARISH`) or a numeric score in `sentiment_score` or `metric_value` (-100 to 100). Optional: `name`, `source`, `mentions_24h` (or `mentions`), `rank`, `rank_24h_ago`, `mention_change_pct`, `engagement_ratio`, `id`. Exports from the Stock Sentiment Intelligence actor on Apify and the paid pack dataset (`id`, `entity_name`, `metric_value`, `currency`, `captured_at`) load directly.
+
+## Verified sample metrics (2026-12-16, 7-day window)
+
+- Tickers tracked: 6
+- Observations (all / current / prior): 20 / 11 / 9
+- Weighted sentiment index (current): +41.64
+- Weighted sentiment index (prior): +40.45
+- Index change: +1.19
+- Bullish / neutral / bearish tickers: 3 / 2 / 1
+- Alerts (high / medium / low): 1 / 2 / 3
+- Average mentions (latest snapshot): 167.50
+- Total mentions (latest snapshot): 1,005
+- Top rising ticker: CDRA (+50.00)
+- Top falling ticker: BRVQ (-200.00)
+
+## Paid companion pack
+
+The Stock Sentiment Intelligence Ops Pack ($59 one-time) includes a 400-row synthetic dataset (`id`, `entity_name`, `metric_value`, `currency`, `captured_at`), an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. Buy it at https://benthepythondev.gumroad.com/l/wacqv?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles

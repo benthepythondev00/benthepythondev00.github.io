@@ -1,0 +1,180 @@
+[
+  {
+    "ticker": "BRVQ",
+    "name": "Brevik Instruments",
+    "alert_score": 100,
+    "alert_band": "high",
+    "next_step": "Review negative drivers and sources before acting",
+    "signals": [
+      {
+        "reason": "sentiment index -100.00 at or below -50",
+        "points": 35.0
+      },
+      {
+        "reason": "sentiment fell 200.00 points vs prior window",
+        "points": 30.0
+      },
+      {
+        "reason": "mentions up +200.00%",
+        "points": 20.0
+      },
+      {
+        "reason": "rank up 5 place(s)",
+        "points": 15.0
+      }
+    ],
+    "label": "bearish",
+    "latest_signal": "bearish",
+    "sentiment_index": -100.0,
+    "prior_sentiment_index": 100.0,
+    "sentiment_delta": -200.0,
+    "direction": "falling",
+    "observations": 2,
+    "mentions_24h": 240.0,
+    "mention_change_pct": 200.0,
+    "rank": 1,
+    "rank_gain": 5,
+    "sources": [
+      "all-stocks"
+    ]
+  },
+  {
+    "ticker": "MREX",
+    "name": "Mirex Labs",
+    "alert_score": 35,
+    "alert_band": "medium",
+    "next_step": "Verify the positive catalyst while chatter is elevated",
+    "signals": [
+      {
+        "reason": "mentions up +180.00%",
+        "points": 20.0
+      },
+      {
+        "reason": "rank up 13 place(s)",
+        "points": 15.0
+      }
+    ],
+    "label": "bullish",
+    "latest_signal": "bullish",
+    "sentiment_index": 100.0,
+    "prior_sentiment_index": null,
+    "sentiment_delta": null,
+    "direction": "new",
+    "observations": 2,
+    "mentions_24h": 420.0,
+    "mention_change_pct": 180.0,
+    "rank": 2,
+    "rank_gain": 13,
+    "sources": [
+      "all-stocks"
+    ]
+  },
+  {
+    "ticker": "CDRA",
+    "name": "Cedara Robotics",
+    "alert_score": 30,
+    "alert_band": "medium",
+    "next_step": "Compare sources and separate headline noise from social chatter",
+    "signals": [
+      {
+        "reason": "rank up 5 place(s)",
+        "points": 15.0
+      },
+      {
+        "reason": "bullish and bearish observations in window",
+        "points": 15.0
+      }
+    ],
+    "label": "bullish",
+    "latest_signal": "bullish",
+    "sentiment_index": 50.0,
+    "prior_sentiment_index": 0.0,
+    "sentiment_delta": 50.0,
+    "direction": "rising",
+    "observations": 2,
+    "mentions_24h": 90.0,
+    "mention_change_pct": 80.0,
+    "rank": 3,
+    "rank_gain": 5,
+    "sources": [
+      "stocks",
+      "wallstreetbets"
+    ]
+  },
+  {
+    "ticker": "HLIO",
+    "name": "Helio Materials",
+    "alert_score": 10,
+    "alert_band": "low",
+    "next_step": "Collect another snapshot before acting",
+    "signals": [
+      {
+        "reason": "only 1 observation(s) in window",
+        "points": 10.0
+      }
+    ],
+    "label": "neutral",
+    "latest_signal": "neutral",
+    "sentiment_index": 0.0,
+    "prior_sentiment_index": 0.0,
+    "sentiment_delta": 0.0,
+    "direction": "flat",
+    "observations": 1,
+    "mentions_24h": 25.0,
+    "mention_change_pct": 25.0,
+    "rank": 8,
+    "rank_gain": 0,
+    "sources": [
+      "all-stocks"
+    ]
+  },
+  {
+    "ticker": "KRVA",
+    "name": "Korva Energy",
+    "alert_score": 10,
+    "alert_band": "low",
+    "next_step": "Low chatter: re-check after the next run",
+    "signals": [
+      {
+        "reason": "mentions down -77.27%",
+        "points": 10.0
+      }
+    ],
+    "label": "neutral",
+    "latest_signal": "neutral",
+    "sentiment_index": 0.0,
+    "prior_sentiment_index": 0.0,
+    "sentiment_delta": 0.0,
+    "direction": "flat",
+    "observations": 2,
+    "mentions_24h": 50.0,
+    "mention_change_pct": -77.27,
+    "rank": 9,
+    "rank_gain": 0,
+    "sources": [
+      "all-stocks"
+    ]
+  },
+  {
+    "ticker": "AURG",
+    "name": "Aurora Grid Labs",
+    "alert_score": 0,
+    "alert_band": "low",
+    "next_step": "No action: keep on the watchlist",
+    "signals": [],
+    "label": "bullish",
+    "latest_signal": "bullish",
+    "sentiment_index": 100.0,
+    "prior_sentiment_index": 100.0,
+    "sentiment_delta": 0.0,
+    "direction": "flat",
+    "observations": 2,
+    "mentions_24h": 180.0,
+    "mention_change_pct": 50.0,
+    "rank": 2,
+    "rank_gain": 1,
+    "sources": [
+      "all-stocks"
+    ]
+  }
+]
