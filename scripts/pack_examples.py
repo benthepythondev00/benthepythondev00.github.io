@@ -1,6 +1,8 @@
 """Worked spreadsheet examples. The free exercises and paid file excerpts are distinct."""
 
+import csv
 import json
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -61,6 +63,34 @@ class Guide:
     uses: dict[str, str]
 
 
+DOMAIN_EXERCISE = """domain,days_remaining,previous_tools,current_tools,expected_review
+catalog.example,7,5,5,Renewal
+studio.example,90,8,6,Inventory
+journal.example,40,4,4,Compare names
+shop.example,0,3,2,Renewal"""
+
+
+def domain_summary(exercise: str) -> str:
+    outcomes = Counter()
+    for row in csv.DictReader(exercise.splitlines()):
+        if int(row["days_remaining"]) <= 14:
+            outcome = "Renewal"
+        elif int(row["previous_tools"]) != int(row["current_tools"]):
+            outcome = "Inventory"
+        else:
+            outcome = "Compare names"
+        if row["expected_review"] != outcome:
+            raise ValueError(f"Incorrect review queue for {row['domain']}")
+        outcomes[outcome] += 1
+
+    def count(queue: str, label: str) -> str:
+        n = outcomes[queue]
+        return f"{n} {label}" + ("" if n == 1 else "s")
+
+    return (f"{count('Renewal', 'renewal check')}, {count('Inventory', 'inventory review')} "
+            f"and {count('Compare names', 'name comparison')}.")
+
+
 GUIDES = [
     # Onboarding inspector (app.js) and churnops sample-report.md, as of Dec 15.
     Guide(
@@ -80,7 +110,7 @@ OB-1047,Cinder Robotics Corp,4200,USD,Invoice Check,4200""",
         "In the separate churnops example dated December 15, seven accounts renew within 30 days for $6,600 in monthly recurring revenue. Filter the high-risk rows first. Lumen Grid ($1,500) and Cobalt Health ($900) account for $2,400. Review these accounts before recording any loss. Keep the renewal date and risk score outside the invoice total.",
         {
             "iaftw": "For onboarding, map the invoice ID to id and the invoice amount to metric_value. Keep stage in a separate column and use the original billing timestamp on retries.",
-            "pclgsc": "For renewal reviews, take a monthly revenue snapshot per account. Join the contract end date and payment history from your own records before ranking accounts. The free churnops scores above require those extra fields.",
+            "pclgsc": "For renewal reviews, take a monthly revenue snapshot per account. Join the contract end date and payment history from your own records before ranking accounts. The free churnops scores above require those extra fields. A customer with two open invoices still contributes just one monthly revenue snapshot. Group invoice lines before joining to the account or the renewal total will double.",
         },
     ),
     # Adapted from the intake starter worklist, 2026-12-15. All references are fictional.
@@ -98,7 +128,7 @@ HC-1012,0,0,0,0,0,0""",
         "Use 1 for a completed check and 0 for an open one. Insurance counts when marked verified or self-pay. In the December 15 worklist HC-1002 is due the next day. Assign the verification check before reviewing the missing consent on HC-1003, due December 19. Changing C3 to 1 should raise HC-1002 to 100.",
         "Does a complete checklist clear an appointment?",
         "The starter only totals recorded paperwork. It cannot verify coverage, assess care or decide whether to see someone. Keep billing balances separate from the checklist. A zero score means every check still needs review, even if a reminder was sent.",
-        {"tmwpgw": "Use a fictional intake ID for the sheet key and keep the five flags in your own test worksheet. The generic CSV has no patient fields or EHR connector. This exercise requires no live records, clinical notes or uploads."},
+        {"tmwpgw": "Use a fictional intake ID for the sheet key and keep the five flags in your own test worksheet. The generic CSV has no patient fields or EHR connector. This exercise requires no live records, clinical notes or uploads. Try two reminders for HC-1002. If each creates a fresh intake, the follow-up count is inflated. Store reminder times in a separate log and refresh the same paperwork row."},
     ),
     # The first row uses the defaults from the Zumper starter calculator.
     Guide(
@@ -116,7 +146,7 @@ Z-02,1725,1725,1200,15,820,1645""",
         "Preserve the source IDs and observation dates. Match the address, unit number, floor area and availability date before combining records. A repost alone is weak evidence of a change. Keep unknown concessions blank until confirmed and compare mandatory fees separately.",
         {
             "qulzg": "For the Zumper worksheet, store asking rent as the raw observation. Keep lease length and total credit beside it so you can reproduce the effective figure without overwriting the asking price.",
-            "vsdwj": "For Craigslist snapshots, retain the post ID and a separate unit key. Review reposts before counting new inventory. You supply permitted exports for both sources.",
+            "vsdwj": "For Craigslist snapshots, retain the post ID and a separate unit key. Review reposts before counting new inventory. You supply permitted exports for both sources. A useful cross-check is the full term cost. Z-01 totals $19,500 after the credit against $19,800 for CL-01. The longer offer Z-02 costs $24,675 over its term, so compare monthly costs when lease lengths differ.",
         },
     ),
     # LS IDs, grades and checks come from the local_audit.py example report.
@@ -136,7 +166,7 @@ LS-1004,Sample Pet Grooming,0,F""",
         "Use the place ID from a permitted Maps export as the join key and cross-check address and phone. Two shops can share a name and a booking number. Hold mismatches for review before assigning a profile fix. A grade is a checklist result and cannot predict rankings or citations.",
         {
             "pmtpup": "For repeat audits, store an audit ID and observation date with the total. Keep the detailed checklist alongside it so changes in score can be traced to individual checks.",
-            "boyksz": "For the Maps inventory, reconcile branch identities and duplicate locations first. Record the place ID and capture time before adding the audit score. The workflow supplies no Maps credentials or business directory.",
+            "boyksz": "For the Maps inventory, reconcile branch identities and duplicate locations first. Record the place ID and capture time before adding the audit score. The workflow supplies no Maps credentials or business directory. Keep a second table for old and replacement place IDs. If a location moves, verify its new address before carrying any previous profile flags into the next branch report.",
         },
     ),
     # sentimentops examples/sample-report.md. The token example below is a separate exercise.
@@ -155,7 +185,7 @@ CDRA,50,90,0,50,50""",
         "Use an asset identifier and a fixed time window. For example, 40 mentions rising to 46 is a 15% increase. Flag it for source review, then check that the token symbol was not reused. A missing prior window has no growth rate. These exercises describe discussion activity only.",
         {
             "wacqv": "Use positive mention counts for the change detector. Keep the signed index in a separate column because the n8n example rejects zero and negative inputs. The sentimentops report uses richer observations than the five-field CSV.",
-            "gkjhpr": "For a separate crypto watchlist, use a network and asset ID as the key. Keep counts apart from price data and label the unit explicitly in your sheet. This template needs a user-supplied source.",
+            "gkjhpr": "For a separate crypto watchlist, use a network and asset ID as the key. Keep counts apart from price data and label the unit explicitly in your sheet. This template needs a user-supplied source. When a token changes networks, close the earlier series and wait for a complete baseline on the new network. Otherwise a move between feeds can resemble a sudden burst of attention.",
         },
     ),
     Guide(
@@ -173,7 +203,7 @@ C,60,9,20,3,0,34""",
         "Keep the original payout date. Add a separate dated credit with the same order-line key and match it when it posts. A pending credit stays outside the settled total. Deduct inventory cost and other expenses separately if you need profit.",
         {
             "zsrqge": "Use the seller fee sheet to compare expected fees against posted debits. On line B the illustrative fee is $6 on $40. Preserve the marketplace transaction reference when investigating differences.",
-            "cphqkz": "Use the returns sheet to pair refund references with credits and label costs. Track the physical return separately from the payout adjustment to avoid counting the same credit twice.",
+            "cphqkz": "Use the returns sheet to pair refund references with credits and label costs. Track the physical return separately from the payout adjustment to avoid counting the same credit twice. On line C, match the $20 refund to its $3 credit. Line B also settles at $34, so matching on net dollars would give two candidates for the same refund.",
         },
     ),
     Guide(
@@ -190,7 +220,7 @@ S04,M03,0,1,0,Assign""",
         "Start with the duplicate flag, where 1 means a coordinator already matched the submission. S02 points to M01 and should stay out of the assignment queue. For S03 the missing form takes priority over the existing owner. Changing E5 to 1 moves S04 from Assign to Review.",
         "Should matching matter references trigger an automatic merge?",
         "Keep both submissions until a reviewer confirms the match. A second form may contain a correction. Record the decision, reviewer and timestamp separately. This sheet only routes paperwork. It cannot perform a conflicts check or establish compliance.",
-        {"umnkgs": "Use submission ID as the unique key and retain the matter reference for grouping. Test with invented IDs only. The sample contains no case files, and the Notion outline needs your own review stages and access controls."},
+        {"umnkgs": "Use submission ID as the unique key and retain the matter reference for grouping. Test with invented IDs only. The sample contains no case files, and the Notion outline needs your own review stages and access controls. Try an export grouped by matter. It will show three references for four submissions. If importing S02 changes the owner on S01, the destination is matching on matter instead of submission. Keep corrections in a dated queue until staff decide which version to retain."},
     ),
     Guide(
         "relocate-me-jobs-ops-pack",
@@ -206,7 +236,7 @@ J-17,unknown,unknown,no,Verify""",
         "This search requires both relocation help and sponsorship. J-15 is remote but leaves sponsorship unanswered. Mark it Verify. J-16 lists sponsorship and explicitly excludes relocation. Changing the remote flag alone should never alter either result.",
         "How do I handle a repost with different wording?",
         "Keep the posting ID and a dated excerpt for each version. If a new description drops a promise, change that field to unknown and request a manual check. Store country restrictions separately. The shortlist records wording only and cannot establish anyone’s eligibility.",
-        {"pnjpnt": "Use the pack to rehearse monitoring a positive count such as open roles per employer. Keep the text checks in your own worksheet. The numeric example cannot read vacancy descriptions or supply a live job feed."},
+        {"pnjpnt": "Use the pack to rehearse monitoring a positive count such as open roles per employer. Keep the text checks in your own worksheet. The numeric example cannot read vacancy descriptions or supply a live job feed. Count distinct posting IDs after grouping reposts. If J-15 is reissued with explicit sponsorship, record the wording change and move it to the shortlist. The employer still has one opening for that role. A count alert alone would miss this change."},
     ),
     Guide(
         "cold-outbound-deliverability-icp-pack",
@@ -222,7 +252,7 @@ AC-04,0,1,1,Review""",
         "Use 1 for yes and 0 for no on these complete rows. Check the suppression flag first. AC-01 remains excluded regardless of fit. AC-02 needs an address check. For a regression test, change AC-04 to suppressed and confirm that the review queue empties.",
         "What happens when two exports disagree?",
         "Hold incomplete records and preserve any suppression until it is resolved against the source of record. Group by account only after reviewing contact-level exclusions. A segment match does not grant permission to contact anyone. This exercise sends nothing.",
-        {"pnyxfw": "Track counts by segment and capture date in the sample structure. Retain the suppression record in your own controlled system. The three-node outline does not validate addresses, measure inbox placement or send mail."},
+        {"pnyxfw": "Track counts by segment and capture date in the sample structure. Retain the suppression record in your own controlled system. The three-node outline does not validate addresses, measure inbox placement or send mail. To test a fresh export, give AC-01 a second address under the same account. Verify which suppression applies to the contact and which applies to the entire company. Keep the new address on hold until both checks are resolved. Never let a newer fit score overwrite an exclusion."},
     ),
     Guide(
         "social-profile-and-post-metrics",
@@ -242,14 +272,14 @@ TH-2,8,0,impressions,Check""",
         {
             "kltowm": "Use the Facebook profile ID and capture date to group posts. Preserve reach separately from the page follower count when reviewing a change.",
             "zookrm": "For TikTok, attach the profile ID to each video export. Compare views after the same number of hours and keep repeat views distinct from unique viewers.",
-            "fcdxen": "For Threads, follow one post ID over time. Apply the numeric detector to positive impression counts only and review missing observations before calculating a rate.",
+            "fcdxen": "For Threads, follow one post ID over time. Apply the numeric detector to positive impression counts only and review missing observations before calculating a rate. A cumulative export needs one more step. Subtract the opening count from the closing count for each metric before dividing, or yesterday’s impressions will enter today’s denominator.",
         },
     ),
     Guide(
         "short-video-rights-and-archive-checks",
         "Check short video inventory before reuse",
         "Reconcile a creator-owned media library against a publishing log. Keep the platform post ID, original file reference and permission record together.",
-        "Two posts share one master file. One still needs review.",
+        "Two posts share one master file. Only IG-01 has a permission record for it.",
         """post,master,permission_recorded,file_present,expected_queue
 IG-01,M-17,1,1,Check scope
 DY-02,M-17,0,1,Hold
@@ -262,26 +292,28 @@ IG-04,M-29,0,0,Hold""",
         {
             "hngpcu": "For Instagram, match each Reel to a creator-provided original and keep the edit ID with the post. The workflow outline does not download media.",
             "uandnc": "For Douyin, use a separate platform key even when the master matches another upload. The manual detector compares positive archive counts. Obtain clips and verify permissions separately.",
-            "plwkgl": "For Snapchat, keep the story ID and capture time for each authorized export. A missing snapshot requires review. It does not establish that the creator removed a story.",
+            "plwkgl": "For Snapchat, keep the story ID and capture time for each authorized export. A missing snapshot requires review. It does not establish that the creator removed a story. If SC-03 reappears in a backup, compare the file with the version in the publishing log before marking it present. A still frame or caption file cannot stand in for the original.",
         },
     ),
     Guide(
         "domain-and-site-inventory",
         "Check domain changes against a site inventory",
         "Review an owned domain register alongside dated site inventories. Separate a renewal deadline from a change in the tools recorded on a site.",
-        "One domain needs a renewal check. Another has an inventory change.",
-        """domain,days_remaining,previous_tools,current_tools,expected_review
-catalog.example,7,5,5,Renewal
-studio.example,90,8,6,Inventory
-journal.example,40,4,4,Compare names
-shop.example,0,3,2,Renewal""",
+        domain_summary(DOMAIN_EXERCISE),
+        DOMAIN_EXERCISE,
         '=IF(B2<=14,"Renewal",IF(C2<>D2,"Inventory","Compare names"))',
-        "Use 14 days as a worksheet reminder. Check the registrar record for catalog.example first. The count on studio.example fell from eight tools to six, a 25% decline. Compare versioned exports before attributing that difference to a removal. On shop.example handle the deadline first and retain the inventory change for follow-up.",
+        "Use 14 days as a worksheet reminder. Start with shop.example at zero days, then check the registrar record for catalog.example at seven days. The count on studio.example fell from eight tools to six, a 25% decline. Compare versioned exports before attributing that difference to a removal. On shop.example handle the deadline first and retain the inventory change for follow-up.",
         "Can an unchanged count hide a migration?",
         "Yes. Replace one analytics package with another and the count stays four. Compare the sets of names and versions on journal.example. Keep the source and observation date so an incomplete export can be distinguished from a confirmed change.",
         {
             "yvjml": "For the domain register, keep expiration dates and renewal status in the source sheet. Zero days remaining requires a date check outside the positive-value detector. The example cannot establish registration availability.",
-            "ntqopa": "For technology inventory, feed the detector positive counts from your own software register. Keep the list of components for the name-by-name check. No live site scan is included.",
+            "ntqopa": "For technology inventory, feed the detector positive counts from your own software register. Keep the list of components for the name-by-name check. No live site scan is included. For studio.example, export both lists and look for names present only in the older inventory. A net drop of two can hide three departures and one addition. Check that both exports covered the same sites before assigning a migration task.",
         },
     ),
 ]
+
+
+# Only a separately reviewed Listingrail release may add approved slugs here.
+# The GitHub Pages build never uses this set.
+RELEASED: frozenset[str] = frozenset()
+PROFILES = json.loads(Path(__file__).with_name("pack_profiles.json").read_text())

@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Separate mention spikes from sentiment changes | Listingrail</title>
   <meta name="description" content="Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index.">
-  <link rel="canonical" href="https://listingrail.com/packs/stock-sentiment-intelligence-ops-pack/">
-  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/stock-sentiment-intelligence-ops-pack.md" title="Markdown version">
+
   <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/llms.txt" title="Packs LLM reference">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex,follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Listingrail">
-  <meta property="og:url" content="https://listingrail.com/packs/stock-sentiment-intelligence-ops-pack/">
+
   <meta property="og:title" content="Separate mention spikes from sentiment changes | Listingrail">
   <meta property="og:description" content="Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index.">
   <meta property="og:image" content="https://listingrail.com/og.png">
@@ -20,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="../packs.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Separate mention spikes from sentiment changes", "item": "https://listingrail.com/packs/stock-sentiment-intelligence-ops-pack/"}]}, {"@type": "Article", "headline": "Separate mention spikes from sentiment changes", "description": "Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index.", "url": "https://listingrail.com/packs/stock-sentiment-intelligence-ops-pack/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the same alert handle a token discussion feed?", "acceptedAnswer": {"@type": "Answer", "text": "Use an asset identifier and a fixed time window. For example, 40 mentions rising to 46 is a 15% increase. Flag it for source review, then check that the token symbol was not reused. A missing prior window has no growth rate. These exercises describe discussion activity only."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Separate mention spikes from sentiment changes"}]}, {"@type": "Article", "headline": "Separate mention spikes from sentiment changes", "description": "Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the same alert handle a token discussion feed?", "acceptedAnswer": {"@type": "Answer", "text": "Use an asset identifier and a fixed time window. For example, 40 mentions rising to 46 is a 15% increase. Flag it for source review, then check that the token symbol was not reused. A missing prior window has no growth rate. These exercises describe discussion activity only."}}]}]}</script>
   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
 <!-- End Google Tag Manager -->
@@ -54,13 +53,14 @@
   </div>
 
 
+  <article>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <h1>Separate mention spikes from sentiment changes</h1>
         <p class="lede">Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index.</p>
         <div class="cta-row">
-          <a class="btn-primary" href="worksheet.csv" download="stock-sentiment-intelligence-ops-pack.csv">Download free CSV</a>
+          <a class="btn-primary" href="data:text/csv;charset=utf-8,ticker%2Cprior_mentions%2Clatest_mentions%2Cprior_index%2Ccurrent_index%2Cexpected_delta%0ABRVQ%2C80%2C240%2C100%2C-100%2C-200%0AAURG%2C120%2C180%2C100%2C100%2C0%0ACDRA%2C50%2C90%2C0%2C50%2C50%0A" download="stock-sentiment-intelligence-ops-pack.csv">Download free CSV</a>
           <a class="btn-secondary" href="#contents">See pack contents</a>
         </div>
       </div>
@@ -92,13 +92,13 @@
   </section>
   <div class="band">
     <div class="wrap two-col">
-      <article class="faq-item">
+      <section class="faq-item">
         <h2>Can the same alert handle a token discussion feed?</h2>
         <p>Use an asset identifier and a fixed time window. For example, 40 mentions rising to 46 is a 15% increase. Flag it for source review, then check that the token symbol was not reused. A missing prior window has no growth rate. These exercises describe discussion activity only.</p>
-      </article>
+      </section>
       <div id="contents">
         <h2>What comes in the ZIP</h2>
-        <p>The free worksheet uses fictional data and its own columns. Each paid ZIP includes a separate five-column test dataset, a three-node n8n workflow, a Notion outline, a calculator CSV and a setup playbook. The worksheet formulas and source data are separate from the workflow.</p>
+        <p>The free worksheet uses fictional data and its own columns. Each paid ZIP includes a separate five-column test dataset, a three-node n8n workflow, a Notion outline, a calculator CSV and a setup playbook. We measured each local factory ZIP on 2026-12-16. Field counts and character lengths cover the full synthetic CSV, excluding its header. They describe the file only. The workflow does not run the worksheet formula.</p>
         <p class="spec-note">Prices checked on 2026-12-16. Each pack is sold separately.</p>
       </div>
     </div>
@@ -124,6 +124,29 @@ stock-sentiment-intelligence-ops-pack-0001,Synthetic Dev Data Record 1,82.00,USD
         <button type="button" class="btn-secondary" data-copy-target="sample-wacqv">Copy CSV excerpt</button>
       </aside>
     </div>
+    <div class="two-col">
+      <div>
+        <h3>Check your import</h3>
+        <p>Matching on id alone would collapse 400 rows into 134 records, losing 266 observations. Use id and captured_at together to preserve the series.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Stock Sentiment Intelligence Ops Pack field sizes">
+          <table class="field-profile" aria-label="Synthetic CSV field profile"><thead><tr><th scope="col">CSV field</th><th scope="col">Distinct</th><th scope="col">Characters</th></tr></thead><tbody><tr><th scope="row">id</th><td>134</td><td>42</td></tr><tr><th scope="row">entity_name</th><td>134</td><td>27–29</td></tr><tr><th scope="row">metric_value</th><td>32</td><td>5–7</td></tr><tr><th scope="row">currency</th><td>1</td><td>3</td></tr><tr><th scope="row">captured_at</th><td>400</td><td>20</td></tr></tbody></table>
+        </div>
+        <p class="spec-note">The 6,224-byte ZIP expands to 46,847 bytes. The extracted file sizes in bytes are sample 42,161, workflow 2,752, calculator 477, Notion 180, playbook 1,277.</p>
+      </div>
+      <div>
+        <h3>Listing snapshot</h3>
+        <p>Selected fields from the Gumroad listing JSON on 2026-12-16.</p>
+        <pre class="code-well listing-json" tabindex="0">{
+  &quot;name&quot;: &quot;Stock Sentiment Intelligence Ops Pack&quot;,
+  &quot;offers&quot;: {
+    &quot;url&quot;: &quot;https://benthepythondev.gumroad.com/l/wacqv&quot;,
+    &quot;price&quot;: 59.0,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+      </div>
+    </div>
     <div class="cta-row">
       <strong>$59 USD one-time</strong>
       <a class="btn-secondary" href="https://benthepythondev.gumroad.com/l/wacqv" data-gumroad-checkout data-pack-slug="stock-sentiment-intelligence-ops-pack" data-pack-price="59" rel="noopener" aria-label="Stock Sentiment Intelligence Ops Pack on Gumroad for $59">Gumroad ($59)</a>
@@ -134,7 +157,7 @@ stock-sentiment-intelligence-ops-pack-0001,Synthetic Dev Data Record 1,82.00,USD
     <h2>Crypto Intelligence Ops Pack</h2>
     <div class="two-col">
       <div>
-        <p>For a separate crypto watchlist, use a network and asset ID as the key. Keep counts apart from price data and label the unit explicitly in your sheet. This template needs a user-supplied source.</p>
+        <p>For a separate crypto watchlist, use a network and asset ID as the key. Keep counts apart from price data and label the unit explicitly in your sheet. This template needs a user-supplied source. When a token changes networks, close the earlier series and wait for a complete baseline on the new network. Otherwise a move between feeds can resemble a sudden burst of attention.</p>
         <h3>Set up the n8n template</h3>
         <p>Schedule Trigger → Fetch Data → Upsert Sheet. The workflow ships inactive with empty node settings. Supply the schedule, an authorized HTTP source, sheet credentials, destination and matching key. Test a repeat import in a scratch sheet before enabling the schedule.</p>
         <code>crypto-intelligence-ops-pack_workflow.json</code>
@@ -150,12 +173,36 @@ crypto-intelligence-ops-pack-0003,Dev Data Record 3,60.25,USD,2026-12-01T09:45:0
         <button type="button" class="btn-secondary" data-copy-target="sample-gkjhpr">Copy CSV excerpt</button>
       </aside>
     </div>
+    <div class="two-col">
+      <div>
+        <h3>Check your import</h3>
+        <p>All 400 IDs are distinct. Import the file twice using id as the matching key. Expect 400 rows after the retry. An append would leave 800 rows.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Crypto Intelligence Ops Pack field sizes">
+          <table class="field-profile" aria-label="Synthetic CSV field profile"><thead><tr><th scope="col">CSV field</th><th scope="col">Distinct</th><th scope="col">Characters</th></tr></thead><tbody><tr><th scope="row">id</th><td>400</td><td>33</td></tr><tr><th scope="row">entity_name</th><td>400</td><td>17–19</td></tr><tr><th scope="row">metric_value</th><td>120</td><td>5–6</td></tr><tr><th scope="row">currency</th><td>1</td><td>3</td></tr><tr><th scope="row">captured_at</th><td>400</td><td>20</td></tr></tbody></table>
+        </div>
+        <p class="spec-note">The 5,645-byte ZIP expands to 37,042 bytes. The extracted file sizes in bytes are sample 34,687, workflow 1,246, calculator 346, Notion 162, playbook 601.</p>
+      </div>
+      <div>
+        <h3>Listing snapshot</h3>
+        <p>Selected fields from the Gumroad listing JSON on 2026-12-16.</p>
+        <pre class="code-well listing-json" tabindex="0">{
+  &quot;name&quot;: &quot;Crypto Intelligence Ops Pack&quot;,
+  &quot;offers&quot;: {
+    &quot;url&quot;: &quot;https://benthepythondev.gumroad.com/l/gkjhpr&quot;,
+    &quot;price&quot;: 59.0,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+      </div>
+    </div>
     <div class="cta-row">
       <strong>$59 USD one-time</strong>
       <a class="btn-secondary" href="https://benthepythondev.gumroad.com/l/gkjhpr" data-gumroad-checkout data-pack-slug="crypto-intelligence-ops-pack" data-pack-price="59" rel="noopener" aria-label="Crypto Intelligence Ops Pack on Gumroad for $59">Gumroad ($59)</a>
     </div>
   </div>
 </section>
+  </article>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
