@@ -102,6 +102,10 @@ class FederalSledGrantOssPageTest(unittest.TestCase):
 
     def test_calculator_fit_column_can_hold_selected_label(self):
         self.assertIn("grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.75fr)", self.html)
+        self.assertIn("align-items:end", self.html)
+
+    def test_mobile_header_keeps_page_gutter(self):
+        self.assertIn(".site-inner{flex-wrap:wrap;padding:10px var(--gutter)}", self.html)
 
     def test_responsive_tables_and_stat_values_never_clip(self):
         self.assertNotIn(".ledger figcaption{white-space:nowrap", self.html)

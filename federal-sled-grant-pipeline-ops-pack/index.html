@@ -205,7 +205,7 @@
   td code,dd code,p code{font-size:13.5px;background:var(--code-bg);padding:2px 5px;border-radius:3px}
   .table-scroll{overflow-x:auto;max-width:100%}
   .calc{background:var(--surface);border-radius:4px;padding:22px}
-  .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.75fr);gap:12px;margin-bottom:16px}
+  .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.75fr);gap:12px;margin-bottom:16px;align-items:end}
   label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--ink)}
   input[type=number],select{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;font-family:var(--mono);font-size:15px;background:var(--surface);color:var(--ink)}
   input[type=number]:focus,select:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
@@ -238,7 +238,7 @@
     body{font-size:16px}
     a{display:inline-block;min-height:24px;line-height:24px;vertical-align:middle}
     .site-nav{gap:12px;font-size:13px}
-    .site-inner{flex-wrap:wrap;padding:10px 0}
+    .site-inner{flex-wrap:wrap;padding:10px var(--gutter)}
     .calc-grid,.calc-out{grid-template-columns:1fr}
     .facts{grid-template-columns:1fr}
     .actions .btn-primary{width:100%}
