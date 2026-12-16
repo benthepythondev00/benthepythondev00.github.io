@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b2b-recruiting-sourcing-ops-pack"
+version = "1.0.0"
+description = "Free CLI that normalizes recruiting sourcing exports into a duplicate-free ATS handoff."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "benthepythondev"}]
+
+[project.scripts]
+ats-ops = "ats_ops:main"
+
+[tool.setuptools]
+py-modules = ["ats_ops"]

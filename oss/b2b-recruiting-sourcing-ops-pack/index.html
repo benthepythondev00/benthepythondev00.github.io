@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Recruiting Sourcing to ATS Handoff CLI (Python) | B2B Ops Starter</title>
+<meta name="description" content="Free MIT-licensed Python CLI that normalizes recruiting sourcing CSV or JSON exports into a duplicate-free ATS handoff, Notion-ready CSV and JSON audit report. No dependencies.">
+<link rel="canonical" href="https://benthepythondev00.github.io/oss/b2b-recruiting-sourcing-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Recruiting Sourcing to ATS Handoff CLI">
+<meta property="og:description" content="Normalize candidate exports, map stage aliases, drop duplicates and write a Notion-ready CSV with one Python command.">
+<meta property="og:url" content="https://benthepythondev00.github.io/oss/b2b-recruiting-sourcing-ops-pack/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Recruiting Sourcing to ATS Handoff CLI">
+<meta name="twitter:description" content="Python CLI for recruiting ops: clean candidate exports, dedupe, map stages, export ATS handoff JSON and Notion CSV.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="../oss.css">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<script src="../attrib.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Free Recruiting Sourcing to ATS Handoff CLI",
+      "url": "https://benthepythondev00.github.io/oss/b2b-recruiting-sourcing-ops-pack/",
+      "description": "Free MIT-licensed Python CLI that normalizes recruiting sourcing exports into a duplicate-free ATS handoff.",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ats-ops",
+      "alternateName": "B2B Recruiting Sourcing & ATS Ops Pack free starter CLI",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "softwareVersion": "1.0.0",
+      "description": "Python 3.11+ command line tool that normalizes recruiting sourcing exports (CSV or JSON) into a duplicate-free ATS handoff, maps pipeline stage aliases, flags bad emails and compensation values, and exports a Notion-ready CSV.",
+      "url": "https://benthepythondev00.github.io/oss/b2b-recruiting-sourcing-ops-pack/",
+      "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/b2b-recruiting-sourcing-ops-pack",
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "Normalize CSV and JSON candidate exports with header aliases",
+        "Map 30 stage aliases onto 7 pipeline stages",
+        "Deduplicate by email and by name plus role when email is missing",
+        "Flag invalid email, compensation, currency and timestamp values without crashing",
+        "Write candidates.jsonl, ats_handoff.json, notion.csv, duplicates.csv and report.json",
+        "Compute payback from hours saved, hourly rate and replaced SaaS cost"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to normalize a recruiting sourcing export into an ATS handoff",
+      "totalTime": "PT2M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Clone the repository",
+          "text": "Clone the public GitHub repository and change into the oss/b2b-recruiting-sourcing-ops-pack directory. Python 3.11 or newer is required and there are no third-party dependencies."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Run normalize on your export",
+          "text": "Run python3 ats_ops.py normalize your_export.csv --out out. The command accepts CSV or JSON and prints a one-line JSON summary."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Review the report and import the handoff",
+          "text": "Open out/report.json and out/duplicates.csv to review flagged rows, then import out/ats_handoff.json into your ATS or out/notion.csv into Notion."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the ats-ops CLI really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional B2B Recruiting Sourcing & ATS Ops Pack on Gumroad is a separate one-time $79 download that adds an n8n workflow, a 600-row sample CSV, a Notion workspace blueprint and an ROI spreadsheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which input formats does ats-ops accept?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It accepts UTF-8 CSV files, JSON arrays of objects, or JSON objects containing a rows, candidates, items or data array. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the B2B Recruiting Sourcing & ATS Ops Pack (id, entity_name, metric_value, currency, captured_at) is supported through aliases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does ats-ops decide two candidate rows are duplicates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rows with the same email address, ignoring case, are merged and the first row is kept. Name and role are compared only when at least one of the two rows has no email, so two different valid emails for the same name and role stay separate. Dropped rows are listed in duplicates.csv with the candidate id that was kept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to rows with invalid data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The run does not crash. An invalid email is removed from the handoff and recorded as an invalid_email warning. A non-numeric compensation value is written as empty, a negative value is kept and flagged, an unmapped stage becomes unknown with the original text stored in stage_raw, and a bad timestamp becomes empty. Every warning appears in report.json with its row number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the free CLI scrape job boards or send data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It reads local files or stdin and writes only to the output directory you choose. It does not call job boards, ATS APIs, analytics or any other network endpoint."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main" data-qa-skip>Skip to content</a>
+<header class="site">
+  <div class="wrap topbar">
+    <a class="brand" href="/oss/">benthepythondev <small>OSS starter</small></a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#schema">Schema</a>
+      <a href="#stages">Stages</a>
+      <a href="#payback">Payback</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Recruiting sourcing to ATS handoff, from one Python command</h1>
+        <p class="lead">A free CLI that takes candidate exports from LinkedIn, Wellfound, Greenhouse, Lever or a spreadsheet, normalizes mixed headers and stage names, drops duplicate candidates and writes an ATS-ready handoff plus a Notion-importable CSV.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#quickstart">Run the free CLI</a>
+          <a class="btn-link" href="https://benthepythondev.gumroad.com/l/ncfbzg?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles" data-cta="buy-hero" data-product="b2b-recruiting-sourcing-ops-pack" target="_blank" rel="noopener" data-qa-skip>Get the $79 ops pack</a>
+        </div>
+      </div>
+      <div>
+        <div class="term">
+          <span class="term-title">Sample run on examples/sample_candidates.csv</span>
+          <pre><code>$ python3 ats_ops.py normalize examples/sample_candidates.csv --out out
+{"accepted": 18, "duplicates": 2, "out": "out", "rows_read": 20, "warnings_count": 8}</code></pre>
+        </div>
+        <dl class="fact-list">
+          <div><dt>Price</dt><dd>$0, MIT license</dd></div>
+          <div><dt>Runtime</dt><dd>Python 3.11+, standard library only</dd></div>
+          <div><dt>Input</dt><dd>CSV, JSON or stdin</dd></div>
+          <div><dt>Output</dt><dd>5 files per run</dd></div>
+          <div><dt>Network</dt><dd>No calls, no API key</dd></div>
+          <div><dt>Sample</dt><dd>18 of 20 rows accepted</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="doc" id="what">
+      <h2>What ats-ops does</h2>
+      <p class="answer">ats-ops is a free, MIT-licensed Python command line tool that normalizes recruiting sourcing exports into a duplicate-free ATS handoff. It reads a CSV or JSON file of candidates, maps common stage names onto one pipeline, removes duplicate rows, flags invalid emails, compensation values and timestamps, and writes five output files: <code>candidates.jsonl</code>, <code>ats_handoff.json</code>, <code>notion.csv</code>, <code>duplicates.csv</code> and <code>report.json</code>. It runs locally with no account, API key or network call.</p>
+      <ul class="doc-list">
+        <li>30 stage aliases map onto 7 pipeline stages, with anything else kept as <code>unknown</code> and flagged.</li>
+        <li>Two duplicate rules: email match ignoring case, or name and role when at least one row has no email.</li>
+        <li>Five deterministic output files for the same input, so reruns produce byte-identical files.</li>
+        <li>Bad values are reported with row numbers instead of stopping the run.</li>
+      </ul>
+    </section>
+
+    <section class="doc" id="quickstart">
+      <h2>Quickstart</h2>
+      <div class="code-steps">
+        <h3>Clone the public repository</h3>
+        <p>Python 3.11 or newer. There is nothing to install.</p>
+<pre class="code"><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss/b2b-recruiting-sourcing-ops-pack</code></pre>
+        <h3>Run normalize on your export</h3>
+        <p>Pass a CSV or JSON file, or <code>-</code> to read stdin. Choose any output directory.</p>
+<pre class="code"><code>python3 ats_ops.py normalize examples/sample_candidates.csv --out out</code></pre>
+        <p>The run prints one line of JSON and writes the handoff files:</p>
+<pre class="code"><code>{"accepted": 18, "duplicates": 2, "out": "out", "rows_read": 20, "warnings_count": 8}</code></pre>
+        <h3>Review the report, then import the handoff</h3>
+        <p>Open <code>out/report.json</code> and <code>out/duplicates.csv</code> for flagged rows. Import <code>out/ats_handoff.json</code> into your ATS step or <code>out/notion.csv</code> into Notion. Add <code>--strict</code> to fail the command when any warning or duplicate exists.</p>
+        <p>Audit without writing files, and check the payback model for the paid pack assumptions:</p>
+<pre class="code"><code>python3 ats_ops.py audit examples/sample_candidates.csv
+python3 ats_ops.py payback</code></pre>
+      </div>
+    </section>
+
+    <section class="doc" id="sample">
+      <h2>What the sample run produces</h2>
+      <p>The committed example <a href="examples/sample_candidates.csv">sample_candidates.csv</a> has 20 rows covering stage aliases, a case-variant duplicate email, a duplicate with no email, a bad email, a non-numeric and a negative compensation value, a bad currency code and a bad timestamp. The CLI accepts 18 rows, drops 2 duplicates and records 8 warnings.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>Accepted rows by pipeline stage</caption>
+          <thead><tr><th scope="col">Stage</th><th scope="col">Rows</th></tr></thead>
+          <tbody>
+            <tr><td><code>sourced</code></td><td>5</td></tr>
+            <tr><td><code>screened</code></td><td>4</td></tr>
+            <tr><td><code>submitted</code></td><td>2</td></tr>
+            <tr><td><code>interview</code></td><td>2</td></tr>
+            <tr><td><code>offer</code></td><td>2</td></tr>
+            <tr><td><code>hired</code></td><td>1</td></tr>
+            <tr><td><code>rejected</code></td><td>1</td></tr>
+            <tr><td><code>unknown</code></td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption>Warnings recorded in report.json</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Rows</th></tr></thead>
+          <tbody>
+            <tr><td><code>missing_email</code></td><td>2</td></tr>
+            <tr><td><code>invalid_comp</code></td><td>1</td></tr>
+            <tr><td><code>invalid_currency</code></td><td>1</td></tr>
+            <tr><td><code>invalid_email</code></td><td>1</td></tr>
+            <tr><td><code>invalid_timestamp</code></td><td>1</td></tr>
+            <tr><td><code>negative_comp</code></td><td>1</td></tr>
+            <tr><td><code>unknown_stage</code></td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Output files</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">File</th><th scope="col">Contents</th></tr></thead>
+          <tbody>
+            <tr><td><code>candidates.jsonl</code></td><td>One normalized record per line, including the original <code>stage_raw</code>.</td></tr>
+            <tr><td><code>ats_handoff.json</code></td><td>Object with <code>generated_by</code>, <code>count</code> and a <code>candidates</code> array ready for an ATS import step or webhook.</td></tr>
+            <tr><td><code>notion.csv</code></td><td>Headers <code>Requisition ID</code>, <code>Role / Entity</code>, <code>Comp Metric</code>, <code>Currency</code>, <code>Captured Timestamp</code>, <code>Pipeline Stage</code>.</td></tr>
+            <tr><td><code>duplicates.csv</code></td><td>Row number, candidate id, kept candidate id, reason, email, name and role for every dropped duplicate.</td></tr>
+            <tr><td><code>report.json</code></td><td>Counts by stage and currency, warning totals by code, every warning with its row number, and the paid pack attribution.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc" id="schema">
+      <h2>Input schema and header aliases</h2>
+      <p>Headers are matched case-insensitively with spaces, hyphens and underscores ignored. The table lists the canonical fields and the aliases accepted for each.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Canonical field</th><th scope="col">Accepted headers</th><th scope="col">Behavior</th></tr></thead>
+          <tbody>
+            <tr><td><code>candidate_id</code></td><td><code>id</code>, <code>candidate</code>, <code>profile_id</code>, <code>profile_url</code></td><td>Missing ids get <code>ROW-0001</code> and a warning.</td></tr>
+            <tr><td><code>candidate_name</code></td><td><code>entity_name</code>, <code>name</code>, <code>full_name</code>, <code>candidate</code></td><td>Empty values are flagged.</td></tr>
+            <tr><td><code>role</code></td><td><code>job_title</code>, <code>title</code>, <code>position</code></td><td>Used to derive a requisition id when absent.</td></tr>
+            <tr><td><code>requisition_id</code></td><td><code>req_id</code>, <code>requisition</code>, <code>req</code></td><td>Defaults to <code>REQ-&lt;ROLE SLUG&gt;</code>.</td></tr>
+            <tr><td><code>stage</code></td><td><code>status</code>, <code>pipeline_stage</code></td><td>Mapped to the pipeline below. Blank defaults to <code>sourced</code>.</td></tr>
+            <tr><td><code>email</code></td><td><code>email_address</code>, <code>e-mail</code>, <code>candidate_email</code></td><td>Lowercased. Invalid addresses are dropped and flagged.</td></tr>
+            <tr><td><code>source</code></td><td><code>channel</code>, <code>board</code>, <code>origin</code></td><td>Defaults to <code>import</code>.</td></tr>
+            <tr><td><code>comp_amount</code></td><td><code>metric_value</code>, <code>salary</code>, <code>comp</code>, <code>compensation</code></td><td>Decimal, rounded to 2 places. Non-numeric and negative values are flagged.</td></tr>
+            <tr><td><code>currency</code></td><td><code>curr</code></td><td>Uppercased, defaults to <code>USD</code>. Non 3-letter codes are flagged.</td></tr>
+            <tr><td><code>captured_at</code></td><td><code>captured</code>, <code>timestamp</code>, <code>created_at</code>, <code>date</code></td><td>ISO 8601. Timezone-aware values convert to UTC with a <code>Z</code> suffix; naive values are treated as UTC.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>Pack schema compatibility:</strong> the 5-column schema from the B2B Recruiting Sourcing &amp; ATS Ops Pack (<code>id</code>, <code>entity_name</code>, <code>metric_value</code>, <code>currency</code>, <code>captured_at</code>) maps directly through these aliases. A runnable example is in <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>.</p>
+      </div>
+      <p>Running example JSON input: <a href="examples/sample_candidates.json">examples/sample_candidates.json</a>.</p>
+    </section>
+
+    <section class="doc" id="stages">
+      <h2>Pipeline stage mapping</h2>
+      <ol class="stage-rail" aria-label="Canonical pipeline stages">
+        <li>sourced</li><li>screened</li><li>submitted</li><li>interview</li><li>offer</li><li>hired</li><li>rejected</li><li>unknown</li>
+      </ol>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Canonical stage</th><th scope="col">Accepted aliases</th></tr></thead>
+          <tbody>
+            <tr><td><code>sourced</code></td><td>sourced, new, lead, prospect, imported, added</td></tr>
+            <tr><td><code>screened</code></td><td>screened, screen, phone screen, review, contacted, replied</td></tr>
+            <tr><td><code>submitted</code></td><td>submitted, submit, submitted to client, sent, client review</td></tr>
+            <tr><td><code>interview</code></td><td>interview, interviewing, onsite, technical, final</td></tr>
+            <tr><td><code>offer</code></td><td>offer, offered, offer extended</td></tr>
+            <tr><td><code>hired</code></td><td>hired, placed, accepted, won</td></tr>
+            <tr><td><code>rejected</code></td><td>rejected, declined, withdrawn, lost, archived</td></tr>
+            <tr><td><code>unknown</code></td><td>anything else, kept and flagged with the original text in <code>stage_raw</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Unknown stages are never guessed. The canonical stage is set to <code>unknown</code>, the original value stays in <code>stage_raw</code>, and the row adds an <code>unknown_stage</code> warning so a recruiter can fix the mapping in the source export.</p>
+    </section>
+
+    <section class="doc" id="payback">
+      <h2>Payback model</h2>
+      <p><code>python3 ats_ops.py payback</code> uses the same default inputs as the paid pack: 4.5 hours saved per week, a $75 blended hourly rate, $129 per month of replaced SaaS cost, a $79 one-time pack price, and 52 weeks per year. Every input can be overridden with a CLI flag.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Default output</th><th scope="col">Formula</th></tr></thead>
+          <tbody>
+            <tr><td>Monthly time value</td><td>$1,462.50</td><td>4.5 h &times; $75 &times; 52 / 12</td></tr>
+            <tr><td>Monthly benefit</td><td>$1,591.50</td><td>time value + $129 SaaS replaced</td></tr>
+            <tr><td>Payback</td><td>1.51 days</td><td>$79 &times; 30.4375 / monthly benefit</td></tr>
+            <tr><td>First-year net</td><td>$19,019.00</td><td>monthly benefit &times; 12 - $79</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">These are model outputs for the stated assumptions, not a promise of savings. Change the flags to match your team's real rates and volume.</p>
+    </section>
+
+    <section class="doc" id="compare">
+      <h2>Free CLI vs the $79 ops pack</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Item</th><th scope="col">Free CLI (this page)</th><th scope="col">B2B Recruiting Sourcing &amp; ATS Ops Pack</th></tr></thead>
+          <tbody>
+            <tr><td>Price</td><td>$0, MIT license</td><td>$79 one-time via Gumroad</td></tr>
+            <tr><td>Candidate normalization and dedupe</td><td>Yes, CSV, JSON or stdin</td><td>Yes, via the included schema-check workflow</td></tr>
+            <tr><td>n8n workflow</td><td>No</td><td>3-node importable workflow JSON</td></tr>
+            <tr><td>Sample dataset</td><td>20-row examples</td><td>600-row structured sample CSV</td></tr>
+            <tr><td>Notion blueprint</td><td>Notion-ready CSV export</td><td>Notion workspace blueprint with views</td></tr>
+            <tr><td>ROI spreadsheet</td><td>CLI payback command</td><td>Spreadsheet calculator CSV</td></tr>
+            <tr><td>Hosted service or scraping</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Buy the pack if you want the ready-made n8n workflow, the 600-row sample and the Notion template. Use the free CLI if you only need the normalization and handoff step inside your own pipeline. The free CLI stays MIT-licensed either way.</p>
+    </section>
+
+    <section class="doc" id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is the ats-ops CLI really free?</h3>
+        <p>Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional B2B Recruiting Sourcing &amp; ATS Ops Pack on Gumroad is a separate one-time $79 download that adds an n8n workflow, a 600-row sample CSV, a Notion workspace blueprint and an ROI spreadsheet.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which input formats does ats-ops accept?</h3>
+        <p>It accepts UTF-8 CSV files, JSON arrays of objects, or JSON objects containing a rows, candidates, items or data array. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the B2B Recruiting Sourcing &amp; ATS Ops Pack (id, entity_name, metric_value, currency, captured_at) is supported through aliases.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does ats-ops decide two candidate rows are duplicates?</h3>
+        <p>Rows with the same email address, ignoring case, are merged and the first row is kept. Name and role are compared only when at least one of the two rows has no email, so two different valid emails for the same name and role stay separate. Dropped rows are listed in duplicates.csv with the candidate id that was kept.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What happens to rows with invalid data?</h3>
+        <p>The run does not crash. An invalid email is removed from the handoff and recorded as an invalid_email warning. A non-numeric compensation value is written as empty, a negative value is kept and flagged, an unmapped stage becomes unknown with the original text stored in stage_raw, and a bad timestamp becomes empty. Every warning appears in report.json with its row number.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the free CLI scrape job boards or send data anywhere?</h3>
+        <p>No. It reads local files or stdin and writes only to the output directory you choose. It does not call job boards, ATS APIs, analytics or any other network endpoint.</p>
+      </div>
+    </section>
+
+    <section class="doc" id="files">
+      <h2>Read the source</h2>
+      <p><a href="https://github.com/benthepythondev00/benthepythondev00.github.io/blob/main/oss/b2b-recruiting-sourcing-ops-pack/README.md" target="_blank" rel="noopener">README.md</a>, <a href="ats_ops.py">ats_ops.py</a>, <a href="SKILL.md">SKILL.md</a>, <a href="llms.txt">llms.txt</a>, <a href="examples/sample_candidates.csv">sample_candidates.csv</a>, <a href="examples/pack_schema_sample.csv">pack_schema_sample.csv</a>, and the <a href="LICENSE">MIT LICENSE</a>.</p>
+      <div class="cta-field">
+        <div>
+          <h2>Want the n8n workflow, 600-row sample, Notion blueprint and ROI sheet?</h2>
+          <p>The B2B Recruiting Sourcing &amp; ATS Ops Pack is a one-time $79 download on Gumroad. The buyer guide shows the sample files before you buy.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="https://benthepythondev.gumroad.com/l/ncfbzg?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles" data-cta="buy-bottom" data-product="b2b-recruiting-sourcing-ops-pack" target="_blank" rel="noopener" data-qa-skip>Get the pack, $79</a>
+          <a class="btn-link" href="https://listingrail.com/packs/b2b-recruiting-sourcing-ats/" target="_blank" rel="noopener">See the buyer guide</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-row">
+    <span>Free starter published 2026-12-15 by benthepythondev. MIT license.</span>
+    <span class="foot-links">
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/benthepythondev00/benthepythondev00.github.io" target="_blank" rel="noopener">GitHub source</a>
+      <a href="https://benthepythondev.gumroad.com/l/ncfbzg?utm_source=github_oss&amp;utm_medium=docs_footer&amp;utm_campaign=factory_bundles" data-cta="buy-footer" data-product="b2b-recruiting-sourcing-ops-pack" target="_blank" rel="noopener" data-qa-skip>Paid pack ($79)</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

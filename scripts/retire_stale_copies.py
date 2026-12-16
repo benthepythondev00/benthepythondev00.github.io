@@ -124,6 +124,11 @@ NOINDEX = (
     "/telegram-captcha-bot/",
     # Published 2026-12-15 on the dead host after the first sweep: reachable, out of the dead index and sitemap.
     "/yfinance-429-crumb-error-alternative.html",
+    # Free tool published 2026-12-16 on the dead host.
+    "/tools/ecom-catalog-pricing-pack/",
+    # Free OSS starter funnel: the public GitHub source is the discoverable surface; this host is dead.
+    "/oss/",
+    "/oss/b2b-recruiting-sourcing-ops-pack/",
 )
 
 # The jobs boards were kept while the jobs product had no other web surface; the host has 0 of 162 pages in
