@@ -1,0 +1,298 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Douyin Video & Downloader Ops Local API",
+    "version": "1.0.0",
+    "summary": "Local read-only JSON API for normalized Douyin post exports.",
+    "description": "Served by `python3 douyin_ops.py serve INPUT --port 8765` from the free MIT starter for the Douyin Video & Downloader Ops Pack. It exposes normalized Douyin post rows, the audit report and the schema on 127.0.0.1. The API is read-only, makes no outbound network calls and stores nothing.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local douyin-ops server started with the serve command."
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Check that the local server is running.",
+        "responses": {
+          "200": {
+            "description": "Server is healthy.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Health"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "summary": "Read canonical fields, header aliases and warning codes.",
+        "responses": {
+          "200": {
+            "description": "Schema documentation.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/SchemaDoc"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "summary": "Read the audit report: counts, quality mix, totals and warnings.",
+        "responses": {
+          "200": {
+            "description": "Audit report for the loaded export.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Report"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts": {
+      "get": {
+        "operationId": "listPosts",
+        "summary": "List normalized posts with optional filters.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Case-insensitive substring match over post id, text, author, music title and hashtags.",
+            "schema": {"type": "string"},
+            "example": "noodles"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Post type filter: video or imageText.",
+            "schema": {"type": "string"},
+            "example": "video"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Outcome status filter, for example ok, not_found or private.",
+            "schema": {"type": "string"},
+            "example": "ok"
+          },
+          {
+            "name": "quality",
+            "in": "query",
+            "description": "Video quality filter, for example 1080p, 720p or 540p.",
+            "schema": {"type": "string"},
+            "example": "1080p"
+          },
+          {
+            "name": "author",
+            "in": "query",
+            "description": "Case-insensitive substring match over the author name.",
+            "schema": {"type": "string"},
+            "example": "studio"
+          },
+          {
+            "name": "min_likes",
+            "in": "query",
+            "description": "Minimum digg count (likes). Non-integer values return 400.",
+            "schema": {"type": "integer"},
+            "example": 1000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered posts in input order.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/PostsResponse"}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter, for example a non-integer min_likes.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{post_id}": {
+      "get": {
+        "operationId": "getPost",
+        "summary": "Read one normalized post by post_id.",
+        "parameters": [
+          {
+            "name": "post_id",
+            "in": "path",
+            "required": true,
+            "description": "Canonical post id, for example 7000000000000000001.",
+            "schema": {"type": "string"},
+            "example": "7000000000000000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Normalized post record.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Post"}
+              }
+            }
+          },
+          "404": {
+            "description": "No accepted post has this post_id.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": ["status", "tool", "version"],
+        "properties": {
+          "status": {"type": "string", "const": "ok"},
+          "tool": {"type": "string", "const": "douyin-ops"},
+          "version": {"type": "string", "example": "1.0.0"}
+        }
+      },
+      "SchemaDoc": {
+        "type": "object",
+        "required": ["tool", "version", "fields", "aliases", "warning_codes", "input_formats"],
+        "properties": {
+          "tool": {"type": "string"},
+          "version": {"type": "string"},
+          "fields": {"type": "array", "items": {"type": "string"}},
+          "aliases": {
+            "type": "object",
+            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+          },
+          "warning_codes": {"type": "array", "items": {"type": "string"}},
+          "input_formats": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "Warning": {
+        "type": "object",
+        "required": ["row", "code", "field"],
+        "properties": {
+          "row": {"type": "integer", "minimum": 1},
+          "code": {"type": "string"},
+          "field": {"type": "string"}
+        }
+      },
+      "Report": {
+        "type": "object",
+        "required": [
+          "rows_read", "accepted", "duplicates", "warnings_count", "warning_counts",
+          "type_counts", "status_counts", "quality_counts", "totals", "warnings", "attribution"
+        ],
+        "properties": {
+          "rows_read": {"type": "integer"},
+          "accepted": {"type": "integer"},
+          "duplicates": {"type": "integer"},
+          "warnings_count": {"type": "integer"},
+          "warning_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "type_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "status_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "quality_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "totals": {
+            "type": "object",
+            "required": ["likes", "comments", "shares", "saves"],
+            "properties": {
+              "likes": {"type": "integer"},
+              "comments": {"type": "integer"},
+              "shares": {"type": "integer"},
+              "saves": {"type": "integer"}
+            }
+          },
+          "warnings": {"type": "array", "items": {"$ref": "#/components/schemas/Warning"}},
+          "attribution": {
+            "type": "object",
+            "properties": {
+              "tool": {"type": "string"},
+              "version": {"type": "string"},
+              "license": {"type": "string"},
+              "pack_url": {"type": "string"},
+              "pack_price_usd": {"type": "string"}
+            }
+          }
+        }
+      },
+      "Post": {
+        "type": "object",
+        "required": [
+          "post_id", "url", "type", "status", "status_reason", "text", "author_name", "author_id",
+          "hashtags", "create_time", "duration_seconds", "video_url", "video_quality", "audio_url",
+          "cover_url", "images", "image_count", "digg_count", "comment_count", "share_count",
+          "collect_count", "music_title", "currency", "captured_at", "source"
+        ],
+        "properties": {
+          "post_id": {"type": "string", "example": "7000000000000000001"},
+          "url": {"type": "string", "example": "https://www.douyin.com/video/7000000000000000001"},
+          "type": {"type": "string", "enum": ["video", "imageText"]},
+          "status": {"type": "string", "example": "ok"},
+          "status_reason": {"type": "string"},
+          "text": {"type": "string"},
+          "author_name": {"type": "string"},
+          "author_id": {"type": "string"},
+          "hashtags": {"type": "array", "items": {"type": "string"}},
+          "create_time": {"type": ["string", "null"], "format": "date-time"},
+          "duration_seconds": {"type": ["string", "null"], "example": "95.40"},
+          "video_url": {"type": "string"},
+          "video_quality": {"type": "string", "example": "1080p"},
+          "audio_url": {"type": "string"},
+          "cover_url": {"type": "string"},
+          "images": {"type": "array", "items": {"type": "string"}},
+          "image_count": {"type": "integer", "minimum": 0},
+          "digg_count": {"type": ["integer", "null"]},
+          "comment_count": {"type": ["integer", "null"]},
+          "share_count": {"type": ["integer", "null"]},
+          "collect_count": {"type": ["integer", "null"]},
+          "music_title": {"type": "string"},
+          "currency": {"type": "string", "example": "CNY"},
+          "captured_at": {"type": ["string", "null"], "format": "date-time"},
+          "source": {"type": "string", "example": "import"}
+        }
+      },
+      "PostsResponse": {
+        "type": "object",
+        "required": ["total", "count", "posts"],
+        "properties": {
+          "total": {"type": "integer"},
+          "count": {"type": "integer"},
+          "posts": {"type": "array", "items": {"$ref": "#/components/schemas/Post"}}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"}
+        }
+      }
+    }
+  }
+}

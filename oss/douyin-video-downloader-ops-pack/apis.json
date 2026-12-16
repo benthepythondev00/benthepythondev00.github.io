@@ -1,0 +1,56 @@
+{
+  "aid": "benthepythondev:douyin-video-downloader-ops-pack",
+  "name": "Douyin Video & Downloader Ops Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that normalizes Douyin post exports (Apify dataset JSON, flat CSV or JSON, 5-column pack schema) into canonical records, flags bad fields, drops duplicate post ids, monitors new or changed posts and builds a curl download manifest.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-douyin-video-downloader-ops-pack/main/apis.json",
+  "created": "2026-12-16",
+  "modified": "2026-12-16",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Douyin",
+    "Video Downloader",
+    "Social Media Ops",
+    "Data Normalization",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:douyin-video-downloader-ops-pack",
+      "name": "Douyin Video & Downloader Ops Local API",
+      "description": "Serves normalized Douyin post rows from a local scraper export: post id, type, status, caption, hashtags, author, counts, video quality, media links, image list and warnings. Routes: /posts (filters q, type, status, quality, author, min_likes), /posts/{post_id}, /summary, /schema, /health.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/uandnc",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Douyin",
+        "Video Ops",
+        "Social Media",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-douyin-video-downloader-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-douyin-video-downloader-ops-pack"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-douyin-video-downloader-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-douyin-video-downloader-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-douyin-video-downloader-ops-pack/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

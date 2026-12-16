@@ -1,0 +1,56 @@
+# Douyin Video & Downloader Ops Pack: free starter CLI (douyin-ops)
+
+> douyin-ops is a free MIT-licensed Python CLI and local read-only JSON API that normalizes Douyin post exports (Apify douyin-video-scraper datasets, flat CSV or JSON, or the 5-column pack schema) into clean records, drops duplicate post ids, flags bad fields, writes a Google Sheets-ready CSV, emits only new or changed posts per monitor id and builds a curl download manifest.
+
+- Source: https://github.com/benthepythondev00/oss-douyin-video-downloader-ops-pack
+- Mirror: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/douyin-video-downloader-ops-pack
+- Paid pack ($59 one-time): https://benthepythondev.gumroad.com/l/uandnc?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- Live Apify actor that produces the dataset shape: https://apify.com/benthepythondev/douyin-video-scraper
+- License: MIT
+- Requirements: Python 3.11+, standard library only
+
+## Quickstart
+
+```bash
+python3 douyin_ops.py normalize examples/sample_posts.json --out out
+python3 douyin_ops.py audit examples/sample_posts.json
+python3 douyin_ops.py monitor examples/sample_posts.json --state state/douyin.json --out monitor-out --monitor-id douyin-video-ops
+python3 douyin_ops.py plan examples/sample_posts.json --out plan-out --kind all
+python3 douyin_ops.py serve examples/sample_posts.json --port 8765
+python3 douyin_ops.py payback
+```
+
+The committed `examples/sample_posts.json` has 13 rows: 12 accepted, 1 duplicate and 10 warnings. `examples/pack_schema_sample.csv` has 5 rows in the pack schema (`id, entity_name, metric_value, currency, captured_at`) and passes with 0 warnings.
+
+## Commands
+
+- `normalize INPUT --out DIR [--strict]`: writes posts.jsonl, posts_handoff.json, sheets.csv, duplicates.csv, report.json.
+- `audit INPUT [--strict]`: prints the JSON report, writes nothing.
+- `monitor INPUT --state FILE --out DIR [--monitor-id ID] [--dry-run] [--now ISO8601] [--strict]`: writes new_posts.jsonl, new_posts.json, new_posts.csv, duplicates.csv, report.json and updates the state file for new or changed posts only.
+- `plan INPUT --out DIR [--kind video|audio|cover|images|all]`: writes download_plan.json, download_plan.csv and download.sh. Only status ok posts with a valid media URL are included; no media is downloaded.
+- `serve INPUT [--host 127.0.0.1] [--port 8765]`: local read-only JSON API with GET /health, /schema, /summary, /posts (filters q, type, status, quality, author, min_likes) and /posts/{post_id}. OpenAPI 3.1: openapi-3.1.json. Postman Collection v2.1: postman_collection.json.
+- `payback [--hours-saved-weekly N] [--hourly-rate N] [--saas-monthly N] [--pack-price N]`: returns monthly time value, monthly benefit, payback days and first-year net. Defaults: 4 hours, $65/hour, $0 replaced SaaS, $59 pack price, giving $1,126.67 per month and 1.59 payback days.
+
+Add `--strict` to `normalize`, `audit` or `monitor` to exit 1 when duplicates or warnings exist.
+
+## Input schema
+
+Canonical fields and accepted aliases:
+post_id (id, aweme_id, video_id), url, share_url, input_url, type, status, status_reason, text (caption, description), author_name (author, creator, entity_name), author_id, hashtags, create_time (createTime, createDate, published_at), duration_seconds, video_url, video_quality, audio_url (musicMeta.playUrl fallback), cover_url (videoMeta.cover fallback), images, image_count, digg_count (likes, metric_value), comment_count, share_count, collect_count (saves), music_title, currency, captured_at, source.
+
+The pack's 5-column schema maps as: id to post_id, entity_name to author_name, metric_value to digg_count, currency to currency, captured_at to captured_at.
+
+## Output schema
+
+posts_handoff.json: {generated_by, count, posts: [{post_id, url, type, status, status_reason, text, author_name, author_id, hashtags, create_time, duration_seconds, video_url, video_quality, audio_url, cover_url, images, image_count, digg_count, comment_count, share_count, collect_count, music_title, currency, captured_at, source}]}
+
+sheets.csv headers: Post ID, Type, Status, Author, Text, Hashtags, Likes, Comments, Shares, Saves, Video Quality, Duration Seconds, Video URL, Audio URL, Cover URL, Images, Create Time, URL
+
+## Limits
+
+No scraping, no media download, no API calls, no outreach, no hosted storage. Invalid URLs, timestamps, durations, types and currency codes are flagged and cleared or defaulted; invalid counts become null; negative counts are kept and flagged. Duplicate post ids are written to duplicates.csv and dropped from the handoff. Monitor fingerprints exclude statistics, media links and captured_at. Output is deterministic for the same input.
+
+## Paid pack
+
+The $59 one-time Douyin Video & Downloader Ops Pack adds a 3-node n8n workflow, a 400-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook:
+https://benthepythondev.gumroad.com/l/uandnc?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
