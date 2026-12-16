@@ -92,6 +92,15 @@ class CryptoOssPageTest(unittest.TestCase):
         self.assertTrue(OG.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
         self.assertGreater(OG.stat().st_size, 20000)
 
+    def test_no_generic_slop_and_code_keeps_line_breaks(self):
+        lower = self.html.lower()
+        for banned in ("text-transform:uppercase", "backdrop-filter", "linear-gradient", "box-shadow", "step-num", "01 / score"):
+            self.assertNotIn(banned, lower)
+        self.assertIn('<pre class="code-block">', self.html)
+        self.assertIn("white-space:pre-wrap", lower)
+        self.assertNotIn('<div class="code-block">', self.html)
+        self.assertEqual(self.html.count("<h1"), 1)
+
     def test_root_readme_links_the_landing_page(self):
         readme = README.read_text(encoding="utf-8")
         self.assertIn(LANDING, readme)
