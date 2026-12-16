@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Snapchat Story Metric Change Review CLI",
+  "description": "Zero-dependency Python CLI and local JSON API that validates story metric observations and flags material percent changes between consecutive observations per id and currency series.",
+  "rules": [
+    "Run python3 story_ops.py review <observations.csv> --min-percent 10 --csv reports/review.csv --md reports/summary.md. Python 3.9+ and the standard library only.",
+    "Required input columns are id, entity_name, metric_value, currency and captured_at. Extra columns such as story_status are preserved. Reserved computed columns are rejected.",
+    "Series are grouped by id and currency and sorted by captured_at. previous_metric_value is the prior observation in the series. change_percent = (metric_value - previous_metric_value) / previous_metric_value * 100 rounded half-up to 2 decimals.",
+    "material_change is yes when the absolute raw percent change is at or above --min-percent, else no. The baseline row has blank previous_metric_value and change_percent and is never material.",
+    "metric_value must be greater than 0. captured_at must be ISO 8601 with a timezone (Z or +/-HH:MM). Conflicting values at one timestamp stop the run with the CSV line number and exit code 2 before any output file is written.",
+    "Exact duplicate observations at one timestamp in one series are collapsed into one row flagged duplicate_observation and counted in duplicate_observations.",
+    "Serve reviewed observations locally with python3 story_ops.py serve <observations.csv> --port 8765. Routes: /observations, /observations/{id}, /changes, /series, /summary, /schema, /health. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The CLI never connects to Snapchat or any external service. It reviews only the CSV supplied. Not affiliated with Snap Inc."
+  ]
+}

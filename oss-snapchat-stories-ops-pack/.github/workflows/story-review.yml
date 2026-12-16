@@ -1,0 +1,27 @@
+name: Story metrics review
+
+on:
+  push:
+    paths:
+      - "story_metrics.csv"
+      - "story_ops.py"
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Review the story metrics CSV
+        run: python3 story_ops.py review examples/story_metrics.csv --csv reports/review.csv --md reports/summary.md --json reports/review.json
+      - name: Publish the summary
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-metrics-review
+          path: reports/
