@@ -1,0 +1,278 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Facebook Profile Ops API",
+    "version": "1.0.0",
+    "summary": "Read-only local HTTP API for auditing a Facebook Page or profile export.",
+    "description": "Serves normalized, deduplicated and scored Facebook profile rows from a local CSV or JSON file. The API computes completeness score, grade, engagement rate and operational flags. It reads only local data, makes no Facebook or Meta API calls and requires no credentials.",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/kltowm"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local read-only server started by facebook_profile_ops.py serve"
+    }
+  ],
+  "tags": [
+    {"name": "Profiles", "description": "Normalized and scored Facebook profile rows"},
+    {"name": "Report", "description": "Summary and schema metadata"},
+    {"name": "Health", "description": "Server liveness"}
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "operationId": "getHealth",
+        "summary": "Check the local server",
+        "responses": {
+          "200": {
+            "description": "Server is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "profiles", "as_of"],
+                  "properties": {
+                    "status": {"type": "string", "const": "ok"},
+                    "profiles": {"type": "integer", "minimum": 0},
+                    "as_of": {"type": "string", "format": "date"}
+                  }
+                },
+                "example": {"status": "ok", "profiles": 10, "as_of": "2026-12-15"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "tags": ["Report"],
+        "operationId": "getSchema",
+        "summary": "Get columns, flags, weights and formulas",
+        "responses": {
+          "200": {
+            "description": "Dataset schema and scoring rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["version", "columns", "flags", "weights", "grades", "formulas"],
+                  "properties": {
+                    "version": {"type": "string"},
+                    "input_columns_required_any_of": {"type": "array", "items": {"type": "string"}},
+                    "columns": {"type": "array", "items": {"type": "string"}},
+                    "flags": {"type": "array", "items": {"type": "string", "enum": ["missing_profile_url", "missing_username", "missing_category", "missing_followers", "missing_engagement_metrics", "low_engagement", "missing_contact", "no_post_date", "stale_profile", "inactive_profile", "unverified_profile", "invalid_email", "invalid_website"]}},
+                    "weights": {"type": "object", "additionalProperties": {"type": "integer"}},
+                    "grades": {"type": "object", "additionalProperties": {"type": "string"}},
+                    "formulas": {"type": "object", "additionalProperties": {"type": "string"}},
+                    "aliases": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "tags": ["Report"],
+        "operationId": "getSummary",
+        "summary": "Get counts, averages, grade mix and warnings",
+        "responses": {
+          "200": {
+            "description": "Dataset summary",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Report"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profiles": {
+      "get": {
+        "tags": ["Profiles"],
+        "operationId": "listProfiles",
+        "summary": "List scored profiles with optional filters",
+        "parameters": [
+          {"name": "flag", "in": "query", "schema": {"type": "string"}, "description": "Keep rows carrying this flag, for example low_engagement or missing_contact."},
+          {"name": "category", "in": "query", "schema": {"type": "string"}, "description": "Exact category, case-insensitive."},
+          {"name": "grade", "in": "query", "schema": {"type": "string", "enum": ["A", "B", "C", "D", "F"]}, "description": "Completeness grade."},
+          {"name": "q", "in": "query", "schema": {"type": "string"}, "description": "Case-insensitive text search across id, name, username, category and URL."},
+          {"name": "min_followers", "in": "query", "schema": {"type": "integer", "minimum": 0}},
+          {"name": "max_followers", "in": "query", "schema": {"type": "integer", "minimum": 0}},
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "minimum": 0}, "description": "Maximum rows to return after offset."},
+          {"name": "offset", "in": "query", "schema": {"type": "integer", "minimum": 0}, "description": "Rows to skip."}
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching profiles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "total", "profiles"],
+                  "properties": {
+                    "count": {"type": "integer", "minimum": 0},
+                    "total": {"type": "integer", "minimum": 0},
+                    "profiles": {"type": "array", "items": {"$ref": "#/components/schemas/Profile"}}
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid numeric query parameter",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profiles/{profile_id}": {
+      "get": {
+        "tags": ["Profiles"],
+        "operationId": "getProfile",
+        "summary": "Get one scored profile",
+        "parameters": [
+          {"name": "profile_id", "in": "path", "required": true, "schema": {"type": "string"}, "description": "Canonical profile id, for example FB-1001."}
+        ],
+        "responses": {
+          "200": {
+            "description": "Profile found",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Profile"}
+              }
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Profile": {
+        "type": "object",
+        "required": ["profile_id", "completeness_score", "grade", "flags"],
+        "properties": {
+          "profile_id": {"type": "string"},
+          "profile_name": {"type": "string"},
+          "username": {"type": "string"},
+          "profile_url": {"type": "string"},
+          "category": {"type": "string"},
+          "source": {"type": "string"},
+          "followers": {"type": ["integer", "null"], "minimum": 0},
+          "likes": {"type": ["integer", "null"], "minimum": 0},
+          "posts_count": {"type": ["integer", "null"], "minimum": 0},
+          "avg_post_reactions": {"type": ["number", "null"], "minimum": 0},
+          "avg_post_comments": {"type": ["number", "null"], "minimum": 0},
+          "avg_post_shares": {"type": ["number", "null"], "minimum": 0},
+          "verified": {"type": "string", "enum": ["yes", "no", "unknown"]},
+          "website": {"type": "string"},
+          "contact_email": {"type": "string"},
+          "phone": {"type": "string"},
+          "last_post_date": {"type": "string"},
+          "captured_at": {"type": "string"},
+          "currency": {"type": "string"},
+          "avg_interactions": {"type": ["number", "null"]},
+          "engagement_rate_pct": {"type": ["number", "null"]},
+          "days_since_last_post": {"type": ["integer", "null"]},
+          "completeness_score": {"type": "integer", "minimum": 0, "maximum": 100},
+          "grade": {"type": "string", "enum": ["A", "B", "C", "D", "F"]},
+          "flags": {"type": "array", "items": {"type": "string", "enum": ["missing_profile_url", "missing_username", "missing_category", "missing_followers", "missing_engagement_metrics", "low_engagement", "missing_contact", "no_post_date", "stale_profile", "inactive_profile", "unverified_profile", "invalid_email", "invalid_website"]}},
+          "notes": {"type": "string"},
+          "extra": {"type": "object", "additionalProperties": true}
+        }
+      },
+      "Report": {
+        "type": "object",
+        "required": [
+          "as_of",
+          "rows_read",
+          "profiles_accepted",
+          "duplicates_dropped",
+          "warnings_count",
+          "average_completeness_score",
+          "grade_counts",
+          "flag_counts",
+          "warnings",
+          "product"
+        ],
+        "properties": {
+          "as_of": {"type": "string", "format": "date"},
+          "rows_read": {"type": "integer", "minimum": 0},
+          "profiles_accepted": {"type": "integer", "minimum": 0},
+          "duplicates_dropped": {"type": "integer", "minimum": 0},
+          "warnings_count": {"type": "integer", "minimum": 0},
+          "average_completeness_score": {"type": "number"},
+          "average_engagement_rate_pct": {"type": ["number", "null"]},
+          "grade_counts": {
+            "type": "object",
+            "required": ["A", "B", "C", "D", "F"],
+            "additionalProperties": false,
+            "properties": {
+              "A": {"type": "integer", "minimum": 0},
+              "B": {"type": "integer", "minimum": 0},
+              "C": {"type": "integer", "minimum": 0},
+              "D": {"type": "integer", "minimum": 0},
+              "F": {"type": "integer", "minimum": 0}
+            }
+          },
+          "flag_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {"type": "integer"},
+                "code": {"type": "string"},
+                "field": {"type": "string"},
+                "value": {"type": "string"}
+              }
+            }
+          },
+          "product": {
+            "type": "object",
+            "required": ["name", "url", "price_usd"],
+            "properties": {
+              "name": {"type": "string"},
+              "url": {"type": "string", "format": "uri"},
+              "price_usd": {"type": "number"}
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"},
+          "detail": {"type": "string"},
+          "profile_id": {"type": "string"}
+        }
+      }
+    }
+  }
+}

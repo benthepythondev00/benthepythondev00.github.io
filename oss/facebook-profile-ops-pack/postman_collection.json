@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "Facebook Profile Ops API",
+    "description": "Local read-only API for the free Facebook Profile Ops CLI. Start it with: python3 facebook_profile_ops.py serve examples/sample_profiles.csv --port 8765. The paid Facebook Profile Ops Pack is a separate one-time purchase: https://benthepythondev.gumroad.com/l/kltowm",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "f0b1d2e3-4c5a-4f6b-8c7d-9e0f1a2b3c4d"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"]},
+        "description": "Confirm the local server is ready and read the profile count."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('ok status', () => pm.expect(body.status).to.eql('ok'));",
+              "pm.test('has profile count', () => pm.expect(body.profiles).to.be.a('number'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/schema", "host": ["{{baseUrl}}"], "path": ["schema"]},
+        "description": "Columns, flags, scoring weights, grades and formulas."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has flags', () => pm.expect(body.flags).to.include('low_engagement'));",
+              "pm.test('weights sum to 100', () => { const sum = Object.values(body.weights).reduce((a, b) => a + b, 0); pm.expect(sum).to.eql(100); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/summary", "host": ["{{baseUrl}}"], "path": ["summary"]},
+        "description": "Counts, averages, grade mix, flag counts and warnings."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has accepted profiles', () => pm.expect(body.profiles_accepted).to.be.above(0));",
+              "pm.test('has grade counts', () => pm.expect(Object.keys(body.grade_counts)).to.eql(['A', 'B', 'C', 'D', 'F']));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List low engagement profiles",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/profiles?flag=low_engagement&limit=2",
+          "host": ["{{baseUrl}}"],
+          "path": ["profiles"],
+          "query": [
+            {"key": "flag", "value": "low_engagement"},
+            {"key": "limit", "value": "2"}
+          ]
+        },
+        "description": "Filter scored profiles by flag and limit the page size."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('respects limit', () => pm.expect(body.count).to.be.at.most(2));",
+              "pm.test('all rows carry the flag', () => body.profiles.forEach((row) => pm.expect(row.flags).to.include('low_engagement')));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get profile by id",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/profiles/{{profileId}}", "host": ["{{baseUrl}}"], "path": ["profiles", "{{profileId}}"]},
+        "description": "Fetch one scored profile."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('matches requested id', () => pm.expect(body.profile_id).to.eql(pm.collectionVariables.get('profileId')));",
+              "pm.test('has score and grade', () => { pm.expect(body.completeness_score).to.be.a('number'); pm.expect(['A', 'B', 'C', 'D', 'F']).to.include(body.grade); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Unknown profile returns 404",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/profiles/UNKNOWN-9999", "host": ["{{baseUrl}}"], "path": ["profiles", "UNKNOWN-9999"]},
+        "description": "Missing ids return a structured JSON error."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 404', () => pm.response.to.have.status(404));",
+              "const body = pm.response.json();",
+              "pm.test('structured error', () => pm.expect(body.error).to.eql('profile_not_found'));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8765"},
+    {"key": "profileId", "value": "FB-1001"}
+  ]
+}
