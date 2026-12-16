@@ -1,0 +1,46 @@
+# Tech Stack Detector Ops Pack free starter (stack-ops)
+
+> Free MIT Python CLI and local read-only JSON API that detects a website's tech stack from captured headers, HTML, scripts, cookies, meta tags and DNS records, and reviews added, removed and version-changed tools between two snapshots.
+
+## Facts
+
+- Starter repository: https://github.com/benthepythondev00/oss-tech-stack-detector-ops-pack
+- Free CLI license: MIT, Python 3.9+, standard library only
+- Paid pack: $99 one time, instant ZIP download, 60-day money-back guarantee
+- Store page: https://benthepythondev.gumroad.com/l/ntqopa
+- Landing page: https://benthepythondev00.github.io/oss/tech-stack-detector-ops-pack/
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Scan: `python3 stack_ops.py scan examples/sample_sites.json --out out`
+- Review: `python3 stack_ops.py review examples/sample_baseline.json examples/sample_current.json --out review`
+- Local API: `python3 stack_ops.py serve examples/sample_sites.json --port 8765`
+- Routes: `GET /health`, `GET /schema`, `GET /summary`, `GET /technologies`, `GET /sites`, `GET /sites/{domain}`, `GET /changes`
+- Snapshot fields per site: `url` required; `status_code`, `headers`, `html`, `scripts`, `cookies`, `meta`, `dns` optional
+- Detection fields: `site_url`, `domain`, `technology`, `category`, `confidence`, `version`, `detected_by`, `evidence`
+- Change fields: `site_url`, `domain`, `technology`, `category`, `change`, `flag`, `baseline_version`, `current_version`, `confidence`, `detected_by`, `evidence`
+- Catalog: 73 signatures across 9 categories: CMS, Frontend Framework, Analytics, Payment, Customer Support, CDN, Server, Email Provider, Verified SaaS
+- Sample scan: 9 entries read, 8 sites scanned, 61 detections, 53 unique technologies, 1 `missing_url` warning
+- Sample review: 5 domains compared, baseline 25 detections, current 26 detections, 5 changes (2 added, 1 removed, 2 version changed), 22 unchanged, 3 domains changed
+- Payback defaults: 1.5 hours saved weekly at $70 per hour plus $49 monthly replaced SaaS against $99 gives $455.00 monthly time value, $504.00 monthly benefit, 5.98 day payback and $5,949.00 first-year net
+
+## Paid pack files
+
+- `tech-stack-detector-ops-pack_workflow.json`: importable 3-node n8n workflow
+- `tech-stack-detector-ops-pack_sample_600.csv`: 600 synthetic observations across `id`, `entity_name`, `metric_value`, `currency`, `captured_at`
+- `NOTION_TEMPLATE.md`: Notion workspace blueprint
+- `tech-stack-detector-ops-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup playbook
+
+## Limits
+
+- The CLI matches signals supplied in a local snapshot. It does not fetch pages, resolve DNS, run a browser or call an API.
+- Signature matching only finds tools in the 73-signature catalog and can miss runtime-only or niche tools.
+- The starter is not a security audit, penetration test or compliance certification.
+- Sample sites are fictional. The paid pack is a separate one-time purchase.
