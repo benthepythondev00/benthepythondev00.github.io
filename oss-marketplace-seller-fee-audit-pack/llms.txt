@@ -1,0 +1,44 @@
+# Marketplace Seller Fee & Margin Audit CLI
+
+> Zero-dependency Python CLI and local JSON API that audits a marketplace settlement CSV: total seller fees, fee rate, take rate, net revenue, net profit, net margin, profit per unit, marketplace summaries, flags and validation, with an enriched CSV and Markdown summary.
+
+## Quick facts
+
+- Repository: https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter
+- License: MIT
+- Runtime: Python 3.9+, standard library only
+- Docs index (llms.txt): https://benthepythondev00.github.io/oss-marketplace-seller-fee-audit-pack/llms.txt
+- Paid pack: https://benthepythondev.gumroad.com/l/zsrqge ($79 one time, 60-day money-back guarantee)
+- Postman public collection: https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/5d389620-1fe4-4338-b796-f27afdfdb8d1
+- Skill: https://raw.githubusercontent.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter/main/SKILL.md
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter/main/postman_collection.json
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Command: `python3 feeaudit.py your-settlements.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json`
+- Local API: `python3 feeaudit.py serve examples/settlements.csv --port 8766`
+- Routes: `GET /skus`, `GET /skus/{sku_id}`, `GET /summary`, `GET /schema`, `GET /health`
+- Required columns: `sku_id`, `marketplace`, `product_name`, `units`, `gross_revenue`, `marketplace_fees`, `fulfillment_fees`
+- Optional columns: `other_fees`, `cogs`, `ad_spend`, `shipping_cost`, `returns_refunds`, `captured_at`
+- Formulas: `total_fees = marketplace_fees + fulfillment_fees + other_fees`; `fee_rate_pct = total_fees / gross_revenue * 100`; `net_revenue = gross_revenue - total_fees - returns_refunds`; `total_cost = cogs + ad_spend + shipping_cost`; `net_profit = net_revenue - total_cost`; `net_margin_pct = net_profit / gross_revenue * 100`; `take_rate_pct = (total_fees + returns_refunds) / gross_revenue * 100`
+- Flags: `negative_margin`, `thin_margin`, `high_fee_rate`, `high_take_rate`, `high_ad_rate`, `high_return_rate`, `missing_cogs`
+- Verdicts: `loss`, `thin`, `healthy`, `missing_cogs`
+- Example data: 16 fictional SKUs across Amazon, eBay, Etsy, Walmart and TikTok Shop. The sample is not live settlement data.
+
+## Paid pack files
+
+- `marketplace-seller-fee-audit-pack_workflow.json`: 3-node importable n8n workflow
+- `marketplace-seller-fee-audit-pack_sample_800.csv`: 800 rows across `id`, `entity_name`, `metric_value`, `currency`, `captured_at`
+- `NOTION_TEMPLATE.md`: Notion workspace blueprint
+- `marketplace-seller-fee-audit-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup playbook
+
+## Limits
+
+- The CLI computes from the CSV you supply. It does not fetch settlements, scrape marketplaces or call a seller API.
+- The flag thresholds are screening heuristics, not accounting, tax or investment advice.
+- Sample rows are fictional.

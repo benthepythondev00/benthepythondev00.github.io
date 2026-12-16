@@ -1,0 +1,469 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Marketplace Seller Fee & Margin Audit API",
+    "version": "1.0.0",
+    "description": "Local read-only HTTP API served by feeaudit.py serve. Returns scored marketplace SKU rows with total fees, fee rate, take rate, net revenue, net profit, net margin, profit per unit and data-quality flags. Zero dependencies. Start it with: python3 feeaudit.py serve examples/settlements.csv --port 8766",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/zsrqge"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8766",
+      "description": "Local server started by feeaudit.py serve"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Skus",
+      "description": "Scored marketplace SKU rows"
+    },
+    {
+      "name": "Summary",
+      "description": "Aggregate settlement metrics"
+    },
+    {
+      "name": "Schema",
+      "description": "Input and output JSON Schema"
+    },
+    {
+      "name": "Health",
+      "description": "Server status"
+    }
+  ],
+  "paths": {
+    "/skus": {
+      "get": {
+        "operationId": "listSkus",
+        "tags": [
+          "Skus"
+        ],
+        "summary": "List every scored marketplace SKU",
+        "description": "Returns all rows from the CSV with computed total fees, fee rate, take rate, net revenue, net profit, net margin, profit per unit and flags.",
+        "responses": {
+          "200": {
+            "description": "Scored SKU rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "skus"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "skus": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SkuRow"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/skus/{sku_id}": {
+      "get": {
+        "operationId": "getSku",
+        "tags": [
+          "Skus"
+        ],
+        "summary": "Get one scored marketplace SKU by sku_id",
+        "description": "Returns one scored SKU row or a 404 JSON error when the sku_id is missing.",
+        "parameters": [
+          {
+            "name": "sku_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "AMZ-1002"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scored SKU row",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkuRow"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "SKU not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "tags": [
+          "Summary"
+        ],
+        "summary": "Settlement summary",
+        "description": "Returns blended fee rate, blended net margin, flag counts, marketplace summary, and lowest and highest margin SKUs.",
+        "responses": {
+          "200": {
+            "description": "Aggregate settlement metrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "tags": [
+          "Schema"
+        ],
+        "summary": "Input and output JSON Schema",
+        "description": "Returns JSON Schema for the input CSV row and the scored output row.",
+        "responses": {
+          "200": {
+            "description": "Input and output schemas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "input_schema",
+                    "output_schema"
+                  ],
+                  "properties": {
+                    "input_schema": {
+                      "type": "object"
+                    },
+                    "output_schema": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health check",
+        "description": "Returns status ok when the local server is running.",
+        "responses": {
+          "200": {
+            "description": "Server status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "service",
+                    "version"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SkuRow": {
+        "type": "object",
+        "required": [
+          "sku_id",
+          "marketplace",
+          "product_name",
+          "units",
+          "gross_revenue",
+          "marketplace_fees",
+          "fulfillment_fees",
+          "total_fees",
+          "fee_rate_pct",
+          "net_revenue",
+          "take_rate_pct",
+          "verdict",
+          "flags"
+        ],
+        "properties": {
+          "sku_id": {
+            "type": "string"
+          },
+          "marketplace": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "units": {
+            "type": "integer"
+          },
+          "gross_revenue": {
+            "type": "number"
+          },
+          "marketplace_fees": {
+            "type": "number"
+          },
+          "fulfillment_fees": {
+            "type": "number"
+          },
+          "other_fees": {
+            "type": "number"
+          },
+          "cogs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ad_spend": {
+            "type": "number"
+          },
+          "shipping_cost": {
+            "type": "number"
+          },
+          "returns_refunds": {
+            "type": "number"
+          },
+          "captured_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_fees": {
+            "type": "number"
+          },
+          "fee_rate_pct": {
+            "type": "number"
+          },
+          "net_revenue": {
+            "type": "number"
+          },
+          "total_cost": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "net_profit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "net_margin_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "profit_per_unit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "take_rate_pct": {
+            "type": "number"
+          },
+          "ad_rate_pct": {
+            "type": "number"
+          },
+          "return_rate_pct": {
+            "type": "number"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "loss",
+              "thin",
+              "healthy",
+              "missing_cogs"
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "required": [
+          "skus_scored",
+          "marketplaces_covered",
+          "total_gross_revenue",
+          "total_fees",
+          "blended_fee_rate_pct",
+          "total_net_revenue",
+          "profit_rows_scored",
+          "rows_missing_cogs",
+          "total_net_profit",
+          "flag_counts",
+          "marketplace_summary"
+        ],
+        "properties": {
+          "skus_scored": {
+            "type": "integer"
+          },
+          "marketplaces_covered": {
+            "type": "integer"
+          },
+          "total_gross_revenue": {
+            "type": "number"
+          },
+          "total_fees": {
+            "type": "number"
+          },
+          "blended_fee_rate_pct": {
+            "type": "number"
+          },
+          "total_net_revenue": {
+            "type": "number"
+          },
+          "profit_rows_scored": {
+            "type": "integer"
+          },
+          "rows_missing_cogs": {
+            "type": "integer"
+          },
+          "total_net_profit": {
+            "type": "number"
+          },
+          "blended_net_margin_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "flag_counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "marketplace_summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "marketplace": {
+                  "type": "string"
+                },
+                "skus": {
+                  "type": "integer"
+                },
+                "gross_revenue": {
+                  "type": "number"
+                },
+                "total_fees": {
+                  "type": "number"
+                },
+                "fee_rate_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "net_profit": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "net_margin_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "loss_skus": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "worst_margin_skus": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "best_margin_skus": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "sku_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
