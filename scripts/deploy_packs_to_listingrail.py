@@ -13,6 +13,11 @@ import sys
 import urllib.request
 from pathlib import Path
 
+if __package__:
+    from .pack_examples import GUIDES, OFFERS
+else:
+    from pack_examples import GUIDES, OFFERS
+
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "packs"
 REMOTE_HOST = "contabo-jump"
@@ -64,6 +69,9 @@ PACK_SLUGS = [
     "yahoo-finance-ops-pack",
 ]
 
+PACK_SLUGS.extend(g.slug for g in GUIDES)
+MD_TWIN_SLUGS.extend(g.slug for g in GUIDES)
+
 LLMS_SECTION_START = "## B2B ops workflow packs"
 LLMS_BLOCK = """## B2B ops workflow packs
 
@@ -92,6 +100,10 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [E-Commerce Competitor Pricing & SKU Audit Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/ecom-catalog-pricing-pack/): $59 one-time, 750-row 16-col SKU audit CSV, 5-node Shopify n8n workflow JSON, Notion 3-view blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/oncwp)
 - [Yahoo Finance Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/yahoo-finance-ops-pack/): $129 one-time, 800-row 5-col sample CSV, 3-node n8n daily sync JSON, Notion 3-view Master Dashboard blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/fdgec)
 """
+
+for guide in GUIDES:
+    offers = ", ".join(f"{OFFERS[k].name} (${OFFERS[k].price})" for k in guide.uses)
+    LLMS_BLOCK += f"- [{guide.title}]({SITE_ORIGIN}/packs/{guide.slug}/): {offers}\n"
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
 
@@ -131,6 +143,7 @@ def expected_live_urls() -> list[str]:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}/")
     for slug in MD_TWIN_SLUGS:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}.md")
+    urls.extend(f"{SITE_ORIGIN}/packs/{g.slug}/worksheet.csv" for g in GUIDES)
     return urls
 
 
@@ -175,6 +188,7 @@ def main() -> None:
         PACKS_DIR / "llms.txt",
         PACKS_DIR / "sitemap-packs.xml",
     ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS] + [PACKS_DIR / f"{s}.md" for s in MD_TWIN_SLUGS]
+    required_local.extend(PACKS_DIR / g.slug / "worksheet.csv" for g in GUIDES)
     missing = [str(p) for p in required_local if not p.is_file()]
     if missing:
         print(f"Missing built files: {missing}", file=sys.stderr)

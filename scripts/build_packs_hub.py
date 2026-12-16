@@ -11,15 +11,21 @@ Generates:
   packs/<slug>.md            (Markdown twins of the 13 Gumroad pack buyer guides)
   packs/<slug>/index.html  (for all 13 live factory_bundles Gumroad packs)
 
-All pricing, file sizes, row counts, and Gumroad URLs are verified against live
-Gumroad product pages (2026-12-11). Zero invented claims, zero bare Product schema.
+Worked examples also include worksheet.csv, a Markdown twin and excerpts from
+the matched ZIPs. See pack_examples.py for their separate verification date.
 """
 from __future__ import annotations
 
+import csv
 import html
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+
+if __package__:
+    from .pack_examples import GUIDES, OFFERS, VERIFIED, Guide
+else:
+    from pack_examples import GUIDES, OFFERS, VERIFIED, Guide
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "packs"
@@ -1551,6 +1557,7 @@ def gtm_body() -> str:
 
 
 def nav_html(active: str = "packs") -> str:
+    browse = "Browse packs" if active == "worksheets" else f"Browse {len(PACKS)} packs"
     return f"""<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="https://listingrail.com/">
@@ -1564,23 +1571,25 @@ def nav_html(active: str = "packs") -> str:
       <a href="https://listingrail.com/packs/" aria-current="page">Ops Packs</a>
       <a href="https://listingrail.com/pricing/">Pricing</a>
     </nav>
-    <a class="nav-cta" href="https://listingrail.com/packs/#catalog">Browse {len(PACKS)} packs</a>
+    <a class="nav-cta" href="https://listingrail.com/packs/#catalog">{browse}</a>
   </div>
 </header>"""
 
 
-def footer_html() -> str:
+def footer_html(*, worksheets: bool = False) -> str:
+    browse = "Browse Ops Packs" if worksheets else f"All {len(PACKS)} Ops Packs"
+    verified = VERIFIED if worksheets else TODAY
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <p class="footer-title">Listingrail Ops Packs</p>
-      <p class="footer-note">One-time B2B workflow kits (n8n JSON, sample CSV, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Verified {TODAY}.</p>
+      <p class="footer-note">One-time B2B workflow kits (n8n JSON, sample CSV, Notion blueprint, ROI calculator) sold via Gumroad Merchant of Record. Verified {verified}.</p>
     </div>
     <div class="footer-links">
       <div>
         <h3>Hub &amp; Machine Index</h3>
         <ul>
-          <li><a href="https://listingrail.com/packs/">All {len(PACKS)} Ops Packs</a></li>
+          <li><a href="https://listingrail.com/packs/">{browse}</a></li>
           <li><a href="https://listingrail.com/packs/llms.txt">Packs llms.txt</a></li>
           <li><a href="https://listingrail.com/llms.txt">Listingrail llms.txt</a></li>
           <li><a href="https://listingrail.com/sitemap.xml">Sitemap Index</a></li>
@@ -1885,6 +1894,13 @@ pre.code-well {
 .check-list { margin: 12px 0 0; padding-left: 20px; }
 .check-list li { margin-bottom: 10px; }
 
+/* Worked examples: keep long filenames and sheet formulas inside the grid. */
+.worksheet .two-col > * { min-width: 0; overflow-wrap: anywhere; }
+.worksheet pre.code-well { padding: 14px; margin-bottom: 14px; background: var(--code-bg); }
+.worksheet .two-col + .cta-row { margin-top: 20px; }
+.worksheet .table-wrap { margin-bottom: 12px; }
+.worksheet .table-wrap th { white-space: nowrap; }
+
 /* FAQ visible list (no hidden accordion traps) */
 .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
 .faq-item { background: var(--surface); border: 1.5px solid var(--rule); padding: 18px 20px; }
@@ -2085,6 +2101,48 @@ def write_js() -> None:
     (OUT_DIR / "packs.js").write_text(js, encoding="utf-8")
 
 
+def guide_header(slug: str, short_name: str, page_title: str, meta_desc: str, schema: dict, *, worksheet=False) -> str:
+    canonical = f"{SITE_ORIGIN}/packs/{slug}/"
+    main_attrs = ' class="worksheet"' if worksheet else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(page_title)}</title>
+  <meta name="description" content="{esc(meta_desc)}">
+  <link rel="canonical" href="{esc(canonical)}">
+  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/{slug}.md" title="Markdown version">
+  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/llms.txt" title="Packs LLM reference">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:title" content="{esc(page_title)}">
+  <meta property="og:description" content="{esc(meta_desc)}">
+  <meta property="og:image" content="{SITE_ORIGIN}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../packs.css">
+  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+  {gtm_head()}
+</head>
+<body>
+{gtm_body()}
+<a class="skip-link" href="#main">Skip to content</a>
+{nav_html("worksheets" if worksheet else "packs")}
+<main id="main"{main_attrs}>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="{SITE_ORIGIN}/">Listingrail</a> / <a href="{SITE_ORIGIN}/packs/">Ops Packs</a> / <span>{esc(short_name)}</span>
+    </nav>
+  </div>
+
+"""
+
+
 def render_pack_page(p: PackSpec) -> str:
     canonical = f"{SITE_ORIGIN}/packs/{p.slug}/"
     page_title = p.meta_title or f"{p.name} — Buyer Guide, Sample Schema & Pricing (${p.price_usd})"
@@ -2199,43 +2257,7 @@ def render_pack_page(p: PackSpec) -> str:
     </div>
   </section>
 """
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(page_title)}</title>
-  <meta name="description" content="{esc(meta_desc)}">
-  <link rel="canonical" href="{esc(canonical)}">
-  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/{p.slug}.md" title="Markdown version">
-  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/llms.txt" title="Packs LLM reference">
-  <meta name="robots" content="index,follow">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Listingrail">
-  <meta property="og:url" content="{esc(canonical)}">
-  <meta property="og:title" content="{esc(page_title)}">
-  <meta property="og:description" content="{esc(meta_desc)}">
-  <meta property="og:image" content="{SITE_ORIGIN}/og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-  <link rel="stylesheet" href="../packs.css">
-  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
-  {gtm_head()}
-</head>
-<body>
-{gtm_body()}
-<a class="skip-link" href="#main">Skip to content</a>
-{nav_html()}
-<main id="main">
-  <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb">
-      <a href="{SITE_ORIGIN}/">Listingrail</a> / <a href="{SITE_ORIGIN}/packs/">Ops Packs</a> / <span>{esc(p.short_name)}</span>
-    </nav>
-  </div>
-
-  <section class="hero">
+    return f"""{guide_header(p.slug, p.short_name, page_title, meta_desc, schema)}  <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <h1>{esc(p.name)}</h1>
@@ -2404,17 +2426,201 @@ def render_pack_page(p: PackSpec) -> str:
 """
 
 
+def checkout_link(code: str) -> str:
+    offer = OFFERS[code]
+    return (
+        f'<a class="btn-secondary" href="{esc(offer.url)}" data-gumroad-checkout '
+        f'data-pack-slug="{esc(offer.slug)}" data-pack-price="{offer.price}" '
+        f'rel="noopener" aria-label="{esc(offer.name)} on Gumroad for ${offer.price}">'
+        f'Gumroad (${offer.price})</a>'
+    )
+
+
+def exercise_catalog() -> str:
+    rows = []
+    for guide in GUIDES:
+        url = f"{SITE_ORIGIN}/packs/{guide.slug}/"
+        for code in guide.uses:
+            offer = OFFERS[code]
+            rows.append(f"""<article class="pack-row">
+  <div>
+    <h3 class="pack-row-title"><a href="{url}">{esc(offer.name)}</a></h3>
+    <p class="pack-row-desc">{esc(guide.title)}</p>
+  </div>
+  <div class="pack-meta"><strong>{offer.rows} sample rows</strong>
+    {'Manual change detector' if offer.manual else 'Scheduled sync template'}</div>
+  <div class="pack-price">${offer.price}<span>one-time</span></div>
+  <div class="pack-actions">
+    <a class="btn-primary" href="{url}">Try worksheet</a>
+    {checkout_link(code)}
+  </div>
+</article>""")
+    return "\n".join(rows)
+
+
+def exercise_index() -> list[str]:
+    lines = ["", "## Worked examples and sample files", "",
+             f"{len(GUIDES)} free worksheets covering {len(OFFERS)} additional packs. Prices checked {VERIFIED}.", ""]
+    for g in GUIDES:
+        url = f"{SITE_ORIGIN}/packs/{g.slug}"
+        lines.extend([f"- [{g.title}]({url}/) — {g.result}", f"  - Markdown twin: {url}.md"])
+        for code in g.uses:
+            offer = OFFERS[code]
+            lines.append(f"  - {offer.name} (${offer.price} one-time): {attributed_checkout(offer.url)}")
+    return lines
+
+
+def render_exercise(g: Guide) -> tuple[str, str]:
+    canonical = f"{SITE_ORIGIN}/packs/{g.slug}/"
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Listingrail", "item": f"{SITE_ORIGIN}/"},
+                {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": f"{SITE_ORIGIN}/packs/"},
+                {"@type": "ListItem", "position": 3, "name": g.title, "item": canonical},
+            ]},
+            {"@type": "Article", "headline": g.title, "description": g.intro, "url": canonical},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": g.question, "acceptedAnswer": {"@type": "Answer", "text": g.answer}}
+            ]},
+        ],
+    }
+    header, *rows = csv.reader(g.exercise.splitlines())
+    columns = "".join(f'<th scope="col">{esc(col.replace("_", " "))}</th>' for col in header)
+    table = "".join("<tr>" + "".join(f"<td>{esc(value)}</td>" for value in row) + "</tr>" for row in rows)
+    instructions = (
+        "Open the free CSV in a spreadsheet. In the first empty column, enter this formula on row 2 "
+        "and fill down. Compare your results with the last column of the download."
+    )
+    scope = (
+        "The free worksheet uses fictional data and its own columns. Each paid ZIP includes a separate "
+        "five-column test dataset, a three-node n8n workflow, a Notion outline, a calculator CSV and a setup playbook. "
+        "The worksheet formulas and source data are separate from the workflow."
+    )
+    md = [
+        f"# {g.title}", g.intro, f"[Listingrail guide]({canonical}) · [All worksheets]({SITE_ORIGIN}/packs/#worksheets)",
+        f"## {g.result}", f"[Download the exercise CSV]({canonical}worksheet.csv)",
+        f"```csv\n{g.exercise}\n```", instructions, f"`{g.formula}`", g.explanation,
+        f"## {g.question}", g.answer, "## Pack contents", scope,
+    ]
+    jumps = "".join(
+        f'<li><a href="#{code}">{esc(OFFERS[code].name)} (${OFFERS[code].price})</a></li>'
+        for code in g.uses
+    )
+    sections = []
+    shown = {}
+    for code, use in g.uses.items():
+        offer = OFFERS[code]
+        workflow = f"{offer.slug}_workflow.json"
+        if offer.setup in shown:
+            first = shown[offer.setup]
+            setup = f'Same setup as <a href="#{first}">{esc(OFFERS[first].name)}</a> above.'
+            md_setup = f"Follow the same n8n setup as {OFFERS[first].name} above."
+        else:
+            shown[offer.setup] = code
+            setup = esc(offer.setup)
+            md_setup = offer.setup
+        sections.append(f"""<section class="band" id="{code}">
+  <div class="wrap">
+    <h2>{esc(offer.name)}</h2>
+    <div class="two-col">
+      <div>
+        <p>{esc(use)}</p>
+        <h3>Set up the n8n template</h3>
+        <p>{setup}</p>
+        <code>{esc(workflow)}</code>
+      </div>
+      <aside class="panel-sheet">
+        <h3>First three of {offer.rows} sample rows</h3>
+        <p><code>{esc(offer.csv_name)}</code></p>
+        <pre class="code-well" tabindex="0" id="sample-{code}">{esc(offer.preview)}</pre>
+        <button type="button" class="btn-secondary" data-copy-target="sample-{code}">Copy CSV excerpt</button>
+      </aside>
+    </div>
+    <div class="cta-row">
+      <strong>${offer.price} USD one-time</strong>
+      {checkout_link(code)}
+    </div>
+  </div>
+</section>""")
+        md.extend([
+            f"### {offer.name}", use, f"`{workflow}`", md_setup,
+            f"First three of {offer.rows} rows in `{offer.csv_name}`", f"```csv\n{offer.preview}```",
+            f"[Buy {offer.name} on Gumroad for ${offer.price} USD one-time]({attributed_checkout(offer.url)})",
+        ])
+    md.append(f"Listing prices checked {VERIFIED}.")
+    doc = f"""{guide_header(g.slug, g.title, g.title + ' | Listingrail', g.intro, schema, worksheet=True)}
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{esc(g.title)}</h1>
+        <p class="lede">{esc(g.intro)}</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="worksheet.csv" download="{g.slug}.csv">Download free CSV</a>
+          <a class="btn-secondary" href="#contents">See pack contents</a>
+        </div>
+      </div>
+      <aside class="spec-box">
+        <h2>{esc(g.result)}</h2>
+        <p class="spec-note">Practice with fictional records, then inspect the sample files.</p>
+        <ul class="check-list">{jumps}</ul>
+      </aside>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Check the worksheet</h2>
+      <div class="table-wrap" tabindex="0">
+        <table aria-label="Free worksheet and expected results">
+          <thead><tr>{columns}</tr></thead>
+          <tbody>{table}</tbody>
+        </table>
+      </div>
+      <div class="two-col">
+        <div>
+          <p>{instructions}</p>
+          <pre class="code-well" id="formula" tabindex="0">{esc(g.formula)}</pre>
+          <button type="button" class="btn-secondary" data-copy-target="formula">Copy formula</button>
+        </div>
+        <p>{esc(g.explanation)}</p>
+      </div>
+    </div>
+  </section>
+  <div class="band">
+    <div class="wrap two-col">
+      <article class="faq-item">
+        <h2>{esc(g.question)}</h2>
+        <p>{esc(g.answer)}</p>
+      </article>
+      <div id="contents">
+        <h2>What comes in the ZIP</h2>
+        <p>{scope}</p>
+        <p class="spec-note">Prices checked on {VERIFIED}. Each pack is sold separately.</p>
+      </div>
+    </div>
+  </div>
+  {''.join(sections)}
+</main>
+{footer_html(worksheets=True)}
+<script src="../packs.js" defer></script>
+</body>
+</html>
+"""
+    return doc, "\n\n".join(md) + "\n"
+
+
 def render_index_page() -> str:
     canonical = f"{SITE_ORIGIN}/packs/"
     page_title = "B2B n8n & Notion Ops Packs — Buyer Guides, Free Sample Previews & Pricing"
     meta_desc = (
-        f"Compare {len(PACKS)} one-time B2B workflow packs ($49-$139): importable n8n JSON workflows, "
-        "300-1,000 row sample CSV schemas, Notion blueprints, and ROI calculators with free previews."
+        f"Try {len(GUIDES)} free CSV worksheets and compare {len(PACKS) + len(OFFERS)} B2B workflow packs. "
+        "Inspect sample rows, n8n setup requirements and one-time prices."
     )
 
     index_faqs = [
         (
-            f"What do all {len(PACKS)} Listingrail B2B Ops Packs include?",
+            f"What do the {len(PACKS)} featured workflow packs include?",
             "Every pack ships as an instant ZIP download on Gumroad containing an importable n8n workflow JSON, a 300 to 1,000-row structured sample CSV dataset for schema testing, a Notion workspace blueprint (Markdown), and an ROI spreadsheet calculator CSV.",
         ),
         (
@@ -2476,7 +2682,7 @@ def render_index_page() -> str:
     }
 
     categories = sorted({p.category for p in PACKS})
-    filter_btns = [f'<button type="button" class="filter-btn" data-filter-cat="all" aria-pressed="true">All {len(PACKS)} packs</button>']
+    filter_btns = [f'<button type="button" class="filter-btn" data-filter-cat="all" aria-pressed="true">All {len(PACKS)} featured packs</button>']
     for cat in categories:
         filter_btns.append(
             f'<button type="button" class="filter-btn" data-filter-cat="{esc(cat)}" aria-pressed="false">{esc(cat)}</button>'
@@ -2555,15 +2761,16 @@ def render_index_page() -> str:
 <body>
 {gtm_body()}
 <a class="skip-link" href="#main">Skip to content</a>
-{nav_html()}
+{nav_html("worksheets")}
 <main id="main">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <h1>B2B workflow ops packs for n8n and Notion</h1>
-        <p class="lede">{len(PACKS)} self-owned operational kits ($49 to $139 one-time). Every buyer guide below opens the exact sample CSV schema, n8n workflow JSON structure, Notion database views, and honest tradeoffs against $99-$800/month SaaS subscriptions before you click Gumroad checkout.</p>
+        <p class="lede">{len(PACKS)} featured kits with interactive previews and {len(OFFERS)} more packs in the worksheet library. Test a formula with fictional data and inspect the files before buying.</p>
         <div class="cta-row">
-          <a class="btn-primary" href="#catalog">Inspect all {len(PACKS)} packs</a>
+          <a class="btn-primary" href="#catalog">View {len(PACKS)} featured packs</a>
+          <a class="btn-secondary" href="#worksheets">Try {len(GUIDES)} free worksheets</a>
           <a class="btn-secondary" href="#matrix">Compare pricing matrix</a>
         </div>
       </div>
@@ -2573,20 +2780,20 @@ def render_index_page() -> str:
           <span class="spec-term">One-time per pack</span>
         </div>
         <dl class="spec-dl">
-          <dt>Published packs</dt><dd>{len(PACKS)} operational kits</dd>
-          <dt>Sample CSV rows</dt><dd>{total_rows:,} total rows</dd>
+          <dt>Featured packs</dt><dd>{len(PACKS)} operational kits</dd>
+          <dt>Featured CSV rows</dt><dd>{total_rows:,} total rows</dd>
           <dt>Core stack</dt><dd>n8n JSON + Notion + CSV</dd>
           <dt>Checkout</dt><dd>Gumroad Merchant of Record</dd>
           <dt>Machine index</dt><dd><a href="{SITE_ORIGIN}/packs/llms.txt">/packs/llms.txt</a></dd>
           <dt>Agent API</dt><dd><a href="{NLWEB_ORIGIN}/">NLWeb /ask + MCP /mcp</a></dd>
         </dl>
-        <p class="spec-note">Prices and archive sizes verified against live Gumroad listings on {TODAY}.</p>
+        <p class="spec-note">Featured prices and archive sizes checked on {TODAY}.</p>
       </aside>
     </div>
   </section>
 
   <section class="proof-strip" aria-label="Catalog summary figures">
-    <div class="proof-cell"><span class="proof-val">{len(PACKS)} packs</span><span class="proof-lbl">Dedicated buyer guides &amp; sample previews</span></div>
+    <div class="proof-cell"><span class="proof-val">{len(PACKS)} featured</span><span class="proof-lbl">Dedicated buyer guides &amp; sample previews</span></div>
     <div class="proof-cell"><span class="proof-val">$0/mo</span><span class="proof-lbl">No recurring subscription or per-seat fee</span></div>
     <div class="proof-cell"><span class="proof-val">{total_rows:,} rows</span><span class="proof-lbl">Structured sample CSVs for schema testing</span></div>
     <div class="proof-cell"><span class="proof-val">Instant ZIP</span><span class="proof-lbl">Direct Gumroad checkout &amp; VAT receipt</span></div>
@@ -2594,7 +2801,7 @@ def render_index_page() -> str:
 
   <section class="band" id="catalog" aria-labelledby="catalog-h">
     <div class="wrap">
-      <h2 id="catalog-h">Browse buyer guides by operations lane</h2>
+      <h2 id="catalog-h">Browse featured packs by category</h2>
       <div class="filter-bar" role="group" aria-label="Filter packs by category">
         {''.join(filter_btns)}
         <span class="filter-count" data-filter-count>{len(PACKS)} of {len(PACKS)} packs shown</span>
@@ -2605,9 +2812,17 @@ def render_index_page() -> str:
     </div>
   </section>
 
+  <section class="band" id="worksheets" aria-labelledby="worksheet-h">
+    <div class="wrap">
+      <h2 id="worksheet-h">Free worksheets and pack samples</h2>
+      <p class="lede">Use {len(GUIDES)} worked examples to compare {len(OFFERS)} packs. Related packs share a worksheet so you can compare their setup and sample files in one place. Prices checked {VERIFIED}.</p>
+      <div class="pack-list">{exercise_catalog()}</div>
+    </div>
+  </section>
+
   <section class="band" id="matrix" aria-labelledby="matrix-h">
     <div class="wrap">
-      <h2 id="matrix-h">Side-by-side pack comparison matrix</h2>
+      <h2 id="matrix-h">Featured pack comparison matrix</h2>
       <p class="lede">Every price, row count, and node count below matches the live Gumroad archive. Click any pack title to inspect its sample CSV excerpt, n8n workflow JSON, and live ROI calculator.</p>
       <div class="table-wrap">
         <table>
@@ -2635,7 +2850,7 @@ def render_index_page() -> str:
     </div>
   </section>
 </main>
-{footer_html()}
+{footer_html(worksheets=True)}
 <script src="packs.js" defer></script>
 </body>
 </html>
@@ -2789,7 +3004,7 @@ def render_index_markdown() -> str:
     lines = [
         "# Listingrail B2B Ops Packs (Markdown Index)",
         "",
-        f"> Owned-domain buyer guides and free sample previews for {len(PACKS)} one-time B2B workflow packs "
+        f"> Owned-domain buyer guides and free sample previews for {len(PACKS)} featured one-time B2B workflow packs "
         "(importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) "
         "sold via Gumroad Merchant of Record.",
         "",
@@ -2835,7 +3050,7 @@ def render_index_markdown() -> str:
         "",
         "- Every pack is a one-time purchase via Gumroad, the Merchant of Record, with no subscription or per-seat renewal.",
         "- Checkout links in the Markdown twins carry `utm_source=llms_txt` attribution. Canonical product URLs are the same Gumroad URLs without query parameters.",
-        "- Each Markdown twin documents the files in the ZIP, sample CSV schema, n8n workflow preview, Notion views, ROI defaults, comparison table, FAQ and setup steps.",
+        "- Each featured pack’s Markdown twin documents the files in the ZIP, sample CSV schema, n8n workflow preview, Notion views, ROI defaults, comparison table, FAQ and setup steps.",
         "- Buyers supply their own n8n instance and third-party API credentials (Shopify, Apify, Grants.gov, FMCSA QCMobile, CRM).",
         "",
         "## Tradeoffs",
@@ -2845,6 +3060,7 @@ def render_index_markdown() -> str:
         "- Buyers supply their own n8n instance and third-party API credentials.",
         "",
     ]
+    lines.extend(exercise_index())
     return "\n".join(lines)
 
 
@@ -2852,7 +3068,7 @@ def write_llms_txt() -> None:
     lines = [
         "# Listingrail B2B Ops Packs",
         "",
-        f"> Owned-domain buyer guides and free sample previews for {len(PACKS)} one-time B2B workflow packs (importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) sold via Gumroad Merchant of Record.",
+        f"> Owned-domain buyer guides and free sample previews for {len(PACKS)} featured one-time B2B workflow packs (importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) sold via Gumroad Merchant of Record.",
         "",
         f"Hub: {SITE_ORIGIN}/packs/",
         f"Markdown index: {SITE_ORIGIN}/packs/index.md",
@@ -2873,6 +3089,7 @@ def write_llms_txt() -> None:
         lines.append(f"  - Markdown twin: {SITE_ORIGIN}/packs/{p.slug}.md")
         if p.keywords:
             lines.append(f"  - Tracked keywords: {', '.join(p.keywords)}")
+    lines.extend(exercise_index())
     if EXTRA_GUIDES:
         lines.extend(["", "## Actor and n8n template guides", ""])
         for g in EXTRA_GUIDES:
@@ -2905,7 +3122,10 @@ def write_sitemap() -> None:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for u in urls:
-        body.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>")
+        modified = VERIFIED if u == urls[0] else TODAY
+        body.append(f"  <url><loc>{u}</loc><lastmod>{modified}</lastmod></url>")
+    for g in GUIDES:
+        body.append(f"  <url><loc>{SITE_ORIGIN}/packs/{g.slug}/</loc><lastmod>{VERIFIED}</lastmod></url>")
     body.append("</urlset>")
     (OUT_DIR / "sitemap-packs.xml").write_text("\n".join(body) + "\n", encoding="utf-8")
 
@@ -2929,6 +3149,17 @@ def build() -> list[Path]:
         md_out = OUT_DIR / f"{p.slug}.md"
         md_out.write_text(render_pack_markdown(p), encoding="utf-8")
         written.append(md_out)
+    for guide in GUIDES:
+        sub = OUT_DIR / guide.slug
+        sub.mkdir(parents=True, exist_ok=True)
+        page, markdown = render_exercise(guide)
+        for path, content in (
+            (sub / "index.html", page),
+            (sub / "worksheet.csv", guide.exercise + "\n"),
+            (OUT_DIR / f"{guide.slug}.md", markdown),
+        ):
+            path.write_text(content, encoding="utf-8")
+            written.append(path)
     index_md = OUT_DIR / "index.md"
     index_md.write_text(render_index_markdown(), encoding="utf-8")
     written.append(index_md)

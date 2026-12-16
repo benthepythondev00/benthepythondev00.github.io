@@ -1,6 +1,6 @@
 # Listingrail B2B Ops Packs (Markdown Index)
 
-> Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow packs (importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) sold via Gumroad Merchant of Record.
+> Owned-domain buyer guides and free sample previews for 13 featured one-time B2B workflow packs (importable n8n JSON, 300-1,000 row sample CSV datasets, Notion blueprints, and ROI calculators) sold via Gumroad Merchant of Record.
 
 - **HTML hub:** https://listingrail.com/packs/
 - **Agent index (llms.txt):** https://listingrail.com/packs/llms.txt
@@ -176,7 +176,7 @@ A one-time $69 operations kit for PPC and performance marketing teams: an import
 
 - Every pack is a one-time purchase via Gumroad, the Merchant of Record, with no subscription or per-seat renewal.
 - Checkout links in the Markdown twins carry `utm_source=llms_txt` attribution. Canonical product URLs are the same Gumroad URLs without query parameters.
-- Each Markdown twin documents the files in the ZIP, sample CSV schema, n8n workflow preview, Notion views, ROI defaults, comparison table, FAQ and setup steps.
+- Each featured pack’s Markdown twin documents the files in the ZIP, sample CSV schema, n8n workflow preview, Notion views, ROI defaults, comparison table, FAQ and setup steps.
 - Buyers supply their own n8n instance and third-party API credentials (Shopify, Apify, Grants.gov, FMCSA QCMobile, CRM).
 
 ## Tradeoffs
@@ -184,3 +184,55 @@ A one-time $69 operations kit for PPC and performance marketing teams: an import
 - Self-owned n8n + Notion templates, not hosted SaaS subscriptions.
 - Sample CSVs are structured test datasets for schema verification, not live scraped lead dumps.
 - Buyers supply their own n8n instance and third-party API credentials.
+
+
+## Worked examples and sample files
+
+12 free worksheets covering 22 additional packs. Prices checked 2026-12-16.
+
+- [Reconcile onboarding invoices before renewal review](https://listingrail.com/packs/saas-onboarding-billing-ops-pack/) — USD 4,200 and EUR 1,180 need invoice checks.
+  - Markdown twin: https://listingrail.com/packs/saas-onboarding-billing-ops-pack.md
+  - SaaS Onboarding & Billing Ops Pack ($89 one-time): https://benthepythondev.gumroad.com/l/iaftw?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - SaaS Churn & Renewal Ops Pack ($119 one-time): https://benthepythondev.gumroad.com/l/pclgsc?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Build a clinic intake paperwork queue](https://listingrail.com/packs/healthcare-clinic-intake-ops-pack/) — HC-1002 scores 75, with insurance still open.
+  - Markdown twin: https://listingrail.com/packs/healthcare-clinic-intake-ops-pack.md
+  - Healthcare Clinic Patient Intake Ops Pack ($119 one-time): https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Compare rental concessions and advertised price cuts](https://listingrail.com/packs/zumper-rental-ops-pack/) — $1,725 asking rent becomes $1,625 per month.
+  - Markdown twin: https://listingrail.com/packs/zumper-rental-ops-pack.md
+  - Zumper Rental Ops Pack ($99 one-time): https://benthepythondev.gumroad.com/l/qulzg?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - Craigslist Real Estate Ops Pack ($99 one-time): https://benthepythondev.gumroad.com/l/vsdwj?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Turn a local search audit into a branch worklist](https://listingrail.com/packs/local-seo-aeo-agency-audit-pack/) — LS-1004 has 19 flags. Start with the business profile.
+  - Markdown twin: https://listingrail.com/packs/local-seo-aeo-agency-audit-pack.md
+  - Local SEO & AEO Agency Audit Pack ($69 one-time): https://benthepythondev.gumroad.com/l/pmtpup?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - Google Maps Ops Pack ($79 one-time): https://benthepythondev.gumroad.com/l/boyksz?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Separate mention spikes from sentiment changes](https://listingrail.com/packs/stock-sentiment-intelligence-ops-pack/) — BRVQ gained 200% in mentions while its index fell 200 points.
+  - Markdown twin: https://listingrail.com/packs/stock-sentiment-intelligence-ops-pack.md
+  - Stock Sentiment Intelligence Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/wacqv?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - Crypto Intelligence Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/gkjhpr?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Reconcile seller fees after a return](https://listingrail.com/packs/seller-fees-and-return-costs/) — A full refund still leaves $7 in costs on line A.
+  - Markdown twin: https://listingrail.com/packs/seller-fees-and-return-costs.md
+  - Marketplace Seller Fee & Margin Audit Pack ($79 one-time): https://benthepythondev.gumroad.com/l/zsrqge?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - E-Commerce Returns & Margin Recovery Pack ($69 one-time): https://benthepythondev.gumroad.com/l/cphqkz?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Route incomplete matter intake records](https://listingrail.com/packs/legal-intake-compliance-ops-pack/) — Four submissions leave one handoff for staff review.
+  - Markdown twin: https://listingrail.com/packs/legal-intake-compliance-ops-pack.md
+  - Legal Intake & Compliance Ops Pack ($129 one-time): https://benthepythondev.gumroad.com/l/umnkgs?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Separate relocation support from remote eligibility](https://listingrail.com/packs/relocate-me-jobs-ops-pack/) — Only J-14 explicitly mentions both forms of support.
+  - Markdown twin: https://listingrail.com/packs/relocate-me-jobs-ops-pack.md
+  - Relocate.me Jobs Ops Pack ($79 one-time): https://benthepythondev.gumroad.com/l/pnjpnt?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Check list quality before reviewing account fit](https://listingrail.com/packs/cold-outbound-deliverability-icp-pack/) — One of four fictional records reaches account review.
+  - Markdown twin: https://listingrail.com/packs/cold-outbound-deliverability-icp-pack.md
+  - Cold Outbound Deliverability & ICP Ops Pack ($99 one-time): https://benthepythondev.gumroad.com/l/pnyxfw?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Compare engagement without mixing denominators](https://listingrail.com/packs/social-profile-and-post-metrics/) — Two posts with 60 interactions can have rates of 3% and 6%.
+  - Markdown twin: https://listingrail.com/packs/social-profile-and-post-metrics.md
+  - Facebook Profile Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/kltowm?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - TikTok Profile Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/zookrm?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - Threads User Posts Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/fcdxen?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Check short video inventory before reuse](https://listingrail.com/packs/short-video-rights-and-archive-checks/) — Two posts share one master file. One still needs review.
+  - Markdown twin: https://listingrail.com/packs/short-video-rights-and-archive-checks.md
+  - Instagram Video Downloader Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/hngpcu?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - Douyin Video & Downloader Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/uandnc?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - Snapchat Stories Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/plwkgl?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- [Check domain changes against a site inventory](https://listingrail.com/packs/domain-and-site-inventory/) — One domain needs a renewal check. Another has an inventory change.
+  - Markdown twin: https://listingrail.com/packs/domain-and-site-inventory.md
+  - Expired Domains Ops Pack ($59 one-time): https://benthepythondev.gumroad.com/l/yvjml?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+  - Tech Stack Detector Ops Pack ($99 one-time): https://benthepythondev.gumroad.com/l/ntqopa?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles

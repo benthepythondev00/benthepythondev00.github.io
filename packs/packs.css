@@ -282,6 +282,13 @@ pre.code-well {
 .check-list { margin: 12px 0 0; padding-left: 20px; }
 .check-list li { margin-bottom: 10px; }
 
+/* Worked examples: keep long filenames and sheet formulas inside the grid. */
+.worksheet .two-col > * { min-width: 0; overflow-wrap: anywhere; }
+.worksheet pre.code-well { padding: 14px; margin-bottom: 14px; background: var(--code-bg); }
+.worksheet .two-col + .cta-row { margin-top: 20px; }
+.worksheet .table-wrap { margin-bottom: 12px; }
+.worksheet .table-wrap th { white-space: nowrap; }
+
 /* FAQ visible list (no hidden accordion traps) */
 .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
 .faq-item { background: var(--surface); border: 1.5px solid var(--rule); padding: 18px 20px; }

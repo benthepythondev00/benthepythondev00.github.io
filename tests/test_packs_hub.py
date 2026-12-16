@@ -1,6 +1,8 @@
 """Tests for the Listingrail /packs/ owned-domain AEO buyer-guide hub."""
 from __future__ import annotations
 
+import csv
+import html
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -9,9 +11,11 @@ from pathlib import Path
 from scripts.build_packs_hub import EXTRA_GUIDES, GTM_ID, OUT_DIR, PACKS, SITE_ORIGIN, build
 from scripts.deploy_packs_to_listingrail import (
     LLMS_SECTION_START,
+    expected_live_urls,
     merge_llms_txt,
     merge_sitemap_index,
 )
+from scripts.pack_examples import GUIDES, OFFERS
 
 EXPECTED_GUMROAD_URLS = {
     "https://benthepythondev.gumroad.com/l/vqblwh",
@@ -40,7 +44,7 @@ def _extract_jsonld(html_text: str) -> list[dict]:
 
 def test_build_generates_all_pages_and_assets():
     files = build()
-    assert len(files) == 32  # css, js, index, 13 guides, 13 md twins, index.md, llms.txt, sitemap-packs.xml
+    assert len(files) == 6 + 2 * len(PACKS) + 3 * len(GUIDES)
     assert (OUT_DIR / "index.html").is_file()
     assert (OUT_DIR / "packs.css").is_file()
     assert (OUT_DIR / "packs.js").is_file()
@@ -113,6 +117,7 @@ def test_sitemap_xml_valid_and_complete():
         {f"{SITE_ORIGIN}/packs/"}
         | {f"{SITE_ORIGIN}/packs/{p.slug}/" for p in PACKS}
         | {f"{SITE_ORIGIN}/packs/{g['slug']}/" for g in EXTRA_GUIDES}
+        | {f"{SITE_ORIGIN}/packs/{g.slug}/" for g in GUIDES}
     )
     assert locs == expected
 
@@ -208,3 +213,63 @@ def test_llms_txt_and_index_md_link_every_twin():
         assert f"{SITE_ORIGIN}/packs/{p.slug}.md" in index_md
         assert p.gumroad_url in index_md
         assert p.name in index_md
+
+
+def test_worksheet_guides_have_one_route_per_checkout_and_matching_prices():
+    # Matched to the public listings, independent of the worksheet and ZIP metadata.
+    prices = {
+        "iaftw": 89, "pclgsc": 119, "tmwpgw": 119, "qulzg": 99, "vsdwj": 99,
+        "pmtpup": 69, "boyksz": 79, "wacqv": 59, "gkjhpr": 59, "zsrqge": 79,
+        "cphqkz": 69, "umnkgs": 129, "pnjpnt": 79, "pnyxfw": 99, "kltowm": 59,
+        "zookrm": 59, "fcdxen": 59, "hngpcu": 59, "uandnc": 59, "plwkgl": 59,
+        "yvjml": 59, "ntqopa": 99,
+    }
+    assert prices.keys() == OFFERS.keys()
+    assert sorted(code for g in GUIDES for code in g.uses) == sorted(prices)
+    old_urls = {p.gumroad_url for p in PACKS} | {g["checkout_url"] for g in EXTRA_GUIDES}
+    hub = (OUT_DIR / "index.html").read_text()
+    for g in GUIDES:
+        page = (OUT_DIR / g.slug / "index.html").read_text()
+        md = (OUT_DIR / f"{g.slug}.md").read_text()
+        for code in g.uses:
+            offer = OFFERS[code]
+            url = f"https://benthepythondev.gumroad.com/l/{code}"
+            assert url not in old_urls
+            link = f'href="{url}" data-gumroad-checkout data-pack-slug="{offer.slug}" data-pack-price="{prices[code]}"'
+            assert page.count(link) == hub.count(link) == 1
+            assert offer.preview in html.unescape(page) and offer.preview in md
+            assert f"{url}?utm_source=llms_txt" in md
+            assert offer.csv_name in page and offer.csv_name in md
+            assert offer.slug in offer.excerpt[0]
+            assert all(len(row) == 5 for row in csv.reader(offer.preview.splitlines()))
+
+
+def test_worksheet_downloads_and_discovery_are_complete():
+    slugs = [p.slug for p in PACKS] + [g["slug"] for g in EXTRA_GUIDES] + [g.slug for g in GUIDES]
+    assert len(set(slugs)) == len(slugs)
+    assert len({g.exercise for g in GUIDES}) == len(GUIDES)
+    deploy = expected_live_urls()
+    indexes = [(OUT_DIR / f).read_text() for f in ("index.html", "index.md", "llms.txt")]
+    indexes.append(merge_llms_txt("# Listingrail"))
+    for g in GUIDES:
+        canonical = f"{SITE_ORIGIN}/packs/{g.slug}/"
+        md_url = canonical.rstrip("/") + ".md"
+        page = (OUT_DIR / g.slug / "index.html").read_text()
+        md = (OUT_DIR / f"{g.slug}.md").read_text()
+        assert {canonical, md_url, canonical + "worksheet.csv"} <= set(deploy)
+        assert all(canonical in index for index in indexes)
+        assert f'rel="canonical" href="{canonical}"' in page
+        assert 'name="robots" content="index,follow"' in page
+        assert GTM_ID in page and md_url in page
+        assert "benthepythondev00.github.io" not in page + md
+        assert {item["@type"] for item in _extract_jsonld(page)[0]["@graph"]} == {
+            "BreadcrumbList", "FAQPage", "Article",
+        }
+        assert 'href="worksheet.csv" download=' in page
+        sample = (OUT_DIR / g.slug / "worksheet.csv").read_text()
+        assert sample.strip() == g.exercise and g.exercise in md
+        assert g.formula in html.unescape(page) and g.formula in md
+        header, *rows = csv.reader(sample.splitlines())
+        assert header[-1].startswith("expected_")
+        assert len(rows) >= 3 and all(len(r) == len(header) for r in rows)
+        assert all(not cell.startswith(("=", "+", "@")) for row in rows for cell in row)
