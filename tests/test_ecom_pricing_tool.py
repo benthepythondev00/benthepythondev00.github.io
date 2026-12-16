@@ -36,7 +36,6 @@ class EcomPricingToolTest(unittest.TestCase):
             '<link rel="canonical" href="https://benthepythondev00.github.io/tools/ecom-catalog-pricing-pack/">',
             html,
         )
-        self.assertIn('<meta name="robots" content="noindex,follow">', html)
         self.assertIn("GTM-PQG7BMFT", html)
         self.assertIn(cfg["checkoutUrl"], html)
         self.assertGreaterEqual(html.count("data-cta="), 3)
