@@ -323,7 +323,7 @@
         <h1>One question, then they can post.</h1>
         <p class="sub">A self-hosted Telegram bot mutes every new member, sends a math captcha, and removes the ones who stay silent. <strong>$39 once, MIT source, no third-party bot holding admin in your group.</strong></p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-top">Get the bot, $39</a>
+          <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-top" target="_blank" rel="noopener" data-qa-skip>Get the bot, $39</a>
           <a class="btn btn-quiet" href="#starter">Read the free single-file version first</a>
         </div>
         <p class="fine">Runs on one Python process and one SQLite file. Polling works as is; webhooks and Docker files are included.</p>
@@ -421,21 +421,21 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row"><a href="https://combot.org/" target="_blank" rel="noopener">Combot</a></th>
+              <th scope="row"><a href="https://combot.org/" target="_blank" rel="noopener" data-qa-skip>Combot</a></th>
               <td data-label="Price">Free core, €7.99/mo Pro, €60/mo Ultra</td>
               <td data-label="Who holds admin in your group">Combot's servers</td>
               <td data-label="Join captcha">Yes, in the free core</td>
               <td data-label="Restart-safe pending members">Not your concern: hosted</td>
             </tr>
             <tr>
-              <th scope="row"><a href="https://missrose.org/" target="_blank" rel="noopener">Rose</a></th>
+              <th scope="row"><a href="https://missrose.org/" target="_blank" rel="noopener" data-qa-skip>Rose</a></th>
               <td data-label="Price">Free public bot, $10/mo own clone, $50/mo premium</td>
               <td data-label="Who holds admin in your group">Believable Bots' servers</td>
               <td data-label="Join captcha">Yes: button, text, math, characters</td>
               <td data-label="Restart-safe pending members">Hosted for you</td>
             </tr>
             <tr>
-              <th scope="row"><a href="https://github.com/J-Rios/TLG_JoinCaptchaBot" target="_blank" rel="noopener">TLG_JoinCaptchaBot</a></th>
+              <th scope="row"><a href="https://github.com/J-Rios/TLG_JoinCaptchaBot" target="_blank" rel="noopener" data-qa-skip>TLG_JoinCaptchaBot</a></th>
               <td data-label="Price">Free, GPL-3.0, 627 stars</td>
               <td data-label="Who holds admin in your group">Your server</td>
               <td data-label="Join captcha">Yes, video and poll modes too</td>
@@ -472,7 +472,7 @@
             <li><b>Deploy notes</b><span>systemd on a VPS, Railway, Render, Fly, or webhook mode</span></li>
             <li><b>30-day refund</b><span>through the store if it does not run for you</span></li>
           </ul>
-          <a class="btn btn-primary cta" href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-price">Get the bot on Gumroad</a>
+          <a class="btn btn-primary cta" href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-price" target="_blank" rel="noopener" data-qa-skip>Get the bot on Gumroad</a>
           <p class="fine">Instant download after payment.</p>
         </div>
         <div>
@@ -514,7 +514,7 @@
           <div>
             <p style="font-size:1.02rem;max-width:52ch">If one group and one fixed rule is all you need, this file is enough: mute on join, one question, kick after 90 seconds. MIT, 130 lines, no database.</p>
             <p style="margin-top:14px;color:var(--muted)">It leaves out per-group settings, join-request handling, the link and media gate, image captchas and restart-safe state. That is what the paid bot adds.</p>
-            <a class="btn btn-primary" href="starter/captcha_starter.py" download>Download captcha_starter.py</a>
+            <a class="btn btn-primary" href="starter/captcha_starter.py" download data-qa-skip>Download captcha_starter.py</a>
           </div>
 <pre><span class="prompt">#</span> free starter, whole setup
 pip install "python-telegram-bot[job-queue]"
@@ -567,11 +567,11 @@ BOT_TOKEN=123:abc python captcha_starter.py</pre>
   <footer>
     <div class="wrap foot-grid">
       <div>
-        <p><b style="color:var(--ink)">Telegram Captcha Bot</b><br>Self-hosted join captcha for Telegram groups. MIT licensed, built by <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>.</p>
-        <p style="margin-top:14px">Sources for the comparison: <a href="https://combot.org/" target="_blank" rel="noopener">Combot</a>, <a href="https://missrose.org/docs/anti-spam/captchas/" target="_blank" rel="noopener">Rose captcha docs</a>, <a href="https://believablebots.io/" target="_blank" rel="noopener">custom Rose bots</a>, <a href="https://github.com/J-Rios/TLG_JoinCaptchaBot" target="_blank" rel="noopener">TLG_JoinCaptchaBot</a>.</p>
+        <p><b style="color:var(--ink)">Telegram Captcha Bot</b><br>Self-hosted join captcha for Telegram groups. MIT licensed, built by <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener" data-qa-skip>benthepythondev</a>.</p>
+        <p style="margin-top:14px">Sources for the comparison: <a href="https://combot.org/" target="_blank" rel="noopener" data-qa-skip>Combot</a>, <a href="https://missrose.org/docs/anti-spam/captchas/" target="_blank" rel="noopener" data-qa-skip>Rose captcha docs</a>, <a href="https://believablebots.io/" target="_blank" rel="noopener" data-qa-skip>custom Rose bots</a>, <a href="https://github.com/J-Rios/TLG_JoinCaptchaBot" target="_blank" rel="noopener" data-qa-skip>TLG_JoinCaptchaBot</a>.</p>
       </div>
       <div class="foot-links">
-        <a href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-footer">Buy the bot, $39</a>
+        <a href="https://benthepythondev.gumroad.com/l/telegram-captcha-bot" data-cta="buy-footer" target="_blank" rel="noopener" data-qa-skip>Buy the bot, $39</a>
         <a href="starter/captcha_starter.py">Free single-file starter</a>
         <a href="llms.txt">llms.txt for AI crawlers</a>
         <a href="/">Other tools</a>

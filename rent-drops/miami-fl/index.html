@@ -195,23 +195,23 @@
     </div>
     <div class="cta-row">
       <div><h3>Listingrail API</h3><p>Query Apartments.com, Zumper and other portals yourself. Free 250 listings a month; $10, $49 or $149 a month after that.</p></div>
-      <a class="btn ghost" href="https://listingrail.com/pricing/?utm_source=rent_drops&amp;utm_medium=cta&amp;utm_campaign=miami-fl" rel="noopener">Listingrail pricing</a>
+      <a class="btn ghost" href="https://listingrail.com/pricing/?utm_source=rent_drops&amp;utm_medium=cta&amp;utm_campaign=miami-fl" target="_blank" rel="noopener" data-qa-skip>Listingrail pricing</a>
     </div>
     <div class="cta-row">
       <div><h3>Apify actors</h3><p>Pay per run on Apify, no subscription.</p></div>
-      <a class="btn ghost" href="https://apify.com/benthepythondev/zumper-rental-scraper?utm_source=rent_drops&amp;utm_medium=cta&amp;utm_campaign=miami-fl" rel="noopener">Open on Apify</a>
+      <a class="btn ghost" href="https://apify.com/benthepythondev/zumper-rental-scraper?utm_source=rent_drops&amp;utm_medium=cta&amp;utm_campaign=miami-fl" target="_blank" rel="noopener" data-qa-skip>Open on Apify</a>
     </div>
   </div>
 </section>
 
 <section id="reproduce" aria-labelledby="rep-h">
   <h2 id="rep-h">Reproduce this snapshot</h2>
-  <p>The same pull, from the Listingrail API (repeat with <code>"source":"zumper"</code>). The free tier covers 250 listings a month; see the <a href="https://listingrail.com/docs/?utm_source=rent_drops&amp;utm_medium=docs&amp;utm_campaign=miami-fl" rel="noopener">API docs</a>.</p>
+  <p>The same pull, from the Listingrail API (repeat with <code>"source":"zumper"</code>). The free tier covers 250 listings a month; see the <a href="https://listingrail.com/docs/?utm_source=rent_drops&amp;utm_medium=docs&amp;utm_campaign=miami-fl" target="_blank" rel="noopener" data-qa-skip>API docs</a>.</p>
   <pre class="code"><code>curl -s https://listingrail.com/v1/listings/search \
   -H &quot;Authorization: Bearer $LISTINGRAIL_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{&quot;source&quot;:&quot;apartments-com&quot;,&quot;location&quot;:&quot;Miami, FL&quot;,&quot;type&quot;:&quot;rent&quot;,&quot;limit&quot;:100}&#x27;</code></pre>
-  <p>Or run the self-serve Apify actors: <a href="https://apify.com/benthepythondev/apartments-com-rent-monitor?utm_source=rent_drops&amp;utm_medium=apify&amp;utm_campaign=miami-fl" rel="noopener">Apartments.com Rent Monitor</a> and <a href="https://apify.com/benthepythondev/zumper-rental-scraper?utm_source=rent_drops&amp;utm_medium=apify&amp;utm_campaign=miami-fl" rel="noopener">Zumper Rental Scraper</a>.</p>
+  <p>Or run the self-serve Apify actors: <a href="https://apify.com/benthepythondev/apartments-com-rent-monitor?utm_source=rent_drops&amp;utm_medium=apify&amp;utm_campaign=miami-fl" target="_blank" rel="noopener" data-qa-skip>Apartments.com Rent Monitor</a> and <a href="https://apify.com/benthepythondev/zumper-rental-scraper?utm_source=rent_drops&amp;utm_medium=apify&amp;utm_campaign=miami-fl" target="_blank" rel="noopener" data-qa-skip>Zumper Rental Scraper</a>.</p>
 </section>
 
 <section id="method" aria-labelledby="method-h">

@@ -682,10 +682,10 @@ def reproduce_section(m: dict | None) -> str:
         f"  -d '{{\"source\":\"apartments-com\",\"location\":\"{loc}\",\"type\":\"rent\",\"limit\":100}}'"
     )
     actors = " and ".join(
-        f'<a href="{esc(utm(u, "apify", slug))}" rel="noopener">{esc(n)}</a>' for n, u in APIFY_ACTORS.values())
+        f'<a href="{esc(utm(u, "apify", slug))}" target="_blank" rel="noopener" data-qa-skip>{esc(n)}</a>' for n, u in APIFY_ACTORS.values())
     return f"""<section id="reproduce" aria-labelledby="rep-h">
   <h2 id="rep-h">Reproduce this snapshot</h2>
-  <p>The same pull, from the Listingrail API (repeat with <code>"source":"zumper"</code>). The free tier covers 250 listings a month; see the <a href="{esc(utm(LISTINGRAIL_DOCS, 'docs', slug))}" rel="noopener">API docs</a>.</p>
+  <p>The same pull, from the Listingrail API (repeat with <code>"source":"zumper"</code>). The free tier covers 250 listings a month; see the <a href="{esc(utm(LISTINGRAIL_DOCS, 'docs', slug))}" target="_blank" rel="noopener" data-qa-skip>API docs</a>.</p>
   <pre class="code"><code>{esc(snippet)}</code></pre>
   <p>Or run the self-serve Apify actors: {actors}.</p>
 </section>
@@ -705,11 +705,11 @@ def cta_section(slug: str) -> str:
     </div>
     <div class="cta-row">
       <div><h3>Listingrail API</h3><p>Query Apartments.com, Zumper and other portals yourself. Free 250 listings a month; $10, $49 or $149 a month after that.</p></div>
-      <a class="btn ghost" href="{esc(lr)}" rel="noopener">Listingrail pricing</a>
+      <a class="btn ghost" href="{esc(lr)}" target="_blank" rel="noopener" data-qa-skip>Listingrail pricing</a>
     </div>
     <div class="cta-row">
       <div><h3>Apify actors</h3><p>Pay per run on Apify, no subscription.</p></div>
-      <a class="btn ghost" href="{esc(zum)}" rel="noopener">Open on Apify</a>
+      <a class="btn ghost" href="{esc(zum)}" target="_blank" rel="noopener" data-qa-skip>Open on Apify</a>
     </div>
   </div>
 </section>
@@ -1043,7 +1043,7 @@ def hub_page(snap: dict) -> str:
   <p class="dateline">Snapshot <time datetime="{d}">{fmt_date(d)}</time> · {sum(m['n_apartments_com'] for m in ms):,} Apartments.com properties and {sum(m['n_zumper'] for m in ms):,} Zumper listings · publicly advertised asking rents · updated weekly</p>
   <p class="answer" id="summary">{esc(summary)}</p>
 </div>
-<aside style="margin:24px 0;padding:12px 16px;border-left:3px solid currentColor;background:rgba(127,127,127,.08);border-radius:8px"><strong>Query live listings in Claude or Cursor via MCP.</strong> The <a href="https://mcpize.com/mcp/real-estate-listings">Real Estate Listings MCP server</a> answers listing questions inside your assistant from Zillow, Realtor.com, Zumper, Apartments.com and 13 more portals, free for 50 calls a month and with no portal login.</aside>
+<aside style="margin:24px 0;padding:12px 16px;border-left:3px solid currentColor;background:rgba(127,127,127,.08);border-radius:8px"><strong>Query live listings in Claude or Cursor via MCP.</strong> The <a href="https://mcpize.com/mcp/real-estate-listings" target="_blank" rel="noopener" data-qa-skip>Real Estate Listings MCP server</a> answers listing questions inside your assistant from Zillow, Realtor.com, Zumper, Apartments.com and 13 more portals, free for 50 calls a month and with no portal login.</aside>
 <section id="metros" aria-labelledby="metros-h">
   <h2 id="metros-h">All metros</h2>
   <p>Sorted by concession share. Select a column heading to re-sort. 1BR figures are medians of Apartments.com floor plans; n/a means fewer than 20 plans.</p>
@@ -1660,11 +1660,11 @@ def zip_cta_section(sub: dict) -> str:
     </div>
     <div class="cta-row">
       <div><h3>Listingrail API</h3><p>Pull bare-ZIP Apartments.com, Zumper and 15+ portal searches on demand. Free 250 listings/mo; $10, $49 or $149/mo paid.</p></div>
-      <a class="btn ghost" href="{esc(lr)}" rel="noopener">Listingrail pricing</a>
+      <a class="btn ghost" href="{esc(lr)}" target="_blank" rel="noopener" data-qa-skip>Listingrail pricing</a>
     </div>
     <div class="cta-row">
       <div><h3>Apartments.com Rent Monitor (Apify)</h3><p>Pay-per-run self-serve scraper for custom ZIP lists, no subscription.</p></div>
-      <a class="btn ghost" href="{esc(apts)}" rel="noopener">Open on Apify</a>
+      <a class="btn ghost" href="{esc(apts)}" target="_blank" rel="noopener" data-qa-skip>Open on Apify</a>
     </div>
   </div>
 </section>
@@ -1683,7 +1683,7 @@ def zip_reproduce_section(sub: dict) -> str:
     extra_z = f" (repeat with <code>\"location\":\"{sub['zips'][1]}\"</code> and filter each response to exact <code>postal_code</code>)" if sub["is_cluster"] else f" (then filter strictly to <code>postal_code == \"{z0}\"</code>)"
     return f"""<section id="reproduce" aria-labelledby="rep-h">
   <h2 id="rep-h">Reproduce this {esc(sub['zip_display'])} snapshot</h2>
-  <p>Run the exact bare 5-digit ZIP query against the Listingrail API{extra_z}. Free tier includes 250 listings/mo; see the <a href="{esc(utm(LISTINGRAIL_DOCS, 'docs', campaign))}" rel="noopener">API docs</a>.</p>
+  <p>Run the exact bare 5-digit ZIP query against the Listingrail API{extra_z}. Free tier includes 250 listings/mo; see the <a href="{esc(utm(LISTINGRAIL_DOCS, 'docs', campaign))}" target="_blank" rel="noopener" data-qa-skip>API docs</a>.</p>
   <pre class="code"><code>{esc(snippet)}</code></pre>
 </section>
 """

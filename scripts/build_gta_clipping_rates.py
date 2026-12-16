@@ -233,7 +233,7 @@ def row_html(row: dict, index: int) -> str:
         minimum = money(row["min_payout_cents"]) if row["min_payout_cents"] else "n/a"
         cap = money(row["cap_cents"]) if row["cap_cents"] else "n/a"
     return f"""        <tr data-platforms="{esc(platforms_attr)}">
-          <td class="name"><a href="{esc(row['join_url'])}" rel="nofollow noopener" data-qa-skip>{esc(row['name'])}</a>
+          <td class="name"><a href="{esc(row['join_url'])}" target="_blank" rel="nofollow noopener" data-qa-skip>{esc(row['name'])}</a>
             <span class="by">{esc(row['run_by'])}</span></td>
           <td class="num" data-label="Rate">{rate_label(row)}</td>
           <td class="num" data-label="Min">{minimum}</td>
@@ -241,7 +241,7 @@ def row_html(row: dict, index: int) -> str:
           <td class="plat" data-label="Platforms">{esc(platforms(row))}</td>
           <td class="left">{money(row['left_cents'])}<small>{row['progress_pct']:.0f}% spent of {money(row['budget_cents'])}</small>
             <span class="gauge{' low' if low else ''}" aria-hidden="true"><span style="width:{spent:.0f}%"></span></span></td>
-          <td class="track"><a href="{esc(ACTOR)}&amp;utm_content={esc(row['run_by_handle'] or 'campaign')}-{index}" data-qa-skip>Track<span class="sr-only"> views for {esc(row['name'])}</span></a></td>
+          <td class="track"><a href="{esc(ACTOR)}&amp;utm_content={esc(row['run_by_handle'] or 'campaign')}-{index}" target="_blank" rel="noopener" data-qa-skip>Track<span class="sr-only"> views for {esc(row['name'])}</span></a></td>
         </tr>"""
 
 
@@ -490,7 +490,7 @@ def html_page(snapshot: dict) -> str:
       <h3>Clipping one of these campaigns?</h3>
       <p>Paste the clip links and the tracker reads views, likes and comments without a login, flags plays that look bought, and works out what the clip has earned against the campaign's rate, minimum and cap.</p>
     </div>
-    <a class="go" href="{esc(ACTOR)}">Open the clip tracker</a>
+    <a class="go" href="{esc(ACTOR)}" target="_blank" rel="noopener" data-qa-skip>Open the clip tracker</a>
   </div>
 
   <section class="method">
@@ -508,13 +508,13 @@ def html_page(snapshot: dict) -> str:
 <footer>
   <div class="wrap">
     <p>Grand Theft Auto, GTA, GTA 6 and GTA VI are trademarks of Take-Two Interactive Software. Campaign names and rates are quoted to identify the campaigns and imply no endorsement.</p>
-    <p>Clipping campaign data read from <a href="{snapshot['source_url']}" rel="nofollow noopener">Content Rewards</a>. Page built and maintained by benthepythondev.</p>
+    <p>Clipping campaign data read from <a href="{snapshot['source_url']}" target="_blank" rel="nofollow noopener" data-qa-skip>Content Rewards</a>. Page built and maintained by benthepythondev.</p>
     <nav>
       <a href="/">All data pages and scrapers</a>
       <a href="{MD_URL}">Markdown version</a>
       <a href="{CSV_URL}">campaigns.csv</a>
       <a href="/llms.txt">llms.txt</a>
-      <a href="{esc(ACTOR)}">Clip campaign tracker</a>
+      <a href="{esc(ACTOR)}" target="_blank" rel="noopener" data-qa-skip>Clip campaign tracker</a>
     </nav>
   </div>
 </footer>
