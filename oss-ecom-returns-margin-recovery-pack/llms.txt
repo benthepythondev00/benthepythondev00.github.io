@@ -1,0 +1,59 @@
+# E-Commerce Returns & Margin Recovery Pack, open-source starter (returnops)
+
+> Free MIT-licensed Python CLI that validates order and return CSVs, calculates return rates, refund leakage, net margin leak, recovery rate, SKU risk flags and a prioritized open-returns queue locally. Zero dependencies, no upload.
+
+Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-ecom-returns-margin-recovery-pack
+LLM reference: https://benthepythondev00.github.io/oss-ecom-returns-margin-recovery-pack/llms.txt
+Paid pack ($69 one-time, Gumroad): https://benthepythondev.gumroad.com/l/cphqkz?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+License: MIT
+Verified: 2026-12-16
+
+## Install and run
+
+```bash
+git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-ecom-returns-margin-recovery-pack
+python3 -m returnops validate templates/orders.csv templates/returns.csv --as-of 2026-12-15
+python3 -m returnops analyze templates/orders.csv templates/returns.csv --as-of 2026-12-15
+python3 -m returnops sku templates/orders.csv templates/returns.csv --as-of 2026-12-15
+python3 -m returnops queue templates/orders.csv templates/returns.csv --as-of 2026-12-15
+python3 -m returnops scaffold ~/returnops-workspace
+```
+
+## Files
+
+- README.md: full guide, schema, formulas and FAQ
+- SKILL.md: agent skill instructions
+- returnops/core.py: validation, metrics, SKU flags and queue logic
+- returnops/cli.py: command line interface
+- templates/orders.csv: 10 fictional order lines for 2026-12-15
+- templates/returns.csv: 16 fictional returns for 2026-12-15
+- templates/recovery-config.json: editable thresholds and aging window
+- examples/sample-report.md: verified sample report
+- examples/sample-analysis.json: verified sample metrics JSON
+- examples/sample-skus.json: verified SKU ranking JSON
+- examples/sample-queue.json: verified open returns queue JSON
+- tests/test_returnops.py: unit and CLI tests
+
+## Verified sample metrics (2026-12-15)
+
+- Units sold: 234
+- Gross revenue: $8,674.00
+- Returns: 16 rows / 17 units
+- Units return rate: 7.26%
+- Revenue return rate: 8.55%
+- Refunded amount: $742.00
+- Return shipping: $75.50
+- Restocking fees: $30.30
+- Resale recovered: $189.00
+- Recovered total: $219.30
+- Gross return cost: $817.50
+- Net margin leak: $598.20
+- Recovery rate: 26.83%
+- Open returns: 6 rows / $244.00 exposure
+- High-return SKUs: 4
+- High-leak SKUs: 3
+
+## Paid companion pack
+
+The E-Commerce Returns & Margin Recovery Pack ($69 one-time) includes a 3-node n8n workflow, a 600-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a setup playbook. Buy it at https://benthepythondev.gumroad.com/l/cphqkz?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
