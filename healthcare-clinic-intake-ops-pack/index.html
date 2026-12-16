@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Patient Intake Readiness CLI, Free Clinic Intake Scorer</title>
 <meta name="description" content="Free MIT Python CLI and local JSON API that scores a clinic patient intake CSV for readiness: consent, insurance, referrals, records, follow-ups and copay gaps.">
 <link rel="canonical" href="https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/">
@@ -119,55 +120,81 @@
 <style>
   :root{
     --bg:#F2F6F8;
+    --surface:#FFFFFF;
     --ink:#0E1B2A;
     --muted:#4A5A6A;
     --line:#D3DDE6;
-    --card:#FFFFFF;
+    --field:#E9F0F4;
     --accent:#0A6B58;
     --accent-dark:#075446;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#E4F1ED;
     --blue:#1D4ED8;
     --term-bg:#0B1A2B;
     --term-ink:#E4EDF5;
     --term-muted:#94A8BC;
     --ok:#166534;
     --warn:#8A3B00;
+    --shadow:rgba(11,26,43,.14);
     --gutter:clamp(18px,4vw,44px);
     --max:1160px;
     --display:"Manrope",system-ui,sans-serif;
     --text:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B141B;
+      --surface:#111E28;
+      --ink:#E6EEF5;
+      --muted:#A9B8C6;
+      --line:#263644;
+      --field:#182733;
+      --accent:#5ED8BE;
+      --accent-dark:#8AE6D2;
+      --accent-ink:#07121B;
+      --accent-soft:#102B26;
+      --blue:#8DB7FF;
+      --term-bg:#07121B;
+      --term-ink:#DCE8F2;
+      --term-muted:#8FA4B8;
+      --ok:#7EE2A8;
+      --warn:#F2B37C;
+      --shadow:rgba(0,0,0,.45);
+    }
+  }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
+  html{background:var(--bg)}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6}
   a{color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
   a:hover{color:var(--accent)}
   code,pre{font-family:var(--mono)}
-  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:20}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:20}
   .skip-link:focus{left:12px;top:12px}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-  header.site{border-bottom:1px solid var(--line);background:rgba(242,246,248,.94);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+  header.site{border-bottom:1px solid var(--line);background:var(--bg)}
   .site-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-  .brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:13px}
+  .brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-size:13px;font-weight:600}
   .site-nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
   .site-nav a{color:var(--ink);text-decoration:none}
   .site-nav a:hover{color:var(--accent);text-decoration:underline}
-  .nav-cta{background:var(--accent);color:#fff!important;padding:8px 14px;border-radius:9px;font-weight:600;text-decoration:none!important}
-  .nav-cta:hover{background:var(--accent-dark);color:#fff}
+  .nav-cta{background:var(--accent);color:var(--accent-ink)!important;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none!important}
+  .nav-cta:hover{background:var(--accent-dark);color:var(--accent-ink)}
   .hero{padding:clamp(36px,6vw,72px) 0 30px}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,48px);align-items:start}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+  .hero-grid>*,.worklist-grid>*,.two-col>*,.offer-panel>*{min-width:0}
   h1{font-family:var(--display);font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
   .lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin:0 0 22px}
   .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;font-family:var(--display)}
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{background:var(--accent-dark);color:#fff}
-  .btn-quiet{background:var(--card);border-color:var(--line);color:var(--ink)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-dark);color:var(--accent-ink)}
+  .btn-quiet{background:var(--surface);border-color:var(--line);color:var(--ink)}
   .btn-quiet:hover{border-color:var(--ink);color:var(--ink)}
   .meta-row{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-family:var(--mono)}
-  .terminal{background:var(--term-bg);color:var(--term-ink);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(11,26,43,.18);border:1px solid #17304A}
+  .terminal{background:var(--term-bg);color:var(--term-ink);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px var(--shadow);border:1px solid #17304A}
   .term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#10263D;border-bottom:1px solid #17304A;font-family:var(--mono);font-size:12px;color:var(--term-muted)}
   .dot{width:9px;height:9px;border-radius:50%;background:#475569;display:inline-block}
   .dot.g{background:#22C55E}.dot.y{background:#EAB308}.dot.r{background:#EF4444}
@@ -179,49 +206,54 @@
   h2{font-family:var(--display);font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
   h3{font-family:var(--display);font-size:19px;margin:0 0 8px;letter-spacing:-.01em;font-weight:700}
   .section-lede{color:var(--muted);max-width:72ch;margin:0 0 24px}
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-  .card p{margin:0;color:var(--muted);font-size:15.5px}
-  .step-num{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;display:block;margin-bottom:8px}
+  .worklist-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+  .rule-block{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+  .rule-block:first-child{border-top:0;padding-top:0;margin-top:0}
+  .rule-block p{margin:0;color:var(--muted);font-size:15.5px}
+  .flag-list{display:flex;gap:6px;flex-wrap:wrap;padding:0;margin:10px 0 0;list-style:none}
+  .flag-list li{font-family:var(--mono);font-size:12px;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:3px 7px;color:var(--ink)}
+  .worklist-panel{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:18px 18px 14px}
+  .panel-head{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .panel-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
   .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
   th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#EAF0F4}
+  th{font-family:var(--text);font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted);background:var(--field)}
   tr:last-child td{border-bottom:0}
-  td code{font-size:13.5px;background:#EAF0F4;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
-  .table-scroll{overflow-x:auto}
-  .calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  td code{font-size:13.5px;background:var(--field);padding:2px 5px;border-radius:4px}
+  td:first-child code{white-space:nowrap}
+  .table-scroll td:not(:first-child) code,.worklist-panel td:last-child{overflow-wrap:anywhere}
+  .table-scroll{overflow-x:auto;max-width:100%}
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
   .check-grid{display:grid;gap:10px;margin-bottom:16px}
-  .check-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#F8FAFC}
+  .check-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
   .check-row label{font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px}
   .check-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
   .points{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
   .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
   label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--ink)}
-  input[type=number]{width:100%;min-height:42px;padding:8px 10px;border:1px solid #B9C2CC;border-radius:8px;font-family:var(--mono);font-size:15px;background:#fff;color:var(--ink)}
+  input[type=number]{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:15px;background:var(--surface);color:var(--ink)}
   input[type=number]:focus{outline:3px solid rgba(10,107,88,.25);border-color:var(--accent)}
   .calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:16px}
-  .stat{background:#EAF0F4;border-radius:10px;padding:12px}
-  .stat .k{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .stat{background:var(--field);border-radius:6px;padding:12px}
+  .stat .k{display:block;font-family:var(--text);font-size:12px;color:var(--muted);margin-bottom:4px}
   .stat .v{display:block;font-family:var(--display);font-size:22px;font-weight:800;line-height:1.1}
   .verdict{margin:14px 0 0;font-size:14px;color:var(--muted)}
   .verdict strong{color:var(--ok)}
   .verdict.bad strong{color:var(--warn)}
   .flags{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:14px 0 0;list-style:none}
-  .flags li{font-family:var(--mono);font-size:12.5px;background:#EAF0F4;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--ink)}
-  .code-block{background:var(--term-bg);color:var(--term-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6}
-  .code-block + .code-block{margin-top:12px}
-  .stack{display:grid;gap:14px}
-  .pack-box{background:var(--ink);color:#E8EDF3;border-radius:14px;padding:24px}
-  .pack-box h3,.pack-box h2{color:#fff}
-  .pack-box p{color:#C7D0DB}
-  .pack-box ul{padding-left:20px;margin:12px 0 18px;color:#DCE4EC}
-  .pack-box li{margin-bottom:6px}
-  .pack-box a{color:#FDBA74}
-  .pack-box .btn-primary{color:#fff}
-  .pack-box .btn-quiet{background:transparent;border-color:#475569;color:#E8EDF3}
-  .pack-box .btn-quiet:hover{border-color:#CBD5E1;color:#fff}
-  .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:10px}
+  .flags li{font-family:var(--mono);font-size:12.5px;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:4px 9px;color:var(--ink)}
+  .code-block{background:var(--term-bg);color:var(--term-ink);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.7;margin:0;white-space:pre-wrap}
+  .offer-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,40px);background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:clamp(18px,3vw,28px);align-items:start}
+  .offer-panel h3{margin-top:0}
+  .offer-panel .price{font-family:var(--display);font-size:34px;font-weight:800;margin:4px 0 14px;line-height:1.1;color:var(--ink)}
+  .offer-panel ul{padding-left:20px;margin:12px 0 0;color:var(--ink)}
+  .offer-panel li{margin-bottom:6px}
+  .buy-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .buy-box .price{font-family:var(--display);font-size:34px;font-weight:800;margin:0 0 4px;line-height:1.1}
+  .buy-box p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .buy-box .actions{margin-bottom:0}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 16px;margin-bottom:10px}
   .faq summary{cursor:pointer;font-weight:600;padding:14px 0;font-size:16px}
   .faq details p{margin:0 0 14px;color:var(--muted)}
   .foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
@@ -229,8 +261,7 @@
   .foot-links{display:flex;flex-direction:column;gap:8px}
   .foot-links a{color:var(--ink)}
   @media (max-width:900px){
-    .hero-grid,.two-col{grid-template-columns:1fr}
-    .cards{grid-template-columns:1fr}
+    .hero-grid,.two-col,.worklist-grid,.offer-panel{grid-template-columns:1fr}
   }
   @media (max-width:560px){
     body{font-size:16px}
@@ -245,14 +276,14 @@
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-qa-skip>Skip to content</a>
 <header class="site">
   <div class="wrap site-inner">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BP</span><span>benthepythondev</span></a>
     <nav class="site-nav" aria-label="Primary">
       <a href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">GitHub</a>
       <a href="llms.txt">llms.txt</a>
-      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-nav" target="_blank" rel="noopener">Get the pack, $119</a>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-nav">Get the pack, $119</a>
     </nav>
   </div>
 </header>
@@ -260,7 +291,6 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Free MIT starter + local API</p>
         <h1>Patient Intake Readiness CLI</h1>
         <p class="lede">Score a clinic patient intake CSV in one command. The free Python CLI validates every row, computes an intake readiness score from five checklist items, flags missing consent, unverified insurance, missing referrals or records, soon and past appointments, stale follow-ups and copay balances, and serves the same rows from a local read-only JSON API. No packages, no account, no EHR connection.</p>
         <div class="actions">
@@ -298,23 +328,45 @@
 
   <section>
     <div class="wrap">
-      <h2>Three ways the starter saves front-desk time</h2>
-      <p class="section-lede">Every row is checked before any output file is written. Bad numbers or dates stop the run with the CSV line number, so the list you hand to a coordinator is not silently wrong.</p>
-      <div class="cards">
-        <div class="card">
-          <span class="step-num">01 / SCORE</span>
-          <h3>Readiness math on every intake</h3>
-          <p>Adds weights for completed intake, resolved insurance, signed consent, referral and prior records. Writes readiness percent, ready status, days until the visit, copay gap and days since contact into an enriched CSV.</p>
+      <h2>What the CLI checks on every intake</h2>
+      <p class="section-lede">Every row is checked before any output file is written. Bad numbers or dates stop the run with the CSV line number, so the worklist you hand to a coordinator is not silently wrong.</p>
+      <div class="worklist-grid">
+        <div>
+          <div class="rule-block">
+            <h3>Readiness math</h3>
+            <p>Adds weights for completed intake (30), resolved insurance (25), signed consent (20), referral (15) and prior records (10). Writes readiness percent, ready status, days until the visit, copay gap and days since contact into an enriched CSV.</p>
+          </div>
+          <div class="rule-block">
+            <h3>Triage flags</h3>
+            <p>Flags missing consent, unverified insurance, missing referrals or records, unknown appointment types, past and soon visits, stale follow-ups and copay balances. Filter the flags column and work the list.</p>
+            <ul class="flag-list" aria-label="Flags the CLI emits">
+              <li>intake_incomplete</li>
+              <li>insurance_unverified</li>
+              <li>consent_missing</li>
+              <li>appointment_soon</li>
+              <li>follow_up_due</li>
+              <li>copay_balance_due</li>
+            </ul>
+          </div>
+          <div class="rule-block">
+            <h3>Local API and automation</h3>
+            <p>Run <code>intake_ops.py serve</code> and call <code>/intakes</code>, <code>/summary</code> and <code>/schema</code> from n8n, Postman or a script. The repo ships an OpenAPI 3.1 spec, a Postman Collection v2.1 and an Agent Skill.</p>
+          </div>
         </div>
-        <div class="card">
-          <span class="step-num">02 / TRIAGE</span>
-          <h3>Flags that map to next action</h3>
-          <p>Flags missing consent, unverified insurance, missing referrals or records, unknown appointment types, past and soon visits, stale follow-ups and copay balances. Filter the flags column and work the list.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">03 / AUTOMATE</span>
-          <h3>Local API, OpenAPI and Postman</h3>
-          <p>Run <code>intake_ops.py serve</code> and call <code>/intakes</code>, <code>/summary</code> and <code>/schema</code> from n8n, Postman or a script. The repo ships an OpenAPI 3.1 spec, a Postman Collection v2.1 and an Agent Skill.</p>
+        <div class="worklist-panel">
+          <p class="panel-head">Example worklist, as of 2026-12-15</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Intake</th><th>Flags</th></tr></thead>
+              <tbody>
+                <tr><td><code>HC-1001</code><br>2026-12-18, 100%</td><td>None</td></tr>
+                <tr><td><code>HC-1002</code><br>2026-12-16, 75%</td><td>insurance_unverified, appointment_soon, copay_balance_due</td></tr>
+                <tr><td><code>HC-1003</code><br>2026-12-19, 80%</td><td>consent_missing</td></tr>
+                <tr><td><code>HC-1012</code><br>2026-12-26, 0%</td><td>intake_incomplete, insurance_unverified, consent_missing, referral_missing, records_missing, follow_up_due, copay_balance_due</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-note">Four rows from the 12-row fictional example file. Rows are de-identified reference codes, never patient names.</p>
         </div>
       </div>
     </div>
@@ -347,11 +399,11 @@
         <div class="calc-grid">
           <div>
             <label for="calc-charge">Estimated charge $</label>
-            <input id="calc-charge" name="charge" type="number" min="0" step="5" value="220" inputmode="decimal">
+            <input id="calc-charge" name="charge" type="number" min="0" step="0.01" value="220" inputmode="decimal">
           </div>
           <div>
             <label for="calc-copay">Collected copay $</label>
-            <input id="calc-copay" name="copay" type="number" min="0" step="5" value="35" inputmode="decimal">
+            <input id="calc-copay" name="copay" type="number" min="0" step="0.01" value="35" inputmode="decimal">
           </div>
         </div>
         <div class="calc-out">
@@ -368,7 +420,16 @@
     <div class="wrap">
       <h2>What the paid Ops Pack adds</h2>
       <p class="section-lede">The CLI is free and covers validation, readiness math and triage. The paid pack gives operations teams the repeatable workspace around the same process.</p>
-      <div class="two-col">
+      <div class="offer-panel">
+        <div>
+          <h3>Healthcare Clinic Patient Intake Ops Pack</h3>
+          <p>One-time $119. Instant ZIP download after checkout. Gumroad handles VAT and sales tax. 60-day money-back guarantee.</p>
+          <p class="price">$119 once</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-pack">Buy the pack, $119</a>
+            <a class="btn btn-quiet" href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">Use the free CLI first</a>
+          </div>
+        </div>
         <div class="table-scroll">
           <table>
             <thead><tr><th>Included in the $119 pack</th><th>What it is for</th></tr></thead>
@@ -380,21 +441,6 @@
               <tr><td>Quickstart setup playbook</td><td>Rollout checklist for credential wiring and schedule activation.</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="pack-box">
-          <h3>Healthcare Clinic Patient Intake Ops Pack</h3>
-          <p>One-time $119. Instant ZIP download after checkout. Gumroad handles VAT and sales tax. 60-day money-back guarantee.</p>
-          <ul>
-            <li>400-row structured sample dataset</li>
-            <li>Importable 3-node n8n workflow JSON</li>
-            <li>Notion workspace blueprint</li>
-            <li>ROI spreadsheet calculator</li>
-            <li>Quickstart setup playbook</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-pack" target="_blank" rel="noopener">Buy the pack, $119</a>
-            <a class="btn btn-quiet" href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">Use the free CLI first</a>
-          </div>
         </div>
       </div>
     </div>
@@ -408,7 +454,7 @@
         <table>
           <thead><tr><th>File</th><th>Use it for</th></tr></thead>
           <tbody>
-            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/intakes</code>, <code>/intakes/{intake_id}</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/intakes</code>, <code>/intakes/:intake_id</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
             <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/postman_collection.json" target="_blank" rel="noopener">postman_collection.json</a></td><td>Postman Collection v2.1 with every request and response test.</td></tr>
             <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td><td>Agent Skill for coding assistants and skills directories.</td></tr>
             <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/context7.json" target="_blank" rel="noopener">context7.json</a></td><td>Context7 docs configuration for the starter repository.</td></tr>
@@ -417,10 +463,10 @@
           </tbody>
         </table>
       </div>
-      <div class="stack" style="margin-top:18px">
-        <div class="code-block"><span class="prompt">$</span> python3 intake_ops.py serve examples/intakes.csv --port 8765
+      <div style="margin-top:18px">
+        <pre class="code-block"><code><span class="prompt">$</span> python3 intake_ops.py serve examples/intakes.csv --port 8765
 <span class="prompt">$</span> curl -sS http://127.0.0.1:8765/intakes
-<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</div>
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</code></pre>
       </div>
     </div>
   </section>
@@ -429,7 +475,7 @@
     <div class="wrap">
       <h2>How the CLI scores a row</h2>
       <p class="section-lede">The same weights and formulas are written in the README and the agent Skill, so a spreadsheet, the CLI and the local API agree on one number. Money rounds to 2 decimals.</p>
-      <div class="table-scroll">
+      <div class="table-scroll wide">
         <table>
           <thead><tr><th>Column</th><th>Formula or rule</th></tr></thead>
           <tbody>
@@ -470,7 +516,7 @@
       </details>
       <details>
         <summary>What does the $119 pack add?</summary>
-        <p>The paid pack adds a 400-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $119 purchase on <a href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-faq" target="_blank" rel="noopener">Gumroad</a> with a 60-day money-back guarantee.</p>
+        <p>The paid pack adds a 400-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $119 purchase on <a href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-faq">Gumroad</a> with a 60-day money-back guarantee.</p>
       </details>
       <details>
         <summary>How is the starter licensed?</summary>
@@ -486,7 +532,7 @@
       <p style="margin-top:12px">The starter is an operations tool, not a HIPAA certification or clinical advice. Do not put protected health information in the CSV.</p>
     </div>
     <div class="foot-links">
-      <a href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-footer" target="_blank" rel="noopener">Buy the pack, $119</a>
+      <a href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-footer">Buy the pack, $119</a>
       <a href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">Free CLI on GitHub</a>
       <a href="llms.txt">llms.txt for AI crawlers</a>
       <a href="/">Other tools</a>
@@ -540,7 +586,12 @@
   var copay = document.getElementById("calc-copay");
   function money(n){
     var sign = n < 0 ? "-" : "";
-    return sign + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
+    var abs = Math.abs(n);
+    var rounded = Math.round(abs * 100) / 100;
+    if(Math.abs(rounded - Math.round(rounded)) > 0.000001){
+      return sign + "$" + rounded.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+    return sign + "$" + Math.round(rounded).toLocaleString("en-US");
   }
   function render(){
     var score = 0, missing = [];
@@ -569,7 +620,7 @@
     if(ready && missing.length === 0){
       out.verdict.innerHTML = "Ready for visit. <strong>100%</strong> readiness and no open flags.";
     } else if(ready){
-      out.verdict.innerHTML = "Checklist complete at <strong>100%</strong>, but open flags: " + missing.join(", ") + ".";
+      out.verdict.innerHTML = "Checklist complete at <strong>100%</strong>, but open flags: " + missing.join(", ") + "." + gapLine;
     } else {
       out.verdict.innerHTML = "Not ready. Missing: " + missing.join(", ") + "." + gapLine;
     }

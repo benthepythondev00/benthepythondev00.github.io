@@ -19,6 +19,8 @@ test.describe('Healthcare Clinic Patient Intake Ops Pack starter page', () => {
     await expect(page).toHaveTitle('Patient Intake Readiness CLI, Free Clinic Intake Scorer')
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.locator('h1')).toHaveText('Patient Intake Readiness CLI')
+    await expect(page.locator('.eyebrow, .card, .step-num, .pack-box')).toHaveCount(0)
+    await expect(page.locator('body')).not.toContainText('{intake_id}')
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', LANDING)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow')
     await expect(page.locator('a[data-cta="buy-pack"]')).toHaveAttribute('href', new RegExp(STORE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
@@ -50,6 +52,29 @@ test.describe('Healthcare Clinic Patient Intake Ops Pack starter page', () => {
     await expect(page.locator('#out-readiness')).toHaveText('80%')
     await expect(page.locator('#out-ready')).toHaveText('No')
     await expect(page.locator('#out-verdict')).toContainText('consent_missing')
+
+    await page.locator('#calc-consent').check()
+    await page.locator('#calc-referral').check()
+    await page.locator('#calc-charge').fill('100.50')
+    await page.locator('#calc-copay').fill('25.25')
+    await expect(page.locator('#out-gap')).toHaveText('$75.25')
+    await expect(page.locator('#out-verdict')).toContainText('$75.25')
+  })
+
+  test('@live the code block keeps commands on separate lines and identifies do not break', async ({ page }) => {
+    await page.goto(PAGE)
+    const code = page.locator('.code-block')
+    await expect(code).toHaveCount(1)
+    const text = await code.innerText()
+    const commands = text.split('\n').map((line) => line.trim()).filter((line) => line.startsWith('$'))
+    expect(commands).toHaveLength(3)
+    expect(commands[0]).toContain('intake_ops.py serve')
+    expect(commands[1]).toContain('/intakes')
+    expect(commands[2]).toContain('/summary')
+    const whiteSpace = await code.evaluate((el) => getComputedStyle(el).whiteSpace)
+    expect(['pre', 'pre-wrap', 'break-spaces']).toContain(whiteSpace)
+    const codeWrap = await page.locator('.table-scroll td code').first().evaluate((el) => getComputedStyle(el).whiteSpace)
+    expect(codeWrap).toBe('nowrap')
   })
 
   test('@live store links keep gclid and utm parameters from the visit', async ({ page }) => {
@@ -94,13 +119,29 @@ test.describe('Healthcare Clinic Patient Intake Ops Pack starter page', () => {
   })
 
   test('the page renders cleanly at desktop and mobile widths', async ({ page }) => {
-    for (const width of [1440, 390]) {
+    for (const width of [1440, 1024, 768, 390, 375]) {
       await page.setViewportSize({ width, height: 900 })
       await page.goto(PAGE)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)
       expect(overflow).toBe(false)
       await expect(page.locator('.hero h1')).toBeVisible()
       await expect(page.locator('#readiness-calc')).toBeVisible()
+    }
+  })
+
+  test('the page adapts to dark mode at desktop and mobile widths', async ({ browser }) => {
+    for (const width of [1440, 390]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: 'dark' })
+      const page = await context.newPage()
+      await page.goto(PAGE)
+      const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+      const [r, g, b] = (background.match(/\d+/g) ?? []).map(Number)
+      expect(r + g + b).toBeLessThan(200)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)
+      expect(overflow).toBe(false)
+      await expect(page.locator('h1')).toBeVisible()
+      await expect(page.locator('#readiness-calc')).toBeVisible()
+      await context.close()
     }
   })
 })

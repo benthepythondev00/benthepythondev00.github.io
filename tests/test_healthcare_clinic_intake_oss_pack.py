@@ -90,6 +90,35 @@ class HealthcareIntakeOssPageTest(unittest.TestCase):
         self.assertIn("gclid", self.html)
         self.assertIn("GTM-PQG7BMFT", self.html)
 
+    def test_design_removes_slop_patterns_and_supports_dark_mode(self):
+        for banned in (
+            'class="eyebrow"',
+            "01 / SCORE",
+            "02 / TRIAGE",
+            "03 / AUTOMATE",
+            "step-num",
+            "backdrop-filter",
+            "position:sticky",
+            "pack-box",
+            "td code{font-size:13.5px;background:var(--field);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}",
+            "text-transform:uppercase",
+            "{intake_id}",
+        ):
+            self.assertNotIn(banned, self.html)
+        for present in (
+            '@media (prefers-color-scheme: dark)',
+            "--bg:#0B141B",
+            '<meta name="color-scheme" content="light dark">',
+            '<pre class="code-block"><code>',
+            "white-space:nowrap",
+            ".table-scroll td:not(:first-child) code",
+            "minimumFractionDigits:2",
+        ):
+            self.assertIn(present, self.html)
+        code_block = self.html.split('<pre class="code-block"><code>', 1)[1].split("</code></pre>", 1)[0]
+        self.assertEqual(code_block.count("$</span>"), 3)
+        self.assertEqual(len([line for line in code_block.splitlines() if line.strip()]), 3)
+
     def test_no_em_or_en_dashes_in_page_or_llms(self):
         for text in (self.html, self.llms):
             self.assertNotIn("\u2014", text)
