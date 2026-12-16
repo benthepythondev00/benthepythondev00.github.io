@@ -915,8 +915,6 @@
   <script>
     (function () {
       const TRACK_URL = 'https://income.146-59-68-85.nip.io/feeds/event';
-      // Local QA and the crawler serve this page from loopback: do not send their pageviews to the live funnel host.
-      const TRACK = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
       const params = new URLSearchParams(window.location.search);
       const utm = {
         utm_source: (params.get('utm_source') || '').slice(0, 80),
@@ -934,7 +932,6 @@
       }
 
       function sendEvent(eventName, extra) {
-        if (!TRACK) return;
         const payload = JSON.stringify(Object.assign({
           event: eventName,
           vertical: activeVertical,
