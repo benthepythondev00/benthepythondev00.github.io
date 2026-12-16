@@ -41,6 +41,7 @@ test.describe('Zumper Rental Ops Pack starter page', () => {
     await expect(page.locator('#out-change')).toHaveText('0.0%')
     await expect(page.locator('#out-sqft')).toHaveText('$2.10')
     await expect(page.locator('#out-verdict')).toContainText('high_concession')
+    await expect(page.locator('#out-verdict')).toContainText('High concession')
 
     await page.locator('#calc-price').fill('1450')
     await page.locator('#calc-prev').fill('1550')
@@ -54,6 +55,9 @@ test.describe('Zumper Rental Ops Pack starter page', () => {
     await expect(page.locator('#out-verdict')).toContainText('price_cut')
     await expect(page.locator('#out-verdict')).toContainText('big_price_cut')
     await expect(page.locator('#out-verdict')).toContainText('below_city_median')
+    await expect(page.locator('#out-verdict')).toContainText('Price cut')
+    await expect(page.locator('#out-verdict')).toContainText('Large price cut')
+    await expect(page.locator('#out-verdict')).toContainText('Below city median')
 
     await page.locator('#calc-price').fill('2000')
     await page.locator('#calc-prev').fill('1800')
@@ -62,6 +66,17 @@ test.describe('Zumper Rental Ops Pack starter page', () => {
     await expect(page.locator('#out-net')).toHaveText('$1,900.00')
     await expect(page.locator('#out-verdict')).toContainText('price_hike')
     await expect(page.locator('#out-verdict')).toContainText('high_concession')
+    await expect(page.locator('#out-verdict')).toContainText('Price hike')
+    await expect(page.locator('#out-verdict')).toContainText('High concession')
+  })
+
+  test('human-readable flag list sits beside the technical keys', async ({ page }) => {
+    await page.goto(PAGE)
+    const flags = await page.locator('.flag-list li').allInnerTexts()
+    expect(flags.some((text) => /Price cut\s+price_cut/.test(text))).toBe(true)
+    expect(flags.some((text) => /Large price cut \(5% or more\)\s+big_price_cut/.test(text))).toBe(true)
+    expect(flags.some((text) => /Below city median\s+below_city_median/.test(text))).toBe(true)
+    expect(flags.some((text) => /High concession \(5% or more\)\s+high_concession/.test(text))).toBe(true)
   })
 
   test('@live store links keep gclid and utm parameters from the visit', async ({ page }) => {
@@ -115,6 +130,9 @@ test.describe('Zumper Rental Ops Pack starter page', () => {
       expect(overflow).toBe(false)
       await expect(page.locator('.hero h1')).toBeVisible()
       await expect(page.locator('#rent-calc')).toBeVisible()
+      const terminalClip = await page.locator('.terminal pre').evaluate((el) => el.scrollWidth > el.clientWidth + 1)
+      expect(terminalClip, `hero terminal clips at ${width}px`).toBe(false)
+      await shot(page, `zumper-rental-ops-pack-${width}-page`)
     }
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(PAGE)
@@ -125,5 +143,91 @@ test.describe('Zumper Rental Ops Pack starter page', () => {
       }).length,
     )
     expect(smallControls).toBe(0)
+    const shortNav = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.site-nav a')).filter((el) => {
+        const r = (el as HTMLElement).getBoundingClientRect()
+        return r.width > 0 && r.height > 0 && r.height < 44
+      }).length,
+    )
+    expect(shortNav).toBe(0)
+  })
+
+  test('self-hosted typefaces load and the desktop code block keeps one command per line', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(PAGE)
+    await page.evaluate(() => document.fonts.ready)
+    const loaded = await page.evaluate(() => ({
+      space: document.fonts.check('16px "Space Grotesk"'),
+      plex: document.fonts.check('16px "IBM Plex Sans"'),
+      mono: document.fonts.check('14px "JetBrains Mono"'),
+      body: getComputedStyle(document.body).fontFamily,
+      h1: getComputedStyle(document.querySelector('h1') as HTMLElement).fontFamily,
+    }))
+    expect(loaded.space).toBe(true)
+    expect(loaded.plex).toBe(true)
+    expect(loaded.mono).toBe(true)
+    expect(loaded.body).toContain('IBM Plex Sans')
+    expect(loaded.h1).toContain('Space Grotesk')
+
+    const pre = page.locator('pre.code-block')
+    await expect(pre).toHaveCount(1)
+    const block = await pre.evaluate((el) => {
+      const style = getComputedStyle(el)
+      const range = document.createRange()
+      range.selectNodeContents(el)
+      const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0 && r.height > 0)
+      return {
+        whiteSpace: style.whiteSpace,
+        overflowX: style.overflowX,
+        lines: el.textContent!.split('\n').filter((line) => line.trim()).length,
+        lineTops: new Set(rects.map((r) => Math.round(r.top))).size,
+      }
+    })
+    expect(block.whiteSpace).toBe('pre')
+    expect(block.overflowX).toBe('auto')
+    expect(block.lines).toBe(3)
+    expect(block.lineTops).toBeGreaterThanOrEqual(3)
+    fs.mkdirSync(SHOTS, { recursive: true })
+    await page.screenshot({ path: path.join(SHOTS, 'zumper-rental-ops-pack-1440-dev-files.png'), fullPage: true })
+  })
+
+  test('mobile table column names stay whole inside the scroll container', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(PAGE)
+    const columns = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.col-name')).map((cell) => ({
+        text: cell.textContent,
+        whiteSpace: getComputedStyle(cell).whiteSpace,
+        overflowWrap: getComputedStyle(cell).overflowWrap,
+      })),
+    )
+    expect(columns).toHaveLength(6)
+    for (const col of columns) {
+      expect(col.whiteSpace).toBe('nowrap')
+      expect(col.overflowWrap).not.toBe('anywhere')
+    }
+    const pageOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)
+    expect(pageOverflow).toBe(false)
+  })
+
+  test('dark mode swaps to dark tokens without clipping or low contrast', async ({ page }) => {
+    for (const width of [1440, 390]) {
+      await page.emulateMedia({ colorScheme: 'dark' })
+      await page.setViewportSize({ width, height: width > 500 ? 900 : 844 })
+      await page.goto(PAGE)
+      const dark = await page.evaluate(() => {
+        const body = getComputedStyle(document.body)
+        return {
+          bg: body.backgroundColor,
+          fg: body.color,
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+        }
+      })
+      expect(dark.bg).not.toBe('rgb(241, 244, 244)')
+      expect(dark.fg).not.toBe('rgb(16, 38, 47)')
+      expect(dark.overflow).toBe(false)
+      fs.mkdirSync(SHOTS, { recursive: true })
+      await page.screenshot({ path: path.join(SHOTS, `zumper-rental-ops-pack-${width}-dark.png`), fullPage: true })
+    }
   })
 })

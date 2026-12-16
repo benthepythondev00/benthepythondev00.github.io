@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "zumper-rental-ops-pack" / "index.html"
 LLMS = ROOT / "zumper-rental-ops-pack" / "llms.txt"
 OG = ROOT / "zumper-rental-ops-pack" / "og.png"
+FONTS = ROOT / "zumper-rental-ops-pack" / "fonts"
+BENCHMARK = ROOT / "docs" / "zumper-rental-ops-pack" / "visual-benchmark.md"
+COMPETITORS = ROOT / "docs" / "zumper-rental-ops-pack" / "competitors"
 STARTER = "https://github.com/benthepythondev00/zumper-rental-ops-pack-starter"
 GUMROAD = "https://benthepythondev.gumroad.com/l/qulzg"
 LANDING = "https://benthepythondev00.github.io/zumper-rental-ops-pack/"
@@ -124,6 +127,100 @@ class ZumperRentalOpsOssPageTest(unittest.TestCase):
         width, height = struct.unpack(">II", raw[16:24])
         self.assertEqual((width, height), (1200, 630))
         self.assertGreater(len(raw), 20000)
+
+    def test_self_hosted_typefaces_replace_default_inter_stack(self):
+        for family in ('Space Grotesk', 'IBM Plex Sans', 'JetBrains Mono'):
+            self.assertIn(f'font-family:"{family}"', self.html)
+        for font in (
+            'space-grotesk-600.woff2',
+            'space-grotesk-700.woff2',
+            'ibm-plex-sans-400.woff2',
+            'ibm-plex-sans-600.woff2',
+            'jetbrains-mono-400.woff2',
+            'jetbrains-mono-600.woff2',
+        ):
+            self.assertIn(f'fonts/{font}', self.html)
+            self.assertTrue((FONTS / font).is_file(), font)
+        self.assertNotIn('--sans:"Inter"', self.html)
+
+    def test_no_generic_ai_slop_markers(self):
+        for marker in (
+            'class="eyebrow"',
+            'class="step-num"',
+            '01 / SCORE',
+            '02 / TRIAGE',
+            '03 / AUTOMATE',
+            'linear-gradient',
+            'box-shadow',
+            'class="cards"',
+        ):
+            self.assertNotIn(marker, self.html)
+        self.assertNotIn('<p class="eyebrow"', self.html)
+
+    def test_dark_mode_tokens_and_code_block_rules(self):
+        self.assertIn('@media (prefers-color-scheme: dark)', self.html)
+        dark = self.html.split('@media (prefers-color-scheme: dark)', 1)[1].split('}', 2)[0]
+        self.assertIn('--paper:', dark)
+        self.assertIn('--ink:', dark)
+        self.assertIn('--code-bg:', dark)
+        self.assertIn('<pre class="code-block">', self.html)
+        self.assertNotIn('<div class="code-block">', self.html)
+        self.assertIn('.code-block{', self.html)
+        self.assertIn('white-space:pre;', self.html)
+        self.assertIn('.terminal pre,.code-block{white-space:pre-wrap;', self.html)
+
+    def test_code_block_keeps_three_commands_on_separate_lines(self):
+        block = re.search(r'<pre class="code-block">(.*?)</pre>', self.html, re.S)
+        self.assertIsNotNone(block)
+        lines = [line for line in re.sub(r"<[^>]+>", "", block.group(1)).splitlines() if line.strip()]
+        self.assertEqual(len(lines), 3)
+        self.assertEqual(lines[0], '$ python3 rentops.py serve examples/rentals.csv --port 8765')
+        self.assertEqual(lines[1], '$ curl -sS http://127.0.0.1:8765/listings')
+        self.assertEqual(lines[2], '$ curl -sS http://127.0.0.1:8765/summary')
+
+    def test_flag_labels_pair_human_names_with_technical_keys(self):
+        for label, key in (
+            ('Price cut', 'price_cut'),
+            ('Large price cut (5% or more)', 'big_price_cut'),
+            ('Below city median', 'below_city_median'),
+            ('High concession (5% or more)', 'high_concession'),
+            ('Missing previous price', 'missing_previous_price'),
+            ('Missing interior area', 'missing_sqft'),
+            ('Missing postal code', 'missing_zipcode'),
+        ):
+            self.assertIn(f'<span>{label}</span><code>{key}</code>', self.html)
+        self.assertIn('var FLAG_LABELS = {', self.html)
+        self.assertIn('FLAG_LABELS[k] + " (" + k + ")"', self.html)
+
+    def test_no_unfilled_placeholders_or_offscreen_skip_control(self):
+        body = self.html.split("<body>", 1)[1].split("<script>", 1)[0]
+        visible = re.sub(r"<[^>]+>", " ", body)
+        self.assertEqual(re.findall(r"\{\w+\}|\bundefined\b|\bNaN\b", visible), [])
+        self.assertIn('<a class="skip-link" href="#main" data-qa-skip>Skip to content</a>', self.html)
+
+    def test_mobile_table_and_nav_accessibility_rules(self):
+        self.assertEqual(self.html.count('class="col-name"'), 6)
+        self.assertIn('.col-name,.col-name code{white-space:nowrap;overflow-wrap:normal}', self.html)
+        self.assertIn('td code{font-size:13px;background:var(--surface-2);padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}', self.html)
+        self.assertIn('.site-nav a{display:inline-flex;align-items:center;min-height:44px;', self.html)
+
+    def test_competitor_visual_benchmark_evidence_present(self):
+        self.assertTrue(BENCHMARK.is_file())
+        doc = BENCHMARK.read_text(encoding="utf-8")
+        for site in ('rentcast', 'hellodata', 'dealcheck'):
+            self.assertIn(f'{site}-1440.png', doc)
+            self.assertIn(f'{site}-390.png', doc)
+            self.assertTrue((COMPETITORS / f'{site}-1440.png').is_file())
+            self.assertTrue((COMPETITORS / f'{site}-390.png').is_file())
+        for skill in (
+            'frontend-design/SKILL.md',
+            'impeccable/SKILL.md',
+            'design-taste-frontend/SKILL.md',
+            'design-anti-slop/SKILL.md',
+            'ui-ux-pro-max/SKILL.md',
+            'redesign-existing-projects/SKILL.md',
+        ):
+            self.assertIn(skill, doc)
 
 
 if __name__ == "__main__":
