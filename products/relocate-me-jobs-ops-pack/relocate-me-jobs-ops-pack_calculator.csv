@@ -1,0 +1,7 @@
+section,parameter,default_value,formula_or_notes
+Inputs,monthly_records,500,Expected records processed per month
+Inputs,hourly_analyst_rate_usd,65.00,Blended ops team hourly cost
+Inputs,minutes_saved_per_record,0,Enter measured minutes saved per observation
+Inputs,monthly_cost_usd,0,Include subscriptions and review time
+Model,hours_saved_per_month,=C2*C4/60,Records times minutes divided by 60
+Summary,net_monthly_savings_usd,=C6*C3-C5,Labor savings less ongoing cost

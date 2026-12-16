@@ -1,0 +1,161 @@
+{
+  "name": "Flag material changes in recurring CSV metric snapshots",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Flag material changes in recurring CSV metric snapshots\n\n### How it works\nThis workflow helps recruiting, finance and operations teams spot material movement in recurring metric exports such as open roles, headcount, salary bands or prices. Paste a CSV with one row per observation into **Change settings**, then click **Test workflow**. The parser validates the required columns, positive numeric values, three-letter currency codes and ISO 8601 timestamps. It groups observations by `id` and `currency`, orders each series by `captured_at`, and compares every observation with the previous one. Rows whose percentage change meets or exceeds `minimumPercent` are returned with `previous`, `current` and `change_percent`. A single observation produces no comparison, identical timestamps with conflicting values stop the run, and no row is silently guessed.\n\n### Setup\nNo credentials or external services are needed. Open **Change settings** and paste your CSV into `csvText` using the header `id,entity_name,metric_value,currency,captured_at` (`entity_name` is optional). Set `minimumPercent` (default 10). Run the workflow and review the output items.\n\n### Customization\nChange `minimumPercent` to match your review policy. Replace **Change settings** with a Google Sheets, HTTP Request or file node that emits the same fields, one item per row.",
+        "color": 7,
+        "height": 520,
+        "width": 560
+      },
+      "id": "4f6c0f2a-1c77-4a8e-9d6e-0b4a1c2d3e01",
+      "name": "Setup overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -680,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1 · Settings and input\nPaste observations into **Change settings** and set the threshold. The default sample has two changes: +10% and -25.45%.",
+        "height": 110,
+        "width": 520
+      },
+      "id": "4f6c0f2a-1c77-4a8e-9d6e-0b4a1c2d3e02",
+      "name": "Note: settings and input",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2 · Parse, validate and flag\n**Parse and validate observations** checks every row, then **Flag material changes** compares each series by time and keeps rows at or above the threshold.",
+        "height": 110,
+        "width": 620
+      },
+      "id": "4f6c0f2a-1c77-4a8e-9d6e-0b4a1c2d3e03",
+      "name": "Note: parse and flag",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        540,
+        -140
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "4f6c0f2a-1c77-4a8e-9d6e-0b4a1c2d3e04",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "minimumPercent",
+              "name": "minimumPercent",
+              "type": "number",
+              "value": 10
+            },
+            {
+              "id": "csvText",
+              "name": "csvText",
+              "type": "string",
+              "value": "id,entity_name,metric_value,currency,captured_at\nROLE-001,Example Employer A,100.00,USD,2026-12-01T09:00:00Z\nROLE-001,Example Employer A,110.00,USD,2026-12-02T09:00:00Z\nROLE-001,Example Employer A,82.00,USD,2026-12-03T09:00:00Z\nROLE-002,Example Employer B,200.00,EUR,2026-12-01T09:00:00Z\nROLE-002,Example Employer B,205.00,EUR,2026-12-02T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "id": "4f6c0f2a-1c77-4a8e-9d6e-0b4a1c2d3e05",
+      "name": "Change settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        280,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = $input.all()[0].json.csvText;\nif (typeof raw !== 'string' || !raw.trim()) {\n  throw new Error('csvText is empty. Paste a CSV with id,metric_value,currency,captured_at (entity_name optional).');\n}\nfunction parseCsv(text) {\n  const rows = [];\n  let row = [];\n  let cell = '';\n  let quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (quoted) {\n      if (ch === '\"') {\n        if (text[i + 1] === '\"') {\n          cell += '\"';\n          i++;\n        } else {\n          quoted = false;\n        }\n      } else {\n        cell += ch;\n      }\n    } else if (ch === '\"') {\n      quoted = true;\n    } else if (ch === ',') {\n      row.push(cell);\n      cell = '';\n    } else if (ch === '\\n' || ch === '\\r') {\n      if (ch === '\\r' && text[i + 1] === '\\n') i++;\n      row.push(cell);\n      cell = '';\n      rows.push(row);\n      row = [];\n    } else {\n      cell += ch;\n    }\n  }\n  if (quoted) throw new Error('CSV has an unclosed quote.');\n  if (cell.length > 0 || row.length > 0) {\n    row.push(cell);\n    rows.push(row);\n  }\n  return rows.filter((r) => !(r.length === 1 && r[0].trim() === ''));\n}\nconst rows = parseCsv(raw.replace(/^\\uFEFF/, ''));\nif (rows.length < 2) throw new Error('CSV needs a header row and at least one data row.');\nconst header = rows.shift().map((name) => name.trim().toLowerCase());\nconst required = ['id', 'metric_value', 'currency', 'captured_at'];\nfor (const column of required) {\n  if (!header.includes(column)) throw new Error('CSV is missing required column: ' + column);\n}\nconst index = Object.fromEntries(required.map((column) => [column, header.indexOf(column)]));\nconst hasEntity = header.includes('entity_name');\nconst entityIndex = hasEntity ? header.indexOf('entity_name') : -1;\nconst out = [];\nrows.forEach((cells, position) => {\n  const line = position + 2;\n  if (cells.length !== header.length) {\n    throw new Error('Row ' + line + ' has ' + cells.length + ' values; expected ' + header.length + '.');\n  }\n  const id = String(cells[index.id] || '').trim();\n  const entityName = hasEntity ? String(cells[entityIndex] || '').trim() || id : id;\n  const currency = String(cells[index.currency] || '').trim().toUpperCase();\n  const metricValue = Number(String(cells[index.metric_value] || '').trim().replace(/,/g, ''));\n  const capturedAt = String(cells[index.captured_at] || '').trim();\n  if (!id) throw new Error('Row ' + line + ': id is required.');\n  if (!/^[A-Z]{3}$/.test(currency)) throw new Error('Row ' + line + ': currency must be a 3-letter code such as USD.');\n  if (!Number.isFinite(metricValue) || metricValue <= 0) throw new Error('Row ' + line + ': metric_value must be a positive number.');\n  const time = Date.parse(capturedAt);\n  if (!Number.isFinite(time)) throw new Error('Row ' + line + ': captured_at must be an ISO 8601 timestamp.');\n  out.push({ json: { id, entity_name: entityName, currency, metric_value: metricValue, captured_at: new Date(time).toISOString(), captured_at_ms: time } });\n});\nif (out.length === 0) throw new Error('CSV has no data rows.');\nreturn out;"
+      },
+      "id": "4f6c0f2a-1c77-4a8e-9d6e-0b4a1c2d3e06",
+      "name": "Parse and validate observations",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const minimumPercent = Number($('Change settings').first().json.minimumPercent);\nif (!Number.isFinite(minimumPercent) || minimumPercent < 0) {\n  throw new Error('minimumPercent must be a number of 0 or more.');\n}\nconst series = new Map();\nfor (const { json: row } of $input.all()) {\n  const value = Number(row.metric_value);\n  const time = Number.isFinite(row.captured_at_ms) ? row.captured_at_ms : Date.parse(row.captured_at);\n  if (!String(row.id || '').trim() || !row.currency || !Number.isFinite(time) ||\n      !Number.isFinite(value) || value <= 0) {\n    throw new Error('Check id, currency, captured_at and positive metric_value');\n  }\n  const key = JSON.stringify([String(row.id).trim(), String(row.currency).toUpperCase()]);\n  if (!series.has(key)) series.set(key, new Map());\n  const points = series.get(key);\n  if (points.has(time) && points.get(time).value !== value) {\n    throw new Error('Conflicting observations at one time');\n  }\n  points.set(time, { value, row });\n}\nconst results = [];\nfor (const points of series.values()) {\n  const sorted = [...points].sort((a, b) => a[0] - b[0]);\n  for (let i = 1; i < sorted.length; i++) {\n    const previous = sorted[i - 1][1].value;\n    const { value, row } = sorted[i][1];\n    const change = 100 * (value - previous) / previous;\n    if (Math.abs(change) >= minimumPercent) {\n      results.push({ json: {\n        id: row.id,\n        entity_name: row.entity_name,\n        currency: row.currency,\n        captured_at: row.captured_at,\n        previous,\n        current: value,\n        change_percent: +change.toFixed(2)\n      } });\n    }\n  }\n}\nreturn results;"
+      },
+      "id": "4f6c0f2a-1c77-4a8e-9d6e-0b4a1c2d3e07",
+      "name": "Flag material changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Change settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change settings": {
+      "main": [
+        [
+          {
+            "node": "Parse and validate observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and validate observations": {
+      "main": [
+        [
+          {
+            "node": "Flag material changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

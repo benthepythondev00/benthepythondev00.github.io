@@ -1,0 +1,69 @@
+{
+  "destination": "n8n.io workflow library",
+  "creatorPortal": "https://creators.n8n.io/dashboard",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "relocate-me-jobs-ops-pack",
+    "name": "Relocate.me Jobs Ops Pack",
+    "priceUsd": 79,
+    "sourceListingId": "factory_bundles:relocate-me-jobs-ops-pack"
+  },
+  "submission": {
+    "type": "free",
+    "title": "Flag material changes in recurring CSV metric snapshots",
+    "workflowFile": "workflow.json",
+    "descriptionFile": "description.md",
+    "category": "HR",
+    "tags": [
+      "recruiting ops",
+      "job postings",
+      "salary snapshots",
+      "csv",
+      "change detection",
+      "data validation",
+      "spreadsheet"
+    ],
+    "priceUsd": 0,
+    "purchaseUrl": null
+  },
+  "paidRoute": {
+    "availableNow": false,
+    "requirement": "A new creator submits one free template at a time; after 3 approved templates the account becomes a verified creator and can offer paid templates. Payment, delivery and support stay with the creator.",
+    "buyButtonPlacement": "After verification, set price and purchaseUrl in the Creator portal paid-template flow only; never put a checkout URL or promotion in workflow.json, sticky notes or description.md.",
+    "sourceCheckout": "Gumroad listing for factory_bundles:relocate-me-jobs-ops-pack ($79 one-time)"
+  },
+  "tested": {
+    "exactZip": {
+      "path": "products/relocate-me-jobs-ops-pack/files/relocate-me-jobs-ops-pack.zip",
+      "sha256": "90fb6de1fcf4a56acd278e9a90186933e9465a2f6e00f61c5e73f1e31260f962",
+      "bytes": 6709,
+      "workflowFixtureRows": 500,
+      "workflowFixtureFlags": 333,
+      "calculatorPlaybookExampleNetUsd": 600.0
+    },
+    "stagedWorkflow": {
+      "harness": "scripts/run_n8n_code_node.mjs",
+      "runtime": "Node v22.23.4",
+      "sampleFlags": 2,
+      "fullFixtureFlags": 333
+    },
+    "liveN8nImport": false,
+    "liveN8nImportNote": "No live n8n instance or creator login was used in this job. The exact JSON must be imported into a fresh n8n workflow and run with the sample fixture before submitting to the Creator portal."
+  },
+  "compliance": {
+    "originalWork": true,
+    "aiAssisted": true,
+    "reviewedAndTested": true,
+    "noSecretsOrCredentials": true,
+    "noExternalPromotionInTemplate": true,
+    "duplicateCheck": "GET https://api.n8n.io/api/templates/search?search=relocate returned 3 unrelated workflows on 2026-12-16; search=Relocate.me returned 0; search=relocation returned 1 unrelated workflow; no existing Relocate.me Jobs Ops Pack or repeated-observation CSV metric snapshot change template found.",
+    "rulesChecked": [
+      "https://docs.n8n.io/contribute/create-templates",
+      "https://docs.n8n.io/contribute/create-templates/submission-guidelines",
+      "https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines",
+      "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+      "https://n8n.io/legal/self-serve-terms/"
+    ],
+    "creatorAccount": "No n8n creator credential or saved session was found in the engine credential registry, ~/.secrets or saved browser sessions; no signup, upload or post was performed in this job."
+  }
+}

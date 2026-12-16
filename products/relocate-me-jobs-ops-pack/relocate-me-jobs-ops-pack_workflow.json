@@ -1,0 +1,75 @@
+{
+  "name": "Relocate.me Jobs Ops Pack • Review changes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample observations",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [100, 110, 82].map((metric_value, i) => ({json: {id: 'demo-1', entity_name: 'Synthetic example', currency: 'USD', metric_value, captured_at: '2026-12-0' + (i+1) + 'T09:00:00Z'}}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Flag material changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "\nconst minimumPercent = 10;\nconst series = new Map();\nfor (const {json: row} of $input.all()) {\n  const value = Number(row.metric_value);\n  const time = Date.parse(row.captured_at);\n  if (!String(row.id || '').trim() || !row.currency || !Number.isFinite(time) ||\n      !Number.isFinite(value) || value <= 0) throw new Error('Check id, currency, captured_at and positive metric_value');\n  const key = JSON.stringify([row.id, row.currency]);\n  if (!series.has(key)) series.set(key, new Map());\n  const points = series.get(key);\n  if (points.has(time) && points.get(time).value !== value) throw new Error('Conflicting observations at one time');\n  points.set(time, {value, row});\n}\nconst results = [];\nfor (const points of series.values()) {\n  const sorted = [...points].sort((a,b) => a[0] - b[0]);\n  for (let i=1; i<sorted.length; i++) {\n    const previous = sorted[i-1][1].value;\n    const {value, row} = sorted[i][1];\n    const change = 100 * (value - previous) / previous;\n    if (Math.abs(change) >= minimumPercent) results.push({json: {...row, previous, change_percent: +change.toFixed(2)}});\n  }\n}\nreturn results;\n"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample observations": {
+      "main": [
+        [
+          {
+            "node": "Flag material changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-relocate-me-jobs-ops-pack"
+  }
+}
