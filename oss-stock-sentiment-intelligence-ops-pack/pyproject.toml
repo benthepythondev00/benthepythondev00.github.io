@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentimentops"
+version = "1.0.0"
+description = "Local CLI for stock sentiment review, watchlist rankings and explainable alerts from a CSV."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "benthepythondev" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://benthepythondev00.github.io/oss-stock-sentiment-intelligence-ops-pack/"
+Repository = "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-stock-sentiment-intelligence-ops-pack"
+
+[project.scripts]
+sentimentops = "sentimentops.cli:main"
+
+[tool.setuptools]
+packages = ["sentimentops"]
