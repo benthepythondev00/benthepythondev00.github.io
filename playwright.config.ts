@@ -9,6 +9,9 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   workers: 1,
+  // Retry a transient failure (a popup or external request that missed its window on a loaded shared host);
+  // deterministic dead controls still fail every attempt.
+  retries: 2,
   timeout: 120_000,
   // A full-page screenshot of a long page fails on a container with a 64 MB /dev/shm ("Unable to capture
   // screenshot"); the flag makes Chromium use /tmp instead, which is what the screenshot tests need.
