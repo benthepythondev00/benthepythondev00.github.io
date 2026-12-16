@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Tech Stack Detector Ops Pack starter (stack-ops)",
+  "description": "Zero-dependency Python 3.9+ CLI and local read-only JSON API that detects website technologies from captured headers, HTML, scripts, cookies, meta tags and DNS records, and reviews added, removed and version-changed tools between two snapshots.",
+  "rules": [
+    "Run python3 stack_ops.py scan examples/sample_sites.json --out out. Python 3.9+ and the standard library only.",
+    "A snapshot is a JSON array of site objects or an object with a sites, items or data array. Each site needs a url; headers, html, scripts, cookies, meta and dns are optional signals.",
+    "scan writes detections.jsonl, detections.csv and report.json. Detection fields are site_url, domain, technology, category, confidence, version, detected_by and evidence.",
+    "review BASELINE CURRENT --out review writes changes.jsonl, changes.csv, review.json and summary.md. Change values are added, removed and version_changed; flags are new_tool, removed_tool and version_change.",
+    "The catalog has 73 signatures across 9 categories: CMS, Frontend Framework, Analytics, Payment, Customer Support, CDN, Server, Email Provider and Verified SaaS. Run python3 stack_ops.py catalog for the full list.",
+    "Invalid site entries and bad field types are skipped or ignored with typed warnings in report.json; the run exits 2 only for unreadable input or a bad snapshot shape.",
+    "Serve the same rows with python3 stack_ops.py serve examples/sample_sites.json --port 8765. Routes are /health, /schema, /summary, /technologies, /sites, /sites/{domain} and /changes. Add --baseline for /changes.",
+    "The CLI does not fetch pages or resolve DNS. It matches signals in the snapshot the user supplies and is not a security audit."
+  ]
+}

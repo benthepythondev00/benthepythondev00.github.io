@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oss-tech-stack-detector-ops-pack"
+version = "1.0.0"
+description = "Free CLI that detects website technologies from captured signals and reviews tech stack changes."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "benthepythondev"}]
+
+[project.scripts]
+stack-ops = "stack_ops:main"
+
+[tool.setuptools]
+py-modules = ["stack_ops"]

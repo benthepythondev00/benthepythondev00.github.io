@@ -1,0 +1,61 @@
+# Tech Stack Detector Ops Pack free starter (stack-ops)
+
+> Zero-dependency Python CLI and local read-only JSON API that detects a website's tech stack from captured headers, HTML, scripts, cookies, meta tags and DNS records, and reviews what changed between two snapshots.
+
+## Quick facts
+
+- Repository: https://github.com/benthepythondev00/oss-tech-stack-detector-ops-pack
+- License: MIT
+- Runtime: Python 3.9+, standard library only
+- Landing page: https://benthepythondev00.github.io/oss/tech-stack-detector-ops-pack/
+- Paid pack: https://benthepythondev.gumroad.com/l/ntqopa ($99 one time, 60-day money-back guarantee)
+- Skill: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/SKILL.md
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/postman_collection.json
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-tech-stack-detector-ops-pack/main/apis.json
+
+## Files
+
+- stack_ops.py: CLI, signature matcher, change review engine and local HTTP API
+- examples/sample_sites.json: 9 fictional site entries (8 valid, 1 missing URL)
+- examples/sample_baseline.json and examples/sample_current.json: 5 fictional sites with 5 changes
+- examples/sample_scan.json and examples/sample_review.json: committed output snapshots
+- examples/pack_schema_sample.csv: 5-column schema sample from the paid pack
+- tests/test_stack_ops.py: unit, CLI, API and asset tests
+- openapi-3.1.json: OpenAPI 3.1 spec for the local API
+- postman_collection.json: Postman Collection v2.1 for the local API
+
+## Commands
+
+python3 stack_ops.py scan examples/sample_sites.json --out out
+
+python3 stack_ops.py review examples/sample_baseline.json examples/sample_current.json --out review
+
+python3 stack_ops.py catalog
+
+python3 stack_ops.py payback
+
+python3 stack_ops.py serve examples/sample_sites.json --port 8765
+
+## Snapshot input
+
+A JSON array of sites, or an object with a sites, items or data array. Required per site: url (scheme optional). Optional signals: status_code, headers (object), html (string), scripts (array), cookies (array), meta (object), dns (mx and txt arrays).
+
+## Output fields
+
+Detection row: site_url, domain, technology, category, confidence, version, detected_by, evidence.
+Change row: site_url, domain, technology, category, change, flag, baseline_version, current_version, confidence, detected_by, evidence.
+
+## Sample counts
+
+Scan: sites_read 9, sites_scanned 8, detections_count 61, unique_technologies 53, warning missing_url 1.
+Review: domains_compared 5, baseline_detections 25, current_detections 26, changes_count 5 (added 2, removed 1, version_changed 2), unchanged 22, domains_changed 3.
+
+## Local API routes
+
+GET /health, GET /schema, GET /summary, GET /technologies, GET /sites, GET /sites/{domain}, GET /changes
+
+## Limits
+
+Matches only the 73 built-in signatures across 9 categories from the snapshot you supply. It does not fetch pages, resolve DNS, run a browser or call an API. The starter is not a security audit. Sample sites are fictional. The paid pack is a separate one-time purchase.

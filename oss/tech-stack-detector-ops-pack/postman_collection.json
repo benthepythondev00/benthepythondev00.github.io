@@ -1,0 +1,180 @@
+{
+  "info": {
+    "name": "Tech Stack Detector Ops Pack starter API",
+    "description": "Local read-only JSON API for stack-ops. Start it with: python3 stack_ops.py serve examples/sample_sites.json --port 8765. Add --baseline examples/sample_baseline.json to populate /changes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('status is ok', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/schema",
+          "host": ["{{base_url}}"],
+          "path": ["schema"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('lists detection fields', function () { pm.expect(pm.response.json().detection_fields).to.include('technology'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/summary",
+          "host": ["{{base_url}}"],
+          "path": ["summary"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('has detections count', function () { pm.expect(pm.response.json().detections_count).to.be.a('number'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Technologies",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/technologies",
+          "host": ["{{base_url}}"],
+          "path": ["technologies"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('count matches rows', function () { var body = pm.response.json(); pm.expect(body.detections.length).to.eql(body.count); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sites",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/sites",
+          "host": ["{{base_url}}"],
+          "path": ["sites"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('count matches sites', function () { var body = pm.response.json(); pm.expect(body.sites.length).to.eql(body.count); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Site by domain",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/sites/{{domain}}",
+          "host": ["{{base_url}}"],
+          "path": ["sites", "{{domain}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('returns a domain', function () { pm.expect(pm.response.json().domain).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Changes",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/changes",
+          "host": ["{{base_url}}"],
+          "path": ["changes"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('has a changes array', function () { pm.expect(pm.response.json().changes).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8765"
+    },
+    {
+      "key": "domain",
+      "value": "northwind-roasters.example"
+    }
+  ]
+}

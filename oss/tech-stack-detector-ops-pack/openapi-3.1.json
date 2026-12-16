@@ -1,0 +1,314 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tech Stack Detector and Change Review API",
+    "version": "1.0.0",
+    "description": "Local read-only JSON API served by stack_ops.py serve. It exposes technology detections matched from a local snapshot file of website signals and, when started with --baseline, the change review against an earlier snapshot. The API binds 127.0.0.1 by default, does not write files and makes no outbound requests.",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/license/mit"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Default local server started with python3 stack_ops.py serve examples/sample_sites.json --port 8765"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Detections",
+      "description": "Technology detections from the served snapshot."
+    },
+    {
+      "name": "Review",
+      "description": "Change review against the optional baseline snapshot."
+    },
+    {
+      "name": "Meta",
+      "description": "Health, schema and summary."
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Health check",
+        "tags": ["Meta"],
+        "responses": {
+          "200": {
+            "description": "Server is running.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "summary": "Snapshot fields, output columns and categories",
+        "tags": ["Meta"],
+        "responses": {
+          "200": {
+            "description": "Machine-readable field and column reference.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "snapshot": {"type": "object"},
+                    "detection_fields": {"type": "array", "items": {"type": "string"}},
+                    "change_fields": {"type": "array", "items": {"type": "string"}},
+                    "change_types": {"type": "array", "items": {"type": "string"}},
+                    "flags": {"type": "array", "items": {"type": "string"}},
+                    "categories": {"type": "array", "items": {"type": "string"}},
+                    "signature_count": {"type": "integer"}
+                  },
+                  "required": ["snapshot", "detection_fields", "change_fields", "change_types", "flags", "categories", "signature_count"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "summary": "Scan report with counts and warnings",
+        "tags": ["Meta"],
+        "responses": {
+          "200": {
+            "description": "The same report object written to report.json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/technologies": {
+      "get": {
+        "operationId": "listTechnologies",
+        "summary": "List every detection row",
+        "tags": ["Detections"],
+        "responses": {
+          "200": {
+            "description": "All detections sorted by domain, category and technology.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {"type": "integer"},
+                    "detections": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Detection"}
+                    }
+                  },
+                  "required": ["count", "detections"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sites": {
+      "get": {
+        "operationId": "listSites",
+        "summary": "List scanned sites with their technology names",
+        "tags": ["Detections"],
+        "responses": {
+          "200": {
+            "description": "One summary row per scanned site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": {"type": "integer"},
+                    "sites": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Site"}
+                    }
+                  },
+                  "required": ["count", "sites"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sites/{domain}": {
+      "get": {
+        "operationId": "getSite",
+        "summary": "Get one scanned site by domain",
+        "tags": ["Detections"],
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "description": "Normalized domain, without www., for example northwind-roasters.example.",
+            "schema": {"type": "string"},
+            "example": "northwind-roasters.example"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The matching site summary.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Site"}
+              }
+            }
+          },
+          "404": {
+            "description": "No scanned site has that domain.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes": {
+      "get": {
+        "operationId": "listChanges",
+        "summary": "Get the change review against the optional baseline",
+        "tags": ["Review"],
+        "responses": {
+          "200": {
+            "description": "Change review summary plus changes. Without --baseline the server returns changes_count 0, an empty changes array and a note.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "changes_count": {"type": "integer"},
+                    "changes": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Change"}
+                    },
+                    "note": {"type": "string"},
+                    "domains_compared": {"type": "integer"},
+                    "added": {"type": "integer"},
+                    "removed": {"type": "integer"},
+                    "version_changed": {"type": "integer"},
+                    "unchanged": {"type": "integer"},
+                    "changes_by_category": {"type": "object", "additionalProperties": {"type": "integer"}},
+                    "domains_changed": {"type": "array", "items": {"type": "string"}},
+                    "warnings_count": {"type": "integer"},
+                    "warnings": {"type": "array", "items": {"type": "object"}}
+                  },
+                  "required": ["changes_count", "changes"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string", "const": "ok"},
+          "tool": {"type": "string", "const": "stack-ops"},
+          "version": {"type": "string"}
+        },
+        "required": ["status", "tool", "version"]
+      },
+      "Detection": {
+        "type": "object",
+        "properties": {
+          "site_url": {"type": "string"},
+          "domain": {"type": "string"},
+          "technology": {"type": "string"},
+          "category": {"type": "string"},
+          "confidence": {"type": "string", "enum": ["high", "medium"]},
+          "version": {"type": ["string", "null"]},
+          "detected_by": {"type": "string", "enum": ["header", "cookie", "html", "script", "meta", "dns"]},
+          "evidence": {"type": "string"}
+        },
+        "required": ["site_url", "domain", "technology", "category", "confidence", "version", "detected_by", "evidence"]
+      },
+      "Change": {
+        "type": "object",
+        "properties": {
+          "site_url": {"type": "string"},
+          "domain": {"type": "string"},
+          "technology": {"type": "string"},
+          "category": {"type": "string"},
+          "change": {"type": "string", "enum": ["added", "removed", "version_changed", "unchanged"]},
+          "flag": {"type": "string", "enum": ["new_tool", "removed_tool", "version_change", ""]},
+          "baseline_version": {"type": ["string", "null"]},
+          "current_version": {"type": ["string", "null"]},
+          "confidence": {"type": "string"},
+          "detected_by": {"type": "string"},
+          "evidence": {"type": "string"}
+        },
+        "required": ["site_url", "domain", "technology", "category", "change", "flag", "baseline_version", "current_version", "confidence", "detected_by", "evidence"]
+      },
+      "Site": {
+        "type": "object",
+        "properties": {
+          "url": {"type": "string"},
+          "domain": {"type": "string"},
+          "status_code": {"type": ["integer", "null"]},
+          "technology_count": {"type": "integer"},
+          "technologies": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["url", "domain", "status_code", "technology_count", "technologies"]
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "tool": {"type": "string"},
+          "version": {"type": "string"},
+          "scanned_at": {"type": "string"},
+          "sites_read": {"type": "integer"},
+          "sites_scanned": {"type": "integer"},
+          "sites_skipped": {"type": "integer"},
+          "detections_count": {"type": "integer"},
+          "unique_technologies": {"type": "integer"},
+          "category_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "technology_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "confidence_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "detected_by_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "warnings_count": {"type": "integer"},
+          "warning_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "warnings": {"type": "array", "items": {"type": "object"}},
+          "sites": {"type": "array", "items": {"$ref": "#/components/schemas/Site"}},
+          "attribution": {"type": "object"}
+        },
+        "required": ["tool", "version", "scanned_at", "sites_read", "sites_scanned", "sites_skipped", "detections_count", "unique_technologies", "category_counts", "warnings_count", "warnings", "sites"]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {"type": "string"},
+          "domain": {"type": "string"},
+          "path": {"type": "string"}
+        },
+        "required": ["error"]
+      }
+    }
+  }
+}

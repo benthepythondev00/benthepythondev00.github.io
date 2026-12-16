@@ -1,0 +1,59 @@
+{
+  "captured_at": "2026-12-01T09:00:00Z",
+  "source": "synthetic-example",
+  "sites": [
+    {
+      "url": "https://riverbend-tools.example",
+      "status_code": 200,
+      "headers": {"server": "nginx", "cf-ray": "aaa111-SJC"},
+      "meta": {"generator": "WordPress 6.4"},
+      "scripts": [
+        "https://riverbend-tools.example/wp-includes/js/jquery/jquery.min.js",
+        "https://js.stripe.com/v3/",
+        "https://www.googletagmanager.com/gtag/js?id=G-RIVER12345"
+      ],
+      "cookies": ["wp-settings-1=abc"],
+      "dns": {"mx": ["aspmx.l.google.com"], "txt": ["v=spf1 include:_spf.google.com ~all"]}
+    },
+    {
+      "url": "https://cedar-and-co.example",
+      "status_code": 200,
+      "headers": {"x-shopify-stage": "production"},
+      "scripts": [
+        "https://cdn.shopify.com/s/files/1/theme.js",
+        "https://x.klarnacdn.net/kp/lib/v1/api.js",
+        "https://widget.intercom.io/widget/abc"
+      ],
+      "cookies": ["_shopify_s=abc"],
+      "dns": {"mx": ["cedar-co.mail.protection.outlook.com"], "txt": ["v=spf1 include:spf.protection.outlook.com ~all"]}
+    },
+    {
+      "url": "https://lumen-dental.example",
+      "status_code": 200,
+      "headers": {"x-vercel-id": "sfo1::abc"},
+      "html": "<html><body><div id=\"root\" data-reactroot=\"\"></div></body></html>",
+      "scripts": [
+        "https://lumen-dental.example/_next/static/chunks/main.js",
+        "https://lumen-dental.example/static/js/react-dom.production.min.js",
+        "https://static.hotjar.com/c/hotjar-999.js"
+      ],
+      "dns": {"mx": ["aspmx.l.google.com"], "txt": ["v=spf1 include:_spf.google.com ~all"]}
+    },
+    {
+      "url": "https://oakridge-lab.example",
+      "status_code": 200,
+      "headers": {"server": "Apache/2.4.58", "x-generator": "Drupal 10"},
+      "html": "<html><head><link rel=\"stylesheet\" href=\"/core/themes/bootstrap/css/bootstrap.min.css\"><script src=\"/sites/default/files/js/jquery-3.6.0.min.js\"></script></head></html>",
+      "meta": {"generator": "Drupal 10"},
+      "dns": {"mx": ["mx.zoho.com"], "txt": ["v=spf1 include:zoho.com ~all"]}
+    },
+    {
+      "url": "https://stonebridge.example",
+      "status_code": 200,
+      "headers": {"server": "AkamaiGHost"},
+      "html": "<html><body><div id=\"wix-static\">wixstatic.com</div></body></html>",
+      "scripts": ["https://js.squarecdn.com/square.min.js"],
+      "dns": {"mx": ["mx1.mtasv.net"], "txt": ["atlassian-domain-verification=abc"]}
+    }
+  ]
+}
