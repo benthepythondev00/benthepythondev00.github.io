@@ -1,0 +1,44 @@
+# Relocate.me Jobs Ops Pack, free starter CLI
+
+> relocate-ops is a local, zero-dependency Python CLI that audits Relocate.me-style relocation job snapshots, diffs two snapshots into a manual change review, shortlists visa-sponsored roles and models payback for the $79 pack.
+
+- Docs: https://benthepythondev00.github.io/oss/relocate-me-jobs-ops-pack/
+- Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/relocate-me-jobs-ops-pack
+- Paid ops pack ($79 one-time): https://benthepythondev.gumroad.com/l/pnjpnt?utm_source=github_oss&utm_medium=llms_txt&utm_campaign=factory_bundles
+- License: MIT
+- Version: 1.0.0 (verified 2026-12-16)
+- Requirements: Python 3.9 or newer, standard library only, no account, no API key, no network calls
+
+## Commands
+
+- `python3 relocate_ops.py audit examples/sample_jobs.csv`: validate rows and print a JSON report with counts and warnings.
+- `python3 relocate_ops.py review examples/sample_jobs.csv examples/sample_jobs_next.csv --out out`: write `changes.json`, `changes.csv`, `review.md` and `report.json` for added, changed and closed roles.
+- `python3 relocate_ops.py shortlist examples/sample_jobs.csv --country DE --visa-only --min-salary 70000 --currency EUR`: filter roles and print table, JSON or CSV.
+- `python3 relocate_ops.py payback`: model monthly time value, monthly benefit, payback days and first-year net.
+- `python3 relocate_ops.py --version`: print `relocate-ops 1.0.0`.
+
+## Sample results
+
+- `examples/sample_jobs.csv` has 20 rows read, 19 accepted, 1 duplicate and 10 warnings.
+- `examples/sample_jobs_next.csv` has 19 rows read, 19 accepted, 0 duplicates and 0 warnings.
+- The sample review reports 2 added, 2 changed, 2 closed and 15 unchanged roles.
+- The sample shortlist for DE with visa sponsorship and at least 70000 EUR returns 3 roles: R-1001, R-1012 and R-1016.
+- Default payback: $975.00 monthly time value, $975.00 monthly benefit, 2.43 days payback on $79, $11,621.00 first-year net.
+- The 5-column pack schema (`id, entity_name, metric_value, currency, captured_at`) maps to `job_id`, `employer` and `salary`; `examples/pack_schema_sample.csv` has 5 rows and 0 warnings.
+
+## Files
+
+- `relocate_ops.py`: the CLI
+- `README.md`: full usage, input schema and output file reference
+- `SKILL.md`: agent skill for coding assistants
+- `examples/sample_jobs.csv`, `examples/sample_jobs_next.csv`: fictional before and after snapshots
+- `examples/sample_run.json`, `examples/sample_review.json`, `examples/sample_changes.csv`, `examples/sample_review.md`: committed outputs
+- `examples/pack_schema_sample.csv`: 5-column pack schema sample
+- `tests/test_relocate_ops.py`: unit tests
+- `LICENSE`: MIT
+
+## Paid pack
+
+The optional Relocate.me Jobs Ops Pack is $79 one-time on Gumroad: https://benthepythondev.gumroad.com/l/pnjpnt?utm_source=github_oss&utm_medium=llms_txt&utm_campaign=factory_bundles
+
+It adds the importable 3-node n8n workflow, the 500-row synthetic dataset, the Notion workspace blueprint, the ROI spreadsheet calculator and the quickstart setup playbook. Gumroad acts as Merchant of Record and handles VAT receipts. The free CLI is MIT-licensed and works on its own.
