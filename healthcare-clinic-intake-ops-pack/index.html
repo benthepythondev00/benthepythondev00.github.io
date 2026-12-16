@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Patient Intake Readiness CLI, Free Clinic Intake Scorer</title>
+<meta name="description" content="Free MIT Python CLI and local JSON API that scores a clinic patient intake CSV for readiness: consent, insurance, referrals, records, follow-ups and copay gaps.">
+<link rel="canonical" href="https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/llms.txt" title="LLM reference">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="benthepythondev">
+<meta property="og:title" content="Patient Intake Readiness CLI, Free Clinic Intake Scorer">
+<meta property="og:description" content="Score a clinic patient intake CSV for readiness, missing consent, unverified insurance and copay gaps. Free MIT Python CLI and local JSON API.">
+<meta property="og:url" content="https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patient Intake Readiness CLI and clinic intake CSV scorer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Patient Intake Readiness CLI, Free Clinic Intake Scorer">
+<meta name="twitter:description" content="Free MIT Python CLI and local API for clinic patient intake CSVs: readiness score, missing items and copay gap.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "benthepythondev", "item": "https://benthepythondev00.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "Healthcare Clinic Patient Intake Starter", "item": "https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/"}
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Patient Intake Readiness CLI",
+      "description": "Zero-dependency Python CLI and local read-only HTTP API that scores a clinic patient intake CSV for readiness: consent, insurance verification, referral and records status, appointment windows, follow-up flags and copay gap.",
+      "codeRepository": "https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.9+",
+      "license": "https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/blob/main/LICENSE",
+      "url": "https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/",
+      "author": {"@type": "Organization", "name": "benthepythondev", "url": "https://benthepythondev.gumroad.com/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Healthcare Clinic Patient Intake Ops Pack",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n, Notion, Excel, Google Sheets",
+      "url": "https://benthepythondev00.github.io/healthcare-clinic-intake-ops-pack/",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/tmwpgw",
+      "description": "One-time $119 operational kit for healthcare operations teams: 400-row structured sample dataset, importable 3-node n8n workflow, Notion workspace blueprint, ROI spreadsheet calculator and setup playbook.",
+      "offers": {
+        "@type": "Offer",
+        "price": "119.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/tmwpgw"
+      },
+      "featureList": [
+        "400-row structured sample dataset with id, entity_name, metric_value, currency and captured_at columns",
+        "Importable 3-node n8n workflow JSON",
+        "Notion workspace blueprint for tables, pipelines and operational alerts",
+        "Editable ROI spreadsheet calculator",
+        "Quickstart setup playbook"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the free patient intake CLI connect to an EHR or verify insurance?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The CLI computes from the operations CSV you supply. It does not connect to an EHR, a practice management system or a clearinghouse, and it does not check insurance eligibility. You enter the status your team already recorded."}
+        },
+        {
+          "@type": "Question",
+          "name": "How is intake readiness scored?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Readiness adds 30 points when the intake form is completed, 25 when insurance is verified or self-pay, 20 when consent is signed, 15 when a referral is received and 10 when prior records are received. A row is ready for visit at 100."}
+        },
+        {
+          "@type": "Question",
+          "name": "What input columns are required?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The required columns are intake_id, patient_ref, appointment_date, appointment_type, insurance_status, consent_signed and referral_received. intake_completed, prior_records_received, reminder_sent, payer, clinic, provider, estimated_charge_usd, collected_copay_usd and last_contact_date are optional."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sample data real patient data?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The 12 example rows use fictional intake IDs, fictional reference codes, fictional clinics and fictional payers. Use a de-identified reference code and never put full names, dates of birth, medical record numbers or clinical notes in the CSV."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is the starter HIPAA certified?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The starter is a free MIT command-line tool and local API for operations fields. It is not a HIPAA certification, a security audit or a compliance program. Your clinic remains responsible for its own privacy, retention and access controls."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does the $119 pack add?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The paid pack adds a 400-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $119 purchase on Gumroad with a 60-day money-back guarantee."}
+        },
+        {
+          "@type": "Question",
+          "name": "How is the starter licensed?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The CLI, docs, OpenAPI spec, Postman collection and Skill in the starter repository are MIT licensed. The paid pack is a separate one-time purchase."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#F2F6F8;
+    --surface:#FFFFFF;
+    --ink:#0E1B2A;
+    --muted:#4A5A6A;
+    --line:#D3DDE6;
+    --field:#E9F0F4;
+    --accent:#0A6B58;
+    --accent-dark:#075446;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#E4F1ED;
+    --blue:#1D4ED8;
+    --term-bg:#0B1A2B;
+    --term-ink:#E4EDF5;
+    --term-muted:#94A8BC;
+    --ok:#166534;
+    --warn:#8A3B00;
+    --shadow:rgba(11,26,43,.14);
+    --gutter:clamp(18px,4vw,44px);
+    --max:1160px;
+    --display:"Manrope",system-ui,sans-serif;
+    --text:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B141B;
+      --surface:#111E28;
+      --ink:#E6EEF5;
+      --muted:#A9B8C6;
+      --line:#263644;
+      --field:#182733;
+      --accent:#5ED8BE;
+      --accent-dark:#8AE6D2;
+      --accent-ink:#07121B;
+      --accent-soft:#102B26;
+      --blue:#8DB7FF;
+      --term-bg:#07121B;
+      --term-ink:#DCE8F2;
+      --term-muted:#8FA4B8;
+      --ok:#7EE2A8;
+      --warn:#F2B37C;
+      --shadow:rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html{background:var(--bg)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6}
+  a{color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--accent)}
+  code,pre{font-family:var(--mono)}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:20}
+  .skip-link:focus{left:12px;top:12px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  header.site{border-bottom:1px solid var(--line);background:var(--bg)}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  .brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-size:13px;font-weight:600}
+  .site-nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
+  .site-nav a{color:var(--ink);text-decoration:none}
+  .site-nav a:hover{color:var(--accent);text-decoration:underline}
+  .nav-cta{background:var(--accent);color:var(--accent-ink)!important;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none!important}
+  .nav-cta:hover{background:var(--accent-dark);color:var(--accent-ink)}
+  .hero{padding:clamp(36px,6vw,72px) 0 30px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,48px);align-items:start}
+  .hero-grid>*,.worklist-grid>*,.two-col>*,.offer-panel>*{min-width:0}
+  h1{font-family:var(--display);font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+  .lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin:0 0 22px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;font-family:var(--display)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-dark);color:var(--accent-ink)}
+  .btn-quiet{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-quiet:hover{border-color:var(--ink);color:var(--ink)}
+  .meta-row{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-family:var(--mono)}
+  .terminal{background:var(--term-bg);color:var(--term-ink);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px var(--shadow);border:1px solid #17304A}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#10263D;border-bottom:1px solid #17304A;font-family:var(--mono);font-size:12px;color:var(--term-muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#475569;display:inline-block}
+  .dot.g{background:#22C55E}.dot.y{background:#EAB308}.dot.r{background:#EF4444}
+  .terminal pre{margin:0;padding:18px 18px 20px;font-size:13.5px;line-height:1.65;overflow-x:auto;color:var(--term-ink)}
+  .prompt{color:#7DD3FC}
+  .ok{color:#86EFAC}
+  .warnc{color:#FDBA74}
+  section{padding:clamp(30px,5vw,54px) 0;border-top:1px solid var(--line)}
+  h2{font-family:var(--display);font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+  h3{font-family:var(--display);font-size:19px;margin:0 0 8px;letter-spacing:-.01em;font-weight:700}
+  .section-lede{color:var(--muted);max-width:72ch;margin:0 0 24px}
+  .worklist-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+  .rule-block{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+  .rule-block:first-child{border-top:0;padding-top:0;margin-top:0}
+  .rule-block p{margin:0;color:var(--muted);font-size:15.5px}
+  .flag-list{display:flex;gap:6px;flex-wrap:wrap;padding:0;margin:10px 0 0;list-style:none}
+  .flag-list li{font-family:var(--mono);font-size:12px;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:3px 7px;color:var(--ink)}
+  .worklist-panel{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:18px 18px 14px}
+  .panel-head{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .panel-note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--text);font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted);background:var(--field)}
+  tr:last-child td{border-bottom:0}
+  td code{font-size:13.5px;background:var(--field);padding:2px 5px;border-radius:4px}
+  td:first-child code{white-space:nowrap}
+  .table-scroll td:not(:first-child) code,.worklist-panel td:last-child{overflow-wrap:anywhere}
+  .table-scroll{overflow-x:auto;max-width:100%}
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+  .check-grid{display:grid;gap:10px;margin-bottom:16px}
+  .check-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+  .check-row label{font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .check-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+  .points{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--ink)}
+  input[type=number]{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:15px;background:var(--surface);color:var(--ink)}
+  input[type=number]:focus{outline:3px solid rgba(10,107,88,.25);border-color:var(--accent)}
+  .calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:16px}
+  .stat{background:var(--field);border-radius:6px;padding:12px}
+  .stat .k{display:block;font-family:var(--text);font-size:12px;color:var(--muted);margin-bottom:4px}
+  .stat .v{display:block;font-family:var(--display);font-size:22px;font-weight:800;line-height:1.1}
+  .verdict{margin:14px 0 0;font-size:14px;color:var(--muted)}
+  .verdict strong{color:var(--ok)}
+  .verdict.bad strong{color:var(--warn)}
+  .flags{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:14px 0 0;list-style:none}
+  .flags li{font-family:var(--mono);font-size:12.5px;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:4px 9px;color:var(--ink)}
+  .code-block{background:var(--term-bg);color:var(--term-ink);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.7;margin:0;white-space:pre-wrap}
+  .offer-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,40px);background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:clamp(18px,3vw,28px);align-items:start}
+  .offer-panel h3{margin-top:0}
+  .offer-panel .price{font-family:var(--display);font-size:34px;font-weight:800;margin:4px 0 14px;line-height:1.1;color:var(--ink)}
+  .offer-panel ul{padding-left:20px;margin:12px 0 0;color:var(--ink)}
+  .offer-panel li{margin-bottom:6px}
+  .buy-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .buy-box .price{font-family:var(--display);font-size:34px;font-weight:800;margin:0 0 4px;line-height:1.1}
+  .buy-box p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .buy-box .actions{margin-bottom:0}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 16px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600;padding:14px 0;font-size:16px}
+  .faq details p{margin:0 0 14px;color:var(--muted)}
+  .foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+  .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .foot-links{display:flex;flex-direction:column;gap:8px}
+  .foot-links a{color:var(--ink)}
+  @media (max-width:900px){
+    .hero-grid,.two-col,.worklist-grid,.offer-panel{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .site-nav{gap:12px;font-size:13px}
+    .site-inner{flex-wrap:wrap;padding:8px 0}
+    .calc-grid,.calc-out{grid-template-columns:1fr}
+    .actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main" data-qa-skip>Skip to content</a>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BP</span><span>benthepythondev</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">GitHub</a>
+      <a href="llms.txt">llms.txt</a>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-nav">Get the pack, $119</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Patient Intake Readiness CLI</h1>
+        <p class="lede">Score a clinic patient intake CSV in one command. The free Python CLI validates every row, computes an intake readiness score from five checklist items, flags missing consent, unverified insurance, missing referrals or records, soon and past appointments, stale follow-ups and copay balances, and serves the same rows from a local read-only JSON API. No packages, no account, no EHR connection.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">Open the CLI on GitHub</a>
+          <a class="btn btn-quiet" href="#calculator">Try the readiness calculator</a>
+        </div>
+        <div class="meta-row">
+          <span>Python 3.9+</span>
+          <span>Zero dependencies</span>
+          <span>MIT license</span>
+          <span>OpenAPI 3.1 + Postman</span>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Example CLI run">
+        <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>intake_ops.py</span></div>
+<pre><span class="prompt">$</span> python3 intake_ops.py examples/intakes.csv \
+    --as-of 2026-12-15 \
+    --csv reports/audit.csv --md reports/summary.md
+
+# Patient Intake Readiness Summary
+
+- As of: 2026-12-15
+- Intakes reviewed: 12
+- Ready for visit: <span class="ok">4 (33.3%)</span>
+- Average readiness: 80.0%
+- Appointments in next 2 days: <span class="warnc">2</span>
+- Past appointments: 1
+- Consent missing: <span class="warnc">2</span>
+- Insurance unverified: <span class="warnc">3</span>
+- Follow-ups due (7+ days): <span class="warnc">3</span>
+- Copay balance due: <span class="warnc">8</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What the CLI checks on every intake</h2>
+      <p class="section-lede">Every row is checked before any output file is written. Bad numbers or dates stop the run with the CSV line number, so the worklist you hand to a coordinator is not silently wrong.</p>
+      <div class="worklist-grid">
+        <div>
+          <div class="rule-block">
+            <h3>Readiness math</h3>
+            <p>Adds weights for completed intake (30), resolved insurance (25), signed consent (20), referral (15) and prior records (10). Writes readiness percent, ready status, days until the visit, copay gap and days since contact into an enriched CSV.</p>
+          </div>
+          <div class="rule-block">
+            <h3>Triage flags</h3>
+            <p>Flags missing consent, unverified insurance, missing referrals or records, unknown appointment types, past and soon visits, stale follow-ups and copay balances. Filter the flags column and work the list.</p>
+            <ul class="flag-list" aria-label="Flags the CLI emits">
+              <li>intake_incomplete</li>
+              <li>insurance_unverified</li>
+              <li>consent_missing</li>
+              <li>appointment_soon</li>
+              <li>follow_up_due</li>
+              <li>copay_balance_due</li>
+            </ul>
+          </div>
+          <div class="rule-block">
+            <h3>Local API and automation</h3>
+            <p>Run <code>intake_ops.py serve</code> and call <code>/intakes</code>, <code>/summary</code> and <code>/schema</code> from n8n, Postman or a script. The repo ships an OpenAPI 3.1 spec, a Postman Collection v2.1 and an Agent Skill.</p>
+          </div>
+        </div>
+        <div class="worklist-panel">
+          <p class="panel-head">Example worklist, as of 2026-12-15</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Intake</th><th>Flags</th></tr></thead>
+              <tbody>
+                <tr><td><code>HC-1001</code><br>2026-12-18, 100%</td><td>None</td></tr>
+                <tr><td><code>HC-1002</code><br>2026-12-16, 75%</td><td>insurance_unverified, appointment_soon, copay_balance_due</td></tr>
+                <tr><td><code>HC-1003</code><br>2026-12-19, 80%</td><td>consent_missing</td></tr>
+                <tr><td><code>HC-1012</code><br>2026-12-26, 0%</td><td>intake_incomplete, insurance_unverified, consent_missing, referral_missing, records_missing, follow_up_due, copay_balance_due</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-note">Four rows from the 12-row fictional example file. Rows are de-identified reference codes, never patient names.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="wrap two-col">
+      <div>
+        <h2>Intake readiness calculator</h2>
+        <p class="section-lede">Tick the items your team already tracks. The page computes the same readiness score as the CLI: 30 for a completed intake, 25 for verified or self-pay insurance, 20 for signed consent, 15 for a referral and 10 for prior records. Copay gap is estimated charge minus collected copay.</p>
+        <ul class="flags" aria-label="Flags the CLI can emit">
+          <li>intake_incomplete</li>
+          <li>insurance_unverified</li>
+          <li>consent_missing</li>
+          <li>referral_missing</li>
+          <li>records_missing</li>
+          <li>appointment_soon</li>
+          <li>follow_up_due</li>
+          <li>copay_balance_due</li>
+        </ul>
+      </div>
+      <form class="calc" id="readiness-calc" aria-label="Intake readiness calculator" novalidate>
+        <div class="check-grid">
+          <div class="check-row"><label for="calc-intake"><input id="calc-intake" type="checkbox" checked> Intake form completed</label><span class="points">30 pts</span></div>
+          <div class="check-row"><label for="calc-insurance"><input id="calc-insurance" type="checkbox" checked> Insurance verified or self-pay</label><span class="points">25 pts</span></div>
+          <div class="check-row"><label for="calc-consent"><input id="calc-consent" type="checkbox" checked> Consent signed</label><span class="points">20 pts</span></div>
+          <div class="check-row"><label for="calc-referral"><input id="calc-referral" type="checkbox"> Referral received</label><span class="points">15 pts</span></div>
+          <div class="check-row"><label for="calc-records"><input id="calc-records" type="checkbox" checked> Prior records received</label><span class="points">10 pts</span></div>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <label for="calc-charge">Estimated charge $</label>
+            <input id="calc-charge" name="charge" type="number" min="0" step="0.01" value="220" inputmode="decimal">
+          </div>
+          <div>
+            <label for="calc-copay">Collected copay $</label>
+            <input id="calc-copay" name="copay" type="number" min="0" step="0.01" value="35" inputmode="decimal">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="stat"><span class="k">Readiness</span><span class="v" id="out-readiness">85%</span></div>
+          <div class="stat"><span class="k">Ready for visit</span><span class="v" id="out-ready">No</span></div>
+          <div class="stat"><span class="k">Copay gap</span><span class="v" id="out-gap">$185</span></div>
+        </div>
+        <p class="verdict bad" id="out-verdict" role="status">Not ready. Missing: referral_received. Copay balance due: $185.</p>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What the paid Ops Pack adds</h2>
+      <p class="section-lede">The CLI is free and covers validation, readiness math and triage. The paid pack gives operations teams the repeatable workspace around the same process.</p>
+      <div class="offer-panel">
+        <div>
+          <h3>Healthcare Clinic Patient Intake Ops Pack</h3>
+          <p>One-time $119. Instant ZIP download after checkout. Gumroad handles VAT and sales tax. 60-day money-back guarantee.</p>
+          <p class="price">$119 once</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-pack">Buy the pack, $119</a>
+            <a class="btn btn-quiet" href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">Use the free CLI first</a>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Included in the $119 pack</th><th>What it is for</th></tr></thead>
+            <tbody>
+              <tr><td>400-row sample dataset</td><td>Structured rows with <code>id</code>, <code>entity_name</code>, <code>metric_value</code>, <code>currency</code> and <code>captured_at</code> for schema checks.</td></tr>
+              <tr><td>3-node n8n workflow</td><td>Importable JSON for a scheduled pipeline that reads an HTTP data source and appends rows to Google Sheets.</td></tr>
+              <tr><td>Notion workspace blueprint</td><td>Database views for tables, pipelines and operational alerts.</td></tr>
+              <tr><td>ROI spreadsheet calculator</td><td>Editable capacity and monthly savings model for your operations team.</td></tr>
+              <tr><td>Quickstart setup playbook</td><td>Rollout checklist for credential wiring and schedule activation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Developer files</h2>
+      <p class="section-lede">Every file is public in the GitHub starter repo. Import the Postman collection after you start the local server, or point an agent at the Skill and llms.txt files.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>File</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/intakes</code>, <code>/intakes/:intake_id</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/postman_collection.json" target="_blank" rel="noopener">postman_collection.json</a></td><td>Postman Collection v2.1 with every request and response test.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td><td>Agent Skill for coding assistants and skills directories.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/context7.json" target="_blank" rel="noopener">context7.json</a></td><td>Context7 docs configuration for the starter repository.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/main/apis.json" target="_blank" rel="noopener">apis.json</a></td><td>APIs.io manifest pointing to the OpenAPI spec, Postman collection and Skill.</td></tr>
+            <tr><td><a href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter/tree/main/examples" target="_blank" rel="noopener">examples/intakes.csv</a></td><td>12 fictional intakes that exercise every flag and formula.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:18px">
+        <pre class="code-block"><code><span class="prompt">$</span> python3 intake_ops.py serve examples/intakes.csv --port 8765
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/intakes
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How the CLI scores a row</h2>
+      <p class="section-lede">The same weights and formulas are written in the README and the agent Skill, so a spreadsheet, the CLI and the local API agree on one number. Money rounds to 2 decimals.</p>
+      <div class="table-scroll wide">
+        <table>
+          <thead><tr><th>Column</th><th>Formula or rule</th></tr></thead>
+          <tbody>
+            <tr><td><code>intake_readiness_pct</code></td><td><code>30*(intake_completed=yes) + 25*(insurance_status in verified,self_pay) + 20*(consent_signed=yes) + 15*(referral_received=yes) + 10*(prior_records_received=yes)</code></td></tr>
+            <tr><td><code>ready_for_visit</code></td><td><code>yes</code> when readiness is 100, else <code>no</code></td></tr>
+            <tr><td><code>days_until_appointment</code></td><td><code>appointment_date - as_of</code> in days</td></tr>
+            <tr><td><code>copay_gap_usd</code></td><td><code>estimated_charge_usd - collected_copay_usd</code>, blank when either is missing</td></tr>
+            <tr><td><code>days_since_contact</code></td><td><code>as_of - last_contact_date</code> in days</td></tr>
+            <tr><td><code>flags</code></td><td>Comma-separated list of the operational flags that apply to the row</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details open>
+        <summary>Does the free patient intake CLI connect to an EHR or verify insurance?</summary>
+        <p>No. The CLI computes from the operations CSV you supply. It does not connect to an EHR, a practice management system or a clearinghouse, and it does not check insurance eligibility. You enter the status your team already recorded.</p>
+      </details>
+      <details>
+        <summary>How is intake readiness scored?</summary>
+        <p>Readiness adds 30 points when the intake form is completed, 25 when insurance is verified or self-pay, 20 when consent is signed, 15 when a referral is received and 10 when prior records are received. A row is ready for visit at 100.</p>
+      </details>
+      <details>
+        <summary>What input columns are required?</summary>
+        <p><code>intake_id</code>, <code>patient_ref</code>, <code>appointment_date</code>, <code>appointment_type</code>, <code>insurance_status</code>, <code>consent_signed</code> and <code>referral_received</code>. Optional columns include <code>intake_completed</code>, <code>prior_records_received</code>, <code>reminder_sent</code>, <code>payer</code>, <code>clinic</code>, <code>provider</code>, <code>estimated_charge_usd</code>, <code>collected_copay_usd</code> and <code>last_contact_date</code>. Extra columns you add are preserved in the enriched CSV.</p>
+      </details>
+      <details>
+        <summary>Is the sample data real patient data?</summary>
+        <p>No. The 12 example rows use fictional intake IDs, fictional reference codes, fictional clinics and fictional payers. Use a de-identified reference code and never put full names, dates of birth, medical record numbers or clinical notes in the CSV.</p>
+      </details>
+      <details>
+        <summary>Is the starter HIPAA certified?</summary>
+        <p>No. The starter is a free MIT command-line tool and local API for operations fields. It is not a HIPAA certification, a security audit or a compliance program. Your clinic remains responsible for its own privacy, retention and access controls.</p>
+      </details>
+      <details>
+        <summary>What does the $119 pack add?</summary>
+        <p>The paid pack adds a 400-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $119 purchase on <a href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-faq">Gumroad</a> with a 60-day money-back guarantee.</p>
+      </details>
+      <details>
+        <summary>How is the starter licensed?</summary>
+        <p>The CLI, docs, OpenAPI spec, Postman collection and Skill in <a href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">the starter repository</a> are MIT licensed. The paid pack is a separate one-time purchase.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p><b style="color:var(--ink)">Healthcare Clinic Patient Intake Ops Pack</b><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>. Sample rows are fictional, not real patients or payers. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.</p>
+      <p style="margin-top:12px">The starter is an operations tool, not a HIPAA certification or clinical advice. Do not put protected health information in the CSV.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=healthcare-clinic-intake-ops-pack" data-cta="buy-footer">Buy the pack, $119</a>
+      <a href="https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter" target="_blank" rel="noopener">Free CLI on GitHub</a>
+      <a href="llms.txt">llms.txt for AI crawlers</a>
+      <a href="/">Other tools</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function capture(){
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    try{
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
+  }
+  var attr = capture();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:"pricing_view", product:"healthcare-clinic-intake-ops-pack", price:119, currency:"USD"}, attr));
+  document.querySelectorAll("a[data-cta]").forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:"checkout_start", cta:link.getAttribute("data-cta"), product:"healthcare-clinic-intake-ops-pack", price:119, currency:"USD"}, attr));
+    });
+  });
+
+  var form = document.getElementById("readiness-calc");
+  if(!form) return;
+  var items = [
+    {id:"calc-intake", points:30, flag:"intake_incomplete", label:"intake completed"},
+    {id:"calc-insurance", points:25, flag:"insurance_unverified", label:"insurance verified"},
+    {id:"calc-consent", points:20, flag:"consent_missing", label:"consent signed"},
+    {id:"calc-referral", points:15, flag:"referral_missing", label:"referral received"},
+    {id:"calc-records", points:10, flag:"records_missing", label:"prior records received"}
+  ];
+  var out = {
+    readiness: document.getElementById("out-readiness"),
+    ready: document.getElementById("out-ready"),
+    gap: document.getElementById("out-gap"),
+    verdict: document.getElementById("out-verdict")
+  };
+  var charge = document.getElementById("calc-charge");
+  var copay = document.getElementById("calc-copay");
+  function money(n){
+    var sign = n < 0 ? "-" : "";
+    var abs = Math.abs(n);
+    var rounded = Math.round(abs * 100) / 100;
+    if(Math.abs(rounded - Math.round(rounded)) > 0.000001){
+      return sign + "$" + rounded.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+    return sign + "$" + Math.round(rounded).toLocaleString("en-US");
+  }
+  function render(){
+    var score = 0, missing = [];
+    items.forEach(function(item){
+      var el = document.getElementById(item.id);
+      if(el && el.checked){ score += item.points; }
+      else { missing.push(item.flag); }
+    });
+    var ready = score === 100;
+    out.readiness.textContent = score + "%";
+    out.ready.textContent = ready ? "Yes" : "No";
+    var chargeRaw = charge.value.trim(), copayRaw = copay.value.trim();
+    var chargeVal = chargeRaw === "" ? NaN : parseFloat(chargeRaw);
+    var copayVal = copayRaw === "" ? NaN : parseFloat(copayRaw);
+    var gapText = "n/a", gapLine = "";
+    if(isFinite(chargeVal) && chargeVal >= 0 && isFinite(copayVal) && copayVal >= 0){
+      var gap = chargeVal - copayVal;
+      gapText = money(gap);
+      if(gap > 0.005){
+        missing.push("copay_balance_due");
+        gapLine = " Copay balance due: " + money(gap) + ".";
+      }
+    }
+    out.gap.textContent = gapText;
+    out.verdict.className = ready ? "verdict" : "verdict bad";
+    if(ready && missing.length === 0){
+      out.verdict.innerHTML = "Ready for visit. <strong>100%</strong> readiness and no open flags.";
+    } else if(ready){
+      out.verdict.innerHTML = "Checklist complete at <strong>100%</strong>, but open flags: " + missing.join(", ") + "." + gapLine;
+    } else {
+      out.verdict.innerHTML = "Not ready. Missing: " + missing.join(", ") + "." + gapLine;
+    }
+  }
+  items.forEach(function(item){
+    var el = document.getElementById(item.id);
+    if(el) el.addEventListener("change", render);
+  });
+  [charge, copay].forEach(function(el){ el.addEventListener("input", render); });
+  render();
+})();
+</script>
+</body>
+</html>
