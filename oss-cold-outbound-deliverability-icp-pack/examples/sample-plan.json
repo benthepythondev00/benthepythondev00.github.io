@@ -1,0 +1,264 @@
+{
+  "as_of": "2026-12-16",
+  "days": 5,
+  "min_tier": "C",
+  "summary": {
+    "total_leads": 24,
+    "clean_leads": 17,
+    "hygiene_suppressed": 7,
+    "below_icp_floor": 1,
+    "eligible_leads": 16,
+    "queued_leads": 16,
+    "unassigned_capacity": 0,
+    "daily_capacity": 70,
+    "total_capacity": 350,
+    "tier_counts": {
+      "A": 5,
+      "B": 7,
+      "C": 4,
+      "D": 1
+    }
+  },
+  "domains": [
+    {
+      "domain": "send.newco.example",
+      "health_score": 90,
+      "action": "warmup",
+      "daily_cap": 10
+    },
+    {
+      "domain": "send.fixedco.example",
+      "health_score": 85,
+      "action": "fix_auth",
+      "daily_cap": 0
+    },
+    {
+      "domain": "send.rampco.example",
+      "health_score": 85,
+      "action": "ramp",
+      "daily_cap": 20
+    },
+    {
+      "domain": "send.brightpath.example",
+      "health_score": 80,
+      "action": "scale",
+      "daily_cap": 40
+    },
+    {
+      "domain": "send.pausedco.example",
+      "health_score": 40,
+      "action": "pause",
+      "daily_cap": 0
+    }
+  ],
+  "queue": [
+    {
+      "lead_id": "L002",
+      "email": "daniel.ortiz@northwind-saas.example",
+      "company_domain": "northwind-saas.example",
+      "icp_score": 95,
+      "icp_tier": "A",
+      "assigned_domain": "send.newco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L001",
+      "email": "maya.chen@acme-logistics.example",
+      "company_domain": "acme-logistics.example",
+      "icp_score": 90,
+      "icp_tier": "A",
+      "assigned_domain": "send.rampco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L005",
+      "email": "priya.nair@cloudforge-saas.example",
+      "company_domain": "cloudforge-saas.example",
+      "icp_score": 90,
+      "icp_tier": "A",
+      "assigned_domain": "send.brightpath.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L003",
+      "email": "sarah.brandt@keystone-mfg.example",
+      "company_domain": "keystone-mfg.example",
+      "icp_score": 85,
+      "icp_tier": "A",
+      "assigned_domain": "send.newco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L004",
+      "email": "tom.reilly@harbor-consulting.example",
+      "company_domain": "harbor-consulting.example",
+      "icp_score": 85,
+      "icp_tier": "A",
+      "assigned_domain": "send.rampco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L008",
+      "email": "carlos.mendez@alpine-mfg.example",
+      "company_domain": "alpine-mfg.example",
+      "icp_score": 70,
+      "icp_tier": "B",
+      "assigned_domain": "send.brightpath.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L021",
+      "email": "olivia.brown@meridian-manufacturing.example",
+      "company_domain": "meridian-manufacturing.example",
+      "icp_score": 70,
+      "icp_tier": "B",
+      "assigned_domain": "send.newco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L022",
+      "email": "samir.patel@oakline-saas.example",
+      "company_domain": "oakline-saas.example",
+      "icp_score": 70,
+      "icp_tier": "B",
+      "assigned_domain": "send.rampco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L006",
+      "email": "eli.walker@transcon-logistics.example",
+      "company_domain": "transcon-logistics.example",
+      "icp_score": 65,
+      "icp_tier": "B",
+      "assigned_domain": "send.brightpath.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L007",
+      "email": "nina.patel@bright-retail.example",
+      "company_domain": "bright-retail.example",
+      "icp_score": 60,
+      "icp_tier": "B",
+      "assigned_domain": "send.newco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L009",
+      "email": "chloe.nguyen@vertex-health.example",
+      "company_domain": "vertex-health.example",
+      "icp_score": 60,
+      "icp_tier": "B",
+      "assigned_domain": "send.rampco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L010",
+      "email": "marcus.lee@summit-finance.example",
+      "company_domain": "summit-finance.example",
+      "icp_score": 55,
+      "icp_tier": "B",
+      "assigned_domain": "send.brightpath.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L012",
+      "email": "jordan.kim@finedge-saas.example",
+      "company_domain": "finedge-saas.example",
+      "icp_score": 45,
+      "icp_tier": "C",
+      "assigned_domain": "send.newco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L014",
+      "email": "fatima.hassan@retailco.example",
+      "company_domain": "retailco.example",
+      "icp_score": 40,
+      "icp_tier": "C",
+      "assigned_domain": "send.rampco.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L013",
+      "email": "riley.adams@mediahouse.example",
+      "company_domain": "mediahouse.example",
+      "icp_score": 30,
+      "icp_tier": "C",
+      "assigned_domain": "send.brightpath.example",
+      "day": 1
+    },
+    {
+      "lead_id": "L023",
+      "email": "grace.miller@bluebird-media.example",
+      "company_domain": "bluebird-media.example",
+      "icp_score": 30,
+      "icp_tier": "C",
+      "assigned_domain": "send.newco.example",
+      "day": 1
+    }
+  ],
+  "skipped": {
+    "hygiene": [
+      {
+        "lead_id": "L011",
+        "email": "sales@apex-logistics.example",
+        "reasons": [
+          "role_based"
+        ]
+      },
+      {
+        "lead_id": "L015",
+        "email": "ben.carter@gmail.com",
+        "reasons": [
+          "free_provider",
+          "domain_mismatch"
+        ]
+      },
+      {
+        "lead_id": "L016",
+        "email": "maya.chen+webinar@acme-logistics.example",
+        "reasons": [
+          "duplicate"
+        ]
+      },
+      {
+        "lead_id": "L017",
+        "email": "temp.lead@mailinator.com",
+        "reasons": [
+          "disposable_domain",
+          "domain_mismatch"
+        ]
+      },
+      {
+        "lead_id": "L018",
+        "email": "alex.wu@personal-mail.example",
+        "reasons": [
+          "domain_mismatch"
+        ]
+      },
+      {
+        "lead_id": "L019",
+        "email": "dana.silva@acme-logistics.example",
+        "reasons": [
+          "suppressed"
+        ]
+      },
+      {
+        "lead_id": "L020",
+        "email": "ops.lead@blocked-partner.example",
+        "reasons": [
+          "suppressed"
+        ]
+      }
+    ],
+    "below_icp_floor": [
+      {
+        "lead_id": "L024",
+        "email": "noah.petrov@hobby-shop.example",
+        "icp_score": 0,
+        "icp_tier": "D"
+      }
+    ],
+    "unassigned_capacity": []
+  }
+}

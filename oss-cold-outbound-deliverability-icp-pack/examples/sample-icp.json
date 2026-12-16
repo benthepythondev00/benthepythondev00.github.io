@@ -1,0 +1,599 @@
+{
+  "summary": {
+    "total_leads": 24,
+    "clean_leads": 17,
+    "hygiene_suppressed": 7,
+    "tier_counts": {
+      "A": 5,
+      "B": 7,
+      "C": 4,
+      "D": 1
+    }
+  },
+  "leads": [
+    {
+      "lead_id": "L002",
+      "company_name": "Northwind SaaS",
+      "email": "daniel.ortiz@northwind-saas.example",
+      "company_domain": "northwind-saas.example",
+      "industry": "B2B SaaS",
+      "employees": 320,
+      "title": "Chief Revenue Officer",
+      "revenue_band": "$10M-$50M",
+      "tech_stack": "salesforce; hubspot; stripe billing",
+      "icp_score": 95,
+      "icp_tier": "A",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "b2b saas"
+        },
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "320 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$10m-$50m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "chief"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 15,
+          "detail": "hubspot, salesforce, stripe billing"
+        }
+      ]
+    },
+    {
+      "lead_id": "L001",
+      "company_name": "Acme Logistics",
+      "email": "maya.chen@acme-logistics.example",
+      "company_domain": "acme-logistics.example",
+      "industry": "Logistics",
+      "employees": 180,
+      "title": "VP of Sales",
+      "revenue_band": "$10M-$50M",
+      "tech_stack": "hubspot; salesforce",
+      "icp_score": 90,
+      "icp_tier": "A",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "logistics"
+        },
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "180 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$10m-$50m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "vp"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 10,
+          "detail": "hubspot, salesforce"
+        }
+      ]
+    },
+    {
+      "lead_id": "L005",
+      "company_name": "Cloudforge SaaS",
+      "email": "priya.nair@cloudforge-saas.example",
+      "company_domain": "cloudforge-saas.example",
+      "industry": "B2B SaaS",
+      "employees": 80,
+      "title": "Director of Growth",
+      "revenue_band": "$1M-$10M",
+      "tech_stack": "shopify; hubspot",
+      "icp_score": 90,
+      "icp_tier": "A",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "b2b saas"
+        },
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "80 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$1m-$10m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "director"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 10,
+          "detail": "hubspot, shopify"
+        }
+      ]
+    },
+    {
+      "lead_id": "L003",
+      "company_name": "Keystone Manufacturing",
+      "email": "sarah.brandt@keystone-mfg.example",
+      "company_domain": "keystone-mfg.example",
+      "industry": "Manufacturing",
+      "employees": 450,
+      "title": "Head of Operations",
+      "revenue_band": "$10M-$50M",
+      "tech_stack": "netsuite",
+      "icp_score": 85,
+      "icp_tier": "A",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "manufacturing"
+        },
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "450 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$10m-$50m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "head"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "netsuite"
+        }
+      ]
+    },
+    {
+      "lead_id": "L004",
+      "company_name": "Harbor Consulting",
+      "email": "tom.reilly@harbor-consulting.example",
+      "company_domain": "harbor-consulting.example",
+      "industry": "Professional Services",
+      "employees": 120,
+      "title": "Founder",
+      "revenue_band": "$1M-$10M",
+      "tech_stack": "hubspot",
+      "icp_score": 85,
+      "icp_tier": "A",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "professional services"
+        },
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "120 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$1m-$10m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "founder"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "hubspot"
+        }
+      ]
+    },
+    {
+      "lead_id": "L008",
+      "company_name": "Alpine Manufacturing",
+      "email": "carlos.mendez@alpine-mfg.example",
+      "company_domain": "alpine-mfg.example",
+      "industry": "Manufacturing",
+      "employees": 35,
+      "title": "Owner",
+      "revenue_band": "$1M-$10M",
+      "tech_stack": "",
+      "icp_score": 70,
+      "icp_tier": "B",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "manufacturing"
+        },
+        {
+          "reason": "employee_near_band",
+          "points": 10,
+          "detail": "35 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$1m-$10m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "owner"
+        }
+      ]
+    },
+    {
+      "lead_id": "L021",
+      "company_name": "Meridian Manufacturing",
+      "email": "olivia.brown@meridian-manufacturing.example",
+      "company_domain": "meridian-manufacturing.example",
+      "industry": "Manufacturing",
+      "employees": 110,
+      "title": "Plant Director",
+      "revenue_band": "$100M+",
+      "tech_stack": "netsuite",
+      "icp_score": 70,
+      "icp_tier": "B",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "manufacturing"
+        },
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "110 employees"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "director"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "netsuite"
+        }
+      ]
+    },
+    {
+      "lead_id": "L022",
+      "company_name": "Oakline SaaS",
+      "email": "samir.patel@oakline-saas.example",
+      "company_domain": "oakline-saas.example",
+      "industry": "B2B SaaS",
+      "employees": 45,
+      "title": "RevOps Lead",
+      "revenue_band": "$1M-$10M",
+      "tech_stack": "hubspot; stripe billing",
+      "icp_score": 70,
+      "icp_tier": "B",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "b2b saas"
+        },
+        {
+          "reason": "employee_near_band",
+          "points": 10,
+          "detail": "45 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$1m-$10m"
+        },
+        {
+          "reason": "influencer_title",
+          "points": 10,
+          "detail": "lead"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 10,
+          "detail": "hubspot, stripe billing"
+        }
+      ]
+    },
+    {
+      "lead_id": "L006",
+      "company_name": "Transcon Logistics",
+      "email": "eli.walker@transcon-logistics.example",
+      "company_domain": "transcon-logistics.example",
+      "industry": "Logistics",
+      "employees": 600,
+      "title": "Marketing Manager",
+      "revenue_band": "$10M-$50M",
+      "tech_stack": "salesforce",
+      "icp_score": 65,
+      "icp_tier": "B",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "logistics"
+        },
+        {
+          "reason": "employee_near_band",
+          "points": 10,
+          "detail": "600 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$10m-$50m"
+        },
+        {
+          "reason": "influencer_title",
+          "points": 10,
+          "detail": "manager"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "salesforce"
+        }
+      ]
+    },
+    {
+      "lead_id": "L007",
+      "company_name": "Bright Retail",
+      "email": "nina.patel@bright-retail.example",
+      "company_domain": "bright-retail.example",
+      "industry": "Retail",
+      "employees": 200,
+      "title": "VP of Sales",
+      "revenue_band": "$10M-$50M",
+      "tech_stack": "shopify",
+      "icp_score": 60,
+      "icp_tier": "B",
+      "signals": [
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "200 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$10m-$50m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "vp"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "shopify"
+        }
+      ]
+    },
+    {
+      "lead_id": "L009",
+      "company_name": "Vertex Health",
+      "email": "chloe.nguyen@vertex-health.example",
+      "company_domain": "vertex-health.example",
+      "industry": "Healthcare",
+      "employees": 250,
+      "title": "Director of IT",
+      "revenue_band": "$10M-$50M",
+      "tech_stack": "salesforce",
+      "icp_score": 60,
+      "icp_tier": "B",
+      "signals": [
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "250 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$10m-$50m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "director"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "salesforce"
+        }
+      ]
+    },
+    {
+      "lead_id": "L010",
+      "company_name": "Summit Finance",
+      "email": "marcus.lee@summit-finance.example",
+      "company_domain": "summit-finance.example",
+      "industry": "Financial Services",
+      "employees": 900,
+      "title": "CEO",
+      "revenue_band": "$10M-$50M",
+      "tech_stack": "salesforce; hubspot",
+      "icp_score": 55,
+      "icp_tier": "B",
+      "signals": [
+        {
+          "reason": "employee_near_band",
+          "points": 10,
+          "detail": "900 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$10m-$50m"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "ceo"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 10,
+          "detail": "hubspot, salesforce"
+        }
+      ]
+    },
+    {
+      "lead_id": "L012",
+      "company_name": "Finedge SaaS",
+      "email": "jordan.kim@finedge-saas.example",
+      "company_domain": "finedge-saas.example",
+      "industry": "B2B SaaS",
+      "employees": 12,
+      "title": "Founder",
+      "revenue_band": "$0-$1M",
+      "tech_stack": "",
+      "icp_score": 45,
+      "icp_tier": "C",
+      "signals": [
+        {
+          "reason": "target_industry",
+          "points": 25,
+          "detail": "b2b saas"
+        },
+        {
+          "reason": "senior_title",
+          "points": 20,
+          "detail": "founder"
+        }
+      ]
+    },
+    {
+      "lead_id": "L014",
+      "company_name": "RetailCo",
+      "email": "fatima.hassan@retailco.example",
+      "company_domain": "retailco.example",
+      "industry": "Retail",
+      "employees": 220,
+      "title": "Account Executive",
+      "revenue_band": "$1M-$10M",
+      "tech_stack": "shopify",
+      "icp_score": 40,
+      "icp_tier": "C",
+      "signals": [
+        {
+          "reason": "employee_band",
+          "points": 20,
+          "detail": "220 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$1m-$10m"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "shopify"
+        }
+      ]
+    },
+    {
+      "lead_id": "L013",
+      "company_name": "Mediahouse",
+      "email": "riley.adams@mediahouse.example",
+      "company_domain": "mediahouse.example",
+      "industry": "Media",
+      "employees": 18,
+      "title": "Sales Manager",
+      "revenue_band": "$1M-$10M",
+      "tech_stack": "hubspot",
+      "icp_score": 30,
+      "icp_tier": "C",
+      "signals": [
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$1m-$10m"
+        },
+        {
+          "reason": "influencer_title",
+          "points": 10,
+          "detail": "manager"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "hubspot"
+        }
+      ]
+    },
+    {
+      "lead_id": "L023",
+      "company_name": "Bluebird Media",
+      "email": "grace.miller@bluebird-media.example",
+      "company_domain": "bluebird-media.example",
+      "industry": "Media",
+      "employees": 30,
+      "title": "Marketing Coordinator",
+      "revenue_band": "$1M-$10M",
+      "tech_stack": "hubspot",
+      "icp_score": 30,
+      "icp_tier": "C",
+      "signals": [
+        {
+          "reason": "employee_near_band",
+          "points": 10,
+          "detail": "30 employees"
+        },
+        {
+          "reason": "target_revenue",
+          "points": 15,
+          "detail": "$1m-$10m"
+        },
+        {
+          "reason": "tech_stack",
+          "points": 5,
+          "detail": "hubspot"
+        }
+      ]
+    },
+    {
+      "lead_id": "L024",
+      "company_name": "Hobby Shop",
+      "email": "noah.petrov@hobby-shop.example",
+      "company_domain": "hobby-shop.example",
+      "industry": "Retail",
+      "employees": 5,
+      "title": "Shop Assistant",
+      "revenue_band": "$0-$1M",
+      "tech_stack": "",
+      "icp_score": 0,
+      "icp_tier": "D",
+      "signals": []
+    }
+  ]
+}

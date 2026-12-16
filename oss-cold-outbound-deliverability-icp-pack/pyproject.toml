@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "outboundops"
+version = "1.0.0"
+description = "Local CLI for cold outbound lead hygiene, ICP fit scoring, sending domain health and capped send plans."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "benthepythondev" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://benthepythondev00.github.io/oss-cold-outbound-deliverability-icp-pack/"
+Repository = "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-cold-outbound-deliverability-icp-pack"
+
+[project.scripts]
+outboundops = "outboundops.cli:main"
+
+[tool.setuptools]
+packages = ["outboundops"]

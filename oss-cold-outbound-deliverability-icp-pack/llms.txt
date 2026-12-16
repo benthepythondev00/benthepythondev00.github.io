@@ -1,0 +1,57 @@
+# Cold Outbound Deliverability & ICP Ops Pack, open-source starter (outboundops)
+
+> Free MIT-licensed Python CLI that cleans a lead CSV, scores ICP fit, checks sending domain authentication plus 30-day bounce and complaint rates, and builds a capped day-by-day send plan locally. Zero dependencies, no upload.
+
+Docs: https://benthepythondev00.github.io/oss-cold-outbound-deliverability-icp-pack/
+Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-cold-outbound-deliverability-icp-pack
+Paid ops pack ($99 one-time, Gumroad): https://benthepythondev.gumroad.com/l/pnyxfw?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+License: MIT
+Verified: 2026-12-16
+
+## Install and run
+
+```bash
+git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-cold-outbound-deliverability-icp-pack
+python3 -m outboundops validate templates/leads.csv --domains templates/domains.csv
+python3 -m outboundops deliverability templates/domains.csv
+python3 -m outboundops clean templates/leads.csv --suppressions templates/suppressions.txt
+python3 -m outboundops icp templates/leads.csv --suppressions templates/suppressions.txt
+python3 -m outboundops plan templates/leads.csv templates/domains.csv --suppressions templates/suppressions.txt --as-of 2026-12-16
+```
+
+## Files
+
+- README.md: full guide, schemas, rules and FAQ
+- SKILL.md: agent skill instructions
+- outboundops/core.py: validation, hygiene, deliverability and ICP scoring
+- outboundops/cli.py: command line interface
+- outboundops/render.py: Markdown, table, JSON and CSV output
+- templates/leads.csv: 24 fictional leads for 2026-12-16
+- templates/domains.csv: 5 fictional sending domains for 2026-12-16
+- templates/icp-config.json: editable targets, weights, bands and default cap
+- templates/suppressions.txt: sample email and domain suppression entries
+- examples/sample-report.md: verified send plan report
+- examples/sample-plan.json: verified plan JSON
+- examples/sample-deliverability.json: verified domain health JSON
+- examples/sample-hygiene.json: verified clean and suppressed split
+- examples/sample-icp.json: verified ICP ranking JSON
+- examples/sample-queue.csv: verified send queue CSV
+- tests/test_outboundops.py: unit and CLI tests
+
+## Verified sample results (2026-12-16)
+
+- Leads validated: 24
+- Clean leads: 17
+- Suppressed rows: 7
+- ICP tiers A / B / C / D: 5 / 7 / 4 / 1
+- Top ICP score: 95 (L002, tier A)
+- Sending domains: 5 (3 active, 2 blocked)
+- Safe daily capacity: 70 sends per day
+- Eligible leads at minimum tier C: 16
+- Queued day-1 leads: 16
+- Below ICP floor (tier D): 1
+
+## Paid companion pack
+
+The Cold Outbound Deliverability & ICP Ops Pack ($99 one-time) includes a 3-node n8n workflow, a 650-row structured sample dataset, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. Buy it at https://benthepythondev.gumroad.com/l/pnyxfw?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles

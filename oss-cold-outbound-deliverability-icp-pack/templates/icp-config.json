@@ -1,0 +1,21 @@
+{
+  "target_industries": ["b2b saas", "logistics", "manufacturing", "professional services"],
+  "employee_min": 50,
+  "employee_max": 500,
+  "target_revenue_bands": ["$1m-$10m", "$10m-$50m"],
+  "target_tech": ["hubspot", "salesforce", "shopify", "netsuite", "stripe billing"],
+  "senior_titles": ["ceo", "founder", "owner", "chief", "vp", "vice president", "head", "director"],
+  "influencer_titles": ["manager", "lead", "revops", "operations"],
+  "weights": {
+    "industry": 25,
+    "size": 20,
+    "size_near": 10,
+    "revenue": 15,
+    "title": 20,
+    "influencer_title": 10,
+    "tech_per_match": 5,
+    "tech_cap": 15
+  },
+  "bands": {"a": 75, "b": 50, "c": 25},
+  "daily_cap_default": 40
+}

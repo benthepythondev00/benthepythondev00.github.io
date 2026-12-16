@@ -1,0 +1,105 @@
+{
+  "summary": {
+    "domains": 5,
+    "active_domains": 3,
+    "blocked_domains": 2,
+    "daily_capacity": 70,
+    "total_sent_30d": 2020,
+    "actions": {
+      "scale": 1,
+      "ramp": 1,
+      "warmup": 1,
+      "fix_auth": 1,
+      "pause": 1
+    }
+  },
+  "domains": [
+    {
+      "domain": "send.newco.example",
+      "sent_30d": 60,
+      "bounced_30d": 0,
+      "complained_30d": 0,
+      "bounce_rate_pct": 0.0,
+      "complaint_rate_pct": 0.0,
+      "spf": true,
+      "dkim": true,
+      "dmarc": true,
+      "failed_auth": [],
+      "warmup_days": 9,
+      "health_score": 90,
+      "action": "warmup",
+      "daily_cap": 10,
+      "next_step": "Keep volume low until warmup reaches 14 days."
+    },
+    {
+      "domain": "send.fixedco.example",
+      "sent_30d": 200,
+      "bounced_30d": 0,
+      "complained_30d": 0,
+      "bounce_rate_pct": 0.0,
+      "complaint_rate_pct": 0.0,
+      "spf": true,
+      "dkim": false,
+      "dmarc": true,
+      "failed_auth": [
+        "dkim"
+      ],
+      "warmup_days": 60,
+      "health_score": 85,
+      "action": "fix_auth",
+      "daily_cap": 0,
+      "next_step": "Fix SPF, DKIM and DMARC authentication before sending."
+    },
+    {
+      "domain": "send.rampco.example",
+      "sent_30d": 300,
+      "bounced_30d": 3,
+      "complained_30d": 0,
+      "bounce_rate_pct": 1.0,
+      "complaint_rate_pct": 0.0,
+      "spf": true,
+      "dkim": true,
+      "dmarc": true,
+      "failed_auth": [],
+      "warmup_days": 17,
+      "health_score": 85,
+      "action": "ramp",
+      "daily_cap": 20,
+      "next_step": "Ramp volume gradually and recheck rates after 7 days."
+    },
+    {
+      "domain": "send.brightpath.example",
+      "sent_30d": 820,
+      "bounced_30d": 9,
+      "complained_30d": 1,
+      "bounce_rate_pct": 1.1,
+      "complaint_rate_pct": 0.12,
+      "spf": true,
+      "dkim": true,
+      "dmarc": true,
+      "failed_auth": [],
+      "warmup_days": 45,
+      "health_score": 80,
+      "action": "scale",
+      "daily_cap": 40,
+      "next_step": "Send at the configured daily cap."
+    },
+    {
+      "domain": "send.pausedco.example",
+      "sent_30d": 640,
+      "bounced_30d": 19,
+      "complained_30d": 4,
+      "bounce_rate_pct": 2.97,
+      "complaint_rate_pct": 0.62,
+      "spf": true,
+      "dkim": true,
+      "dmarc": true,
+      "failed_auth": [],
+      "warmup_days": 30,
+      "health_score": 40,
+      "action": "pause",
+      "daily_cap": 0,
+      "next_step": "Pause this domain and investigate the bounce or complaint spike."
+    }
+  ]
+}
