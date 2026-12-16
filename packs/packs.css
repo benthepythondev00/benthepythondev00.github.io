@@ -295,6 +295,10 @@ pre.code-well {
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .worksheet .table-wrap { margin-bottom: 12px; }
 .worksheet .table-wrap th { white-space: nowrap; }
+.worksheet #history .table-wrap { margin-bottom: 28px; }
+.worksheet #history :is(th, td) { padding: 10px 7px; }
+.worksheet #history th:first-child { position: sticky; left: 0; box-shadow: 1px 0 var(--rule-soft); }
+.worksheet #history tbody th { background: var(--surface); }
 
 /* FAQ visible list (no hidden accordion traps) */
 .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }

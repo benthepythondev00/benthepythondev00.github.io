@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare engagement without mixing denominators | Listingrail</title>
-  <meta name="description" content="Use an authorized account export to compare two posts on the same channel. Keep follower counts, reach, views and impressions in separate columns.">
+  <meta name="description" content="Calculate engagement per post and by channel using reach or impressions.">
 
   <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/llms.txt" title="Packs LLM reference">
   <meta name="robots" content="noindex,follow">
@@ -12,14 +12,14 @@
   <meta property="og:site_name" content="Listingrail">
 
   <meta property="og:title" content="Compare engagement without mixing denominators | Listingrail">
-  <meta property="og:description" content="Use an authorized account export to compare two posts on the same channel. Keep follower counts, reach, views and impressions in separate columns.">
+  <meta property="og:description" content="Calculate engagement per post and by channel using reach or impressions.">
   <meta property="og:image" content="https://listingrail.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="../packs.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Compare engagement without mixing denominators"}]}, {"@type": "Article", "headline": "Compare engagement without mixing denominators", "description": "Use an authorized account export to compare two posts on the same channel. Keep follower counts, reach, views and impressions in separate columns."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I combine posts into a channel summary?", "acceptedAnswer": {"@type": "Answer", "text": "Sum interactions and exposures within the same basis and time window before dividing. For FB-1 and FB-2, 120 divided by 3,000 gives 4%. Averaging 3% and 6% would give 4.5% and overstate the smaller post’s weight. Overlapping reach can count the same person twice."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Compare engagement without mixing denominators"}]}, {"@type": "Article", "headline": "Compare engagement without mixing denominators", "description": "Calculate engagement per post and by channel using reach or impressions."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I combine posts into a channel summary?", "acceptedAnswer": {"@type": "Answer", "text": "Sum interactions and exposures within the same basis and time window before dividing. For FB-1 and FB-2, 120 divided by 3,000 gives 4%. Averaging 3% and 6% would give 4.5% and overstate the smaller post’s weight. Overlapping reach can count the same person twice."}}]}]}</script>
   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
 <!-- End Google Tag Manager -->
@@ -60,20 +60,63 @@
         <h1>Compare engagement without mixing denominators</h1>
         <p class="lede">Use an authorized account export to compare two posts on the same channel. Keep follower counts, reach, views and impressions in separate columns.</p>
         <div class="cta-row">
-          <a class="btn-primary" href="data:text/csv;charset=utf-8,post%2Cinteractions%2Cexposures%2Cbasis%2Cexpected_percent%0AFB-1%2C60%2C2000%2Creach%2C3%0AFB-2%2C60%2C1000%2Creach%2C6%0ATT-1%2C80%2C4000%2Cviews%2C2%0ATH-1%2C25%2C500%2Cimpressions%2C5%0ATH-2%2C8%2C0%2Cimpressions%2CCheck%0A" download="social-profile-and-post-metrics.csv">Download free CSV</a>
+          <a class="btn-primary" href="data:text/csv;charset=utf-8,post%2Cinteractions%2Cexposures%2Cbasis%2Cexpected_percent%0AFB-1%2C60%2C2000%2Creach%2C3%0AFB-2%2C60%2C1000%2Creach%2C6%0ATT-1%2C80%2C4000%2Cviews%2C2%0ATH-1%2C25%2C500%2Cimpressions%2C5%0ATH-2%2C8%2C0%2Cimpressions%2CCheck%0A" download="social-profile-and-post-metrics.csv">Download practice CSV</a>
           <a class="btn-secondary" href="#contents">See pack contents</a>
         </div>
       </div>
       <aside class="spec-box">
         <h2>Two posts with 60 interactions can have rates of 3% and 6%.</h2>
-        <p class="spec-note">Practice with fictional records, then inspect the sample files.</p>
+        <p class="spec-note"><a href="#practice">Check the fictional worksheet</a> below the historical example.</p>
         <ul class="check-list"><li><a href="#kltowm">Facebook Profile Ops Pack ($59)</a></li><li><a href="#zookrm">TikTok Profile Ops Pack ($59)</a></li><li><a href="#fcdxen">Threads User Posts Ops Pack ($59)</a></li></ul>
       </aside>
     </div>
   </section>
-  <section class="band">
+  <section class="band" id="history" aria-labelledby="history-title">
     <div class="wrap">
-      <h2>Check the worksheet</h2>
+      <h2 id="history-title">Two engagement rates for the same Facebook posts in 2014</h2>
+      <p class="lede">Across 353 unpaid posts on one cosmetics page, 66,770 interactions worked out to 1.62 per 100 reached and 0.70 per 100 impressions. Only the denominator changed.</p>
+      <p class="spec-note">Moro, S., Rita, P., &amp; Vala, B. (2016). <a href="https://doi.org/10.24432/C5QK55">Facebook Metrics</a>. UCI Machine Learning Repository. <a href="https://archive.ics.uci.edu/dataset/368/facebook+metrics">Source documentation</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We selected fields, renamed them, filtered posts and calculated monthly rates. Data checked 2026-12-16.</p>
+      <p>Each month groups posts by publication date. Counts cover each post’s lifetime. Rates are per 100 exposures. The mean gives each post equal weight.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="history-title">
+        <table aria-labelledby="history-title"><thead><tr><th scope="col">Month</th><th scope="col">Reach rate</th><th scope="col">Impression rate</th><th scope="col">Mean reach rate</th><th scope="col">Posts</th><th scope="col">Interactions</th><th scope="col">Reach</th><th scope="col">Impressions</th><th scope="col">Likes</th><th scope="col">Comments</th><th scope="col">Shares</th></tr></thead>
+          <tbody><tr><th scope="row">2014-01</th><td class="num">2.59</td><td class="num">1.53</td><td class="num">2.37</td><td class="num">17</td><td class="num">2,550</td><td class="num">98,442</td><td class="num">166,426</td><td class="num">1,811</td><td class="num">137</td><td class="num">602</td></tr><tr><th scope="row">2014-02</th><td class="num">1.25</td><td class="num">0.34</td><td class="num">1.83</td><td class="num">18</td><td class="num">4,857</td><td class="num">387,156</td><td class="num">1,416,842</td><td class="num">3,901</td><td class="num">230</td><td class="num">726</td></tr><tr><th scope="row">2014-03</th><td class="num">0.79</td><td class="num">0.13</td><td class="num">1.07</td><td class="num">28</td><td class="num">2,586</td><td class="num">328,794</td><td class="num">1,978,766</td><td class="num">2,227</td><td class="num">64</td><td class="num">295</td></tr><tr><th scope="row">2014-04</th><td class="num">0.82</td><td class="num">0.50</td><td class="num">1.84</td><td class="num">30</td><td class="num">4,421</td><td class="num">538,926</td><td class="num">877,949</td><td class="num">3,595</td><td class="num">133</td><td class="num">693</td></tr><tr><th scope="row">2014-05</th><td class="num">2.34</td><td class="num">1.45</td><td class="num">2.84</td><td class="num">29</td><td class="num">7,905</td><td class="num">338,422</td><td class="num">546,723</td><td class="num">6,730</td><td class="num">227</td><td class="num">948</td></tr><tr><th scope="row">2014-06</th><td class="num">0.96</td><td class="num">0.56</td><td class="num">1.97</td><td class="num">36</td><td class="num">5,965</td><td class="num">623,359</td><td class="num">1,065,733</td><td class="num">5,060</td><td class="num">248</td><td class="num">657</td></tr><tr><th scope="row">2014-07</th><td class="num">1.81</td><td class="num">1.12</td><td class="num">2.63</td><td class="num">32</td><td class="num">7,031</td><td class="num">389,244</td><td class="num">629,643</td><td class="num">5,836</td><td class="num">290</td><td class="num">905</td></tr><tr><th scope="row">2014-08</th><td class="num">1.86</td><td class="num">0.85</td><td class="num">2.79</td><td class="num">24</td><td class="num">6,126</td><td class="num">329,957</td><td class="num">724,202</td><td class="num">5,423</td><td class="num">156</td><td class="num">547</td></tr><tr><th scope="row">2014-09</th><td class="num">3.55</td><td class="num">1.91</td><td class="num">4.29</td><td class="num">24</td><td class="num">6,947</td><td class="num">195,943</td><td class="num">363,845</td><td class="num">5,644</td><td class="num">325</td><td class="num">978</td></tr><tr><th scope="row">2014-10</th><td class="num">1.82</td><td class="num">0.86</td><td class="num">2.56</td><td class="num">45</td><td class="num">8,218</td><td class="num">451,683</td><td class="num">960,499</td><td class="num">6,966</td><td class="num">219</td><td class="num">1,033</td></tr><tr><th scope="row">2014-11</th><td class="num">2.49</td><td class="num">1.21</td><td class="num">3.39</td><td class="num">30</td><td class="num">4,406</td><td class="num">177,027</td><td class="num">363,402</td><td class="num">3,597</td><td class="num">123</td><td class="num">686</td></tr><tr><th scope="row">2014-12</th><td class="num">2.29</td><td class="num">1.23</td><td class="num">2.61</td><td class="num">40</td><td class="num">5,758</td><td class="num">251,599</td><td class="num">468,536</td><td class="num">4,716</td><td class="num">184</td><td class="num">858</td></tr></tbody></table>
+      </div>
+      <div class="two-col">
+        <div><h3>How to reproduce the result</h3><p>Add likes, comments and shares. Multiply that sum by 100 and divide by summed post reach (4,110,552) or impressions (9,562,566). Averaging the individual reach rates instead gives 2.51 per 100 because a small post carries as much weight as a large one.</p><p>Compare the first two qualifying posts in the file. The first had fewer interactions (100 versus 164) but a higher rate per 100 reached (100 × 100 / 2,752 = 3.63 versus 100 × 164 / 10,460 = 1.57).</p><p>The public file contains 500 of the study’s 790 posts. We removed 139 paid posts, one with unknown payment status and four unpaid posts missing interaction counts. We checked the remaining sums against the reported totals. We excluded three January posts with fewer impressions than reach for unknown reasons. Keeping them gives 1.58 per 100 reached across 356 posts.</p><p>The same person can appear in the reach of several posts. Post ages can vary. This historical sample cannot measure unique monthly audiences or serve as a current cross-platform benchmark.</p></div>
+        <div>
+          <h3>Two December posts in JSON</h3>
+          <pre class="code-well listing-json" tabindex="0">{
+  &quot;year&quot;: 2014,
+  &quot;posts&quot;: [
+    {
+      &quot;month&quot;: 12,
+      &quot;paid&quot;: 0,
+      &quot;likes&quot;: 79,
+      &quot;comments&quot;: 4,
+      &quot;shares&quot;: 17,
+      &quot;interactions&quot;: 100,
+      &quot;reach&quot;: 2752,
+      &quot;impressions&quot;: 5091
+    },
+    {
+      &quot;month&quot;: 12,
+      &quot;paid&quot;: 0,
+      &quot;likes&quot;: 130,
+      &quot;comments&quot;: 5,
+      &quot;shares&quot;: 29,
+      &quot;interactions&quot;: 164,
+      &quot;reach&quot;: 10460,
+      &quot;impressions&quot;: 19057
+    }
+  ]
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="practice">
+    <div class="wrap">
+      <h2>Practice with fictional records</h2>
       <div class="table-wrap" tabindex="0">
         <table aria-label="Free worksheet and expected results">
           <thead><tr><th scope="col">post</th><th scope="col">interactions</th><th scope="col">exposures</th><th scope="col">basis</th><th scope="col">expected percent</th></tr></thead>

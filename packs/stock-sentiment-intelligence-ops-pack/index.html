@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Separate mention spikes from sentiment changes | Listingrail</title>
-  <meta name="description" content="Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index.">
+  <meta name="description" content="Compare weekly stock mentions and sentiment scores in a spreadsheet.">
 
   <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/llms.txt" title="Packs LLM reference">
   <meta name="robots" content="noindex,follow">
@@ -12,14 +12,14 @@
   <meta property="og:site_name" content="Listingrail">
 
   <meta property="og:title" content="Separate mention spikes from sentiment changes | Listingrail">
-  <meta property="og:description" content="Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index.">
+  <meta property="og:description" content="Compare weekly stock mentions and sentiment scores in a spreadsheet.">
   <meta property="og:image" content="https://listingrail.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="../packs.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Separate mention spikes from sentiment changes"}]}, {"@type": "Article", "headline": "Separate mention spikes from sentiment changes", "description": "Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the same alert handle a token discussion feed?", "acceptedAnswer": {"@type": "Answer", "text": "Use an asset identifier and a fixed time window. For example, 40 mentions rising to 46 is a 15% increase. Flag it for source review, then check that the token symbol was not reused. A missing prior window has no growth rate. These exercises describe discussion activity only."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Separate mention spikes from sentiment changes"}]}, {"@type": "Article", "headline": "Separate mention spikes from sentiment changes", "description": "Compare weekly stock mentions and sentiment scores in a spreadsheet."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can the same alert handle a token discussion feed?", "acceptedAnswer": {"@type": "Answer", "text": "Use an asset identifier and a fixed time window. For example, 40 mentions rising to 46 is a 15% increase. Flag it for source review, then check that the token symbol was not reused. A missing prior window has no growth rate. These exercises describe discussion activity only."}}]}]}</script>
   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
 <!-- End Google Tag Manager -->
@@ -58,22 +58,61 @@
     <div class="wrap hero-grid">
       <div>
         <h1>Separate mention spikes from sentiment changes</h1>
-        <p class="lede">Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index.</p>
+        <p class="lede">Compare two weeks of news coverage in September 2026. A ticker can appear in more stories even as its average sentiment score falls.</p>
         <div class="cta-row">
-          <a class="btn-primary" href="data:text/csv;charset=utf-8,ticker%2Cprior_mentions%2Clatest_mentions%2Cprior_index%2Ccurrent_index%2Cexpected_delta%0ABRVQ%2C80%2C240%2C100%2C-100%2C-200%0AAURG%2C120%2C180%2C100%2C100%2C0%0ACDRA%2C50%2C90%2C0%2C50%2C50%0A" download="stock-sentiment-intelligence-ops-pack.csv">Download free CSV</a>
+          <a class="btn-primary" href="data:text/csv;charset=utf-8,ticker%2Cprior_mentions%2Clatest_mentions%2Cprior_index%2Ccurrent_index%2Cexpected_delta%0ABRVQ%2C80%2C240%2C100%2C-100%2C-200%0AAURG%2C120%2C180%2C100%2C100%2C0%0ACDRA%2C50%2C90%2C0%2C50%2C50%0A" download="stock-sentiment-intelligence-ops-pack.csv">Download practice CSV</a>
           <a class="btn-secondary" href="#contents">See pack contents</a>
         </div>
       </div>
       <aside class="spec-box">
         <h2>BRVQ gained 200% in mentions while its index fell 200 points.</h2>
-        <p class="spec-note">Practice with fictional records, then inspect the sample files.</p>
+        <p class="spec-note"><a href="#practice">Check the fictional worksheet</a> below the historical example.</p>
         <ul class="check-list"><li><a href="#wacqv">Stock Sentiment Intelligence Ops Pack ($59)</a></li><li><a href="#gkjhpr">Crypto Intelligence Ops Pack ($59)</a></li></ul>
       </aside>
     </div>
   </section>
-  <section class="band">
+  <section class="band" id="history" aria-labelledby="history-title">
     <div class="wrap">
-      <h2>Check the worksheet</h2>
+      <h2 id="history-title">Did more mentions mean higher sentiment in September 2026?</h2>
+      <p class="lede">Of 19 equities, 14 had more mentions in the second week. Seven of those 14 had a lower sentiment index. NVDA mentions rose 34.01% while its index fell 6.14 points.</p>
+      <p class="spec-note">Data from <a href="https://www.gdeltproject.org/">The GDELT Project</a>. Sentiment scores computed by <a href="https://huggingface.co/cheruvo">Cheruvo</a>. Michele Santacaterina (2026), <a href="https://huggingface.co/datasets/cheruvo/financial-news-sentiment/blob/9116a2d4fb0808ab9586583337b6d563a5375aa6/README.md">Cheruvo Financial News Sentiment</a>. <a href="https://www.gdeltproject.org/about.html#termsofuse">GDELT terms of use</a>. Retain both linked credits when reusing these aggregates. Data checked 2026-12-16.</p>
+      <p>Read each pair from September 1–7 to September 8–14, 2026 (UTC). Sources count distinct source labels per ticker and week. Days count dates with at least one match.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="history-title">
+        <table aria-labelledby="history-title"><thead><tr><th scope="col">Ticker</th><th scope="col">Mentions</th><th scope="col">Sources</th><th scope="col">Days</th><th scope="col">Score sum</th><th scope="col">Index</th><th scope="col">Mention growth</th><th scope="col">Index Δ (pts)</th></tr></thead>
+          <tbody><tr><th scope="row">AAPL</th><td class="num">158 → 491</td><td class="num">82 → 181</td><td class="num">7 → 7</td><td class="num">18.45 → 94.30</td><td class="num">11.68 → 19.21</td><td class="num">+210.76%</td><td class="num">+7.53</td></tr><tr><th scope="row">AMD</th><td class="num">64 → 98</td><td class="num">26 → 34</td><td class="num">7 → 7</td><td class="num">12.40 → 21.85</td><td class="num">19.38 → 22.30</td><td class="num">+53.13%</td><td class="num">+2.92</td></tr><tr><th scope="row">AMZN</th><td class="num">128 → 171</td><td class="num">74 → 63</td><td class="num">7 → 7</td><td class="num">0.55 → 23.20</td><td class="num">0.43 → 13.57</td><td class="num">+33.59%</td><td class="num">+13.14</td></tr><tr><th scope="row">AVGO</th><td class="num">118 → 105</td><td class="num">48 → 23</td><td class="num">7 → 7</td><td class="num">5.70 → 26.55</td><td class="num">4.83 → 25.29</td><td class="num">-11.02%</td><td class="num">+20.46</td></tr><tr><th scope="row">ENI.MI</th><td class="num">38 → 34</td><td class="num">34 → 24</td><td class="num">7 → 5</td><td class="num">11.05 → 6.40</td><td class="num">29.08 → 18.82</td><td class="num">-10.53%</td><td class="num">-10.26</td></tr><tr><th scope="row">GOOGL</th><td class="num">75 → 136</td><td class="num">58 → 108</td><td class="num">7 → 7</td><td class="num">13.25 → 42.20</td><td class="num">17.67 → 31.03</td><td class="num">+81.33%</td><td class="num">+13.36</td></tr><tr><th scope="row">HOOD</th><td class="num">51 → 73</td><td class="num">23 → 26</td><td class="num">7 → 7</td><td class="num">10.30 → 13.15</td><td class="num">20.20 → 18.01</td><td class="num">+43.14%</td><td class="num">-2.18</td></tr><tr><th scope="row">INTC</th><td class="num">60 → 97</td><td class="num">41 → 42</td><td class="num">7 → 7</td><td class="num">6.50 → 15.10</td><td class="num">10.83 → 15.57</td><td class="num">+61.67%</td><td class="num">+4.73</td></tr><tr><th scope="row">ISP.MI</th><td class="num">46 → 59</td><td class="num">30 → 39</td><td class="num">5 → 7</td><td class="num">13.00 → 15.50</td><td class="num">28.26 → 26.27</td><td class="num">+28.26%</td><td class="num">-1.99</td></tr><tr><th scope="row">JPM</th><td class="num">70 → 169</td><td class="num">26 → 41</td><td class="num">7 → 7</td><td class="num">8.45 → 19.36</td><td class="num">12.07 → 11.46</td><td class="num">+141.43%</td><td class="num">-0.62</td></tr><tr><th scope="row">META</th><td class="num">41 → 225</td><td class="num">28 → 103</td><td class="num">7 → 7</td><td class="num">6.05 → 21.73</td><td class="num">14.76 → 9.66</td><td class="num">+448.78%</td><td class="num">-5.10</td></tr><tr><th scope="row">MSFT</th><td class="num">109 → 61</td><td class="num">79 → 33</td><td class="num">6 → 7</td><td class="num">-8.70 → 6.15</td><td class="num">-7.98 → 10.08</td><td class="num">-44.04%</td><td class="num">+18.06</td></tr><tr><th scope="row">MU</th><td class="num">97 → 137</td><td class="num">26 → 33</td><td class="num">7 → 7</td><td class="num">10.75 → 12.27</td><td class="num">11.08 → 8.96</td><td class="num">+41.24%</td><td class="num">-2.13</td></tr><tr><th scope="row">NVDA</th><td class="num">247 → 331</td><td class="num">82 → 87</td><td class="num">7 → 7</td><td class="num">78.55 → 84.95</td><td class="num">31.80 → 25.66</td><td class="num">+34.01%</td><td class="num">-6.14</td></tr><tr><th scope="row">PLTR</th><td class="num">50 → 58</td><td class="num">24 → 18</td><td class="num">7 → 7</td><td class="num">6.10 → 13.10</td><td class="num">12.20 → 22.59</td><td class="num">+16.00%</td><td class="num">+10.39</td></tr><tr><th scope="row">RACE.MI</th><td class="num">97 → 57</td><td class="num">55 → 37</td><td class="num">7 → 7</td><td class="num">-1.00 → -7.00</td><td class="num">-1.03 → -12.28</td><td class="num">-41.24%</td><td class="num">-11.25</td></tr><tr><th scope="row">SAP.DE</th><td class="num">51 → 83</td><td class="num">20 → 18</td><td class="num">7 → 7</td><td class="num">2.00 → 7.05</td><td class="num">3.92 → 8.49</td><td class="num">+62.75%</td><td class="num">+4.57</td></tr><tr><th scope="row">SHEL.L</th><td class="num">34 → 33</td><td class="num">25 → 25</td><td class="num">5 → 7</td><td class="num">6.80 → 1.03</td><td class="num">20.00 → 3.12</td><td class="num">-2.94%</td><td class="num">-16.88</td></tr><tr><th scope="row">TSLA</th><td class="num">86 → 103</td><td class="num">38 → 50</td><td class="num">7 → 7</td><td class="num">3.10 → -0.05</td><td class="num">3.60 → -0.05</td><td class="num">+19.77%</td><td class="num">-3.65</td></tr></tbody></table>
+      </div>
+      <div class="two-col">
+        <div><h3>How to reproduce the result</h3><p>Each mention is one ticker and URL pair. Divide the sum of Cheruvo’s model scores (−1 to +1) by mentions and multiply by 100. NVDA went from 100 × 78.55 / 247 = 31.80 to 100 × 84.95 / 331 = 25.66. Subtract the earlier index from the later one before rounding to two decimals. Mention growth is 100 × (331 / 247 − 1) = 34.01%.</p><p>We used the 17,091 rows marked “stabile” in the collection period field out of 25,548. Of 7,209 matches published in these weeks, 4,676 remained after excluding symbols ending in -USD. All had a ticker, URL, source and score. We kept the first row in file order for each ticker and exact URL across both weeks, removing 135 repeats.</p><p>Requiring 30 mentions in each week excluded 11 thinly covered tickers and 400 matches. That left 4,141 matches, with 1,620 in the first week and 2,521 in the second. Four tickers had gaps in daily coverage. We left missing days unfilled.</p><p>One story may match several tickers or appear at several URLs. Coverage and source mix vary. These historical scores describe model judgments about headlines. They cannot establish investor sentiment or predict returns. This example offers no investment advice.</p></div>
+        <div>
+          <h3>NVDA weekly aggregates in JSON</h3>
+          <pre class="code-well listing-json" tabindex="0">{
+  &quot;ticker&quot;: &quot;NVDA&quot;,
+  &quot;prior_utc&quot;: &quot;2026-09-01 through 2026-09-07&quot;,
+  &quot;latest_utc&quot;: &quot;2026-09-08 through 2026-09-14&quot;,
+  &quot;prior&quot;: {
+    &quot;mentions&quot;: 247,
+    &quot;sources&quot;: 82,
+    &quot;days_with_matches&quot;: 7,
+    &quot;score_sum&quot;: 78.55,
+    &quot;index&quot;: 31.8
+  },
+  &quot;latest&quot;: {
+    &quot;mentions&quot;: 331,
+    &quot;sources&quot;: 87,
+    &quot;days_with_matches&quot;: 7,
+    &quot;score_sum&quot;: 84.95,
+    &quot;index&quot;: 25.66
+  },
+  &quot;mention_growth_pct&quot;: 34.01,
+  &quot;index_change_points&quot;: -6.14
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="practice">
+    <div class="wrap">
+      <h2>Practice with fictional records</h2>
       <div class="table-wrap" tabindex="0">
         <table aria-label="Free worksheet and expected results">
           <thead><tr><th scope="col">ticker</th><th scope="col">prior mentions</th><th scope="col">latest mentions</th><th scope="col">prior index</th><th scope="col">current index</th><th scope="col">expected delta</th></tr></thead>
