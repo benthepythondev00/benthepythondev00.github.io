@@ -4,9 +4,9 @@ job: job_51e3b3a9e2b04a3d
 repo: benthepythondev00.github.io
 kind: upgrade
 ---
-Added the public open-source threads-ops starter (MIT Python CLI and local JSON API auditing Threads user posts CSV/JSON exports for engagement totals, rates, flags, material metric changes and payback, plus OpenAPI 3.1, Postman collection, SKILL.md, context7.json, apis.json, llms.txt and 38 tests), a public Postman workspace and collection, and a noindex docs landing page linking the free starter and the $59 Threads User Posts Ops Pack.
-Files: oss-threads-user-posts-ops-pack/ (index.html, llms.txt, og.png, fonts/), tests/test_oss_threads_user_posts_ops_pack.py, e2e/oss-threads-user-posts-ops-pack.spec.ts, changes/job_51e3b3a9e2b04a3d.md
-Checks: 38 starter tests pass in a clean clone, 10 root tests pass, Playwright spec (4 tests, 1440/1024/768/430/390/375 light and 1440/390 dark) passes with no overflow, clipping, small controls or console errors; public Postman workspace is public with the collection; live Gumroad ($59) and Apify actor return HTTP 200.
-Deploy: GitHub Pages on merge (https://benthepythondev00.github.io/oss-threads-user-posts-ops-pack/); starter repo https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter; Postman workspace https://www.postman.com/benthepythondev0/threads-user-posts-ops-pack-starter/overview
+Added the public open-source threads-ops starter (MIT Python CLI and local JSON API auditing Threads user posts CSV/JSON exports for engagement totals, rates, flags, material metric changes and payback, plus OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json, apis.json, llms.txt, examples, GitHub Actions workflow and tests), a public Postman workspace with the collection, and the same starter snapshot under oss-threads-user-posts-ops-pack/ linking the $59 Threads User Posts Ops Pack.
+Files: oss-threads-user-posts-ops-pack/ (threads_ops.py, README.md, SKILL.md, llms.txt, apis.json, context7.json, openapi-3.1.json, postman_collection.json, LICENSE, examples/, tests/, .github/workflows/), tests/test_oss_threads_user_posts_ops_pack.py, changes/job_51e3b3a9e2b04a3d.md
+Checks: 38 starter unit tests pass in a clean clone of the public repo and in the repo snapshot; 6 root tests pass; Postman workspace verified public and lists the Threads User Posts Audit API collection; live Gumroad ($59) and Apify actor return HTTP 200; no HTML/CSS/fonts in the PR.
+Deploy: starter repo live at https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter; Postman workspace https://www.postman.com/benthepythondev0/threads-user-posts-ops-pack-starter/overview; repo snapshot on main after merge
 Blocker: none
-Next: after GitHub Pages serves HTTP 200, record the live landing URL in ecosystem_dist.record_asset; Context7 (needs API key), APIs.guru form and APIs.io form remain staged.
+Next: Context7 indexing needs a Context7 API key not held; APIs.guru and APIs.io are human-reviewed forms (staged).

@@ -1,0 +1,188 @@
+{
+  "info": {
+    "_postman_id": "4b002b1e-bc93-518f-8485-c113bc33cd2b",
+    "name": "Threads User Posts Audit API",
+    "description": "Requests for the local read-only API served by threads_ops.py serve. Run python3 threads_ops.py serve examples/threads_posts.csv --port 8765 --as-of 2026-12-15 first, then send these requests or fork the collection. OpenAPI spec: https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter/blob/main/openapi-3.1.json. Paid Threads User Posts Ops Pack: https://benthepythondev.gumroad.com/l/fcdxen",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765",
+      "type": "string"
+    },
+    {
+      "key": "postId",
+      "value": "TH-1004",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "List scored posts",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns counted rows', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(body.posts.length); pm.expect(body.count).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "Every scored row with total engagement, engagement rate, days since posting, engagement per day and flags."
+          }
+        },
+        {
+          "name": "Get one post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('matches requested post id', function () { var body = pm.response.json(); pm.expect(body.post_id).to.eql(pm.collectionVariables.get('postId')); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            },
+            "description": "One scored post by post_id. Returns JSON 404 with error post_not_found when the id is missing."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "item": [
+        {
+          "name": "Get engagement summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('has counts and engagement totals', function () { var body = pm.response.json(); pm.expect(body).to.have.property('total_posts'); pm.expect(body).to.have.property('total_engagement'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "summary"
+              ]
+            },
+            "description": "Totals for the loaded export: post counts, engagement sums, averages, top post, flag counts and account breakdown."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "item": [
+        {
+          "name": "Get input schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('lists required columns', function () { var body = pm.response.json(); pm.expect(body.required_columns).to.include('post_id'); pm.expect(body.required_columns).to.include('posted_at'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "schema"
+              ]
+            },
+            "description": "Input columns, aliases, record types and flags for one Threads post row."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Check health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('reports ok', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Server status check."
+          }
+        }
+      ]
+    }
+  ]
+}

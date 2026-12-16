@@ -1,0 +1,27 @@
+name: Threads post audit
+
+on:
+  push:
+    paths:
+      - "posts.csv"
+      - "threads_ops.py"
+  schedule:
+    - cron: "25 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the post audit
+        run: python3 threads_ops.py audit examples/threads_posts.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json --quiet
+      - name: Publish the summary
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: threads-post-audit
+          path: reports/

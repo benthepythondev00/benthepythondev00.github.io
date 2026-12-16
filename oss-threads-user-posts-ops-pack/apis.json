@@ -1,0 +1,58 @@
+{
+  "aid": "benthepythondev:threads-user-posts-ops-pack",
+  "name": "Threads User Posts Audit API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that audits a Threads user posts CSV or JSON export for engagement totals, engagement rate, days since posting, engagement per day and operational flags, and flags material percent changes in 5-column metric observations. The open-source starter for the Threads User Posts Ops Pack.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/threads-user-posts-ops-pack-starter/main/apis.json",
+  "created": "2026-12-16",
+  "modified": "2026-12-16",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Threads",
+    "Social Media Analytics",
+    "Dev Data",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:threads-user-posts-ops-pack",
+      "name": "Threads User Posts Audit API",
+      "description": "Serves scored Threads post rows from a local CSV or JSON file: total engagement, engagement rate, days since posting, engagement per day and flags. Routes: /posts, /posts/{post_id}, /summary, /schema, /health.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/fcdxen",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Threads",
+        "Post Analytics",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/threads-user-posts-ops-pack-starter/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/threads-user-posts-ops-pack-starter/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/threads-user-posts-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/threads-user-posts-ops-pack-starter/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}
