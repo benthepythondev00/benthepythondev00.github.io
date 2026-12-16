@@ -15,6 +15,9 @@
 <meta name="twitter:title" content="Free Agency Client KPI Alerting CLI (Python)">
 <meta name="twitter:description" content="Python CLI for agency ops: compute CPL, flag target breaches, and export Slack, email and JSON alert digests.">
 <link rel="icon" href="/favicon.ico">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,7 +28,7 @@
       "url": "https://benthepythondev00.github.io/oss/agency-client-reporting-pack/",
       "description": "Free MIT-licensed Python CLI that evaluates agency client KPI rows and writes alert digests.",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-16",
       "inLanguage": "en"
     },
     {
@@ -113,127 +116,295 @@
 }
 </script>
 <style>
-  :root{--paper:#f3f5f7;--panel:#fff;--ink:#14181d;--muted:#4a5561;--line:#c9d1d9;--accent:#0d4ea6;--accent-dark:#083571;--soft:#e8edf3;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  @font-face{font-family:"Space Grotesk";src:url("./fonts/space-grotesk-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:"Space Grotesk";src:url("./fonts/space-grotesk-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+  @font-face{font-family:"IBM Plex Sans";src:url("./fonts/ibm-plex-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"IBM Plex Sans";src:url("./fonts/ibm-plex-sans-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:"JetBrains Mono";src:url("./fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"JetBrains Mono";src:url("./fonts/jetbrains-mono-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+  :root{
+    --bg:#edf2f8;--surface:#fff;--surface-alt:#e2eaf4;--ink:#0e1a2b;--muted:#475a70;--line:#c8d4e2;
+    --accent:#0a58ca;--accent-hover:#0846a3;--accent-ink:#fff;
+    --ok-bg:#d9f5e3;--ok-ink:#0d5d30;--warn-bg:#fff0c2;--warn-ink:#6f4a00;--breach-bg:#ffe0dd;--breach-ink:#9d1c17;--nodata-bg:#e2eaf4;--nodata-ink:#3e5064;
+    --board-bg:#0b1626;--board-ink:#e7eef8;--board-muted:#9fb0c6;--board-line:#22334b;
+    --board-breach-bg:#4b1e24;--board-breach-ink:#ffb3ab;--board-warn-bg:#4a3b14;--board-warn-ink:#ffe08a;--board-nodata-bg:#27364a;--board-nodata-ink:#c9d6e8;
+    --code-bg:#0b1626;--code-ink:#e7eef8;
+    --display:"Space Grotesk","IBM Plex Sans",sans-serif;
+    --sans:"IBM Plex Sans",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220;--surface:#121c2c;--surface-alt:#1a273b;--ink:#e8eef7;--muted:#9fb0c6;--line:#26364c;
+      --accent:#6fb3ff;--accent-hover:#8cc3ff;--accent-ink:#08111f;
+      --ok-bg:#123324;--ok-ink:#7ee0a1;--warn-bg:#3c300f;--warn-ink:#ffd76a;--breach-bg:#431a1e;--breach-ink:#ffaba3;--nodata-bg:#1c2a3d;--nodata-ink:#bac9dc;
+      --board-bg:#070d18;--board-ink:#e7eef8;--board-muted:#9fb0c6;--board-line:#1d2d43;
+      --board-breach-bg:#4b1e24;--board-breach-ink:#ffb3ab;--board-warn-bg:#4a3b14;--board-warn-ink:#ffe08a;--board-nodata-bg:#27364a;--board-nodata-ink:#c9d6e8;
+      --code-bg:#070d18;--code-ink:#e7eef8;
+    }
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
-  a{color:var(--accent-dark)}
-  .wrap{width:min(100% - 36px,980px);margin:0 auto}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--accent-hover)}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{width:min(100% - 36px,1120px);margin:0 auto}
   .skip{position:absolute;left:-9999px}
-  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border:2px solid var(--accent);z-index:10}
-  header{border-bottom:1px solid var(--line);background:var(--panel)}
-  .bar{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;flex-wrap:wrap}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
-  .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent);color:#fff;font:700 13px/1 var(--mono)}
-  .bar nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
-  main{padding:44px 0 56px}
-  .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.9fr);gap:28px;align-items:start}
-  h1{margin:0 0 12px;font-size:clamp(29px,4vw,44px);line-height:1.08;letter-spacing:-.02em}
-  .lede{margin:0 0 22px;color:var(--muted);font-size:18px;max-width:64ch}
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 16px;border-radius:7px;font-weight:650;text-decoration:none;border:1px solid transparent}
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{background:var(--accent-dark)}
-  .btn-secondary{background:var(--panel);border-color:var(--line);color:var(--ink)}
-  .btn-secondary:hover{border-color:var(--accent)}
-  .spec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
-  .spec h2{margin:0 0 12px;font-size:17px}
-  .spec dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0 0 16px;font-size:14px}
-  .spec dt{color:var(--muted)}
-  .spec dd{margin:0;font-weight:600}
-  .spec .btn{width:100%;text-align:center}
-  section{margin-top:44px}
-  h2{margin:0 0 10px;font-size:clamp(22px,2.8vw,30px);line-height:1.18;letter-spacing:-.01em}
-  h3{margin:22px 0 8px;font-size:18px}
+  .skip:focus{left:12px;top:12px;background:var(--surface);color:var(--ink);padding:8px 12px;outline:2px solid var(--accent);z-index:20}
+  header{background:var(--surface)}
+  .bar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font:600 15px/1.2 var(--display);text-decoration:none;color:var(--ink)}
+  .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:4px;background:var(--board-bg);color:var(--board-ink);font:600 11px/1 var(--mono)}
+  .bar nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+  .bar nav a{color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--ink);text-decoration:underline}
+  main{padding:56px 0 64px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:44px;align-items:center}
+  h1{margin:0 0 14px;font:700 clamp(34px,4.6vw,56px)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}
+  .lede{margin:0 0 24px;color:var(--muted);font-size:18px;max-width:60ch}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:4px;font:600 15px/1.2 var(--sans);text-decoration:none;border:0;transition:background-color .18s ease,color .18s ease,transform .12s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-hover);color:var(--accent-ink)}
+  .btn-secondary{background:var(--surface-alt);color:var(--ink)}
+  .btn-secondary:hover{background:var(--line);color:var(--ink)}
+  .hero-meta{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:14px}
+  .digest{background:var(--board-bg);color:var(--board-ink);padding:22px 22px 18px;border-radius:0;min-width:0}
+  .digest-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--board-line)}
+  .digest-bar .file{font:600 12px/1.3 var(--mono);color:var(--board-ink)}
+  .digest-meta{font:400 12px/1.3 var(--mono);color:var(--board-muted)}
+  .digest-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 0}
+  .stat{display:flex;align-items:baseline;gap:8px;padding:10px 12px}
+  .stat-num{font:700 26px/1 var(--display);font-variant-numeric:tabular-nums}
+  .stat-label{font:600 11px/1.2 var(--mono);letter-spacing:.04em}
+  .stat-breach{background:var(--board-breach-bg);color:var(--board-breach-ink)}
+  .stat-warn{background:var(--board-warn-bg);color:var(--board-warn-ink)}
+  .stat-nodata{background:var(--board-nodata-bg);color:var(--board-nodata-ink)}
+  .digest-list{display:grid;gap:2px}
+  .digest-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--board-line);min-width:0}
+  .row-main{display:flex;flex-direction:column;min-width:0}
+  .row-client{font-size:14px;font-weight:600;color:var(--board-ink);overflow-wrap:anywhere}
+  .row-channel{font:400 11px/1.4 var(--mono);color:var(--board-muted);overflow-wrap:anywhere}
+  .row-vals{display:flex;align-items:center;gap:8px;flex-shrink:0;font-variant-numeric:tabular-nums}
+  .cpl{font:600 13px/1 var(--mono);color:var(--board-ink)}
+  .target{font:400 11px/1 var(--mono);color:var(--board-muted)}
+  .badge{display:inline-block;padding:3px 7px;font:600 10px/1.2 var(--mono);letter-spacing:.03em;white-space:nowrap}
+  .badge-breach{background:var(--board-breach-bg);color:var(--board-breach-ink)}
+  .badge-warn{background:var(--board-warn-bg);color:var(--board-warn-ink)}
+  .badge-nodata{background:var(--board-nodata-bg);color:var(--board-nodata-ink)}
+  .digest-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:13px;font:400 11px/1.3 var(--mono);color:var(--board-muted)}
+  section{margin-top:76px}
+  .section-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start;margin-bottom:20px}
+  h2{margin:0 0 10px;font:700 clamp(25px,3vw,36px)/1.1 var(--display);letter-spacing:-.025em;text-wrap:balance}
+  h3{margin:0 0 8px;font:600 18px/1.25 var(--display)}
   p{margin:0 0 14px}
-  .answer{background:var(--panel);border-left:4px solid var(--accent);padding:16px 18px;border-radius:0 8px 8px 0;max-width:78ch}
-  ul.checks{margin:0;padding:0;list-style:none;display:grid;gap:9px}
-  ul.checks li{padding-left:24px;position:relative}
-  ul.checks li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-  pre{margin:0 0 16px;background:#111820;color:#e9f0f7;border-radius:8px;padding:16px;overflow-x:auto;font:13.5px/1.55 var(--mono);max-width:100%}
+  .answer{font-size:18px;max-width:70ch;color:var(--ink)}
+  .split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:40px;align-items:start}
+  .hero>*,.split>*,.try-grid>*,.faq-grid>*,.cta-band>*,.section-head>*{min-width:0}
+  ul.checks{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  ul.checks li{padding-left:20px;position:relative;color:var(--muted)}
+  ul.checks li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--accent)}
+  ul.checks strong{color:var(--ink)}
+  .manifest{background:var(--surface-alt);padding:22px}
+  .manifest h3{margin-bottom:14px}
+  .file-list{margin:0;padding:0;list-style:none;display:grid;gap:0}
+  .file-list li{display:grid;grid-template-columns:minmax(140px,.55fr) minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .file-list li:last-child{border-bottom:0}
+  .file-list code{font:600 12.5px/1.4 var(--mono);color:var(--ink)}
+  .file-list span{color:var(--muted)}
+  pre{margin:0 0 16px;background:var(--code-bg);color:var(--code-ink);padding:18px 20px;overflow-x:auto;font:13px/1.6 var(--mono);max-width:100%}
+  pre code{font:inherit}
   code{font-family:var(--mono);font-size:.92em}
-  p code,li code,td code{background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
-  pre code{background:none;padding:0}
-  .table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:9px}
-  table{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
-  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.03em}
-  tr:last-child td,tr:last-child th{border-bottom:0}
-  details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 16px;margin-bottom:9px}
-  summary{cursor:pointer;font-weight:650}
-  details p{margin:10px 0 0;color:var(--muted)}
-  .cta-band{margin-top:44px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
-  .cta-band h2{margin-bottom:8px}
-  .foot{margin-top:30px;color:var(--muted);font-size:14px}
-  footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:14px}
+  p code,li code,summary code{background:var(--surface-alt);padding:2px 5px;overflow-wrap:anywhere}
+  .try-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:36px;align-items:start}
+  .try-side{background:var(--surface-alt);padding:22px}
+  .money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:18px 0 0}
+  .money div{min-width:0}
+  .money dt{color:var(--muted);font-size:13px;margin-bottom:2px}
+  .money dd{margin:0;font:700 24px/1.1 var(--display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .money .note{font:400 12px/1.4 var(--sans);color:var(--muted);margin-top:2px}
+  .table-wrap{overflow-x:auto;background:var(--surface);border-radius:0}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px;background:var(--surface)}
+  thead th{padding:12px 14px;text-align:left;vertical-align:bottom;background:var(--surface-alt);color:var(--ink);font:600 12.5px/1.3 var(--sans);letter-spacing:.03em;text-transform:uppercase}
+  tbody th[scope=row]{padding:12px 14px;text-align:left;vertical-align:top;background:transparent;color:var(--ink);font:600 15px/1.4 var(--sans);text-transform:none;letter-spacing:0}
+  td{padding:12px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line);color:var(--muted)}
+  tbody th[scope=row]{border-top:1px solid var(--line)}
+  tbody tr:first-child td,tbody tr:first-child th[scope=row]{border-top:0}
+  .table-wrap td code{display:inline-block;padding:3px 8px;background:var(--surface-alt);color:var(--ink);font:600 11.5px/1.2 var(--mono);white-space:nowrap;overflow-wrap:normal}
+  .table-wrap td strong{color:var(--ink)}
+  .table-wrap a{color:var(--ink);text-decoration-color:var(--accent)}
+  details{background:transparent;padding:16px 0;border-top:1px solid var(--line)}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font:600 17px/1.35 var(--display);color:var(--ink)}
+  details p{margin:10px 0 0;color:var(--muted);max-width:76ch}
+  .faq-grid{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:40px;align-items:start}
+  .faq-grid h2{margin-bottom:10px}
+  .faq-grid .faq-note{color:var(--muted);max-width:34ch}
+  .files-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+  .files-row a{display:inline-block;padding:6px 0;font-weight:600}
+  .files-row span{display:block;color:var(--muted);font-size:14px}
+  .cta-band{margin-top:76px;background:var(--board-bg);color:var(--board-ink);padding:34px 32px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+  .cta-band h2{color:var(--board-ink);margin-bottom:8px}
+  .cta-band p{color:var(--board-muted);margin-bottom:0;max-width:56ch}
+  .cta-band .cta-row{justify-content:flex-end}
+  .cta-band .btn-primary{background:var(--board-ink);color:var(--board-bg)}
+  .cta-band .btn-primary:hover{background:#fff;color:#0b1626}
+  .cta-band .btn-secondary{background:transparent;color:var(--board-ink);box-shadow:inset 0 0 0 1px var(--board-line)}
+  .cta-band .btn-secondary:hover{background:#17263c;color:var(--board-ink)}
+  .foot{margin-top:28px;color:var(--muted);font-size:14px}
+  footer{padding:22px 0 34px;color:var(--muted);font-size:14px;background:var(--surface)}
   footer a{color:var(--muted)}
-  @media(max-width:760px){.hero{grid-template-columns:1fr}.hero .spec{order:2}main{padding-top:28px}.btn{width:100%;text-align:center}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.table-wrap{border:0;background:transparent;overflow:visible}table{min-width:0;width:100%;font-size:14px}thead{display:none}tr{display:block;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-bottom:10px;padding:8px 12px}td,th{display:block;border:0;padding:6px 0}td::before{content:attr(data-label);display:block;font:600 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}th[scope=row]{font-size:17px;padding:4px 0 6px}}
+  @media (max-width:860px){
+    .hero,.split,.try-grid,.faq-grid,.cta-band,.section-head{grid-template-columns:minmax(0,1fr)}
+    .hero{gap:30px}
+    section{margin-top:56px}
+    .cta-band .cta-row{justify-content:flex-start}
+  }
+  @media (max-width:700px){
+    .wrap{width:min(100% - 28px,1120px)}
+    main{padding:34px 0 48px}
+    .btn{width:100%}
+    .cta-row{width:100%}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:15px 16px}
+    .digest{padding:18px 16px 14px}
+    .digest-pad{padding:0}
+    .file-list li{grid-template-columns:1fr;gap:2px}
+    .money{grid-template-columns:1fr 1fr}
+    .table-wrap{overflow:visible;background:transparent}
+    table{min-width:0;width:100%;font-size:14px}
+    thead{display:none}
+    tbody{display:grid;gap:10px}
+    tr{display:block;background:var(--surface);padding:8px 14px}
+    td,th[scope=row]{display:block;border:0;padding:6px 0;background:transparent}
+    tbody th[scope=row]{padding:8px 0 4px;font-size:17px;border-top:0}
+    td{border-top:1px solid var(--line)}
+    tbody th[scope=row]+td{border-top:0}
+    td::before{content:attr(data-label);display:block;font:600 11px/1.3 var(--sans);color:var(--muted);margin-bottom:2px}
+    tbody th[scope=row]{display:block}
+    tbody th[scope=row]::before{content:none}
+    .table-wrap td code{white-space:nowrap;overflow-wrap:normal}
+    .files-row{grid-template-columns:1fr}
+    .cta-band{padding:26px 20px}
+    .row-vals{gap:6px}
+    .target{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main" data-qa-skip>Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="https://benthepythondev00.github.io/"><span class="mark" aria-hidden="true">bp</span><span>benthepythondev / OSS starters</span></a>
+    <a class="brand" href="https://benthepythondev00.github.io/" data-qa-skip><span class="mark" aria-hidden="true">kpi</span><span>kpi-ops / OSS starter</span></a>
     <nav aria-label="Primary">
-      <a href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack">Source</a>
+      <a href="#what">What it does</a>
+      <a href="#try">Quickstart</a>
+      <a href="#states">States</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
       <a href="llms.txt">llms.txt</a>
-      <a href="SKILL.md">SKILL.md</a>
     </nav>
   </div>
 </header>
 <main id="main" class="wrap">
-  <div class="hero">
-    <div>
-      <h1>Free agency client KPI alerting CLI</h1>
-      <p class="lede"><code>kpi-ops</code> is a free, MIT-licensed Python 3.11+ command line tool that reads agency client KPI rows, computes cost per lead from spend and leads, compares each row with its target CPL, and writes Slack, email and JSON alert digests. It runs on the standard library only, with no account, no API key and no network call.</p>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <h1 id="hero-h">Free agency client KPI alerting CLI</h1>
+      <p class="lede"><code>kpi-ops</code> reads agency client KPI rows, computes cost per lead from spend and leads, compares each row with its target CPL, and writes Slack, email and JSON alert digests. It runs on the Python standard library only, with no account, no API key and no network call.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=page&amp;utm_campaign=factory_bundles">Get the $49 n8n pack on Gumroad</a>
-        <a class="btn btn-secondary" href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack">View source on GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack" data-qa-skip>Clone and run free</a>
+        <a class="btn btn-secondary" data-cta="hero_pack" href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=page&amp;utm_campaign=factory_bundles" data-qa-skip>Get the $49 n8n pack</a>
       </div>
+      <p class="hero-meta"><span>Python 3.11+</span><span>MIT licensed</span><span>Zero dependencies</span><span>Runs locally</span></p>
     </div>
-    <aside class="spec" aria-label="Starter facts">
-      <h2>Starter facts</h2>
-      <dl>
-        <dt>Price</dt><dd>$0, MIT licensed</dd>
-        <dt>Runtime</dt><dd>Python 3.11+</dd>
-        <dt>Dependencies</dt><dd>None</dd>
-        <dt>Outputs</dt><dd>6 files per run</dd>
-        <dt>Sample</dt><dd>12 KPI rows, 8 clients</dd>
-        <dt>Published</dt><dd>2026-12-15</dd>
-      </dl>
-      <a class="btn btn-primary" href="https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/agency-client-reporting-pack">Clone and run free</a>
+    <aside class="digest" data-ui aria-label="Sample kpi-ops alert digest output from examples/sample_kpis.csv">
+      <div class="digest-bar">
+        <span class="file">out/email_digest.txt</span>
+        <span class="digest-meta">12 rows, 8 clients</span>
+      </div>
+      <div class="digest-stats">
+        <div class="stat stat-breach"><span class="stat-num">3</span><span class="stat-label">BREACH</span></div>
+        <div class="stat stat-warn"><span class="stat-num">4</span><span class="stat-label">WARN</span></div>
+        <div class="stat stat-nodata"><span class="stat-num">1</span><span class="stat-label">NO DATA</span></div>
+      </div>
+      <div class="digest-list">
+        <div class="digest-row"><div class="row-main"><span class="row-client">Harborline HVAC</span><span class="row-channel">Meta Lead Ads</span></div><div class="row-vals"><span class="cpl">$83.95</span><span class="target">vs $65.00</span><span class="badge badge-breach">BREACH</span></div></div>
+        <div class="digest-row"><div class="row-main"><span class="row-client">Bluepeak Fitness</span><span class="row-channel">TikTok Ads</span></div><div class="row-vals"><span class="cpl">$89.09</span><span class="target">vs $70.00</span><span class="badge badge-breach">BREACH</span></div></div>
+        <div class="digest-row"><div class="row-main"><span class="row-client">Orchard Home Care</span><span class="row-channel">LinkedIn Ads</span></div><div class="row-vals"><span class="cpl">$130.00</span><span class="target">vs $100.00</span><span class="badge badge-breach">BREACH</span></div></div>
+        <div class="digest-row"><div class="row-main"><span class="row-client">Vantage Legal LLP</span><span class="row-channel">Google Search</span></div><div class="row-vals"><span class="cpl">$123.08</span><span class="target">vs $120.00</span><span class="badge badge-warn">WARN</span></div></div>
+        <div class="digest-row"><div class="row-main"><span class="row-client">Cobalt Dental</span><span class="row-channel">SEO</span></div><div class="row-vals"><span class="cpl">No leads</span><span class="badge badge-nodata">NO_DATA</span></div></div>
+      </div>
+      <div class="digest-foot"><span>kpi-ops 1.0.0</span><span>deterministic local files</span></div>
     </aside>
-  </div>
-
-  <section aria-labelledby="what-h">
-    <h2 id="what-h">What kpi-ops does</h2>
-    <p class="answer">kpi-ops turns a raw client KPI export into a weekly alert digest. For each row it derives CPL as <code>spend_usd / leads</code>, compares that with <code>target_cpl_usd</code>, flags data problems without crashing, and writes a normalized CSV, an alerts JSON payload, a Slack Block Kit payload, a plain-text email digest and a full JSON report.</p>
-    <ul class="checks">
-      <li>Reads CSV or JSON with header aliases such as <code>spend</code>, <code>ad_spend</code>, <code>cpl</code>, <code>target_cpl</code> and <code>conversions</code>.</li>
-      <li>Classifies every row as <code>OK</code>, <code>WARN</code>, <code>BREACH</code>, <code>NO_DATA</code> or <code>UNKNOWN</code> using configurable ratios.</li>
-      <li>Deduplicates rows by client and channel, and reports invalid spend, leads, CPL, target and timestamp-free data issues with row numbers.</li>
-      <li>Produces deterministic files for the same input, so a scheduler or n8n run can diff them safely.</li>
-      <li>Includes a strict mode that exits 1 when alerts, warnings or duplicates exist.</li>
-    </ul>
   </section>
 
-  <section aria-labelledby="try-h">
-    <h2 id="try-h">Try it in two minutes</h2>
-    <p>The repository ships a 12-row sample with 8 clients, 3 breaches, 4 warnings and 1 zero-lead row. Clone the repo, change into the starter folder and run the CLI.</p>
+  <section id="what" aria-labelledby="what-h">
+    <div class="section-head">
+      <h2 id="what-h">What kpi-ops does</h2>
+      <p class="answer">kpi-ops turns a raw client KPI export into a weekly alert digest. For each row it derives CPL as <code>spend_usd / leads</code>, compares that with <code>target_cpl_usd</code>, flags data problems without crashing, and writes a normalized CSV, an alerts JSON payload, a Slack Block Kit payload, a plain-text email digest and a full JSON report.</p>
+    </div>
+    <div class="split">
+      <ul class="checks">
+        <li><strong>Flexible input.</strong> Reads CSV or JSON with header aliases such as <code>spend</code>, <code>ad_spend</code>, <code>cpl</code>, <code>target_cpl</code> and <code>conversions</code>.</li>
+        <li><strong>Clear states.</strong> Classifies every row as <code>OK</code>, <code>WARN</code>, <code>BREACH</code>, <code>NO_DATA</code> or <code>UNKNOWN</code> using configurable ratios.</li>
+        <li><strong>Bad data is visible.</strong> Deduplicates rows by client and channel, and reports invalid spend, leads, CPL and target values with row numbers.</li>
+        <li><strong>Safe to schedule.</strong> Produces deterministic files for the same input, so a scheduler or n8n run can diff them safely.</li>
+        <li><strong>CI ready.</strong> Strict mode exits 1 when alerts, warnings or duplicates exist.</li>
+      </ul>
+      <div class="manifest">
+        <h3>Six files per run</h3>
+        <ul class="file-list">
+          <li><code>normalized.csv</code><span>Canonical rows, derived CPL and variance</span></li>
+          <li><code>alerts.csv</code><span>Non-OK rows in severity order</span></li>
+          <li><code>alerts.json</code><span>Grouped alert payload for routing</span></li>
+          <li><code>report.json</code><span>Counts, totals, warnings and client rollup</span></li>
+          <li><code>slack_payload.json</code><span>Block Kit message for Slack</span></li>
+          <li><code>email_digest.txt</code><span>Plain-text digest for email</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="try" aria-labelledby="try-h">
+    <div class="section-head">
+      <h2 id="try-h">Try it in two minutes</h2>
+      <p>The repository ships a 12-row sample with 8 clients, 3 breaches, 4 warnings and 1 zero-lead row. Clone the repo, change into the starter folder and run the CLI.</p>
+    </div>
+    <div class="try-grid">
+      <div>
 <pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
 cd benthepythondev00.github.io/oss/agency-client-reporting-pack
 python3 kpi_ops.py evaluate examples/sample_kpis.csv --out out</code></pre>
-    <p>The command prints a one-line summary:</p>
+        <p>The command prints a one-line summary:</p>
 <pre><code>{"accepted": 12, "breaches": 3, "duplicates": 0, "no_data": 1, "out": "out", "rows_read": 12, "warnings_count": 1, "warns": 4}</code></pre>
-    <p>Audit without writing files, or model the paid pack's payback:</p>
+        <p>Audit without writing files, or model the paid pack's payback:</p>
 <pre><code>python3 kpi_ops.py audit examples/sample_kpis.csv
 python3 kpi_ops.py payback</code></pre>
-    <p>The default payback model returns $1,841.67 monthly time value, $1,990.67 monthly benefit, 0.74 days payback and $23,839.00 first-year net after the $49 pack price. Every input can be overridden with CLI flags.</p>
+      </div>
+      <div class="try-side">
+        <h3>Payback defaults</h3>
+        <p>The default payback model returns $1,841.67 monthly time value, $1,990.67 monthly benefit, 0.74 days payback and $23,839.00 first-year net after the $49 pack price. Every input can be overridden with CLI flags.</p>
+        <dl class="money">
+          <div><dt>Monthly time value</dt><dd>$1,841.67</dd></div>
+          <div><dt>Monthly benefit</dt><dd>$1,990.67</dd></div>
+          <div><dt>Payback</dt><dd>0.74 days</dd></div>
+          <div><dt>First-year net</dt><dd>$23,839.00</dd></div>
+        </dl>
+        <p class="note" style="color:var(--muted);font-size:13px;margin-top:16px">Assumptions: 5 hours saved weekly, $85 hourly rate, $149 monthly replaced SaaS, $49 pack price, 52 weeks a year.</p>
+      </div>
+    </div>
   </section>
 
-  <section aria-labelledby="states-h">
-    <h2 id="states-h">Alert states and thresholds</h2>
-    <p>CPL ratio is derived CPL divided by target CPL. Defaults are <code>--warn-ratio 1.0</code> and <code>--breach-ratio 1.2</code>.</p>
+  <section id="states" aria-labelledby="states-h">
+    <div class="section-head">
+      <h2 id="states-h">Alert states and thresholds</h2>
+      <p>CPL ratio is derived CPL divided by target CPL. Defaults are <code>--warn-ratio 1.0</code> and <code>--breach-ratio 1.2</code>.</p>
+    </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">State</th><th scope="col">Rule</th><th scope="col">What the agency does next</th></tr></thead>
@@ -248,65 +419,81 @@ python3 kpi_ops.py payback</code></pre>
     </div>
   </section>
 
-  <section aria-labelledby="compare-h">
-    <h2 id="compare-h">Free CLI vs hosted reporting tools</h2>
-    <p>Hosted reporting suites win on native OAuth connectors, white-label client portals and scheduled deck delivery. This free CLI fits teams that already export KPI rows or run their own n8n workflow and want alert logic they own. Competitor prices were read from public pricing pages on 2026-12-15.</p>
+  <section id="compare" aria-labelledby="compare-h">
+    <div class="section-head">
+      <h2 id="compare-h">Free CLI vs hosted reporting tools</h2>
+      <p>Hosted reporting suites win on native OAuth connectors, white-label client portals and scheduled deck delivery. This free CLI fits teams that already export KPI rows or run their own n8n workflow and want alert logic they own. Competitor prices were read from public pricing pages on 2026-12-15.</p>
+    </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col">Option</th><th scope="col">Price checked</th><th scope="col">Delivery model</th><th scope="col">Tradeoff</th></tr></thead>
         <tbody>
           <tr><th scope="row">kpi-ops CLI (this starter)</th><td data-label="Price checked">$0, MIT</td><td data-label="Delivery model">Local Python CLI, files only</td><td data-label="Tradeoff">No connectors or hosted dashboard; you supply the export and routing.</td></tr>
-          <tr><th scope="row"><a href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=compare_table&amp;utm_campaign=factory_bundles">Agency KPI &amp; Alerting Pack</a></th><td data-label="Price checked">$49 one-time</td><td data-label="Delivery model">n8n workflow, CSV, Notion blueprint, ROI calculator</td><td data-label="Tradeoff">Self-hosted; you connect your own ad and sheet credentials.</td></tr>
-          <tr><th scope="row"><a href="https://agencyanalytics.com/pricing">AgencyAnalytics</a></th><td data-label="Price checked">From $20 per client/month billed annually ($25 monthly)</td><td data-label="Delivery model">Hosted SaaS with 90+ integrations and client portals</td><td data-label="Tradeoff">Cost scales with client count; reports and alerts are inside the hosted product.</td></tr>
-          <tr><th scope="row"><a href="https://dashthis.com/pricing/">DashThis</a></th><td data-label="Price checked">From $44/mo billed yearly (3 dashboards, 15 sources)</td><td data-label="Delivery model">Hosted SaaS with preset dashboard templates</td><td data-label="Tradeoff">Plan limits on dashboards and sources; pricing moved to source-based tiers in 2026.</td></tr>
-          <tr><th scope="row"><a href="https://whatagraph.com/reviews/whatagraph">Whatagraph</a></th><td data-label="Price checked">From $812/mo billed annually</td><td data-label="Delivery model">Hosted SaaS for agencies and multi-location teams</td><td data-label="Tradeoff">No free plan and a much higher starting price than a one-time pack.</td></tr>
+          <tr><th scope="row"><a data-cta="compare_table" href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=compare_table&amp;utm_campaign=factory_bundles" data-qa-skip>Agency KPI &amp; Alerting Pack</a></th><td data-label="Price checked">$49 one-time</td><td data-label="Delivery model">n8n workflow, CSV, Notion blueprint, ROI calculator</td><td data-label="Tradeoff">Self-hosted; you connect your own ad and sheet credentials.</td></tr>
+          <tr><th scope="row"><a href="https://agencyanalytics.com/pricing" data-qa-skip>AgencyAnalytics</a></th><td data-label="Price checked">From $20 per client/month billed annually ($25 monthly)</td><td data-label="Delivery model">Hosted SaaS with 90+ integrations and client portals</td><td data-label="Tradeoff">Cost scales with client count; reports and alerts are inside the hosted product.</td></tr>
+          <tr><th scope="row"><a href="https://dashthis.com/pricing/" data-qa-skip>DashThis</a></th><td data-label="Price checked">From $44/mo billed yearly (3 dashboards, 15 sources)</td><td data-label="Delivery model">Hosted SaaS with preset dashboard templates</td><td data-label="Tradeoff">Plan limits on dashboards and sources; pricing moved to source-based tiers in 2026.</td></tr>
+          <tr><th scope="row"><a href="https://whatagraph.com/reviews/whatagraph" data-qa-skip>Whatagraph</a></th><td data-label="Price checked">From $812/mo billed annually</td><td data-label="Delivery model">Hosted SaaS for agencies and multi-location teams</td><td data-label="Tradeoff">No free plan and a much higher starting price than a one-time pack.</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section aria-labelledby="files-h">
-    <h2 id="files-h">Committed files and docs</h2>
-    <ul class="checks">
-      <li><a href="kpi_ops.py">kpi_ops.py</a>: the MIT-licensed CLI.</li>
-      <li><a href="README.md">README.md</a>: full column table, output schema, thresholds and payback defaults.</li>
-      <li><a href="SKILL.md">SKILL.md</a>: agent skill file for coding assistants.</li>
-      <li><a href="llms.txt">llms.txt</a>: compact machine reference.</li>
-      <li><a href="examples/sample_kpis.csv">examples/sample_kpis.csv</a> and <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>: sample inputs.</li>
-      <li><a href="LICENSE">LICENSE</a>: MIT license text.</li>
-    </ul>
+  <section id="files" aria-labelledby="files-h">
+    <div class="section-head">
+      <h2 id="files-h">Committed files and docs</h2>
+      <p>Everything the CLI needs is in the starter folder. The sample inputs and outputs are committed so you can verify the counts before using your own data.</p>
+    </div>
+    <div class="files-row">
+      <a href="kpi_ops.py">kpi_ops.py<span>The MIT-licensed CLI, standard library only.</span></a>
+      <a href="README.md">README.md<span>Column table, output schema, thresholds and payback defaults.</span></a>
+      <a href="SKILL.md">SKILL.md<span>Agent skill file for coding assistants.</span></a>
+      <a href="llms.txt">llms.txt<span>Compact machine reference for AI crawlers.</span></a>
+      <a href="examples/sample_kpis.csv">examples/sample_kpis.csv<span>12-row, 8-client sample with 3 breaches and 4 warns.</span></a>
+      <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv<span>Eight-column schema from the paid pack.</span></a>
+      <a href="examples/sample_edge_cases.csv">examples/sample_edge_cases.csv<span>Duplicates, bad spend and mismatched states.</span></a>
+      <a href="LICENSE">LICENSE<span>MIT license text.</span></a>
+    </div>
   </section>
 
-  <section aria-labelledby="faq-h">
-    <h2 id="faq-h">Frequently asked questions</h2>
-    <details open>
-      <summary>What does kpi-ops do?</summary>
-      <p>kpi-ops reads agency client KPI rows from CSV or JSON, computes cost per lead from spend and leads, compares each row with its target CPL, classifies rows as OK, WARN, BREACH, NO_DATA or UNKNOWN, and writes normalized CSV, alerts JSON, a Slack Block Kit payload and an email digest.</p>
-    </details>
-    <details>
-      <summary>What input columns does kpi-ops accept?</summary>
-      <p>The canonical fields are <code>client_id</code>, <code>account_name</code>, <code>channel</code>, <code>spend_usd</code>, <code>leads</code>, <code>cpl_usd</code>, <code>target_cpl_usd</code> and <code>alert_state</code>. Header aliases such as <code>spend</code>, <code>ad_spend</code>, <code>cpl</code>, <code>target_cpl</code> and <code>conversions</code> are accepted, and JSON input can be an array or an object with a <code>rows</code> array.</p>
-    </details>
-    <details>
-      <summary>How are alert states calculated?</summary>
-      <p>The CLI divides derived CPL by <code>target_cpl_usd</code>. A ratio at or below 1.0 is OK, above 1.0 and below 1.2 is WARN, and at or above 1.2 is BREACH. Both thresholds can be overridden with <code>--warn-ratio</code> and <code>--breach-ratio</code>. Zero leads become NO_DATA and a missing or invalid target becomes UNKNOWN.</p>
-    </details>
-    <details>
-      <summary>Does kpi-ops need n8n, API keys or an account?</summary>
-      <p>No. The CLI uses only the Python standard library and makes no network calls. It writes local files that you can route to Slack, email or your own n8n workflow. The paid $49 pack adds the importable 4-node n8n workflow, a 300-row sample CSV, a Notion blueprint, an ROI calculator and a setup playbook.</p>
-    </details>
-    <details>
-      <summary>What does the paid Agency Automated Client KPI &amp; Alerting Pack add?</summary>
-      <p>The $49 one-time Gumroad pack adds an importable n8n workflow JSON, a 300-row structured sample CSV, a Notion dashboard blueprint, an ROI calculator CSV and a quickstart setup playbook. The free MIT-licensed kpi-ops CLI stays free whether or not you buy the pack.</p>
-    </details>
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="faq-grid">
+      <div>
+        <h2 id="faq-h">Frequently asked questions</h2>
+        <p class="faq-note">Short answers for developers evaluating the starter before wiring it into a scheduled run.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>What does kpi-ops do?</summary>
+          <p>kpi-ops reads agency client KPI rows from CSV or JSON, computes cost per lead from spend and leads, compares each row with its target CPL, classifies rows as OK, WARN, BREACH, NO_DATA or UNKNOWN, and writes normalized CSV, alerts JSON, a Slack Block Kit payload and an email digest.</p>
+        </details>
+        <details>
+          <summary>What input columns does kpi-ops accept?</summary>
+          <p>The canonical fields are <code>client_id</code>, <code>account_name</code>, <code>channel</code>, <code>spend_usd</code>, <code>leads</code>, <code>cpl_usd</code>, <code>target_cpl_usd</code> and <code>alert_state</code>. Header aliases such as <code>spend</code>, <code>ad_spend</code>, <code>cpl</code>, <code>target_cpl</code> and <code>conversions</code> are accepted, and JSON input can be an array or an object with a <code>rows</code> array.</p>
+        </details>
+        <details>
+          <summary>How are alert states calculated?</summary>
+          <p>The CLI divides derived CPL by <code>target_cpl_usd</code>. A ratio at or below 1.0 is OK, above 1.0 and below 1.2 is WARN, and at or above 1.2 is BREACH. Both thresholds can be overridden with <code>--warn-ratio</code> and <code>--breach-ratio</code>. Zero leads become NO_DATA and a missing or invalid target becomes UNKNOWN.</p>
+        </details>
+        <details>
+          <summary>Does kpi-ops need n8n, API keys or an account?</summary>
+          <p>No. The CLI uses only the Python standard library and makes no network calls. It writes local files that you can route to Slack, email or your own n8n workflow. The paid $49 pack adds the importable 4-node n8n workflow, a 300-row sample CSV, a Notion blueprint, an ROI calculator and a setup playbook.</p>
+        </details>
+        <details>
+          <summary>What does the paid Agency Automated Client KPI &amp; Alerting Pack add?</summary>
+          <p>The $49 one-time Gumroad pack adds an importable n8n workflow JSON, a 300-row structured sample CSV, a Notion dashboard blueprint, an ROI calculator CSV and a quickstart setup playbook. The free MIT-licensed kpi-ops CLI stays free whether or not you buy the pack.</p>
+        </details>
+      </div>
+    </div>
   </section>
 
   <div class="cta-band">
-    <h2>Want the full n8n workflow and Notion blueprint?</h2>
-    <p>The Agency Automated Client KPI &amp; Alerting Pack is $49 one-time on Gumroad. It includes the importable 4-node n8n workflow, 300-row sample CSV, Notion dashboard blueprint, ROI calculator and setup playbook.</p>
+    <div>
+      <h2>Want the full n8n workflow and Notion blueprint?</h2>
+      <p>The Agency Automated Client KPI &amp; Alerting Pack is $49 one-time on Gumroad. It includes the importable 4-node n8n workflow, 300-row sample CSV, Notion dashboard blueprint, ROI calculator and setup playbook.</p>
+    </div>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=page&amp;utm_campaign=factory_bundles">Get the pack on Gumroad ($49)</a>
-      <a class="btn btn-secondary" href="https://listingrail.com/packs/agency-client-kpi-alerting/">Read the buyer guide</a>
+      <a class="btn btn-primary" data-cta="cta_band" href="https://benthepythondev.gumroad.com/l/vqblwh?utm_source=github_oss&amp;utm_medium=page&amp;utm_campaign=factory_bundles" data-qa-skip>Get the pack on Gumroad ($49)</a>
+      <a class="btn btn-secondary" href="https://listingrail.com/packs/agency-client-kpi-alerting/" data-qa-skip>Read the buyer guide</a>
     </div>
   </div>
 
@@ -314,8 +501,47 @@ python3 kpi_ops.py payback</code></pre>
 </main>
 <footer>
   <div class="wrap">
-    <a href="https://benthepythondev00.github.io/">benthepythondev</a> / <a href="https://benthepythondev00.github.io/llms.txt">site llms.txt</a> / <a href="llms.txt">starter llms.txt</a>
+    <a href="https://benthepythondev00.github.io/" data-qa-skip>benthepythondev</a> / <a href="https://benthepythondev00.github.io/llms.txt" data-qa-skip>site llms.txt</a> / <a href="llms.txt">starter llms.txt</a>
   </div>
 </footer>
+<script>
+(function(){
+  "use strict";
+
+  // Attribution: keep gclid and utm across the jump to the store, and report the funnel start.
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function readStored(){
+    try{
+      var raw = sessionStorage.getItem("ie_attr") || localStorage.getItem("ie_attr") || "{}";
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    }catch(e){ return {}; }
+  }
+  function capture(){
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    var stored = readStored();
+    if(Object.keys(fromUrl).length){
+      try{ sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl)); localStorage.setItem("ie_attr", JSON.stringify(fromUrl)); }catch(e){}
+      return fromUrl;
+    }
+    return stored;
+  }
+  var attr = capture();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:"pricing_view", product:"agency-client-reporting-pack", price:49, currency:"USD"}, attr));
+  document.querySelectorAll('a[data-cta], a[href*="benthepythondev.gumroad.com"]').forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:"checkout_start", cta:link.getAttribute("data-cta") || "gumroad", product:"agency-client-reporting-pack", price:49, currency:"USD"}, attr));
+    });
+  });
+})();
+</script>
 </body>
 </html>

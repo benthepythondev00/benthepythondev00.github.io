@@ -384,6 +384,69 @@ class PageAndDocsTest(unittest.TestCase):
             self.assertTrue(target.is_file(), href)
             self.assertTrue(str(target).startswith(str(STARTER.resolve())), href)
 
+    def test_page_uses_self_hosted_type_dark_tokens_and_the_alert_digest_motif(self):
+        html = PAGE.read_text(encoding="utf-8")
+        for family in ("Space Grotesk", "IBM Plex Sans", "JetBrains Mono"):
+            self.assertIn(f'font-family:"{family}"', html)
+        self.assertIn("@media (prefers-color-scheme: dark)", html)
+        for fallback in ("system-ui", "-apple-system", "Segoe UI", "Roboto"):
+            self.assertNotIn(fallback, html)
+        for font in (
+            "space-grotesk-600.woff2",
+            "space-grotesk-700.woff2",
+            "ibm-plex-sans-400.woff2",
+            "ibm-plex-sans-600.woff2",
+            "jetbrains-mono-400.woff2",
+            "jetbrains-mono-600.woff2",
+        ):
+            font_path = STARTER / "fonts" / font
+            self.assertTrue(font_path.is_file(), font)
+            self.assertGreater(font_path.stat().st_size, 1000, font)
+        self.assertIn('class="digest" data-ui', html)
+        self.assertIn("out/email_digest.txt", html)
+
+    def test_alert_digest_board_matches_the_cli_sample_output(self):
+        html = PAGE.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            r = run_cli("evaluate", str(SAMPLE), "--out", str(out))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            alerts = json.loads((out / "alerts.json").read_text(encoding="utf-8"))
+        breaches = alerts["grouped"]["BREACH"]
+        self.assertEqual(len(breaches), 3)
+        for row in breaches:
+            self.assertIn(row["account_name"], html)
+            self.assertIn(row["cpl_usd"], html)
+        self.assertIn("12 rows, 8 clients", html)
+        self.assertIn('data-label="State"', html)
+
+    def test_table_header_and_state_code_css_rules_are_scoped(self):
+        html = PAGE.read_text(encoding="utf-8")
+        self.assertRegex(html, r"thead th\{[^}]*text-transform:uppercase")
+        self.assertRegex(html, r"tbody th\[scope=row\]\{[^}]*text-transform:none")
+        self.assertNotRegex(html, r"(?m)^\s*th\{")
+        self.assertRegex(html, r"\.table-wrap td code\{[^}]*white-space:nowrap")
+
+    def test_day_zero_gtm_and_attribution_forwarding_are_wired(self):
+        html = PAGE.read_text(encoding="utf-8")
+        self.assertIn("GTM-PQG7BMFT", html)
+        self.assertIn("googletagmanager.com/ns.html?id=GTM-PQG7BMFT", html)
+        self.assertIn("location.hostname", html)
+        self.assertIn('var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"]', html)
+        self.assertIn('sessionStorage.setItem("ie_attr"', html)
+        self.assertIn('localStorage.setItem("ie_attr"', html)
+        self.assertIn('event:"pricing_view"', html)
+        self.assertIn('event:"checkout_start"', html)
+        gumroad_links = re.findall(r'<a\b[^>]*href="https://benthepythondev\.gumroad\.com[^"]*"[^>]*>', html)
+        self.assertGreaterEqual(len(gumroad_links), 3)
+        for tag in gumroad_links:
+            self.assertIn("data-cta=", tag)
+
+    def test_llms_report_schema_lists_each_key_once(self):
+        llms = (STARTER / "llms.txt").read_text(encoding="utf-8")
+        report_line = next(line for line in llms.splitlines() if line.startswith("report.json:"))
+        self.assertEqual(report_line.count("duplicates"), 1, report_line)
+
     def test_readme_skill_and_llms_match_the_cli_contract(self):
         readme = (STARTER / "README.md").read_text(encoding="utf-8")
         skill = (STARTER / "SKILL.md").read_text(encoding="utf-8")
