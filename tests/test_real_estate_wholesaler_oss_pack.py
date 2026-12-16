@@ -71,6 +71,19 @@ class WholesalerOssPageTest(unittest.TestCase):
         self.assertIn("gclid", self.html)
         self.assertIn("GTM-PQG7BMFT", self.html)
 
+    def test_ui_fixes_from_qa_are_present(self):
+        self.assertIn("<h1>Wholesaler Deal Pipeline CLI</h1>", self.html)
+        self.assertNotIn("eyebrow", self.html)
+        self.assertNotIn("01 / SCORE", self.html)
+        self.assertNotIn("pack-box", self.html)
+        self.assertNotIn("backdrop-filter", self.html)
+        self.assertNotIn("overflow-wrap:anywhere", self.html)
+        self.assertIn("prefers-color-scheme: dark", self.html)
+        self.assertIn('<pre class="code-block">', self.html)
+        self.assertIn("Negative spread", self.html)
+        self.assertIn("<code>negative_spread</code>", self.html)
+        self.assertIn("offer-panel", self.html)
+
     def test_no_em_or_en_dashes_in_page_or_llms(self):
         for text in (self.html, self.llms):
             self.assertNotIn("\u2014", text)

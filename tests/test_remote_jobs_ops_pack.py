@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,7 +183,7 @@ class WorkflowTest(unittest.TestCase):
             js = item["json"]
             for col in ("job_id", "title", "company", "category", "job_type", "location", "published_at", "expires_at", "url", "source", "tags"):
                 self.assertEqual(js[col], source[col], (col, source["job_id"]))
-            self.assertEqual(js["fetched_at"], B.AS_OF)
+            self.assertEqual(js["fetched_at"], datetime.now(timezone.utc).strftime("%Y-%m-%d"))
 
 
 class CopyTruthTest(unittest.TestCase):

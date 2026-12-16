@@ -22,9 +22,6 @@
 <meta name="twitter:description" content="Free MIT Python CLI and local API for wholesale deal pipelines: MAO, spread, end-buyer equity and follow-up flags.">
 <meta name="twitter:image" content="https://benthepythondev00.github.io/real-estate-wholesaler-deal-ops-pack/og.png">
 <link rel="icon" href="/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
 <!-- End Google Tag Manager -->
@@ -103,121 +100,144 @@
 </script>
 <style>
   :root{
-    --bg:#F3F5F7;
-    --ink:#10161F;
-    --muted:#4B5563;
-    --line:#D6DCE3;
-    --card:#FFFFFF;
-    --accent:#B93C09;
+    color-scheme: light dark;
+    --ground:#EEF1F2;
+    --surface:#F8FAFA;
+    --surface-2:#DFE6E9;
+    --ink:#111C21;
+    --muted:#4A5A62;
+    --accent:#0B5F7A;
+    --accent-soft:#D7E7ED;
     --accent-ink:#FFFFFF;
-    --teal:#0F6B63;
-    --term-bg:#0F172A;
-    --term-ink:#E2E8F0;
-    --term-muted:#94A3B8;
-    --warn:#8A3B00;
     --ok:#166534;
+    --warn:#8A3B00;
+    --term-bg:#111C21;
+    --term-ink:#E6EDF0;
+    --term-muted:#9FB0B8;
     --gutter:clamp(18px,4vw,44px);
     --max:1160px;
-    --display:"Sora",system-ui,sans-serif;
-    --text:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --display:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+    --text:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#0D1519;
+      --surface:#131F25;
+      --surface-2:#1C2C34;
+      --ink:#E8EFF2;
+      --muted:#A7B7BF;
+      --accent:#5FB7D4;
+      --accent-soft:#183640;
+      --accent-ink:#08151A;
+      --ok:#7DD3A8;
+      --warn:#F0A868;
+      --term-bg:#081015;
+      --term-ink:#E6EDF0;
+      --term-muted:#9FB0B8;
+    }
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6}
-  a{color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px}
-  a:hover{color:var(--accent)}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6}
+  a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--ink)}
   code,pre{font-family:var(--mono)}
-  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:20}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--ground);padding:10px 14px;z-index:20}
   .skip-link:focus{left:12px;top:12px}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-  header.site{border-bottom:1px solid var(--line);background:rgba(243,245,247,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+  header.site{background:var(--surface);border-bottom:1px solid var(--surface-2)}
   .site-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-  .brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px}
-  .site-nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
+  .brand{font-family:var(--display);font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em;font-size:18px}
+  .site-nav{display:flex;gap:18px;align-items:center;font-size:15px;flex-wrap:wrap}
   .site-nav a{color:var(--ink);text-decoration:none}
   .site-nav a:hover{color:var(--accent);text-decoration:underline}
-  .nav-cta{background:var(--accent);color:var(--accent-ink)!important;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none!important}
-  .nav-cta:hover{background:#93300A;color:#fff}
-  .hero{padding:clamp(36px,6vw,72px) 0 30px}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,48px);align-items:start}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
-  h1{font-family:var(--display);font-size:clamp(32px,4.6vw,54px);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px}
-  .lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin:0 0 22px}
+  .nav-cta{background:var(--accent);color:var(--accent-ink)!important;padding:9px 14px;font-weight:600;text-decoration:none!important}
+  .nav-cta:hover{opacity:.88;color:var(--accent-ink)!important}
+  .hero{padding:clamp(36px,6vw,76px) 0 clamp(28px,4vw,48px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,52px);align-items:start}
+  .hero-grid > *,.split > *,.split-even > *{min-width:0}
+  h1{font-family:var(--display);font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-.035em;margin:0 0 18px}
+  .lede{font-size:clamp(17px,1.8vw,20px);color:var(--muted);max-width:60ch;margin:0 0 22px}
   .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid transparent}
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{background:#93300A;color:#fff}
-  .btn-quiet{background:var(--card);border-color:var(--line);color:var(--ink)}
-  .btn-quiet:hover{border-color:var(--ink);color:var(--ink)}
-  .meta-row{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-family:var(--mono)}
-  .terminal{background:var(--term-bg);color:var(--term-ink);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.16);border:1px solid #1E293B}
-  .term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#111C33;border-bottom:1px solid #1E293B;font-family:var(--mono);font-size:12px;color:var(--term-muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;font-weight:600;text-decoration:none;border:0;cursor:pointer}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{opacity:.88;color:var(--accent-ink)}
+  .btn-quiet{background:var(--surface-2);color:var(--ink)}
+  .btn-quiet:hover{background:var(--accent-soft);color:var(--ink)}
+  .meta-row{display:flex;gap:14px 22px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:0;padding:0;list-style:none}
+  .terminal{background:var(--term-bg);color:var(--term-ink)}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--term-bg);border-bottom:1px solid #2A3A42;font-size:12px;color:var(--term-muted)}
   .dot{width:9px;height:9px;border-radius:50%;background:#475569;display:inline-block}
   .dot.g{background:#22C55E}.dot.y{background:#EAB308}.dot.r{background:#EF4444}
-  .terminal pre{margin:0;padding:18px 18px 20px;font-size:13.5px;line-height:1.65;overflow-x:auto;color:var(--term-ink)}
+  .terminal pre{margin:0;padding:18px 18px 20px;font-size:13.5px;line-height:1.65;overflow-x:auto;color:var(--term-ink);white-space:pre}
   .prompt{color:#7DD3FC}
   .ok{color:#86EFAC}
   .warnc{color:#FDBA74}
-  section{padding:clamp(30px,5vw,54px) 0;border-top:1px solid var(--line)}
-  h2{font-family:var(--display);font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+  section{padding:clamp(32px,5vw,64px) 0}
+  section.alt{background:var(--surface)}
+  h2{font-family:var(--display);font-size:clamp(24px,3vw,36px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
   h3{font-family:var(--display);font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
-  .section-lede{color:var(--muted);max-width:72ch;margin:0 0 24px}
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-  .card p{margin:0;color:var(--muted);font-size:15.5px}
-  .step-num{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;display:block;margin-bottom:8px}
-  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
-  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#EEF1F4}
+  .section-lede{color:var(--muted);max-width:68ch;margin:0 0 24px}
+  .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(22px,4vw,48px);align-items:start}
+  .split-even{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,40px);align-items:start}
+  .spec-list{margin:0;padding:0;list-style:none;background:var(--surface);padding:4px 22px}
+  .spec-list li{padding:16px 0;border-bottom:1px solid var(--surface-2)}
+  .spec-list li:last-child{border-bottom:0}
+  .spec-list strong{display:block;font-size:17px;margin-bottom:2px}
+  .spec-list span{color:var(--muted);font-size:15.5px}
+  table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--surface-2);vertical-align:top}
+  th{font-family:var(--text);font-size:13px;color:var(--muted);font-weight:600;background:var(--surface-2)}
   tr:last-child td{border-bottom:0}
-  td code{font-size:13.5px;background:#EEF1F4;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+  td code,li code{font-size:13.5px;background:var(--surface-2);padding:2px 5px}
+  td code{white-space:nowrap}
+  td:first-child{white-space:nowrap}
   .table-scroll{overflow-x:auto}
-  .calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .table-scroll table{min-width:620px}
+  .calc{background:var(--surface);padding:22px}
   .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
-  label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--ink)}
-  input[type=number]{width:100%;min-height:42px;padding:8px 10px;border:1px solid #B9C2CC;border-radius:8px;font-family:var(--mono);font-size:15px;background:#fff;color:var(--ink)}
-  input[type=number]:focus{outline:3px solid rgba(185,60,9,.25);border-color:var(--accent)}
-  .calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:16px}
-  .stat{background:#EEF1F4;border-radius:10px;padding:12px}
-  .stat .k{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:5px;color:var(--ink)}
+  input[type=number]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--muted);font-family:var(--mono);font-size:15px;background:var(--ground);color:var(--ink)}
+  input[type=number]:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+  .calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--surface-2);padding-top:16px}
+  .stat{background:var(--surface-2);padding:12px}
+  .stat .k{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
   .stat .v{display:block;font-family:var(--display);font-size:22px;font-weight:700;line-height:1.1}
   .verdict{margin:14px 0 0;font-size:14px;color:var(--muted)}
   .verdict strong{color:var(--ok)}
   .verdict.bad strong{color:var(--warn)}
-  .flags{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:14px 0 0;list-style:none}
-  .flags li{font-family:var(--mono);font-size:12.5px;background:#EEF1F4;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--ink)}
-  .code-block{background:var(--term-bg);color:var(--term-ink);border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6}
-  .code-block + .code-block{margin-top:12px}
-  .stack{display:grid;gap:14px}
-  .pack-box{background:var(--ink);color:#E8EDF3;border-radius:14px;padding:24px}
-  .pack-box h3,.pack-box h2{color:#fff}
-  .pack-box p{color:#C7D0DB}
-  .pack-box ul{padding-left:20px;margin:12px 0 18px;color:#DCE4EC}
-  .pack-box li{margin-bottom:6px}
-  .pack-box a{color:#FDBA74}
-  .pack-box .btn-primary{color:#fff}
-  .pack-box .btn-quiet{background:transparent;border-color:#475569;color:#E8EDF3}
-  .pack-box .btn-quiet:hover{border-color:#CBD5E1;color:#fff}
-  .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:10px}
+  .flag-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;padding:0;margin:16px 0 0;list-style:none;font-size:14.5px}
+  .flag-list li{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .flag-list code{font-size:12.5px;background:var(--surface-2);padding:2px 5px;color:var(--muted)}
+  .code-block{background:var(--term-bg);color:var(--term-ink);padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6;white-space:pre;margin:18px 0 0}
+  .offer-panel{background:var(--accent-soft);color:var(--ink);padding:24px}
+  .offer-panel h3{color:var(--ink)}
+  .offer-panel p{color:var(--ink)}
+  .offer-panel ul{padding-left:20px;margin:12px 0 18px}
+  .offer-panel li{margin-bottom:6px}
+  .offer-panel .btn-quiet{background:var(--surface);color:var(--ink)}
+  .faq details{background:var(--surface);padding:0 16px;margin-bottom:10px}
   .faq summary{cursor:pointer;font-weight:600;padding:14px 0;font-size:16px}
   .faq details p{margin:0 0 14px;color:var(--muted)}
-  .foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+  .foot{background:var(--surface);padding:28px 0 40px;color:var(--muted);font-size:14px}
   .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .foot-links{display:flex;flex-direction:column;gap:8px}
   .foot-links a{color:var(--ink)}
+  .foot b{color:var(--ink)}
   @media (max-width:900px){
-    .hero-grid,.two-col{grid-template-columns:1fr}
-    .cards{grid-template-columns:1fr}
+    .hero-grid,.split,.split-even{grid-template-columns:1fr}
   }
   @media (max-width:560px){
     body{font-size:16px}
     .site-nav{gap:12px;font-size:13px}
     .site-inner{flex-wrap:wrap;padding:8px 0}
-    .calc-grid,.calc-out{grid-template-columns:1fr}
+    .calc-grid,.calc-out,.flag-list{grid-template-columns:1fr}
     .actions .btn{width:100%}
+    .table-scroll table{min-width:520px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
   }
 </style>
 </head>
@@ -225,14 +245,14 @@
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-qa-skip>Skip to content</a>
 <header class="site">
   <div class="wrap site-inner">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BP</span><span>benthepythondev</span></a>
+    <a class="brand" href="/">benthepythondev</a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener" data-qa-skip>GitHub</a>
       <a href="llms.txt">llms.txt</a>
-      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-nav" target="_blank" rel="noopener">Get the pack, $89</a>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-nav" target="_blank" rel="noopener" data-qa-skip>Get the pack, $89</a>
     </nav>
   </div>
 </header>
@@ -240,19 +260,18 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Free MIT starter + local API</p>
-        <h1>Real Estate Wholesaler Deal Pipeline CLI</h1>
+        <h1>Wholesaler Deal Pipeline CLI</h1>
         <p class="lede">Score a wholesale deal pipeline CSV with the 70% rule in one command. The free Python CLI validates every row, computes maximum allowable offer, spread, end-buyer equity and ARV ratios, flags stale follow-ups, and serves the same scored rows from a local read-only JSON API. No packages, no account, no scrape.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">Open the CLI on GitHub</a>
+          <a class="btn btn-primary" href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener" data-qa-skip>Open the CLI on GitHub</a>
           <a class="btn btn-quiet" href="#calculator">Try the 70% rule calculator</a>
         </div>
-        <div class="meta-row">
-          <span>Python 3.9+</span>
-          <span>Zero dependencies</span>
-          <span>MIT license</span>
-          <span>OpenAPI 3.1 + Postman</span>
-        </div>
+        <ul class="meta-row">
+          <li>Python 3.9+</li>
+          <li>Zero dependencies</li>
+          <li>MIT license</li>
+          <li>OpenAPI 3.1 and Postman</li>
+        </ul>
       </div>
       <div class="terminal" aria-label="Example CLI run">
         <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>deal_pipeline.py</span></div>
@@ -272,43 +291,35 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Three ways the starter saves time</h2>
-      <p class="section-lede">Every row is checked before any output file is written. Bad numbers stop the run with the CSV line number, so the pipeline you send to a buyer or a partner is not silently wrong.</p>
-      <div class="cards">
-        <div class="card">
-          <span class="step-num">01 / SCORE</span>
-          <h3>70% rule math on every deal</h3>
-          <p>Computes maximum allowable offer, spread, end-buyer equity and contract and repair ratios. Writes an enriched CSV and a Markdown summary you can send without opening a spreadsheet.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">02 / TRIAGE</span>
-          <h3>Flags that map to next action</h3>
-          <p>Flags negative spread, thin spread, negative buyer equity, repair over 40% of ARV, missing assignment fee, unknown stage and stale seller contact. Filter the flags column and work the list.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">03 / AUTOMATE</span>
-          <h3>Local API, OpenAPI and Postman</h3>
-          <p>Run <code>deal_pipeline.py serve</code> and call <code>/deals</code>, <code>/summary</code> and <code>/schema</code> from n8n, Postman or a script. The repo ships an OpenAPI 3.1 spec, a Postman Collection v2.1 and an Agent Skill.</p>
-        </div>
+  <section class="alt" id="what">
+    <div class="wrap split">
+      <div>
+        <h2>What the CLI does on each row</h2>
+        <p class="section-lede">Every row is checked before any output file is written. Bad numbers stop the run with the CSV line number, so the pipeline you send to a buyer or a partner is not silently wrong.</p>
+        <p class="section-lede">Run it on a spreadsheet export, then start the local API to connect n8n, Postman or a script. The free starter covers the arithmetic and triage; the paid pack adds the workspace around the same numbers.</p>
       </div>
+      <ul class="spec-list">
+        <li><strong>Maximum allowable offer</strong><span>ARV times 0.70 minus repairs minus assignment fee, with a configurable factor.</span></li>
+        <li><strong>Spread and end-buyer equity</strong><span>Spread is MAO minus contract price. End-buyer equity is ARV minus repairs minus contract price minus assignment fee.</span></li>
+        <li><strong>Pipeline flags</strong><span>Negative spread, thin spread, negative buyer equity, repairs over 40% of ARV, missing assignment fee, unknown stage and stale seller contact.</span></li>
+        <li><strong>Validated outputs</strong><span>Enriched CSV, Markdown summary and JSON. The local API serves /deals, /deals/:deal_id, /summary, /schema and /health.</span></li>
+      </ul>
     </div>
   </section>
 
   <section id="calculator">
-    <div class="wrap two-col">
+    <div class="wrap split">
       <div>
         <h2>70% rule calculator</h2>
-        <p class="section-lede">Enter the numbers you already have. The page computes the same values as the CLI: MAO is ARV times 0.70 minus repairs minus assignment fee. Spread is MAO minus contract price. End-buyer equity is ARV minus repairs minus contract price minus assignment fee.</p>
-        <ul class="flags" aria-label="Flags the CLI can emit">
-          <li>negative_spread</li>
-          <li>thin_spread</li>
-          <li>negative_buyer_equity</li>
-          <li>repair_over_40pct</li>
-          <li>missing_assignment_fee</li>
-          <li>unknown_stage</li>
-          <li>follow_up_due</li>
+        <p class="section-lede">Enter the numbers you already have. MAO is ARV times 0.70 minus repairs minus assignment fee. Spread is MAO minus contract price. End-buyer equity is ARV minus repairs minus contract price minus assignment fee.</p>
+        <ul class="flag-list" aria-label="Problems the CLI can flag">
+          <li><strong>Missing assignment fee</strong> <code>missing_assignment_fee</code></li>
+          <li><strong>Negative spread</strong> <code>negative_spread</code></li>
+          <li><strong>Thin spread</strong> <code>thin_spread</code></li>
+          <li><strong>Negative buyer equity</strong> <code>negative_buyer_equity</code></li>
+          <li><strong>Repairs over 40% of ARV</strong> <code>repair_over_40pct</code></li>
+          <li><strong>Unknown stage</strong> <code>unknown_stage</code></li>
+          <li><strong>Follow-up due</strong> <code>follow_up_due</code></li>
         </ul>
       </div>
       <form class="calc" id="mao-calc" aria-label="70% rule calculator" novalidate>
@@ -340,11 +351,11 @@
     </div>
   </section>
 
-  <section>
+  <section class="alt">
     <div class="wrap">
       <h2>What the paid Ops Pack adds</h2>
       <p class="section-lede">The CLI is free and covers the arithmetic and triage. The paid pack is built for teams that want the repeatable workspace around the same numbers.</p>
-      <div class="two-col">
+      <div class="split-even">
         <div class="table-scroll">
           <table>
             <thead><tr><th>Included in the $89 pack</th><th>What it is for</th></tr></thead>
@@ -357,7 +368,7 @@
             </tbody>
           </table>
         </div>
-        <div class="pack-box">
+        <div class="offer-panel">
           <h3>Real Estate Wholesaler Deal Pipeline Ops Pack</h3>
           <p>One-time $89. Instant ZIP download after checkout. Gumroad handles VAT and sales tax. 60-day money-back guarantee.</p>
           <ul>
@@ -368,8 +379,8 @@
             <li>Quickstart setup playbook</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-pack" target="_blank" rel="noopener">Buy the pack, $89</a>
-            <a class="btn btn-quiet" href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">Use the free CLI first</a>
+            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-pack" target="_blank" rel="noopener" data-qa-skip>Buy the pack, $89</a>
+            <a class="btn btn-quiet" href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener" data-qa-skip>Use the free CLI first</a>
           </div>
         </div>
       </div>
@@ -384,24 +395,22 @@
         <table>
           <thead><tr><th>File</th><th>Use it for</th></tr></thead>
           <tbody>
-            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/deals</code>, <code>/deals/{deal_id}</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
-            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/postman_collection.json" target="_blank" rel="noopener">postman_collection.json</a></td><td>Postman Collection v2.1 with every request and response test.</td></tr>
-            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td><td>Agent Skill for coding assistants and skills directories.</td></tr>
-            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/context7.json" target="_blank" rel="noopener">context7.json</a></td><td>Context7 docs configuration for the starter repository.</td></tr>
-            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/apis.json" target="_blank" rel="noopener">apis.json</a></td><td>APIs.io manifest pointing to the OpenAPI spec, Postman collection and Skill.</td></tr>
-            <tr><td><a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/tree/main/examples" target="_blank" rel="noopener">examples/pipeline.csv</a></td><td>12 fictional deals that exercise every flag and formula.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener" data-qa-skip>openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/deals</code>, <code>/deals/:deal_id</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/postman_collection.json" target="_blank" rel="noopener" data-qa-skip>postman_collection.json</a></td><td>Postman Collection v2.1 with every request and response test.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/SKILL.md" target="_blank" rel="noopener" data-qa-skip>SKILL.md</a></td><td>Agent Skill for coding assistants and skills directories.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/context7.json" target="_blank" rel="noopener" data-qa-skip>context7.json</a></td><td>Context7 docs configuration for the starter repository.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/main/apis.json" target="_blank" rel="noopener" data-qa-skip>apis.json</a></td><td>APIs.io manifest pointing to the OpenAPI spec, Postman collection and Skill.</td></tr>
+            <tr><td><a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter/tree/main/examples" target="_blank" rel="noopener" data-qa-skip>examples/pipeline.csv</a></td><td>12 fictional deals that exercise every flag and formula.</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="stack" style="margin-top:18px">
-        <div class="code-block"><span class="prompt">$</span> python3 deal_pipeline.py serve examples/pipeline.csv --port 8765
+      <pre class="code-block"><span class="prompt">$</span> python3 deal_pipeline.py serve examples/pipeline.csv --port 8765
 <span class="prompt">$</span> curl -sS http://127.0.0.1:8765/deals
-<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</div>
-      </div>
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</pre>
     </div>
   </section>
 
-  <section>
+  <section class="alt">
     <div class="wrap">
       <h2>How the CLI scores a row</h2>
       <p class="section-lede">The same formulas are written in the README and the agent Skill, so a spreadsheet, the CLI and the local API agree on one number. Money rounds to 2 decimals and percents to 1 decimal.</p>
@@ -438,11 +447,11 @@
       </details>
       <details>
         <summary>What does the $89 pack add?</summary>
-        <p>The paid pack adds a 500-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $89 purchase on <a href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-faq" target="_blank" rel="noopener">Gumroad</a> with a 60-day money-back guarantee.</p>
+        <p>The paid pack adds a 500-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $89 purchase on <a href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-faq" target="_blank" rel="noopener" data-qa-skip>Gumroad</a> with a 60-day money-back guarantee.</p>
       </details>
       <details>
         <summary>How is the starter licensed?</summary>
-        <p>The CLI, docs, OpenAPI spec, Postman collection and Skill in <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">the starter repository</a> are MIT licensed. The paid pack is a separate one-time purchase.</p>
+        <p>The CLI, docs, OpenAPI spec, Postman collection and Skill in <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener" data-qa-skip>the starter repository</a> are MIT licensed. The paid pack is a separate one-time purchase.</p>
       </details>
     </div>
   </section>
@@ -450,12 +459,12 @@
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <p><b style="color:var(--ink)">Real Estate Wholesaler Deal Pipeline Ops Pack</b><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>. Sample rows are fictional, not live market data. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.</p>
+      <p><b>Real Estate Wholesaler Deal Pipeline Ops Pack</b><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener" data-qa-skip>benthepythondev</a>. Sample rows are fictional, not live market data. Support: <a href="mailto:benthepythondev0@gmail.com" data-qa-skip>benthepythondev0@gmail.com</a>.</p>
       <p style="margin-top:12px">The 70% rule is a screening heuristic. Confirm ARV, repair costs and local contract rules before making an offer.</p>
     </div>
     <div class="foot-links">
-      <a href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-footer" target="_blank" rel="noopener">Buy the pack, $89</a>
-      <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener">Free CLI on GitHub</a>
+      <a href="https://benthepythondev.gumroad.com/l/jlyufu?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=real-estate-wholesaler-deal-ops-pack" data-cta="buy-footer" target="_blank" rel="noopener" data-qa-skip>Buy the pack, $89</a>
+      <a href="https://github.com/benthepythondev00/real-estate-wholesaler-deal-ops-pack-starter" target="_blank" rel="noopener" data-qa-skip>Free CLI on GitHub</a>
       <a href="llms.txt">llms.txt for AI crawlers</a>
       <a href="/">Other tools</a>
     </div>
@@ -512,7 +521,7 @@
     if(!(arv > 0) || !(repairs >= 0) || !(fee >= 0) || !(price > 0)){
       out.mao.textContent = "n/a"; out.spread.textContent = "n/a"; out.equity.textContent = "n/a";
       out.verdict.className = "verdict bad";
-      out.verdict.innerHTML = "Enter an ARV and contract price above 0 with repairs and fee at 0 or more.";
+      out.verdict.textContent = "Enter an ARV and contract price above 0 with repairs and fee at 0 or more.";
       return;
     }
     var mao = arv * 0.70 - repairs - fee;
