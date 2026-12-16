@@ -1,0 +1,48 @@
+# Arbeitsagentur Jobs Ops Pack: free starter CLI (job-ops)
+
+> job-ops is a free MIT-licensed Python CLI that normalizes Arbeitsagentur job exports (CSV or JSON) into a duplicate-free alert feed. It maps column aliases, flags bad salaries, timestamps, URLs and booleans, writes a Google Sheets-ready CSV and can emit only new or changed jobs per monitor id.
+
+- Tool page: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/
+- Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/arbeitsagentur-jobs-ops-pack
+- Paid pack ($99 one-time): https://benthepythondev.gumroad.com/l/zepsx?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- Buyer guide: https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/
+- License: MIT
+- Requirements: Python 3.11+, standard library only
+
+## Quickstart
+
+```bash
+python3 job_ops.py normalize examples/sample_jobs.csv --out out
+python3 job_ops.py audit examples/sample_jobs.csv
+python3 job_ops.py monitor examples/sample_jobs.csv --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs
+python3 job_ops.py payback
+```
+
+## Commands
+
+- `normalize INPUT --out DIR [--strict]`: writes jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv, report.json.
+- `audit INPUT [--strict]`: prints the JSON report, writes nothing.
+- `monitor INPUT --state FILE --out DIR [--monitor-id ID] [--dry-run] [--now ISO8601] [--strict]`: writes new_jobs.jsonl, new_jobs.json, new_jobs.csv, duplicates.csv, report.json and updates the state file for new or changed jobs only.
+- `payback [--hours-saved-weekly N] [--hourly-rate N] [--saas-monthly N] [--pack-price N]`: returns monthly time value, monthly benefit, payback days and first-year net.
+
+## Input schema
+
+Canonical fields and accepted aliases:
+job_id (id, reference, ref), title (job_title, position), occupation, employer (company, entity_name), city (location), region, remote (home_office_possible), remote_type, full_time, published_at, entry_date, url, salary (comp_amount, metric_value), currency, source, captured_at.
+
+The pack's 5-column schema maps as: id to job_id, entity_name to employer, metric_value to salary.
+
+## Output schema
+
+jobs_handoff.json: {generated_by, count, jobs: [{job_id, title, occupation, employer, city, region, remote, remote_type, full_time, published_at, entry_date, url, salary, currency, source, captured_at}]}
+
+sheets.csv headers: Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL
+
+## Limits
+
+No scraping, no API calls, no outreach, no hosted storage. Invalid salaries, timestamps, dates, URLs and booleans are flagged and replaced with empty or false values; negative salaries are kept and flagged. Duplicate job ids are written to duplicates.csv and dropped from the handoff. Monitor fingerprints exclude captured_at. Output is deterministic for the same input.
+
+## Paid pack
+
+The $99 one-time Arbeitsagentur Jobs Ops Pack adds a 3-node n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart playbook:
+https://benthepythondev.gumroad.com/l/zepsx?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles

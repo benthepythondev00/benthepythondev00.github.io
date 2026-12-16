@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arbeitsagentur-jobs-ops-pack"
+version = "1.0.0"
+description = "Free CLI that normalizes Arbeitsagentur job exports into a clean, duplicate-free alert feed."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "benthepythondev"}]
+
+[project.scripts]
+job-ops = "job_ops:main"
+
+[tool.setuptools]
+py-modules = ["job_ops"]
