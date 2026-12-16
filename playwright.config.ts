@@ -7,6 +7,7 @@ const PORT = Number(process.env.PW_PORT || 44000 + ([...process.cwd()].reduce((s
 
 export default defineConfig({
   testDir: 'e2e',
+  fullyParallel: true,
   workers: 1,
   timeout: 120_000,
   // A full-page screenshot of a long page fails on a container with a 64 MB /dev/shm ("Unable to capture
