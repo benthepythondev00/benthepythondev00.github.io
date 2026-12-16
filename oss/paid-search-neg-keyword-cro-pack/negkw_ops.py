@@ -469,12 +469,13 @@ class _PageParser(HTMLParser):
         self.h2 = 0
         self.form_fields = 0
         self.buttons = 0
-        self.links: list[tuple[str, str]] = []
+        self.links: list[tuple[str, str, str]] = []
         self.images: list[str | None] = []
         self.has_jsonld = False
         self.body_chunks: list[str] = []
         self._anchor_href: str | None = None
         self._anchor_text: list[str] = []
+        self._anchor_hooks: str = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = {k.lower(): (v or "") for k, v in attrs}
@@ -501,6 +502,9 @@ class _PageParser(HTMLParser):
         elif tag == "a":
             self._anchor_href = data.get("href", "")
             self._anchor_text = []
+            self._anchor_hooks = " ".join(
+                part for part in (data.get("class", ""), data.get("id", "")) if part
+            )
         elif tag == "img":
             self.images.append(data.get("alt") if "alt" in data else None)
         elif tag == "script":
@@ -511,9 +515,14 @@ class _PageParser(HTMLParser):
         if tag == "title":
             self.in_title = False
         elif tag == "a" and self._anchor_href is not None:
-            self.links.append((self._anchor_href, "".join(self._anchor_text).strip()))
+            self.links.append((
+                self._anchor_href,
+                "".join(self._anchor_text).strip(),
+                self._anchor_hooks,
+            ))
             self._anchor_href = None
             self._anchor_text = []
+            self._anchor_hooks = ""
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
@@ -526,6 +535,10 @@ class _PageParser(HTMLParser):
 CTA_RE = re.compile(
     r"\b(get started|start|buy|book|order|shop|try|download|subscribe|sign up|"
     r"contact|request|call now|add to cart|checkout|quote|schedule|enquire|inquire)\b",
+    re.I,
+)
+CTA_HOOK_RE = re.compile(
+    r"\b(cta|btn-primary|primary-cta|call-to-action|cta-button|button-primary)\b",
     re.I,
 )
 TRUST_RE = re.compile(
@@ -545,8 +558,8 @@ def cro_audit(path: str) -> dict:
     viewport = parser.meta.get("viewport", "").strip()
     links = parser.links
     cta_hits = []
-    for href, label in links:
-        if CTA_RE.search(label) or CTA_RE.search(href):
+    for href, label, hooks in links:
+        if CTA_RE.search(label) or CTA_RE.search(href) or CTA_HOOK_RE.search(hooks):
             cta_hits.append(label or href)
     if parser.buttons:
         cta_hits.append(f"{parser.buttons} button(s)")
@@ -554,7 +567,7 @@ def cro_audit(path: str) -> dict:
         href.lower().startswith(("mailto:", "tel:"))
         or re.search(r"contact|support", href, re.I)
         or re.search(r"contact|support", label, re.I)
-        for href, label in links
+        for href, label, _hooks in links
     )
     missing_alts = sum(1 for alt in parser.images if not (alt or "").strip())
     checks = [

@@ -263,6 +263,33 @@ class CroTest(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["score"], 100)
 
+    def test_primary_cta_accepts_a_style_hook_without_cta_wording(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "hook.html"
+            path.write_text(
+                "<html><head><title>Landing page title</title>"
+                "<meta name=\"description\" content=\"" + "x" * 60 + "\">"
+                "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+                "</head><body><h1>One</h1><p>Privacy policy and guarantee.</p>"
+                "<a class=\"btn-primary\" href=\"/next\">Continue</a>"
+                "<a href=\"mailto:a@example.com\">Support</a>"
+                "<script type=\"application/ld+json\">{}</script></body></html>",
+                encoding="utf-8",
+            )
+            r = run_cli("cro", str(path))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            report = json.loads(r.stdout)
+            cta = next(c for c in report["checks"] if c["name"] == "primary_cta")
+            self.assertTrue(cta["passed"], cta)
+            self.assertEqual(report["score"], 100)
+
+    def test_the_starter_page_passes_its_own_cro_audit(self):
+        r = run_cli("cro", str(PAGE))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        report = json.loads(r.stdout)
+        self.assertEqual(report["findings"], [])
+        self.assertEqual(report["score"], 100)
+
 
 class PaybackTest(unittest.TestCase):
     def test_default_payback_matches_the_pack_defaults(self):
@@ -345,7 +372,7 @@ class DocsAndSeoTest(unittest.TestCase):
             html,
         )
         self.assertIn('<meta name="robots" content="noindex,follow">', html)
-        self.assertNotRegex(html, r"fonts\.googleapis|fonts\.gstatic|<script src=")
+        self.assertNotRegex(html, r"fonts\.googleapis|fonts\.gstatic|<script src=\"http")
         blocks = re.findall(
             r'<script type="application/ld\+json">(.*?)</script>', html, re.S
         )
@@ -403,8 +430,71 @@ class DocsAndSeoTest(unittest.TestCase):
         html = PAGE.read_text(encoding="utf-8")
         self.assertIn("22 rows", html)
         self.assertIn("13", html)
-        self.assertIn("11 exact negatives", html)
-        self.assertIn("3 phrase negatives", html)
+        self.assertIn("Exact recommendations</td><td>11", html)
+        self.assertIn("Phrase recommendations</td><td>3", html)
+
+    def test_page_has_self_hosted_fonts_and_dark_mode_tokens(self):
+        html = PAGE.read_text(encoding="utf-8")
+        self.assertIn('@font-face{font-family:"IBM Plex Sans"', html)
+        self.assertIn('@font-face{font-family:"IBM Plex Mono"', html)
+        self.assertIn("@media (prefers-color-scheme: dark)", html)
+        self.assertIn("color-scheme:light dark", html)
+        for font in (
+            "ibm-plex-sans-latin-400-normal.woff2",
+            "ibm-plex-sans-latin-600-normal.woff2",
+            "ibm-plex-mono-latin-400-normal.woff2",
+        ):
+            self.assertTrue((STARTER / "fonts" / font).is_file(), font)
+            self.assertIn(f"fonts/{font}", html)
+
+    def test_page_avoids_the_qa_flagged_ai_slop_patterns(self):
+        html = PAGE.read_text(encoding="utf-8")
+        self.assertNotIn("linear-gradient", html)
+        self.assertNotIn("radial-gradient", html)
+        self.assertNotIn("text-transform:uppercase", html)
+        self.assertNotIn("letter-spacing:.09em", html)
+        self.assertNotRegex(html, r"FREE OSS STARTER|&middot; MIT &middot;")
+        self.assertNotIn("box-shadow", html)
+        h1 = re.search(r"<h1>(.*?)</h1>", html, re.S).group(1)
+        self.assertLessEqual(len(h1), 36)
+        self.assertIn("negkw-ops", h1)
+        # Mobile tables keep horizontal scroll inside the wrapper; identifiers never break mid-word.
+        self.assertIn(".table-wrap{overflow-x:auto", html)
+        self.assertIn("td code,th code{white-space:nowrap}", html)
+        self.assertIn("table{width:100%;min-width:680px", html)
+        self.assertNotIn("overflow-wrap:anywhere", html)
+        self.assertNotIn("table{min-width:0", html)
+        self.assertNotIn("min-width:0;font-size:13px", html)
+
+    def test_page_has_gtm_and_first_party_attribution_forwarding(self):
+        html = PAGE.read_text(encoding="utf-8")
+        self.assertIn("GTM-PQG7BMFT", html)
+        self.assertIn('<script src="attrib.js"></script>', html)
+        attrib = (STARTER / "attrib.js").read_text(encoding="utf-8")
+        for needle in (
+            "gclid",
+            "fbclid",
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_term",
+            "utm_content",
+            "lr_touch",
+            "localStorage",
+            "sessionStorage",
+            "document.cookie",
+            "a[data-gumroad-checkout]",
+            "u.searchParams.set(k, t[k])",
+        ):
+            self.assertIn(needle, attrib)
+        self.assertRegex(attrib, r"closest\('a\[data-gumroad-checkout\]'\)")
+        checkout_links = re.findall(
+            r"<a\b[^>]*data-gumroad-checkout[^>]*>", html
+        )
+        self.assertGreaterEqual(len(checkout_links), 3)
+        for link in checkout_links:
+            self.assertIn('data-pack-slug="paid-search-negative-keyword-cro-pack"', link)
+            self.assertIn('data-pack-price="69"', link)
 
 
 if __name__ == "__main__":
