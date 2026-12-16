@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Intelligence CLI, Free Market Snapshot Analyzer</title>
+<meta name="description" content="Free MIT Python CLI and local JSON API for crypto market snapshots: liquidity, drawdown from ATH, market cap cross-check and risk flags.">
+<link rel="canonical" href="https://benthepythondev00.github.io/crypto-intelligence-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/crypto-intelligence-ops-pack/llms.txt" title="LLM reference">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="benthepythondev">
+<meta property="og:title" content="Crypto Intelligence CLI, Free Market Snapshot Analyzer">
+<meta property="og:description" content="Audit a crypto snapshot CSV for volume to market cap, drawdown from ATH and market cap mismatches. Free MIT Python CLI and local JSON API.">
+<meta property="og:url" content="https://benthepythondev00.github.io/crypto-intelligence-ops-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/crypto-intelligence-ops-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crypto Intelligence CLI and market snapshot analyzer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crypto Intelligence CLI, Free Market Snapshot Analyzer">
+<meta name="twitter:description" content="Free MIT Python CLI and local API for crypto market snapshots: liquidity, drawdown, implied market cap and flags.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/crypto-intelligence-ops-pack/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "benthepythondev", "item": "https://benthepythondev00.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "Crypto Intelligence Ops Pack Starter", "item": "https://benthepythondev00.github.io/crypto-intelligence-ops-pack/"}
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Crypto Intelligence CLI",
+      "description": "Zero-dependency Python CLI and local read-only HTTP API that audits a crypto market snapshot CSV for volume to market cap, drawdown from all-time high, implied market cap cross-check and risk flags.",
+      "codeRepository": "https://github.com/benthepythondev00/crypto-intelligence-ops-pack-starter",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.9+",
+      "license": "https://github.com/benthepythondev00/crypto-intelligence-ops-pack-starter/blob/main/LICENSE",
+      "url": "https://benthepythondev00.github.io/crypto-intelligence-ops-pack/",
+      "author": {"@type": "Organization", "name": "benthepythondev", "url": "https://benthepythondev.gumroad.com/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Crypto Intelligence Ops Pack",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n, Notion, Excel, Google Sheets",
+      "url": "https://benthepythondev00.github.io/crypto-intelligence-ops-pack/",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/gkjhpr",
+      "description": "One-time $59 operational kit for crypto data teams: 400-row sample dataset, importable 3-node n8n workflow, Notion workspace blueprint, ROI spreadsheet calculator and setup playbook.",
+      "offers": {
+        "@type": "Offer",
+        "price": "59.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/gkjhpr"
+      },
+      "featureList": [
+        "400-row structured sample dataset with id, entity_name, metric_value, currency and captured_at columns",
+        "Importable 3-node n8n workflow JSON",
+        "Notion workspace blueprint for tables, pipelines and operational alerts",
+        "Editable ROI spreadsheet calculator",
+        "Quickstart setup playbook"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the free crypto CLI fetch live prices or on-chain data?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The CLI computes from the CSV you supply. You enter price, market cap, 24 hour volume, circulating supply and all-time high from your own exchange export or data provider. It does not scrape exchanges, call a data API or read on-chain contracts."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does the snapshot calculator do?",
+          "acceptedAnswer": {"@type": "Answer", "text": "It computes volume to market cap as volume divided by market cap times 100, drawdown from the all-time high as price minus ATH divided by ATH times 100, and implied market cap as price times circulating supply. The CLI uses the same formulas on every row."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sample data real market data?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The 12 example assets are fictional names and numbers so you can test the schema and every flag before loading your own snapshot."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does the $59 pack add?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The paid pack adds a 400-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $59 purchase on Gumroad with a 60-day money-back guarantee."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --paper:#F1F4F2;
+    --white:#FFFFFF;
+    --tone:#E3EAE6;
+    --tone-2:#EDF1EF;
+    --ink:#0F1D2B;
+    --muted:#4D5E6B;
+    --link:#0B5577;
+    --line:#C7D2CE;
+    --panel:#0F1D2B;
+    --panel-2:#172B3D;
+    --panel-ink:#EAF0F4;
+    --panel-muted:#A6B6C2;
+    --panel-line:#2A4054;
+    --warn:#B4450F;
+    --warn-panel:#FFB38A;
+    --ok:#0F6B4F;
+    --gutter:clamp(18px,4vw,48px);
+    --max:1160px;
+    --display:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.55}
+  a{color:var(--link);text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--ink)}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid rgba(11,85,119,.4);outline-offset:2px}
+  code,pre{font-family:var(--mono)}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--white);padding:10px 14px;z-index:20}
+  .skip-link:focus{left:12px;top:12px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  header.site{background:var(--paper);padding:14px 0}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:5px;background:var(--ink);color:var(--white);font-family:var(--mono);font-size:12px;font-weight:500}
+  .site-nav{display:flex;gap:20px;align-items:center;font-size:15px;flex-wrap:wrap}
+  .site-nav a{color:var(--ink);text-decoration:none}
+  .site-nav a:hover{color:var(--link);text-decoration:underline}
+  .nav-cta{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:var(--white)!important;padding:8px 16px;border-radius:5px;font-weight:600;text-decoration:none!important}
+  .nav-cta:hover{background:#1E3446;color:var(--white)}
+  .hero{padding:clamp(40px,6vw,84px) 0 clamp(44px,6vw,76px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:start}
+  h1{font-family:var(--display);font-size:clamp(2.1rem,3.6vw,3.15rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+  .lede{font-size:clamp(17px,1.8vw,20px);color:var(--muted);max-width:54ch;margin:0 0 24px;text-wrap:pretty}
+  .actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:0 0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:5px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+  .btn-primary{background:var(--ink);color:var(--white)}
+  .btn-primary:hover{background:#1E3446;color:var(--white)}
+  .text-link{font-weight:600;color:var(--link);text-underline-offset:4px}
+  .facts{margin:0;color:var(--muted);font-size:14.5px}
+  .audit{background:var(--panel);color:var(--panel-ink);border-radius:10px;overflow:hidden;min-width:0}
+  .audit-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--panel-2);font-size:13px;color:var(--panel-muted)}
+  .audit-head code{color:var(--panel-ink);font-size:12.5px}
+  .audit-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px}
+  .audit-stats b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .audit-stats span{display:block;margin-top:4px;font-size:12.5px;color:var(--panel-muted)}
+  .audit-table{width:100%;border-collapse:collapse;font-size:13px}
+  .audit-table th,.audit-table td{padding:9px 18px;text-align:left;vertical-align:top}
+  .audit-table th{font-size:12.5px;font-weight:600;color:var(--panel-muted);background:var(--panel-2)}
+  .audit-table td{border-top:1px solid var(--panel-line)}
+  .audit-table td:nth-child(2),.audit-table td:nth-child(3){font-variant-numeric:tabular-nums;white-space:nowrap}
+  .audit-table .flag{color:var(--warn-panel);font-family:var(--mono);font-size:11.5px}
+  .audit-table .flag.none{color:var(--panel-muted)}
+  .audit-cmd{margin:0;padding:14px 18px 16px;background:#0A141F;color:var(--panel-ink);font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+  .prompt{color:var(--warn-panel)}
+  section{padding:clamp(44px,6vw,72px) 0}
+  h2{font-family:var(--display);font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+  h3{font-family:var(--display);font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+  .section-lede{color:var(--muted);max-width:66ch;margin:0 0 28px}
+  .band-white{background:var(--white)}
+  .band-tone{background:var(--tone)}
+  .checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+  .deflist{margin:0}
+  .deflist div{padding:14px 0}
+  .deflist dt{margin:0 0 4px}
+  .deflist dt code{font-size:13.5px;background:var(--tone);padding:2px 6px;border-radius:3px;overflow-wrap:anywhere}
+  .deflist dd{margin:0;color:var(--muted);font-size:15.5px}
+  .formula-table{width:100%;border-collapse:collapse;background:var(--white);font-size:15px}
+  .formula-table th,.formula-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .formula-table th{background:var(--tone);font-size:13.5px;font-weight:600;color:var(--ink)}
+  .formula-table tr:last-child td{border-bottom:0}
+  .formula-table td code{font-size:13px;overflow-wrap:anywhere}
+  .table-scroll{overflow-x:auto;max-width:100%}
+  .calc-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
+  .calc{background:var(--tone-2);border-radius:10px;padding:clamp(18px,2.6vw,28px)}
+  .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+  .calc-grid .full{grid-column:1 / -1}
+  label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+  input[type=number]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;font-family:var(--mono);font-size:15px;background:var(--white);color:var(--ink);font-variant-numeric:tabular-nums}
+  input[type=number]:focus{outline:3px solid rgba(11,85,119,.35);border-color:var(--link)}
+  .calc-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:18px}
+  .stat .k{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .stat .v{display:block;font-family:var(--display);font-size:clamp(20px,2.4vw,27px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .verdict{margin:16px 0 0;font-size:14.5px;color:var(--muted)}
+  .verdict strong{color:var(--ok)}
+  .verdict.bad strong{color:var(--warn)}
+  .flag-list{display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:16px 0 0;list-style:none}
+  .flag-list li{font-family:var(--mono);font-size:12px;background:var(--white);border-radius:3px;padding:4px 8px;color:var(--ink)}
+  .pack-band{background:var(--ink);color:var(--panel-ink);padding:clamp(48px,6vw,76px) 0}
+  .pack-band h2{color:var(--white)}
+  .pack-band p{color:#C7D5DF}
+  .pack-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+  .price-line{display:flex;align-items:baseline;gap:10px;margin:20px 0 8px;flex-wrap:wrap}
+  .price-line b{font-family:var(--display);font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;letter-spacing:-.03em;color:var(--white)}
+  .price-line span{color:var(--panel-muted);font-size:15px}
+  .pack-band .btn-primary{background:var(--white);color:var(--ink)}
+  .pack-band .btn-primary:hover{background:#DCE8EB;color:var(--ink)}
+  .pack-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .pack-list li{padding:12px 14px;background:var(--panel-2);border-radius:5px;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+  .pack-list b{font-weight:600;color:var(--white)}
+  .pack-list span{color:var(--panel-muted);font-size:14.5px}
+  .dev-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,3.5vw,44px);align-items:start}
+  .file-table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--white)}
+  .file-table th,.file-table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .file-table th{background:var(--tone);font-size:13px;font-weight:600}
+  .file-table tr:last-child td{border-bottom:0}
+  .file-table td code{font-size:13px;overflow-wrap:anywhere}
+  .code-block{margin:0;background:var(--panel);color:var(--panel-ink);border-radius:8px;padding:18px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+  .dev-note{margin:14px 0 0;color:var(--muted);font-size:14.5px}
+  .faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
+  .faq-grid article{padding:0}
+  .faq-grid h3{font-size:17.5px;margin:0 0 6px}
+  .faq-grid p{margin:0;color:var(--muted);font-size:15.5px}
+  .faq-grid code{font-size:13px;overflow-wrap:anywhere}
+  .foot{background:var(--tone);padding:30px 0 42px;color:var(--muted);font-size:14px}
+  .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot-grid p{margin:0 0 8px}
+  .foot-links{display:flex;flex-direction:column;gap:8px}
+  .foot-links a{color:var(--ink)}
+  @media (max-width:900px){
+    .hero-grid,.checks,.calc-layout,.pack-grid,.dev-grid,.faq-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    body{font-size:16px}
+    .site-inner{flex-wrap:wrap;gap:10px}
+    .site-nav{gap:14px;font-size:14px}
+    .calc-grid,.calc-out{grid-template-columns:1fr}
+    .audit-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .audit-table th:nth-child(2),.audit-table td:nth-child(2){display:none}
+    .audit-table th,.audit-table td{padding:8px 12px}
+    .audit-head,.audit-stats,.audit-cmd{padding-left:12px;padding-right:12px}
+    .actions .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth}
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BP</span><span>benthepythondev</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="https://github.com/benthepythondev00/crypto-intelligence-ops-pack-starter" target="_blank" rel="noopener">GitHub</a>
+      <a href="llms.txt">llms.txt</a>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/gkjhpr?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=crypto-intelligence-ops-pack" data-cta="buy-nav" target="_blank" rel="noopener">Get the pack, $59</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Crypto snapshot audit, one command</h1>
+        <p class="lede">Check a crypto market snapshot CSV for liquidity, drawdown and market cap mismatches with a free Python CLI. No packages, no account, no exchange connection.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/benthepythondev00/crypto-intelligence-ops-pack-starter" target="_blank" rel="noopener">Open the CLI on GitHub</a>
+          <a class="text-link" href="#calculator">Try the snapshot calculator</a>
+        </div>
+        <p class="facts">Python 3.9+, zero dependencies, MIT license, OpenAPI 3.1 and Postman collection included.</p>
+      </div>
+      <div class="audit" aria-label="Example CLI output on the 12 asset sample snapshot">
+        <div class="audit-head">
+          <code>examples/snapshot.csv</code>
+          <span>12 fictional assets scored</span>
+        </div>
+        <div class="audit-stats">
+          <div><b>$35.62B</b><span>total market cap</span></div>
+          <div><b>$4.44B</b><span>24h volume</span></div>
+          <div><b>3</b><span>thin liquidity</span></div>
+          <div><b>3</b><span>deep drawdown</span></div>
+        </div>
+        <table class="audit-table">
+          <thead><tr><th scope="col">Asset</th><th scope="col">Drawdown</th><th scope="col">Flags</th></tr></thead>
+          <tbody>
+            <tr><td>Northwind Coin</td><td>-53.8%</td><td><span class="flag none">none</span></td></tr>
+            <tr><td>Helios Network</td><td>-66.0%</td><td><span class="flag">high_turnover, mcap_mismatch</span></td></tr>
+            <tr><td>Orbital Finance</td><td>-76.7%</td><td><span class="flag">thin_liquidity, deep_drawdown</span></td></tr>
+            <tr><td>Solaris Pay</td><td>-77.9%</td><td><span class="flag">thin_liquidity, deep_drawdown</span></td></tr>
+          </tbody>
+        </table>
+        <pre class="audit-cmd"><span class="prompt">$</span> python3 crypto_intel.py \
+    examples/snapshot.csv \
+    --csv reports/audit.csv \
+    --md reports/summary.md \
+    --json reports/audit.json</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-white">
+    <div class="wrap">
+      <h2>What the CLI computes and flags</h2>
+      <p class="section-lede">Every row is validated before any output file is written. Bad numbers stop the run with the CSV line number, so the watchlist you share with a team or a pipeline is not silently wrong.</p>
+      <div class="checks">
+        <div>
+          <h3>Computed columns</h3>
+          <dl class="deflist">
+            <div><dt><code>volume_to_mcap_pct</code></dt><dd>24 hour volume divided by market cap, as a percentage. Below 1% is thin liquidity; above 25% is high turnover.</dd></div>
+            <div><dt><code>drawdown_from_ath_pct</code></dt><dd>Current price against the all-time high. At or below -70% is a deep drawdown; at or above -5% is near the high.</dd></div>
+            <div><dt><code>implied_market_cap_usd</code></dt><dd>Price multiplied by circulating supply, compared with the reported market cap. A gap over 5% raises a mismatch flag.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Flags on each row</h3>
+          <dl class="deflist">
+            <div><dt><code>thin_liquidity</code> and <code>deep_drawdown</code></dt><dd>The two clean-up flags that need a source check first. A low volume to market cap ratio and a large fall from the all-time high are screening signals, not price predictions.</dd></div>
+            <div><dt><code>high_turnover</code> and <code>mcap_mismatch</code></dt><dd>High turnover points at unusual activity. A market cap mismatch often comes from stale data or a different supply definition, so verify the snapshot source.</dd></div>
+            <div><dt><code>spike_24h</code>, <code>crash_24h</code>, <code>bullish_7d</code>, <code>bearish_7d</code></dt><dd>Change flags at plus or minus 20%. Blank change columns stay blank and are flagged as missing instead of being invented.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="wrap calc-layout">
+      <div>
+        <h2>Snapshot calculator</h2>
+        <p class="section-lede">Enter the numbers from your own snapshot. The page computes the same values as the CLI: liquidity is volume divided by market cap times 100, drawdown is price minus all-time high divided by all-time high times 100, and implied market cap is price times circulating supply.</p>
+        <ul class="flag-list" aria-label="Flags the CLI can emit">
+          <li>thin_liquidity</li>
+          <li>high_turnover</li>
+          <li>mcap_mismatch</li>
+          <li>deep_drawdown</li>
+          <li>near_ath</li>
+          <li>spike_24h</li>
+          <li>crash_24h</li>
+          <li>bullish_7d</li>
+          <li>bearish_7d</li>
+        </ul>
+      </div>
+      <form class="calc" id="snapshot-calc" aria-label="Crypto snapshot calculator" novalidate>
+        <div class="calc-grid">
+          <div>
+            <label for="calc-price">Price (USD)</label>
+            <input id="calc-price" name="price" type="number" min="0" step="0.01" value="120" inputmode="decimal">
+          </div>
+          <div>
+            <label for="calc-mcap">Reported market cap (USD)</label>
+            <input id="calc-mcap" name="mcap" type="number" min="0" step="1000000" value="24000000000" inputmode="decimal">
+          </div>
+          <div>
+            <label for="calc-vol">24h volume (USD)</label>
+            <input id="calc-vol" name="vol" type="number" min="0" step="1000000" value="1800000000" inputmode="decimal">
+          </div>
+          <div>
+            <label for="calc-supply">Circulating supply</label>
+            <input id="calc-supply" name="supply" type="number" min="0" step="1000000" value="200000000" inputmode="decimal">
+          </div>
+          <div class="full">
+            <label for="calc-ath">All-time high (USD)</label>
+            <input id="calc-ath" name="ath" type="number" min="0" step="0.01" value="260" inputmode="decimal">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="stat"><span class="k">Volume / mcap</span><span class="v" id="out-liquid">7.5%</span></div>
+          <div class="stat"><span class="k">Drawdown from ATH</span><span class="v" id="out-drawdown">-53.8%</span></div>
+          <div class="stat"><span class="k">Mcap discrepancy</span><span class="v" id="out-mcap">0.0%</span></div>
+        </div>
+        <p class="verdict" id="out-verdict" role="status">No flags at default thresholds. Liquidity is 7.5% of market cap and the price is 53.8% below the all-time high.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="pack-band">
+    <div class="wrap pack-grid">
+      <div>
+        <h2>The $59 Ops Pack</h2>
+        <p>The CLI is free and covers the arithmetic and triage. The paid pack adds the repeatable workspace around the same numbers for a team: sample data, a scheduled workflow, a Notion blueprint, a calculator and a setup playbook.</p>
+        <div class="price-line"><b>$59</b><span>one-time purchase, instant ZIP download</span></div>
+        <p>Gumroad handles VAT and sales tax. 60-day money-back guarantee.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/gkjhpr?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=crypto-intelligence-ops-pack" data-cta="buy-pack" target="_blank" rel="noopener">Buy the Ops Pack</a>
+        </div>
+      </div>
+      <ul class="pack-list">
+        <li><b>400-row sample dataset</b><span>Structured rows with id, entity_name, metric_value, currency and captured_at columns for schema checks.</span></li>
+        <li><b>3-node n8n workflow</b><span>Importable JSON for a scheduled pipeline that reads an HTTP source and appends rows to Google Sheets.</span></li>
+        <li><b>Notion workspace blueprint</b><span>Database views for tables, pipelines and operational alerts.</span></li>
+        <li><b>ROI spreadsheet calculator</b><span>Editable capacity and monthly savings model for your ops team.</span></li>
+        <li><b>Quickstart setup playbook</b><span>Rollout checklist for credential wiring and schedule activation.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-white">
+    <div class="wrap">
+      <h2>Developer files</h2>
+      <p class="section-lede">Every file is public in the GitHub starter repo. Import the Postman collection after you start the local server, or point an agent at the Skill and llms.txt files.</p>
+      <div class="dev-grid">
+        <div class="table-scroll">
+          <table class="file-table">
+            <thead><tr><th scope="col">File</th><th scope="col">Use it for</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/crypto-intelligence-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/assets</code>, <code>/assets/{asset_id}</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
+              <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/crypto-intelligence-ops-pack-starter/main/postman_collection.json" target="_blank" rel="noopener">postman_collection.json</a></td><td>Postman Collection v2.1 with every request.</td></tr>
+              <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/crypto-intelligence-ops-pack-starter/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td><td>Agent Skill for coding assistants and skills directories.</td></tr>
+              <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/crypto-intelligence-ops-pack-starter/main/context7.json" target="_blank" rel="noopener">context7.json</a></td><td>Context7 docs configuration for the starter repository.</td></tr>
+              <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/crypto-intelligence-ops-pack-starter/main/apis.json" target="_blank" rel="noopener">apis.json</a></td><td>APIs.io manifest pointing to the OpenAPI spec, Postman collection and Skill.</td></tr>
+              <tr><td><a href="https://github.com/benthepythondev00/crypto-intelligence-ops-pack-starter/tree/main/examples" target="_blank" rel="noopener">examples/snapshot.csv</a></td><td>12 fictional assets that exercise every flag and formula.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <pre class="code-block"><span class="prompt">$</span> python3 crypto_intel.py serve \
+    examples/snapshot.csv --port 8765
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/assets
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</pre>
+          <p class="dev-note">Start the server, then call <code>/assets</code>, <code>/assets/{asset_id}</code>, <code>/summary</code>, <code>/schema</code> or <code>/health</code>. The same scored rows power the Markdown, CSV and JSON outputs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How the CLI scores a row</h2>
+      <p class="section-lede">The same formulas are written in the README and the agent Skill, so a spreadsheet, the CLI and the local API agree on one number. Money rounds to 2 decimals and percents to 1 decimal.</p>
+      <div class="table-scroll">
+        <table class="formula-table">
+          <thead><tr><th scope="col">Column</th><th scope="col">Formula</th></tr></thead>
+          <tbody>
+            <tr><td><code>implied_market_cap_usd</code></td><td><code>price_usd * circulating_supply</code></td></tr>
+            <tr><td><code>mcap_discrepancy_pct</code></td><td><code>(market_cap_usd - implied_market_cap_usd) / implied_market_cap_usd * 100</code></td></tr>
+            <tr><td><code>volume_to_mcap_pct</code></td><td><code>volume_24h_usd / market_cap_usd * 100</code></td></tr>
+            <tr><td><code>drawdown_from_ath_pct</code></td><td><code>(price_usd - ath_usd) / ath_usd * 100</code></td></tr>
+            <tr><td><code>flags</code></td><td>Comma-separated list from the flag table in the README</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-white">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq-grid">
+        <article>
+          <h3>Does the free CLI fetch live prices or on-chain data?</h3>
+          <p>No. The CLI computes from the CSV you supply. You enter price, market cap, 24 hour volume, circulating supply and all-time high from your own exchange export or data provider. It does not scrape exchanges, call a data API or read on-chain contracts.</p>
+        </article>
+        <article>
+          <h3>What input columns are required?</h3>
+          <p><code>asset_id</code>, <code>symbol</code>, <code>name</code>, <code>price_usd</code>, <code>market_cap_usd</code>, <code>volume_24h_usd</code>, <code>circulating_supply</code> and <code>ath_usd</code>. Optional columns include <code>change_24h_pct</code>, <code>change_7d_pct</code>, <code>sector</code>, <code>chain</code> and <code>captured_at</code>. Extra columns you add are preserved in the enriched CSV.</p>
+        </article>
+        <article>
+          <h3>Is the sample data real?</h3>
+          <p>No. The 12 example assets use fictional names, prices and supplies so you can test the schema and every flag before loading your own snapshot.</p>
+        </article>
+        <article>
+          <h3>What does the $59 pack add?</h3>
+          <p>The paid pack adds a 400-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart setup playbook. It is a one-time $59 purchase on <a href="https://benthepythondev.gumroad.com/l/gkjhpr?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=crypto-intelligence-ops-pack" data-cta="buy-faq" target="_blank" rel="noopener">Gumroad</a> with a 60-day money-back guarantee.</p>
+        </article>
+        <article>
+          <h3>How is the starter licensed?</h3>
+          <p>The CLI, docs, OpenAPI spec, Postman collection and Skill in <a href="https://github.com/benthepythondev00/crypto-intelligence-ops-pack-starter" target="_blank" rel="noopener">the starter repository</a> are MIT licensed. The paid pack is a separate one-time purchase.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p><b style="color:var(--ink)">Crypto Intelligence Ops Pack</b><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>. Sample rows are fictional, not live market data. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.</p>
+      <p>The flag thresholds are screening heuristics, not investment advice. Check the source data before acting on a flag.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://benthepythondev.gumroad.com/l/gkjhpr?utm_source=landing_page&amp;utm_medium=oss_funnel&amp;utm_campaign=crypto-intelligence-ops-pack" data-cta="buy-footer" target="_blank" rel="noopener">Buy the pack, $59</a>
+      <a href="https://github.com/benthepythondev00/crypto-intelligence-ops-pack-starter" target="_blank" rel="noopener">Free CLI on GitHub</a>
+      <a href="llms.txt">llms.txt for AI crawlers</a>
+      <a href="/">Other tools</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function capture(){
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    try{
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
+  }
+  var attr = capture();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:"pricing_view", product:"crypto-intelligence-ops-pack", price:59, currency:"USD"}, attr));
+  document.querySelectorAll("a[data-cta]").forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:"checkout_start", cta:link.getAttribute("data-cta"), product:"crypto-intelligence-ops-pack", price:59, currency:"USD"}, attr));
+    });
+  });
+
+  var form = document.getElementById("snapshot-calc");
+  if(!form) return;
+  var els = {
+    price: document.getElementById("calc-price"),
+    mcap: document.getElementById("calc-mcap"),
+    vol: document.getElementById("calc-vol"),
+    supply: document.getElementById("calc-supply"),
+    ath: document.getElementById("calc-ath")
+  };
+  var out = {
+    liquid: document.getElementById("out-liquid"),
+    drawdown: document.getElementById("out-drawdown"),
+    mcap: document.getElementById("out-mcap"),
+    verdict: document.getElementById("out-verdict")
+  };
+  function pct(n){ return n.toFixed(1) + "%"; }
+  function render(){
+    var price = parseFloat(els.price.value), mcap = parseFloat(els.mcap.value), vol = parseFloat(els.vol.value), supply = parseFloat(els.supply.value), ath = parseFloat(els.ath.value);
+    if(!(price > 0) || !(mcap > 0) || !(vol >= 0) || !(supply > 0) || !(ath > 0)){
+      out.liquid.textContent = "n/a"; out.drawdown.textContent = "n/a"; out.mcap.textContent = "n/a";
+      out.verdict.className = "verdict bad";
+      out.verdict.innerHTML = "<strong>Enter a price, market cap, supply and all-time high above 0, and volume at 0 or more.</strong>";
+      return;
+    }
+    var liquid = vol / mcap * 100;
+    var drawdown = (price - ath) / ath * 100;
+    var implied = price * supply;
+    var discrepancy = (mcap - implied) / implied * 100;
+    out.liquid.textContent = pct(liquid);
+    out.drawdown.textContent = pct(drawdown);
+    out.mcap.textContent = pct(discrepancy);
+    var flags = [];
+    if(liquid < 1.0) flags.push("thin_liquidity");
+    if(liquid > 25.0) flags.push("high_turnover");
+    if(Math.abs(discrepancy) > 5.0) flags.push("mcap_mismatch");
+    if(drawdown <= -70.0) flags.push("deep_drawdown");
+    if(drawdown >= -5.0) flags.push("near_ath");
+    if(!flags.length){
+      out.verdict.className = "verdict";
+      out.verdict.innerHTML = "<strong>No flags at default thresholds.</strong> Liquidity is " + pct(liquid) + " of market cap and the price is " + Math.abs(drawdown).toFixed(1) + "% below the all-time high.";
+    }else{
+      out.verdict.className = "verdict bad";
+      out.verdict.innerHTML = "<strong>Flags:</strong> " + flags.join(", ") + ".";
+    }
+  }
+  form.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
