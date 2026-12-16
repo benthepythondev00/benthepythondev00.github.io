@@ -36,7 +36,11 @@ python3 -m sentimentops alerts templates/sentiment.csv --as-of 2026-12-16 --band
 
 ## Accepted columns
 
-Required: one of `ticker` or `entity_name`; one of `scraped_at` or `captured_at`; and either `sentiment_signal` (`BULLISH`, `NEUTRAL`, `BEARISH`) or a numeric score in `sentiment_score` or `metric_value` (-100 to 100). Optional: `name`, `source`, `mentions_24h` (or `mentions`), `rank`, `rank_24h_ago`, `mention_change_pct`, `engagement_ratio`, `id`. Exports from the Stock Sentiment Intelligence actor on Apify and the paid pack dataset (`id`, `entity_name`, `metric_value`, `currency`, `captured_at`) load directly.
+For explicit sentiment use one of `ticker` or `entity_name`; one of `scraped_at` or `captured_at`; and either `sentiment_signal` (`BULLISH`, `NEUTRAL`, `BEARISH`) or a numeric score in `sentiment_score` or `metric_value` (-100 to 100). Optional: `name`, `source`, `mentions_24h` (or `mentions`), `rank`, `rank_24h_ago`, `mention_change_pct`, `engagement_ratio`, `id`. Exports from the Stock Sentiment Intelligence actor on Apify and the paid pack dataset (`id`, `entity_name`, `metric_value`, `currency`, `captured_at`) load directly.
+
+Keep the full actor header. The CLI recognizes `ticker`, `scraped_at` and `sentiment_signal` with `mentions_24h_ago` or `rank_change`. All five actor labels, including `STRONG_BULLISH` and `STRONG_BEARISH`, describe mention and rank momentum. Read them in `momentum_signal` and sort by mentions. Only independently scored rows enter sentiment calculations. Unavailable indices are null in JSON.
+
+Mention totals sum the latest snapshot per ticker. For weekly article counts, provide one row per ticker per week with the week end, mean signed score and count in `mentions`. See `tests/fixtures/weekly.csv`.
 
 ## Verified sample metrics (2026-12-16, 7-day window)
 

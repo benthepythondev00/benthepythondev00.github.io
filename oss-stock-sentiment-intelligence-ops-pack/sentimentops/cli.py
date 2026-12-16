@@ -61,6 +61,9 @@ def cmd_validate(args) -> int:
     observations, as_of, _ = _load(args)
     tickers = len({o.ticker for o in observations})
     print(f"OK: {len(observations)} observations ({tickers} tickers) validated as of {as_of.isoformat()}")
+    if any(o.momentum_signal for o in observations):
+        scored = sum(o.score is not None for o in observations)
+        print(f"Actor labels describe attention momentum. {scored} rows have a separate sentiment score.")
     return 0
 
 

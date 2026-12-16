@@ -42,9 +42,13 @@ Required alias groups (any one column from each group):
 
 - ticker: `ticker` or `entity_name`
 - timestamp: `scraped_at` or `captured_at` (ISO date or datetime, timezone values converted to UTC)
-- sentiment: `sentiment_signal` (`BULLISH`, `NEUTRAL`, `BEARISH`) or `sentiment_score` / `metric_value` from -100 to 100
+- explicit sentiment or actor momentum as described below. For explicit sentiment use `sentiment_signal` (`BULLISH`, `NEUTRAL`, `BEARISH`) or `sentiment_score` / `metric_value` from -100 to 100
 
 Optional columns: `name`, `source`, `mentions_24h` (or `mentions`), `rank`, `rank_24h_ago`, `mention_change_pct`, `engagement_ratio`, `id` (unique when present). Extra columns such as `upvotes_24h` are ignored.
+
+Keep the full actor header. The CLI recognizes `ticker`, `scraped_at` and `sentiment_signal` with `mentions_24h_ago` or `rank_change`. All five actor labels, including `STRONG_BULLISH` and `STRONG_BEARISH`, describe mention and rank momentum. Read them in `momentum_signal` and sort by mentions. Only independently scored rows enter sentiment calculations. Unavailable indices are null in JSON.
+
+Mention totals sum the latest snapshot per ticker. For weekly article counts, provide one row per ticker per week with the week end, mean signed score and count in `mentions`. See `tests/fixtures/weekly.csv`.
 
 Use `--as-of YYYY-MM-DD` for reproducible results. Without it the CLI uses today. `--days` sets the current and prior window length (default 7).
 
