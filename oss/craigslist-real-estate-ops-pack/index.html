@@ -6,7 +6,10 @@
 <title>Free Craigslist Real Estate Ops CLI (Python) | cl-ops Starter</title>
 <meta name="description" content="Free MIT-licensed Python CLI that cleans Craigslist real estate listing exports: dedupe rows, compute neighborhood and bedroom medians, flag deals and possible scams, score leads and write n8n webhook JSON plus a Notion CSV.">
 <link rel="canonical" href="https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/llms.txt" title="LLM reference">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="benthepythondev">
 <meta property="og:title" content="Free Craigslist Real Estate Ops CLI (Python)">
 <meta property="og:description" content="Normalize Craigslist FSBO and rental exports, flag deals below the local median, score leads and hand off to n8n or Notion with one Python command.">
 <meta property="og:url" content="https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/">
@@ -14,6 +17,9 @@
 <meta name="twitter:title" content="Free Craigslist Real Estate Ops CLI (Python)">
 <meta name="twitter:description" content="Python CLI for Craigslist real estate ops: dedupe, median price, deal flags, lead scores, n8n webhook JSON and Notion CSV.">
 <link rel="icon" href="/favicon.ico">
+<!-- Google Tag Manager: skipped on loopback so local QA stays offline -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,7 +30,7 @@
       "url": "https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/",
       "description": "Free MIT-licensed Python CLI that cleans Craigslist real estate listing exports, computes neighborhood and bedroom medians, flags deals and possible scams, scores leads and writes n8n webhook JSON plus a Notion-ready CSV.",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-16",
       "inLanguage": "en"
     },
     {
@@ -129,130 +135,183 @@
 }
 </script>
 <style>
+  @font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-var.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+  @font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+  @font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
   :root{
-    --paper:#f4f6f8;
-    --panel:#ffffff;
-    --ink:#131a21;
-    --muted:#4b5763;
-    --line:#c7d0d8;
-    --accent:#145a8c;
-    --accent-dark:#0c3d61;
-    --code-bg:#111920;
-    --code-ink:#e6edf3;
-    --ok:#14603c;
-    --warn:#8a4b00;
-    --radius:10px;
+    --paper:#F4F6F9;
+    --panel:#FFFFFF;
+    --ink:#0B1E2E;
+    --muted:#4E6276;
+    --line:#C9D4DF;
+    --line-soft:#E2E9F0;
+    --accent:#C2410C;
+    --accent-dark:#93310A;
+    --teal:#0B6B5C;
+    --teal-soft:#E3F2EE;
+    --amber:#8A5300;
+    --amber-soft:#FFF3DE;
+    --navy:#0B1E2E;
+    --navy-2:#122C42;
+    --code-ink:#E6EEF6;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
     --wrap:1120px;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --radius:4px;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
-  a{color:var(--accent-dark)}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+  a{color:var(--accent-dark);text-decoration-thickness:2px;text-underline-offset:3px}
   a:hover{color:var(--accent)}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:10}
+  code,pre{font-family:var(--mono)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 14px;z-index:20}
   .skip:focus{left:12px;top:12px}
-  .wrap{width:min(100% - 36px,var(--wrap));margin:0 auto}
-  header.site{border-bottom:1px solid var(--line);background:var(--panel)}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em;text-decoration:none;color:var(--ink)}
-  .brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent);color:#fff;font:700 13px/1 var(--mono)}
-  .bar nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+  .wrap{width:min(100% - 40px,var(--wrap));margin:0 auto}
+  header.site{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.01em}
+  .brand span{font-family:var(--sans);font-weight:400;font-size:13.5px;color:var(--muted)}
+  .bar nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px}
   .bar nav a{text-decoration:none;color:var(--muted)}
-  .bar nav a:hover{color:var(--ink)}
-  .hero{padding:52px 0 34px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#ffffff 0%,#f4f6f8 100%)}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:34px;align-items:start}
-  .eyebrow{margin:0 0 12px;font:600 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent-dark)}
-  h1{margin:0 0 16px;font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em}
-  .lead{margin:0 0 22px;font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:66ch}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .btn{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:650;text-decoration:none;border:1px solid transparent;line-height:1.2}
+  .bar nav a:hover{color:var(--ink);text-decoration:underline}
+  .bar nav a.buy{color:var(--accent-dark);font-weight:600}
+  .hero{background:var(--panel);border-bottom:1px solid var(--line);padding:clamp(34px,5.4vw,64px) 0 clamp(30px,4.6vw,52px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(24px,4vw,48px);align-items:start}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,4.6vw,54px);line-height:1.03;letter-spacing:-.035em;margin:0 0 18px;color:var(--ink)}
+  .lede{margin:0 0 22px;font-size:clamp(17px,1.9vw,19.5px);line-height:1.55;color:var(--muted);max-width:58ch}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border:1px solid transparent;border-radius:var(--radius);font-weight:600;text-decoration:none;line-height:1.2}
   .btn-primary{background:var(--accent);color:#fff}
   .btn-primary:hover{background:var(--accent-dark);color:#fff}
   .btn-secondary{background:var(--panel);color:var(--ink);border-color:var(--line)}
   .btn-secondary:hover{border-color:var(--ink);color:var(--ink)}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-  .spec-card h2{margin:0 0 12px;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);font-weight:600}
-  .spec-list{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
-  .spec-list li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:10px}
-  .spec-list li:last-child{border-bottom:0;padding-bottom:0}
-  .spec-list span:first-child{color:var(--muted)}
-  .spec-list strong{text-align:right}
-  main{padding:38px 0 60px}
-  section{padding:26px 0;border-bottom:1px solid var(--line)}
+  .hero-notes{margin:18px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch}
+  .inspector{background:var(--navy);color:var(--code-ink);border-radius:6px;overflow:hidden;box-shadow:0 22px 44px rgba(11,30,46,.18);border:1px solid var(--navy-2)}
+  .insp-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 16px;background:#071521;border-bottom:1px solid var(--navy-2);font-size:12.5px;color:#A9BCD0}
+  .insp-head strong{color:#fff;font-weight:600;font-family:var(--display);font-size:14px;letter-spacing:.01em}
+  .insp-body{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0}
+  .insp-list{border-right:1px solid var(--navy-2);max-height:376px;overflow:auto;padding:8px}
+  .insp-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:3px;color:var(--code-ink);padding:7px 9px;cursor:pointer;font:inherit;font-size:12.5px;line-height:1.35}
+  .insp-row:hover{border-color:#2C4A64;background:#102539}
+  .insp-row[aria-pressed="true"]{border-color:#E0793F;background:#17324A}
+  .insp-row .id{font-family:var(--mono);font-size:12px;color:#fff}
+  .insp-row .price{font-family:var(--mono);font-size:12px;color:#C9D9E8;text-align:right}
+  .insp-row .meta{grid-column:1 / -1;color:#A9BCD0;font-size:11.5px;display:flex;justify-content:space-between;gap:8px}
+  .tag{display:inline-block;padding:1px 6px;border-radius:2px;font-size:11px;font-weight:600}
+  .tag.deal{background:#3B1D0A;color:#FFB58F}
+  .tag.scam{background:#3A2C08;color:#FFD37E}
+  .tag.none{background:#153247;color:#9FB8CD}
+  .tag.med{background:var(--teal-soft);color:var(--teal)}
+  .insp-detail{padding:16px 16px 14px;min-width:0}
+  .insp-detail h3{margin:0 0 2px;font-family:var(--display);font-size:17px;line-height:1.25;color:#fff}
+  .insp-detail .sub{margin:0 0 12px;font-size:12.5px;color:#A9BCD0}
+  .insp-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0 0 12px}
+  .insp-facts div{border-top:1px solid var(--navy-2);padding-top:7px}
+  .insp-facts dt{font-size:11px;color:#93A9BE;margin:0 0 2px}
+  .insp-facts dd{margin:0;font-family:var(--mono);font-size:13px;color:#EAF2FA}
+  .meter{margin:0 0 12px}
+  .meter-track{position:relative;height:7px;background:#1B3A52;border-radius:2px;overflow:hidden}
+  .meter-zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#6E89A1}
+  .meter-fill{position:absolute;top:0;bottom:0;background:#E0793F}
+  .meter-fill.up{background:#6BC9B5}
+  .meter-labels{display:flex;justify-content:space-between;font-size:11px;color:#A9BCD0;margin-top:5px}
+  .insp-code{margin:0;background:#071521;border:1px solid var(--navy-2);border-radius:3px;padding:10px 11px;font-size:11.5px;line-height:1.55;color:#DCE8F3;overflow-x:auto;white-space:pre}
+  .insp-foot{margin:0;padding:9px 16px;border-top:1px solid var(--navy-2);font-size:11.5px;color:#8FA5BA}
+  main{padding:0 0 56px}
+  section{padding:clamp(30px,4.4vw,50px) 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:0}
-  h2{margin:0 0 12px;font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.01em}
-  h3{margin:22px 0 8px;font-size:18px;line-height:1.3}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(25px,3vw,34px);line-height:1.1;letter-spacing:-.025em;margin:0 0 14px;color:var(--ink)}
+  h3{font-family:var(--display);font-weight:600;font-size:18.5px;line-height:1.3;margin:0 0 8px;color:var(--ink)}
   p{margin:0 0 14px;max-width:76ch}
-  .answer{background:var(--panel);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:18px 20px;margin:0 0 18px;font-size:17px}
-  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-  .stat b{display:block;font:700 26px/1.1 var(--mono);letter-spacing:-.02em}
-  .stat span{display:block;margin-top:4px;color:var(--muted);font-size:14px}
-  pre{margin:0 0 14px;padding:16px;border-radius:var(--radius);background:var(--code-bg);color:var(--code-ink);overflow-x:auto;font:14px/1.55 var(--mono);max-width:100%}
-  code{font-family:var(--mono);font-size:.93em;background:#e6ebef;padding:1px 5px;border-radius:4px}
-  pre code{background:transparent;padding:0;font-size:inherit;color:inherit}
-  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin:0 0 16px;max-width:100%}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:540px}
-  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:#e9eef2;font-weight:650;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+  .answer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 3px 3px 0;padding:17px 20px;margin:0 0 20px;font-size:17.5px;max-width:82ch}
+  .two-col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,44px);align-items:start}
+  .file-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .file-list li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+  .file-list code{font-size:13px;color:var(--accent-dark)}
+  .file-list span{color:var(--muted);text-align:right}
+  pre{margin:0 0 16px;padding:14px 16px;border-radius:3px;background:var(--navy);color:var(--code-ink);overflow-x:auto;font-size:13px;line-height:1.55;max-width:100%}
+  code{font-size:.92em;background:#E7EEF5;padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+  pre code{background:transparent;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal}
+  .steps{list-style:none;counter-reset:step;margin:0 0 18px;padding:0;display:grid;gap:18px}
+  .steps>li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+  .steps>li::before{content:counter(step);font-family:var(--display);font-weight:700;font-size:34px;line-height:.95;color:var(--accent);letter-spacing:-.04em}
+  .steps h3{font-size:18px;margin:2px 0 4px}
+  .steps p{margin:0 0 10px;color:var(--muted)}
+  .steps pre{margin:0}
+  .table-wrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:3px;background:var(--panel);max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--panel)}
+  caption{caption-side:top;text-align:left;padding:10px 14px 6px;font-size:13px;color:var(--muted);font-weight:600}
+  th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top;overflow-wrap:anywhere}
+  th{background:#EAF0F6;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
   tr:last-child td{border-bottom:0}
-  td code{white-space:nowrap}
+  td code{white-space:normal}
   .note{font-size:14px;color:var(--muted)}
-  .callout{background:#fff8ec;border:1px solid #e6c78f;border-radius:var(--radius);padding:14px 16px;margin:0 0 16px}
-  .callout strong{color:var(--warn)}
-  .steps{counter-reset:step;list-style:none;margin:0 0 16px;padding:0;display:grid;gap:14px}
-  .steps.start-2{counter-reset:step 1}
-  .steps.start-3{counter-reset:step 2}
-  .steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-  .steps li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font:700 14px/1 var(--mono)}
-  .steps h3{margin:2px 0 4px;font-size:17px}
-  .steps p{margin:0;color:var(--muted)}
-  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
-  .faq summary{cursor:pointer;font-weight:650;font-size:16px}
-  .faq details p{margin:10px 0 0;color:var(--muted)}
-  .cta-band{background:var(--ink);color:#eef2f5;border-radius:var(--radius);padding:26px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-top:12px}
-  .cta-band h2{margin:0 0 6px;color:#fff;font-size:23px}
-  .cta-band p{margin:0;color:#c3ccd4;max-width:62ch}
-  .cta-band .btn-primary{background:#fff;color:var(--ink)}
-  .cta-band .btn-primary:hover{background:#dbe4ec;color:var(--ink)}
-  .cta-band .btn-secondary{background:transparent;color:#fff;border-color:#5b6670}
+  .callout{background:var(--amber-soft);border:1px solid #E5C898;border-left:4px solid var(--amber);border-radius:0 3px 3px 0;padding:13px 16px;margin:0 0 16px;max-width:82ch}
+  .callout strong{color:var(--amber)}
+  .rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin:0 0 22px}
+  .rule-grid h3{margin-bottom:6px}
+  .rule-grid p{margin:0;color:var(--muted)}
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:0 16px;margin-bottom:9px}
+  .faq summary{cursor:pointer;font-weight:600;padding:13px 0;font-size:16px;color:var(--ink)}
+  .faq details p{margin:0 0 13px;color:var(--muted);font-size:15.5px}
+  .file-links{font-size:15px;line-height:2}
+  .file-links a{margin-right:14px;white-space:nowrap}
+  .cta-band{background:var(--navy);color:#DCE8F3;padding:clamp(28px,4.4vw,46px) 0;border-bottom:0}
+  .cta-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:center}
+  .cta-band h2{color:#fff;margin:0 0 8px;font-size:clamp(23px,2.8vw,31px)}
+  .cta-band p{color:#B6C8D9;margin:0;max-width:64ch}
+  .cta-band .cta-row{justify-content:flex-end}
+  .cta-band .btn-primary{background:var(--accent);color:#fff}
+  .cta-band .btn-primary:hover{background:#E05A1F;color:#fff}
+  .cta-band .btn-secondary{background:transparent;color:#fff;border-color:#3E5C77}
   .cta-band .btn-secondary:hover{border-color:#fff;color:#fff}
-  footer.site{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:14px}
+  footer.site{background:#071521;color:#A9BCD0;padding:22px 0 34px;font-size:13.5px}
   footer.site .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  footer.site a{color:var(--muted)}
-  @media (max-width:820px){
-    .hero-grid{grid-template-columns:1fr}
-    .grid-2,.grid-3{grid-template-columns:1fr}
-    .hero{padding-top:34px}
+  footer.site a{color:#DCE8F3}
+  @media (max-width:900px){
+    .hero-grid,.two-col,.cta-grid{grid-template-columns:1fr}
+    .cta-band .cta-row{justify-content:flex-start}
+    .insp-body{grid-template-columns:1fr}
+    .insp-list{border-right:0;border-bottom:1px solid var(--navy-2);max-height:250px}
   }
   @media (max-width:640px){
-    table{min-width:520px;font-size:13px}
-    th,td{padding:8px 10px}
-    td code{white-space:normal;overflow-wrap:anywhere}
+    body{font-size:16px}
+    .wrap{width:min(100% - 28px,var(--wrap))}
+    .bar{gap:10px;padding:10px 0}
+    .bar nav{gap:12px;font-size:13px}
+    .btn{width:100%}
+    .rule-grid{grid-template-columns:1fr}
+    .insp-facts{grid-template-columns:1fr}
+    table.responsive,table.responsive tbody,table.responsive tr,table.responsive td{display:block;width:100%}
+    table.responsive thead{display:none}
+    table.responsive tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+    table.responsive tr:last-child{border-bottom:0}
+    table.responsive td{border:0;padding:3px 0;display:grid;grid-template-columns:minmax(92px,38%) minmax(0,1fr);gap:10px}
+    table.responsive td::before{content:attr(data-label);font-size:12.5px;font-weight:600;color:var(--muted)}
+    .table-wrap{overflow-x:visible}
+    pre,.insp-code{white-space:pre-wrap;overflow-wrap:anywhere}
+    .steps>li{grid-template-columns:34px minmax(0,1fr)}
+    .steps>li::before{font-size:27px}
   }
-  @media (max-width:480px){
-    .wrap{width:min(100% - 24px,var(--wrap))}
-    .btn{width:100%;text-align:center}
-    .bar{padding:12px 0}
-    .bar nav{gap:12px}
-    pre{font-size:12.5px;padding:12px}
-  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="https://benthepythondev00.github.io/"><span class="brand-mark" aria-hidden="true">bp</span><span>benthepythondev / OSS starter</span></a>
+    <a class="brand" href="https://benthepythondev00.github.io/">benthepythondev <span>cl-ops starter</span></a>
     <nav aria-label="Primary">
       <a href="#quickstart">Quickstart</a>
-      <a href="#schema">Input</a>
-      <a href="#median">Median rules</a>
-      <a href="#sample">Sample output</a>
+      <a href="#sample">Sample run</a>
+      <a href="#inputs">Inputs</a>
+      <a href="#rules">Median rules</a>
       <a href="#faq">FAQ</a>
+      <a class="buy" href="https://benthepythondev.gumroad.com/l/vsdwj?utm_source=github_oss&amp;utm_medium=nav&amp;utm_campaign=factory_bundles" data-gumroad>Get the $99 pack</a>
     </nav>
   </div>
 </header>
@@ -261,215 +320,235 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Free OSS starter &middot; MIT &middot; Python 3.11+</p>
         <h1>Craigslist real estate ops, from one Python command</h1>
-        <p class="lead">A free CLI that takes a Craigslist FSBO or rental listing export, maps mixed headers, drops duplicate posts, computes a neighborhood and bedroom median price, flags deals and possible scams, scores each lead and writes files for n8n, Notion and spreadsheets.</p>
+        <p class="lede">A free CLI that takes a Craigslist FSBO or rental listing export, maps mixed headers, drops duplicate posts, computes a neighborhood and bedroom median price, flags deals and possible scams, scores each lead and writes files for n8n, Notion and spreadsheets.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#quickstart">Run the free CLI</a>
-          <a class="btn btn-secondary" href="https://benthepythondev.gumroad.com/l/vsdwj?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles">Get the $99 ops pack</a>
+          <a class="btn btn-secondary" href="https://benthepythondev.gumroad.com/l/vsdwj?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles" data-gumroad>Get the $99 ops pack</a>
         </div>
+        <p class="hero-notes">MIT licensed. Python 3.11 or newer. Standard library only, with no API key and no network calls.</p>
       </div>
-      <aside class="card spec-card" aria-label="Starter facts">
-        <h2>At a glance</h2>
-        <ul class="spec-list">
-          <li><span>Price</span><strong>$0, MIT license</strong></li>
-          <li><span>Runtime</span><strong>Python 3.11+, stdlib only</strong></li>
-          <li><span>Input</span><strong>CSV, JSON, stdin</strong></li>
-          <li><span>Output</span><strong>5 files per run</strong></li>
-          <li><span>Dependencies</span><strong>None</strong></li>
-          <li><span>Network calls</span><strong>None</strong></li>
-          <li><span>Sample run</span><strong>19 of 21 rows accepted, 1 deal</strong></li>
-        </ul>
+      <aside class="inspector" aria-label="Interactive sample run inspector">
+        <div class="insp-head"><strong>Sample run</strong><span>21 rows read, 19 accepted</span></div>
+        <div class="insp-body">
+          <div class="insp-list" id="sample-list" role="group" aria-label="Sample listings"></div>
+          <div class="insp-detail" id="inspector-detail" aria-live="polite">
+            <h3>Loading sample listings</h3>
+            <p class="sub">The inspector needs JavaScript to render the committed sample run. The same rows and numbers are in the tables below.</p>
+          </div>
+        </div>
+        <p class="insp-foot">Computed from examples/sample_listings.csv by cl-ops 1.0.0. Select a listing to inspect its normalized output.</p>
       </aside>
     </div>
   </section>
 
-  <div class="wrap">
-    <section id="what">
+  <section id="what">
+    <div class="wrap">
       <h2>What cl-ops does</h2>
       <p class="answer">cl-ops is a free, MIT-licensed Python command line tool that turns a Craigslist real estate listing export into clean, scored records. It reads CSV or JSON, maps common header aliases onto twelve canonical fields, removes duplicate listings by URL or listing id, computes a median price for each neighborhood and bedroom count, flags deals and possible scam rows, scores each lead from 0 to 100, and writes <code>listings.jsonl</code>, <code>n8n_webhook.json</code>, <code>notion.csv</code>, <code>duplicates.csv</code> and <code>report.json</code>. It runs locally with no account, API key or network call.</p>
-      <div class="grid-3">
-        <div class="stat"><b>3</b><span>median groups used on the sample: two neighborhoods plus one city fallback</span></div>
-        <div class="stat"><b>3</b><span>dedupe rules: URL, listing id, then title plus neighborhood plus price</span></div>
-        <div class="stat"><b>5</b><span>deterministic output files for the same input</span></div>
+      <div class="two-col">
+        <div>
+          <h3>Built for a repeatable listing workflow</h3>
+          <p>The same input always produces byte-identical files, so a daily export can be diffed, loaded into n8n or imported into Notion without manual cleanup. Three dedupe rules run in order: normalized URL, listing id, then title plus neighborhood plus price.</p>
+          <p>Malformed rows are kept with null values and row-numbered warnings in <code>report.json</code>, so one bad export line cannot stop the run. Use <code>--strict</code> when a pipeline should fail on any warning or duplicate.</p>
+        </div>
+        <div>
+          <h3>Five files per run</h3>
+          <ul class="file-list">
+            <li><code>listings.jsonl</code><span>normalized, scored rows</span></li>
+            <li><code>n8n_webhook.json</code><span>deal trigger payload</span></li>
+            <li><code>notion.csv</code><span>ready to import</span></li>
+            <li><code>duplicates.csv</code><span>dropped rows and reason</span></li>
+            <li><code>report.json</code><span>counts, warnings, medians</span></li>
+          </ul>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="quickstart">
+  <section id="quickstart">
+    <div class="wrap">
       <h2>Quickstart</h2>
       <ol class="steps">
         <li>
           <div>
             <h3>Clone the public repository</h3>
             <p>Python 3.11 or newer. There is nothing to install.</p>
-          </div>
-        </li>
-      </ol>
 <pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
 cd benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack</code></pre>
-      <ol class="steps start-2">
+          </div>
+        </li>
         <li>
           <div>
             <h3>Normalize your export</h3>
             <p>Pass a CSV or JSON file, or <code>-</code> to read stdin. Choose any output directory.</p>
+<pre><code>python3 craigslist_ops.py normalize examples/sample_listings.csv --out out</code></pre>
+            <p>The run prints one line of JSON and writes the output files:</p>
+<pre><code>{"accepted": 19, "deals": 1, "duplicates": 2, "out": "out", "rows_read": 21, "scam_flags": 1, "warnings_count": 4}</code></pre>
           </div>
         </li>
-      </ol>
-<pre><code>python3 craigslist_ops.py normalize examples/sample_listings.csv --out out</code></pre>
-      <p>The run prints one line of JSON and writes the output files:</p>
-<pre><code>{"accepted": 19, "deals": 1, "duplicates": 2, "out": "out", "rows_read": 21, "scam_flags": 1, "warnings_count": 4}</code></pre>
-      <ol class="steps start-3">
         <li>
           <div>
             <h3>Review the report, then load the deals</h3>
             <p>Open <code>out/report.json</code> and <code>out/duplicates.csv</code> for warnings and dropped rows. Pass <code>out/n8n_webhook.json</code> to a webhook node or import <code>out/notion.csv</code> into Notion. Add <code>--strict</code> to fail the command when any warning or duplicate exists.</p>
-          </div>
-        </li>
-      </ol>
-      <p>Audit without writing files, check the pack's 5-column schema, and run the payback model:</p>
 <pre><code>python3 craigslist_ops.py audit examples/sample_listings.csv
 python3 craigslist_ops.py audit examples/pack_schema_sample.csv
 python3 craigslist_ops.py payback</code></pre>
-    </section>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-    <section id="sample">
+  <section id="sample">
+    <div class="wrap">
       <h2>What the sample run produces</h2>
-      <p>The committed example <a href="examples/sample_listings.csv">sample_listings.csv</a> has 21 rows. It covers common price formats (<code>$2,500/mo</code>, <code>2,300/month</code>, <code>1BR</code>, <code>studio</code>), a duplicate URL with a trailing slash, a duplicate listing id with no URL, a sale listing, an out-of-city room, two invalid prices, an unknown category, a bad timestamp and a listing with no bedroom count. The CLI accepts 19 rows, drops 2 duplicates and records 4 warnings.</p>
-      <div class="grid-2">
+      <p>The committed example <a href="examples/sample_listings.csv">sample_listings.csv</a> has 21 rows. It covers common price formats (<code>$2,500/mo</code>, <code>2,300/month</code>, <code>1BR</code>, <code>studio</code>), a duplicate URL with a trailing slash, a duplicate listing id with no URL, a sale listing, an out-of-city room, two invalid prices, an unknown category, a bad timestamp and a listing with no bedroom count. The CLI accepts 19 of 21 rows, drops 2 duplicates and records 4 warnings.</p>
+      <div class="two-col">
         <div class="table-wrap">
-          <table>
-            <caption class="note" style="padding:10px 14px;text-align:left">Accepted rows by category</caption>
+          <table class="responsive">
+            <caption>Accepted rows by category</caption>
             <thead><tr><th>Category</th><th>Rows</th></tr></thead>
             <tbody>
-              <tr><td>rental</td><td>17</td></tr>
-              <tr><td>sale</td><td>1</td></tr>
-              <tr><td>other</td><td>1</td></tr>
+              <tr><td data-label="Category">rental</td><td data-label="Rows">17</td></tr>
+              <tr><td data-label="Category">sale</td><td data-label="Rows">1</td></tr>
+              <tr><td data-label="Category">other</td><td data-label="Rows">1</td></tr>
             </tbody>
           </table>
         </div>
         <div class="table-wrap">
-          <table>
-            <caption class="note" style="padding:10px 14px;text-align:left">Median groups</caption>
+          <table class="responsive">
+            <caption>Median groups</caption>
             <thead><tr><th>Group</th><th>Comps</th><th>Median</th></tr></thead>
             <tbody>
-              <tr><td>Mission District, sfbay, 1 bd</td><td>7</td><td>$2,400.00</td></tr>
-              <tr><td>Castro, sfbay, 2 bd</td><td>5</td><td>$3,200.00</td></tr>
-              <tr><td>sfbay, 2 bd (fallback)</td><td>6</td><td>$3,150.00</td></tr>
+              <tr><td data-label="Group">Mission District, sfbay, 1 bd</td><td data-label="Comps">7</td><td data-label="Median">$2,400.00</td></tr>
+              <tr><td data-label="Group">Castro, sfbay, 2 bd</td><td data-label="Comps">5</td><td data-label="Median">$3,200.00</td></tr>
+              <tr><td data-label="Group">sfbay, 2 bd (fallback)</td><td data-label="Comps">6</td><td data-label="Median">$3,150.00</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <div class="table-wrap">
-        <table>
-          <caption class="note" style="padding:10px 14px;text-align:left">Flags on the sample</caption>
+        <table class="responsive">
+          <caption>Flags on the sample</caption>
           <thead><tr><th>Listing</th><th>Price</th><th>Vs median</th><th>Flag</th><th>Lead score</th></tr></thead>
           <tbody>
-            <tr><td>CL-1006</td><td>$1,650.00</td><td>-31.3%</td><td>deal</td><td>95</td></tr>
-            <tr><td>CL-1007</td><td>$1,100.00</td><td>-54.2%</td><td>possible scam, kept out of deals</td><td>100</td></tr>
-            <tr><td>CL-BAD4 (Noe Valley fallback)</td><td>$3,100.00</td><td>-1.6%</td><td>none</td><td>67</td></tr>
+            <tr><td data-label="Listing">CL-1006</td><td data-label="Price">$1,650.00</td><td data-label="Vs median">-31.3%</td><td data-label="Flag">deal</td><td data-label="Lead score">95</td></tr>
+            <tr><td data-label="Listing">CL-1007</td><td data-label="Price">$1,100.00</td><td data-label="Vs median">-54.2%</td><td data-label="Flag">possible scam, kept out of deals</td><td data-label="Lead score">100</td></tr>
+            <tr><td data-label="Listing">CL-BAD4 (Noe Valley fallback)</td><td data-label="Price">$3,100.00</td><td data-label="Vs median">-1.6%</td><td data-label="Flag">none</td><td data-label="Lead score">67</td></tr>
           </tbody>
         </table>
       </div>
       <p>The pack's 5-column schema sample (<a href="examples/pack_schema_sample.csv">pack_schema_sample.csv</a>, columns <code>id</code>, <code>entity_name</code>, <code>metric_value</code>, <code>currency</code>, <code>captured_at</code>) has 6 rows. All 6 are accepted with 0 warnings and 0 deals because that schema has no bedrooms or neighborhood column.</p>
       <div class="callout"><strong>Warnings are not crashes.</strong> Malformed rows stay in the output with <code>null</code> values and a row-numbered warning in <code>report.json</code>, so a single bad export row cannot stop the run.</div>
-    </section>
+    </div>
+  </section>
 
-    <section id="schema">
+  <section id="inputs">
+    <div class="wrap">
       <h2>Input columns and aliases</h2>
       <p>Headers are matched case-insensitively with spaces, hyphens and underscores ignored.</p>
       <div class="table-wrap">
-        <table>
+        <table class="responsive">
           <thead><tr><th>Canonical field</th><th>Accepted headers</th><th>What happens</th></tr></thead>
           <tbody>
-            <tr><td><code>listing_id</code></td><td><code>id</code>, <code>post_id</code>, <code>cl_id</code></td><td>Missing ids become <code>ROW-0001</code>, <code>ROW-0002</code>.</td></tr>
-            <tr><td><code>title</code></td><td><code>entity_name</code>, <code>name</code>, <code>headline</code>, <code>post_title</code></td><td>Optional; empty titles score lower.</td></tr>
-            <tr><td><code>url</code></td><td><code>link</code>, <code>post_url</code>, <code>listing_url</code></td><td>Lowercased, scheme and trailing slash removed for dedupe.</td></tr>
-            <tr><td><code>price</code></td><td><code>metric_value</code>, <code>rent</code>, <code>amount</code>, <code>monthly_rent</code></td><td>Parses <code>$2,500/mo</code>, <code>2,300/month</code> and decimals. Non-numeric or non-positive becomes <code>null</code> plus <code>invalid_price</code>.</td></tr>
-            <tr><td><code>bedrooms</code></td><td><code>beds</code>, <code>bedroom_count</code>, <code>br</code></td><td><code>studio</code> is 0; a leading number is read. Bad text becomes <code>null</code> plus <code>invalid_bedrooms</code>.</td></tr>
-            <tr><td><code>neighborhood</code></td><td><code>area</code>, <code>district</code>, <code>community</code></td><td>Primary median group key with city and bedrooms.</td></tr>
-            <tr><td><code>city</code></td><td><code>location</code>, <code>site</code>, <code>region</code></td><td>Group key and fallback key.</td></tr>
-            <tr><td><code>category</code></td><td><code>type</code>, <code>listing_type</code>, <code>section</code></td><td>Maps to <code>rental</code>, <code>sale</code> or <code>other</code>. Unknown text records <code>unknown_category</code>.</td></tr>
-            <tr><td><code>posted_at</code></td><td><code>captured_at</code>, <code>posted</code>, <code>date</code>, <code>timestamp</code></td><td>ISO 8601 converted to UTC with <code>Z</code>; bad text records <code>invalid_timestamp</code>.</td></tr>
-            <tr><td><code>contact</code></td><td><code>email</code>, <code>phone</code>, <code>reply_email</code></td><td>Any non-empty value adds 15 lead points.</td></tr>
-            <tr><td><code>currency</code></td><td><code>curr</code></td><td>Uppercased, defaults to USD; bad codes record <code>invalid_currency</code>.</td></tr>
-            <tr><td><code>source</code></td><td><code>channel</code>, <code>origin</code></td><td>Defaults to <code>import</code>.</td></tr>
+            <tr><td data-label="Canonical field"><code>listing_id</code></td><td data-label="Accepted headers"><code>id</code>, <code>post_id</code>, <code>cl_id</code></td><td data-label="What happens">Missing ids become <code>ROW-0001</code>, <code>ROW-0002</code>.</td></tr>
+            <tr><td data-label="Canonical field"><code>title</code></td><td data-label="Accepted headers"><code>entity_name</code>, <code>name</code>, <code>headline</code>, <code>post_title</code></td><td data-label="What happens">Optional; empty titles score lower.</td></tr>
+            <tr><td data-label="Canonical field"><code>url</code></td><td data-label="Accepted headers"><code>link</code>, <code>post_url</code>, <code>listing_url</code></td><td data-label="What happens">Lowercased, scheme and trailing slash removed for dedupe.</td></tr>
+            <tr><td data-label="Canonical field"><code>price</code></td><td data-label="Accepted headers"><code>metric_value</code>, <code>rent</code>, <code>amount</code>, <code>monthly_rent</code></td><td data-label="What happens">Parses <code>$2,500/mo</code>, <code>2,300/month</code> and decimals. Non-numeric or non-positive becomes <code>null</code> plus <code>invalid_price</code>.</td></tr>
+            <tr><td data-label="Canonical field"><code>bedrooms</code></td><td data-label="Accepted headers"><code>beds</code>, <code>bedroom_count</code>, <code>br</code></td><td data-label="What happens"><code>studio</code> is 0; a leading number is read. Bad text becomes <code>null</code> plus <code>invalid_bedrooms</code>.</td></tr>
+            <tr><td data-label="Canonical field"><code>neighborhood</code></td><td data-label="Accepted headers"><code>area</code>, <code>district</code>, <code>community</code></td><td data-label="What happens">Primary median group key with city and bedrooms.</td></tr>
+            <tr><td data-label="Canonical field"><code>city</code></td><td data-label="Accepted headers"><code>location</code>, <code>site</code>, <code>region</code></td><td data-label="What happens">Group key and fallback key.</td></tr>
+            <tr><td data-label="Canonical field"><code>category</code></td><td data-label="Accepted headers"><code>type</code>, <code>listing_type</code>, <code>section</code></td><td data-label="What happens">Maps to <code>rental</code>, <code>sale</code> or <code>other</code>. Unknown text records <code>unknown_category</code>.</td></tr>
+            <tr><td data-label="Canonical field"><code>posted_at</code></td><td data-label="Accepted headers"><code>captured_at</code>, <code>posted</code>, <code>date</code>, <code>timestamp</code></td><td data-label="What happens">ISO 8601 converted to UTC with <code>Z</code>; bad text records <code>invalid_timestamp</code>.</td></tr>
+            <tr><td data-label="Canonical field"><code>contact</code></td><td data-label="Accepted headers"><code>email</code>, <code>phone</code>, <code>reply_email</code></td><td data-label="What happens">Any non-empty value adds 15 lead points.</td></tr>
+            <tr><td data-label="Canonical field"><code>currency</code></td><td data-label="Accepted headers"><code>curr</code></td><td data-label="What happens">Uppercased, defaults to USD; bad codes record <code>invalid_currency</code>.</td></tr>
+            <tr><td data-label="Canonical field"><code>source</code></td><td data-label="Accepted headers"><code>channel</code>, <code>origin</code></td><td data-label="What happens">Defaults to <code>import</code>.</td></tr>
           </tbody>
         </table>
       </div>
       <p>Category aliases: <code>apa</code>, <code>apartment</code>, <code>apt</code>, <code>rental</code>, <code>rent</code>, <code>roo</code>, <code>room</code>, <code>sub</code>, <code>sublet</code>, <code>vac</code>, <code>vacation</code> and <code>housing</code> map to rental. <code>rea</code>, <code>re</code>, <code>fsbo</code>, <code>forsale</code>, <code>sale</code>, <code>house</code>, <code>home</code>, <code>condo</code> and <code>townhouse</code> map to sale.</p>
-    </section>
+    </div>
+  </section>
 
-    <section id="median">
+  <section id="rules">
+    <div class="wrap">
       <h2>How median, deals and scam flags work</h2>
       <p class="answer">A listing is compared only when it has a valid price and bedroom count and its category is rental or sale. Rentals under $300 and sale listings under $25,000 are excluded from the comparison pool. The CLI first groups by neighborhood, city and bedrooms and requires at least 5 comparables; if that group is too small it falls back to city and bedrooms. If neither group has 5 comparables, <code>price_vs_median_pct</code> is <code>null</code> and the row is never flagged.</p>
-      <div class="grid-2">
-        <div class="card">
+      <div class="rule-grid">
+        <div>
           <h3>Deal flag</h3>
           <p><code>price_vs_median_pct</code> is <code>(price - median) / median * 100</code>, rounded to one decimal. A row at or below <code>-20</code> percent is a deal by default and is written to <code>n8n_webhook.json</code>. Change the cutoff with <code>--deal-threshold</code>.</p>
         </div>
-        <div class="card">
+        <div>
           <h3>Possible scam flag</h3>
           <p>A row at or below <code>-50</code> percent is flagged <code>possible_scam</code> and kept out of the deals array so a person reviews it. This is a screening flag, not a verdict.</p>
         </div>
       </div>
       <h3>Lead score weights</h3>
       <div class="table-wrap">
-        <table>
+        <table class="responsive">
           <thead><tr><th>Signal</th><th>Points</th></tr></thead>
           <tbody>
-            <tr><td>Price at or below -35% vs median</td><td>40</td></tr>
-            <tr><td>Price at or below -20% vs median</td><td>30</td></tr>
-            <tr><td>Price at or below -10% vs median</td><td>20</td></tr>
-            <tr><td>Price below median</td><td>12</td></tr>
-            <tr><td>Price at or above median</td><td>5</td></tr>
-            <tr><td>Contact present</td><td>15</td></tr>
-            <tr><td>URL present</td><td>10</td></tr>
-            <tr><td>Bedrooms known</td><td>10</td></tr>
-            <tr><td>Neighborhood known</td><td>10</td></tr>
-            <tr><td>Valid posted timestamp</td><td>10</td></tr>
-            <tr><td>Title present</td><td>5</td></tr>
-            <tr><td>Category is rental or sale</td><td>5</td></tr>
+            <tr><td data-label="Signal">Price at or below -35% vs median</td><td data-label="Points">40</td></tr>
+            <tr><td data-label="Signal">Price at or below -20% vs median</td><td data-label="Points">30</td></tr>
+            <tr><td data-label="Signal">Price at or below -10% vs median</td><td data-label="Points">20</td></tr>
+            <tr><td data-label="Signal">Price below median</td><td data-label="Points">12</td></tr>
+            <tr><td data-label="Signal">Price at or above median</td><td data-label="Points">5</td></tr>
+            <tr><td data-label="Signal">Contact present</td><td data-label="Points">15</td></tr>
+            <tr><td data-label="Signal">URL present</td><td data-label="Points">10</td></tr>
+            <tr><td data-label="Signal">Bedrooms known</td><td data-label="Points">10</td></tr>
+            <tr><td data-label="Signal">Neighborhood known</td><td data-label="Points">10</td></tr>
+            <tr><td data-label="Signal">Valid posted timestamp</td><td data-label="Points">10</td></tr>
+            <tr><td data-label="Signal">Title present</td><td data-label="Points">5</td></tr>
+            <tr><td data-label="Signal">Category is rental or sale</td><td data-label="Points">5</td></tr>
           </tbody>
         </table>
       </div>
       <p>The score is capped at 100. A row with no median scores 0 on the price block.</p>
-    </section>
+    </div>
+  </section>
 
-    <section id="outputs">
+  <section id="outputs">
+    <div class="wrap">
       <h2>Output files</h2>
       <div class="table-wrap">
-        <table>
+        <table class="responsive">
           <thead><tr><th>File</th><th>Contents</th></tr></thead>
           <tbody>
-            <tr><td><code>listings.jsonl</code></td><td>One normalized listing per line with <code>median_group</code>, <code>group_median</code>, <code>price_vs_median_pct</code>, <code>possible_scam</code>, <code>is_deal</code> and <code>lead_score</code>.</td></tr>
-            <tr><td><code>n8n_webhook.json</code></td><td><code>generated_by</code>, <code>deal_threshold_pct</code>, <code>count</code> and a <code>deals</code> array sorted by lead score.</td></tr>
-            <tr><td><code>notion.csv</code></td><td>Headers <code>Listing ID, Title, Price, Currency, Bedrooms, Neighborhood, Category, Price vs Median %, Lead Score, Deal, Possible Scam, Posted At, URL</code>.</td></tr>
-            <tr><td><code>duplicates.csv</code></td><td>Row, listing id, kept listing id, reason, URL and title for each dropped duplicate.</td></tr>
-            <tr><td><code>report.json</code></td><td>Counts, warning codes, category and currency totals, deal and scam counts, median groups and pack attribution.</td></tr>
+            <tr><td data-label="File"><code>listings.jsonl</code></td><td data-label="Contents">One normalized listing per line with <code>median_group</code>, <code>group_median</code>, <code>price_vs_median_pct</code>, <code>possible_scam</code>, <code>is_deal</code> and <code>lead_score</code>.</td></tr>
+            <tr><td data-label="File"><code>n8n_webhook.json</code></td><td data-label="Contents"><code>generated_by</code>, <code>deal_threshold_pct</code>, <code>count</code> and a <code>deals</code> array sorted by lead score.</td></tr>
+            <tr><td data-label="File"><code>notion.csv</code></td><td data-label="Contents">Headers <code>Listing ID, Title, Price, Currency, Bedrooms, Neighborhood, Category, Price vs Median %, Lead Score, Deal, Possible Scam, Posted At, URL</code>.</td></tr>
+            <tr><td data-label="File"><code>duplicates.csv</code></td><td data-label="Contents">Row, listing id, kept listing id, reason, URL and title for each dropped duplicate.</td></tr>
+            <tr><td data-label="File"><code>report.json</code></td><td data-label="Contents">Counts, warning codes, category and currency totals, deal and scam counts, median groups and pack attribution.</td></tr>
           </tbody>
         </table>
       </div>
       <p>The five files are byte-identical for the same input.</p>
-    </section>
+    </div>
+  </section>
 
-    <section id="payback">
+  <section id="payback">
+    <div class="wrap">
       <h2>Payback model</h2>
       <p><code>python3 craigslist_ops.py payback</code> uses 5 hours saved per week, $75 per hour, the $99 one-time pack price and 52 weeks per year. These are model inputs you control, not measured results.</p>
       <div class="table-wrap">
-        <table>
+        <table class="responsive">
           <thead><tr><th>Metric</th><th>Default output</th></tr></thead>
           <tbody>
-            <tr><td>Weekly time value</td><td>$375.00</td></tr>
-            <tr><td>Monthly time value</td><td>$1,625.00</td></tr>
-            <tr><td>Payback</td><td>1.85 days</td></tr>
-            <tr><td>First-year net after pack price</td><td>$19,401.00</td></tr>
+            <tr><td data-label="Metric">Weekly time value</td><td data-label="Default output">$375.00</td></tr>
+            <tr><td data-label="Metric">Monthly time value</td><td data-label="Default output">$1,625.00</td></tr>
+            <tr><td data-label="Metric">Payback</td><td data-label="Default output">1.85 days</td></tr>
+            <tr><td data-label="Metric">First-year net after pack price</td><td data-label="Default output">$19,401.00</td></tr>
           </tbody>
         </table>
       </div>
       <p>Override with <code>--hours-saved-weekly</code>, <code>--hourly-rate</code> and <code>--pack-price</code>.</p>
-    </section>
+    </div>
+  </section>
 
-    <section id="limits">
+  <section id="limits">
+    <div class="wrap">
       <h2>What the free CLI does not do</h2>
       <ul>
         <li>It does not scrape Craigslist or call the Apify Actor. Bring a CSV or JSON export, or run the <a href="https://apify.com/benthepythondev/craigslist-real-estate-scraper">Craigslist Real Estate Scraper</a> and pass its dataset file in.</li>
@@ -478,9 +557,11 @@ python3 craigslist_ops.py payback</code></pre>
         <li>It does not bundle the paid pack's n8n workflow, 600-row sample dataset, Notion blueprint, ROI spreadsheet or playbook.</li>
         <li>Not affiliated with Craigslist or n8n. You are responsible for how you use listing data.</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section id="faq" class="faq">
+  <section id="faq" class="faq">
+    <div class="wrap">
       <h2>Frequently asked questions</h2>
       <details>
         <summary>Is the cl-ops CLI really free?</summary>
@@ -502,38 +583,47 @@ python3 craigslist_ops.py payback</code></pre>
         <summary>Does the free CLI scrape Craigslist or send data anywhere?</summary>
         <p>No. It reads local files or stdin and writes only to the output directory you choose. It does not call Craigslist, the Apify Actor, Notion, n8n or any other network endpoint. Bring your own export or pass a dataset file from the Craigslist Real Estate Scraper Actor.</p>
       </details>
-    </section>
+    </div>
+  </section>
 
-    <section id="files">
+  <section id="files">
+    <div class="wrap">
       <h2>Repository files</h2>
-      <p>
-        <a href="craigslist_ops.py">craigslist_ops.py</a> &middot;
-        <a href="README.md">README.md</a> &middot;
-        <a href="SKILL.md">SKILL.md</a> &middot;
-        <a href="llms.txt">llms.txt</a> &middot;
-        <a href="examples/sample_listings.csv">examples/sample_listings.csv</a> &middot;
-        <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a> &middot;
+      <p class="file-links">
+        <a href="craigslist_ops.py">craigslist_ops.py</a>
+        <a href="README.md">README.md</a>
+        <a href="SKILL.md">SKILL.md</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="examples/sample_listings.csv">examples/sample_listings.csv</a>
+        <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>
         <a href="LICENSE">LICENSE</a>
       </p>
-      <div class="cta-band">
-        <div>
-          <h2>Craigslist Real Estate Ops Pack, $99 one-time</h2>
-          <p>The paid pack adds the importable 3-node n8n workflow, a 600-row sample dataset, the Notion workspace blueprint, the ROI spreadsheet calculator and the quickstart playbook. The free CLI stays free.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/vsdwj?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles">Get the $99 pack</a>
-          <a class="btn btn-secondary" href="https://benthepythondev00.github.io/how-to-get-craigslist-real-estate-listings-data.html">Read the Craigslist data guide</a>
-        </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="pack">
+    <div class="wrap cta-grid">
+      <div>
+        <h2>Craigslist Real Estate Ops Pack, $99 one-time</h2>
+        <p>The paid pack adds the importable 3-node n8n workflow, a 600-row sample dataset, the Notion workspace blueprint, the ROI spreadsheet calculator and the quickstart playbook. The free CLI stays free.</p>
       </div>
-    </section>
-  </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/vsdwj?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles" data-gumroad>Get the $99 pack</a>
+        <a class="btn btn-secondary" href="https://benthepythondev00.github.io/how-to-get-craigslist-real-estate-listings-data.html">Read the Craigslist data guide</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
     <span>Published 2026-12-15 by benthepythondev. Free starter for the Craigslist Real Estate Ops Pack.</span>
-    <span><a href="https://benthepythondev00.github.io/">Catalog</a> &middot; <a href="llms.txt">llms.txt</a> &middot; <a href="SKILL.md">SKILL.md</a></span>
+    <span><a href="https://benthepythondev00.github.io/">Catalog</a> <a href="llms.txt">llms.txt</a> <a href="SKILL.md">SKILL.md</a></span>
   </div>
 </footer>
+
+<script type="application/json" id="cl-sample-data">{"summary":{"rows_read":21,"accepted":19,"duplicates":2,"warnings_count":4,"deal_count":1,"scam_flag_count":1},"median_groups":{"Castro, sfbay | 2 bd":{"comps":5,"median":"3200.00"},"Mission District, sfbay | 1 bd":{"comps":7,"median":"2400.00"},"sfbay | 2 bd":{"comps":6,"median":"3150.00"}},"rows":[{"bedrooms":1,"category":"rental","city":"sfbay","contact":"reply-1001@example.com","currency":"USD","group_median":"2400.00","is_deal":false,"lead_score":70,"listing_id":"CL-1001","median_group":"Mission District, sfbay | 1 bd","neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-10T09:00:00Z","price":"2500.00","price_vs_median_pct":4.2,"source":"craigslist","title":"Sunny 1BR in Mission","url":"https://sfbay.craigslist.org/sfc/apa/1001.html"},{"bedrooms":1,"category":"rental","city":"sfbay","contact":"reply-1002@example.com","currency":"USD","group_median":"2400.00","is_deal":false,"lead_score":70,"listing_id":"CL-1002","median_group":"Mission District, sfbay | 1 bd","neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-10T10:00:00Z","price":"2400.00","price_vs_median_pct":0.0,"source":"craigslist","title":"Mission 1BR near BART","url":"https://sfbay.craigslist.org/sfc/apa/1002.html"},{"bedrooms":1,"category":"rental","city":"sfbay","contact":"reply-1003@example.com","currency":"USD","group_median":"2400.00","is_deal":false,"lead_score":77,"listing_id":"CL-1003","median_group":"Mission District, sfbay | 1 bd","neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-11T16:30:00Z","price":"2300.00","price_vs_median_pct":-4.2,"source":"craigslist","title":"Cozy Mission 1BR","url":"https://sfbay.craigslist.org/sfc/apa/1003.html"},{"bedrooms":1,"category":"rental","city":"sfbay","contact":"reply-1004@example.com","currency":"USD","group_median":"2400.00","is_deal":false,"lead_score":70,"listing_id":"CL-1004","median_group":"Mission District, sfbay | 1 bd","neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-11T09:00:00Z","price":"2600.00","price_vs_median_pct":8.3,"source":"craigslist","title":"Updated 1BR Mission","url":"https://sfbay.craigslist.org/sfc/apa/1004.html"},{"bedrooms":1,"category":"rental","city":"sfbay","contact":null,"currency":"USD","group_median":"2400.00","is_deal":false,"lead_score":55,"listing_id":"CL-1005","median_group":"Mission District, sfbay | 1 bd","neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-11T12:00:00Z","price":"2450.00","price_vs_median_pct":2.1,"source":"craigslist","title":"Mission 1BR with yard","url":"https://sfbay.craigslist.org/sfc/apa/1005.html"},{"bedrooms":1,"category":"rental","city":"sfbay","contact":"reply-1006@example.com","currency":"USD","group_median":"2400.00","is_deal":true,"lead_score":95,"listing_id":"CL-1006","median_group":"Mission District, sfbay | 1 bd","neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-12T09:00:00Z","price":"1650.00","price_vs_median_pct":-31.3,"source":"craigslist","title":"1BR Mission below median","url":"https://sfbay.craigslist.org/sfc/apa/1006.html"},{"bedrooms":1,"category":"rental","city":"sfbay","contact":"reply-1007@example.com","currency":"USD","group_median":"2400.00","is_deal":false,"lead_score":100,"listing_id":"CL-1007","median_group":"Mission District, sfbay | 1 bd","neighborhood":"Mission District","possible_scam":true,"posted_at":"2026-12-12T09:30:00Z","price":"1100.00","price_vs_median_pct":-54.2,"source":"craigslist","title":"1BR Mission too good to be true","url":"https://sfbay.craigslist.org/sfc/apa/1007.html"},{"bedrooms":2,"category":"rental","city":"sfbay","contact":"reply-2001@example.com","currency":"USD","group_median":"3200.00","is_deal":false,"lead_score":70,"listing_id":"CL-2001","median_group":"Castro, sfbay | 2 bd","neighborhood":"Castro","possible_scam":false,"posted_at":"2026-12-10T11:00:00Z","price":"3200.00","price_vs_median_pct":0.0,"source":"craigslist","title":"Castro 2BR","url":"https://sfbay.craigslist.org/sfc/apa/2001.html"},{"bedrooms":2,"category":"rental","city":"sfbay","contact":"reply-2002@example.com","currency":"USD","group_median":"3200.00","is_deal":false,"lead_score":70,"listing_id":"CL-2002","median_group":"Castro, sfbay | 2 bd","neighborhood":"Castro","possible_scam":false,"posted_at":"2026-12-10T12:00:00Z","price":"3400.00","price_vs_median_pct":6.3,"source":"craigslist","title":"Castro 2BR with parking","url":"https://sfbay.craigslist.org/sfc/apa/2002.html"},{"bedrooms":2,"category":"rental","city":"sfbay","contact":"reply-2003@example.com","currency":"USD","group_median":"3200.00","is_deal":false,"lead_score":77,"listing_id":"CL-2003","median_group":"Castro, sfbay | 2 bd","neighborhood":"Castro","possible_scam":false,"posted_at":"2026-12-11T13:00:00Z","price":"3100.00","price_vs_median_pct":-3.1,"source":"craigslist","title":"Top floor 2BR Castro","url":"https://sfbay.craigslist.org/sfc/apa/2003.html"},{"bedrooms":2,"category":"rental","city":"sfbay","contact":"reply-2004@example.com","currency":"USD","group_median":"3200.00","is_deal":false,"lead_score":70,"listing_id":"CL-2004","median_group":"Castro, sfbay | 2 bd","neighborhood":"Castro","possible_scam":false,"posted_at":"2026-12-11T14:00:00Z","price":"3300.00","price_vs_median_pct":3.1,"source":"craigslist","title":"Castro 2BR with balcony","url":"https://sfbay.craigslist.org/sfc/apa/2004.html"},{"bedrooms":2,"category":"rental","city":"sfbay","contact":"reply-2005@example.com","currency":"USD","group_median":"3200.00","is_deal":false,"lead_score":77,"listing_id":"CL-2005","median_group":"Castro, sfbay | 2 bd","neighborhood":"Castro","possible_scam":false,"posted_at":"2026-12-12T10:00:00Z","price":"3000.00","price_vs_median_pct":-6.3,"source":"craigslist","title":"Castro 2BR near Muni","url":"https://sfbay.craigslist.org/sfc/apa/2005.html"},{"bedrooms":3,"category":"sale","city":"sfbay","contact":"reply-3001@example.com","currency":"USD","group_median":null,"is_deal":false,"lead_score":65,"listing_id":"CL-3001","median_group":null,"neighborhood":"Sunset","possible_scam":false,"posted_at":"2026-12-09T08:00:00Z","price":"899000.00","price_vs_median_pct":null,"source":"craigslist","title":"FSBO 3BR in Sunset","url":"https://sfbay.craigslist.org/sfc/rea/3001.html"},{"bedrooms":1,"category":"rental","city":"oakland","contact":"reply-3002@example.com","currency":"USD","group_median":null,"is_deal":false,"lead_score":65,"listing_id":"CL-3002","median_group":null,"neighborhood":"Piedmont","possible_scam":false,"posted_at":"2026-12-09T09:00:00Z","price":"1200.00","price_vs_median_pct":null,"source":"craigslist","title":"Room in Piedmont","url":"https://sfbay.craigslist.org/eby/roo/3002.html"},{"bedrooms":1,"category":"rental","city":"sfbay","contact":"reply-4001@example.com","currency":"USD","group_median":null,"is_deal":false,"lead_score":65,"listing_id":"CL-BAD1","median_group":null,"neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-12T11:00:00Z","price":null,"price_vs_median_pct":null,"source":"craigslist","title":"Price on request","url":"https://sfbay.craigslist.org/sfc/apa/4001.html"},{"bedrooms":1,"category":"rental","city":"sfbay","contact":"reply-4002@example.com","currency":"USD","group_median":null,"is_deal":false,"lead_score":65,"listing_id":"CL-BAD2","median_group":null,"neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-12T11:30:00Z","price":null,"price_vs_median_pct":null,"source":"craigslist","title":"Negative price test","url":"https://sfbay.craigslist.org/sfc/apa/4002.html"},{"bedrooms":0,"category":"other","city":"sfbay","contact":"reply-4003@example.com","currency":"USD","group_median":null,"is_deal":false,"lead_score":60,"listing_id":"CL-BAD3","median_group":null,"neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-12T12:00:00Z","price":"1800.00","price_vs_median_pct":null,"source":"craigslist","title":"Unknown category studio","url":"https://sfbay.craigslist.org/sfc/apa/4003.html"},{"bedrooms":2,"category":"rental","city":"sfbay","contact":"reply-4004@example.com","currency":"USD","group_median":"3150.00","is_deal":false,"lead_score":67,"listing_id":"CL-BAD4","median_group":"sfbay | 2 bd","neighborhood":"Noe Valley","possible_scam":false,"posted_at":null,"price":"3100.00","price_vs_median_pct":-1.6,"source":"craigslist","title":"Noe 2BR bad timestamp","url":"https://sfbay.craigslist.org/sfc/apa/4004.html"},{"bedrooms":null,"category":"rental","city":"sfbay","contact":"reply-4005@example.com","currency":"USD","group_median":null,"is_deal":false,"lead_score":55,"listing_id":"CL-BAD5","median_group":null,"neighborhood":"Mission District","possible_scam":false,"posted_at":"2026-12-12T13:00:00Z","price":"2200.00","price_vs_median_pct":null,"source":"craigslist","title":"Mission listing missing beds","url":"https://sfbay.craigslist.org/sfc/apa/4005.html"}]}</script>
+<script src="attrib.js"></script>
+<script src="sample.js"></script>
 </body>
 </html>
