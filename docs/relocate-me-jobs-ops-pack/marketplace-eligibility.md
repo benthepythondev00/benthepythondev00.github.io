@@ -101,8 +101,9 @@ from `/opt/income-engine/data/factories/high_aov_bundle/relocate-me-jobs-ops-pac
   already links the $79 Gumroad pack with `utm_source=github_oss`.
 - n8n Community forum "Built with n8n" post or relevant job-ops replies as drafts for Ben only (searchable
   forum, no automated posting).
-- Owned Listingrail buyer guide `https://listingrail.com/packs/relocate-me-jobs-ops-pack/` (already part of the
-  packs hub owned by other open jobs including PR #196; do not edit here).
+- Owned Listingrail packs path in this repo (`packs/relocate-me-jobs-ops-pack/index.html`) is owned by other
+  open jobs including PR #196 (do not edit here); `https://listingrail.com/packs/relocate-me-jobs-ops-pack/`
+  returned HTTP 404 on 2026-12-16, so it is not counted as a live discovery surface.
 
 ### Checkout-only links (not discovery)
 
