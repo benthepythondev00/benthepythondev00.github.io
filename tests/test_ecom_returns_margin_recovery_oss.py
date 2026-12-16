@@ -102,5 +102,44 @@ class OssStarterTest(unittest.TestCase):
         self.assertTrue((ASSET / "examples" / "sample-queue.json").is_file())
         self.assertTrue((ASSET / "examples" / "sample-report.md").is_file())
 
+    def test_visual_benchmark_and_ui_skills_documented(self):
+        note = (ROOT / "changes" / "job_e5637fee31c644c2.md").read_text(encoding="utf-8")
+        for url in (
+            "https://www.loopreturns.com/pricing/",
+            "https://www.aftership.com/returns",
+            "https://returngo.ai/pricing/",
+        ):
+            self.assertIn(url, note)
+        for skill in (
+            "/home/paseo/.claude/skills/impeccable/SKILL.md",
+            "/home/paseo/.claude/skills/design-taste-frontend/SKILL.md",
+            "/home/paseo/.claude/skills/design-anti-slop/SKILL.md",
+            "/home/paseo/.claude/skills/frontend-design/SKILL.md",
+            "/home/paseo/.claude/skills/ui-ux-pro-max/SKILL.md",
+        ):
+            self.assertIn(skill, note)
+        bench_dir = ROOT / "changes" / "job_e5637fee31c644c2-benchmark"
+        for name in (
+            "loopreturns-1440.png",
+            "loopreturns-390.png",
+            "aftership-returns-1440.png",
+            "aftership-returns-390.png",
+            "returngo-1440.png",
+            "returngo-390.png",
+        ):
+            path = bench_dir / name
+            self.assertTrue(path.is_file(), f"missing benchmark screenshot {name}")
+            raw = path.read_bytes()
+            self.assertGreater(len(raw), 2000, f"benchmark screenshot {name} too small")
+            self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"), f"{name} is not a valid PNG")
+
+    def test_dedicated_e2e_spec_covers_all_crawler_viewports_and_controls(self):
+        spec = (ROOT / "e2e" / "oss-ecom-returns-margin-recovery-pack.spec.ts").read_text(encoding="utf-8")
+        for suffix in ("1440", "1024", "768", "430", "390", "375", "1440-dark", "390-dark"):
+            self.assertIn(f"suffix: '{suffix}'", spec)
+        self.assertIn("crawl ${route} interactive controls", spec)
+        self.assertIn("SCREENSHOT_DIR", spec)
+
+
 if __name__ == "__main__":
     unittest.main()
