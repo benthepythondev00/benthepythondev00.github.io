@@ -10,16 +10,17 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 
 if __package__:
-    from .pack_examples import GUIDES, OFFERS
+    from .build_packs_hub import stage_listingrail
+    from .pack_examples import GUIDES, OFFERS, RELEASED
 else:
-    from pack_examples import GUIDES, OFFERS
+    from build_packs_hub import stage_listingrail
+    from pack_examples import GUIDES, OFFERS, RELEASED
 
-ROOT = Path(__file__).resolve().parent.parent
-PACKS_DIR = ROOT / "packs"
 REMOTE_HOST = "contabo-jump"
 REMOTE_SITE = "/opt/listingrail/app/site"
 SITE_ORIGIN = "https://listingrail.com"
@@ -69,8 +70,6 @@ PACK_SLUGS = [
     "yahoo-finance-ops-pack",
 ]
 
-PACK_SLUGS.extend(g.slug for g in GUIDES)
-MD_TWIN_SLUGS.extend(g.slug for g in GUIDES)
 
 LLMS_SECTION_START = "## B2B ops workflow packs"
 LLMS_BLOCK = """## B2B ops workflow packs
@@ -101,24 +100,26 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Yahoo Finance Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/yahoo-finance-ops-pack/): $129 one-time, 800-row 5-col sample CSV, 3-node n8n daily sync JSON, Notion 3-view Master Dashboard blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/fdgec)
 """
 
-for guide in GUIDES:
-    offers = ", ".join(f"{OFFERS[k].name} (${OFFERS[k].price})" for k in guide.uses)
-    LLMS_BLOCK += f"- [{guide.title}]({SITE_ORIGIN}/packs/{guide.slug}/): {offers}\n"
-
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
 
 
-def merge_llms_txt(current: str) -> str:
+def merge_llms_txt(current: str, selected=RELEASED) -> str:
+    block = LLMS_BLOCK
+    for guide in GUIDES:
+        if guide.slug in selected:
+            offers = ", ".join(f"{OFFERS[k].name} (${OFFERS[k].price})" for k in guide.uses)
+            block += f"- [{guide.title}]({SITE_ORIGIN}/packs/{guide.slug}/): {offers}\n"
+
     if LLMS_SECTION_START in current:
         before, rest = current.split(LLMS_SECTION_START, 1)
         idx = rest.find("\n## ")
         after = rest[idx + 1 :] if idx != -1 else ""
-        return before.rstrip() + "\n\n" + LLMS_BLOCK.strip() + ("\n\n" + after.lstrip() if after else "\n")
+        return before.rstrip() + "\n\n" + block.strip() + ("\n\n" + after.lstrip() if after else "\n")
     marker = "\n## Optional\n"
     if marker in current:
         before, after = current.split(marker, 1)
-        return before.rstrip() + "\n\n" + LLMS_BLOCK.strip() + "\n" + marker + after
-    return current.rstrip() + "\n\n" + LLMS_BLOCK.strip() + "\n"
+        return before.rstrip() + "\n\n" + block.strip() + "\n" + marker + after
+    return current.rstrip() + "\n\n" + block.strip() + "\n"
 
 
 def merge_sitemap_index(current: str) -> str:
@@ -130,7 +131,7 @@ def merge_sitemap_index(current: str) -> str:
     return current.replace(close, f"{SITEMAP_ENTRY}\n{close}")
 
 
-def expected_live_urls() -> list[str]:
+def expected_live_urls(selected=RELEASED) -> list[str]:
     urls = [
         f"{SITE_ORIGIN}/packs/",
         f"{SITE_ORIGIN}/packs/index.md",
@@ -143,7 +144,9 @@ def expected_live_urls() -> list[str]:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}/")
     for slug in MD_TWIN_SLUGS:
         urls.append(f"{SITE_ORIGIN}/packs/{slug}.md")
-    urls.extend(f"{SITE_ORIGIN}/packs/{g.slug}/worksheet.csv" for g in GUIDES)
+    for slug in sorted(selected):
+        base = f"{SITE_ORIGIN}/packs/{slug}"
+        urls.extend([base + "/", base + ".md", base + "/worksheet.csv"])
     return urls
 
 
@@ -154,8 +157,8 @@ def verify_live() -> None:
             req = urllib.request.Request(url, method=method, headers={"User-Agent": "ListingrailVerify/1.0"})
             try:
                 with urllib.request.urlopen(req, timeout=15) as resp:
-                    if resp.status != 200:
-                        failures.append(f"{method} {url} -> HTTP {resp.status}")
+                    if resp.status != 200 or resp.geturl() != url:
+                        failures.append(f"{method} {url} -> HTTP {resp.status} at {resp.geturl()}")
                     else:
                         print(f"OK {method:4s} {resp.status} {url}")
             except Exception as exc:
@@ -180,15 +183,23 @@ def main() -> None:
     if not args.dry_run and not args.apply:
         parser.error("Pass --dry-run, --apply, or --verify-only")
 
+    # Never sync the GitHub mirror or a caller-supplied preview directory.
+    with tempfile.TemporaryDirectory() as site:
+        publish(stage_listingrail(Path(site), RELEASED), dry_run=args.dry_run)
+
+
+def publish(packs_dir: Path, *, dry_run: bool) -> None:
     required_local = [
-        PACKS_DIR / "index.html",
-        PACKS_DIR / "index.md",
-        PACKS_DIR / "packs.css",
-        PACKS_DIR / "packs.js",
-        PACKS_DIR / "llms.txt",
-        PACKS_DIR / "sitemap-packs.xml",
-    ] + [PACKS_DIR / s / "index.html" for s in PACK_SLUGS] + [PACKS_DIR / f"{s}.md" for s in MD_TWIN_SLUGS]
-    required_local.extend(PACKS_DIR / g.slug / "worksheet.csv" for g in GUIDES)
+        packs_dir / "index.html",
+        packs_dir / "index.md",
+        packs_dir / "packs.css",
+        packs_dir / "packs.js",
+        packs_dir / "llms.txt",
+        packs_dir / "sitemap-packs.xml",
+    ] + [packs_dir / s / "index.html" for s in PACK_SLUGS] + [packs_dir / f"{s}.md" for s in MD_TWIN_SLUGS]
+    for slug in RELEASED:
+        required_local.extend([packs_dir / slug / "index.html", packs_dir / f"{slug}.md",
+                               packs_dir / slug / "worksheet.csv"])
     missing = [str(p) for p in required_local if not p.is_file()]
     if missing:
         print(f"Missing built files: {missing}", file=sys.stderr)
@@ -203,10 +214,11 @@ def main() -> None:
     new_llms = merge_llms_txt(remote_llms)
     new_sitemap = merge_sitemap_index(remote_sitemap)
 
-    if args.dry_run:
-        print(f"[DRY-RUN] Verified {len(required_local)} local artifacts under {PACKS_DIR}")
-        print(f"[DRY-RUN] Would rsync {PACKS_DIR}/ -> {REMOTE_HOST}:{REMOTE_SITE}/packs/")
-        print(f"[DRY-RUN] Would copy {PACKS_DIR}/sitemap-packs.xml -> {REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml")
+    if dry_run:
+        print(f"[DRY-RUN] Verified {len(required_local)} local artifacts under {packs_dir}")
+        print(f"[DRY-RUN] Worksheet routes: {sorted(RELEASED)}")
+        subprocess.run(["rsync", "-nric", f"{packs_dir}/", f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"], check=True)
+        print(f"[DRY-RUN] Would copy {packs_dir}/sitemap-packs.xml -> {REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml")
         print(f"[DRY-RUN] llms.txt bytes: {len(remote_llms)} -> {len(new_llms)} (+{len(new_llms) - len(remote_llms)})")
         print(f"[DRY-RUN] sitemap.xml bytes: {len(remote_sitemap)} -> {len(new_sitemap)} (+{len(new_sitemap) - len(remote_sitemap)})")
         print(f"[DRY-RUN] Live URLs to verify after apply: {len(expected_live_urls())} (GET + HEAD)")
@@ -218,11 +230,11 @@ def main() -> None:
         check=True,
     )
     subprocess.run(
-        ["rsync", "-az", "--delete", f"{PACKS_DIR}/", f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"],
+        ["rsync", "-az", "--delay-updates", f"{packs_dir}/", f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"],
         check=True,
     )
     subprocess.run(
-        ["scp", str(PACKS_DIR / "sitemap-packs.xml"), f"{REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml"],
+        ["scp", str(packs_dir / "sitemap-packs.xml"), f"{REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml"],
         check=True,
     )
     subprocess.run(

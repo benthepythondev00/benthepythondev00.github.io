@@ -11,21 +11,24 @@ Generates:
   packs/<slug>.md            (Markdown twins of the 13 Gumroad pack buyer guides)
   packs/<slug>/index.html  (for all 13 live factory_bundles Gumroad packs)
 
-Worked examples also include worksheet.csv, a Markdown twin and excerpts from
-the matched ZIPs. See pack_examples.py for their separate verification date.
+The public mirror keeps worksheet HTML noindex with embedded downloads.
+--review-site builds Listingrail candidates including Markdown and CSV offline.
 """
 from __future__ import annotations
 
+import argparse
 import csv
+import shutil
 import html
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import quote
 
 if __package__:
-    from .pack_examples import GUIDES, OFFERS, VERIFIED, Guide
+    from .pack_examples import GUIDES, OFFERS, PROFILES, VERIFIED, Guide
 else:
-    from pack_examples import GUIDES, OFFERS, VERIFIED, Guide
+    from pack_examples import GUIDES, OFFERS, PROFILES, VERIFIED, Guide
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "packs"
@@ -1897,7 +1900,14 @@ pre.code-well {
 /* Worked examples: keep long filenames and sheet formulas inside the grid. */
 .worksheet .two-col > * { min-width: 0; overflow-wrap: anywhere; }
 .worksheet pre.code-well { padding: 14px; margin-bottom: 14px; background: var(--code-bg); }
-.worksheet .two-col + .cta-row { margin-top: 20px; }
+.worksheet .two-col + .cta-row, .worksheet .two-col + .two-col { margin-top: 24px; }
+.worksheet .listing-json { white-space: pre-wrap; overflow-wrap: anywhere; }
+.worksheet .field-profile :is(th, td) { padding: 9px 7px; }
+@media (max-width: 380px) {
+  .worksheet .field-profile :is(th, td) { padding: 9px 4px; font-size: 0.81rem; }
+}
+.worksheet [tabindex="0"]:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .worksheet .table-wrap { margin-bottom: 12px; }
 .worksheet .table-wrap th { white-space: nowrap; }
 
@@ -2101,8 +2111,11 @@ def write_js() -> None:
     (OUT_DIR / "packs.js").write_text(js, encoding="utf-8")
 
 
-def guide_header(slug: str, short_name: str, page_title: str, meta_desc: str, schema: dict, *, worksheet=False) -> str:
+def guide_header(slug: str, short_name: str, page_title: str, meta_desc: str, schema: dict, *, worksheet=False, mirror=False) -> str:
     canonical = f"{SITE_ORIGIN}/packs/{slug}/"
+    identity = "" if mirror else f'''  <link rel="canonical" href="{esc(canonical)}">
+  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/{slug}.md" title="Markdown version">'''
+    og_url = "" if mirror else f'  <meta property="og:url" content="{esc(canonical)}">'
     main_attrs = ' class="worksheet"' if worksheet else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -2111,13 +2124,12 @@ def guide_header(slug: str, short_name: str, page_title: str, meta_desc: str, sc
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(page_title)}</title>
   <meta name="description" content="{esc(meta_desc)}">
-  <link rel="canonical" href="{esc(canonical)}">
-  <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/{slug}.md" title="Markdown version">
+{identity}
   <link rel="alternate" type="text/markdown" href="{SITE_ORIGIN}/packs/llms.txt" title="Packs LLM reference">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="{'noindex' if mirror else 'index'},follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Listingrail">
-  <meta property="og:url" content="{esc(canonical)}">
+{og_url}
   <meta property="og:title" content="{esc(page_title)}">
   <meta property="og:description" content="{esc(meta_desc)}">
   <meta property="og:image" content="{SITE_ORIGIN}/og.png">
@@ -2436,32 +2448,40 @@ def checkout_link(code: str) -> str:
     )
 
 
-def exercise_catalog() -> str:
+def exercise_catalog(selected) -> str:
     rows = []
     for guide in GUIDES:
         url = f"{SITE_ORIGIN}/packs/{guide.slug}/"
         for code in guide.uses:
             offer = OFFERS[code]
+            title = esc(offer.name)
+            worksheet = ""
+            if guide.slug in selected:
+                title = f'<a href="{url}">{title}</a>'
+                worksheet = f'    <a class="btn-primary" href="{url}">Try worksheet</a>\n'
             rows.append(f"""<article class="pack-row">
   <div>
-    <h3 class="pack-row-title"><a href="{url}">{esc(offer.name)}</a></h3>
+    <h3 class="pack-row-title">{title}</h3>
     <p class="pack-row-desc">{esc(guide.title)}</p>
   </div>
   <div class="pack-meta"><strong>{offer.rows} sample rows</strong>
     {'Manual change detector' if offer.manual else 'Scheduled sync template'}</div>
   <div class="pack-price">${offer.price}<span>one-time</span></div>
   <div class="pack-actions">
-    <a class="btn-primary" href="{url}">Try worksheet</a>
-    {checkout_link(code)}
+{worksheet}    {checkout_link(code)}
   </div>
 </article>""")
     return "\n".join(rows)
 
 
-def exercise_index() -> list[str]:
+def exercise_index(selected) -> list[str]:
+    if not selected:
+        return []
     lines = ["", "## Worked examples and sample files", "",
-             f"{len(GUIDES)} free worksheets covering {len(OFFERS)} additional packs. Prices checked {VERIFIED}.", ""]
+             f"Prices checked {VERIFIED}.", ""]
     for g in GUIDES:
+        if g.slug not in selected:
+            continue
         url = f"{SITE_ORIGIN}/packs/{g.slug}"
         lines.extend([f"- [{g.title}]({url}/) — {g.result}", f"  - Markdown twin: {url}.md"])
         for code in g.uses:
@@ -2470,7 +2490,64 @@ def exercise_index() -> list[str]:
     return lines
 
 
-def render_exercise(g: Guide) -> tuple[str, str]:
+def import_evidence(code: str) -> tuple[str, str]:
+    offer = OFFERS[code]
+    profile = PROFILES[code]
+    fields = profile["fields"]
+    ids = fields["id"]["distinct"]
+    if ids < offer.rows:
+        key = (f"Matching on id alone would collapse {offer.rows} rows into {ids} records, losing "
+               f"{offer.rows - ids} observations. Use id and captured_at together to preserve the series.")
+    else:
+        key = (f"All {ids} IDs are distinct. Import the file twice using id as the matching key. "
+               f"Expect {ids} rows after the retry. An append would leave {2 * ids} rows.")
+    sizes = profile["file_bytes"]
+    components = [
+        ("sample", offer.csv_name), ("workflow", f"{offer.slug}_workflow.json"),
+        ("calculator", f"{offer.slug}_calculator.csv"), ("Notion", "NOTION_TEMPLATE.md"),
+        ("playbook", "PLAYBOOK.md"),
+    ]
+    footprint = (f"The {profile['zip_bytes']:,}-byte ZIP expands to {sum(sizes.values()):,} bytes. "
+                 "The extracted file sizes in bytes are "
+                 + ", ".join(f"{label} {sizes[name]:,}" for label, name in components) + ".")
+    listing = profile["listing"]
+    details = listing["offers"]
+    if (profile["checked_on"] != VERIFIED or listing["name"] != offer.name
+            or details["url"] != offer.url or details["price"] != offer.price
+            or fields["captured_at"]["distinct"] != offer.rows):
+        raise ValueError(f"Stale listing evidence for {code}")
+    sample = json.dumps(listing, indent=2, ensure_ascii=False)
+    source = f"Selected fields from the Gumroad listing JSON on {profile['checked_on']}."
+    heading = "Check your import"
+    rows = []
+    for field, stats in fields.items():
+        lo, hi = stats["min_chars"], stats["max_chars"]
+        rows.append((field, stats["distinct"], str(lo) if lo == hi else f"{lo}–{hi}"))
+    labels = ("CSV field", "Distinct", "Characters")
+    columns = "".join(f'<th scope="col">{label}</th>' for label in labels)
+    body = "".join(f'<tr><th scope="row">{field}</th><td>{count}</td><td>{width}</td></tr>'
+                   for field, count, width in rows)
+    markup = f"""<div class="two-col">
+      <div>
+        <h3>{heading}</h3>
+        <p>{key}</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="{esc(offer.name)} field sizes">
+          <table class="field-profile" aria-label="Synthetic CSV field profile"><thead><tr>{columns}</tr></thead><tbody>{body}</tbody></table>
+        </div>
+        <p class="spec-note">{footprint}</p>
+      </div>
+      <div>
+        <h3>Listing snapshot</h3>
+        <p>{source}</p>
+        <pre class="code-well listing-json" tabindex="0">{esc(sample)}</pre>
+      </div>
+    </div>"""
+    markdown = "\n".join("| " + " | ".join(map(str, row)) + " |"
+                         for row in [labels, ["---"] * len(labels), *rows])
+    return markup, "\n\n".join([f"#### {heading}", key, markdown, footprint, source, f"```json\n{sample}\n```"])
+
+
+def render_exercise(g: Guide, *, mirror=False) -> tuple[str, str]:
     canonical = f"{SITE_ORIGIN}/packs/{g.slug}/"
     schema = {
         "@context": "https://schema.org",
@@ -2486,6 +2563,12 @@ def render_exercise(g: Guide) -> tuple[str, str]:
             ]},
         ],
     }
+    download = "worksheet.csv"
+    if mirror:
+        # GitHub Pages cannot send X-Robots-Tag on raw CSV or Markdown.
+        download = "data:text/csv;charset=utf-8," + quote(g.exercise + "\n")
+        del schema["@graph"][0]["itemListElement"][-1]["item"]
+        del schema["@graph"][1]["url"]
     header, *rows = csv.reader(g.exercise.splitlines())
     columns = "".join(f'<th scope="col">{esc(col.replace("_", " "))}</th>' for col in header)
     table = "".join("<tr>" + "".join(f"<td>{esc(value)}</td>" for value in row) + "</tr>" for row in rows)
@@ -2496,7 +2579,8 @@ def render_exercise(g: Guide) -> tuple[str, str]:
     scope = (
         "The free worksheet uses fictional data and its own columns. Each paid ZIP includes a separate "
         "five-column test dataset, a three-node n8n workflow, a Notion outline, a calculator CSV and a setup playbook. "
-        "The worksheet formulas and source data are separate from the workflow."
+        f"We measured each local factory ZIP on {VERIFIED}. Field counts and character lengths cover the full "
+        "synthetic CSV, excluding its header. They describe the file only. The workflow does not run the worksheet formula."
     )
     md = [
         f"# {g.title}", g.intro, f"[Listingrail guide]({canonical}) · [All worksheets]({SITE_ORIGIN}/packs/#worksheets)",
@@ -2521,6 +2605,7 @@ def render_exercise(g: Guide) -> tuple[str, str]:
             shown[offer.setup] = code
             setup = esc(offer.setup)
             md_setup = offer.setup
+        evidence, evidence_md = import_evidence(code)
         sections.append(f"""<section class="band" id="{code}">
   <div class="wrap">
     <h2>{esc(offer.name)}</h2>
@@ -2538,6 +2623,7 @@ def render_exercise(g: Guide) -> tuple[str, str]:
         <button type="button" class="btn-secondary" data-copy-target="sample-{code}">Copy CSV excerpt</button>
       </aside>
     </div>
+    {evidence}
     <div class="cta-row">
       <strong>${offer.price} USD one-time</strong>
       {checkout_link(code)}
@@ -2547,17 +2633,18 @@ def render_exercise(g: Guide) -> tuple[str, str]:
         md.extend([
             f"### {offer.name}", use, f"`{workflow}`", md_setup,
             f"First three of {offer.rows} rows in `{offer.csv_name}`", f"```csv\n{offer.preview}```",
-            f"[Buy {offer.name} on Gumroad for ${offer.price} USD one-time]({attributed_checkout(offer.url)})",
+            evidence_md, f"[Buy {offer.name} on Gumroad for ${offer.price} USD one-time]({attributed_checkout(offer.url)})",
         ])
     md.append(f"Listing prices checked {VERIFIED}.")
-    doc = f"""{guide_header(g.slug, g.title, g.title + ' | Listingrail', g.intro, schema, worksheet=True)}
+    doc = f"""{guide_header(g.slug, g.title, g.title + ' | Listingrail', g.intro, schema, worksheet=True, mirror=mirror)}
+  <article>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <h1>{esc(g.title)}</h1>
         <p class="lede">{esc(g.intro)}</p>
         <div class="cta-row">
-          <a class="btn-primary" href="worksheet.csv" download="{g.slug}.csv">Download free CSV</a>
+          <a class="btn-primary" href="{download}" download="{g.slug}.csv">Download free CSV</a>
           <a class="btn-secondary" href="#contents">See pack contents</a>
         </div>
       </div>
@@ -2589,10 +2676,10 @@ def render_exercise(g: Guide) -> tuple[str, str]:
   </section>
   <div class="band">
     <div class="wrap two-col">
-      <article class="faq-item">
+      <section class="faq-item">
         <h2>{esc(g.question)}</h2>
         <p>{esc(g.answer)}</p>
-      </article>
+      </section>
       <div id="contents">
         <h2>What comes in the ZIP</h2>
         <p>{scope}</p>
@@ -2601,21 +2688,22 @@ def render_exercise(g: Guide) -> tuple[str, str]:
     </div>
   </div>
   {''.join(sections)}
+  </article>
 </main>
 {footer_html(worksheets=True)}
 <script src="../packs.js" defer></script>
 </body>
 </html>
 """
-    return doc, "\n\n".join(md) + "\n"
+    return doc, "" if mirror else "\n\n".join(md) + "\n"
 
 
-def render_index_page() -> str:
+def render_index_page(selected=frozenset()) -> str:
     canonical = f"{SITE_ORIGIN}/packs/"
     page_title = "B2B n8n & Notion Ops Packs — Buyer Guides, Free Sample Previews & Pricing"
     meta_desc = (
-        f"Try {len(GUIDES)} free CSV worksheets and compare {len(PACKS) + len(OFFERS)} B2B workflow packs. "
-        "Inspect sample rows, n8n setup requirements and one-time prices."
+        f"Compare {len(PACKS) + len(OFFERS)} B2B workflow packs. "
+        "Check sample sizes, n8n setup requirements and one-time prices."
     )
 
     index_faqs = [
@@ -2767,10 +2855,10 @@ def render_index_page() -> str:
     <div class="wrap hero-grid">
       <div>
         <h1>B2B workflow ops packs for n8n and Notion</h1>
-        <p class="lede">{len(PACKS)} featured kits with interactive previews and {len(OFFERS)} more packs in the worksheet library. Test a formula with fictional data and inspect the files before buying.</p>
+        <p class="lede">{len(PACKS)} featured kits with interactive previews and {len(OFFERS)} more packs. Compare sample sizes, workflow types and one-time prices.</p>
         <div class="cta-row">
           <a class="btn-primary" href="#catalog">View {len(PACKS)} featured packs</a>
-          <a class="btn-secondary" href="#worksheets">Try {len(GUIDES)} free worksheets</a>
+          <a class="btn-secondary" href="#worksheets">Browse {len(OFFERS)} more packs</a>
           <a class="btn-secondary" href="#matrix">Compare pricing matrix</a>
         </div>
       </div>
@@ -2814,9 +2902,9 @@ def render_index_page() -> str:
 
   <section class="band" id="worksheets" aria-labelledby="worksheet-h">
     <div class="wrap">
-      <h2 id="worksheet-h">Free worksheets and pack samples</h2>
-      <p class="lede">Use {len(GUIDES)} worked examples to compare {len(OFFERS)} packs. Related packs share a worksheet so you can compare their setup and sample files in one place. Prices checked {VERIFIED}.</p>
-      <div class="pack-list">{exercise_catalog()}</div>
+      <h2 id="worksheet-h">More workflow packs</h2>
+      <p class="lede">Manual examples run on synthetic observations. Scheduled templates need a data source, credentials and a destination sheet. Prices checked {VERIFIED}.</p>
+      <div class="pack-list">{exercise_catalog(selected)}</div>
     </div>
   </section>
 
@@ -3000,7 +3088,7 @@ def render_pack_markdown(p: PackSpec) -> str:
     return "\n".join(lines)
 
 
-def render_index_markdown() -> str:
+def render_index_markdown(selected=frozenset()) -> str:
     lines = [
         "# Listingrail B2B Ops Packs (Markdown Index)",
         "",
@@ -3060,11 +3148,11 @@ def render_index_markdown() -> str:
         "- Buyers supply their own n8n instance and third-party API credentials.",
         "",
     ]
-    lines.extend(exercise_index())
+    lines.extend(exercise_index(selected))
     return "\n".join(lines)
 
 
-def write_llms_txt() -> None:
+def write_llms_txt(out_dir, selected) -> None:
     lines = [
         "# Listingrail B2B Ops Packs",
         "",
@@ -3089,7 +3177,7 @@ def write_llms_txt() -> None:
         lines.append(f"  - Markdown twin: {SITE_ORIGIN}/packs/{p.slug}.md")
         if p.keywords:
             lines.append(f"  - Tracked keywords: {', '.join(p.keywords)}")
-    lines.extend(exercise_index())
+    lines.extend(exercise_index(selected))
     if EXTRA_GUIDES:
         lines.extend(["", "## Actor and n8n template guides", ""])
         for g in EXTRA_GUIDES:
@@ -3108,10 +3196,10 @@ def write_llms_txt() -> None:
             "- Buyers supply their own n8n instance and third-party API credentials (Shopify, Apify, Grants.gov, FMCSA QCMobile, CRM).",
         ]
     )
-    (OUT_DIR / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out_dir / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def write_sitemap() -> None:
+def write_sitemap(out_dir, selected) -> None:
     urls = (
         [f"{SITE_ORIGIN}/packs/"]
         + [f"{SITE_ORIGIN}/packs/{p.slug}/" for p in PACKS]
@@ -3125,9 +3213,11 @@ def write_sitemap() -> None:
         modified = VERIFIED if u == urls[0] else TODAY
         body.append(f"  <url><loc>{u}</loc><lastmod>{modified}</lastmod></url>")
     for g in GUIDES:
+        if g.slug not in selected:
+            continue
         body.append(f"  <url><loc>{SITE_ORIGIN}/packs/{g.slug}/</loc><lastmod>{VERIFIED}</lastmod></url>")
     body.append("</urlset>")
-    (OUT_DIR / "sitemap-packs.xml").write_text("\n".join(body) + "\n", encoding="utf-8")
+    (out_dir / "sitemap-packs.xml").write_text("\n".join(body) + "\n", encoding="utf-8")
 
 
 def build() -> list[Path]:
@@ -3137,9 +3227,6 @@ def build() -> list[Path]:
     written.append(OUT_DIR / "packs.css")
     write_js()
     written.append(OUT_DIR / "packs.js")
-    idx_path = OUT_DIR / "index.html"
-    idx_path.write_text(render_index_page(), encoding="utf-8")
-    written.append(idx_path)
     for p in PACKS:
         sub = OUT_DIR / p.slug
         sub.mkdir(parents=True, exist_ok=True)
@@ -3149,29 +3236,57 @@ def build() -> list[Path]:
         md_out = OUT_DIR / f"{p.slug}.md"
         md_out.write_text(render_pack_markdown(p), encoding="utf-8")
         written.append(md_out)
+    return written + write_worksheets(OUT_DIR, frozenset(), mirror=True)
+
+
+def write_worksheets(out_dir: Path, selected: frozenset[str], *, mirror=False) -> list[Path]:
+    if out_dir.resolve().is_relative_to(ROOT) and (not mirror or selected):
+        raise ValueError("Worksheet discovery is disabled on the mirror")
+    written = []
     for guide in GUIDES:
-        sub = OUT_DIR / guide.slug
-        sub.mkdir(parents=True, exist_ok=True)
-        page, markdown = render_exercise(guide)
-        for path, content in (
-            (sub / "index.html", page),
-            (sub / "worksheet.csv", guide.exercise + "\n"),
-            (OUT_DIR / f"{guide.slug}.md", markdown),
-        ):
+        if not mirror and guide.slug not in selected:
+            continue
+        sub = out_dir / guide.slug
+        sub.mkdir(exist_ok=True)
+        page, markdown = render_exercise(guide, mirror=mirror)
+        files = {sub / "index.html": page}
+        if mirror:
+            # Remove only generated sidecars left over from the old combined build.
+            (sub / "worksheet.csv").unlink(missing_ok=True)
+            (out_dir / f"{guide.slug}.md").unlink(missing_ok=True)
+        else:
+            files[sub / "worksheet.csv"] = guide.exercise + "\n"
+            files[out_dir / f"{guide.slug}.md"] = markdown
+        for path, content in files.items():
             path.write_text(content, encoding="utf-8")
             written.append(path)
-    index_md = OUT_DIR / "index.md"
-    index_md.write_text(render_index_markdown(), encoding="utf-8")
-    written.append(index_md)
-    write_llms_txt()
-    written.append(OUT_DIR / "llms.txt")
-    write_sitemap()
-    written.append(OUT_DIR / "sitemap-packs.xml")
-    return written
+    (out_dir / "index.html").write_text(render_index_page(selected), encoding="utf-8")
+    (out_dir / "index.md").write_text(render_index_markdown(selected), encoding="utf-8")
+    write_llms_txt(out_dir, selected)
+    write_sitemap(out_dir, selected)
+    return written + [out_dir / name for name in ("index.html", "index.md", "llms.txt", "sitemap-packs.xml")]
+
+
+def stage_listingrail(site: Path, selected: frozenset[str]) -> Path:
+    """Build only the exact requested subset in a fresh directory outside GitHub Pages."""
+    if site.resolve().is_relative_to(ROOT):
+        raise ValueError("Keep Listingrail artifacts outside the public repository")
+    slugs = {g.slug for g in GUIDES}
+    if not selected <= slugs:
+        raise ValueError("Unknown worksheet route")
+    target = site / "packs"
+    excluded = slugs | {f"{slug}.md" for slug in slugs}
+    shutil.copytree(OUT_DIR, target, ignore=lambda directory, names: excluded if Path(directory) == OUT_DIR else set())
+    write_worksheets(target, selected)
+    return target
 
 
 if __name__ == "__main__":
-    files = build()
-    print(f"Built {len(files)} files under {OUT_DIR}")
-    for f in files:
-        print(f"  {f.relative_to(ROOT)} ({f.stat().st_size} bytes)")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--review-site", type=Path, help="Build all candidates for offline review outside the repository")
+    args = parser.parse_args()
+    if args.review_site:
+        print(stage_listingrail(args.review_site, frozenset(g.slug for g in GUIDES)))
+    else:
+        files = build()
+        print(f"Built {len(files)} files under {OUT_DIR}")

@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Check domain changes against a site inventory | Listingrail</title>
   <meta name="description" content="Review an owned domain register alongside dated site inventories. Separate a renewal deadline from a change in the tools recorded on a site.">
-  <link rel="canonical" href="https://listingrail.com/packs/domain-and-site-inventory/">
-  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/domain-and-site-inventory.md" title="Markdown version">
+
   <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/llms.txt" title="Packs LLM reference">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex,follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Listingrail">
-  <meta property="og:url" content="https://listingrail.com/packs/domain-and-site-inventory/">
+
   <meta property="og:title" content="Check domain changes against a site inventory | Listingrail">
   <meta property="og:description" content="Review an owned domain register alongside dated site inventories. Separate a renewal deadline from a change in the tools recorded on a site.">
   <meta property="og:image" content="https://listingrail.com/og.png">
@@ -20,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="../packs.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Check domain changes against a site inventory", "item": "https://listingrail.com/packs/domain-and-site-inventory/"}]}, {"@type": "Article", "headline": "Check domain changes against a site inventory", "description": "Review an owned domain register alongside dated site inventories. Separate a renewal deadline from a change in the tools recorded on a site.", "url": "https://listingrail.com/packs/domain-and-site-inventory/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an unchanged count hide a migration?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Replace one analytics package with another and the count stays four. Compare the sets of names and versions on journal.example. Keep the source and observation date so an incomplete export can be distinguished from a confirmed change."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Check domain changes against a site inventory"}]}, {"@type": "Article", "headline": "Check domain changes against a site inventory", "description": "Review an owned domain register alongside dated site inventories. Separate a renewal deadline from a change in the tools recorded on a site."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an unchanged count hide a migration?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Replace one analytics package with another and the count stays four. Compare the sets of names and versions on journal.example. Keep the source and observation date so an incomplete export can be distinguished from a confirmed change."}}]}]}</script>
   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
 <!-- End Google Tag Manager -->
@@ -54,18 +53,19 @@
   </div>
 
 
+  <article>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <h1>Check domain changes against a site inventory</h1>
         <p class="lede">Review an owned domain register alongside dated site inventories. Separate a renewal deadline from a change in the tools recorded on a site.</p>
         <div class="cta-row">
-          <a class="btn-primary" href="worksheet.csv" download="domain-and-site-inventory.csv">Download free CSV</a>
+          <a class="btn-primary" href="data:text/csv;charset=utf-8,domain%2Cdays_remaining%2Cprevious_tools%2Ccurrent_tools%2Cexpected_review%0Acatalog.example%2C7%2C5%2C5%2CRenewal%0Astudio.example%2C90%2C8%2C6%2CInventory%0Ajournal.example%2C40%2C4%2C4%2CCompare%20names%0Ashop.example%2C0%2C3%2C2%2CRenewal%0A" download="domain-and-site-inventory.csv">Download free CSV</a>
           <a class="btn-secondary" href="#contents">See pack contents</a>
         </div>
       </div>
       <aside class="spec-box">
-        <h2>One domain needs a renewal check. Another has an inventory change.</h2>
+        <h2>2 renewal checks, 1 inventory review and 1 name comparison.</h2>
         <p class="spec-note">Practice with fictional records, then inspect the sample files.</p>
         <ul class="check-list"><li><a href="#yvjml">Expired Domains Ops Pack ($59)</a></li><li><a href="#ntqopa">Tech Stack Detector Ops Pack ($99)</a></li></ul>
       </aside>
@@ -86,19 +86,19 @@
           <pre class="code-well" id="formula" tabindex="0">=IF(B2&lt;=14,&quot;Renewal&quot;,IF(C2&lt;&gt;D2,&quot;Inventory&quot;,&quot;Compare names&quot;))</pre>
           <button type="button" class="btn-secondary" data-copy-target="formula">Copy formula</button>
         </div>
-        <p>Use 14 days as a worksheet reminder. Check the registrar record for catalog.example first. The count on studio.example fell from eight tools to six, a 25% decline. Compare versioned exports before attributing that difference to a removal. On shop.example handle the deadline first and retain the inventory change for follow-up.</p>
+        <p>Use 14 days as a worksheet reminder. Start with shop.example at zero days, then check the registrar record for catalog.example at seven days. The count on studio.example fell from eight tools to six, a 25% decline. Compare versioned exports before attributing that difference to a removal. On shop.example handle the deadline first and retain the inventory change for follow-up.</p>
       </div>
     </div>
   </section>
   <div class="band">
     <div class="wrap two-col">
-      <article class="faq-item">
+      <section class="faq-item">
         <h2>Can an unchanged count hide a migration?</h2>
         <p>Yes. Replace one analytics package with another and the count stays four. Compare the sets of names and versions on journal.example. Keep the source and observation date so an incomplete export can be distinguished from a confirmed change.</p>
-      </article>
+      </section>
       <div id="contents">
         <h2>What comes in the ZIP</h2>
-        <p>The free worksheet uses fictional data and its own columns. Each paid ZIP includes a separate five-column test dataset, a three-node n8n workflow, a Notion outline, a calculator CSV and a setup playbook. The worksheet formulas and source data are separate from the workflow.</p>
+        <p>The free worksheet uses fictional data and its own columns. Each paid ZIP includes a separate five-column test dataset, a three-node n8n workflow, a Notion outline, a calculator CSV and a setup playbook. We measured each local factory ZIP on 2026-12-16. Field counts and character lengths cover the full synthetic CSV, excluding its header. They describe the file only. The workflow does not run the worksheet formula.</p>
         <p class="spec-note">Prices checked on 2026-12-16. Each pack is sold separately.</p>
       </div>
     </div>
@@ -124,6 +124,29 @@ expired-domains-ops-pack-0001,Synthetic Agency Seo Ops Record 1,82.00,USD,2026-1
         <button type="button" class="btn-secondary" data-copy-target="sample-yvjml">Copy CSV excerpt</button>
       </aside>
     </div>
+    <div class="two-col">
+      <div>
+        <h3>Check your import</h3>
+        <p>Matching on id alone would collapse 400 rows into 134 records, losing 266 observations. Use id and captured_at together to preserve the series.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Expired Domains Ops Pack field sizes">
+          <table class="field-profile" aria-label="Synthetic CSV field profile"><thead><tr><th scope="col">CSV field</th><th scope="col">Distinct</th><th scope="col">Characters</th></tr></thead><tbody><tr><th scope="row">id</th><td>134</td><td>29</td></tr><tr><th scope="row">entity_name</th><td>134</td><td>33–35</td></tr><tr><th scope="row">metric_value</th><td>32</td><td>5–7</td></tr><tr><th scope="row">currency</th><td>1</td><td>3</td></tr><tr><th scope="row">captured_at</th><td>400</td><td>20</td></tr></tbody></table>
+        </div>
+        <p class="spec-note">The 6,001-byte ZIP expands to 43,949 bytes. The extracted file sizes in bytes are sample 39,361, workflow 2,726, calculator 477, Notion 154, playbook 1,231.</p>
+      </div>
+      <div>
+        <h3>Listing snapshot</h3>
+        <p>Selected fields from the Gumroad listing JSON on 2026-12-16.</p>
+        <pre class="code-well listing-json" tabindex="0">{
+  &quot;name&quot;: &quot;Expired Domains Ops Pack&quot;,
+  &quot;offers&quot;: {
+    &quot;url&quot;: &quot;https://benthepythondev.gumroad.com/l/yvjml&quot;,
+    &quot;price&quot;: 59.0,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+      </div>
+    </div>
     <div class="cta-row">
       <strong>$59 USD one-time</strong>
       <a class="btn-secondary" href="https://benthepythondev.gumroad.com/l/yvjml" data-gumroad-checkout data-pack-slug="expired-domains-ops-pack" data-pack-price="59" rel="noopener" aria-label="Expired Domains Ops Pack on Gumroad for $59">Gumroad ($59)</a>
@@ -134,7 +157,7 @@ expired-domains-ops-pack-0001,Synthetic Agency Seo Ops Record 1,82.00,USD,2026-1
     <h2>Tech Stack Detector Ops Pack</h2>
     <div class="two-col">
       <div>
-        <p>For technology inventory, feed the detector positive counts from your own software register. Keep the list of components for the name-by-name check. No live site scan is included.</p>
+        <p>For technology inventory, feed the detector positive counts from your own software register. Keep the list of components for the name-by-name check. No live site scan is included. For studio.example, export both lists and look for names present only in the older inventory. A net drop of two can hide three departures and one addition. Check that both exports covered the same sites before assigning a migration task.</p>
         <h3>Set up the n8n template</h3>
         <p>Same setup as <a href="#yvjml">Expired Domains Ops Pack</a> above.</p>
         <code>tech-stack-detector-ops-pack_workflow.json</code>
@@ -150,12 +173,36 @@ tech-stack-detector-ops-pack-0001,Synthetic B2B Saas Ops Record 1,82.00,USD,2026
         <button type="button" class="btn-secondary" data-copy-target="sample-ntqopa">Copy CSV excerpt</button>
       </aside>
     </div>
+    <div class="two-col">
+      <div>
+        <h3>Check your import</h3>
+        <p>Matching on id alone would collapse 600 rows into 200 records, losing 400 observations. Use id and captured_at together to preserve the series.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tech Stack Detector Ops Pack field sizes">
+          <table class="field-profile" aria-label="Synthetic CSV field profile"><thead><tr><th scope="col">CSV field</th><th scope="col">Distinct</th><th scope="col">Characters</th></tr></thead><tbody><tr><th scope="row">id</th><td>200</td><td>33</td></tr><tr><th scope="row">entity_name</th><td>200</td><td>31–33</td></tr><tr><th scope="row">metric_value</th><td>32</td><td>5–7</td></tr><tr><th scope="row">currency</th><td>1</td><td>3</td></tr><tr><th scope="row">captured_at</th><td>600</td><td>20</td></tr></tbody></table>
+        </div>
+        <p class="spec-note">The 7,538-byte ZIP expands to 64,997 bytes. The extracted file sizes in bytes are sample 60,379, workflow 2,734, calculator 477, Notion 162, playbook 1,245.</p>
+      </div>
+      <div>
+        <h3>Listing snapshot</h3>
+        <p>Selected fields from the Gumroad listing JSON on 2026-12-16.</p>
+        <pre class="code-well listing-json" tabindex="0">{
+  &quot;name&quot;: &quot;Tech Stack Detector Ops Pack&quot;,
+  &quot;offers&quot;: {
+    &quot;url&quot;: &quot;https://benthepythondev.gumroad.com/l/ntqopa&quot;,
+    &quot;price&quot;: 99.0,
+    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;availability&quot;: &quot;https://schema.org/InStock&quot;
+  }
+}</pre>
+      </div>
+    </div>
     <div class="cta-row">
       <strong>$99 USD one-time</strong>
       <a class="btn-secondary" href="https://benthepythondev.gumroad.com/l/ntqopa" data-gumroad-checkout data-pack-slug="tech-stack-detector-ops-pack" data-pack-price="99" rel="noopener" aria-label="Tech Stack Detector Ops Pack on Gumroad for $99">Gumroad ($99)</a>
     </div>
   </div>
 </section>
+  </article>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
