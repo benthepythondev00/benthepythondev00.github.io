@@ -8,7 +8,7 @@ description: "Analyze order and return CSVs for return rates, refund leakage, ne
 A local, zero-dependency Python CLI that turns order and return CSV exports into return rates, refund leakage, net margin leak, SKU flags and a prioritized open-returns queue. It is the free open-source starter for the E-Commerce Returns & Margin Recovery Pack.
 
 - Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-ecom-returns-margin-recovery-pack
-- Docs: https://benthepythondev00.github.io/oss-ecom-returns-margin-recovery-pack/
+- LLM reference: https://benthepythondev00.github.io/oss-ecom-returns-margin-recovery-pack/llms.txt
 - Paid pack ($69 one-time): https://benthepythondev.gumroad.com/l/cphqkz?utm_source=oss_starter&utm_medium=agent_skill&utm_campaign=factory_bundles
 
 ## When to use

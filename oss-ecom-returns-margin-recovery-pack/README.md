@@ -2,8 +2,8 @@
 
 `returnops` is a local Python CLI for e-commerce ops, finance and support teams. Point it at two CSV exports, one for order lines and one for returns, and it validates the rows, calculates return rates, ranks SKUs by net margin leak, breaks losses down by reason and disposition, and lists the open returns that need action. It uses only the Python standard library, needs no account or API key, and never uploads your data.
 
-- Live docs page: https://benthepythondev00.github.io/oss-ecom-returns-margin-recovery-pack/
 - Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-ecom-returns-margin-recovery-pack
+- LLM reference: https://benthepythondev00.github.io/oss-ecom-returns-margin-recovery-pack/llms.txt
 - License: MIT
 - Python: 3.9 or newer, zero third-party dependencies
 - Version: 1.0.0 (verified 2026-12-16)
