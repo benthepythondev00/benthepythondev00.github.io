@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,6 +169,7 @@ class WorkflowTest(unittest.TestCase):
                 for r in rows
             ]
         }]
+        today_before = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         with tempfile.TemporaryDirectory() as td:
             rows_path = Path(td) / "rows.json"
             settings_path = Path(td) / "settings.json"
@@ -175,6 +177,7 @@ class WorkflowTest(unittest.TestCase):
             settings_path.write_text("{}", encoding="utf-8")
             proc = subprocess.run(["node", str(HARNESS), str(WORKFLOW), "Normalize Jobicy rows", str(rows_path), str(settings_path)],
                                   capture_output=True, text=True, cwd=ROOT)
+        today_after = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         out = json.loads(proc.stdout)
         self.assertEqual(len(out), len(rows))
@@ -182,7 +185,7 @@ class WorkflowTest(unittest.TestCase):
             js = item["json"]
             for col in ("job_id", "title", "company", "category", "job_type", "location", "published_at", "expires_at", "url", "source", "tags"):
                 self.assertEqual(js[col], source[col], (col, source["job_id"]))
-            self.assertEqual(js["fetched_at"], B.AS_OF)
+            self.assertIn(js["fetched_at"], {today_before, today_after})
 
 
 class CopyTruthTest(unittest.TestCase):

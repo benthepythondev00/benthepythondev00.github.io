@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UGC Sponsorship Rate-Card CLI: free Python tool (MIT)</title>
+<meta name="description" content="Free MIT Python CLI for UGC sponsorship ops: rate-card quotes with usage rights, campaign CSV audit and ROI math. No API key.">
+<link rel="canonical" href="https://benthepythondev00.github.io/oss-creator-ugc-sponsorship-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UGC Sponsorship Rate-Card CLI (free, MIT)">
+<meta property="og:description" content="Build itemized UGC sponsorship quotes, audit campaign exports and calculate ROAS with one Python CLI and no dependencies.">
+<meta property="og:url" content="https://benthepythondev00.github.io/oss-creator-ugc-sponsorship-ops-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/oss-creator-ugc-sponsorship-ops-pack/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UGC Sponsorship Rate-Card CLI (free, MIT)">
+<meta name="twitter:description" content="Rate-card quotes, campaign CSV audit and ROI math for UGC sponsorship teams. Python standard library only.">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "ugc-rate-ops",
+      "alternateName": "Creator UGC Sponsorship & Rate-Card Ops Pack free starter CLI",
+      "description": "Python 3.9+ command line tool that builds UGC sponsorship rate-card quotes with usage rights and exclusivity, audits campaign CSV or JSON exports, and calculates campaign ROI. Standard library only, no network calls.",
+      "url": "https://benthepythondev00.github.io/oss-creator-ugc-sponsorship-ops-pack/",
+      "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-creator-ugc-sponsorship-ops-pack",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "softwareVersion": "1.0.0",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "Itemized sponsorship quote with deliverable multipliers, paid usage, exclusivity, rush, discount, agency markup and deposit",
+        "Campaign CSV or JSON audit with header aliases and 10 canonical statuses",
+        "Per-currency fee, paid and outstanding totals",
+        "Duplicate detection by campaign id and by creator, platform, deliverable and due date",
+        "ROAS, ROI, break-even revenue, CPM and CPA calculation",
+        "Payback model matching the paid pack browser calculator"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to quote and audit a UGC sponsorship in one Python CLI",
+      "totalTime": "PT2M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Clone the repository",
+          "text": "Clone the public GitHub repository and change into oss-creator-ugc-sponsorship-ops-pack. Python 3.9 or newer is required and there are no third-party dependencies."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Build a rate-card quote",
+          "text": "Run python3 ugc_rate_ops.py quote --deliverable video=2 --deliverable story=3 --usage-days 60 --exclusivity-days 30 --rush --discount-pct 10 --agency-markup-pct 15 --out quote-out to write quote.json and rate-card.md."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Audit the campaign export and calculate ROI",
+          "text": "Run python3 ugc_rate_ops.py audit campaigns.csv --out audit-out to normalize rows, flag bad values and drop duplicates, then run python3 ugc_rate_ops.py roi --spend 1200 --revenue 4800 --margin 0.6 --views 250000 --conversions 40 for ROAS, ROI, CPM and CPA."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the ugc-rate-ops CLI free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The Creator UGC Sponsorship & Rate-Card Ops Pack on Gumroad is a separate one-time $59 download that adds an n8n workflow, a 350-row sample CSV, a Notion blueprint, an ROI spreadsheet and a setup playbook."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the quote command price usage rights and exclusivity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It charges 25% of the deliverables total for each started 30-day usage block and 25% for each started 30-day exclusivity block, each capped at 100%. Rush adds 20% of the subtotal, a discount is applied to the subtotal, agency markup applies after rush and discount, and the deposit defaults to 50% of the total. Pass --base-fee or --avg-views and --cpm to set the base video fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which campaign files can the audit command read?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It reads UTF-8 CSV, JSON arrays of objects, or JSON objects with a rows, campaigns, items or data array, plus stdin with -. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the paid pack (id, entity_name, metric_value, currency, captured_at) maps directly to campaign_id, creator_name, fee and due_date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to invalid rows and duplicates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The run does not crash. Invalid numeric, currency, engagement rate, date and paid values are flagged in report.json with their row numbers. A repeated campaign id, or the same creator, platform, deliverable and due date, is dropped from the normalized output and listed in duplicates.csv with the campaign id that was kept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the free CLI discover creators or send data anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It does not discover creators, scrape social networks, call APIs or store data. It reads local files or stdin and writes only to the output directory you choose. It also does not move money or file tax forms; keep your payout and tax tools for that."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --paper:#f4f1ec;
+    --panel:#ffffff;
+    --ink:#1b1a18;
+    --muted:#5b5751;
+    --line:#d8d2c7;
+    --accent:#b8441f;
+    --accent-dark:#8e3214;
+    --teal:#0f5c5a;
+    --code-bg:#1c1b19;
+    --code-ink:#efe9df;
+    --radius:10px;
+    --wrap:1120px;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+  a{color:var(--accent-dark)}
+  a:hover{color:var(--accent)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:10}
+  .skip:focus{left:12px;top:12px}
+  .wrap{width:min(100% - 36px,var(--wrap));margin:0 auto}
+  header.site{background:#1b1a18;color:#efe9df}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em;text-decoration:none;color:#efe9df}
+  .brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;font:700 13px/1 var(--mono)}
+  .bar nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+  .bar nav a{text-decoration:none;color:#c9c1b4}
+  .bar nav a:hover{color:#fff}
+  .hero{background:#1b1a18;color:#efe9df;padding:54px 0 46px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:34px;align-items:start}
+  .eyebrow{margin:0 0 12px;font:600 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#f0b49a}
+  h1{margin:0 0 16px;font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.02em;color:#fff}
+  .lead{margin:0 0 22px;font-size:clamp(17px,2vw,20px);color:#d4ccbf;max-width:64ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:650;text-decoration:none;border:1px solid transparent;line-height:1.2}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#d1522a;color:#fff}
+  .btn-secondary{background:transparent;color:#fff;border-color:#5e5a53}
+  .btn-secondary:hover{border-color:#fff;color:#fff}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .spec-card h2{margin:0 0 12px;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);font-weight:600}
+  .spec-list{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+  .spec-list li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+  .spec-list li:last-child{border-bottom:0;padding-bottom:0}
+  .spec-list span:first-child{color:var(--muted)}
+  .spec-list strong{text-align:right}
+  main{padding:0 0 40px}
+  section{padding:26px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{margin:0 0 12px;font-size:clamp(22px,2.6vw,30px);line-height:1.2;letter-spacing:-.01em}
+  h3{margin:22px 0 8px;font-size:18px;line-height:1.3}
+  p{margin:0 0 14px;max-width:74ch}
+  .answer{background:var(--panel);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:18px 20px;margin:0 0 18px;font-size:17px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .stat b{display:block;font:700 26px/1.1 var(--mono);letter-spacing:-.02em}
+  .stat span{display:block;margin-top:4px;color:var(--muted);font-size:14px}
+  pre{margin:0 0 14px;padding:16px;border-radius:var(--radius);background:var(--code-bg);color:var(--code-ink);overflow-x:auto;font:14px/1.55 var(--mono);max-width:100%}
+  code{font-family:var(--mono);font-size:.93em;background:#e8e2d8;padding:1px 5px;border-radius:4px}
+  pre code{background:transparent;padding:0;font-size:inherit;color:inherit}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin:0 0 16px;max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#ece6dc;font-weight:650;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  td code{white-space:nowrap}
+  .note{font-size:14px;color:var(--muted)}
+  .callout{background:#fff6ea;border:1px solid #e7c79a;border-radius:var(--radius);padding:14px 16px;margin:0 0 16px}
+  .callout strong{color:var(--accent-dark)}
+  .steps{counter-reset:step;list-style:none;margin:0 0 16px;padding:0;display:grid;gap:14px}
+  .steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+  .steps li::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font:700 14px/1 var(--mono)}
+  .steps h3{margin:2px 0 4px;font-size:17px}
+  .steps p{margin:0;color:var(--muted)}
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:650;font-size:16px}
+  .faq details p{margin:10px 0 0;color:var(--muted)}
+  .cta-band{background:#1b1a18;color:#efe9df;border-radius:var(--radius);padding:26px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .cta-band h2{margin:0 0 6px;color:#fff;font-size:23px}
+  .cta-band p{margin:0;color:#c9c1b4;max-width:62ch}
+  footer.site{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:14px}
+  footer.site .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer.site a{color:var(--muted)}
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid-2,.grid-3{grid-template-columns:1fr}
+    .hero{padding-top:34px}
+  }
+  @media (max-width:640px){
+    .table-wrap{overflow-x:auto}
+    table{min-width:520px;font-size:13px}
+    th,td{padding:8px 9px}
+  }
+  @media (max-width:480px){
+    .wrap{width:min(100% - 24px,var(--wrap))}
+    .btn{width:100%;text-align:center}
+    .bar{padding:12px 0}
+    .bar nav{gap:12px}
+    pre{font-size:12.5px;padding:12px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="https://benthepythondev00.github.io/"><span class="brand-mark" aria-hidden="true">bp</span><span>benthepythondev / OSS starter</span></a>
+    <nav aria-label="Primary">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#quote">Quote</a>
+      <a href="#audit">Audit</a>
+      <a href="#roi">ROI</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Free MIT starter CLI / Python 3.9+ / no API key</p>
+        <h1>UGC sponsorship quotes, campaign audit and ROI from one Python command</h1>
+        <p class="lead">ugc-rate-ops is the free open-source starter for the Creator UGC Sponsorship &amp; Rate-Card Ops Pack. It turns a creator's rates into an itemized quote with usage rights and exclusivity, cleans a sponsorship tracker export and flags bad data, and works out ROAS and break-even revenue. Standard library only.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#quickstart">Run it locally</a>
+          <a class="btn btn-secondary" href="https://benthepythondev.gumroad.com/l/scekld?utm_source=oss_starter&amp;utm_medium=hero&amp;utm_campaign=factory_bundles">Get the $59 pack</a>
+        </div>
+      </div>
+      <aside class="card spec-card" aria-label="Starter package facts">
+        <h2>Starter at a glance</h2>
+        <ul class="spec-list">
+          <li><span>License</span><strong>MIT</strong></li>
+          <li><span>Python</span><strong>3.9+ stdlib</strong></li>
+          <li><span>Network calls</span><strong>None</strong></li>
+          <li><span>Commands</span><strong>audit, quote, roi, payback, scaffold</strong></li>
+          <li><span>Sample rows</span><strong>22 campaigns, 2 duplicates</strong></li>
+          <li><span>Paid pack</span><strong>$59 one-time</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section aria-labelledby="answer-h">
+      <h2 id="answer-h">What this tool does</h2>
+      <p class="answer">ugc-rate-ops is a free Python CLI for brand-side creator partnerships teams and UGC agencies. It builds an itemized sponsorship quote from a base video fee, audits campaign CSV or JSON exports for bad values and duplicate rows, and calculates campaign ROI. It runs offline on local files with no account and no API key.</p>
+      <p>Public UGC rate guides price a 15 to 30 second video at $200 to $400 and put paid usage rights at +25% to +100% on top of the base rate (<a href="https://www.pitchlo.com/blog/ugc-creator-rate-card-template-free">Pitchlo, March 2026</a>). Marketplace payouts averaged $154 per collaboration in 2025 against an average asking price of $180 (<a href="https://www.replo.app/guides/ugc/rates">Replo, 2026</a>). The CLI does not invent a market rate: you set the base fee and the usage and exclusivity rules, and every line is shown in the output.</p>
+    </section>
+
+    <section id="quickstart" aria-labelledby="quickstart-h">
+      <h2 id="quickstart-h">Quickstart</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Clone and pick a file</h3>
+            <p>Python 3.9 or newer. No package install and no requirements file.</p>
+            <pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss-creator-ugc-sponsorship-ops-pack</code></pre>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Quote a sponsorship</h3>
+            <p>Two videos and three stories, 60 days paid usage, 30 days exclusivity, rush, 10% volume discount, 15% agency markup.</p>
+            <pre><code>python3 ugc_rate_ops.py quote --deliverable video=2 --deliverable story=3 \
+  --usage-days 60 --exclusivity-days 30 --rush --discount-pct 10 \
+  --agency-markup-pct 15 --out quote-out</code></pre>
+            <p>Writes <code>quote-out/quote.json</code> and <code>quote-out/rate-card.md</code>. Total on the committed sample: <strong>$1,521.97</strong>, deposit $760.99, balance $760.98. See <a href="examples/sample_quote.json">examples/sample_quote.json</a> and <a href="examples/sample-rate-card.md">examples/sample-rate-card.md</a>.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Audit the campaign export and check ROI</h3>
+            <p>The committed sample has 22 rows with 2 duplicates and 11 flagged warnings. Accepted: 20 rows.</p>
+            <pre><code>python3 ugc_rate_ops.py audit examples/sample_campaigns.csv --out audit-out
+python3 ugc_rate_ops.py roi --spend 1200 --revenue 4800 --margin 0.6 \
+  --views 250000 --conversions 40
+python3 ugc_rate_ops.py payback</code></pre>
+          </div>
+        </li>
+      </ol>
+      <p>The audit summary is printed as one JSON line:</p>
+      <pre><code>{"accepted": 20, "duplicates": 2, "out": "audit-out", "rows_read": 22, "warnings_count": 11}</code></pre>
+      <p class="note">Committed examples: <a href="examples/sample_campaigns.csv">sample_campaigns.csv</a>, <a href="examples/pack_schema_sample.csv">pack_schema_sample.csv</a> (the paid pack's 5-column schema), <a href="examples/sample_report.json">sample_report.json</a>.</p>
+    </section>
+
+    <section id="quote" aria-labelledby="quote-h">
+      <h2 id="quote-h">Rate-card quote rules</h2>
+      <p>The base video fee is <code>--base-fee</code>, or <code>--avg-views</code> (default 10,000) times <code>--cpm</code> (default $25), which gives $250. Deliverable amounts are the base fee times a fixed multiplier:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Deliverable</th><th>Aliases</th><th class="num">Multiplier</th></tr></thead>
+          <tbody>
+            <tr><td><code>video</code></td><td>reel, tiktok, short</td><td class="num">1.00</td></tr>
+            <tr><td><code>story</code></td><td>stories</td><td class="num">0.25</td></tr>
+            <tr><td><code>photo</code></td><td>image, post, flat_lay</td><td class="num">0.40</td></tr>
+            <tr><td><code>carousel</code></td><td>&nbsp;</td><td class="num">0.60</td></tr>
+            <tr><td><code>blog</code></td><td>&nbsp;</td><td class="num">0.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Add-ons apply in a fixed order: paid usage adds 25% of the deliverables total per started 30-day block (capped at 100%); exclusivity adds 25% per started 30-day block (capped at 100%); rush adds 20% of the subtotal; discount applies to the subtotal; agency markup applies after rush and discount; the deposit defaults to 50% of the total.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sample line</th><th>Rule</th><th class="num">Amount (USD)</th></tr></thead>
+          <tbody>
+            <tr><td>2 videos</td><td>2 x $250 x 1.00</td><td class="num">500.00</td></tr>
+            <tr><td>3 stories</td><td>3 x $250 x 0.25</td><td class="num">187.50</td></tr>
+            <tr><td>Paid usage, 60 days</td><td>50% of $687.50</td><td class="num">343.75</td></tr>
+            <tr><td>Exclusivity, 30 days</td><td>25% of $687.50</td><td class="num">171.88</td></tr>
+            <tr><td>Subtotal</td><td>deliverables + usage + exclusivity</td><td class="num">1,203.13</td></tr>
+            <tr><td>Rush</td><td>20% of subtotal</td><td class="num">240.63</td></tr>
+            <tr><td>Discount</td><td>-10% of subtotal</td><td class="num">-120.31</td></tr>
+            <tr><td>Agency markup</td><td>15% after rush and discount</td><td class="num">198.52</td></tr>
+            <tr><td><strong>Total</strong></td><td>&nbsp;</td><td class="num"><strong>1,521.97</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="audit" aria-labelledby="audit-h">
+      <h2 id="audit-h">Campaign audit: what the sample shows</h2>
+      <p><code>audit</code> accepts CSV or JSON (<code>-</code> for stdin), matches header aliases case-insensitively, maps 10 statuses onto one pipeline, and drops duplicate rows. The committed 22-row sample produces:</p>
+      <div class="grid-3">
+        <div class="stat"><b>20</b><span>accepted rows</span></div>
+        <div class="stat"><b>2</b><span>duplicate rows dropped</span></div>
+        <div class="stat"><b>11</b><span>warnings flagged, not crashed</span></div>
+      </div>
+      <h3>Status counts on accepted rows</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Status</th><th class="num">Rows</th><th>Status</th><th class="num">Rows</th></tr></thead>
+          <tbody>
+            <tr><td>quoted</td><td class="num">6</td><td>delivered</td><td class="num">2</td></tr>
+            <tr><td>contracted</td><td class="num">3</td><td>posted</td><td class="num">2</td></tr>
+            <tr><td>paid</td><td class="num">2</td><td>negotiating</td><td class="num">1</td></tr>
+            <tr><td>in_production</td><td class="num">1</td><td>declined</td><td class="num">1</td></tr>
+            <tr><td>canceled</td><td class="num">1</td><td>unknown</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Warnings in the sample</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Warning code</th><th class="num">Count</th><th>What triggers it</th></tr></thead>
+          <tbody>
+            <tr><td><code>invalid_paid</code></td><td class="num">2</td><td>non-numeric or negative paid amount</td></tr>
+            <tr><td><code>invalid_followers</code></td><td class="num">1</td><td>non-integer follower count</td></tr>
+            <tr><td><code>invalid_views</code></td><td class="num">1</td><td>negative or non-integer average views</td></tr>
+            <tr><td><code>invalid_engagement_rate</code></td><td class="num">1</td><td>rate below 0 or above 100</td></tr>
+            <tr><td><code>invalid_due_date</code></td><td class="num">1</td><td>value is not ISO 8601</td></tr>
+            <tr><td><code>invalid_currency</code></td><td class="num">1</td><td>currency is not a 3-letter code</td></tr>
+            <tr><td><code>invalid_fee</code></td><td class="num">1</td><td>non-numeric or negative fee</td></tr>
+            <tr><td><code>missing_creator</code></td><td class="num">1</td><td>empty creator name</td></tr>
+            <tr><td><code>unknown_status</code></td><td class="num">1</td><td>status has no known alias</td></tr>
+            <tr><td><code>paid_exceeds_fee</code></td><td class="num">1</td><td>paid amount is higher than the fee</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Per-currency totals on the sample: USD fee $6,750.00, paid $2,850.00, outstanding $3,160.00; EUR fee $620.00, paid $310.00; GBP fee $380.00; US (flagged) fee $300.00. No currency conversion is attempted. Output files: <code>campaigns.jsonl</code>, <code>notion.csv</code>, <code>duplicates.csv</code> and <code>report.json</code>. The paid pack's 5-column schema (<code>id, entity_name, metric_value, currency, captured_at</code>) is accepted through aliases; see <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>.</p>
+    </section>
+
+    <section id="roi" aria-labelledby="roi-h">
+      <h2 id="roi-h">ROI and payback math</h2>
+      <p>The ROI command takes spend, attributed revenue, contribution margin, views and conversions:</p>
+      <pre><code>python3 ugc_rate_ops.py roi --spend 1200 --revenue 4800 --margin 0.6 \
+  --views 250000 --conversions 40</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>Formula</th><th class="num">Value</th></tr></thead>
+          <tbody>
+            <tr><td>Gross profit</td><td>revenue x margin</td><td class="num">$2,880.00</td></tr>
+            <tr><td>Net profit</td><td>gross profit - spend</td><td class="num">$1,680.00</td></tr>
+            <tr><td>ROAS</td><td>revenue / spend</td><td class="num">4.00x</td></tr>
+            <tr><td>ROI</td><td>net profit / spend x 100</td><td class="num">140.00%</td></tr>
+            <tr><td>Break-even revenue</td><td>spend / margin</td><td class="num">$2,000.00</td></tr>
+            <tr><td>CPM</td><td>spend / (views / 1000)</td><td class="num">$4.80</td></tr>
+            <tr><td>CPA</td><td>spend / conversions</td><td class="num">$30.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <code>payback</code> command uses the same defaults as the pack's browser calculator: 4.0 hours saved per week, $70 blended hourly rate, $199 monthly replaced SaaS cost, $59 pack price and 4.33 weeks per month.</p>
+      <div class="grid-3">
+        <div class="stat"><b>$1,411.40</b><span>monthly value</span></div>
+        <div class="stat"><b>0.18 wks</b><span>payback on $59 (under one week)</span></div>
+        <div class="stat"><b>$16,877.80</b><span>first-year net after pack price</span></div>
+      </div>
+    </section>
+
+    <section id="files" aria-labelledby="files-h">
+      <h2 id="files-h">Files in the starter</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td><a href="ugc_rate_ops.py">ugc_rate_ops.py</a></td><td>The full CLI, one standard-library Python file</td></tr>
+            <tr><td><a href="README.md">README.md</a></td><td>Commands, column aliases, rules and limits</td></tr>
+            <tr><td><a href="SKILL.md">SKILL.md</a></td><td>Agent skill for Claude Code, Cursor, Codex and other SKILL.md loaders</td></tr>
+            <tr><td><a href="llms.txt">llms.txt</a></td><td>Short machine-readable reference for AI assistants</td></tr>
+            <tr><td><a href="examples/sample_campaigns.csv">examples/sample_campaigns.csv</a></td><td>22-row campaign export with deliberate edge cases</td></tr>
+            <tr><td><a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a></td><td>5-row sample in the paid pack's 5-column schema</td></tr>
+            <tr><td><a href="examples/sample_quote.json">examples/sample_quote.json</a></td><td>Committed quote output for the sample command</td></tr>
+            <tr><td><a href="examples/sample_report.json">examples/sample_report.json</a></td><td>Committed audit report for the sample export</td></tr>
+            <tr><td><a href="LICENSE">LICENSE</a></td><td>MIT license</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq" class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Buyer questions</h2>
+      <details open>
+        <summary>Is the ugc-rate-ops CLI free?</summary>
+        <p>Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The Creator UGC Sponsorship &amp; Rate-Card Ops Pack on Gumroad is a separate one-time $59 download that adds an n8n workflow, a 350-row sample CSV, a Notion blueprint, an ROI spreadsheet and a setup playbook.</p>
+      </details>
+      <details>
+        <summary>How does the quote command price usage rights and exclusivity?</summary>
+        <p>It charges 25% of the deliverables total for each started 30-day usage block and 25% for each started 30-day exclusivity block, each capped at 100%. Rush adds 20% of the subtotal, a discount is applied to the subtotal, agency markup applies after rush and discount, and the deposit defaults to 50% of the total. Pass --base-fee or --avg-views and --cpm to set the base video fee.</p>
+      </details>
+      <details>
+        <summary>Which campaign files can the audit command read?</summary>
+        <p>It reads UTF-8 CSV, JSON arrays of objects, or JSON objects with a rows, campaigns, items or data array, plus stdin with -. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the paid pack (id, entity_name, metric_value, currency, captured_at) maps directly to campaign_id, creator_name, fee and due_date.</p>
+      </details>
+      <details>
+        <summary>What happens to invalid rows and duplicates?</summary>
+        <p>The run does not crash. Invalid numeric, currency, engagement rate, date and paid values are flagged in report.json with their row numbers. A repeated campaign id, or the same creator, platform, deliverable and due date, is dropped from the normalized output and listed in duplicates.csv with the campaign id that was kept.</p>
+      </details>
+      <details>
+        <summary>Does the free CLI discover creators or send data anywhere?</summary>
+        <p>No. It does not discover creators, scrape social networks, call APIs or store data. It reads local files or stdin and writes only to the output directory you choose. It also does not move money or file tax forms; keep your payout and tax tools for that.</p>
+      </details>
+    </section>
+
+    <section aria-label="Paid pack">
+      <div class="cta-band">
+        <div>
+          <h2>Want the n8n workflow, sample CSV, Notion blueprint and ROI spreadsheet?</h2>
+          <p>The Creator UGC Sponsorship &amp; Rate-Card Ops Pack is a one-time $59 download with instant delivery on Gumroad. The free CLI stays MIT-licensed either way.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/scekld?utm_source=oss_starter&amp;utm_medium=cta_band&amp;utm_campaign=factory_bundles">Get the pack, $59</a>
+          <a class="btn btn-secondary" href="https://listingrail.com/packs/creator-ugc-sponsorship-rate-card/">See sample previews</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Published 2026-12-15 by benthepythondev. Free starter, MIT licensed.</span>
+    <span><a href="README.md">README</a> · <a href="SKILL.md">SKILL.md</a> · <a href="llms.txt">llms.txt</a> · <a href="https://benthepythondev.gumroad.com/l/scekld?utm_source=oss_starter&amp;utm_medium=footer&amp;utm_campaign=factory_bundles">Paid pack</a></span>
+  </div>
+</footer>
+</body>
+</html>
