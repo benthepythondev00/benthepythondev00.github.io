@@ -68,6 +68,41 @@ class FederalSledGrantOssPageTest(unittest.TestCase):
                       "$2,650,000.00", "$1,125,000.00", "$539,000.00", "12"):
             self.assertIn(value, self.html)
 
+    def test_design_anti_slop_guards(self):
+        self.assertNotIn("backdrop-filter", self.html)
+        self.assertNotIn("border-radius:999px", self.html)
+        self.assertNotIn("class=\"card", self.html)
+        self.assertNotIn("eyebrow", self.html)
+        self.assertNotIn("01 /", self.html)
+        self.assertNotIn("02 /", self.html)
+        self.assertNotIn("03 /", self.html)
+        self.assertNotIn("class=\"dot", self.html)
+        self.assertNotIn("pack-box", self.html)
+        self.assertNotIn("gradient", self.html)
+        self.assertNotIn("HIGH (weight 1.0)", self.html)
+        for label in ("HIGH (1.0)", "MEDIUM (0.5)", "LOW (0.2)"):
+            self.assertIn(label, self.html)
+
+    def test_code_block_is_preserved_pre_with_three_lines(self):
+        self.assertIn('<pre class="code-block"><code>', self.html)
+        self.assertIn("white-space:pre", self.html)
+        block = re.search(r'<pre class="code-block"><code>(.*?)</code></pre>', self.html, re.S)
+        self.assertIsNotNone(block)
+        lines = [line for line in block.group(1).splitlines() if line.strip()]
+        self.assertEqual(len(lines), 3)
+        self.assertTrue(all(line.startswith("$ ") for line in lines))
+
+    def test_dark_mode_tokens_exist(self):
+        self.assertIn("@media (prefers-color-scheme: dark)", self.html)
+        dark = re.search(r"@media \(prefers-color-scheme: dark\)\{(.*?)\n  \}", self.html, re.S)
+        self.assertIsNotNone(dark)
+        self.assertIn("--bg:#0C1524", dark.group(1))
+        self.assertIn("--ink:#E8EEF7", dark.group(1))
+        self.assertIn("--accent:#7FA8FF", dark.group(1))
+
+    def test_calculator_fit_column_can_hold_selected_label(self):
+        self.assertIn("grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.75fr)", self.html)
+
     def test_calculator_and_attribution_script_present(self):
         for el_id in ("grant-calc", "calc-award", "calc-fit", "calc-days",
                       "out-weighted", "out-bucket", "out-flag", "out-verdict"):
