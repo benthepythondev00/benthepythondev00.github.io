@@ -7,7 +7,9 @@
 <meta name="description" content="Free MIT-licensed Python CLI that normalizes Arbeitsagentur job CSV or JSON exports into a duplicate-free alert feed, Google Sheets-ready CSV and JSON audit report. No dependencies.">
 <link rel="canonical" href="https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/">
 <meta name="robots" content="noindex,follow">
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/llms.txt" title="LLM reference">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="benthepythondev">
 <meta property="og:title" content="Free Arbeitsagentur Jobs Ops CLI">
 <meta property="og:description" content="Normalize job exports, drop duplicate references, flag bad data and emit only new or changed jobs with one Python command.">
 <meta property="og:url" content="https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/">
@@ -15,6 +17,9 @@
 <meta name="twitter:title" content="Free Arbeitsagentur Jobs Ops CLI">
 <meta name="twitter:description" content="Python CLI for recruiting ops: clean Arbeitsagentur job exports, dedupe, monitor changes, export Sheets-ready CSV and JSON.">
 <link rel="icon" href="/favicon.ico">
+<!-- Google Tag Manager: skipped on loopback so local QA stays offline -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,7 +30,7 @@
       "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/",
       "description": "Free MIT-licensed Python CLI that normalizes Arbeitsagentur job exports into a duplicate-free alert feed.",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-16",
       "inLanguage": "en"
     },
     {
@@ -39,6 +44,7 @@
       "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/",
       "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/arbeitsagentur-jobs-ops-pack",
       "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -129,131 +135,451 @@
 }
 </script>
 <style>
-  :root{--paper:#f2f4f6;--panel:#fff;--ink:#14181d;--muted:#4d5660;--line:#c9cfd6;--accent:#0d4ea6;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
-  a{color:#083571}
-  .wrap{width:min(100% - 36px,960px);margin:0 auto}
-  header{border-bottom:1px solid var(--line);background:var(--panel)}
-  .bar{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;flex-wrap:wrap}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
-  .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--accent);color:#fff;font:700 13px/1 var(--mono)}
-  main{padding:48px 0 64px}
-  h1{margin:0 0 12px;font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.02em}
-  .lead{margin:0 0 30px;color:var(--muted);max-width:64ch;font-size:18px}
-  h2{margin:40px 0 12px;font-size:23px;line-height:1.25}
-  h3{margin:22px 0 8px;font-size:18px}
-  p{margin:0 0 14px}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;font:600 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em}
-  .tags li{background:#e7ebef;border-radius:5px;padding:5px 8px;color:var(--muted)}
-  pre{margin:12px 0;padding:16px;background:#14181d;color:#f1f5f9;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 var(--mono)}
-  code{font-family:var(--mono);font-size:.94em}
-  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
-  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{background:#e7ebef;font-weight:600}
-  details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--panel);margin:10px 0}
-  summary{cursor:pointer;font-weight:600}
-  details p{margin:10px 0 0;color:var(--muted)}
-  .cta-band{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#0d4ea6;color:#fff;border-radius:10px;padding:22px;margin:36px 0 10px}
-  .cta-band p{margin:0;max-width:56ch}
-  .cta-band a{color:#fff}
-  .btn-primary,.btn-secondary{display:inline-block;border-radius:8px;padding:11px 16px;font-weight:700;text-decoration:none;white-space:nowrap}
-  .btn-primary{background:#fff;color:#0d4ea6!important}
-  .btn-secondary{border:1px solid #fff;color:#fff}
-  footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px}
-  footer a{color:var(--muted)}
-  @media (max-width:560px){
-    .cta-band{align-items:flex-start}
-    table{font-size:14px}
-    th,td{padding:8px 6px}
+  @font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-var.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+  @font-face{font-family:"IBM Plex Sans";src:url("fonts/ibm-plex-sans-var.woff2") format("woff2");font-weight:100 700;font-style:normal;font-display:swap}
+  @font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-var.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+  :root{
+    --bg:#eef3f9;
+    --surface:#ffffff;
+    --surface-alt:#e3ebf5;
+    --ink:#0b1a2b;
+    --muted:#45576b;
+    --line:#c3d1e0;
+    --line-soft:#dce5ef;
+    --accent:#0a4fc4;
+    --accent-hover:#073e9c;
+    --accent-ink:#ffffff;
+    --ok-bg:#d7f3e2;
+    --ok-ink:#0c5a2e;
+    --warn-bg:#fff0c2;
+    --warn-ink:#6b4700;
+    --board-bg:#081422;
+    --board-panel:#0e2136;
+    --board-ink:#e8f0f9;
+    --board-muted:#a3b6ca;
+    --board-line:#1f354e;
+    --board-hover:#122b44;
+    --board-active:#183a59;
+    --board-accent:#7cc0ff;
+    --code-bg:#06101c;
+    --code-ink:#e3edf8;
+    --display:"Space Grotesk","IBM Plex Sans",sans-serif;
+    --sans:"IBM Plex Sans",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+    --wrap:1120px;
+    --radius:4px;
   }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#09111c;
+      --surface:#101b2a;
+      --surface-alt:#17273a;
+      --ink:#e8f0f9;
+      --muted:#a4b5c8;
+      --line:#2a3d54;
+      --line-soft:#1d2d42;
+      --accent:#72b7ff;
+      --accent-hover:#93c9ff;
+      --accent-ink:#06101c;
+      --ok-bg:#123324;
+      --ok-ink:#7ee0a1;
+      --warn-bg:#3c300f;
+      --warn-ink:#ffd76a;
+      --board-bg:#060d17;
+      --board-panel:#0c1a2b;
+      --board-ink:#e8f0f9;
+      --board-muted:#a3b6ca;
+      --board-line:#1c3046;
+      --board-hover:#10263c;
+      --board-active:#173550;
+      --board-accent:#7cc0ff;
+      --code-bg:#050b14;
+      --code-ink:#e3edf8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--accent-hover)}
+  a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  code,pre{font-family:var(--mono)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--ink);padding:10px 14px;z-index:30}
+  .skip:focus{left:12px;top:12px;outline:2px solid var(--accent)}
+  .wrap{width:min(100% - 40px,var(--wrap));margin:0 auto}
+  header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink);font:700 18px/1.2 var(--display);letter-spacing:-.01em}
+  .brand span{font:400 13.5px/1.2 var(--sans);color:var(--muted)}
+  .bar nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .bar nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted)}
+  .bar nav a:hover{color:var(--ink);text-decoration:underline}
+  .bar nav a.buy{color:var(--accent);font-weight:600}
+  main{padding:0 0 0}
+  .hero{background:var(--surface);border-bottom:1px solid var(--line);padding:clamp(30px,5vw,58px) 0 clamp(28px,4.4vw,48px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(24px,4vw,46px);align-items:start}
+  h1{font:700 clamp(34px,4.8vw,56px)/1.02 var(--display);letter-spacing:-.04em;margin:0 0 18px;color:var(--ink);text-wrap:balance}
+  .lede{margin:0 0 22px;font-size:clamp(17px,1.8vw,19px);line-height:1.55;color:var(--muted);max-width:58ch}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border:1px solid transparent;border-radius:var(--radius);font:600 15px/1.2 var(--sans);text-decoration:none;transition:background-color .18s ease,color .18s ease,transform .12s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-hover);color:var(--accent-ink)}
+  .btn-secondary{background:var(--surface-alt);color:var(--ink);border-color:var(--line)}
+  .btn-secondary:hover{border-color:var(--ink);color:var(--ink)}
+  .hero-notes{margin:18px 0 0;font-size:14px;color:var(--muted);max-width:60ch}
+  .inspector{background:var(--board-bg);color:var(--board-ink);border-radius:6px;overflow:hidden;box-shadow:0 22px 44px rgba(7,17,30,.22);border:1px solid var(--board-line);min-width:0}
+  .insp-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 16px;background:var(--code-bg);border-bottom:1px solid var(--board-line);font-size:12.5px;color:var(--board-muted)}
+  .insp-head strong{color:#fff;font:600 14px/1.2 var(--display);letter-spacing:.01em}
+  .insp-controls{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--board-line);flex-wrap:wrap}
+  .insp-controls label{font-size:12px;color:var(--board-muted)}
+  .insp-controls input{min-height:38px;flex:1 1 170px;min-width:0;background:var(--board-panel);border:1px solid var(--board-line);border-radius:3px;color:var(--board-ink);padding:7px 10px;font:400 13px/1.3 var(--sans)}
+  .insp-controls input::placeholder{color:#8ea3b8}
+  .insp-count{font:400 11.5px/1.3 var(--mono);color:var(--board-muted)}
+  .insp-body{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:0}
+  .insp-list{border-right:1px solid var(--board-line);max-height:392px;overflow:auto;padding:8px}
+  .insp-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;min-height:48px;text-align:left;background:transparent;border:1px solid transparent;border-radius:3px;color:var(--board-ink);padding:7px 9px;cursor:pointer;font:inherit;font-size:12.5px;line-height:1.35}
+  .insp-row:hover{border-color:var(--board-line);background:var(--board-hover)}
+  .insp-row[aria-pressed="true"]{border-color:var(--board-accent);background:var(--board-active)}
+  .insp-row .id{font:600 12px/1.3 var(--mono);color:#fff}
+  .insp-row .price{font:400 11.5px/1.3 var(--mono);color:var(--board-muted);text-align:right}
+  .insp-row .meta{grid-column:1 / -1;color:var(--board-muted);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .insp-empty{margin:12px 8px;color:var(--board-muted);font-size:13px}
+  .insp-detail{padding:16px 16px 14px;min-width:0}
+  .insp-detail h3{margin:0 0 2px;font:600 17px/1.25 var(--display);color:#fff}
+  .insp-detail .sub{margin:0 0 12px;font-size:12.5px;color:var(--board-muted);overflow-wrap:anywhere}
+  .insp-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0 0 12px}
+  .insp-facts div{border-top:1px solid var(--board-line);padding-top:7px;min-width:0}
+  .insp-facts dt{font-size:11px;color:var(--board-muted);margin:0 0 2px}
+  .insp-facts dd{margin:0;font:400 12.5px/1.4 var(--mono);color:var(--board-ink);overflow-wrap:anywhere}
+  .insp-code{margin:0;background:var(--code-bg);border:1px solid var(--board-line);border-radius:3px;padding:10px 11px;font-size:11.5px;line-height:1.55;color:var(--board-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+  .insp-foot{margin:0;padding:9px 16px;border-top:1px solid var(--board-line);font-size:11.5px;color:var(--board-muted)}
+  section{padding:clamp(30px,4.4vw,52px) 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{font:700 clamp(25px,3vw,36px)/1.1 var(--display);letter-spacing:-.03em;margin:0 0 14px;color:var(--ink);text-wrap:balance}
+  h3{font:600 18.5px/1.3 var(--display);margin:0 0 8px;color:var(--ink)}
+  p{margin:0 0 14px;max-width:76ch}
+  .answer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 20px;font-size:17.5px;max-width:84ch}
+  .two-col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,44px);align-items:start}
+  .file-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .file-list li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+  .file-list code{font-size:13px;color:var(--accent)}
+  .file-list span{color:var(--muted);text-align:right}
+  pre{margin:0 0 16px;padding:14px 16px;border-radius:3px;background:var(--code-bg);color:var(--code-ink);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;max-width:100%}
+  code{font-size:.92em;background:var(--surface-alt);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+  pre code{background:transparent;padding:0;font-size:inherit;color:inherit;overflow-wrap:anywhere;word-break:break-word}
+  .steps{list-style:none;counter-reset:step;margin:0 0 18px;padding:0;display:grid;gap:20px}
+  .steps>li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+  .steps>li::before{content:counter(step);font:700 34px/.95 var(--display);color:var(--accent);letter-spacing:-.04em}
+  .steps h3{font-size:18px;margin:2px 0 4px}
+  .steps p{margin:0 0 10px;color:var(--muted)}
+  .steps pre{margin:0}
+  .table-wrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}
+  caption{caption-side:top;text-align:left;padding:10px 14px 6px;font-size:13px;color:var(--muted);font-weight:600}
+  th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top;overflow-wrap:anywhere}
+  th{background:var(--surface-alt);font-size:12.5px;font-weight:600;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  td code{white-space:normal}
+  .note{font-size:14px;color:var(--muted)}
+  .stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+  .stat b{display:block;font:700 28px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .stat span{display:block;margin-top:5px;font-size:13px;color:var(--muted)}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0 16px;margin-bottom:9px}
+  .faq summary{cursor:pointer;font-weight:600;padding:13px 0;font-size:16px;color:var(--ink);min-height:44px}
+  .faq details p{margin:0 0 13px;color:var(--muted);font-size:15.5px}
+  .file-links{font-size:15px;line-height:2.2}
+  .file-links a{display:inline-block;padding:4px 0;margin-right:14px}
+  .cta-band{background:var(--board-bg);color:var(--board-ink);padding:clamp(28px,4.4vw,46px) 0}
+  .cta-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:center}
+  .cta-band h2{color:#fff;margin:0 0 8px;font-size:clamp(23px,2.8vw,31px)}
+  .cta-band p{color:#b9cada;margin:0;max-width:64ch}
+  .cta-band .cta-row{justify-content:flex-end}
+  .cta-band .btn-primary{background:var(--board-accent);color:#06101c}
+  .cta-band .btn-primary:hover{background:#a5d4ff;color:#06101c}
+  .cta-band .btn-secondary{background:transparent;color:#fff;border-color:#3e5c77}
+  .cta-band .btn-secondary:hover{border-color:#fff;color:#fff}
+  footer.site{background:var(--code-bg);color:var(--board-muted);padding:22px 0 34px;font-size:13.5px}
+  footer.site .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer.site a{color:#dce8f3}
+  @media (max-width:900px){
+    .hero-grid,.two-col,.cta-grid{grid-template-columns:1fr}
+    .cta-band .cta-row{justify-content:flex-start}
+    .insp-body{grid-template-columns:1fr}
+    .insp-list{border-right:0;border-bottom:1px solid var(--board-line);max-height:230px}
+    .stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{width:min(100% - 28px,var(--wrap))}
+    .bar{gap:8px;padding:8px 0}
+    .bar nav{gap:12px;font-size:13px}
+    .btn{width:100%}
+    .insp-facts{grid-template-columns:1fr}
+    table.responsive,table.responsive tbody,table.responsive tr,table.responsive td{display:block;width:100%}
+    table.responsive thead{display:none}
+    table.responsive tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+    table.responsive tr:last-child{border-bottom:0}
+    table.responsive td{border:0;padding:3px 0;display:grid;grid-template-columns:minmax(92px,38%) minmax(0,1fr);gap:10px}
+    table.responsive td::before{content:attr(data-label);font-size:12.5px;font-weight:600;color:var(--muted)}
+    .table-wrap{overflow-x:visible}
+    .insp-code{font-size:11px}
+    .steps>li{grid-template-columns:34px minmax(0,1fr)}
+    .steps>li::before{font-size:27px}
+    .stat-row{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
-<header>
+<a class="skip" href="#main" data-qa-skip>Skip to content</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<header class="site">
   <div class="wrap bar">
-    <a class="brand" href="https://benthepythondev00.github.io/"><span class="mark" aria-hidden="true">bp</span><span>benthepythondev / OSS starters</span></a>
-    <a href="https://benthepythondev00.github.io/llms.txt">llms.txt</a>
+    <a class="brand" href="https://benthepythondev00.github.io/">benthepythondev <span>job-ops starter</span></a>
+    <nav aria-label="Primary">
+      <a href="#quickstart">Quickstart</a>
+      <a href="#sample">Sample run</a>
+      <a href="#outputs">Outputs</a>
+      <a href="#faq">FAQ</a>
+      <a class="buy" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=nav&amp;utm_campaign=factory_bundles" data-attrib data-gumroad data-cta="nav">Get the $99 pack</a>
+    </nav>
   </div>
 </header>
-<main class="wrap">
-  <h1>Free Arbeitsagentur jobs ops CLI</h1>
-  <p class="lead">One Python command turns a CSV or JSON job export into a duplicate-free alert feed, a Google Sheets-ready table and a JSON report. Run it locally before you decide whether the paid n8n workflow pack is worth buying.</p>
-  <ul class="tags">
-    <li>MIT</li>
-    <li>Python 3.11+</li>
-    <li>No API key</li>
-    <li>No dependencies</li>
-    <li>5 output files</li>
-  </ul>
 
-  <div class="panel">
-    <h2>Quickstart</h2>
-    <pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
-cd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack
-python3 job_ops.py normalize examples/sample_jobs.csv --out out</code></pre>
-    <p>The run reads 20 sample rows, accepts 19, drops 1 duplicate and records 10 warnings. It prints:</p>
-    <pre><code>{"accepted": 19, "duplicates": 1, "out": "out", "rows_read": 20, "warnings_count": 10}</code></pre>
-    <p>Audit without writing files, run a change-only monitor, or model payback:</p>
-    <pre><code>python3 job_ops.py audit examples/sample_jobs.csv
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Arbeitsagentur jobs ops, from one Python command</h1>
+        <p class="lede">A free CLI that takes an Arbeitsagentur job export, maps mixed headers onto one record shape, drops repeated references, flags bad salaries, dates, URLs and booleans, and writes a Google Sheets-ready CSV plus JSON for n8n or a webhook. The monitor command emits only new or changed jobs.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#quickstart">Run the free CLI</a>
+          <a class="btn btn-secondary" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles" data-attrib data-gumroad data-cta="hero">Get the $99 ops pack</a>
+        </div>
+        <p class="hero-notes">MIT licensed. Python 3.11 or newer. Standard library only, with no API key and no network calls.</p>
+      </div>
+      <aside class="inspector" aria-label="Interactive sample run inspector">
+        <div class="insp-head"><strong>Sample run</strong><span>20 rows read, 19 accepted, 10 warnings</span></div>
+        <div class="insp-controls">
+          <label for="sample-search">Filter sample jobs</label>
+          <input id="sample-search" type="search" placeholder="Title, employer or city">
+        </div>
+        <div class="insp-body">
+          <div class="insp-list" id="sample-list" role="group" aria-label="Accepted sample jobs"></div>
+          <div class="insp-detail" id="inspector-detail" aria-live="polite">
+            <h3>Loading sample jobs</h3>
+            <p class="sub">The inspector needs JavaScript to render the committed sample run. The same numbers and rows are in the tables below.</p>
+          </div>
+        </div>
+        <p class="insp-foot" id="sample-count">Computed from examples/sample_jobs.csv by job-ops 1.0.0. Select a job to inspect its normalized output.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What job-ops does</h2>
+      <p class="answer">job-ops is a free, MIT-licensed Python command line tool that turns Arbeitsagentur job exports into clean, duplicate-free records. It reads CSV or JSON, maps common header aliases onto canonical fields, removes repeated job references, flags bad salaries, timestamps, dates, URLs and booleans, and writes five output files. The <code>monitor</code> command keeps one fingerprint per job id in a local state file and emits only new or changed rows, mirroring the <code>onlyChanges</code> plus <code>monitorId</code> pattern used in an n8n run.</p>
+      <div class="two-col">
+        <div>
+          <h3>Built for a repeatable alert workflow</h3>
+          <p>The same input always produces byte-identical files, so a daily export can be diffed and loaded into n8n, Google Sheets or a webhook without manual cleanup. First row wins for a repeated job id, and later rows are listed in <code>duplicates.csv</code>.</p>
+          <p>The monitor fingerprint leaves out <code>captured_at</code>, so a fresh fetch timestamp does not trigger a false change. New jobs are emitted as <code>new</code> and changed jobs as <code>changed</code>. The state file is written atomically after the output files.</p>
+        </div>
+        <div>
+          <h3>Files per run</h3>
+          <ul class="file-list">
+            <li><code>jobs.jsonl</code><span>normalized records</span></li>
+            <li><code>jobs_handoff.json</code><span>webhook or n8n payload</span></li>
+            <li><code>sheets.csv</code><span>Google Sheets ready</span></li>
+            <li><code>duplicates.csv</code><span>dropped rows and reason</span></li>
+            <li><code>report.json</code><span>counts and warnings</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="wrap">
+      <h2>Quickstart</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Clone the public repository</h3>
+            <p>Python 3.11 or newer. There is nothing to install.</p>
+<pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
+cd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack</code></pre>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Normalize your export</h3>
+            <p>Pass a CSV or JSON file, or <code>-</code> to read stdin. Choose any output directory.</p>
+<pre><code>python3 job_ops.py normalize examples/sample_jobs.csv --out out</code></pre>
+            <p>The run prints one line of JSON and writes the output files:</p>
+<pre><code>{"accepted": 19, "duplicates": 1, "out": "out", "rows_read": 20, "warnings_count": 10}</code></pre>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Review the report, then run the monitor</h3>
+            <p>Open <code>out/report.json</code> and <code>out/duplicates.csv</code> for warnings and dropped rows. Import <code>out/sheets.csv</code> into Google Sheets, or run <code>monitor</code> before an n8n alert step to emit only new or changed jobs. Add <code>--strict</code> to fail when any warning or duplicate exists.</p>
+<pre><code>python3 job_ops.py audit examples/sample_jobs.csv
 python3 job_ops.py monitor examples/sample_jobs.csv --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs
 python3 job_ops.py payback</code></pre>
-  </div>
-
-  <h2>What it does</h2>
-  <p>The CLI reads Arbeitsagentur job exports or the 5-column schema from the paid pack (<code>id, entity_name, metric_value, currency, captured_at</code>). It maps common header aliases, converts timestamps to UTC, parses booleans and salaries, flags bad values instead of crashing, and writes deterministic outputs for the same input.</p>
-  <p>The <code>monitor</code> command stores one fingerprint per job id in a local state file per monitor id. The fingerprint leaves out <code>captured_at</code>, so a repeated fetch does not count as a change. New jobs are emitted as <code>new</code> and changed jobs as <code>changed</code>, matching the <code>onlyChanges</code> plus <code>monitorId</code> pattern used in an n8n run.</p>
-
-  <h2>Commands and outputs</h2>
-  <table>
-    <thead><tr><th>Command</th><th>What it writes or returns</th></tr></thead>
-    <tbody>
-      <tr><td><code>normalize INPUT --out DIR</code></td><td><code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code></td></tr>
-      <tr><td><code>audit INPUT</code></td><td>Same report as JSON, no files written</td></tr>
-      <tr><td><code>monitor INPUT --state FILE --out DIR</code></td><td><code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>, and an atomic state update</td></tr>
-      <tr><td><code>payback</code></td><td>Monthly time value, monthly benefit, payback days and first-year net</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Payback defaults</h2>
-  <p>With 4 hours saved per week, $65 per hour, $0 per month replaced SaaS and the $99 pack price, the model returns $1,126.67 monthly time value, $1,126.67 monthly benefit, 2.67 days payback and $13,421.04 first-year net. Every input can be overridden with a CLI flag. These are editable model inputs, not a guarantee of savings.</p>
-
-  <h2>Frequently asked questions</h2>
-  <details>
-    <summary>Is the job-ops CLI really free?</summary>
-    <p>Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download that adds an n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart playbook.</p>
-  </details>
-  <details>
-    <summary>Which input formats does job-ops accept?</summary>
-    <p>It accepts UTF-8 CSV files, JSON arrays of objects, or JSON objects containing a rows, jobs, items or data array. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the Arbeitsagentur Jobs Ops Pack (id, entity_name, metric_value, currency, captured_at) is supported through aliases.</p>
-  </details>
-  <details>
-    <summary>How does job-ops avoid sending duplicate job alerts?</summary>
-    <p>The monitor command stores one fingerprint per job id in a local state file keyed by monitor id. The fingerprint covers the job fields but not captured_at, so a fresh fetch timestamp does not trigger a false change. A job not in the state file is emitted as new, a known job whose fingerprint changed is emitted as changed, and unchanged jobs are skipped.</p>
-  </details>
-  <details>
-    <summary>What happens to rows with invalid data?</summary>
-    <p>The run does not crash. Invalid remote or full-time booleans become false, an invalid URL is cleared, a non-numeric salary is written as empty, a negative salary is kept and flagged, an invalid timestamp or date becomes empty, and a bad currency code is kept but flagged. Every warning appears in report.json with its row number.</p>
-  </details>
-  <details>
-    <summary>Does the free CLI scrape job boards or send data anywhere?</summary>
-    <p>No. It reads local CSV or JSON files and writes only to the directory you pass with --out and the state file you pass with --state. It does not call an API, send email, or store data in a hosted service.</p>
-  </details>
-
-  <div class="cta-band">
-    <p><strong>Need the ready-to-import n8n workflow, 500-row sample, Notion blueprint and ROI calculator?</strong> The Arbeitsagentur Jobs Ops Pack is $99 one-time on Gumroad. The free CLI stays free either way.</p>
-    <div>
-      <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=docs&amp;utm_campaign=factory_bundles" rel="noopener">Get the $99 pack</a>
-      <a class="btn-secondary" href="https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/" rel="noopener">Read the buyer guide</a>
+          </div>
+        </li>
+      </ol>
     </div>
-  </div>
+  </section>
 
-  <h2>Source files</h2>
-  <p><a href="job_ops.py">job_ops.py</a>, <a href="README.md">README.md</a>, <a href="SKILL.md">SKILL.md</a>, <a href="llms.txt">llms.txt</a>, <a href="examples/sample_jobs.csv">examples/sample_jobs.csv</a>, <a href="examples/sample_jobs.json">examples/sample_jobs.json</a>, <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>, <a href="LICENSE">LICENSE</a>.</p>
+  <section id="sample">
+    <div class="wrap">
+      <h2>What the sample run produces</h2>
+      <p>The committed example <a href="examples/sample_jobs.csv">sample_jobs.csv</a> has 20 rows. It covers UTC offset conversion, a date-only timestamp, a repeated job id, an invalid boolean, a non-numeric salary, a negative salary, a bad URL, a bad timestamp, a bad entry date, a bad currency code, a missing reference and a missing title. The CLI accepts 19 of 20 rows, drops 1 duplicate and records 10 warnings.</p>
+      <div class="stat-row">
+        <div class="stat"><b>20</b><span>rows read</span></div>
+        <div class="stat"><b>19</b><span>accepted jobs</span></div>
+        <div class="stat"><b>1</b><span>duplicate</span></div>
+        <div class="stat"><b>10</b><span>warnings</span></div>
+      </div>
+      <div class="table-wrap">
+        <table class="responsive">
+          <caption>Sample warning counts by code</caption>
+          <thead><tr><th>Warning code</th><th>Rows</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Code">invalid_remote</td><td data-label="Rows">2</td></tr>
+            <tr><td data-label="Code">invalid_salary</td><td data-label="Rows">2</td></tr>
+            <tr><td data-label="Code">invalid_currency</td><td data-label="Rows">1</td></tr>
+            <tr><td data-label="Code">invalid_date</td><td data-label="Rows">1</td></tr>
+            <tr><td data-label="Code">invalid_timestamp</td><td data-label="Rows">1</td></tr>
+            <tr><td data-label="Code">invalid_url</td><td data-label="Rows">1</td></tr>
+            <tr><td data-label="Code">missing_job_id</td><td data-label="Rows">1</td></tr>
+            <tr><td data-label="Code">negative_salary</td><td data-label="Rows">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 5-column schema used by the paid pack (<code>id, entity_name, metric_value, currency, captured_at</code>) maps directly: <code>id</code> to <code>job_id</code>, <code>entity_name</code> to <code>employer</code>, <code>metric_value</code> to <code>salary</code>. See <a href="examples/pack_schema_sample.csv">pack_schema_sample.csv</a>; all 5 rows pass with 0 warnings.</p>
+    </div>
+  </section>
+
+  <section id="outputs">
+    <div class="wrap">
+      <h2>Commands and outputs</h2>
+      <div class="table-wrap">
+        <table class="responsive">
+          <thead><tr><th>Command</th><th>What it writes or returns</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Command"><code>normalize INPUT --out DIR</code></td><td data-label="Output"><code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code></td></tr>
+            <tr><td data-label="Command"><code>audit INPUT</code></td><td data-label="Output">Same report as JSON, no files written</td></tr>
+            <tr><td data-label="Command"><code>monitor INPUT --state FILE --out DIR</code></td><td data-label="Output"><code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>, and an atomic state update</td></tr>
+            <tr><td data-label="Command"><code>payback</code></td><td data-label="Output">Monthly time value, monthly benefit, payback days and first-year net</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The <code>sheets.csv</code> headers are <code>Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL</code>. Monitor output appends a <code>Change Type</code> column.</p>
+    </div>
+  </section>
+
+  <section id="payback">
+    <div class="wrap">
+      <h2>Payback model</h2>
+      <p><code>python3 job_ops.py payback</code> uses 4 hours saved per week, $65 per hour, $0 per month replaced SaaS and the $99 one-time pack price, with 52 weeks per year. These are editable model inputs, not a guarantee of savings.</p>
+      <div class="table-wrap">
+        <table class="responsive">
+          <thead><tr><th>Metric</th><th>Default output</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Metric">Monthly time value</td><td data-label="Default output">$1,126.67</td></tr>
+            <tr><td data-label="Metric">Monthly benefit</td><td data-label="Default output">$1,126.67</td></tr>
+            <tr><td data-label="Metric">Payback</td><td data-label="Default output">2.67 days</td></tr>
+            <tr><td data-label="Metric">First-year net after pack price</td><td data-label="Default output">$13,421.04</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Override with <code>--hours-saved-weekly</code>, <code>--hourly-rate</code>, <code>--saas-monthly</code> and <code>--pack-price</code>.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2>What the free CLI does not do</h2>
+      <ul>
+        <li>It does not scrape Bundesagentur für Arbeit or any job board, and it does not send email or call an ATS or spreadsheet API.</li>
+        <li>It does not store data in a hosted service. Every command reads local files and writes only to the directory you pass with <code>--out</code> and the state file you pass with <code>--state</code>.</li>
+        <li>It does not replace an n8n workflow. It prepares clean JSON and CSV payloads and handles change detection for repeated runs.</li>
+        <li>It does not bundle the paid pack's n8n workflow, 500-row sample dataset, Notion template, ROI spreadsheet or quickstart playbook.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Is the job-ops CLI really free?</summary>
+        <p>Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download that adds an n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart playbook.</p>
+      </details>
+      <details>
+        <summary>Which input formats does job-ops accept?</summary>
+        <p>It accepts UTF-8 CSV files, JSON arrays of objects, or JSON objects containing a rows, jobs, items or data array. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the Arbeitsagentur Jobs Ops Pack (id, entity_name, metric_value, currency, captured_at) is supported through aliases.</p>
+      </details>
+      <details>
+        <summary>How does job-ops avoid sending duplicate job alerts?</summary>
+        <p>The monitor command stores one fingerprint per job id in a local state file keyed by monitor id. The fingerprint covers the job fields but not captured_at, so a fresh fetch timestamp does not trigger a false change. A job not in the state file is emitted as new, a known job whose fingerprint changed is emitted as changed, and unchanged jobs are skipped.</p>
+      </details>
+      <details>
+        <summary>What happens to rows with invalid data?</summary>
+        <p>The run does not crash. Invalid remote or full-time booleans become false, an invalid URL is cleared, a non-numeric salary is written as empty, a negative salary is kept and flagged, an invalid timestamp or date becomes empty, and a bad currency code is kept but flagged. Every warning appears in report.json with its row number.</p>
+      </details>
+      <details>
+        <summary>Does the free CLI scrape job boards or send data anywhere?</summary>
+        <p>No. It reads local CSV or JSON files and writes only to the directory you pass with --out and the state file you pass with --state. It does not call an API, send email, or store data in a hosted service.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="files">
+    <div class="wrap">
+      <h2>Repository files</h2>
+      <p class="file-links">
+        <a href="job_ops.py">job_ops.py</a>
+        <a href="README.md">README.md</a>
+        <a href="SKILL.md">SKILL.md</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="examples/sample_jobs.csv">examples/sample_jobs.csv</a>
+        <a href="examples/sample_jobs.json">examples/sample_jobs.json</a>
+        <a href="examples/sample_run.json">examples/sample_run.json</a>
+        <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>
+        <a href="attrib.js">attrib.js</a>
+        <a href="LICENSE">LICENSE</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="cta-band" id="pack">
+    <div class="wrap cta-grid">
+      <div>
+        <h2>Arbeitsagentur Jobs Ops Pack, $99 one-time</h2>
+        <p>The paid pack adds the importable 3-node n8n workflow, a 500-row sample dataset, the Notion workspace blueprint, the ROI spreadsheet calculator and the quickstart playbook. The free CLI stays free.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles" data-attrib data-gumroad data-cta="footer">Get the $99 pack</a>
+        <a class="btn btn-secondary" href="https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/" data-attrib data-cta="guide">Read the buyer guide</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>
-  <div class="wrap">Published 2026-12-15 by benthepythondev. Free starter for the <a href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=footer&amp;utm_campaign=factory_bundles" rel="noopener">Arbeitsagentur Jobs Ops Pack</a>. <a href="llms.txt">Starter llms.txt</a>.</div>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Published 2026-12-15 by benthepythondev. Free starter for the Arbeitsagentur Jobs Ops Pack.</span>
+    <span><a href="llms.txt">Starter llms.txt</a> / <a href="https://benthepythondev00.github.io/llms.txt">site llms.txt</a></span>
+  </div>
 </footer>
+<script src="attrib.js" defer></script>
+<script src="sample.js" defer></script>
 </body>
 </html>

@@ -22,10 +22,13 @@ CLI = STARTER / "job_ops.py"
 SAMPLE = STARTER / "examples" / "sample_jobs.csv"
 JSON_SAMPLE = STARTER / "examples" / "sample_jobs.json"
 PACK_SAMPLE = STARTER / "examples" / "pack_schema_sample.csv"
+SAMPLE_RUN = STARTER / "examples" / "sample_run.json"
 PAGE = STARTER / "index.html"
 README = STARTER / "README.md"
 SKILL = STARTER / "SKILL.md"
 LLMS = STARTER / "llms.txt"
+ATTRIB = STARTER / "attrib.js"
+SAMPLE_JS = STARTER / "sample.js"
 PACK_URL = "https://benthepythondev.gumroad.com/l/zepsx"
 
 
@@ -328,6 +331,22 @@ class PaybackTest(unittest.TestCase):
         self.assertIsNone(result["payback_days"])
 
 
+class SampleRunTest(unittest.TestCase):
+    def test_committed_sample_run_matches_a_fresh_normalize(self):
+        committed = json.loads(SAMPLE_RUN.read_text(encoding="utf-8"))
+        rows = job_ops.load_rows(str(SAMPLE))
+        jobs, duplicates, warnings = job_ops.normalize_rows(rows)
+        report = job_ops.build_report(rows, jobs, duplicates, warnings)
+        self.assertEqual(committed["generated_by"], "job-ops 1.0.0")
+        self.assertEqual(committed["source"], "examples/sample_jobs.csv")
+        self.assertEqual(committed["summary"], {
+            "accepted": 19, "duplicates": 1, "rows_read": 20, "warnings_count": 10,
+        })
+        self.assertEqual(committed["jobs"], jobs)
+        self.assertEqual(committed["report"], report)
+        self.assertEqual(len(committed["jobs"]), 19)
+
+
 class DocsTest(unittest.TestCase):
     def test_version_flag(self):
         r = run_cli("--version")
@@ -365,7 +384,7 @@ class DocsTest(unittest.TestCase):
         self.assertNotIn('"@type": "Product"', html)
         self.assertIn('<link rel="canonical" href="https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/">', html)
         self.assertIn('<meta name="robots" content="noindex,follow">', html)
-        self.assertIn('href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=docs&amp;utm_campaign=factory_bundles"', html)
+        self.assertIn('href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles"', html)
         self.assertIn("https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/", html)
         self.assertEqual(html.count("<details>"), 5)
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
@@ -382,8 +401,63 @@ class DocsTest(unittest.TestCase):
                 continue
             self.assertTrue((STARTER / href).exists(), href)
 
+    def test_page_has_self_hosted_type_dark_mode_and_interactive_preview(self):
+        html = PAGE.read_text(encoding="utf-8")
+        for needle in (
+            '@font-face{font-family:"Space Grotesk"',
+            '@font-face{font-family:"IBM Plex Sans"',
+            '@font-face{font-family:"JetBrains Mono"',
+            "fonts/space-grotesk-var.woff2",
+            "fonts/ibm-plex-sans-var.woff2",
+            "fonts/jetbrains-mono-var.woff2",
+            "@media (prefers-color-scheme: dark)",
+            'id="sample-list"',
+            'id="sample-search"',
+            'id="inspector-detail"',
+            '<script src="sample.js" defer></script>',
+        ):
+            self.assertIn(needle, html)
+        self.assertNotIn("system-ui", html)
+        self.assertNotIn('class="tags"', html)
+        for font in ("space-grotesk-var.woff2", "ibm-plex-sans-var.woff2", "jetbrains-mono-var.woff2"):
+            self.assertGreater((STARTER / "fonts" / font).stat().st_size, 10000)
+        # Both viewport CTAs and the guide carry attribution hooks.
+        self.assertGreaterEqual(html.count("data-attrib"), 1)
+        self.assertGreaterEqual(html.count("data-gumroad"), 3)
+
+    def test_page_has_gtm_and_first_party_attribution(self):
+        html = PAGE.read_text(encoding="utf-8")
+        attrib = ATTRIB.read_text(encoding="utf-8")
+        self.assertIn("GTM-PQG7BMFT", html)
+        self.assertIn("googletagmanager.com/gtm.js", html)
+        self.assertIn("googletagmanager.com/ns.html", html)
+        self.assertIn('<script src="attrib.js" defer></script>', html)
+        for key in ("gclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"):
+            self.assertIn(f'"{key}"', attrib)
+        for needle in (
+            "localStorage",
+            "document.cookie",
+            "URLSearchParams",
+            "decodeURIComponent",
+            "pricing_view",
+            "checkout_start",
+            "session_id",
+            "data-attrib",
+            "data-gumroad",
+            "dataLayer",
+        ):
+            self.assertIn(needle, attrib)
+
+    def test_sample_inspector_script_fetches_the_committed_run(self):
+        script = SAMPLE_JS.read_text(encoding="utf-8")
+        for needle in ("examples/sample_run.json", "sample-list", "sample-search", "inspector-detail", "aria-pressed"):
+            self.assertIn(needle, script)
+
     def test_no_em_or_en_dashes_in_any_starter_file(self):
-        for path in (README, SKILL, LLMS, PAGE, STARTER / "job_ops.py", STARTER / "examples" / "sample_jobs.csv"):
+        for path in (
+            README, SKILL, LLMS, PAGE, ATTRIB, SAMPLE_JS,
+            STARTER / "job_ops.py", STARTER / "examples" / "sample_jobs.csv",
+        ):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("\u2014", text, path.name)
             self.assertNotIn("\u2013", text, path.name)
