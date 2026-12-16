@@ -28,6 +28,13 @@ test.describe('Google Maps Ops Pack starter page', () => {
     await expect(page.locator('a[data-cta="buy-pack"]')).toHaveAttribute('href', new RegExp(STORE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${LANDING}og.png`)
     await expect(page.locator(`a[href="${STARTER}"]`).first()).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const fonts = await page.evaluate(() => ({
+      body: document.fonts.check('16px "Public Sans"'),
+      display: document.fonts.check('700 40px "Space Grotesk"'),
+    }))
+    expect(fonts.body).toBe(true)
+    expect(fonts.display).toBe(true)
     await shot(page, 'google-maps-ops-pack-1440')
     await page.setViewportSize({ width: 390, height: 844 })
     await shot(page, 'google-maps-ops-pack-390')
@@ -135,11 +142,84 @@ test.describe('Google Maps Ops Pack starter page', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(PAGE)
     const smallControls = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('button, a.btn, input, select')).filter((el) => {
+      Array.from(document.querySelectorAll('button, a.btn, input, select, .site-nav a, .foot-links a')).filter((el) => {
         const r = (el as HTMLElement).getBoundingClientRect()
         return r.width > 0 && r.height > 0 && r.height < 24
       }).length,
     )
     expect(smallControls).toBe(0)
+  })
+
+  test('the code block keeps its line breaks and scoring identifiers stay intact', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(PAGE)
+    const pre = page.locator('pre.code-block')
+    await expect(pre).toHaveCount(1)
+    const preInfo = await pre.evaluate((el) => {
+      const cs = getComputedStyle(el)
+      return { whiteSpace: cs.whiteSpace, height: el.getBoundingClientRect().height, lines: (el.textContent || '').trim().split('\n').length }
+    })
+    expect(preInfo.whiteSpace).toBe('pre')
+    expect(preInfo.lines).toBe(3)
+    expect(preInfo.height).toBeGreaterThan(60)
+    const identifiers = await page.locator('#scoring td:first-child code').evaluateAll((nodes) => nodes.map((node) => {
+      const cs = getComputedStyle(node)
+      return { whiteSpace: cs.whiteSpace, height: node.getBoundingClientRect().height }
+    }))
+    expect(identifiers.length).toBeGreaterThan(4)
+    for (const item of identifiers) {
+      expect(item.whiteSpace).toBe('nowrap')
+      expect(item.height).toBeLessThan(40)
+    }
+    const scrollable = await page.locator('#scoring .table-scroll').evaluate((el) => el.scrollWidth > el.clientWidth)
+    expect(scrollable).toBe(true)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)
+    expect(overflow).toBe(false)
+  })
+
+  test('the calculator anchor lands below the sticky header on mobile', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(PAGE)
+    await page.locator('a[href="#calculator"]').click()
+    await page.waitForTimeout(300)
+    const geometry = await page.evaluate(() => {
+      const header = document.querySelector('header.site') as HTMLElement
+      const heading = document.querySelector('#calculator h2') as HTMLElement
+      return { headerBottom: header.getBoundingClientRect().bottom, headingTop: heading.getBoundingClientRect().top }
+    })
+    expect(geometry.headingTop).toBeGreaterThanOrEqual(geometry.headerBottom - 1)
+  })
+
+  test('dark mode renders readable surfaces and controls without overflow', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    const backdrop = async () => page.evaluate(() => {
+      const parse = (value: string) => (value.match(/[\d.]+/g) || []).slice(0, 3).map(Number)
+      const lum = (rgb: number[]) => rgb.map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4) }).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0)
+      const contrast = (a: string, b: string) => { const la = lum(parse(a)), lb = lum(parse(b)); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05) }
+      const body = getComputedStyle(document.body)
+      const input = getComputedStyle(document.getElementById('calc-reviews') as HTMLElement)
+      return {
+        bodyContrast: contrast(body.color, body.backgroundColor),
+        inputContrast: contrast(input.color, input.backgroundColor),
+        bodyBg: body.backgroundColor,
+        colorScheme: getComputedStyle(document.documentElement).colorScheme,
+      }
+    })
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(PAGE)
+    const desktop = await backdrop()
+    expect(desktop.bodyContrast).toBeGreaterThanOrEqual(4.5)
+    expect(desktop.inputContrast).toBeGreaterThanOrEqual(4.5)
+    expect(desktop.colorScheme).toContain('dark')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)).toBe(false)
+    await shot(page, 'google-maps-ops-pack-1440-dark')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(PAGE)
+    const mobile = await backdrop()
+    expect(mobile.bodyContrast).toBeGreaterThanOrEqual(4.5)
+    expect(mobile.inputContrast).toBeGreaterThanOrEqual(4.5)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)).toBe(false)
+    await shot(page, 'google-maps-ops-pack-390-dark')
   })
 })

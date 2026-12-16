@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Google Maps Ops CLI: Free Google Maps Profile Auditor</title>
 <meta name="description" content="Free MIT Python CLI and local JSON API that scores a Google Maps business snapshot CSV for profile completeness, category and city medians and flags.">
 <link rel="canonical" href="https://benthepythondev00.github.io/google-maps-ops-pack/">
@@ -22,6 +23,8 @@
 <meta name="twitter:description" content="Free MIT Python CLI and local API for Google Maps business audits: profile score, category and city medians, review tiers and flags.">
 <meta name="twitter:image" content="https://benthepythondev00.github.io/google-maps-ops-pack/og.png">
 <link rel="icon" href="/favicon.ico">
+<link rel="preload" href="fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Google Tag Manager: skipped on loopback so local QA stays offline -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
 <!-- End Google Tag Manager -->
@@ -119,132 +122,214 @@
 }
 </script>
 <style>
+  @font-face{
+    font-family:"Public Sans";
+    src:url("fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight:400 700;
+    font-style:normal;
+    font-display:swap;
+  }
+  @font-face{
+    font-family:"Space Grotesk";
+    src:url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight:500 700;
+    font-style:normal;
+    font-display:swap;
+  }
   :root{
-    --paper:#F2F6FB;
-    --panel:#FFFFFF;
-    --navy:#0C2340;
-    --navy-2:#133154;
-    --ink:#10243A;
-    --muted:#54687E;
-    --line:#D5E0EC;
-    --blue:#1A56C4;
-    --blue-dark:#123F98;
-    --orange:#D9531E;
-    --orange-soft:#FFF0E8;
-    --green:#116B52;
-    --green-soft:#E6F5EF;
-    --red:#A8321B;
-    --red-soft:#FDECE7;
-    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color-scheme:light dark;
+    --ground:#F1F4F7;
+    --surface:#FFFFFF;
+    --surface-2:#E4EBF1;
+    --ink:#10212E;
+    --ink-2:#314656;
+    --muted:#546879;
+    --line:#C9D5DF;
+    --accent:#1747B0;
+    --accent-soft:#DCE6FA;
+    --accent-ink:#FFFFFF;
+    --header-bg:#10212E;
+    --header-ink:#EDF3F8;
+    --header-muted:#C3D2DE;
+    --terminal-bg:#10212E;
+    --terminal-ink:#E2EBF3;
+    --code-bg:#10212E;
+    --code-ink:#E6EEF5;
+    --input-bg:#FFFFFF;
+    --input-border:#9FB2C2;
+    --focus:#1747B0;
+    --ok:#0F6B4E;
+    --danger:#B23A12;
+    --chip-bg:#E4EBF1;
+    --radius:10px;
+    --sans:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --display:"Space Grotesk","Public Sans",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --gutter:clamp(18px,4vw,44px);
     --max:1160px;
   }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#0C151D;
+      --surface:#14222E;
+      --surface-2:#1D3040;
+      --ink:#E8F0F6;
+      --ink-2:#C5D3DE;
+      --muted:#A1B3C2;
+      --line:#2A4052;
+      --accent:#7FB0FF;
+      --accent-soft:#1E3350;
+      --accent-ink:#08121B;
+      --header-bg:#081018;
+      --header-ink:#EAF1F6;
+      --header-muted:#A9BBCA;
+      --terminal-bg:#081018;
+      --terminal-ink:#DCE7F0;
+      --code-bg:#081018;
+      --code-ink:#E6EEF5;
+      --input-bg:#0F1B25;
+      --input-border:#3C556A;
+      --focus:#9CC2FF;
+      --ok:#6FE0B4;
+      --danger:#FFA47F;
+      --chip-bg:#1D3040;
+    }
+  }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62}
-  a{color:var(--blue-dark);text-decoration-thickness:2px;text-underline-offset:3px}
-  a:hover{color:var(--orange)}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62}
+  a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--ink)}
   code,pre{font-family:var(--mono)}
-  .skip-link{position:absolute;left:-9999px;top:0;background:var(--orange);color:#fff;padding:10px 14px;z-index:20}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:10px 14px;z-index:20}
   .skip-link:focus{left:12px;top:12px}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
-  header.site{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;border-bottom:3px solid var(--orange)}
-  .site-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.01em}
-  .brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--orange);color:#fff;font-family:var(--mono);font-size:13px;font-weight:700}
-  .site-nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
-  .site-nav a{color:#DCE7F5;text-decoration:none}
-  .site-nav a:hover{color:#fff;text-decoration:underline}
-  .nav-cta{background:var(--orange);color:#fff!important;padding:9px 15px;border-radius:8px;font-weight:700;text-decoration:none!important}
-  .nav-cta:hover{background:#B94416;color:#fff}
-  .hero{padding:clamp(38px,6vw,76px) 0 34px}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(24px,4vw,48px);align-items:start}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:0 0 12px;font-weight:700}
-  h1{font-size:clamp(33px,4.8vw,56px);line-height:1.05;letter-spacing:-.035em;margin:0 0 16px;font-weight:800;color:var(--navy)}
-  .lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin:0 0 22px}
-  .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:9px;font-weight:700;text-decoration:none;border:1px solid transparent}
-  .btn-primary{background:var(--blue);color:#fff}
-  .btn-primary:hover{background:var(--blue-dark);color:#fff}
-  .btn-quiet{background:var(--panel);border-color:var(--line);color:var(--navy)}
-  .btn-quiet:hover{border-color:var(--blue);color:var(--navy)}
-  .meta-row{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-family:var(--mono)}
-  .terminal{background:var(--navy);color:#DCE7F5;border-radius:14px;overflow:hidden;box-shadow:0 18px 38px rgba(12,35,64,.2);border:1px solid var(--navy-2)}
-  .term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#07182C;border-bottom:1px solid var(--navy-2);font-family:var(--mono);font-size:12px;color:#9CB3CE}
-  .dot{width:9px;height:9px;border-radius:50%;background:#334862;display:inline-block}
-  .dot.g{background:#3FC58A}.dot.y{background:#E9B33B}.dot.r{background:#E76A4F}
-  .terminal pre{margin:0;padding:18px 18px 20px;font-size:13px;line-height:1.62;overflow-x:auto;color:#E4EDF8}
-  .prompt{color:#FFA26B}
-  .ok{color:#77E0B5}
+  header.site{background:var(--header-bg);color:var(--header-ink);position:sticky;top:0;z-index:10}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
+  .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--header-ink);text-decoration:none;letter-spacing:-.02em}
+  .brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:6px;background:var(--header-ink);color:var(--header-bg);font-family:var(--mono);font-size:12px;font-weight:700}
+  .site-nav{display:flex;gap:6px;align-items:center;font-size:15px;flex-wrap:wrap}
+  .site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--header-muted);text-decoration:none;border-radius:6px}
+  .site-nav a:hover{color:var(--header-ink);background:rgba(255,255,255,.08)}
+  .site-nav a.nav-cta{background:var(--accent);color:var(--accent-ink);padding:0 16px;font-weight:700}
+  .site-nav a.nav-cta:hover{background:var(--header-ink);color:var(--header-bg)}
+  .hero{padding:clamp(38px,6vw,78px) 0 36px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(26px,4vw,52px);align-items:start}
+  h1{font-family:var(--display);font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.04em;margin:0 0 18px;font-weight:700;color:var(--ink)}
+  .lede{font-size:clamp(18px,1.9vw,20px);color:var(--ink-2);max-width:60ch;margin:0 0 24px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid transparent;font-family:var(--sans)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--ink);color:var(--ground)}
+  .btn-quiet{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-quiet:hover{border-color:var(--accent);color:var(--ink)}
+  .meta-row{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .meta-row span{white-space:nowrap}
+  .terminal{background:var(--terminal-bg);color:var(--terminal-ink);border-radius:var(--radius);overflow:hidden}
+  .term-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--code-bg);border-bottom:1px solid var(--line);font-size:13px;color:var(--header-muted)}
+  .term-bar span:last-child{font-family:var(--mono);font-size:12px}
+  .terminal pre{margin:0;padding:18px 18px 20px;font-size:13px;line-height:1.62;overflow-x:auto;color:var(--terminal-ink);white-space:pre}
+  .prompt{color:#FFB38A}
+  .ok{color:#7FE0B8}
   .warnc{color:#FFB38A}
-  section{padding:clamp(32px,5vw,56px) 0;border-top:1px solid var(--line)}
-  section.alt{background:#E8F0F9}
-  h2{font-size:clamp(24px,3vw,34px);line-height:1.14;letter-spacing:-.025em;margin:0 0 12px;font-weight:800;color:var(--navy)}
-  h3{font-size:19px;margin:0 0 8px;letter-spacing:-.01em;color:var(--navy)}
-  .section-lede{color:var(--muted);max-width:74ch;margin:0 0 24px}
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(16,36,58,.04)}
-  .card p{margin:0;color:var(--muted);font-size:15.5px}
-  .step-num{font-family:var(--mono);font-size:12px;color:var(--orange);font-weight:700;display:block;margin-bottom:8px}
-  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
-  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+  section{padding:clamp(40px,6vw,76px) 0}
+  section > .wrap{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,46px)}
+  section.hero > .wrap{border-top:0;padding-top:0}
+  section.alt{background:var(--surface-2)}
+  h2{font-family:var(--display);font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;font-weight:700;color:var(--ink)}
+  h3{font-family:var(--display);font-size:20px;margin:0 0 6px;letter-spacing:-.015em;color:var(--ink)}
+  .section-lede{color:var(--ink-2);max-width:70ch;margin:0 0 28px}
+  .editorial{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:start}
+  .report{background:var(--surface);border-radius:var(--radius);padding:22px;overflow:hidden}
+  .report-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+  .report-title h3{margin:0}
+  .report-title span{font-size:13px;color:var(--muted);font-family:var(--mono)}
+  .note-list{display:grid;gap:22px}
+  .note-list p{margin:0;color:var(--ink-2);font-size:16px}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+  table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px}
   th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#EAF1F9}
+  th{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted);background:var(--surface-2)}
   tr:last-child td{border-bottom:0}
-  td code{font-size:13.5px;background:#EEF4FA;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
-  .table-scroll{overflow-x:auto;border-radius:12px}
-  .calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(16,36,58,.07)}
-  .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
-  label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--navy)}
-  input[type=number],select{width:100%;min-height:42px;padding:8px 10px;border:1px solid #B9C9DA;border-radius:8px;font-family:var(--mono);font-size:15px;background:#FBFDFF;color:var(--ink)}
-  input[type=number]:focus,select:focus{outline:3px solid rgba(26,86,196,.28);border-color:var(--blue)}
-  .calc-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:16px}
-  .stat{background:#F4F8FC;border:1px solid var(--line);border-radius:10px;padding:12px}
-  .stat .k{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
-  .stat .v{display:block;font-size:22px;font-weight:800;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  #out-action{font-size:15px;line-height:1.3;letter-spacing:-.01em}
-  .verdict{margin:14px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
-  .verdict strong{color:var(--green)}
-  .verdict.bad strong{color:var(--red)}
-  .flags{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:14px 0 0;list-style:none}
-  .flags li{font-family:var(--mono);font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--navy)}
-  .code-block{background:var(--navy);color:#DCE7F5;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6}
-  .code-block + .code-block{margin-top:12px}
-  .pack-box{background:linear-gradient(160deg,#0C2340,#153A63);color:#DCE7F5;border-radius:14px;padding:24px}
-  .pack-box h3{color:#fff}
-  .pack-box p{color:#B5C8DD}
-  .pack-box ul{padding-left:20px;margin:12px 0 18px;color:#D4E2F1}
+  td code{font-size:13.5px;background:var(--surface-2);padding:2px 5px;border-radius:4px;color:var(--ink)}
+  .table-scroll{overflow-x:auto;border-radius:var(--radius);background:var(--surface)}
+  .table-scroll table{min-width:560px}
+  td:first-child code,th:first-child code{white-space:nowrap}
+  .calc{background:var(--surface);border-radius:var(--radius);padding:24px}
+  .calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+  input[type=number],select{
+    width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--input-border);border-radius:8px;
+    background:var(--input-bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.2;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input[type=number]{appearance:textfield;-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  select{
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%2310212E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;background-size:14px 9px;padding-right:38px;
+  }
+  @media (prefers-color-scheme: dark){
+    select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%23E8F0F6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  }
+  input[type=number]:focus,select:focus{outline:0;border-color:var(--focus);box-shadow:0 0 0 3px var(--accent-soft)}
+  .calc-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+  .stat{background:var(--surface-2);border-radius:8px;padding:12px 14px}
+  .stat .k{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .stat .v{display:block;font-size:24px;font-weight:700;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;font-family:var(--display);overflow-wrap:anywhere}
+  #out-action{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+  .verdict{margin:16px 0 0;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+  .verdict strong{color:var(--ok)}
+  .verdict.bad strong{color:var(--danger)}
+  .flags{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin:16px 0 0;list-style:none}
+  .flags li{font-family:var(--mono);font-size:12.5px;background:var(--surface);border-radius:5px;padding:4px 8px;color:var(--ink)}
+  .code-block{display:block;background:var(--code-bg);color:var(--code-ink);border-radius:var(--radius);padding:18px 20px;overflow-x:auto;font-size:13.5px;line-height:1.65;white-space:pre;margin:18px 0 0}
+  .code-block code{white-space:pre;font-family:var(--mono)}
+  .pack-box{background:var(--header-bg);color:var(--header-ink);border-radius:var(--radius);padding:26px}
+  .pack-box h3{color:var(--header-ink)}
+  .pack-box p{color:var(--header-muted)}
+  .pack-box ul{padding-left:20px;margin:14px 0 20px;color:var(--header-ink)}
   .pack-box li{margin-bottom:6px}
   .pack-box a{color:#FFB38A}
-  .pack-box .btn-primary{background:var(--orange);color:#fff}
-  .pack-box .btn-primary:hover{background:#B94416;color:#fff}
-  .pack-box .btn-quiet{background:transparent;border-color:#3D5A7B;color:#fff}
-  .pack-box .btn-quiet:hover{border-color:#FFB38A;color:#fff}
-  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:10px}
-  .faq summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:16px;color:var(--navy)}
-  .faq details p{margin:0 0 14px;color:var(--muted)}
-  .foot{background:var(--navy);color:#B5C8DD;padding:30px 0 42px;font-size:14px}
-  .foot b{color:#fff}
-  .foot a{color:#DCE7F5}
-  .foot-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-  .foot-links{display:flex;flex-direction:column;gap:8px}
+  .pack-box .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .pack-box .btn-primary:hover{background:var(--header-ink);color:var(--header-bg)}
+  .pack-box .btn-quiet{background:transparent;border-color:var(--header-muted);color:var(--header-ink)}
+  .pack-box .btn-quiet:hover{border-color:var(--header-ink);color:var(--header-ink)}
+  .faq details{background:var(--surface);border-radius:8px;padding:0 16px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600;padding:15px 0;font-size:16px;color:var(--ink)}
+  .faq details p{margin:0 0 15px;color:var(--ink-2)}
+  .foot{background:var(--header-bg);color:var(--header-muted);padding:32px 0 44px;font-size:14px}
+  .foot b{color:var(--header-ink)}
+  .foot a{color:var(--header-ink)}
+  .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .foot-links{display:flex;flex-direction:column;gap:2px}
+  .foot-links a{display:inline-flex;align-items:center;min-height:44px}
+  section[id]{scroll-margin-top:96px}
   @media (max-width:900px){
-    .hero-grid,.two-col{grid-template-columns:1fr}
-    .cards{grid-template-columns:1fr}
+    .hero-grid,.editorial,.two-col{grid-template-columns:1fr}
   }
-  @media (max-width:560px){
+  @media (max-width:700px){
+    section[id]{scroll-margin-top:132px}
     body{font-size:16px}
-    .site-nav{gap:12px;font-size:13px}
-    .site-inner{flex-wrap:wrap;padding:8px 0}
+    .site-inner{flex-wrap:wrap;padding:6px 0;gap:4px}
+    .site-nav{gap:2px;font-size:14px;width:100%}
+    .site-nav a{padding:0 8px}
     .calc-grid,.calc-out{grid-template-columns:1fr}
     .actions .btn{width:100%}
-    .terminal pre,.code-block{white-space:pre-wrap;overflow-wrap:anywhere}
+    .terminal pre,.code-block{font-size:12.5px}
+  }
+  @media (prefers-color-scheme: dark){
+    .btn-quiet{background:var(--surface);border-color:var(--line);color:var(--ink)}
+    .flags li{background:var(--surface)}
+    table{background:var(--surface)}
+    th{background:var(--surface-2)}
   }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-qa-skip>Skip to content</a>
 <header class="site">
   <div class="wrap site-inner">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BP</span><span>benthepythondev</span></a>
@@ -259,7 +344,6 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Free MIT starter + local API</p>
         <h1>Google Maps Ops CLI</h1>
         <p class="lede">Audit a Google Maps business snapshot CSV in one command. The free Python CLI validates every row, scores profile completeness, compares each business with the median review count and rating for its category and city, assigns a next action, flags the rows an operator needs to review and serves the same scored rows from a local read-only JSON API. No packages, no account, no live scrape.</p>
         <div class="actions">
@@ -270,11 +354,11 @@
           <span>Python 3.9+</span>
           <span>Zero dependencies</span>
           <span>MIT license</span>
-          <span>OpenAPI 3.1 + Postman</span>
+          <span>OpenAPI 3.1 and Postman</span>
         </div>
       </div>
       <div class="terminal" aria-label="Example CLI run">
-        <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span>mapsops.py</span></div>
+        <div class="term-bar"><span>Example CLI run</span><span>mapsops.py</span></div>
 <pre><span class="prompt">$</span> python3 mapsops.py examples/businesses.csv \
     --csv reports/audit.csv --md reports/summary.md \
     --json reports/audit.json
@@ -295,106 +379,124 @@
     </div>
   </section>
 
-  <section>
+  <section id="output">
     <div class="wrap">
-      <h2>Three ways the starter saves time</h2>
+      <h2>What the audit returns</h2>
       <p class="section-lede">Every row is checked before any output file is written. Bad numbers stop the run with the CSV line number, so the business table you share with a team or a pipeline is not silently wrong.</p>
-      <div class="cards">
-        <div class="card">
-          <span class="step-num">01 / SCORE</span>
-          <h3>Profile completeness and group medians</h3>
-          <p>Adds a 0 to 100 profile score from contact and profile fields, fills in the median review count and rating for each category and city, and tiers every row from no reviews to authority. Writes an enriched CSV, a Markdown summary and JSON.</p>
+      <div class="editorial">
+        <div class="report" data-ui>
+          <div class="report-title">
+            <h3>Sample audit from four rows</h3>
+            <span>examples/businesses.csv</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Business</th><th>Profile</th><th>Review gap</th><th>Next action</th></tr></thead>
+              <tbody>
+                <tr><td>Riverside Brew Corner</td><td>40</td><td>-41</td><td><code>complete_profile</code></td></tr>
+                <tr><td>Mile High Roast</td><td>65</td><td>-60.5</td><td><code>complete_profile</code></td></tr>
+                <tr><td>Lone Star Espresso</td><td>100</td><td>-23</td><td><code>reputation_response</code></td></tr>
+                <tr><td>Capitol Smile Dental</td><td>100</td><td>+179</td><td><code>monitor</code></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="card">
-          <span class="step-num">02 / TRIAGE</span>
-          <h3>Flags that map to a next action</h3>
-          <p>Flags missing contact fields and hours, low or missing reviews, rows below the category and city median for reviews or rating, rating risk below 4.0 with enough reviews to matter, and duplicate phone numbers or website hosts. Filter the flags column and work the list.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">03 / AUTOMATE</span>
-          <h3>Local API, OpenAPI and Postman</h3>
-          <p>Run <code>mapsops.py serve</code> and call <code>/businesses</code>, <code>/summary</code> and <code>/schema</code> from n8n, Postman or a script. The repo ships an OpenAPI 3.1 spec, a Postman Collection v2.1 and an Agent Skill.</p>
+        <div class="note-list">
+          <div>
+            <h3>Profile completeness</h3>
+            <p>Adds a 0 to 100 score from category, phone, website, address, hours, coordinates, state, rating and review presence. Blank fields are flagged, never invented.</p>
+          </div>
+          <div>
+            <h3>Category and city medians</h3>
+            <p>Computes the median review count and rating for each category and city in the same snapshot, then fills <code>review_gap</code> and <code>rating_gap</code> so a small shop is compared with its actual peers.</p>
+          </div>
+          <div>
+            <h3>Flags that map to an action</h3>
+            <p>Marks missing contact details, low or missing reviews, rows below market, rating risk below 4.0 with five or more reviews, and duplicate phone numbers or website hosts. The highest-priority flag sets the next action.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="calculator" class="alt">
-    <div class="wrap two-col">
-      <div>
-        <h2>Google Maps profile score calculator</h2>
-        <p class="section-lede">Enter the values from your own business row. The page computes the same profile score, review gap, opportunity score, flags and next action as the CLI for fields a single row can verify. Duplicate phone and duplicate website flags need the whole CSV, so they are left to the CLI.</p>
-        <ul class="flags" aria-label="Flags the CLI can emit">
-          <li>missing_phone</li>
-          <li>missing_website</li>
-          <li>missing_address</li>
-          <li>missing_hours</li>
-          <li>missing_coordinates</li>
-          <li>missing_rating</li>
-          <li>low_reviews</li>
-          <li>no_reviews</li>
-          <li>below_market_reviews</li>
-          <li>rating_risk</li>
-          <li>below_market_rating</li>
-          <li>duplicate_phone</li>
-          <li>duplicate_website</li>
-        </ul>
+    <div class="wrap">
+      <div class="two-col">
+        <div>
+          <h2>Google Maps profile score calculator</h2>
+          <p class="section-lede">Enter the values from your own business row. The page computes the same profile score, review gap, opportunity score, flags and next action as the CLI for fields a single row can verify. Duplicate phone and duplicate website flags need the whole CSV, so they are left to the CLI.</p>
+          <ul class="flags" aria-label="Flags the CLI can emit">
+            <li>missing_phone</li>
+            <li>missing_website</li>
+            <li>missing_address</li>
+            <li>missing_hours</li>
+            <li>missing_coordinates</li>
+            <li>missing_rating</li>
+            <li>low_reviews</li>
+            <li>no_reviews</li>
+            <li>below_market_reviews</li>
+            <li>rating_risk</li>
+            <li>below_market_rating</li>
+            <li>duplicate_phone</li>
+            <li>duplicate_website</li>
+          </ul>
+        </div>
+        <form class="calc" id="maps-calc" aria-label="Google Maps business profile calculator" novalidate>
+          <div class="calc-grid">
+            <div>
+              <label for="calc-state">State listed</label>
+              <select id="calc-state" name="state"><option value="yes" selected>yes</option><option value="no">no</option></select>
+            </div>
+            <div>
+              <label for="calc-phone">Phone</label>
+              <select id="calc-phone" name="phone"><option value="yes" selected>yes</option><option value="no">no</option></select>
+            </div>
+            <div>
+              <label for="calc-website">Website</label>
+              <select id="calc-website" name="website"><option value="yes" selected>yes</option><option value="no">no</option></select>
+            </div>
+            <div>
+              <label for="calc-address">Street address</label>
+              <select id="calc-address" name="address"><option value="yes" selected>yes</option><option value="no">no</option></select>
+            </div>
+            <div>
+              <label for="calc-hours">Opening hours</label>
+              <select id="calc-hours" name="hours"><option value="yes" selected>yes</option><option value="no">no</option></select>
+            </div>
+            <div>
+              <label for="calc-coords">Coordinates</label>
+              <select id="calc-coords" name="coords"><option value="yes" selected>yes</option><option value="no">no</option></select>
+            </div>
+            <div>
+              <label for="calc-rating">Rating (blank if none)</label>
+              <input id="calc-rating" name="rating" type="number" min="1" max="5" step="0.1" value="3.8" inputmode="decimal">
+            </div>
+            <div>
+              <label for="calc-reviews">Review count</label>
+              <input id="calc-reviews" name="reviews" type="number" min="0" step="1" value="18" inputmode="numeric">
+            </div>
+            <div>
+              <label for="calc-median-reviews">Category and city median reviews</label>
+              <input id="calc-median-reviews" name="medianReviews" type="number" min="0" step="1" value="41" inputmode="numeric">
+            </div>
+            <div>
+              <label for="calc-median-rating">Category and city median rating</label>
+              <input id="calc-median-rating" name="medianRating" type="number" min="1" max="5" step="0.05" value="4.5" inputmode="decimal">
+            </div>
+          </div>
+          <div class="calc-out">
+            <div class="stat"><span class="k">Profile score</span><span class="v" id="out-profile">100</span></div>
+            <div class="stat"><span class="k">Opportunity score</span><span class="v" id="out-opportunity">30</span></div>
+            <div class="stat"><span class="k">Review gap</span><span class="v" id="out-gap">-23</span></div>
+            <div class="stat"><span class="k">Next action</span><span class="v" id="out-action">reputation_response</span></div>
+          </div>
+          <p class="verdict" id="out-flags" role="status"><strong>Flags:</strong> below_market_reviews, rating_risk, below_market_rating.</p>
+        </form>
       </div>
-      <form class="calc" id="maps-calc" aria-label="Google Maps business profile calculator" novalidate>
-        <div class="calc-grid">
-          <div>
-            <label for="calc-state">State listed</label>
-            <select id="calc-state" name="state"><option value="yes" selected>yes</option><option value="no">no</option></select>
-          </div>
-          <div>
-            <label for="calc-phone">Phone</label>
-            <select id="calc-phone" name="phone"><option value="yes" selected>yes</option><option value="no">no</option></select>
-          </div>
-          <div>
-            <label for="calc-website">Website</label>
-            <select id="calc-website" name="website"><option value="yes" selected>yes</option><option value="no">no</option></select>
-          </div>
-          <div>
-            <label for="calc-address">Street address</label>
-            <select id="calc-address" name="address"><option value="yes" selected>yes</option><option value="no">no</option></select>
-          </div>
-          <div>
-            <label for="calc-hours">Opening hours</label>
-            <select id="calc-hours" name="hours"><option value="yes" selected>yes</option><option value="no">no</option></select>
-          </div>
-          <div>
-            <label for="calc-coords">Coordinates</label>
-            <select id="calc-coords" name="coords"><option value="yes" selected>yes</option><option value="no">no</option></select>
-          </div>
-          <div>
-            <label for="calc-rating">Rating (blank if none)</label>
-            <input id="calc-rating" name="rating" type="number" min="1" max="5" step="0.1" value="3.8" inputmode="decimal">
-          </div>
-          <div>
-            <label for="calc-reviews">Review count</label>
-            <input id="calc-reviews" name="reviews" type="number" min="0" step="1" value="18" inputmode="numeric">
-          </div>
-          <div>
-            <label for="calc-median-reviews">Category and city median reviews</label>
-            <input id="calc-median-reviews" name="medianReviews" type="number" min="0" step="1" value="41" inputmode="numeric">
-          </div>
-          <div>
-            <label for="calc-median-rating">Category and city median rating</label>
-            <input id="calc-median-rating" name="medianRating" type="number" min="1" max="5" step="0.05" value="4.5" inputmode="decimal">
-          </div>
-        </div>
-        <div class="calc-out">
-          <div class="stat"><span class="k">Profile score</span><span class="v" id="out-profile">100</span></div>
-          <div class="stat"><span class="k">Opportunity score</span><span class="v" id="out-opportunity">30</span></div>
-          <div class="stat"><span class="k">Review gap</span><span class="v" id="out-gap">-23</span></div>
-          <div class="stat"><span class="k">Next action</span><span class="v" id="out-action">reputation_response</span></div>
-        </div>
-        <p class="verdict" id="out-flags" role="status"><strong>Flags:</strong> below_market_reviews, rating_risk, below_market_rating.</p>
-      </form>
     </div>
   </section>
 
-  <section>
+  <section id="pack">
     <div class="wrap">
       <h2>What the paid Ops Pack adds</h2>
       <p class="section-lede">The CLI is free and covers the scoring and triage. The paid pack is built for teams that want the repeatable workspace around the same fields.</p>
@@ -430,7 +532,7 @@
     </div>
   </section>
 
-  <section class="alt">
+  <section id="developer-files" class="alt">
     <div class="wrap">
       <h2>Developer files</h2>
       <p class="section-lede">Every file is public in the GitHub starter repo. Import the Postman collection after you start the local server, or point an agent at the Skill and llms.txt files.</p>
@@ -438,7 +540,7 @@
         <table>
           <thead><tr><th>File</th><th>Use it for</th></tr></thead>
           <tbody>
-            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/businesses</code>, <code>/businesses/{place_id}</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
+            <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/openapi-3.1.json" target="_blank" rel="noopener">openapi-3.1.json</a></td><td>OpenAPI 3.1 spec for <code>/businesses</code>, <code>/businesses/:place_id</code>, <code>/summary</code>, <code>/schema</code> and <code>/health</code>.</td></tr>
             <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/postman_collection.json" target="_blank" rel="noopener">postman_collection.json</a></td><td>Postman Collection v2.1 with every request. Public collection: <a href="https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/e8194de6-cabc-4563-ba1c-b2c7c93a21d3" target="_blank" rel="noopener">Google Maps Ops Business Audit API</a>.</td></tr>
             <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a></td><td>Agent Skill for coding assistants and skills.sh.</td></tr>
             <tr><td><a href="https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/context7.json" target="_blank" rel="noopener">context7.json</a></td><td>Context7 docs configuration for the starter repository.</td></tr>
@@ -448,15 +550,13 @@
           </tbody>
         </table>
       </div>
-      <div class="stack" style="margin-top:18px">
-        <div class="code-block"><span class="prompt">$</span> python3 mapsops.py serve examples/businesses.csv --port 8765
+<pre class="code-block"><code><span class="prompt">$</span> python3 mapsops.py serve examples/businesses.csv --port 8765
 <span class="prompt">$</span> curl -sS http://127.0.0.1:8765/businesses
-<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</div>
-      </div>
+<span class="prompt">$</span> curl -sS http://127.0.0.1:8765/summary</code></pre>
     </div>
   </section>
 
-  <section>
+  <section id="scoring">
     <div class="wrap">
       <h2>How the CLI scores a row</h2>
       <p class="section-lede">The same formulas are written in the README and the agent Skill, so a spreadsheet, the CLI and the local API agree on one number. Scores are whole numbers; review gaps keep half points when a median falls between two values.</p>
