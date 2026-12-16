@@ -9,6 +9,7 @@ import csv
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -351,7 +352,7 @@ class PageDocumentationTest(unittest.TestCase):
     def test_page_metadata_and_structured_data(self):
         self.assertIn("<title>Free Craigslist Real Estate Ops CLI (Python) | cl-ops Starter</title>", self.html)
         self.assertIn('rel="canonical" href="https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/"', self.html)
-        self.assertNotIn("noindex", self.html)
+        self.assertIn('<meta name="robots" content="noindex,follow">', self.html)
         self.assertEqual(self.html.count("<h1"), 1)
         self.assertIn("application/ld+json", self.html)
         start = self.html.index("application/ld+json")
@@ -370,7 +371,7 @@ class PageDocumentationTest(unittest.TestCase):
         for needle in (
             "python3 craigslist_ops.py normalize examples/sample_listings.csv --out out",
             '"accepted": 19, "deals": 1, "duplicates": 2',
-            "19 of 21 rows accepted, 1 deal",
+            "19 of 21 rows",
             "$2,400.00", "$3,200.00", "$3,150.00",
             "-31.3%", "-54.2%", "1.85 days", "$19,401.00",
             "$99",
@@ -382,6 +383,86 @@ class PageDocumentationTest(unittest.TestCase):
         )
         self.assertNotIn("undefined", text)
         self.assertNotIn("NaN", text)
+
+    def test_page_ships_gtm_attribution_and_self_hosted_fonts(self):
+        self.assertIn("GTM-PQG7BMFT", self.html)
+        self.assertNotIn("fonts.googleapis.com", self.html)
+        self.assertNotIn("fonts.gstatic.com", self.html)
+        self.assertIn('<script src="attrib.js"></script>', self.html)
+        self.assertIn('<script src="sample.js"></script>', self.html)
+        self.assertGreaterEqual(self.html.count("data-gumroad"), 3)
+        font_urls = set(re.findall(r'url\((fonts/[^)]+)\)', self.html))
+        self.assertGreaterEqual(len(font_urls), 3)
+        for rel in font_urls:
+            target = STARTER / rel
+            self.assertTrue(target.is_file(), f"missing font {rel}")
+            self.assertGreater(target.stat().st_size, 1000, rel)
+        for script in ("attrib.js", "sample.js"):
+            self.assertTrue((STARTER / script).is_file(), script)
+
+    def test_embedded_sample_data_matches_cli_output(self):
+        html = self.html
+        marker = '<script type="application/json" id="cl-sample-data">'
+        self.assertIn(marker, html)
+        body = html[html.index(marker) + len(marker):html.index("</script>", html.index(marker))]
+        embedded = json.loads(body)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            r = run_cli("normalize", str(SAMPLE), "--out", str(out))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            report = json.loads((out / "report.json").read_text(encoding="utf-8"))
+            expected_rows = [
+                json.loads(line)
+                for line in (out / "listings.jsonl").read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+        for key in ("rows_read", "accepted", "duplicates", "warnings_count", "deal_count", "scam_flag_count"):
+            self.assertEqual(embedded["summary"][key], report[key], key)
+        self.assertEqual(embedded["median_groups"], report["median_groups"])
+        self.assertEqual(embedded["rows"], expected_rows)
+
+    def test_responsive_tables_carry_mobile_labels_and_no_min_width(self):
+        html = self.html
+        self.assertNotIn("min-width:520px", html)
+        self.assertNotIn("min-width:540px", html)
+        tables = re.findall(r'<table class="responsive">(.*?)</table>', html, re.S)
+        self.assertGreaterEqual(len(tables), 6)
+        for table in tables:
+            for row in re.findall(r"<tr>(.*?)</tr>", table, re.S):
+                if "<th" in row:
+                    continue
+                cells = re.findall(r"<td\b[^>]*>", row)
+                self.assertTrue(cells, row)
+                for cell in cells:
+                    self.assertIn("data-label=", cell, cell)
+
+    def test_attribution_script_forwards_click_params_to_gumroad(self):
+        script = STARTER / "attrib.js"
+        harness = r"""
+const fs = require('fs');
+const src = fs.readFileSync(process.argv[1], 'utf8');
+const store = {};
+const win = {
+  location: { search: '?gclid=qa_probe_gclid_123&utm_source=google&utm_medium=cpc&utm_campaign=qa_test' },
+  localStorage: {
+    getItem(k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+    setItem(k, v) { store[k] = String(v); },
+  },
+};
+new Function('window', src)(win);
+const attrs = win.CraigslistAttrib;
+const captured = attrs.captureAttribution();
+const url = attrs.decorateGumroadUrl('https://benthepythondev.gumroad.com/l/vsdwj?utm_source=github_oss&utm_medium=docs_page&utm_campaign=factory_bundles');
+console.log(JSON.stringify({ captured, url, second: attrs.decorateGumroadUrl('https://benthepythondev.gumroad.com/l/vsdwj?utm_source=github_oss&utm_medium=docs_page&utm_campaign=factory_bundles'), other: attrs.decorateGumroadUrl('https://example.com/x?gclid=keep') }));
+"""
+        r = subprocess.run(["node", "-e", harness, str(script)], capture_output=True, text=True, check=True)
+        out = json.loads(r.stdout)
+        self.assertEqual(out["captured"]["gclid"], "qa_probe_gclid_123")
+        self.assertIn("gclid=qa_probe_gclid_123", out["url"])
+        self.assertIn("utm_source=google", out["url"])
+        self.assertIn("utm_campaign=qa_test", out["url"])
+        self.assertEqual(out["second"], out["url"])
+        self.assertEqual(out["other"], "https://example.com/x?gclid=keep")
 
     def test_relative_links_resolve_to_committed_files(self):
         parser = _LinkCollector()
