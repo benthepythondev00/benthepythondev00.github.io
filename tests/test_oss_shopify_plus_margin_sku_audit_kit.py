@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import subprocess
 import sys
 import unittest
@@ -76,6 +77,48 @@ class OssStarterTest(unittest.TestCase):
             text = (ASSET / name).read_text(encoding="utf-8")
             self.assertNotIn("\u2014", text, name)
             self.assertNotIn("\u2013", text, name)
+
+    def test_docs_page_has_fonts_dark_mode_and_attribution(self):
+        html = (ASSET / "index.html").read_text(encoding="utf-8")
+        self.assertIn("GTM-PQG7BMFT", html)
+        self.assertIn("prefers-color-scheme: dark", html)
+        self.assertIn('@font-face{font-family:"Space Grotesk"', html)
+        self.assertIn('@font-face{font-family:"IBM Plex Sans"', html)
+        self.assertIn("pricing_view", html)
+        self.assertIn("checkout_start", html)
+        self.assertIn("client_reference_id", html)
+        self.assertIn("gclid", html)
+        self.assertNotIn("below_target_margin", html)
+        self.assertNotIn("negative_margin", html)
+        self.assertNotIn("zero_price", html)
+        for font in (
+            "space-grotesk-600.woff2",
+            "space-grotesk-700.woff2",
+            "ibm-plex-sans-400.woff2",
+            "ibm-plex-sans-600.woff2",
+            "jetbrains-mono-400.woff2",
+        ):
+            self.assertTrue((ASSET / "fonts" / font).is_file(), font)
+
+    def test_competitor_screenshots_are_committed_and_well_formed(self):
+        expected = {
+            "prisync-pricing-1440.png": (1440, 900),
+            "prisync-pricing-390.png": (390, 844),
+            "priceva-pricing-1440.png": (1440, 900),
+            "priceva-pricing-390.png": (390, 844),
+            "beprofit-shopify-1440.png": (1440, 900),
+            "beprofit-shopify-390.png": (390, 844),
+        }
+        for name, size in expected.items():
+            path = ASSET / "benchmark" / name
+            self.assertTrue(path.is_file(), name)
+            data = path.read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n", name)
+            self.assertEqual(struct.unpack(">II", data[16:24]), size, name)
+
+    def test_e2e_spec_contains_live_tag(self):
+        spec = (ROOT / "e2e" / "oss-shopify-plus-margin-sku-audit-kit.spec.ts").read_text(encoding="utf-8")
+        self.assertIn("@live", spec)
 
     def test_retired_host_guard_passes(self):
         result = subprocess.run(
