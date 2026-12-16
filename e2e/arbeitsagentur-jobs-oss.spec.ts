@@ -11,9 +11,23 @@ const PACK = 'https://benthepythondev.gumroad.com/l/zepsx'
 const GUIDE = 'https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/'
 const SHOTS = process.env.SCREENSHOT_DIR || path.join('test-results', 'screens')
 
+const frame = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))))
+
 async function shot(page: Page, name: string) {
   fs.mkdirSync(SHOTS, { recursive: true })
-  await page.screenshot({ path: path.join(SHOTS, `${name}.png`), fullPage: true })
+  await frame(page)
+  const file = path.join(SHOTS, `${name}.png`)
+  for (let attempt = 1; ; attempt++) {
+    // Headless Chromium can refuse a full-page capture before a resized viewport is composited; retry briefly.
+    try {
+      await page.screenshot({ path: file, fullPage: true })
+      break
+    } catch (e) {
+      if (attempt === 4) throw e
+      await page.waitForTimeout(400 * attempt)
+      await frame(page)
+    }
+  }
 }
 
 function watchErrors(page: Page): string[] {
