@@ -1491,6 +1491,22 @@ EXTRA_GUIDES: list[dict[str, str]] = [
             "rental yield calculator"
         ),
     },
+    {
+        "slug": "ecom-catalog-pricing-pack",
+        "name": "E-Commerce Competitor Pricing & SKU Audit Pack (Rich Pins & Visual Catalog)",
+        "description": (
+            "Owned-domain Pinterest Product & Article Rich Pin landing page, 3 bespoke 2:3 "
+            "visual search mockups (1400x2100 PNG + WebP), RSS/CSV/JSON Pinterest Catalog "
+            "feeds, and interactive SKU margin/MAP workbench for the $59 one-time E-Commerce "
+            "Competitor Pricing & SKU Audit Pack on Gumroad (/l/oncwp)."
+        ),
+        "checkout_url": "https://benthepythondev.gumroad.com/l/oncwp",
+        "keywords": (
+            "ecommerce competitor pricing sku audit pack, shopify sku margin map audit csv, "
+            "n8n shopify catalog pricing workflow, prisync one time alternative, "
+            "ecommerce pricing audit template"
+        ),
+    },
 ]
 
 

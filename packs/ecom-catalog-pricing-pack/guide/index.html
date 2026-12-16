@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Audit Shopify SKU Margins &amp; MAP Floors in n8n</title>
+  <meta name="description" content="Technical walkthrough for Shopify catalog teams: wire a 5-node n8n read_products workflow to a 16-column SKU margin, price-gap, and MAP audit sheet.">
+  <link rel="canonical" href="https://listingrail.com/packs/ecom-catalog-pricing-pack/guide/">
+  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/ecom-catalog-pricing-pack.md" title="Markdown version">
+  <meta name="robots" content="index,follow">
+  <meta name="pinterest-rich-pin" content="true">
+
+  <!-- Open Graph Article Rich Pin Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/ecom-catalog-pricing-pack/guide/">
+  <meta property="og:title" content="How to Audit Shopify SKU Margins &amp; MAP Floors with a 5-Node n8n Workflow">
+  <meta property="og:description" content="Technical walkthrough for Shopify catalog teams: wire a 5-node n8n read_products workflow to a 16-column SKU margin, price-gap, and MAP audit sheet.">
+  <meta property="og:image" content="https://listingrail.com/packs/ecom-catalog-pricing-pack/pin-n8n-shopify-pipeline-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="og:image:alt" content="Vertical 2:3 dark architectural blueprint of the 5-node Shopify catalog margin n8n workflow feeding a 16-column Google Sheet and 3-view Notion MAP and low-margin audit workspace.">
+  <meta property="article:published_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-16T00:00:00Z">
+  <meta property="article:author" content="Ben (benthepythondev)">
+  <meta property="article:section" content="E-Commerce Operations">
+  <meta property="article:tag" content="Shopify SKU Audit">
+  <meta property="article:tag" content="n8n Workflow">
+  <meta property="article:tag" content="MAP Compliance">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Audit Shopify SKU Margins &amp; MAP Floors with a 5-Node n8n Workflow">
+  <meta name="twitter:description" content="Wire a 5-node Shopify read_products n8n workflow to a 16-column margin, price-gap, and MAP audit sheet.">
+  <meta name="twitter:image" content="https://listingrail.com/packs/ecom-catalog-pricing-pack/pin-n8n-shopify-pipeline-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../../packs.css">
+  <style>
+    .guide-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr); gap: 36px; align-items: start; margin-top: 28px; }
+    .prose { min-width: 0; }
+    .prose h2 { margin-top: 34px; }
+    .prose p, .prose li { max-width: 66ch; color: var(--ink-muted); }
+    .prose strong { color: var(--ink); }
+    .prose .code-well { max-width: 100%; overflow-x: auto; }
+    .pin-aside { background: var(--surface); border: 2px solid var(--rule); padding: 18px; min-width: 0; }
+    .pin-aside img { width: 100%; height: auto; aspect-ratio: 2 / 3; display: block; border: 1px solid var(--rule-soft); margin-bottom: 14px; }
+    @media (max-width: 920px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Listingrail","item":"https://listingrail.com/"},{"@type":"ListItem","position":2,"name":"B2B Ops Packs","item":"https://listingrail.com/packs/"},{"@type":"ListItem","position":3,"name":"E-Commerce Competitor Pricing & SKU Audit Pack","item":"https://listingrail.com/packs/ecom-catalog-pricing-pack/"},{"@type":"ListItem","position":4,"name":"Workflow & MAP Audit Guide","item":"https://listingrail.com/packs/ecom-catalog-pricing-pack/guide/"}]},{"@type":"Article","headline":"How to Audit 750 Shopify SKUs for Gross Margin, Price Gaps, and MAP Floors with n8n","description":"Step-by-step technical guide to connecting a 5-node Shopify read_products n8n workflow to a 16-column Google Sheet and 3-view Notion tracker without monthly price-monitoring subscriptions.","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"publisher":{"@type":"Organization","name":"Listingrail","url":"https://listingrail.com/"},"datePublished":"2026-12-16","dateModified":"2026-12-16","mainEntityOfPage":"https://listingrail.com/packs/ecom-catalog-pricing-pack/guide/","image":"https://listingrail.com/packs/ecom-catalog-pricing-pack/pin-n8n-shopify-pipeline-2x3.png","articleSection":"E-Commerce Operations","keywords":"shopify sku audit n8n workflow, map compliance spreadsheet, ecommerce gross margin audit"},{"@type":"ImageObject","contentUrl":"https://listingrail.com/packs/ecom-catalog-pricing-pack/pin-n8n-shopify-pipeline-2x3.png","url":"https://listingrail.com/packs/ecom-catalog-pricing-pack/pin-n8n-shopify-pipeline-2x3.png","name":"5-Node n8n Shopify Catalog Margin & Google Sheets Append Workflow","description":"Vertical 2:3 dark architectural blueprint of the 5-node Shopify catalog margin n8n workflow feeding a 16-column Google Sheet and 3-view Notion MAP and low-margin audit workspace.","width":1400,"height":2100,"encodingFormat":"image/png"}]}</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://listingrail.com/">
+        <span class="brand-mark" aria-hidden="true">LR</span>
+        <span class="brand-name">Listingrail</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Product Rich Pin Page</a>
+        <a href="../#visual-catalog">2:3 Pins</a>
+        <a href="../#compare">Compare SaaS</a>
+        <a href="https://listingrail.com/packs/">All Ops Packs</a>
+      </nav>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/oncwp" data-gumroad-checkout data-pack-slug="ecom-catalog-pricing-pack" data-pack-price="59" rel="noopener">Get pack — $59</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" style="padding-bottom:64px">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="https://listingrail.com/">Listingrail</a> / <a href="https://listingrail.com/packs/">Ops Packs</a> / <a href="../">E-Commerce Competitor Pricing &amp; SKU Audit Pack</a> / <span>Workflow Guide</span>
+    </nav>
+
+    <article class="guide-grid">
+      <div class="prose">
+        <h1 style="margin-top:18px">Audit Shopify SKU margins in five n8n nodes</h1>
+        <p class="lede">Published December 16, 2026 by Ben (benthepythondev). A practical walkthrough for DTC catalog operators who want clean weekly margin and MAP audits without signing a $99-$399/month monitoring contract.</p>
+
+        <h2>Why price-gap checks alone miss real margin leaks</h2>
+        <p>Most spreadsheets compare your retail price against a rival price and stop there. Two failure modes slip right past that check. First, as shown in sample row <code>BE-1001</code> (Whipped Shea Jar, Chalk), pricing at <strong>$15.99</strong> looks 6.8% cheaper than a $17.15 rival while silently breaching a <strong>$16.43</strong> MAP floor by $0.44. Second, sample row <code>OF-1013</code> (Brass Clip Set, Oat) sits within 10% of the rival at $4.39 yet collapses to <strong>20.0%</strong> gross margin on a $3.51 landed cost.</p>
+
+        <h2>The 5-node n8n workflow architecture</h2>
+        <ol>
+          <li><strong>Daily Catalog Trigger (<code>scheduleTrigger</code>):</strong> runs once per day or week at your chosen merchandising review hour.</li>
+          <li><strong>Store &amp; Margin Settings (<code>set</code>):</strong> centralizes your Shopify domain, target Google Sheet ID, tab name, and low-margin threshold so credentials stay out of code.</li>
+          <li><strong>Fetch Shopify Catalog (<code>httpRequest</code>):</strong> queries your own Shopify Admin API with a <code>read_products</code> token. No competitor site is scraped.</li>
+          <li><strong>Compute Variant Margin &amp; Gap (<code>code</code>):</strong> normalizes one output row per variant, computes <code>gross_margin_usd</code> and <code>margin_pct</code> whenever unit cost exists, and preserves blank competitor columns for your distributor sheet.</li>
+          <li><strong>Append Audit Row to Sheets (<code>googleSheets</code>):</strong> writes every variant into the exact 16-column schema expected by the Notion tracker views.</li>
+        </ol>
+
+        <pre class="code-well" style="margin-top:18px">{
+  &quot;name&quot;: &quot;Shopify SKU Margin &amp; Audit Append&quot;,
+  &quot;active&quot;: false,
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;name&quot;: &quot;Daily Catalog Trigger&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.scheduleTrigger&quot;
+    },
+    {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;name&quot;: &quot;Store &amp; Margin Settings&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.set&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;name&quot;: &quot;Fetch Shopify Catalog&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.httpRequest&quot;
+    },
+    {
+      &quot;id&quot;: &quot;4&quot;,
+      &quot;name&quot;: &quot;Compute Variant Margin &amp; Gap&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.code&quot;
+    },
+    {
+      &quot;id&quot;: &quot;5&quot;,
+      &quot;name&quot;: &quot;Append Audit Row to Sheets&quot;,
+      &quot;type&quot;: &quot;n8n-nodes-base.googleSheets&quot;
+    }
+  ],
+  &quot;connections&quot;: {
+    &quot;Daily Catalog Trigger&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Store &amp; Margin Settings&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    },
+    &quot;Store &amp; Margin Settings&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Fetch Shopify Catalog&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    },
+    &quot;Fetch Shopify Catalog&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Compute Variant Margin &amp; Gap&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    },
+    &quot;Compute Variant Margin &amp; Gap&quot;: {
+      &quot;main&quot;: [
+        [
+          {
+            &quot;node&quot;: &quot;Append Audit Row to Sheets&quot;,
+            &quot;type&quot;: &quot;main&quot;,
+            &quot;index&quot;: 0
+          }
+        ]
+      ]
+    }
+  }
+}</pre>
+
+        <h2>Three Notion views that run the weekly review</h2>
+        <ul>
+          <li>Below-MAP Alert View — filtered to below_map = yes so channel-floor conflicts surface first.</li><li>Low-Margin SKU Table — sorted ascending by margin_pct to catch SKUs under 30% gross margin.</li><li>Stock &amp; Price-Gap Board — grouped by stock_status and gap_pct for weekly catalog review.</li>
+        </ul>
+
+        <h2>When to buy the $59 one-time kit vs a $99+/mo monitor</h2>
+        <p>If you need automated 3x/day scraping across hundreds of competitor product URLs or real-time Amazon Buy Box repricing, use Prisync, Priceva, or Repricer.com. If you already receive weekly distributor sheets or run periodic spot checks and want the 750-row audit schema, 5-node n8n JSON, Notion blueprint, and ROI calculator ready to import today, grab the one-time kit below.</p>
+
+        <div class="cta-row" style="margin-top:26px">
+          <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/oncwp" data-gumroad-checkout data-pack-slug="ecom-catalog-pricing-pack" data-pack-price="59" rel="noopener">Get the complete 5-file kit — $59</a>
+          <a class="btn-secondary" href="../">Back to Product Rich Pin &amp; visual catalog</a>
+        </div>
+      </div>
+
+      <aside class="pin-aside" aria-label="2:3 workflow blueprint pin">
+        <picture>
+          <source srcset="../pin-n8n-shopify-pipeline-2x3.webp" type="image/webp">
+          <img src="../pin-n8n-shopify-pipeline-2x3.png" alt="Vertical 2:3 dark architectural blueprint of the 5-node Shopify catalog margin n8n workflow feeding a 16-column Google Sheet and 3-view Notion MAP and low-margin audit workspace." width="1400" height="2100" fetchpriority="high">
+        </picture>
+        <h3 style="margin:0 0 8px">2:3 Workflow Blueprint Pin</h3>
+        <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-muted)">Save the 5-node Shopify n8n workflow blueprint to your e-commerce ops board on Pinterest.</p>
+        <a class="btn-secondary" style="width:100%" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fecom-catalog-pricing-pack%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Drich_pin%26utm_campaign%3Decom-catalog-pricing-pack%26utm_content%3Dpin_02_n8n_shopify_pipeline&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fecom-catalog-pricing-pack%2Fpin-n8n-shopify-pipeline-2x3.png&amp;description=5-Node+n8n+Shopify+SKU+Margin+%26+MAP+Audit+Workflow+Template+%E2%80%94+Technical+architecture+guide+and+importable+5-node+n8n+JSON+workflow+for+Shopify+catalog+teams%3A+daily+schedule+trigger%2C+settings%2C+Shopify+Admin+API+read_products+fetch%2C+Code+node+computing+variant+gross+margin%2C+and+Google+Sheets+append%2C+paired+with+a+3-view+Notion+tracker." target="_blank" rel="noopener">Save Article Pin on Pinterest</a>
+      </aside>
+    </article>
+  </main>
+
+  <script src="../../packs.js" defer></script>
+</body>
+</html>
