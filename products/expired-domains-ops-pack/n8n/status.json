@@ -1,0 +1,59 @@
+{
+  "product": "expired-domains-ops-pack",
+  "source": "factory_bundles",
+  "sourceListingId": "factory_bundles:expired-domains-ops-pack",
+  "destination": "n8n.io workflow library",
+  "updatedAt": "2026-12-17",
+  "lifecycle": {
+    "staged": {
+      "status": true,
+      "path": "products/expired-domains-ops-pack/n8n/",
+      "verifiedBy": "tests/test_expired_domains_n8n_crosslist.py"
+    },
+    "submitted": {
+      "status": false,
+      "submittedAt": null,
+      "destinationTemplateId": null,
+      "note": "No upload, post, signup or outreach was performed. Submission needs a signed-in n8n creator account at https://creators.n8n.io/dashboard and a fresh n8n import run first."
+    },
+    "verified_public": {
+      "status": false,
+      "verifiedAt": null,
+      "publicBuyerUrl": null,
+      "note": "Only a public HTTP 200 n8n.io/workflows page for this exact template counts as live; a paid buyer URL cannot exist until verified-creator status is reached."
+    }
+  },
+  "outcomes": {
+    "referral": {
+      "count": 0,
+      "sourceParam": "utm_source=n8n_template"
+    },
+    "first_use": {
+      "count": 0,
+      "definition": "Copies/imports of the free n8n template; n8n.io does not expose a public clipboard-count API, so record page views and any creator-reported uses separately."
+    },
+    "paid": {
+      "count": 0,
+      "currency": "USD",
+      "grossRevenue": 0
+    }
+  },
+  "eligibility": {
+    "fit": true,
+    "fitReason": "The exact ZIP contains a tested 3-node n8n change-review workflow, a 400-row synthetic 5-column CSV fixture and a calculator with resolving formulas; the free template fills an n8n.io gap (template search on 2026-12-17 has 2 expired-domain workflows, both requiring paid scraping/API accounts and neither doing recurring CSV price-change review) and can list free immediately as a new creator.",
+    "rejectedDestinations": [
+      {
+        "destination": "Notion template gallery",
+        "reason": "Rejected for this exact pack: NOTION_TEMPLATE.md is 154 bytes and 6 lines with only a title, one dashboard heading and three view names (Table, Pipeline, Alerts); no database properties, relations, filters, formulas or duplicable template link. The brief requires a duplicable Notion template."
+      },
+      {
+        "destination": "Paid n8n.io template now",
+        "reason": "Rejected for immediate action: n8n docs allow paid templates only after 3 approved templates make the account a verified creator. Stage one free template first."
+      },
+      {
+        "destination": "Apify Store, RapidAPI, MCPize, Chrome Web Store, Roblox",
+        "reason": "Not applicable: the product is an n8n workflow bundle, not an actor, hosted API, MCP server, browser extension or game."
+      }
+    ]
+  }
+}

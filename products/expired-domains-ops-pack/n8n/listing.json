@@ -1,0 +1,74 @@
+{
+  "destination": "n8n.io workflow library",
+  "creatorPortal": "https://creators.n8n.io/dashboard",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "expired-domains-ops-pack",
+    "name": "Expired Domains Ops Pack",
+    "priceUsd": 59,
+    "sourceListingId": "factory_bundles:expired-domains-ops-pack"
+  },
+  "submission": {
+    "type": "free",
+    "title": "Flag material price changes in expired-domain CSV snapshots",
+    "workflowFile": "workflow.json",
+    "descriptionFile": "description.md",
+    "category": "Marketing",
+    "tags": [
+      "expired domains",
+      "domain portfolio",
+      "seo ops",
+      "price monitoring",
+      "csv",
+      "change detection",
+      "data validation"
+    ],
+    "priceUsd": 0,
+    "purchaseUrl": null
+  },
+  "paidRoute": {
+    "availableNow": false,
+    "requirement": "A new creator submits one free template at a time; after 3 approved templates the account becomes a verified creator and can offer paid templates. Payment, delivery and support stay with the creator.",
+    "buyButtonPlacement": "After verification, set price and purchaseUrl in the Creator portal paid-template flow only; never put a checkout URL or promotion in workflow.json, sticky notes or description.md.",
+    "sourceCheckout": "Gumroad listing for factory_bundles:expired-domains-ops-pack ($59 one-time)"
+  },
+  "tested": {
+    "exactZip": {
+      "path": "products/expired-domains-ops-pack/files/expired-domains-ops-pack.zip",
+      "sha256": "d1a773dbc8575c775f0911778c8b72f57afd9e2f403dd8cdb10cbfe61fc47fbb",
+      "bytes": 6001,
+      "workflowFixtureRows": 400,
+      "workflowFixtureFlags": 266,
+      "workflowFixtureFlagPercents": [10, -25.45],
+      "workflowFixtureDrops": 133,
+      "workflowFixtureRises": 133,
+      "calculatorPlaybookExampleNetUsd": 600.0
+    },
+    "stagedWorkflow": {
+      "harness": "scripts/run_n8n_code_node.mjs",
+      "runtime": "Node v22.23.4",
+      "sampleFlags": 2,
+      "fullFixtureFlags": 266,
+      "onlyPriceDropsFlags": 1,
+      "maxMetricValue100Flags": 1
+    },
+    "liveN8nImport": false,
+    "liveN8nImportNote": "No live n8n instance or creator login was used in this job. The exact JSON must be imported into a fresh n8n workflow and run with the sample fixture before submitting to the Creator portal."
+  },
+  "compliance": {
+    "originalWork": true,
+    "aiAssisted": true,
+    "reviewedAndTested": true,
+    "noSecretsOrCredentials": true,
+    "noExternalPromotionInTemplate": true,
+    "duplicateCheck": "GET https://api.n8n.io/api/templates/search on 2026-12-17: search=expired domains returned 2 workflows (18101 Find high-value expired domains with DomainKits and Moz and email a CSV report, 0 views; 17348 Monitor expired domains with ScrapeUnblocker, Google Sheets, and Gmail, 8 views), both requiring paid scraping/API accounts and neither reviewing recurring CSV price snapshots; search=expired-domains-ops-pack returned 0; search=Expired Domains Ops Pack matched the same 2 expired-domain workflows; search=benthepythondev returned 0; search=aged domains returned 1 unrelated scoring workflow (23103, 0 views). No existing template for this pack or for expired-domain watchlist price-change review was found.",
+    "rulesChecked": [
+      "https://docs.n8n.io/contribute/create-templates",
+      "https://docs.n8n.io/contribute/create-templates/submission-guidelines",
+      "https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines",
+      "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+      "https://n8n.io/legal/self-serve-terms/"
+    ],
+    "creatorAccount": "No n8n creator credential is listed in the engine credential registry. A saved browser profile web_n8n_io exists under ~/.secrets/browser-profiles for public n8n.io pages, but no creator login was needed or used; no signup, upload or post was performed in this job."
+  }
+}
