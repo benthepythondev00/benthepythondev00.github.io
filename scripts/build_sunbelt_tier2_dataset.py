@@ -150,9 +150,12 @@ def build_rows(snaps: list[dict], existing: list[dict]) -> list[dict]:
         month = snap["snapshot_date"][:7]
         subs = [s for s in snap.get("submarkets") or [] if s.get("batch") == 2]
         rows = [submarket_row(snap, s) for s in subs]
-        if len(rows) != EXPECTED_SUBMARKETS:
+        # Weekly fetches keep only submarkets clearing the 60-property floor, so a month can have fewer than 50.
+        if not rows:
+            raise DatasetError(f"{snap['snapshot_date']}: 0 Batch 2 submarkets, expected 1-{EXPECTED_SUBMARKETS}")
+        if len(rows) > EXPECTED_SUBMARKETS:
             raise DatasetError(
-                f"{snap['snapshot_date']}: {len(rows)} Batch 2 submarkets, expected {EXPECTED_SUBMARKETS}"
+                f"{snap['snapshot_date']}: {len(rows)} Batch 2 submarkets, expected at most {EXPECTED_SUBMARKETS}"
             )
         by_month[month] = rows
     out = [
@@ -203,8 +206,8 @@ def validate_rows(rows: list[dict]) -> None:
         if PII_RE.search(joined):
             raise DatasetError(f"{key}: PII pattern detected in row")
     for month, n in per_month.items():
-        if n != EXPECTED_SUBMARKETS:
-            raise DatasetError(f"{month}: {n} rows, expected {EXPECTED_SUBMARKETS}")
+        if n > EXPECTED_SUBMARKETS:
+            raise DatasetError(f"{month}: {n} rows, expected at most {EXPECTED_SUBMARKETS}")
 
 
 def latest_rows(rows: list[dict]) -> tuple[str, list[dict]]:
@@ -282,7 +285,7 @@ configs:
 
 # Southeast Sunbelt ZIP Apartment Concessions and Net-Effective Rents
 
-This dataset tracks exact-ZIP apartment move-in concessions, Submarket-vs-Metro spreads, and net-effective asking rents across **50 submarkets** in five high-supply Southeast Sunbelt metros (**Charlotte, Nashville, Tampa, Orlando, and Raleigh**), with one row per submarket per calendar month. It powers the Tier-2 submarket directory at [Rent Drops]({HUB}).
+This dataset tracks exact-ZIP apartment move-in concessions, Submarket-vs-Metro spreads, and net-effective asking rents across **{st['submarkets']} submarkets** in five high-supply Southeast Sunbelt metros (**Charlotte, Nashville, Tampa, Orlando, and Raleigh**), with one row per submarket per calendar month. It powers the Tier-2 submarket directory at [Rent Drops]({HUB}).
 
 In {st['month_label']}, {st['verified']:,} of {st['properties']:,} exact-ZIP priced Apartments.com properties ({st['share_pct']:.1f}%, spanning {st['floor_plans']:,} floor plans) advertised a concrete move-in concession across the {st['submarkets']} submarkets ({st['singles']} single-ZIP submarkets and {st['clusters']} explicitly labeled 2-ZIP clusters). The median submarket concession share was {st['median_share']:.1f}%. Highest shares: {top}. Lowest share: {st['low'][0]} at {st['low'][1]:.1f}%. Widest submarket-vs-metro gap: {ws_name} at {ws_sub:.1f}% versus {ws_metro:.1f}% metro ({ws_pp:+.1f} pp).
 
@@ -338,7 +341,7 @@ print(latest.sort_values("concession_share_pct", ascending=False)[
 
 ## Live directory and weekly managed feeds
 
-- Browse all 50 Southeast Sunbelt submarkets, zero-login 25-row property CSV samples, and the underwriting concession burn-off calculator at [benthepythondev00.github.io/rent-drops/]({HUB}).
+- Browse all {st['submarkets']} Southeast Sunbelt submarkets, zero-login 25-row property CSV samples, and the underwriting concession burn-off calculator at [benthepythondev00.github.io/rent-drops/]({HUB}).
 - Need full weekly property-level CSV, JSON, or webhook feeds for your target ZIPs? Flat month-to-month plans ($199/$499/$999/mo or 2-months-free annual prepaid) with no seat fees or annual lock-in: [Managed Data Feeds]({FEEDS}?utm_source=huggingface&utm_medium=dataset&utm_campaign=sunbelt-tier2-zips#real-estate).
 """
 
@@ -348,7 +351,7 @@ def kaggle_metadata(st: dict) -> dict:
     ws_name, ws_sub, ws_metro, ws_pp = st["widest_spread"]
     description = (
         f"Monthly exact-ZIP apartment move-in concessions, Submarket-vs-Metro spreads, and net-effective "
-        f"asking rents across 50 Southeast Sunbelt submarkets in Charlotte, Nashville, Tampa, Orlando, and Raleigh.\n\n"
+        f"asking rents across {st['submarkets']} Southeast Sunbelt submarkets in Charlotte, Nashville, Tampa, Orlando, and Raleigh.\n\n"
         f"The {st['month_label']} snapshot covers {st['properties']:,} exact-ZIP Apartments.com properties "
         f"({st['floor_plans']:,} floor plans; {st['singles']} single-ZIP submarkets and {st['clusters']} explicitly "
         f"labeled 2-ZIP clusters). {st['verified']:,} properties ({st['share_pct']:.1f}%) advertised a concrete "
@@ -366,7 +369,7 @@ def kaggle_metadata(st: dict) -> dict:
         "title": "Southeast Sunbelt ZIP Apartment Concessions",
         "id": KAGGLE_ID,
         "licenses": [{"name": "CC0-1.0"}],
-        "subtitle": "Monthly ZIP concessions & net-effective rents in 50 Sunbelt submarkets",
+        "subtitle": f"Monthly ZIP concessions & net-effective rents in {st['submarkets']} Sunbelt submarkets",
         "description": description,
         "keywords": ["real estate", "housing", "rent", "apartments", "sunbelt"],
         "expectedUpdateFrequency": "monthly",
