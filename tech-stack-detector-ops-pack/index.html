@@ -749,11 +749,14 @@ tech-stack-detector-ops-pack-0004,Synthetic B2B Saas Ops Record 4,328.00,USD,202
         return;
       }
       summary.textContent = out.results.length + " material changes across " + out.records + " records at " + out.threshold + "%";
+      function esc(v){
+        return String(v).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; });
+      }
       tbody.innerHTML = out.results.map(function(item){
         var cls = item.change_percent >= 0 ? "change-up" : "change-down";
         var sign = item.change_percent >= 0 ? "+" : "";
         var shortId = item.id.length > 8 ? "..." + item.id.slice(-4) : item.id;
-        return "<tr><td>" + shortId + "</td><td>" + item.captured_at + "</td><td>" + item.previous + "</td><td>" + item.metric_value + "</td><td class=\"" + cls + "\">" + sign + item.change_percent + "%</td></tr>";
+        return "<tr><td>" + esc(shortId) + "</td><td>" + esc(item.captured_at) + "</td><td>" + esc(item.previous) + "</td><td>" + esc(item.metric_value) + "</td><td class=\"" + cls + "\">" + sign + esc(item.change_percent) + "%</td></tr>";
       }).join("");
     }catch(err){
       summary.textContent = "The CSV needs a fix";
