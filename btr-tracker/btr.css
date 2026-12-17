@@ -1,0 +1,309 @@
+/* /btr-tracker/ — Institutional Build-to-Rent credit & lease-up ledger layered on /rent-drops/style.css. */
+:root {
+  --paper: #f8fafc;
+  --paper-2: #edf2f7;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #526074;
+  --rule: #cbd5e1;
+  --rule-strong: #0f172a;
+  --mark: #b84a1b;        /* concession burn & DSCR stress */
+  --mark-soft: #f5d5c6;
+  --on-mark: #ffffff;
+  --head: #8c9bae;        /* asking rent baseline */
+  --link: #164e8c;        /* institutional blueprint cobalt */
+  --on-link: #ffffff;
+  --focus: #164e8c;
+  --ok: #15663b;
+  --ok-soft: #dff4e7;
+  --watch: #9a5b08;
+  --watch-soft: #fef0d5;
+  --breach: #a6261b;
+  --breach-soft: #fde2df;
+  --code-bg: #0f172a;
+  --code-ink: #e2e8f0;
+  --serif: "Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f141c;
+    --paper-2: #171f2b;
+    --ink: #edf2f7;
+    --ink-2: #b8c4d4;
+    --ink-3: #90a0b5;
+    --rule: #2a3647;
+    --rule-strong: #edf2f7;
+    --mark: #f29568;
+    --mark-soft: #3d2419;
+    --on-mark: #0f141c;
+    --head: #66758a;
+    --link: #7cb3f5;
+    --on-link: #0f141c;
+    --focus: #7cb3f5;
+    --ok: #5cd091;
+    --ok-soft: #143224;
+    --watch: #f0be5b;
+    --watch-soft: #332711;
+    --breach: #f5887c;
+    --breach-soft: #3b1916;
+    --code-bg: #090d12;
+    --code-ink: #e2e8f0;
+  }
+}
+
+/* Sharp architectural hierarchy using Plex Sans throughout (no warm-cream/serif AI template) */
+.brand {
+  font: 600 18px/1 var(--sans);
+  letter-spacing: -0.02em;
+}
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, var(--link) 0 52%, var(--mark) 52% 100%);
+}
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  max-width: 24ch;
+  line-height: 1.06;
+}
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.answer {
+  font: 400 17px/1.65 var(--sans);
+  color: var(--ink);
+  max-width: 68ch;
+}
+.lead-facts dd {
+  font-size: 18px;
+  white-space: nowrap;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.hero-actions .btn {
+  background: var(--link);
+  color: var(--on-link);
+}
+.hero-actions .btn:hover {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+.hero-actions .btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.hero-actions .btn.ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Metro / Operator quick navigation strip */
+.metro-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.metro-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.metro-strip a:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+.metro-strip a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* BTR Format & Operator concentration grid */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.format-cards {
+  display: grid;
+  gap: 12px;
+}
+.format-row {
+  padding: 14px 16px;
+  background: var(--paper-2);
+  border-left: 3px solid var(--link);
+}
+.format-row.hot {
+  border-left-color: var(--mark);
+}
+.format-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.format-head strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+.format-head span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mark);
+}
+.format-meta {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* DSCR Stress Modeler enhancements */
+.dscr-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dscr-status {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
+.dscr-status[data-tone="ok"] {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: var(--ok);
+}
+.dscr-status[data-tone="watch"] {
+  background: var(--watch-soft);
+  color: var(--watch);
+  border-color: var(--watch);
+}
+.dscr-status[data-tone="breach"] {
+  background: var(--breach-soft);
+  color: var(--breach);
+  border-color: var(--breach);
+}
+.dscr-bar {
+  height: 10px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  position: relative;
+  margin: 12px 0 18px;
+  --dscr-fill: 0.7;
+}
+.dscr-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--dscr-fill) * 100%);
+  background: var(--link);
+  transition: width 220ms cubic-bezier(.2, .8, .2, 1);
+}
+.dscr-bar[data-tone="ok"] span { background: var(--ok); }
+.dscr-bar[data-tone="watch"] span { background: var(--watch); }
+.dscr-bar[data-tone="breach"] span { background: var(--breach); }
+.dscr-bar::after {
+  content: "";
+  position: absolute;
+  left: 63.88%; /* 1.15x / 1.80x covenant threshold line */
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--ink);
+}
+.dscr-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-3);
+  margin: -12px 0 14px;
+}
+
+/* Week-2+ diff strip */
+.diff-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  margin: 16px 0;
+  background: var(--paper-2);
+}
+.diff-cell {
+  padding: 14px 18px;
+  border-right: 1px solid var(--rule);
+}
+.diff-cell:last-child { border-right: 0; }
+.diff-k { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.diff-v { margin: 0; font: 600 28px/1.1 var(--sans); color: var(--ink); }
+.diff-v.accent { color: var(--mark); }
+
+/* Comparison table */
+.bench td, .bench th { white-space: normal; vertical-align: top; }
+.bench tr.ours { background: var(--paper-2); }
+.bench tr.ours th { color: var(--link); }
+
+/* CTA polish */
+.cta-row.primary .btn {
+  background: var(--link);
+  color: var(--on-link);
+}
+.cta-row.primary .btn:hover {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+/* Table density for BTR samples */
+.sample td:nth-child(2),
+.sample td:nth-child(3) {
+  white-space: normal;
+  min-width: 110px;
+}
+
+@media (max-width: 860px) {
+  .split-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .diff-strip { grid-template-columns: minmax(0, 1fr); }
+  .diff-cell { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .diff-cell:last-child { border-bottom: 0; }
+}
+@media (max-width: 520px) {
+  .mast-row { gap: 6px 12px; }
+  .crumbs { flex-basis: 100%; font-size: 13px; }
+  .metro-strip a { min-height: 44px; }
+  .hero-actions .btn { width: 100%; }
+  .dscr-legend { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dscr-bar span { transition: none; }
+}

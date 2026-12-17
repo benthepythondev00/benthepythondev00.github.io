@@ -1,0 +1,39 @@
+name: Weekly US BTR Community Concession Tracker
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # weekly, Monday 07:00 UTC
+  workflow_dispatch:
+jobs:
+  btr-snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require Apify token
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then
+            echo "::error::APIFY_TOKEN repo secret is missing; the weekly BTR tracker snapshot cannot run."
+            exit 1
+          fi
+      - run: python -m unittest tests.test_btr_tracker
+      - name: Fetch weekly 5-metro BTR snapshot
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python scripts/fetch_btr_tracker.py
+      - name: Build static SSR /btr-tracker/ pages and enforce pseo audit
+        run: python scripts/build_btr_tracker.py
+      - run: python -m unittest tests.test_btr_tracker tests.test_sitemap_dedupe
+      - name: Commit weekly BTR snapshot
+        run: |
+          git config user.name "catalog-bot"
+          git config user.email "catalog-bot@users.noreply.github.com"
+          git add data/btr-tracker btr-tracker
+          git diff --staged --quiet || git commit -m "chore: weekly US BTR community concession snapshot"
+          git pull --rebase && git push
