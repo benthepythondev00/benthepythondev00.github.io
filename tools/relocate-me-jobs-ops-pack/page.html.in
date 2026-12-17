@@ -1,0 +1,99 @@
+<style>{{STYLES}}</style>
+<main lang="en">
+  <header>
+    <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1v30" stroke="currentColor" stroke-width="2"/><path d="M16 5h14v6H16zM16 21h9v6h-9z" fill="currentColor"/><path d="M2 13h14v6H2z" fill="var(--fall)"/></svg>Recruiting ops</div>
+    <a href="https://benthepythondev.gumroad.com/l/pnjpnt" data-buy>View the jobs pack</a>
+  </header>
+  <h1>Salary change calculator</h1>
+  <p class="lead">Compare pay across job posting snapshots. Set the smallest rise or cut you want to review.</p>
+  <div class="work">
+    <aside>
+      <h2>Review threshold</h2>
+      <label for="limit">Flag changes of at least <output id="pct" for="limit">10%</output></label>
+      <input id="limit" type="range" min="0" max="50" value="10" step="1">
+      <div class="scale"><span>0%</span><span>25%</span><span>50%</span></div>
+      <button id="edit" type="button">Paste or open CSV</button>
+      <p class="note">Rows stay in your browser. Use job data you have permission to review.</p>
+    </aside>
+    <section class="sheet">
+      <div id="editor" hidden>
+        <h2>Salary snapshots</h2>
+        <label for="input">Paste CSV or tab-separated rows with the header below. Use the same pay period for each ID.</label>
+        <code>id,entity_name,metric_value,currency,captured_at</code>
+        <textarea id="input" rows="7" spellcheck="false"></textarea>
+        <label for="file">Or open a CSV or TSV file</label>
+        <input type="file" id="file" accept=".csv,.tsv,.txt">
+        <p id="error" role="alert"></p>
+        <div class="actions"><button id="run">Compare rows</button><button class="plain" id="cancel">Cancel</button></div>
+      </div>
+      <div id="results">
+        <div class="summary"><h2 id="count" aria-live="polite"></h2><button class="plain" id="reset">Reset sample</button></div>
+        <p class="note" id="source"></p>
+        <div class="tabs"><button class="tab" id="all" aria-pressed="true">All changes</button><button class="tab" id="flags" aria-pressed="false">Flagged only</button></div>
+        <div class="head line"><span>Role</span><span>Previous to current</span><span>Decrease / increase</span><span>Change</span></div>
+        <div id="rows"></div>
+        <button id="more" class="plain" hidden>Show more changes</button>
+        <button id="copy" class="plain">Copy flagged rows</button>
+        <div id="export" hidden><label for="tsv">Select and copy these tab-separated rows into a spreadsheet.</label><textarea id="tsv" readonly rows="4"></textarea></div>
+        <p id="notice" role="status"></p>
+      </div>
+    </section>
+  </div>
+  <section class="guide">
+    <div>
+      <h2>How do I compare two job salaries?</h2>
+      <p>Subtract the earlier salary from the later one, divide by the earlier salary and multiply by 100. A move from €80,000 to €88,000 is a 10% increase. At a 10% threshold it gets flagged, even at the exact boundary.</p>
+      <h3>Which rows belong together?</h3>
+      <p>Use a stable posting ID and put one salary in <code>metric_value</code>. Use the same measure each time, such as annual base pay or the low end of a range. Enter plain numbers and a currency like EUR.</p>
+      <p>Give each row an ISO timestamp like <code>2026-11-09T09:00:00Z</code>. The calculator sorts by time within each ID and currency and compares neighboring rows. It checks the unrounded percentage before displaying two decimals.</p>
+      <h3>What should I check before sharing a flag?</h3>
+      <p>Check the original posting for changes to hours, seniority or location. A new role under an old ID can look like a pay cut. The calculator doesn’t convert currencies or infer visa sponsorship.</p>
+    </div>
+    <div>
+      <h2>Repeat this review in n8n</h2>
+      <p>The Relocate.me Jobs Ops Pack uses the same five columns. It includes a three-node workflow, 500 synthetic observations, a Notion outline, a spreadsheet and a setup guide.</p>
+      <p>Unzip the pack, import the workflow JSON into n8n and run the sample manually. Look for +10% and −25.45% before connecting your own CSV reader.</p>
+      <a href="https://benthepythondev.gumroad.com/l/pnjpnt" data-buy>See the Relocate.me Jobs Ops Pack</a>
+      <p class="note">Independent tool by benthepythondev. No affiliation with Relocate.me. No live jobs feed or data license is included.</p>
+    </div>
+  </section>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Salary change calculator for job postings","url":"https://benthepythondev.gumroad.com/tool-relocate-me-jobs-ops-pack","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare consecutive salary observations by job ID and currency and copy flagged changes to a spreadsheet."}</script>
+<script>
+const salarySample = {{SAMPLE}};
+{{COMPARE}}
+{{APP}}
+</script>
+<script>
+(() => {
+  const keys = ['gclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+  let query = new URLSearchParams(location.search);
+  if (document.referrer) {
+    const parentPage = new URL(document.referrer);
+    if (parentPage.origin === 'https://benthepythondev.gumroad.com' &&
+        parentPage.pathname === '/tool-relocate-me-jobs-ops-pack') query = parentPage.searchParams;
+  }
+  const campaign = new URLSearchParams();
+  for (const key of keys) {
+    const value = query.get(key)?.trim().slice(0,180);
+    if (value) campaign.set(key,value);
+  }
+  try {
+    if (campaign.size) sessionStorage.setItem('salaryReview',campaign.toString());
+    else {
+      const previous = new URLSearchParams(sessionStorage.getItem('salaryReview') || '');
+      for (const key of keys) if (previous.has(key)) campaign.set(key,previous.get(key));
+    }
+  } catch { /* Gumroad's opaque frame permits in-page forwarding only. */ }
+  for (const link of document.querySelectorAll('a[data-buy]')) {
+    const url = new URL(link.href);
+    if (!campaign.size) url.searchParams.set('utm_source','salary_change_calculator');
+    campaign.forEach((value,key) => url.searchParams.set(key,value));
+    link.href = url.href;
+  }
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQG7BMFT"></script>
+<script async src="https://income.146-59-68-85.nip.io/api/public/capture/widget.js" data-business="factory_bundles" data-mode="inline" data-headline="Recruiting workflow updates" data-cta="Subscribe" data-subtext="Get occasional emails about recruiting tools." data-consent="I agree to receive recruiting workflow updates by email. I can unsubscribe at any time."></script>
