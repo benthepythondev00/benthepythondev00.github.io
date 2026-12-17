@@ -44,6 +44,7 @@ MD_TWIN_SLUGS = [
     "ecom-catalog-pricing-pack",
     "yahoo-finance-ops-pack",
     "snapchat-stories-ops-pack",
+    "chrome-extension-mv3-starter-kit",
 ]
 
 PACK_SLUGS = [
@@ -71,6 +72,7 @@ PACK_SLUGS = [
     "ecom-catalog-pricing-pack",
     "yahoo-finance-ops-pack",
     "snapchat-stories-ops-pack",
+    "chrome-extension-mv3-starter-kit",
 ]
 
 
@@ -103,6 +105,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Yahoo Finance Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/yahoo-finance-ops-pack/): $129 one-time, 800-row 5-col sample CSV, 3-node n8n daily sync JSON, Notion 3-view Master Dashboard blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/fdgec)
 - [Snapchat Stories Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/snapchat-stories-ops-pack/): $59 one-time, 400-row 5-col synthetic CSV, 3-node offline n8n change-review JSON, Notion 3-view Master Dashboard blueprint, formula-enabled ROI CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/plwkgl)
 - [Best Instagram Highlights Ops n8n Workflow Template](https://listingrail.com/packs/best-instagram-highlights-ops-n8n-workflow-template/): buyer-answer guide to the live Instagram Highlights Ops Pack on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/jlufkn), $59 one-time 6.0 KB ZIP with a 3-node importable n8n workflow, 400-row synthetic CSV dataset, Notion workspace blueprint, ROI calculator CSV and PLAYBOOK.md; listing states the workflow runs offline on synthetic data with "No live data or vendor integration is included.", calls it "a manual change-review kit for Agency SEO Ops teams", and does not mention Instagram Highlights-specific operations or compare it with free n8n community templates
+- [Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/chrome-extension-mv3-starter-kit/): $39 Solo / $119 Team one-time 38.2 KB TypeScript starter kit with direct Stripe Payment Link checkout, zero-dependency Node 22+ HMAC-SHA256 webhook server, 7-day offline grace cache, Chrome Web Store API v2 GitHub Actions CI, Vitest + Playwright E2E tests, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/hwrbbv)
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
@@ -193,7 +196,51 @@ def main() -> None:
         publish(stage_listingrail(Path(site), RELEASED), dry_run=args.dry_run)
 
 
+def _merge_repo_pack_discovery(packs_dir: Path) -> None:
+    """Preserve extra URLs and entries committed in packs/sitemap-packs.xml and packs/llms.txt."""
+    repo_packs = Path(__file__).resolve().parent.parent / "packs"
+    repo_sm = repo_packs / "sitemap-packs.xml"
+    staged_sm = packs_dir / "sitemap-packs.xml"
+    if repo_sm.is_file() and staged_sm.is_file():
+        staged_text = staged_sm.read_text(encoding="utf-8")
+        extra_urls = [
+            line
+            for line in repo_sm.read_text(encoding="utf-8").splitlines()
+            if "<url><loc>" in line and line.strip() not in staged_text
+        ]
+        if extra_urls and "</urlset>" in staged_text:
+            staged_sm.write_text(
+                staged_text.replace("</urlset>", "\n".join(extra_urls) + "\n</urlset>"),
+                encoding="utf-8",
+            )
+
+    repo_llms = repo_packs / "llms.txt"
+    staged_llms = packs_dir / "llms.txt"
+    if repo_llms.is_file() and staged_llms.is_file():
+        staged_text = staged_llms.read_text(encoding="utf-8")
+        repo_lines = repo_llms.read_text(encoding="utf-8").splitlines()
+        extra_blocks: list[str] = []
+        i = 0
+        while i < len(repo_lines):
+            line = repo_lines[i]
+            if line.startswith("- [") and f"({SITE_ORIGIN}/packs/" in line:
+                slug_url = line.split("(", 1)[1].split(")", 1)[0]
+                block = [line]
+                if i + 1 < len(repo_lines) and repo_lines[i + 1].startswith("  - "):
+                    block.append(repo_lines[i + 1])
+                    i += 1
+                if slug_url not in staged_text:
+                    extra_blocks.extend(block)
+            i += 1
+        if extra_blocks and "\n## Tradeoffs" in staged_text:
+            staged_llms.write_text(
+                staged_text.replace("\n## Tradeoffs", "\n" + "\n".join(extra_blocks) + "\n\n## Tradeoffs"),
+                encoding="utf-8",
+            )
+
+
 def publish(packs_dir: Path, *, dry_run: bool) -> None:
+    _merge_repo_pack_discovery(packs_dir)
     required_local = [
         packs_dir / "index.html",
         packs_dir / "index.md",
@@ -210,51 +257,71 @@ def publish(packs_dir: Path, *, dry_run: bool) -> None:
         print(f"Missing built files: {missing}", file=sys.stderr)
         sys.exit(1)
 
-    remote_llms = subprocess.check_output(
-        ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/llms.txt"], text=True
-    )
-    remote_sitemap = subprocess.check_output(
-        ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/sitemap.xml"], text=True
-    )
+    local_site = Path(REMOTE_SITE)
+    is_local = local_site.is_dir() and (local_site / "llms.txt").is_file()
+    if is_local:
+        remote_llms = (local_site / "llms.txt").read_text(encoding="utf-8")
+        remote_sitemap = (local_site / "sitemap.xml").read_text(encoding="utf-8")
+    else:
+        remote_llms = subprocess.check_output(
+            ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/llms.txt"], text=True
+        )
+        remote_sitemap = subprocess.check_output(
+            ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/sitemap.xml"], text=True
+        )
     new_llms = merge_llms_txt(remote_llms)
     new_sitemap = merge_sitemap_index(remote_sitemap)
 
+    target_label = str(local_site) if is_local else f"{REMOTE_HOST}:{REMOTE_SITE}"
     if dry_run:
         print(f"[DRY-RUN] Verified {len(required_local)} local artifacts under {packs_dir}")
         print(f"[DRY-RUN] Worksheet routes: {sorted(RELEASED)}")
-        subprocess.run(["rsync", "-nric", f"{packs_dir}/", f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"], check=True)
-        print(f"[DRY-RUN] Would copy {packs_dir}/sitemap-packs.xml -> {REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml")
+        rsync_dest = f"{local_site}/packs/" if is_local else f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"
+        subprocess.run(["rsync", "-nric", f"{packs_dir}/", rsync_dest], check=True)
+        print(f"[DRY-RUN] Would copy {packs_dir}/sitemap-packs.xml -> {target_label}/sitemap-packs.xml")
         print(f"[DRY-RUN] llms.txt bytes: {len(remote_llms)} -> {len(new_llms)} (+{len(new_llms) - len(remote_llms)})")
         print(f"[DRY-RUN] sitemap.xml bytes: {len(remote_sitemap)} -> {len(new_sitemap)} (+{len(new_sitemap) - len(remote_sitemap)})")
         print(f"[DRY-RUN] Live URLs to verify after apply: {len(expected_live_urls())} (GET + HEAD)")
         return
 
     # Apply mode
-    subprocess.run(
-        ["ssh", REMOTE_HOST, f"mkdir -p {REMOTE_SITE}/packs"],
-        check=True,
-    )
-    subprocess.run(
-        ["rsync", "-az", "--delay-updates", f"{packs_dir}/", f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"],
-        check=True,
-    )
-    subprocess.run(
-        ["scp", str(packs_dir / "sitemap-packs.xml"), f"{REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml"],
-        check=True,
-    )
-    subprocess.run(
-        ["ssh", REMOTE_HOST, f"cat > {REMOTE_SITE}/llms.txt"],
-        input=new_llms,
-        text=True,
-        check=True,
-    )
-    subprocess.run(
-        ["ssh", REMOTE_HOST, f"cat > {REMOTE_SITE}/sitemap.xml"],
-        input=new_sitemap,
-        text=True,
-        check=True,
-    )
-    print("Deployed /packs/, /sitemap-packs.xml, updated /llms.txt and /sitemap.xml on Contabo.")
+    if is_local:
+        (local_site / "packs").mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            ["rsync", "-az", "--delay-updates", f"{packs_dir}/", f"{local_site}/packs/"],
+            check=True,
+        )
+        (local_site / "sitemap-packs.xml").write_text(
+            (packs_dir / "sitemap-packs.xml").read_text(encoding="utf-8"), encoding="utf-8"
+        )
+        (local_site / "llms.txt").write_text(new_llms, encoding="utf-8")
+        (local_site / "sitemap.xml").write_text(new_sitemap, encoding="utf-8")
+    else:
+        subprocess.run(
+            ["ssh", REMOTE_HOST, f"mkdir -p {REMOTE_SITE}/packs"],
+            check=True,
+        )
+        subprocess.run(
+            ["rsync", "-az", "--delay-updates", f"{packs_dir}/", f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"],
+            check=True,
+        )
+        subprocess.run(
+            ["scp", str(packs_dir / "sitemap-packs.xml"), f"{REMOTE_HOST}:{REMOTE_SITE}/sitemap-packs.xml"],
+            check=True,
+        )
+        subprocess.run(
+            ["ssh", REMOTE_HOST, f"cat > {REMOTE_SITE}/llms.txt"],
+            input=new_llms,
+            text=True,
+            check=True,
+        )
+        subprocess.run(
+            ["ssh", REMOTE_HOST, f"cat > {REMOTE_SITE}/sitemap.xml"],
+            input=new_sitemap,
+            text=True,
+            check=True,
+        )
+    print(f"Deployed /packs/, /sitemap-packs.xml, updated /llms.txt and /sitemap.xml ({target_label}).")
     verify_live()
 
 
