@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Node Offline n8n Change-Review Setup Guide | Tech Stack Ops Pack</title>
+  <meta name="description" content="Step-by-step guide to importing the 3-node n8n change-review workflow, validating 600-row CSV schemas, catching timestamp conflicts, and wiring Notion views.">
+  <link rel="canonical" href="https://listingrail.com/packs/tech-stack-detector-ops-pack/guide/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="pinterest-rich-pin" content="true">
+  <link rel="icon" href="/favicon.ico">
+
+  <!-- Open Graph / Pinterest Article Rich Pin -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:title" content="Set up a 3-node offline n8n tech-stack metric change-review workflow">
+  <meta property="og:description" content="Import tech-stack-detector-ops-pack_workflow.json into n8n, verify +10% and -25.45% flags offline, guard against conflicting timestamps, and map Notion views.">
+  <meta property="og:url" content="https://listingrail.com/packs/tech-stack-detector-ops-pack/guide/">
+  <meta property="og:image" content="https://listingrail.com/packs/tech-stack-detector-ops-pack/pin-n8n-3node-blueprint-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="og:image:alt" content="2:3 dark architectural blueprint of the 3-node n8n workflow from Run example through Sample observations to Flag material changes with conflict guard">
+  <meta property="article:author" content="Ben (benthepythondev)">
+  <meta property="article:section" content="B2B SaaS Ops &amp; Workflow Automation">
+  <meta property="article:published_time" content="2026-12-17T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3-Node Offline n8n Change-Review Setup Guide">
+  <meta name="twitter:description" content="Verify +10% and -25.45% flags offline in n8n, catch timestamp conflicts, and configure Notion Table, Pipeline, and Alerts views.">
+  <meta name="twitter:image" content="https://listingrail.com/packs/tech-stack-detector-ops-pack/pin-n8n-3node-blueprint-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+  f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Listingrail",
+          "item": "https://listingrail.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "B2B Ops Packs",
+          "item": "https://listingrail.com/packs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tech Stack Detector Ops Pack",
+          "item": "https://listingrail.com/packs/tech-stack-detector-ops-pack/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Setup Guide",
+          "item": "https://listingrail.com/packs/tech-stack-detector-ops-pack/guide/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Set up a 3-node offline n8n tech-stack metric change-review workflow",
+      "description": "Step-by-step guide to importing the Tech Stack Detector Ops Pack n8n workflow, verifying +10% and -25.45% flags offline, handling timestamp conflicts, and mapping Notion views.",
+      "author": {
+        "@type": "Person",
+        "name": "Ben (benthepythondev)"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Listingrail",
+        "url": "https://listingrail.com"
+      },
+      "datePublished": "2026-12-17T00:00:00Z",
+      "dateModified": "2026-12-17T00:00:00Z",
+      "mainEntityOfPage": "https://listingrail.com/packs/tech-stack-detector-ops-pack/guide/",
+      "image": "https://listingrail.com/packs/tech-stack-detector-ops-pack/pin-n8n-3node-blueprint-2x3.png"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Tech Stack Detector Ops Pack n8n & Notion Implementation Guide",
+      "author": {
+        "@type": "Person",
+        "name": "Ben (benthepythondev)"
+      },
+      "datePublished": "2026-12-17T00:00:00Z",
+      "dateModified": "2026-12-17T00:00:00Z",
+      "mainEntityOfPage": "https://listingrail.com/packs/tech-stack-detector-ops-pack/guide/",
+      "image": "https://listingrail.com/packs/tech-stack-detector-ops-pack/pin-n8n-3node-blueprint-2x3.png"
+    },
+    {
+      "@type": "HowTo",
+      "name": "Run offline material-change detection in n8n",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Import workflow JSON",
+          "text": "Open n8n and import tech-stack-detector-ops-pack_workflow.json."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Run offline demo",
+          "text": "Execute Run example manually with zero credentials and verify +10% and -25.45% output flags."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Swap in your CSV reader",
+          "text": "Replace Sample observations with a CSV reader supplying id, positive metric_value, currency, and ISO captured_at."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Tune threshold and conflict guard",
+          "text": "Adjust minimumPercent in Flag material changes and resolve duplicate-timestamp conflicts upstream."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Connect Notion and ROI tracker",
+          "text": "Create Table, Pipeline, and Alerts views from NOTION_TEMPLATE.md and enter your C2-C5 inputs in the ROI CSV."
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "name": "3-Node Offline n8n Change-Review Blueprint + Setup Guide",
+      "description": "2:3 dark architectural blueprint of the 3-node n8n workflow from Run example through Sample observations to Flag material changes with conflict guard",
+      "contentUrl": "https://listingrail.com/packs/tech-stack-detector-ops-pack/pin-n8n-3node-blueprint-2x3.png",
+      "url": "https://listingrail.com/packs/tech-stack-detector-ops-pack/guide/?utm_source=pinterest&utm_medium=visual_pin&utm_campaign=tech-stack-detector-ops-pack&utm_content=pin_n8n_3node_blueprint",
+      "width": 1400,
+      "height": 2100,
+      "encodingFormat": "image/png"
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --ground: #F5F7F8; --surface: #FFFFFF; --rail: #E8EFF2;
+      --ink: #0C1921; --muted: #455A66; --border: #C7D6DD;
+      --accent: #0E636B; --accent-hover: #094A50;
+      --display: "Space Grotesk", system-ui, sans-serif;
+      --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.62; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+    header.topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .top-inner { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: 14px; flex-wrap: wrap; padding: 10px 0; }
+    .brand { font-family: var(--display); font-weight: 700; color: var(--ink); text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 4px; font-size: 14px; min-height: 44px; }
+    .btn:hover { background: var(--accent-hover); }
+    main { padding: 44px 0 64px; }
+    article { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: clamp(24px, 4vw, 44px); }
+    h1 { font-family: var(--display); font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 16px; }
+    h2 { font-family: var(--display); font-size: 24px; margin: 34px 0 12px; letter-spacing: -0.02em; }
+    p { margin: 0 0 16px; color: #263944; }
+    ol, ul { padding-left: 22px; margin: 0 0 18px; }
+    li { margin-bottom: 8px; }
+    .meta-line { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .blueprint-fig { margin: 28px 0; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: #09141C; }
+    .blueprint-fig img { width: 100%; height: auto; display: block; max-width: 480px; margin: 0 auto; }
+    .blueprint-fig figcaption { background: var(--rail); color: var(--muted); padding: 12px 16px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    pre { background: #0B1922; color: #E2F1F5; padding: 16px; border-radius: 4px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+    code { font-family: var(--mono); font-size: 14px; }
+    .cta-box { margin-top: 32px; padding: 22px; background: var(--rail); border: 1px solid var(--border); border-radius: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="../">Tech Stack Detector Ops Pack</a>
+      <a class="btn" href="https://benthepythondev.gumroad.com/l/ntqopa" data-gumroad-checkout data-pack-slug="tech-stack-detector-ops-pack" data-pack-price="99" target="_blank" rel="noopener">Get Full Pack ($99 Once)</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <article>
+        <h1>3-node offline n8n setup guide</h1>
+        <p class="meta-line">By Ben (benthepythondev) | Updated 2026-12-17 | <a href="../">Back to Product Overview</a> | <a href="../sample_observations.csv" download="sample_observations.csv">Download 12-Row Sample CSV</a></p>
+
+        <p>When B2B SaaS Ops teams monitor recurring account exports, silently overwritten spreadsheets and noisy 1% fluctuations waste analyst hours. This guide walks through deploying the 3-node offline n8n change-review workflow from the Tech Stack Detector Ops Pack and connecting it cleanly to Notion views and raw-grid ROI tracking.</p>
+
+        <figure class="blueprint-fig">
+          <img src="../pin-n8n-3node-blueprint-2x3.webp" width="1000" height="1500" alt="2:3 dark architectural blueprint of the 3-node n8n workflow from Run example through Sample observations to Flag material changes with conflict guard">
+          <figcaption>
+            <span>3-node n8n workflow architecture and conflict guard</span>
+            <a href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Ftech-stack-detector-ops-pack%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Dvisual_pin%26utm_campaign%3Dtech-stack-detector-ops-pack%26utm_content%3Dpin_n8n_3node_blueprint&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Ftech-stack-detector-ops-pack%2Fpin-n8n-3node-blueprint-2x3.png&amp;description=3-Node+Offline+n8n+Change-Review+Blueprint+%2B+Setup+Guide+%7C+Step-by-step+n8n+change-review+guide%3A+import+the+3-node+JSON+workflow%2C+verify+%2B10%25+and+-25.45%25+flags+offline+with+zero+API+keys%2C+enforce+strict+positive+metric_value+and+same-timestamp+conflict+guards%2C+and+map+flagged+rows+into+Notion+Table%2C+Pipeline%2C+and+Alerts+views." target="_blank" rel="noopener">Save Blueprint Pin on Pinterest</a>
+          </figcaption>
+        </figure>
+
+        <h2>1. Import the workflow JSON and verify offline</h2>
+        <p>Open your self-hosted or cloud n8n instance and import <code>tech-stack-detector-ops-pack_workflow.json</code> (2,734 bytes). It arrives inactive with a manual trigger (<code>Run example</code>) wired into <code>Sample observations</code> and <code>Flag material changes</code>.</p>
+        <p>Click Execute Workflow with zero credentials configured. The built-in synthetic demo emits three points for <code>demo-1</code> (100, 110, 82 USD) and flags two material movements: <code>+10%</code> from 100 and <code>-25.45%</code> from 110. No HTTP requests leave your n8n host.</p>
+
+        <h2>2. Enforce the 5-column CSV observation contract</h2>
+        <p>Before pointing the workflow at production exports, replace <code>Sample observations</code> with your CSV reader or database query node. Every item must satisfy four strict rules enforced in node 3:</p>
+        <ul>
+          <li><code>id</code>: non-empty stable record key (account ID, domain slug, or SKU ID).</li>
+          <li><code>metric_value</code>: strictly positive number (zero or negative values halt the run to prevent divide-by-zero percent distortion).</li>
+          <li><code>currency</code>: non-empty unit or currency code so series are only compared in like units.</li>
+          <li><code>captured_at</code>: valid ISO-8601 timestamp used to sort each <code>[id, currency]</code> series chronologically.</li>
+        </ul>
+        <p>An optional <code>entity_name</code> column is preserved into every flagged output object for human review.</p>
+
+        <h2>3. Understand the same-timestamp conflict guard</h2>
+        <pre>if (points.has(time) &amp;&amp; points.get(time).value !== value)
+  throw new Error('Conflicting observations at one time');</pre>
+        <p>If two rows carry the exact same <code>id</code>, <code>currency</code>, and <code>captured_at</code> with two different values, node 3 refuses to guess which record is authoritative. Resolve the duplicate upstream before re-running so your audit trail stays deterministic.</p>
+
+        <h2>4. Pair with live website tech detection (optional)</h2>
+        <p>This $99 Ops Pack reviews CSV metric exports offline and never scans websites or reads DNS directly. If your team needs live technology detection from HTTP headers, HTML, scripts, and DNS records, export runs from our separate <a href="https://apify.com/benthepythondev/tech-stack-detector" target="_blank" rel="noopener">Apify Tech Stack Detector actor</a> (from $2.30 per 1,000 results) and feed aggregated numeric counts into this n8n review pipeline.</p>
+
+        <h2>5. Map flagged rows to Notion and track real ROI</h2>
+        <p>Follow <code>NOTION_TEMPLATE.md</code> to create a Master Dashboard with three views: <strong>Table</strong> (full archive), <strong>Pipeline</strong> (triage workflow), and <strong>Alerts</strong> (filtered material changes). Import <code>tech-stack-detector-ops-pack_calculator.csv</code> with formula evaluation enabled and update cells <code>C2:C5</code> so <code>C6 = C2*C4/60</code> and <code>C7 = C6*C3-C5</code> reflect your real review cadence.</p>
+
+        <div class="cta-box">
+          <div>
+            <strong>Ready to import the verified 5-file ZIP?</strong>
+            <div style="font-size:14px;color:var(--muted);">$99 one-time via Gumroad. Includes 600-row synthetic fixture (400 flags) and setup playbook.</div>
+          </div>
+          <a class="btn" href="https://benthepythondev.gumroad.com/l/ntqopa" data-gumroad-checkout data-pack-slug="tech-stack-detector-ops-pack" data-pack-price="99" target="_blank" rel="noopener">Buy Ops Pack ($99 Once)</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="../../packs.js"></script>
+</body>
+</html>
