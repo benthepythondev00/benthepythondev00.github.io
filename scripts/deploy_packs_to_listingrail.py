@@ -43,6 +43,7 @@ MD_TWIN_SLUGS = [
     "real-estate-wholesaler-deal-ops-pack",
     "ecom-catalog-pricing-pack",
     "yahoo-finance-ops-pack",
+    "snapchat-stories-ops-pack",
 ]
 
 PACK_SLUGS = [
@@ -68,6 +69,7 @@ PACK_SLUGS = [
     "real-estate-wholesaler-deal-ops-pack",
     "ecom-catalog-pricing-pack",
     "yahoo-finance-ops-pack",
+    "snapchat-stories-ops-pack",
 ]
 
 
@@ -98,6 +100,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Real Estate Wholesaler Deal Pipeline Ops Pack](https://listingrail.com/packs/real-estate-wholesaler-deal-ops-pack/): $89 one-time, 3-node n8n workflow JSON, 500-row sample CSV, Notion Master Dashboard blueprint, ROI calculator, and Pinterest Product Rich Pin 2:3 visual catalog (Gumroad: https://benthepythondev.gumroad.com/l/jlyufu)
 - [E-Commerce Competitor Pricing & SKU Audit Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/ecom-catalog-pricing-pack/): $59 one-time, 750-row 16-col SKU audit CSV, 5-node Shopify n8n workflow JSON, Notion 3-view blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/oncwp)
 - [Yahoo Finance Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/yahoo-finance-ops-pack/): $129 one-time, 800-row 5-col sample CSV, 3-node n8n daily sync JSON, Notion 3-view Master Dashboard blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/fdgec)
+- [Snapchat Stories Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/snapchat-stories-ops-pack/): $59 one-time, 400-row 5-col synthetic CSV, 3-node offline n8n change-review JSON, Notion 3-view Master Dashboard blueprint, formula-enabled ROI CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/plwkgl)
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
