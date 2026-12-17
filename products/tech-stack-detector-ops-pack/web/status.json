@@ -1,0 +1,79 @@
+{
+  "product": "tech-stack-detector-ops-pack",
+  "source": "factory_bundles",
+  "sourceListingId": "factory_bundles:tech-stack-detector-ops-pack",
+  "destination": "Web landing / web2app",
+  "updatedAt": "2026-12-17",
+  "lifecycle": {
+    "staged": {
+      "status": true,
+      "path": "tech-stack-detector-ops-pack/",
+      "package": "products/tech-stack-detector-ops-pack/web/",
+      "verifiedBy": "tests/test_tech_stack_detector_ops_pack_page.py"
+    },
+    "submitted": {
+      "status": false,
+      "submittedAt": null,
+      "note": "No upload, post, signup, spend, outreach or permission change was performed. The page ships through the repository PR and GitHub Pages after approval."
+    },
+    "verified_public": {
+      "status": false,
+      "verifiedAt": null,
+      "publicBuyerUrl": "https://benthepythondev.gumroad.com/l/ntqopa",
+      "landingUrl": "https://benthepythondev00.github.io/tech-stack-detector-ops-pack/",
+      "note": "Before merge, the landing URL returned HTTP 404. Only a public HTTP 200 page for this exact product counts as live; the existing Gumroad checkout is the checkout-only source link."
+    }
+  },
+  "outcomes": {
+    "referral": {
+      "count": 0,
+      "sourceParam": "utm_source=landing_page&utm_medium=web_landing&utm_campaign=tech-stack-detector-ops-pack"
+    },
+    "first_use": {
+      "count": 0,
+      "definition": "The 12-row sample CSV is public on the landing page; downloads are not exposed without analytics. Count sample downloads and workflow imports separately when measured."
+    },
+    "paid": {
+      "count": 0,
+      "currency": "USD",
+      "grossRevenue": 0
+    }
+  },
+  "eligibility": {
+    "fit": true,
+    "fitReason": "The exact ZIP contains a tested 3-node n8n change detector, a working 5-column CSV schema, a calculator with resolving formulas and a useful synthetic sample. The product has no public organic landing page and the Gumroad listing is not indexed in search.",
+    "indexedDiscovery": [
+      {
+        "surface": "GitHub Pages landing page",
+        "url": "https://benthepythondev00.github.io/tech-stack-detector-ops-pack/",
+        "stateBefore": "HTTP 404 (not found) on 2026-12-17",
+        "stateAfter": "staged in this PR; host is noindex,follow and out of sitemap.xml, so this is a link surface and referral path, not an indexed search surface"
+      },
+      {
+        "surface": "GitHub search and repository docs",
+        "url": "https://github.com/benthepythondev00/benthepythondev00.github.io",
+        "stateBefore": "No landing page reference in README.md; public repo is searchable by GitHub",
+        "stateAfter": "README.md will link the landing page and the free sample"
+      },
+      {
+        "surface": "Apify Tech Stack Detector actor README and how-to guide",
+        "url": "https://apify.com/benthepythondev/tech-stack-detector",
+        "stateBefore": "Existing guide https://benthepythondev00.github.io/how-to-get-website-tech-stack-data.html covers the live actor, not the pack",
+        "stateAfter": "Landing page links the live actor and the guide; no edits to Apify listing in this job"
+      }
+    ],
+    "checkoutOnlyLinks": [
+      {
+        "surface": "Gumroad listing",
+        "url": "https://benthepythondev.gumroad.com/l/ntqopa",
+        "state": "Live checkout page at $99 ($99.00 metadata); site:benthepythondev.gumroad.com has 0 indexed pages per engine memory, so treat it as checkout-only until Search Console shows impressions."
+      }
+    ],
+    "freeOrganicEntryPoints": [
+      "Landing page and 12-row sample CSV reachable from README and llms.txt (referral path)",
+      "Existing live Apify Tech Stack Detector actor page can send buyers to the landing page only if the actor README links an Apify-native or neutral docs URL; Apify Store Terms 2.2.4.2 forbid linking the Gumroad pack from an Apify listing, so keep the pack out of Apify metadata",
+      "n8n.io workflow library can host the same free n8n template in a separate follow-up (credential-free workflow exists); no upload in this job",
+      "GitHub repo search and README link"
+    ]
+  }
+}

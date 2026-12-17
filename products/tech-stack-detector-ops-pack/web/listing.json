@@ -1,0 +1,72 @@
+{
+  "destination": "Web landing / web2app",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "tech-stack-detector-ops-pack",
+    "name": "Tech Stack Detector Ops Pack",
+    "priceUsd": 99,
+    "sourceListingId": "factory_bundles:tech-stack-detector-ops-pack",
+    "sourceUrl": "https://benthepythondev.gumroad.com/l/ntqopa"
+  },
+  "landing": {
+    "url": "https://benthepythondev00.github.io/tech-stack-detector-ops-pack/",
+    "path": "tech-stack-detector-ops-pack/",
+    "title": "Tech Stack Detector Ops Pack, n8n Change Review Kit, $99",
+    "metaDescription": "Tech Stack Detector Ops Pack, $99: a 3-node n8n workflow, 600-row synthetic CSV, Notion outline and ROI calculator that flag material metric changes.",
+    "headline": "Tech Stack Detector Ops Pack",
+    "checkoutUrl": "https://benthepythondev.gumroad.com/l/ntqopa?utm_source=landing_page&utm_medium=web_landing&utm_campaign=tech-stack-detector-ops-pack",
+    "robots": "noindex,follow",
+    "gtmId": "GTM-PQG7BMFT",
+    "assets": [
+      "tech-stack-detector-ops-pack/index.html",
+      "tech-stack-detector-ops-pack/llms.txt",
+      "tech-stack-detector-ops-pack/og.png",
+      "tech-stack-detector-ops-pack/sample_observations.csv"
+    ],
+    "sample": {
+      "rows": 12,
+      "files": [
+        "products/tech-stack-detector-ops-pack/web/sample/sample_observations.csv",
+        "products/tech-stack-detector-ops-pack/web/sample/expected_changes.json",
+        "products/tech-stack-detector-ops-pack/web/sample/README.md"
+      ]
+    }
+  },
+  "tested": {
+    "exactZip": {
+      "path": "products/tech-stack-detector-ops-pack/files/tech-stack-detector-ops-pack.zip",
+      "bytes": 7538,
+      "sha256": "ab071cb3bcc0db1d0f711dfb2ae35f1bb4932500949ee76421076c514829111d",
+      "workflowFixtureRows": 600,
+      "workflowFixtureDistinctIds": 200,
+      "workflowFixtureFlags": 400,
+      "sampleRows": 12,
+      "sampleFlags": 8,
+      "calculatorPlaybookExampleNetUsd": 600.0
+    },
+    "livePage": false,
+    "livePageNote": "The landing page is committed in this PR and deploys on GitHub Pages after merge. Only a public HTTP 200 response for the exact product counts as verified_public."
+  },
+  "compliance": {
+    "originalWork": true,
+    "aiAssisted": true,
+    "aiDisclosureOnPage": true,
+    "reviewedAndTested": true,
+    "noSecretsOrCredentials": true,
+    "duplicateCheck": "No existing page at https://benthepythondev00.github.io/tech-stack-detector-ops-pack/ on 2026-12-17 (HTTP 404). The 13-pack Listingrail hub in scripts/build_packs_hub.py does not include this slug. The existing how-to-get-website-tech-stack-data.html page covers the separate Apify actor, not this pack.",
+    "rejectedDestinations": [
+      {
+        "destination": "Notion template gallery",
+        "reason": "Rejected: NOTION_TEMPLATE.md is 162 bytes and 5 lines with a title and three view names, with no properties, relations, filters, formulas or duplicable template link. It cannot be listed as a Notion template."
+      },
+      {
+        "destination": "n8n.io workflow library",
+        "reason": "Separate free workflow destination; not this job's destination. A follow-up can stage a credential-free n8n template later."
+      },
+      {
+        "destination": "Apify Store, RapidAPI, API.market, MCPize, Chrome Web Store, Roblox",
+        "reason": "Not applicable to this storefront job: the product is a digital workflow bundle, not an actor, API, MCP server, extension or game."
+      }
+    ]
+  }
+}
