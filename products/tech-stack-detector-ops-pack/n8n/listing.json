@@ -1,0 +1,76 @@
+{
+  "destination": "n8n.io workflow library",
+  "creatorPortal": "https://creators.n8n.io/dashboard",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "tech-stack-detector-ops-pack",
+    "name": "Tech Stack Detector Ops Pack",
+    "priceUsd": 99,
+    "sourceListingId": "factory_bundles:tech-stack-detector-ops-pack"
+  },
+  "submission": {
+    "type": "free",
+    "title": "Flag material tech-stack metric changes in CSV snapshots",
+    "workflowFile": "workflow.json",
+    "descriptionFile": "description.md",
+    "category": "IT Ops",
+    "tags": [
+      "tech stack",
+      "saas ops",
+      "metric monitoring",
+      "csv",
+      "change detection",
+      "data validation",
+      "reporting"
+    ],
+    "priceUsd": 0,
+    "purchaseUrl": null
+  },
+  "paidRoute": {
+    "availableNow": false,
+    "requirement": "A new creator submits one free template at a time; after 3 approved templates the account becomes a verified creator and can offer paid templates. Payment, delivery and support stay with the creator.",
+    "buyButtonPlacement": "After verification, set price and purchaseUrl in the Creator portal paid-template flow only; never put a checkout URL or promotion in workflow.json, sticky notes or description.md.",
+    "sourceCheckout": "Gumroad listing for factory_bundles:tech-stack-detector-ops-pack ($99 one-time)"
+  },
+  "tested": {
+    "exactZip": {
+      "path": "products/tech-stack-detector-ops-pack/files/tech-stack-detector-ops-pack.zip",
+      "sha256": "ab071cb3bcc0db1d0f711dfb2ae35f1bb4932500949ee76421076c514829111d",
+      "bytes": 7538,
+      "workflowFixtureRows": 600,
+      "workflowFixtureFlags": 400,
+      "workflowFixtureFlagPercents": [10, -25.45],
+      "workflowFixtureDrops": 200,
+      "workflowFixtureRises": 200,
+      "calculatorPlaybookExampleNetUsd": 600.0
+    },
+    "stagedWorkflow": {
+      "harness": "scripts/run_n8n_code_node.mjs",
+      "runtime": "Node v22.23.4",
+      "sampleFlags": 3,
+      "fullFixtureFlags": 400,
+      "technologyKeywordShopifyFlags": 2,
+      "decreaseOnlyFlags": 1,
+      "maxAbsChangePercent50Flags": 2,
+      "minMetricValue100Flags": 2
+    },
+    "liveN8nImport": false,
+    "liveN8nImportNote": "No live n8n instance or creator login was used in this job. The exact JSON must be imported into a fresh n8n workflow and run with the sample fixture before submitting to the Creator portal."
+  },
+  "compliance": {
+    "originalWork": true,
+    "aiAssisted": true,
+    "reviewedAndTested": true,
+    "noSecretsOrCredentials": true,
+    "noExternalPromotionInTemplate": true,
+    "duplicateCheck": "GET https://api.n8n.io/api/templates/search on 2026-12-17: search=tech stack returned 7 workflows (top by views 7991 Detect e-commerce platforms & technology stacks with Google Sheets 605 views, 4784 Track technology stacks & find decision makers with BuiltWith 392 views, 4788 Automated weekly tech stack reports with BuiltWith, GPT-4o & Gmail 361 views; direct 23357 Monitor weekly website tech stack changes with Apify and data tables 0 views, 20909 Detect website tech stacks with Apify and qualify sales prospects using OpenAI 0 views, 24947 Score hiring and tech stack signals with Apify, OpenAI, Sheets and Slack 0 views, 22650 Generate Shopify churn leads with Apify reviews and tech-stack enrichment 0 views); search=technology stack returned 3; search=tech stack change returned 1 (23357); search=tech stack detector returned 5; search=tech stack monitor returned 1 (23357); search=website tech stack returned 2; search=benthepythondev returned 0; search=tech stack detector ops pack returned 2 unrelated token matches (20909, 14882); search=csv change detection returned 1 unrelated (20935). No existing template reviews exported CSV tech-stack metric snapshots without credentials or scanning. The repository holds separately staged, unsubmitted Relocate.me Jobs and Expired Domains n8n packages with a similar CSV metric-change core; this tech-stack variant adds technologyKeyword, changeFilter, maxAbsChangePercent and minMetricValue filters and tech-stack framing. Submit one template at a time, not as a batch.",
+    "rulesChecked": [
+      "https://docs.n8n.io/contribute/create-templates",
+      "https://docs.n8n.io/contribute/create-templates/submission-guidelines",
+      "https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines",
+      "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+      "https://n8n.io/legal/self-serve-terms/"
+    ],
+    "creatorAccount": "No n8n creator credential is listed in the engine credential registry. A saved browser profile web_n8n_io exists under ~/.secrets/browser-profiles for public n8n.io pages, but no creator login was needed or used; no signup, upload or post was performed in this job."
+  }
+}
