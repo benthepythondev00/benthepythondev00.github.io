@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11-Tab Trade Bookkeeping Setup Guide | Cellwork Excel &amp; Google Sheets</title>
+  <meta name="description" content="Step-by-step setup guide for the Cellwork Trade Bookkeeping Suite: import into Excel or Google Sheets, configure shop overhead and VAT reserve, and print the A4 logbook.">
+  <link rel="canonical" href="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/">
+  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite.md" title="Markdown version">
+  <meta name="robots" content="index,follow">
+  <meta name="pinterest-rich-pin" content="true">
+
+  <!-- Open Graph Article Rich Pin Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/">
+  <meta property="og:title" content="Set up an 11-tab trade bookkeeping workbook in Excel and Google Sheets">
+  <meta property="og:description" content="See how contractor estimates, crew timesheets, and materials markup flow automatically into per-job profit, income and expense ledgers, monthly P&amp;L, and VAT reserve without monthly accounting subscriptions. Step-by-step Excel and Google Sheets setup guide plus free .xlsx starter.">
+  <meta property="og:image" content="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/pin-11-tab-workflow-map-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="og:image:alt" content="Vertical 2:3 dark blueprint workflow map illustrating how 11 linked Cellwork spreadsheet tabs connect Estimate Calculator, Crew Timesheet, and Materials Markup to Monthly P&amp;L, VAT Reserve, and 100-page A4 PDF.">
+  <meta property="article:author" content="Ben (benthepythondev)">
+  <meta property="article:section" content="Small Business &amp; Trade Bookkeeping">
+  <meta property="article:published_time" content="2026-12-17T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="11-Tab Trade Bookkeeping Setup Guide | Cellwork">
+  <meta name="twitter:description" content="See how contractor estimates, crew timesheets, and materials markup flow automatically into per-job profit, income and expense ledgers, monthly P&amp;L, and VAT reserve without monthly accounting subscriptions. Step-by-step Excel and Google Sheets setup guide plus free .xlsx starter.">
+  <meta name="twitter:image" content="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/pin-11-tab-workflow-map-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../../packs.css">
+  <style>
+    :root {
+      --ground: #F5F7F9;
+      --surface: #FFFFFF;
+      --surface-alt: #EAEFF4;
+      --ink: #0F1722;
+      --ink-muted: #3D4A5C;
+      --rule: #0F1722;
+      --rule-soft: #D3DCE6;
+      --accent: #C26A0A;
+      --signal: #E58A1E;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    body { background: var(--ground); color: var(--ink); font-family: var(--font-body); }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+    .site-header { border-bottom: 2px solid var(--rule); background: var(--ground); }
+    .header-inner { padding: 14px 0; }
+    .brand-link { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+    .top-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
+    .btn-primary, .top-nav a.btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 22px; background: var(--ink); color: #FFFFFF;
+      font-weight: 700; text-decoration: none; border: 2px solid var(--ink);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 20px; background: var(--surface); color: var(--ink);
+      font-weight: 600; text-decoration: none; border: 2px solid var(--ink);
+    }
+    .guide-grid {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 40px; padding: 48px 0 64px; align-items: start;
+    }
+    .guide-article { min-width: 0; max-width: 72ch; }
+    .guide-article h1 { font-size: clamp(2rem, 3.6vw, 2.95rem); line-height: 1.06; margin: 0 0 16px; }
+    .guide-meta { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 24px; }
+    .guide-article h2 { font-size: 1.55rem; margin: 36px 0 12px; }
+    .guide-article p, .guide-article li { font-size: 1rem; line-height: 1.62; color: var(--ink-muted); }
+    .guide-article strong { color: var(--ink); }
+    .guide-article pre {
+      background: var(--ink); color: #F8FAFC; padding: 16px 18px; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.5; margin: 16px 0;
+    }
+    .pin-aside {
+      background: var(--surface); border: 2px solid var(--rule); padding: 18px;
+      position: sticky; top: 24px;
+    }
+    .pin-aside img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; border: 1px solid var(--rule-soft); margin-bottom: 14px; }
+    .pin-aside .actions { display: flex; flex-direction: column; gap: 10px; }
+    .site-footer { background: var(--ground); border-top: 2px solid var(--rule); padding: 32px 0 48px; font-size: 0.92rem; color: var(--ink-muted); }
+    .site-footer a { color: var(--ink); font-weight: 600; text-decoration: underline; }
+    @media (max-width: 960px) {
+      .guide-grid { grid-template-columns: 1fr; padding: 28px 0 44px; }
+      .pin-aside { position: static; }
+    }
+    @media (max-width: 720px) {
+      .guide-article pre { font-size: 0.72rem; padding: 14px; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/#webpage","url":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/","name":"11-Tab Contractor Bookkeeping Setup Guide | Cellwork Trade Suite","description":"Step-by-step guide to setting up the Cellwork 11-tab trade bookkeeping workbook in Microsoft Excel, importing into Google Sheets with formula parity, and running monthly job-costing and VAT close.","inLanguage":"en","primaryImageOfPage":{"@id":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/#hero-pin"},"datePublished":"2026-12-17","dateModified":"2026-12-17"},{"@type":"Article","@id":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/#article","headline":"Set up an 11-tab trade bookkeeping and job-costing workbook in Excel and Google Sheets","description":"See how contractor estimates, crew timesheets, and materials markup flow automatically into per-job profit, income and expense ledgers, monthly P&L, and VAT reserve without monthly accounting subscriptions. Step-by-step Excel and Google Sheets setup guide plus free .xlsx starter.","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"publisher":{"@type":"Organization","name":"Listingrail","url":"https://listingrail.com/"},"datePublished":"2026-12-17","dateModified":"2026-12-17","image":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/pin-11-tab-workflow-map-2x3.png","mainEntityOfPage":{"@id":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/#webpage"}},{"@type":"TechArticle","@id":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/#techarticle","headline":"How Cellwork links estimates, crew timesheets, job costing, monthly P&L, and VAT reserve","proficiencyLevel":"Beginner","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"datePublished":"2026-12-17","dateModified":"2026-12-17","image":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/pin-11-tab-workflow-map-2x3.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Listingrail","item":"https://listingrail.com/"},{"@type":"ListItem","position":2,"name":"Ops & Template Packs","item":"https://listingrail.com/packs/"},{"@type":"ListItem","position":3,"name":"Cellwork Trade Bookkeeping Suite","item":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/"},{"@type":"ListItem","position":4,"name":"Setup Guide","item":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/"}]},{"@type":"ImageObject","@id":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/guide/#hero-pin","contentUrl":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/pin-11-tab-workflow-map-2x3.png","url":"https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/pin-11-tab-workflow-map-2x3.png","width":1400,"height":2100,"caption":"Vertical 2:3 dark blueprint workflow map illustrating how 11 linked Cellwork spreadsheet tabs connect Estimate Calculator, Crew Timesheet, and Materials Markup to Monthly P&L, VAT Reserve, and 100-page A4 PDF.","encodingFormat":"image/png"}]}</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/">Cellwork Trade Suite</a>
+      <nav class="top-nav" aria-label="Guide navigation">
+        <a href="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/">Product Overview</a>
+        <a href="../cellwork-trade-pl-starter.xlsx" download>Free .xlsx Starter</a>
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite" data-gumroad-checkout data-pack-slug="cellwork-trade-bookkeeping-suite" data-pack-price="29" target="_blank" rel="noopener">Get Full Suite ($29)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container guide-grid">
+    <article class="guide-article">
+      <h1>Set up an 11-tab trade bookkeeping workbook in Excel and Google Sheets</h1>
+      <p class="guide-meta">By Ben (benthepythondev) | Updated 2026-12-17 | Applies to Cellwork Small Business &amp; Trade Bookkeeping Suite ($29 one-time)</p>
+
+      <p>Most contractors lose margin between quoting a job and paying bills at month end because estimates, supplier invoices, and crew hours sit in three separate files. This guide walks through how the Cellwork workbook links 11 tabs so one entry updates job profit, monthly P&amp;L, and quarterly VAT reserves automatically.</p>
+
+      <h2>Step 1: Keep a clean master copy and open in Excel or Google Sheets</h2>
+      <p>After downloading the ZIP archive from Gumroad (or starting with the <a href="../cellwork-trade-pl-starter.xlsx" download>free Quarter P&amp;L starter</a>), unzip the folder and choose either the <strong>English</strong> or <strong>German</strong> edition. Leave the original file untouched as your backup template and duplicate it as <code>Cellwork_2027_Working.xlsx</code>.</p>
+      <ul>
+        <li><strong>Microsoft Excel:</strong> Double-click the <code>.xlsx</code> file. All formulas run locally with zero internet connection required.</li>
+        <li><strong>Google Sheets:</strong> Open a blank Google Sheet, choose <strong>File &gt; Import &gt; Upload</strong>, select the <code>.xlsx</code> workbook, and choose Replace spreadsheet. All 11 tabs and cross-sheet formulas carry over cleanly.</li>
+      </ul>
+
+      <h2>Step 2: Configure your hourly labor burden and shop overhead rate</h2>
+      <p>Open the <strong>Labor Burden</strong> tab first. Enter hourly crew wages, payroll tax, workers compensation, and realistic billable hours per year so your job quotes reflect true loaded crew cost rather than base pay alone. Next, set your shop overhead percentage (for example 12% for van, insurance, tools, and admin) and your local VAT or quarterly tax reserve rate.</p>
+
+      <h2>Step 3: Quote the job and track actuals on one row</h2>
+      <p>Every project gets one Job ID (such as <code>#1042 Kitchen Panel &amp; Rewire</code>). As supplier receipts arrive and weekly crew hours are logged on the <strong>Crew Timesheet</strong> tab, the <strong>Job Costing</strong> ledger computes exact direct cost, allocated overhead, net profit, and net margin percentage:</p>
+<pre>Direct Cost  = Materials + (Crew Hours * Loaded Rate)
+Overhead $   = ROUND(Direct Cost * Overhead_Pct, 0)
+Total Cost   = Direct Cost + Overhead $
+Net Profit   = Quote - Total Cost
+Net Margin % = (Quote - Total Cost) / Quote</pre>
+      <p>On the worked example (#1042 at a $4,800 quote with $1,350 materials, 24 crew hours at $65/hr, and 12% shop overhead), total job cost lands at $3,259, leaving $1,541 net profit (32.1% margin) and flagging $912 for the 19% VAT reserve.</p>
+
+      <h2>Step 4: Close the month and reconcile receivables</h2>
+      <p>Log client payments on the <strong>Income Ledger</strong> and supplier/shop bills on the <strong>Expense Ledger</strong>. The <strong>Monthly P&amp;L</strong> tab rolls up gross profit, operating profit, and margin across all 12 months while the <strong>Receivables</strong> tab highlights unpaid balances in 0-30, 31-60, and 60+ day aging buckets.</p>
+
+      <h2>Step 5: Print the 100-page A4 logbook for field work</h2>
+      <p>Print the included 100-page A4 PDF once into a truck binder so you can capture job-site measurements, materials tickets, and signatures on paper and transfer the final numbers into your workbook every Friday afternoon.</p>
+
+      <p style="margin-top:28px;">
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite" data-gumroad-checkout data-pack-slug="cellwork-trade-bookkeeping-suite" data-pack-price="29" target="_blank" rel="noopener">Get Full 11-Tab Suite ($29 Once)</a>
+      </p>
+    </article>
+
+    <aside class="pin-aside" aria-label="Workflow reference pin">
+      <picture>
+        <source srcset="../pin-11-tab-workflow-map-2x3.webp" type="image/webp">
+        <img src="../pin-11-tab-workflow-map-2x3.png" width="1000" height="1500" alt="Vertical 2:3 dark blueprint workflow map illustrating how 11 linked Cellwork spreadsheet tabs connect Estimate Calculator, Crew Timesheet, and Materials Markup to Monthly P&amp;L, VAT Reserve, and 100-page A4 PDF.">
+      </picture>
+      <div class="actions">
+        <a class="btn-secondary" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fcellwork-trade-bookkeeping-suite%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Dvisual_pin%26utm_campaign%3Dcellwork-trade-bookkeeping-suite%26utm_content%3Dpin_11_tab_workflow_map&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fcellwork-trade-bookkeeping-suite%2Fpin-11-tab-workflow-map-2x3.png&amp;description=How+11+Linked+Trade+Bookkeeping+Tabs+Automate+Monthly+P%26L+%26+Tax+Reserve+%7C+See+how+contractor+estimates%2C+crew+timesheets%2C+and+materials+markup+flow+automatically+into+per-job+profit%2C+income+and+expense+ledgers%2C+monthly+P%26L%2C+and+VAT+reserve+without+monthly+accounting+subscriptions.+Step-by-step+Excel+and+Google+Sheets+setup+guide+plus+free+.xlsx+starter." target="_blank" rel="noopener">Save Blueprint Pin on Pinterest</a>
+        <a class="btn-secondary" href="../cellwork-trade-pl-starter.xlsx" download>Download Free Starter (.xlsx)</a>
+        <a class="btn-primary" href="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/">Open Interactive Ledger</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Cellwork Small Business &amp; Trade Bookkeeping Suite Setup Guide. Published by benthepythondev. <a href="https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/">Back to product page</a>.
+    </div>
+  </footer>
+  <script src="../../packs.js"></script>
+</body>
+</html>
