@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tech Stack Detector Ops Pack, n8n Change Review Kit, $99</title>
+<meta name="description" content="Tech Stack Detector Ops Pack, $99: a 3-node n8n workflow, 600-row synthetic CSV, Notion outline and ROI calculator that flag material metric changes.">
+<link rel="canonical" href="https://benthepythondev00.github.io/tech-stack-detector-ops-pack/">
+<meta name="robots" content="noindex,follow">
+<link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/tech-stack-detector-ops-pack/llms.txt" title="LLM reference">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="benthepythondev">
+<meta property="og:title" content="Tech Stack Detector Ops Pack">
+<meta property="og:description" content="Review recurring metric exports with a tested 3-node n8n workflow, a 600-row synthetic CSV, a Notion outline and an ROI calculator. $99 once, no credentials needed.">
+<meta property="og:url" content="https://benthepythondev00.github.io/tech-stack-detector-ops-pack/">
+<meta property="og:image" content="https://benthepythondev00.github.io/tech-stack-detector-ops-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tech Stack Detector Ops Pack change-review ledger, $99 one-time">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tech Stack Detector Ops Pack">
+<meta name="twitter:description" content="A 3-node n8n workflow, 600-row synthetic CSV, Notion outline and ROI calculator for reviewing material metric changes. $99 once.">
+<meta name="twitter:image" content="https://benthepythondev00.github.io/tech-stack-detector-ops-pack/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "benthepythondev", "item": "https://benthepythondev00.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "Tech Stack Detector Ops Pack", "item": "https://benthepythondev00.github.io/tech-stack-detector-ops-pack/"}
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tech Stack Detector Ops Pack",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n, Notion, Excel, Google Sheets",
+      "url": "https://benthepythondev00.github.io/tech-stack-detector-ops-pack/",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/ntqopa",
+      "description": "One-time $99 operational kit for B2B SaaS Ops teams: an importable 3-node n8n workflow, a 600-row synthetic CSV, a Notion workspace outline, an ROI spreadsheet calculator and a setup playbook for reviewing material metric changes.",
+      "offers": {
+        "@type": "Offer",
+        "price": "99.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/ntqopa"
+      },
+      "featureList": [
+        "Importable 3-node n8n workflow JSON with a default 10 percent material change threshold",
+        "600-row synthetic sample CSV across id, entity_name, metric_value, currency and captured_at",
+        "Notion workspace outline with Master Dashboard views for table, pipeline and alerts",
+        "ROI spreadsheet calculator with raw-grid formulas for hours saved and net monthly savings",
+        "Setup playbook covering the offline test, expected output and limits"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is in the Tech Stack Detector Ops Pack?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The pack is a 7,538-byte ZIP with five files: a 3-node n8n workflow JSON, a 600-row synthetic CSV, a Notion workspace outline, an ROI spreadsheet calculator and a setup playbook. It is a one-time $99 purchase on Gumroad."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does the pack scan websites or detect live tech stacks?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The workflow reviews positive metric values you supply in a CSV. It does not scan websites, make HTTP requests or read DNS. For live website detection, the separate Tech Stack Detector actor on Apify reads headers, HTML, scripts and DNS records."}
+        },
+        {
+          "@type": "Question",
+          "name": "What columns does the n8n workflow require?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Each observation needs a non-empty id, a positive number in metric_value, a currency code and an ISO timestamp in captured_at. entity_name is optional and is carried into the output."}
+        },
+        {
+          "@type": "Question",
+          "name": "How does the workflow decide what counts as a material change?",
+          "acceptedAnswer": {"@type": "Answer", "text": "It groups observations by id and currency, orders them by captured_at and compares each row with the previous value in the same series. A change is flagged when its absolute percentage difference is at or above minimumPercent, which is 10 by default. Two different values at the same timestamp stop the run."}
+        },
+        {
+          "@type": "Question",
+          "name": "What does the ROI spreadsheet calculator compute?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Cell C6 multiplies monthly records by minutes saved per record and divides by 60. Cell C7 multiplies those hours by the hourly analyst rate and subtracts the monthly cost. With 600 records, one minute saved per record, a 65 dollar hourly rate and 50 dollars of monthly cost, the model returns 10 hours and 600 dollars of net monthly savings."}
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the pack cost and how is it delivered?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The pack costs 99 dollars once on Gumroad, with instant digital ZIP delivery. Gumroad acts as merchant of record and handles EU VAT and sales tax invoices. The product was built with the help of AI tools and verified in code."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is the 600-row sample real company data?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The sample is synthetic. It contains 600 rows for 200 record ids, each with three observations and USD values following the 100, 110, 82 pattern used in the workflow demo. Replace it with your own export before reviewing real operations."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ground:#EDF2F5;
+    --surface:#FFFFFF;
+    --ink:#0E1A24;
+    --muted:#465866;
+    --deep:#0C2533;
+    --deep-ink:#E8F2F5;
+    --deep-muted:#A9C2CC;
+    --accent:#0F5E62;
+    --accent-strong:#0A474A;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#DCEBEC;
+    --field:#E3ECEF;
+    --up:#166534;
+    --down:#B42318;
+    --error:#B42318;
+    --error-soft:#FBEAE8;
+    --max:1120px;
+    --gutter:clamp(18px,4vw,44px);
+    --display:"Archivo",system-ui,sans-serif;
+    --text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#08171F;
+      --surface:#0E222C;
+      --ink:#E6F1F4;
+      --muted:#A2BAC4;
+      --deep:#061018;
+      --deep-ink:#E6F1F4;
+      --deep-muted:#93ADB8;
+      --accent:#63D5D0;
+      --accent-strong:#8CE6E2;
+      --accent-ink:#062024;
+      --accent-soft:#12343A;
+      --field:#152D38;
+      --up:#7EE2A8;
+      --down:#FF9A8F;
+      --error:#FF9A8F;
+      --error-soft:#3A1A1A;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;background:var(--ground)}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.6}
+  a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--accent-strong)}
+  code,pre{font-family:var(--mono)}
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--ground);padding:10px 14px;z-index:20}
+  .skip-link:focus{left:12px;top:12px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  header.site{background:var(--ground)}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  .brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:700}
+  .site-nav{display:flex;gap:18px;align-items:center;font-size:14px;flex-wrap:wrap}
+  .site-nav a{color:var(--ink);text-decoration:none}
+  .site-nav a:hover{color:var(--accent);text-decoration:underline}
+  .nav-cta{background:var(--accent);color:var(--accent-ink)!important;padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none!important}
+  .nav-cta:hover{background:var(--accent-strong);color:var(--accent-ink)}
+  .hero{padding:clamp(36px,6vw,76px) 0 clamp(32px,5vw,56px)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(26px,4vw,52px);align-items:center}
+  .hero-grid>*,.two-col>*,.offer-grid>*,.faq>*,.compare-grid>*{min-width:0}
+  h1{font-family:var(--display);font-size:clamp(29px,4.2vw,50px);line-height:1.03;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
+  h2{font-family:var(--display);font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.025em;margin:0 0 12px;font-weight:700}
+  h3{font-family:var(--display);font-size:20px;margin:0 0 8px;letter-spacing:-.01em;font-weight:700}
+  .lede{font-size:clamp(17px,1.7vw,20px);color:var(--muted);max-width:60ch;margin:0 0 24px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid transparent;font-family:var(--text);font-size:16px;cursor:pointer}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:var(--accent-strong);color:var(--accent-ink)}
+  .btn-quiet{background:var(--surface);border-color:var(--muted);color:var(--ink)}
+  .btn-quiet:hover{border-color:var(--ink);color:var(--ink)}
+  .meta-line{font-size:14px;color:var(--muted);margin:0}
+  .ledger{background:var(--deep);color:var(--deep-ink);border-radius:14px;padding:clamp(18px,2.4vw,26px);overflow:hidden}
+  .ledger-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+  .ledger-title{font-family:var(--display);font-weight:700;font-size:18px}
+  .ledger-note{color:var(--deep-muted);font-size:13.5px}
+  .ledger-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) auto;gap:10px 14px;align-items:center;padding:11px 0;font-variant-numeric:tabular-nums}
+  .ledger-row+.ledger-row{border-top:1px solid #1E3E4E}
+  .ledger-time{color:var(--deep-muted);font-size:13.5px}
+  .ledger-value{font-weight:600;font-size:15px}
+  .ledger-delta{font-weight:700;font-size:15px;text-align:right}
+  .ledger-delta.up{color:#7EE2A8}
+  .ledger-delta.down{color:#FFB3A8}
+  .ledger-delta.base{color:var(--deep-muted);font-weight:500}
+  .ledger-foot{color:var(--deep-muted);font-size:13.5px;margin:14px 0 0}
+  section.band{padding:clamp(38px,5.5vw,68px) 0}
+  section.surface{background:var(--surface)}
+  section.deep{background:var(--deep);color:var(--deep-ink)}
+  section.deep .lede,section.deep .note,section.deep .rules li{color:var(--deep-muted)}
+  section.deep h2{color:var(--deep-ink)}
+  section.deep a{color:#8CE6E2}
+  .section-lede{color:var(--muted);max-width:72ch;margin:0 0 26px}
+  .two-col{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,46px);align-items:start}
+  .detect-form,.roi-form{background:var(--ground);border-radius:12px;padding:clamp(16px,2.4vw,24px)}
+  .surface .detect-form,.surface .roi-form{background:var(--ground)}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  textarea{width:100%;min-height:230px;padding:12px;border:1px solid var(--muted);border-radius:8px;font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--surface);color:var(--ink);resize:vertical}
+  input[type=number]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--muted);border-radius:8px;font-family:var(--text);font-size:16px;background:var(--surface);color:var(--ink)}
+  textarea:focus,input[type=number]:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+  .field-row.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .note{font-size:14px;color:var(--muted);margin:12px 0 0}
+  .output{background:var(--surface);border-radius:12px;padding:clamp(16px,2.4vw,24px);min-height:100%}
+  .surface .output{background:var(--ground)}
+  .output-summary{font-family:var(--display);font-weight:700;font-size:19px;margin:0 0 6px}
+  .output-error{background:var(--error-soft);color:var(--error);border-radius:8px;padding:10px 12px;font-size:14.5px;margin:10px 0 0}
+  .output-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  .output-table th,.output-table td{text-align:left;padding:9px 8px;vertical-align:top}
+  .output-table th{font-size:13px;color:var(--muted);font-weight:600}
+  .output-table tbody tr:nth-child(even){background:var(--field)}
+  .output-table td:first-child{overflow-wrap:anywhere}
+  .change-up{color:var(--up);font-weight:700}
+  .change-down{color:var(--down);font-weight:700}
+  .table-scroll{overflow-x:auto;max-width:100%}
+  .flow{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .flow li{background:rgba(255,255,255,.06);border-radius:12px;padding:18px}
+  .flow strong{display:block;font-family:var(--display);font-size:18px;margin-bottom:6px}
+  .flow p{margin:0;color:var(--deep-muted);font-size:15.5px}
+  .how-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,42px);align-items:start}
+  .code-block{background:var(--ground);color:var(--ink);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:13px;line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .rules{padding-left:20px;margin:0}
+  .rules li{margin-bottom:9px;font-size:15.5px}
+  .offer-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,44px);align-items:start}
+  table.files{width:100%;border-collapse:collapse;font-size:15px}
+  table.files th,table.files td{text-align:left;padding:11px 10px;vertical-align:top}
+  table.files th{font-size:13px;color:var(--muted);font-weight:600;background:var(--ground)}
+  table.files tr+tr td{border-top:1px solid var(--field)}
+  table.files td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .buy-box{background:var(--accent-soft);border-radius:12px;padding:clamp(18px,2.6vw,26px)}
+  .buy-box .price{font-family:var(--display);font-size:40px;font-weight:800;line-height:1;margin:4px 0 6px}
+  .buy-box p{margin:0 0 12px;font-size:15px}
+  .buy-box .actions{margin-bottom:0}
+  .calc-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  .stat{background:var(--field);border-radius:9px;padding:14px}
+  .stat .k{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .stat .v{display:block;font-family:var(--display);font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .verdict{margin:14px 0 0;font-size:15px;color:var(--muted)}
+  .compare-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface)}
+  .compare-table th,.compare-table td{text-align:left;padding:12px 10px;vertical-align:top}
+  .compare-table th{font-size:13px;color:var(--muted);font-weight:600;background:var(--ground)}
+  .compare-table tr+tr td{border-top:1px solid var(--field)}
+  .compare-table td:first-child{font-weight:600}
+  .surface .compare-table{background:var(--ground)}
+  .limits-list{padding-left:22px;margin:0;max-width:78ch}
+  .limits-list li{margin-bottom:10px}
+  .faq details{padding:14px 0}
+  .faq details+details{border-top:1px solid var(--field)}
+  .faq summary{cursor:pointer;font-weight:600;font-size:16.5px}
+  .faq details p{margin:10px 0 0;color:var(--muted);max-width:78ch}
+  .foot{background:var(--deep);color:var(--deep-muted);padding:30px 0 42px;font-size:14px}
+  .foot strong{color:var(--deep-ink)}
+  .foot a{color:#8CE6E2}
+  .foot-grid{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  .foot-links{display:flex;flex-direction:column;gap:8px}
+  .foot-links a{color:var(--deep-ink)}
+  @media (max-width:900px){
+    .hero-grid,.two-col,.offer-grid,.how-grid{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .field-row.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .site-nav{gap:12px;font-size:13px}
+    .field-row,.field-row.four,.calc-out{grid-template-columns:1fr}
+    .actions .btn{width:100%}
+    .ledger-row{grid-template-columns:minmax(0,1fr) auto}
+    .ledger-time{grid-column:1 / -1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main" data-qa-skip>Skip to content</a>
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BP</span><span>benthepythondev</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#demo">Run the sample</a>
+      <a href="#inside">What is inside</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/ntqopa?utm_source=landing_page&amp;utm_medium=web_landing&amp;utm_campaign=tech-stack-detector-ops-pack" data-cta="buy-nav">Buy the pack, $99</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Tech Stack Detector Ops Pack</h1>
+        <p class="lede">A one-time change-review kit for B2B SaaS Ops teams. Import the 3-node n8n workflow, run it on the 600-row synthetic CSV without credentials, and turn recurring metric snapshots into a short list of material changes. $99 once on Gumroad.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/ntqopa?utm_source=landing_page&amp;utm_medium=web_landing&amp;utm_campaign=tech-stack-detector-ops-pack" data-cta="buy-hero">Get the pack, $99</a>
+          <a class="btn btn-quiet" href="#demo">Run the sample</a>
+        </div>
+        <p class="meta-line">3-node n8n workflow · 600 synthetic rows · Notion workspace outline · ROI calculator · Setup playbook</p>
+      </div>
+      <div class="ledger" aria-label="Workflow output on the built-in demo record">
+        <div class="ledger-head">
+          <span class="ledger-title">Workflow output</span>
+          <span class="ledger-note">demo-1, minimumPercent 10</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-time">2026-12-01 09:15 UTC</span>
+          <span class="ledger-value">100.00 USD</span>
+          <span class="ledger-delta base">baseline</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-time">2026-12-01 09:30 UTC</span>
+          <span class="ledger-value">110.00 USD</span>
+          <span class="ledger-delta up">+10% from 100.00</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-time">2026-12-01 09:45 UTC</span>
+          <span class="ledger-value">82.00 USD</span>
+          <span class="ledger-delta down">-25.45% from 110.00</span>
+        </div>
+        <p class="ledger-foot">2 flags from 3 rows. The full 600-row sample yields 400 flags across 200 records, all synthetic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface" id="demo">
+    <div class="wrap">
+      <h2>Run the change detector on the sample</h2>
+      <p class="section-lede">Edit or paste the five-column CSV below. The page applies the same validation and percentage rule as node 3 of the workflow, in your browser. Nothing leaves the page.</p>
+      <div class="two-col">
+        <form class="detect-form" id="detect-calc" aria-label="Change detector demo" novalidate>
+          <label for="demo-csv">Observations CSV (12 synthetic rows)</label>
+          <textarea id="demo-csv" name="csv" spellcheck="false" aria-describedby="demo-help">id,entity_name,metric_value,currency,captured_at
+tech-stack-detector-ops-pack-0001,Synthetic B2B Saas Ops Record 1,100.00,USD,2026-12-01T09:15:00Z
+tech-stack-detector-ops-pack-0001,Synthetic B2B Saas Ops Record 1,110.00,USD,2026-12-01T09:30:00Z
+tech-stack-detector-ops-pack-0001,Synthetic B2B Saas Ops Record 1,82.00,USD,2026-12-01T09:45:00Z
+tech-stack-detector-ops-pack-0002,Synthetic B2B Saas Ops Record 2,200.00,USD,2026-12-01T10:00:00Z
+tech-stack-detector-ops-pack-0002,Synthetic B2B Saas Ops Record 2,220.00,USD,2026-12-01T10:15:00Z
+tech-stack-detector-ops-pack-0002,Synthetic B2B Saas Ops Record 2,164.00,USD,2026-12-01T10:30:00Z
+tech-stack-detector-ops-pack-0003,Synthetic B2B Saas Ops Record 3,300.00,USD,2026-12-01T10:45:00Z
+tech-stack-detector-ops-pack-0003,Synthetic B2B Saas Ops Record 3,330.00,USD,2026-12-01T11:00:00Z
+tech-stack-detector-ops-pack-0003,Synthetic B2B Saas Ops Record 3,246.00,USD,2026-12-01T11:15:00Z
+tech-stack-detector-ops-pack-0004,Synthetic B2B Saas Ops Record 4,400.00,USD,2026-12-01T11:30:00Z
+tech-stack-detector-ops-pack-0004,Synthetic B2B Saas Ops Record 4,440.00,USD,2026-12-01T11:45:00Z
+tech-stack-detector-ops-pack-0004,Synthetic B2B Saas Ops Record 4,328.00,USD,2026-12-01T12:00:00Z</textarea>
+          <div class="field-row">
+            <div>
+              <label for="demo-threshold">minimumPercent</label>
+              <input id="demo-threshold" name="threshold" type="number" min="0" max="1000" step="0.1" value="10" inputmode="decimal">
+            </div>
+            <div>
+              <label for="demo-run">Check the rows</label>
+              <button class="btn btn-primary" id="demo-run" type="button">Run the check</button>
+            </div>
+          </div>
+          <p class="note" id="demo-help">Required columns: id, metric_value, currency, captured_at. entity_name is optional. metric_value must be positive. <a href="sample_observations.csv" download>Download the 12-row sample</a>.</p>
+        </form>
+        <div class="output">
+          <p class="output-summary" id="out-detect-summary" role="status">8 material changes across 4 records at 10%</p>
+          <p class="output-error" id="out-detect-error" hidden></p>
+          <div class="table-scroll">
+            <table class="output-table">
+              <thead><tr><th>Record</th><th>Captured at</th><th>Previous</th><th>Current</th><th>Change</th></tr></thead>
+              <tbody id="out-detect-rows">
+                <tr><td>...0001</td><td>2026-12-01T09:30:00Z</td><td>100</td><td>110</td><td class="change-up">+10%</td></tr>
+                <tr><td>...0001</td><td>2026-12-01T09:45:00Z</td><td>110</td><td>82</td><td class="change-down">-25.45%</td></tr>
+                <tr><td>...0002</td><td>2026-12-01T10:15:00Z</td><td>200</td><td>220</td><td class="change-up">+10%</td></tr>
+                <tr><td>...0002</td><td>2026-12-01T10:30:00Z</td><td>220</td><td>164</td><td class="change-down">-25.45%</td></tr>
+                <tr><td>...0003</td><td>2026-12-01T11:00:00Z</td><td>300</td><td>330</td><td class="change-up">+10%</td></tr>
+                <tr><td>...0003</td><td>2026-12-01T11:15:00Z</td><td>330</td><td>246</td><td class="change-down">-25.45%</td></tr>
+                <tr><td>...0004</td><td>2026-12-01T11:45:00Z</td><td>400</td><td>440</td><td class="change-up">+10%</td></tr>
+                <tr><td>...0004</td><td>2026-12-01T12:00:00Z</td><td>440</td><td>328</td><td class="change-down">-25.45%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep" id="how">
+    <div class="wrap">
+      <h2>How the workflow flags a change</h2>
+      <p class="section-lede">The importable workflow has three built-in nodes. It runs on the manual trigger out of the box, with no credentials and no external request. Swap the sample node for a CSV reader or schedule when you connect your export.</p>
+      <ol class="flow">
+        <li>
+          <strong>Run example</strong>
+          <p>Starts the workflow manually. Replace it with a schedule trigger or your own trigger once the example output matches.</p>
+        </li>
+        <li>
+          <strong>Sample observations</strong>
+          <p>Supplies three rows for demo-1 with values 100, 110 and 82. Replace it with your rows, one item per observation.</p>
+        </li>
+        <li>
+          <strong>Flag material changes</strong>
+          <p>Validates every row, groups by id and currency, sorts by timestamp and keeps changes at or above minimumPercent.</p>
+        </li>
+      </ol>
+      <div class="how-grid">
+        <pre class="code-block"><code>{
+  "id": "demo-1",
+  "entity_name": "Synthetic example",
+  "currency": "USD",
+  "metric_value": 110,
+  "captured_at": "2026-12-01T09:30:00Z",
+  "previous": 100,
+  "change_percent": 10
+}
+{
+  "id": "demo-1",
+  "entity_name": "Synthetic example",
+  "currency": "USD",
+  "metric_value": 82,
+  "captured_at": "2026-12-01T09:45:00Z",
+  "previous": 110,
+  "change_percent": -25.45
+}</code></pre>
+        <ul class="rules">
+          <li>Series are separated by id and currency, so USD and EUR values for one id never compare.</li>
+          <li>Rows need a non-empty id, a currency, a valid ISO timestamp and a positive metric_value, otherwise the run stops.</li>
+          <li>Two different metric values at the same timestamp stop the run with a conflict error.</li>
+          <li>A single observation has no previous value, so it produces no flag; it becomes the baseline.</li>
+          <li>change_percent is rounded to two decimals and each flagged row carries its previous value.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface" id="inside">
+    <div class="wrap">
+      <h2>What is inside the $99 pack</h2>
+      <p class="section-lede">One ZIP, five files, 7,538 bytes. The workflow and calculator were tested on the exact delivered files. The sample is synthetic and the Notion file is a short workspace outline, not a prebuilt database template.</p>
+      <div class="offer-grid">
+        <div class="table-scroll">
+          <table class="files">
+            <thead><tr><th>File</th><th>What it contains</th><th>Size</th></tr></thead>
+            <tbody>
+              <tr><td><code>tech-stack-detector-ops-pack_workflow.json</code></td><td>3-node n8n workflow: manual trigger, three demo rows, change detector with a default 10% threshold.</td><td>2,734 bytes</td></tr>
+              <tr><td><code>tech-stack-detector-ops-pack_sample_600.csv</code></td><td>600 synthetic observations for 200 ids in <code>id</code>, <code>entity_name</code>, <code>metric_value</code>, <code>currency</code>, <code>captured_at</code>.</td><td>60,379 bytes</td></tr>
+              <tr><td><code>NOTION_TEMPLATE.md</code></td><td>Workspace outline with a Master Dashboard and Table, Pipeline and Alerts views.</td><td>162 bytes</td></tr>
+              <tr><td><code>tech-stack-detector-ops-pack_calculator.csv</code></td><td>Editable model with formulas <code>C6 = C2*C4/60</code> and <code>C7 = C6*C3-C5</code>.</td><td>477 bytes</td></tr>
+              <tr><td><code>PLAYBOOK.md</code></td><td>Quickstart, expected demo output, column rules, the $600 calculator example and limits.</td><td>1,245 bytes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="buy-box">
+          <h3>Instant digital download</h3>
+          <p class="price">$99 once</p>
+          <p>No subscription. Gumroad acts as merchant of record and handles EU VAT and sales tax invoices. Built with the help of AI tools and verified in code.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/ntqopa?utm_source=landing_page&amp;utm_medium=web_landing&amp;utm_campaign=tech-stack-detector-ops-pack" data-cta="buy-pack">Buy the pack on Gumroad, $99</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="roi">
+    <div class="wrap two-col">
+      <div>
+        <h2>Estimate the monthly review savings</h2>
+        <p class="section-lede">The spreadsheet in the pack uses the same two formulas as this calculator. The defaults match the playbook example: 600 records, one minute saved per record, a $65 hourly analyst rate and $50 of monthly cost. Change the inputs to match your team.</p>
+        <ul class="rules">
+          <li><strong>Hours saved per month</strong> = monthly records x minutes saved per record / 60.</li>
+          <li><strong>Net monthly savings</strong> = hours saved x hourly rate - monthly cost.</li>
+          <li>The model is an estimate, not a guarantee. Measure the minutes saved on your own first export.</li>
+        </ul>
+      </div>
+      <form class="roi-form" id="roi-calc" aria-label="ROI calculator" novalidate>
+        <div class="field-row four">
+          <div>
+            <label for="roi-records">Records / month</label>
+            <input id="roi-records" name="records" type="number" min="0" step="1" value="600" inputmode="numeric">
+          </div>
+          <div>
+            <label for="roi-rate">Hourly rate $</label>
+            <input id="roi-rate" name="rate" type="number" min="0" step="0.01" value="65" inputmode="decimal">
+          </div>
+          <div>
+            <label for="roi-minutes">Minutes saved each</label>
+            <input id="roi-minutes" name="minutes" type="number" min="0" step="0.1" value="1" inputmode="decimal">
+          </div>
+          <div>
+            <label for="roi-cost">Monthly cost $</label>
+            <input id="roi-cost" name="cost" type="number" min="0" step="0.01" value="50" inputmode="decimal">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="stat"><span class="k">Hours saved per month</span><span class="v" id="out-hours">10</span></div>
+          <div class="stat"><span class="k">Net monthly savings</span><span class="v" id="out-net">$600</span></div>
+        </div>
+        <p class="verdict" id="out-roi-verdict" role="status">At 600 records and 1 minute saved each, the model returns $600 a month after $50 of ongoing cost.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="band surface" id="compare">
+    <div class="wrap">
+      <h2>How it compares with live detectors and templates</h2>
+      <p class="section-lede">This pack reviews metric observations you export; it does not scan websites. If you need live site scanning, pair it with our Tech Stack Detector actor or choose one of the live detectors below. Prices and ratings were read from official pages on 2026-12-17.</p>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead><tr><th>Option</th><th>Price</th><th>What you get</th><th>Limits</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>This pack</td>
+              <td>$99 once</td>
+              <td>3-node n8n change-review workflow, 600 synthetic rows, Notion outline, ROI calculator, playbook.</td>
+              <td>Manual trigger; CSV observations only; no live website scan.</td>
+            </tr>
+            <tr>
+              <td>Wappalyzer</td>
+              <td>Free; Pro $250/mo; Business $450/mo</td>
+              <td>Live lookups, lead lists, technology history and a Watchlist of 100 sites on Pro or 1,000 on Business; 3M Chrome extension users, 4.0/5 from 2K ratings.</td>
+              <td>Recurring subscription; extension reviews report missed detections and telemetry opt-out resets.</td>
+            </tr>
+            <tr>
+              <td>BuiltWith</td>
+              <td>Basic $295/mo; Pro $495/mo; Team $995/mo</td>
+              <td>Large technology database, reports, exports and usage alerts; 300K Chrome extension users, 3.6/5 from 414 ratings.</td>
+              <td>Minimum 1-month term; extension reviews call it pay-to-use and report false positives.</td>
+            </tr>
+            <tr>
+              <td>WhatRuns</td>
+              <td>Free browser extension</td>
+              <td>Tech lookup on the page you visit and follow-website notifications; Chrome store 4.3/5 from 859 ratings, site claims 450k+ active users.</td>
+              <td>One site at a time in a browser; no bulk CSV diff, calculator or n8n workflow.</td>
+            </tr>
+            <tr>
+              <td>Tech Stack Detector on Apify (ours)</td>
+              <td>from $2.30 per 1,000 results on the Free plan</td>
+              <td>Live HTTP and DNS scan of websites; 130 total users, 100% runs succeeded, no ratings yet.</td>
+              <td>Pay per website row; reads public page and DNS signals only; needs an Apify account.</td>
+            </tr>
+            <tr>
+              <td>Website Tech Stack Detector &amp; Change Monitor on Apify</td>
+              <td>from $1.40 per 1,000 sites</td>
+              <td>Live detection with a built-in change monitor and 7,700+ fingerprints; 5 total users, 4.80/5 rating.</td>
+              <td>Needs an Apify account and pay-per-site billing; no CSV workflow, Notion outline or ROI model.</td>
+            </tr>
+            <tr>
+              <td>n8n template: Monitor weekly website tech stack changes</td>
+              <td>Free</td>
+              <td>Weekly watchlist diff built with Apify and n8n data tables; 0 views on 2026-12-17.</td>
+              <td>Needs Apify community node and token plus self-hosted n8n data tables; author notes it is not tested on n8n Cloud.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Rivals are named for comparison only. Wappalyzer, BuiltWith, WhatRuns and Apify are trademarks of their owners. The Apify Tech Stack Detector actor is a separate product with its own pricing.</p>
+    </div>
+  </section>
+
+  <section class="band deep" id="limits">
+    <div class="wrap">
+      <h2>Limits and fit</h2>
+      <p class="section-lede">Buy it if you already receive recurring metric exports and want a transparent workflow that flags changes without a spreadsheet macro. Skip it if you need live website scanning, a hosted dashboard or a prebuilt Notion database.</p>
+      <ul class="limits-list">
+        <li>The workflow is manual-trigger only on import. Connect your own schedule or CSV reader when you move beyond the demo.</li>
+        <li>It compares positive metric_value observations per id and currency. It does not diff sets of technology names; use a name-by-name check alongside it for technology inventory.</li>
+        <li>A single observation has no previous value and no flag. Two different values at one timestamp stop the run.</li>
+        <li>The 600-row CSV is synthetic and repeats the 100, 110, 82 pattern across 200 ids. It is not a live company dataset.</li>
+        <li>The Notion file is a 162-byte workspace outline with three view names, not an importable database template.</li>
+        <li>No website scanner, login, browser, live feed, vendor integration or credentials are included in the pack.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band surface faq" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details open>
+        <summary>What is in the Tech Stack Detector Ops Pack?</summary>
+        <p>The pack is a 7,538-byte ZIP with five files: a 3-node n8n workflow JSON, a 600-row synthetic CSV, a Notion workspace outline, an ROI spreadsheet calculator and a setup playbook. It is a one-time $99 purchase on <a href="https://benthepythondev.gumroad.com/l/ntqopa?utm_source=landing_page&amp;utm_medium=web_landing&amp;utm_campaign=tech-stack-detector-ops-pack" data-cta="buy-faq">Gumroad</a>.</p>
+      </details>
+      <details>
+        <summary>Does the pack scan websites or detect live tech stacks?</summary>
+        <p>No. The workflow reviews positive metric values you supply in a CSV. It does not scan websites, make HTTP requests or read DNS. For live website detection, the separate <a href="https://apify.com/benthepythondev/tech-stack-detector" target="_blank" rel="noopener">Tech Stack Detector actor on Apify</a> reads headers, HTML, scripts and DNS records.</p>
+      </details>
+      <details>
+        <summary>What columns does the n8n workflow require?</summary>
+        <p>Each observation needs a non-empty <code>id</code>, a positive number in <code>metric_value</code>, a <code>currency</code> code and an ISO timestamp in <code>captured_at</code>. <code>entity_name</code> is optional and is carried into the output.</p>
+      </details>
+      <details>
+        <summary>How does the workflow decide what counts as a material change?</summary>
+        <p>It groups observations by <code>id</code> and <code>currency</code>, orders them by <code>captured_at</code> and compares each row with the previous value in the same series. A change is flagged when its absolute percentage difference is at or above <code>minimumPercent</code>, which is 10 by default. Two different values at the same timestamp stop the run.</p>
+      </details>
+      <details>
+        <summary>What does the ROI spreadsheet calculator compute?</summary>
+        <p>Cell C6 multiplies monthly records by minutes saved per record and divides by 60. Cell C7 multiplies those hours by the hourly analyst rate and subtracts the monthly cost. With 600 records, one minute saved per record, a $65 hourly rate and $50 of monthly cost, the model returns 10 hours and $600 of net monthly savings.</p>
+      </details>
+      <details>
+        <summary>How much does the pack cost and how is it delivered?</summary>
+        <p>The pack costs $99 once on Gumroad, with instant digital ZIP delivery. Gumroad acts as merchant of record and handles EU VAT and sales tax invoices. The product was built with the help of AI tools and verified in code.</p>
+      </details>
+      <details>
+        <summary>Is the 600-row sample real company data?</summary>
+        <p>No. The sample is synthetic. It contains 600 rows for 200 record ids, each with three observations and USD values following the 100, 110, 82 pattern used in the workflow demo. Replace it with your own export before reviewing real operations.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong>Tech Stack Detector Ops Pack</strong><br>A one-time digital pack from <a href="https://benthepythondev.gumroad.com/" target="_blank" rel="noopener">benthepythondev</a>. Sample rows are synthetic. Support: <a href="mailto:benthepythondev0@gmail.com">benthepythondev0@gmail.com</a>.</p>
+      <p style="margin-top:12px">Built with the help of AI tools and verified in code. This pack is an operations workflow, not a live website scanner.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://benthepythondev.gumroad.com/l/ntqopa?utm_source=landing_page&amp;utm_medium=web_landing&amp;utm_campaign=tech-stack-detector-ops-pack" data-cta="buy-footer">Buy the pack, $99</a>
+      <a href="sample_observations.csv" download>Download the 12-row CSV sample</a>
+      <a href="https://apify.com/benthepythondev/tech-stack-detector" target="_blank" rel="noopener">Live Tech Stack Detector actor</a>
+      <a href="https://benthepythondev00.github.io/how-to-get-website-tech-stack-data.html">Free website tech stack guide</a>
+      <a href="llms.txt">llms.txt for AI crawlers</a>
+      <a href="/">Other tools</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEEP = ["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"];
+  function capture(){
+    var params = new URLSearchParams(window.location.search), fromUrl = {};
+    KEEP.forEach(function(k){ if(params.get(k)) fromUrl[k] = params.get(k); });
+    try{
+      if(Object.keys(fromUrl).length) sessionStorage.setItem("ie_attr", JSON.stringify(fromUrl));
+      var kept = JSON.parse(sessionStorage.getItem("ie_attr") || "{}");
+      return Object.keys(fromUrl).length ? fromUrl : kept;
+    }catch(e){ return fromUrl; }
+  }
+  var attr = capture();
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({event:"pricing_view", product:"tech-stack-detector-ops-pack", price:99, currency:"USD"}, attr));
+  document.querySelectorAll("a[data-cta]").forEach(function(link){
+    try{
+      var url = new URL(link.href);
+      Object.keys(attr).forEach(function(k){ url.searchParams.set(k, attr[k]); });
+      link.href = url.toString();
+    }catch(e){}
+    link.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({event:"checkout_start", cta:link.getAttribute("data-cta"), product:"tech-stack-detector-ops-pack", price:99, currency:"USD"}, attr));
+    });
+  });
+
+  function parseCsv(text){
+    var rows = [], row = [], field = "", quoted = false;
+    for(var i = 0; i < text.length; i++){
+      var ch = text[i];
+      if(quoted){
+        if(ch === '"'){
+          if(text[i+1] === '"'){ field += '"'; i++; }
+          else { quoted = false; }
+        } else { field += ch; }
+      } else if(ch === '"'){ quoted = true; }
+      else if(ch === ","){ row.push(field); field = ""; }
+      else if(ch === "\n"){
+        row.push(field); field = "";
+        if(row.length > 1 || row[0].trim() !== "") rows.push(row);
+        row = [];
+      } else if(ch !== "\r"){ field += ch; }
+    }
+    if(quoted) throw new Error("Unclosed quote in CSV");
+    if(field !== "" || row.length){
+      row.push(field);
+      if(row.length > 1 || row[0].trim() !== "") rows.push(row);
+    }
+    return rows;
+  }
+
+  function detect(){
+    var csvText = document.getElementById("demo-csv").value;
+    var thresholdRaw = document.getElementById("demo-threshold").value.trim();
+    var threshold = parseFloat(thresholdRaw);
+    var summary = document.getElementById("out-detect-summary");
+    var error = document.getElementById("out-detect-error");
+    var tbody = document.getElementById("out-detect-rows");
+    if(!isFinite(threshold) || threshold < 0) throw new Error("Enter a non-negative minimumPercent.");
+    var grid = parseCsv(csvText);
+    if(grid.length < 2) throw new Error("Add a header row and at least one observation.");
+    var headers = grid[0].map(function(h){ return h.trim().toLowerCase(); });
+    ["id","metric_value","currency","captured_at"].forEach(function(name){
+      if(headers.indexOf(name) === -1) throw new Error("Missing required column: " + name);
+    });
+    var index = {};
+    headers.forEach(function(name, i){ index[name] = i; });
+    var series = new Map();
+    var recordCount = 0;
+    for(var r = 1; r < grid.length; r++){
+      var cells = grid[r];
+      if(cells.length !== headers.length) throw new Error("Row " + (r + 1) + " has " + cells.length + " columns, expected " + headers.length + ".");
+      var id = (cells[index.id] || "").trim();
+      var currency = (cells[index.currency] || "").trim();
+      var captured = (cells[index.captured_at] || "").trim();
+      var value = Number((cells[index.metric_value] || "").trim());
+      var time = Date.parse(captured);
+      if(!id || !currency || !isFinite(time) || !isFinite(value) || value <= 0){
+        throw new Error("Check id, currency, captured_at and positive metric_value (row " + (r + 1) + ").");
+      }
+      var key = JSON.stringify([id, currency]);
+      if(!series.has(key)) series.set(key, { id:id, currency:currency, points:new Map() });
+      var points = series.get(key).points;
+      if(points.has(time) && points.get(time).value !== value) throw new Error("Conflicting observations at one time.");
+      points.set(time, { value:value, row:{ id:id, entity_name:(cells[index.entity_name] || "").trim(), currency:currency, metric_value:value, captured_at:captured } });
+      recordCount++;
+    }
+    var results = [];
+    series.forEach(function(item){
+      var sorted = Array.from(item.points.entries()).sort(function(a,b){ return a[0] - b[0]; });
+      for(var i = 1; i < sorted.length; i++){
+        var previous = sorted[i-1][1].value;
+        var current = sorted[i][1];
+        var change = 100 * (current.value - previous) / previous;
+        if(Math.abs(change) >= threshold){
+          results.push(Object.assign({}, current.row, { previous:previous, change_percent:Number(change.toFixed(2)) }));
+        }
+      }
+    });
+    return { results:results, records:series.size, rows:recordCount, threshold:threshold };
+  }
+
+  function renderDetect(){
+    var summary = document.getElementById("out-detect-summary");
+    var errorBox = document.getElementById("out-detect-error");
+    var tbody = document.getElementById("out-detect-rows");
+    try{
+      var out = detect();
+      errorBox.hidden = true;
+      errorBox.textContent = "";
+      if(!out.results.length){
+        summary.textContent = "No material changes at " + out.threshold + "% across " + out.records + " records";
+        tbody.innerHTML = '<tr><td colspan="5">No changes meet this threshold.</td></tr>';
+        return;
+      }
+      summary.textContent = out.results.length + " material changes across " + out.records + " records at " + out.threshold + "%";
+      function esc(v){
+        return String(v).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; });
+      }
+      tbody.innerHTML = out.results.map(function(item){
+        var cls = item.change_percent >= 0 ? "change-up" : "change-down";
+        var sign = item.change_percent >= 0 ? "+" : "";
+        var shortId = item.id.length > 8 ? "..." + item.id.slice(-4) : item.id;
+        return "<tr><td>" + esc(shortId) + "</td><td>" + esc(item.captured_at) + "</td><td>" + esc(item.previous) + "</td><td>" + esc(item.metric_value) + "</td><td class=\"" + cls + "\">" + sign + esc(item.change_percent) + "%</td></tr>";
+      }).join("");
+    }catch(err){
+      summary.textContent = "The CSV needs a fix";
+      errorBox.hidden = false;
+      errorBox.textContent = err && err.message ? err.message : String(err);
+      tbody.innerHTML = "";
+    }
+  }
+  var detectForm = document.getElementById("detect-calc");
+  if(detectForm){
+    var runButton = document.getElementById("demo-run");
+    runButton.addEventListener("click", renderDetect);
+    ["demo-csv","demo-threshold"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener("input", renderDetect);
+    });
+    renderDetect();
+  }
+
+  function money(n){
+    var sign = n < 0 ? "-" : "";
+    var abs = Math.abs(n);
+    var rounded = Math.round(abs * 100) / 100;
+    if(Math.abs(rounded - Math.round(rounded)) > 0.000001){
+      return sign + "$" + rounded.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+    return sign + "$" + Math.round(rounded).toLocaleString("en-US");
+  }
+  function hoursText(n){
+    return Number.isInteger(n) ? String(n) : n.toLocaleString("en-US", {maximumFractionDigits:2});
+  }
+  var roiForm = document.getElementById("roi-calc");
+  if(roiForm){
+    var roiInputs = ["roi-records","roi-rate","roi-minutes","roi-cost"].map(function(id){ return document.getElementById(id); });
+    var outHours = document.getElementById("out-hours");
+    var outNet = document.getElementById("out-net");
+    var outVerdict = document.getElementById("out-roi-verdict");
+    function renderRoi(){
+      var vals = roiInputs.map(function(el){ return el.value.trim() === "" ? NaN : parseFloat(el.value); });
+      if(vals.some(function(v){ return !isFinite(v) || v < 0; })){
+        outHours.textContent = "n/a";
+        outNet.textContent = "n/a";
+        outVerdict.textContent = "Enter non-negative numbers for all four inputs.";
+        return;
+      }
+      var hours = vals[0] * vals[2] / 60;
+      var net = hours * vals[1] - vals[3];
+      outHours.textContent = hoursText(hours);
+      outNet.textContent = money(net);
+      if(net >= 0){
+        outVerdict.textContent = "At " + vals[0] + " records and " + vals[2] + " minutes saved each, the model returns " + money(net) + " a month after " + money(vals[3]) + " of ongoing cost.";
+      } else {
+        outVerdict.textContent = "Ongoing cost exceeds modeled labor savings by " + money(Math.abs(net)) + " a month.";
+      }
+    }
+    roiInputs.forEach(function(el){ el.addEventListener("input", renderRoi); });
+    renderRoi();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# Tech Stack Detector Ops Pack
+
+> One-time $99 digital Ops Pack for B2B SaaS Ops teams: an importable 3-node n8n workflow, a 600-row synthetic CSV, a Notion workspace outline, an ROI spreadsheet calculator and a setup playbook for reviewing material metric changes.
+
+## Facts
+
+- Paid pack: $99 one time, instant ZIP download on Gumroad
+- Store page: https://benthepythondev.gumroad.com/l/ntqopa
+- Landing page: https://benthepythondev00.github.io/tech-stack-detector-ops-pack/
+- ZIP size: 7,538 bytes, five files
+- Built with the help of AI tools and verified in code
+- Support: benthepythondev0@gmail.com
+
+## Paid pack files
+
+- `tech-stack-detector-ops-pack_workflow.json` (2,734 bytes): 3-node importable n8n workflow (Run example, Sample observations, Flag material changes)
+- `tech-stack-detector-ops-pack_sample_600.csv` (60,379 bytes): 600 synthetic rows spanning 200 ids and 3 observations per id
+- `NOTION_TEMPLATE.md` (162 bytes): workspace outline naming a Master Dashboard and Table, Pipeline and Alerts views
+- `tech-stack-detector-ops-pack_calculator.csv` (477 bytes): ROI spreadsheet calculator
+- `PLAYBOOK.md` (1,245 bytes): quickstart, expected demo output, column rules, calculator example and limits
+
+## Workflow
+
+- Default demo output: +10% and -25.45% on demo-1 (100, 110, 82)
+- Required columns: `id`, `metric_value` (positive number), `currency`, `captured_at` (ISO timestamp); optional `entity_name`
+- Rule: group by `id` and `currency`, sort by `captured_at`, compare each observation with the previous one, flag absolute percentage change at or above `minimumPercent` (default 10)
+- Output fields per flag: `previous` and `change_percent` (rounded to 2 decimals)
+- Conflicts: two different values at the same timestamp stop the run
+- Validation: missing id, currency, invalid timestamp or non-positive metric_value stops the run
+- 600-row fixture result: 400 flags (2 per id) at the default threshold
+- No credentials or external requests in the workflow; manual trigger only on import
+
+## Calculator formulas
+
+- `C6 = C2*C4/60` (hours saved per month = monthly records x minutes saved per record / 60)
+- `C7 = C6*C3-C5` (net monthly savings = hours saved x hourly rate - monthly cost)
+- Playbook example: 600 records, $65/hour, 1 minute saved per record, $50 monthly cost = 10 hours and $600 net monthly savings
+
+## Live detection path (separate from the pack)
+
+- Apify Tech Stack Detector actor: https://apify.com/benthepythondev/tech-stack-detector (from $2.30 per 1,000 results on the Free plan; 130 total users)
+- Free website tech stack guide: https://benthepythondev00.github.io/how-to-get-website-tech-stack-data.html
+
+## Limits
+
+- The pack does not scan websites, make HTTP requests or read DNS.
+- It compares positive numeric metric values per id and currency, not sets of technology names.
+- A single observation has no prior comparison and produces no flag.
+- The 600-row CSV is synthetic, not live company data.
+- The Notion file is a short outline, not a prebuilt database template.
+- No live feed, credentials, vendor integration or hosted dashboard is included.
