@@ -46,6 +46,7 @@ MD_TWIN_SLUGS = [
     "snapchat-stories-ops-pack",
     "chrome-extension-mv3-starter-kit",
     "cellwork-trade-bookkeeping-suite",
+    "cellwork-all-three-suite",
 ]
 
 PACK_SLUGS = [
@@ -75,6 +76,7 @@ PACK_SLUGS = [
     "snapchat-stories-ops-pack",
     "chrome-extension-mv3-starter-kit",
     "cellwork-trade-bookkeeping-suite",
+    "cellwork-all-three-suite",
 ]
 
 
@@ -107,6 +109,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Yahoo Finance Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/yahoo-finance-ops-pack/): $129 one-time, 800-row 5-col sample CSV, 3-node n8n daily sync JSON, Notion 3-view Master Dashboard blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/fdgec)
 - [Snapchat Stories Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/snapchat-stories-ops-pack/): $59 one-time, 400-row 5-col synthetic CSV, 3-node offline n8n change-review JSON, Notion 3-view Master Dashboard blueprint, formula-enabled ROI CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/plwkgl)
 - [Cellwork Small Business & Trade Bookkeeping Suite (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/): $29 one-time, 11 linked Excel & Google Sheets trade job-costing tabs, 100-page A4 printable job-site logbook PDF (EN + DE), ungated free Quarter P&L .xlsx starter, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite)
+- [Cellwork Complete 3-Suite Collection (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/cellwork-all-three-suite/): $79 one-time (save $18 vs $97 solo), 37 linked spreadsheet tabs (Wedding 14, Trade Bookkeeping 11, Debt Snowball 12), 300 A4 printable PDF pages (EN + DE), Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/cellwork-all-three-suite)
 - [Best Instagram Highlights Ops n8n Workflow Template](https://listingrail.com/packs/best-instagram-highlights-ops-n8n-workflow-template/): buyer-answer guide to the live Instagram Highlights Ops Pack on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/jlufkn), $59 one-time 6.0 KB ZIP with a 3-node importable n8n workflow, 400-row synthetic CSV dataset, Notion workspace blueprint, ROI calculator CSV and PLAYBOOK.md; listing states the workflow runs offline on synthetic data with "No live data or vendor integration is included.", calls it "a manual change-review kit for Agency SEO Ops teams", and does not mention Instagram Highlights-specific operations or compare it with free n8n community templates
 - [Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/chrome-extension-mv3-starter-kit/): $39 Solo / $119 Team one-time 38.2 KB TypeScript starter kit with direct Stripe Payment Link checkout, zero-dependency Node 22+ HMAC-SHA256 webhook server, 7-day offline grace cache, Chrome Web Store API v2 GitHub Actions CI, Vitest + Playwright E2E tests, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/hwrbbv)
 """
@@ -124,13 +127,46 @@ def merge_llms_txt(current: str, selected=RELEASED) -> str:
     if LLMS_SECTION_START in current:
         before, rest = current.split(LLMS_SECTION_START, 1)
         idx = rest.find("\n## ")
+        old_section = rest[:idx] if idx != -1 else rest
         after = rest[idx + 1 :] if idx != -1 else ""
-        return before.rstrip() + "\n\n" + block.strip() + ("\n\n" + after.lstrip() if after else "\n")
+        # Preserve any live sibling pack bullets already published outside this branch.
+        extra_lines: list[str] = []
+        for line in old_section.splitlines():
+            s = line.strip()
+            if s.startswith("- [") and s not in block:
+                # Extract URL inside (...); only preserve if that URL isn't already in block
+                url_start = s.find("](")
+                url_end = s.find(")", url_start + 2) if url_start != -1 else -1
+                url = s[url_start + 2 : url_end] if url_start != -1 and url_end != -1 else ""
+                if url and url not in block:
+                    extra_lines.append(line)
+        merged_block = block.rstrip()
+        if extra_lines:
+            merged_block += "\n" + "\n".join(extra_lines)
+        return before.rstrip() + "\n\n" + merged_block + ("\n\n" + after.lstrip() if after else "\n")
     marker = "\n## Optional\n"
     if marker in current:
         before, after = current.split(marker, 1)
         return before.rstrip() + "\n\n" + block.strip() + "\n" + marker + after
     return current.rstrip() + "\n\n" + block.strip() + "\n"
+
+
+def merge_sitemap_packs(local_xml: str, remote_xml: str) -> str:
+    """Preserve any live sibling <url> entries already present in remote sitemap-packs.xml."""
+    if not remote_xml or "</urlset>" not in local_xml:
+        return local_xml
+    extra: list[str] = []
+    for line in remote_xml.splitlines():
+        s = line.strip()
+        if s.startswith("<url><loc>") and s.endswith("</url>"):
+            loc_start = s.find("<loc>") + 5
+            loc_end = s.find("</loc>", loc_start)
+            loc = s[loc_start:loc_end] if loc_end != -1 else ""
+            if loc and f"<loc>{loc}</loc>" not in local_xml:
+                extra.append("  " + s)
+    if not extra:
+        return local_xml
+    return local_xml.replace("</urlset>", "\n".join(extra) + "\n</urlset>")
 
 
 def merge_sitemap_index(current: str) -> str:
@@ -265,6 +301,11 @@ def publish(packs_dir: Path, *, dry_run: bool) -> None:
     if is_local:
         remote_llms = (local_site / "llms.txt").read_text(encoding="utf-8")
         remote_sitemap = (local_site / "sitemap.xml").read_text(encoding="utf-8")
+        remote_packs_sitemap = (
+            (local_site / "sitemap-packs.xml").read_text(encoding="utf-8")
+            if (local_site / "sitemap-packs.xml").is_file()
+            else ""
+        )
     else:
         remote_llms = subprocess.check_output(
             ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/llms.txt"], text=True
@@ -272,15 +313,23 @@ def publish(packs_dir: Path, *, dry_run: bool) -> None:
         remote_sitemap = subprocess.check_output(
             ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/sitemap.xml"], text=True
         )
+        remote_packs_sitemap = subprocess.check_output(
+            ["ssh", REMOTE_HOST, f"cat {REMOTE_SITE}/sitemap-packs.xml 2>/dev/null || true"], text=True
+        )
     new_llms = merge_llms_txt(remote_llms)
     new_sitemap = merge_sitemap_index(remote_sitemap)
+    new_packs_sitemap = merge_sitemap_packs(
+        (packs_dir / "sitemap-packs.xml").read_text(encoding="utf-8"),
+        remote_packs_sitemap,
+    )
+    (packs_dir / "sitemap-packs.xml").write_text(new_packs_sitemap, encoding="utf-8")
 
+    target_packs = f"{local_site}/packs/" if is_local else f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"
     target_label = str(local_site) if is_local else f"{REMOTE_HOST}:{REMOTE_SITE}"
     if dry_run:
         print(f"[DRY-RUN] Verified {len(required_local)} local artifacts under {packs_dir}")
         print(f"[DRY-RUN] Worksheet routes: {sorted(RELEASED)}")
-        rsync_dest = f"{local_site}/packs/" if is_local else f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"
-        subprocess.run(["rsync", "-nric", f"{packs_dir}/", rsync_dest], check=True)
+        subprocess.run(["rsync", "-nric", f"{packs_dir}/", target_packs], check=True)
         print(f"[DRY-RUN] Would copy {packs_dir}/sitemap-packs.xml -> {target_label}/sitemap-packs.xml")
         print(f"[DRY-RUN] llms.txt bytes: {len(remote_llms)} -> {len(new_llms)} (+{len(new_llms) - len(remote_llms)})")
         print(f"[DRY-RUN] sitemap.xml bytes: {len(remote_sitemap)} -> {len(new_sitemap)} (+{len(new_sitemap) - len(remote_sitemap)})")
@@ -290,13 +339,8 @@ def publish(packs_dir: Path, *, dry_run: bool) -> None:
     # Apply mode
     if is_local:
         (local_site / "packs").mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            ["rsync", "-az", "--delay-updates", f"{packs_dir}/", f"{local_site}/packs/"],
-            check=True,
-        )
-        (local_site / "sitemap-packs.xml").write_text(
-            (packs_dir / "sitemap-packs.xml").read_text(encoding="utf-8"), encoding="utf-8"
-        )
+        subprocess.run(["rsync", "-az", "--delay-updates", f"{packs_dir}/", target_packs], check=True)
+        (local_site / "sitemap-packs.xml").write_bytes((packs_dir / "sitemap-packs.xml").read_bytes())
         (local_site / "llms.txt").write_text(new_llms, encoding="utf-8")
         (local_site / "sitemap.xml").write_text(new_sitemap, encoding="utf-8")
     else:
@@ -305,7 +349,7 @@ def publish(packs_dir: Path, *, dry_run: bool) -> None:
             check=True,
         )
         subprocess.run(
-            ["rsync", "-az", "--delay-updates", f"{packs_dir}/", f"{REMOTE_HOST}:{REMOTE_SITE}/packs/"],
+            ["rsync", "-az", "--delay-updates", f"{packs_dir}/", target_packs],
             check=True,
         )
         subprocess.run(
