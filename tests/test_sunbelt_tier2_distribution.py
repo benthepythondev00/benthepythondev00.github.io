@@ -69,6 +69,36 @@ class Tier2DatasetTests(unittest.TestCase):
         self.assertIn("utm_source=kaggle", meta["description"])
         self.assertIn("publicly advertised asking rents", meta["description"].lower())
 
+    def test_builder_tolerates_fewer_kept_submarkets(self):
+        snap = json.loads((ROOT / "data" / "rent-drops" / "zips" / "latest.json").read_text(encoding="utf-8"))
+        kept = [dict(s) for s in snap["submarkets"][:45]]
+        kept[0]["rent_cuts_30d"] = {"unlocked": True, "count": 7, "share_pct": 11.5}
+        snap = {**snap, "snapshot_date": "2026-12-10", "iso_week": "2026-W50", "submarkets": kept}
+        existing = DS.read_panel(ROOT / "datasets" / "sunbelt-tier2-zips" / DS.CSV_NAME)
+
+        rows = DS.build_rows([snap], existing)
+        self.assertEqual(len(rows), 45)
+        self.assertEqual({r["submarket_slug"] for r in rows}, {s["slug"] for s in kept})
+        unlocked = next(r for r in rows if r["rent_cuts_30d_count"] != "")
+        self.assertEqual((str(unlocked["rent_cuts_30d_count"]), unlocked["rent_cuts_30d_share_pct"]), ("7", "11.50"))
+        self.assertEqual(DS.stats(rows)["submarkets"], 45)
+
+        with tempfile.TemporaryDirectory() as td:
+            DS.write_dataset(rows, Path(td))
+            readme = (Path(td) / "README.md").read_text(encoding="utf-8")
+            self.assertIn("across **45 submarkets**", readme)
+            self.assertIn("Browse all 45 Southeast Sunbelt submarkets", readme)
+            meta = json.loads((Path(td) / "dataset-metadata.json").read_text(encoding="utf-8"))
+            self.assertIn("in 45 Sunbelt submarkets", meta["subtitle"])
+            self.assertIn("across 45 Southeast Sunbelt submarkets", meta["description"])
+            self.assertEqual(PUB.check_package(Path(td))["rows"], 45)
+
+        with self.assertRaises(DS.DatasetError):
+            DS.build_rows([{**snap, "submarkets": []}], existing)
+        extra = [dict(s, slug=f"extra-{s['slug']}") for s in kept[:6]]
+        with self.assertRaises(DS.DatasetError):
+            DS.build_rows([{**snap, "submarkets": kept + extra}], existing)
+
     def test_validate_rows_rejects_red_line_violations(self):
         csv_path = ROOT / "datasets" / "sunbelt-tier2-zips" / DS.CSV_NAME
         with csv_path.open(newline="", encoding="utf-8") as fh:
