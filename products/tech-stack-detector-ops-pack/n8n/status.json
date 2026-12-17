@@ -1,0 +1,97 @@
+{
+  "product": "tech-stack-detector-ops-pack",
+  "source": "factory_bundles",
+  "sourceListingId": "factory_bundles:tech-stack-detector-ops-pack",
+  "destination": "n8n.io workflow library",
+  "updatedAt": "2026-12-17",
+  "lifecycle": {
+    "staged": {
+      "status": true,
+      "path": "products/tech-stack-detector-ops-pack/n8n/",
+      "verifiedBy": "tests/test_tech_stack_detector_n8n_crosslist.py"
+    },
+    "submitted": {
+      "status": false,
+      "submittedAt": null,
+      "destinationTemplateId": null,
+      "note": "No upload, post, signup or outreach was performed. Submission needs a signed-in n8n creator account at https://creators.n8n.io/dashboard and a fresh n8n import run first."
+    },
+    "verified_public": {
+      "status": false,
+      "verifiedAt": null,
+      "publicBuyerUrl": null,
+      "note": "Only a public HTTP 200 n8n.io/workflows page for this exact template counts as live; a paid buyer URL cannot exist until verified-creator status is reached."
+    }
+  },
+  "outcomes": {
+    "referral": {
+      "count": 0,
+      "sourceParam": "utm_source=n8n_template"
+    },
+    "first_use": {
+      "count": 0,
+      "definition": "Copies/imports of the free n8n template; n8n.io does not expose a public clipboard-count API, so record page views and any creator-reported uses separately."
+    },
+    "paid": {
+      "count": 0,
+      "currency": "USD",
+      "grossRevenue": 0
+    }
+  },
+  "eligibility": {
+    "fit": true,
+    "fitReason": "The exact ZIP contains a tested 3-node n8n change-review workflow, a 600-row synthetic 5-column CSV fixture and a calculator with resolving formulas; the free template fills an n8n.io gap (template search on 2026-12-17 has 7 tech-stack workflows, the three highest-viewed ones requiring BuiltWith API access or live scraping, and the direct change monitor requiring the Apify community node, Apify token, data tables and Slack/SMTP to scan websites) and can list free immediately as a new creator.",
+    "indexedDiscovery": [
+      {
+        "surface": "n8n.io/workflows free template via Creator Hub",
+        "url": "https://n8n.io/workflows/",
+        "stateBefore": "HTTP 200; template search on 2026-12-17 has no credential-free CSV tech-stack metric change review workflow",
+        "stateAfter": "staged workflow ready, submitted=false; new creators submit one template at a time"
+      },
+      {
+        "surface": "Public GitHub repository",
+        "url": "https://github.com/benthepythondev00/benthepythondev00.github.io",
+        "stateBefore": "public, searchable repo carrying the source pack, web landing package and tests",
+        "stateAfter": "adds products/tech-stack-detector-ops-pack/n8n/, docs and tests; searchable on GitHub"
+      },
+      {
+        "surface": "Existing GitHub Pages guide and landing page",
+        "url": "https://benthepythondev00.github.io/how-to-get-website-tech-stack-data.html",
+        "stateBefore": "HTTP 200 tutorial for the Apify Tech Stack Detector actor; landing page https://benthepythondev00.github.io/tech-stack-detector-ops-pack/ added by #199",
+        "stateAfter": "not edited in this job; neutral buyer pages remain separate from the staged n8n template"
+      },
+      {
+        "surface": "n8n Community forum",
+        "url": "https://community.n8n.io/",
+        "stateBefore": "searchable forum, no automated posting allowed",
+        "stateAfter": "draft post for Ben only in docs/tech-stack-detector-ops-pack/n8n-launch-plan.md"
+      }
+    ],
+    "checkoutOnlyLinks": [
+      {
+        "surface": "Gumroad listing",
+        "url": "https://benthepythondev.gumroad.com/l/ntqopa",
+        "state": "Live checkout page at $99; raw HTTP GET renders client-side React and site:benthepythondev.gumroad.com has 0 indexed pages per engine memory, so treat it as checkout-only, not discovery."
+      },
+      {
+        "surface": "Future n8n paid-template Buy button",
+        "url": null,
+        "state": "Only available after verified-creator status (3 approved templates); configured in the Creator portal, never in the workflow JSON or sticky notes."
+      }
+    ],
+    "rejectedDestinations": [
+      {
+        "destination": "Notion template gallery",
+        "reason": "Rejected for this exact pack: NOTION_TEMPLATE.md is 162 bytes and 6 lines with only a title, one dashboard heading and three view names (Table, Pipeline, Alerts); no database properties, relations, filters, formulas or duplicable template link. The brief requires a duplicable Notion template."
+      },
+      {
+        "destination": "Paid n8n.io template now",
+        "reason": "Rejected for immediate action: n8n docs allow paid templates only after 3 approved templates make the account a verified creator. Stage one free template first."
+      },
+      {
+        "destination": "Apify Store, RapidAPI, MCPize, Chrome Web Store, Roblox",
+        "reason": "Not applicable: the product is an n8n workflow bundle, not an actor, hosted API, MCP server, browser extension or game."
+      }
+    ]
+  }
+}
