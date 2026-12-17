@@ -45,6 +45,7 @@ MD_TWIN_SLUGS = [
     "yahoo-finance-ops-pack",
     "snapchat-stories-ops-pack",
     "chrome-extension-mv3-starter-kit",
+    "cellwork-trade-bookkeeping-suite",
 ]
 
 PACK_SLUGS = [
@@ -73,6 +74,7 @@ PACK_SLUGS = [
     "yahoo-finance-ops-pack",
     "snapchat-stories-ops-pack",
     "chrome-extension-mv3-starter-kit",
+    "cellwork-trade-bookkeeping-suite",
 ]
 
 
@@ -104,6 +106,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [E-Commerce Competitor Pricing & SKU Audit Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/ecom-catalog-pricing-pack/): $59 one-time, 750-row 16-col SKU audit CSV, 5-node Shopify n8n workflow JSON, Notion 3-view blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/oncwp)
 - [Yahoo Finance Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/yahoo-finance-ops-pack/): $129 one-time, 800-row 5-col sample CSV, 3-node n8n daily sync JSON, Notion 3-view Master Dashboard blueprint, ROI calculator, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/fdgec)
 - [Snapchat Stories Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/snapchat-stories-ops-pack/): $59 one-time, 400-row 5-col synthetic CSV, 3-node offline n8n change-review JSON, Notion 3-view Master Dashboard blueprint, formula-enabled ROI CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/plwkgl)
+- [Cellwork Small Business & Trade Bookkeeping Suite (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/): $29 one-time, 11 linked Excel & Google Sheets trade job-costing tabs, 100-page A4 printable job-site logbook PDF (EN + DE), ungated free Quarter P&L .xlsx starter, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite)
 - [Best Instagram Highlights Ops n8n Workflow Template](https://listingrail.com/packs/best-instagram-highlights-ops-n8n-workflow-template/): buyer-answer guide to the live Instagram Highlights Ops Pack on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/jlufkn), $59 one-time 6.0 KB ZIP with a 3-node importable n8n workflow, 400-row synthetic CSV dataset, Notion workspace blueprint, ROI calculator CSV and PLAYBOOK.md; listing states the workflow runs offline on synthetic data with "No live data or vendor integration is included.", calls it "a manual change-review kit for Agency SEO Ops teams", and does not mention Instagram Highlights-specific operations or compare it with free n8n community templates
 - [Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/chrome-extension-mv3-starter-kit/): $39 Solo / $119 Team one-time 38.2 KB TypeScript starter kit with direct Stripe Payment Link checkout, zero-dependency Node 22+ HMAC-SHA256 webhook server, 7-day offline grace cache, Chrome Web Store API v2 GitHub Actions CI, Vitest + Playwright E2E tests, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/hwrbbv)
 """
