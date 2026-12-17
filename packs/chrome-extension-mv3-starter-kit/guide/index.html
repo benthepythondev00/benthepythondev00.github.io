@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direct Stripe MV3 Licensing &amp; Chrome Web Store API v2 Setup Guide</title>
+  <meta name="description" content="Replace deprecated Chrome Web Store API v1 release scripts with an automated API v2 pipeline: tag-triggered GitHub Actions runs Vitest, Playwright unpacked Chrome E2E, manifest permission-diff checks, async upload/v2 polling, and :publish. Inspect the free MIT mv3-stripe-license-lite sample first.">
+  <link rel="canonical" href="https://listingrail.com/packs/chrome-extension-mv3-starter-kit/guide/">
+  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/chrome-extension-mv3-starter-kit.md" title="Markdown version">
+  <meta name="robots" content="index,follow">
+  <meta name="pinterest-rich-pin" content="true">
+
+  <!-- Open Graph Article Rich Pin Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/chrome-extension-mv3-starter-kit/guide/">
+  <meta property="og:title" content="Set up direct Stripe MV3 licensing and Chrome Web Store API v2 CI">
+  <meta property="og:description" content="Replace deprecated Chrome Web Store API v1 release scripts with an automated API v2 pipeline: tag-triggered GitHub Actions runs Vitest, Playwright unpacked Chrome E2E, manifest permission-diff checks, async upload/v2 polling, and :publish. Inspect the free MIT mv3-stripe-license-lite sample first.">
+  <meta property="og:image" content="https://listingrail.com/packs/chrome-extension-mv3-starter-kit/pin-cws-v2-ci-pipeline-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="og:image:alt" content="Vertical 2:3 dark slate Chromium CI/CD blueprint diagram showing the 4-stage Chrome Web Store API v2 release workflow from git tag through Vitest and Playwright MV3 E2E, manifest permission-diff guard, upload/v2 async polling, and :publish submission.">
+  <meta property="article:author" content="Ben (benthepythondev)">
+  <meta property="article:section" content="Chrome Extension Engineering">
+  <meta property="article:published_time" content="2026-12-17T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Direct Stripe MV3 Licensing &amp; CWS API v2 CI Guide">
+  <meta name="twitter:description" content="Replace deprecated Chrome Web Store API v1 release scripts with an automated API v2 pipeline: tag-triggered GitHub Actions runs Vitest, Playwright unpacked Chrome E2E, manifest permission-diff checks, async upload/v2 polling, and :publish. Inspect the free MIT mv3-stripe-license-lite sample first.">
+  <meta name="twitter:image" content="https://listingrail.com/packs/chrome-extension-mv3-starter-kit/pin-cws-v2-ci-pipeline-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../../packs.css">
+  <style>
+    :root {
+      --ground: #F4F7FC;
+      --surface: #FFFFFF;
+      --surface-alt: #EAF0F8;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --rule: #0F172A;
+      --rule-soft: #CBD5E1;
+      --accent: #0B57D0;
+      --accent-hover: #0842A0;
+      --code-bg: #0D1522;
+      --code-ink: #E2E8F0;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    body { background: var(--ground); color: var(--ink); font-family: var(--font-body); }
+    h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+    code { overflow-wrap: anywhere; font-family: var(--font-mono); }
+    .site-header { border-bottom: 2px solid var(--rule); background: var(--surface); }
+    .header-inner { padding-top: 14px; padding-bottom: 14px; }
+    .brand-link { font-family: var(--font-display); font-weight: 700; font-size: 1.18rem; color: var(--ink); text-decoration: none; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+    .top-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
+    .btn-primary, .top-nav a.btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 22px; background: var(--accent); color: #FFFFFF;
+      font-weight: 700; text-decoration: none; border: 2px solid var(--accent);
+    }
+    .btn-primary:hover, .top-nav a.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; text-decoration: none; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 18px; background: var(--surface); color: var(--ink);
+      font-weight: 600; text-decoration: none; border: 2px solid var(--rule);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); color: var(--ink); text-decoration: none; }
+
+    .guide-layout {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+      gap: 44px; padding: 48px 0 64px; align-items: start;
+    }
+    .guide-article, .pin-aside { min-width: 0; max-width: 100%; }
+    .guide-article h1 { font-size: clamp(1.75rem, 3.5vw, 2.9rem); line-height: 1.08; margin: 0 0 16px; }
+    .guide-meta { font-size: 0.92rem; color: var(--ink-muted); margin: 0 0 28px; }
+    .guide-article h2 { font-size: 1.55rem; margin: 36px 0 12px; }
+    .guide-article p, .guide-article li { font-size: 1.02rem; line-height: 1.62; color: var(--ink-muted); max-width: 66ch; }
+    .guide-article pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 16px 18px;
+      font-family: var(--font-mono); font-size: 0.79rem; line-height: 1.55; overflow-x: auto; margin: 16px 0;
+    }
+    .pin-aside { background: var(--surface); border: 2px solid var(--rule); padding: 20px; }
+    .pin-aside img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; border: 1px solid var(--rule-soft); }
+    .pin-aside p { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.52; margin: 14px 0 18px; }
+    .aside-actions { display: flex; flex-direction: column; gap: 10px; }
+    .site-footer { background: var(--surface); border-top: 2px solid var(--rule); padding: 26px 0; font-size: 0.9rem; color: var(--ink-muted); }
+    .site-footer a { color: var(--ink); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .guide-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 16px; }
+      .wrap.header-inner { padding-top: 14px; padding-bottom: 16px; }
+      .guide-layout { padding: 32px 0 48px; }
+    }
+  </style>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/guide/#article","headline":"Set up direct Stripe MV3 licensing and Chrome Web Store API v2 CI","description":"Replace deprecated Chrome Web Store API v1 release scripts with an automated API v2 pipeline: tag-triggered GitHub Actions runs Vitest, Playwright unpacked Chrome E2E, manifest permission-diff checks, async upload/v2 polling, and :publish. Inspect the free MIT mv3-stripe-license-lite sample first.","url":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/guide/","datePublished":"2026-12-17T00:00:00Z","dateModified":"2026-12-17T00:00:00Z","articleSection":"Chrome Extension Engineering","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"publisher":{"@type":"Organization","name":"Listingrail","url":"https://listingrail.com"},"image":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/pin-cws-v2-ci-pipeline-2x3.png","mainEntityOfPage":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/guide/"},{"@type":"TechArticle","@id":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/guide/#tech","headline":"Chrome Web Store API v2 GitHub Actions and Direct Stripe Webhook Walkthrough","description":"Replace deprecated Chrome Web Store API v1 release scripts with an automated API v2 pipeline: tag-triggered GitHub Actions runs Vitest, Playwright unpacked Chrome E2E, manifest permission-diff checks, async upload/v2 polling, and :publish. Inspect the free MIT mv3-stripe-license-lite sample first.","url":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/guide/","datePublished":"2026-12-17T00:00:00Z","dateModified":"2026-12-17T00:00:00Z","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"publisher":{"@type":"Organization","name":"Listingrail","url":"https://listingrail.com"},"image":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/pin-cws-v2-ci-pipeline-2x3.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Listingrail","item":"https://listingrail.com/"},{"@type":"ListItem","position":2,"name":"Ops Packs","item":"https://listingrail.com/packs/"},{"@type":"ListItem","position":3,"name":"Chrome MV3 Direct Stripe & CWS v2 Starter Kit","item":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/"},{"@type":"ListItem","position":4,"name":"Setup Guide","item":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/guide/"}]},{"@type":"ImageObject","name":"Chrome Web Store API v2 GitHub Actions Release Pipeline & Permission Guard","description":"Vertical 2:3 dark slate Chromium CI/CD blueprint diagram showing the 4-stage Chrome Web Store API v2 release workflow from git tag through Vitest and Playwright MV3 E2E, manifest permission-diff guard, upload/v2 async polling, and :publish submission.","contentUrl":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/pin-cws-v2-ci-pipeline-2x3.png","thumbnailUrl":"https://listingrail.com/packs/chrome-extension-mv3-starter-kit/pin-cws-v2-ci-pipeline-2x3.webp","width":1400,"height":2100,"encodingFormat":"image/png"}]}</script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../">Listingrail Packs</a>
+      <nav class="top-nav" aria-label="Guide navigation">
+        <a href="../">Starter Kit Overview</a>
+        <a href="../#compare">5% Fee Math</a>
+        <a href="https://github.com/benthepythondev00/mv3-stripe-license-lite" target="_blank" rel="noopener noreferrer">MIT Sample</a>
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/hwrbbv" data-gumroad-checkout data-pack-slug="chrome-extension-mv3-starter-kit" data-pack-price="39">Download Kit ($39)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap guide-layout">
+      <article class="guide-article">
+        <h1>Direct Stripe MV3 &amp; CWS API v2 setup</h1>
+        <p class="guide-meta">By Ben (benthepythondev) &middot; Updated 2026-12-17 &middot; Node 22+ TypeScript &middot; 0% middleware fee</p>
+
+        <p>This rollout guide walks through the four stages shipped inside the Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit: generating a stable install key inside the Manifest V3 service worker, provisioning your own Stripe Payment Links and webhooks, verifying entitlements with zero dependencies, and publishing updates through Chrome Web Store API v2.</p>
+
+        <h2>1. Tag Stripe Payment Links with an MV3 install key</h2>
+        <p>Inside the popup and ephemeral service worker, the starter kit generates a 32-character cryptographically random <code>installKey</code> persisted in <code>chrome.storage.local</code>. When a user clicks Upgrade, the extension opens your Stripe Payment Link with <code>?client_reference_id=&lt;installKey&gt;</code> so Stripe echoes the exact install identifier back to your webhook without requiring a separate login wall first.</p>
+        <pre>// MIT License (extracted from benthepythondev00/mv3-stripe-license-lite)
+// MV3 install-key generation, Stripe Payment Link tagging, and direct verification.
+
+const KEY_ALPHABET = &quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-&quot;;
+
+export interface LiteVerifyResult {
+  active: boolean;
+  plan?: &quot;monthly&quot; | &quot;lifetime&quot;;
+  checkedAt: number;
+}
+
+export function createInstallKey(length = 32): string {
+  const bytes = new Uint8Array(length);
+  globalThis.crypto.getRandomValues(bytes);
+  let out = &quot;&quot;;
+  for (let i = 0; i &lt; length; i++) {
+    out += KEY_ALPHABET[bytes[i] % KEY_ALPHABET.length];
+  }
+  return out;
+}
+
+export function buildStripePaymentLink(paymentLinkUrl: string, installKey: string): string {
+  const url = new URL(paymentLinkUrl);
+  url.searchParams.set(&quot;client_reference_id&quot;, installKey);
+  return url.toString();
+}
+
+export async function checkInstallLicense(
+  serverBaseUrl: string,
+  productKey: string,
+  installKey: string,
+  fetchFn: typeof fetch = globalThis.fetch
+): Promise&lt;LiteVerifyResult&gt; {
+  const base = serverBaseUrl.replace(/\/+$/, &quot;&quot;);
+  const endpoint = `${base}/licenses/verify?product=${encodeURIComponent(
+    productKey
+  )}&amp;key=${encodeURIComponent(installKey)}`;
+  const res = await fetchFn(endpoint, { headers: { Accept: &quot;application/json&quot; } });
+  if (!res.ok) {
+    throw new Error(`License check failed with HTTP ${res.status}`);
+  }
+  const body = (await res.json()) as { active?: boolean; plan?: &quot;monthly&quot; | &quot;lifetime&quot; };
+  return {
+    active: Boolean(body.active),
+    plan: body.plan,
+    checkedAt: Date.now(),
+  };
+}</pre>
+
+        <h2>2. Provision Stripe Products, Prices, and HMAC-SHA256 Webhooks</h2>
+        <p>Run the included <code>setup-stripe.mjs</code> script against your own Stripe test or live secret key to create monthly and lifetime Products, Prices, Payment Links, and the webhook endpoint. The Node 22+ server verifies the raw request body with <code>crypto.timingSafeEqual</code>, rejects timestamps older than 5 minutes, deduplicates Stripe event IDs, and stores only peppered HMAC-SHA256 digests of buyer emails and install keys.</p>
+        <pre>// Node 22+ zero-dependency Stripe HMAC-SHA256 webhook verification (starter-kit/server)
+import crypto from &quot;node:crypto&quot;;
+
+const REPLAY_WINDOW_SECONDS = 300; // 5-minute replay guard
+
+export function verifyStripeSignature(rawBody: Buffer, sigHeader: string, webhookSecret: string): boolean {
+  const parts = Object.fromEntries(sigHeader.split(&quot;,&quot;).map((kv) =&gt; kv.split(&quot;=&quot;)));
+  const timestamp = Number(parts.t);
+  const v1 = parts.v1;
+  if (!Number.isFinite(timestamp) || !v1) return false;
+  if (Math.abs(Math.floor(Date.now() / 1000) - timestamp) &gt; REPLAY_WINDOW_SECONDS) return false;
+
+  const expected = crypto
+    .createHmac(&quot;sha256&quot;, webhookSecret)
+    .update(`${timestamp}.${rawBody.toString(&quot;utf8&quot;)}`)
+    .digest(&quot;hex&quot;);
+
+  const a = Buffer.from(expected, &quot;hex&quot;);
+  const b = Buffer.from(v1, &quot;hex&quot;);
+  return a.length === b.length &amp;&amp; crypto.timingSafeEqual(a, b);
+}
+
+// Buyer emails and install keys are stored only as peppered HMAC-SHA256 digests.
+// Canceled subscriptions upgrading to lifetime keep active=true cleanly.</pre>
+
+        <h2>3. Keep paid users unlocked offline with chrome.alarms</h2>
+        <p>Manifest V3 service workers terminate after idle periods. Instead of keeping in-memory state, the starter kit schedules a <code>chrome.alarms</code> periodic check, caches the signed entitlement result for a 7-day offline grace window in extension storage, and supports billing-email restore when a buyer installs your extension on a second workstation.</p>
+
+        <h2>4. Publish via Chrome Web Store API v2 and GitHub Actions</h2>
+        <p>Because Chrome Web Store API v1 is retired, the kit ships a standalone v2 CLI and tag-triggered <code>release-cws.yml</code> workflow. Pushing a <code>v*.*.*</code> tag runs TypeScript checks, Vitest contract tests, Playwright unpacked Chrome E2E tests, a manifest permission-diff guard, async <code>upload/v2</code> polling, and <code>:publish</code> submission.</p>
+        <pre># .github/workflows/release-cws.yml (included in starter kit)
+name: Release Chrome Extension (CWS API v2)
+on:
+  push:
+    tags:
+      - &quot;v*.*.*&quot;
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: &quot;22&quot;
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test          # Vitest unit + HTTP webhook contract suite
+      - run: npm run test:e2e      # Playwright unpacked MV3 extension E2E
+      - run: npm run build:zip
+      - run: node cws/permission-diff.mjs --prev manifest.prev.json --next dist/manifest.json
+      - run: node cws/publish-v2.mjs --zip dist/extension.zip</pre>
+
+        <h2>Next step</h2>
+        <p>Clone the free MIT sample <a href="https://github.com/benthepythondev00/mv3-stripe-license-lite" target="_blank" rel="noopener noreferrer">mv3-stripe-license-lite</a> to test the client helpers locally, or download the complete 38.2 KB starter ZIP ($39 Solo / $119 Team) from Gumroad.</p>
+      </article>
+
+      <aside class="pin-aside" aria-label="CWS API v2 Pipeline Reference Pin">
+        <picture>
+          <source srcset="../pin-cws-v2-ci-pipeline-2x3.webp" type="image/webp">
+          <img src="../pin-cws-v2-ci-pipeline-2x3.png" width="1000" height="1500" alt="Vertical 2:3 dark slate Chromium CI/CD blueprint diagram showing the 4-stage Chrome Web Store API v2 release workflow from git tag through Vitest and Playwright MV3 E2E, manifest permission-diff guard, upload/v2 async polling, and :publish submission.">
+        </picture>
+        <p>Save the 1400x2100 Chrome Web Store API v2 GitHub Actions blueprint to your developer engineering Pinterest board.</p>
+        <div class="aside-actions">
+          <a class="btn-secondary" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fchrome-extension-mv3-starter-kit%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Drich_pin%26utm_campaign%3Dchrome-extension-mv3-starter-kit%26utm_content%3Dpin_02_cws_v2_ci_pipeline&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fchrome-extension-mv3-starter-kit%2Fpin-cws-v2-ci-pipeline-2x3.png&amp;description=Chrome+Web+Store+API+v2+GitHub+Actions+CI+%26+Permission-Diff+Guide+%7C+Replace+deprecated+Chrome+Web+Store+API+v1+release+scripts+with+an+automated+API+v2+pipeline%3A+tag-triggered+GitHub+Actions+runs+Vitest%2C+Playwright+unpacked+Chrome+E2E%2C+manifest+permission-diff+checks%2C+async+upload%2Fv2+polling%2C+and+%3Apublish.+Inspect+the+free+MIT+mv3-stripe-license-lite+sample+first." target="_blank" rel="noopener noreferrer">Save Guide Pin on Pinterest</a>
+          <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/hwrbbv" data-gumroad-checkout data-pack-slug="chrome-extension-mv3-starter-kit" data-pack-price="39">Get Full Starter Kit ($39)</a>
+          <a class="btn-secondary" href="../">Back to Product Spec</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Independent developer starter kit by Ben (<a href="https://benthepythondev.gumroad.com/">benthepythondev.gumroad.com</a>). Not affiliated with Google LLC, Chrome Web Store, Stripe, Inc., or ExtensionPay.
+    </div>
+  </footer>
+  <script src="../../packs.js" defer></script>
+</body>
+</html>
