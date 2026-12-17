@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Node n8n Story Metric Change-Review Guide | Snapchat Stories Ops Pack</title>
+  <meta name="description" content="Step-by-step rollout guide for the Snapchat Stories Ops Pack: run the 3-node offline n8n change-review workflow, attach your CSV reader, configure Notion alerts, and verify with story_ops.py.">
+  <link rel="canonical" href="https://listingrail.com/packs/snapchat-stories-ops-pack/guide/">
+  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/snapchat-stories-ops-pack.md" title="Markdown version">
+  <meta name="robots" content="index,follow">
+  <meta name="pinterest-rich-pin" content="true">
+
+  <!-- Open Graph Article Rich Pin Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/snapchat-stories-ops-pack/guide/">
+  <meta property="og:title" content="Run a 3-node offline n8n story metric change-review workflow">
+  <meta property="og:description" content="Step-by-step rollout guide for the Snapchat Stories Ops Pack: run the 3-node offline n8n change-review workflow, attach your CSV reader, configure Notion alerts, and verify with story_ops.py.">
+  <meta property="og:image" content="https://listingrail.com/packs/snapchat-stories-ops-pack/pin-n8n-change-review-flow-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="og:image:alt" content="Vertical 2:3 dark obsidian blueprint showing the 3-node n8n workflow from Run example to Flag material changes at 10% threshold, Notion 3-view dashboard, and free MIT story_ops.py CLI.">
+  <meta property="article:author" content="Ben (benthepythondev)">
+  <meta property="article:section" content="Social Media &amp; Dev-Data Ops">
+  <meta property="article:published_time" content="2026-12-17T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3-Node n8n Story Metric Change-Review Guide">
+  <meta name="twitter:description" content="Step-by-step rollout guide for the Snapchat Stories Ops Pack: run the 3-node offline n8n change-review workflow, attach your CSV reader, configure Notion alerts, and verify with story_ops.py.">
+  <meta name="twitter:image" content="https://listingrail.com/packs/snapchat-stories-ops-pack/pin-n8n-change-review-flow-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../../packs.css">
+  <style>
+    :root {
+      --paper: #FAFAF7;
+      --surface: #FFFFFF;
+      --surface-tint: #F2F1EA;
+      --ink: #121316;
+      --ink-muted: #454852;
+      --rule: #121316;
+      --rule-soft: #DFDDD2;
+      --signal: #F5C400;
+      --link: #8A4B00;
+      --code-bg: #121316;
+      --code-ink: #F2F3F5;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+    h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+    code { overflow-wrap: anywhere; font-family: var(--font-mono); }
+    .site-header { border-bottom: 2px solid var(--rule); background: var(--paper); }
+    .header-inner { padding-top: 12px; padding-bottom: 14px; }
+    .brand-link { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+    .top-nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.94rem; }
+    .btn-primary, .top-nav a.btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 22px; background: var(--ink); color: #FFFFFF;
+      font-weight: 700; text-decoration: none; border: 2px solid var(--ink);
+    }
+    .btn-primary:hover, .top-nav a.btn-primary:hover { background: #2B2E36; color: #FFFFFF; text-decoration: none; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 18px; background: var(--surface); color: var(--ink);
+      font-weight: 600; text-decoration: none; border: 2px solid var(--ink);
+    }
+    .btn-secondary:hover { background: var(--surface-tint); color: var(--ink); text-decoration: none; }
+
+    .guide-layout {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+      gap: 44px; padding: 48px 0 64px; align-items: start;
+    }
+    .guide-article, .pin-aside { min-width: 0; max-width: 100%; }
+    .guide-article h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.05; margin: 0 0 18px; }
+    .guide-meta { font-size: 0.92rem; color: var(--ink-muted); margin: 0 0 28px; }
+    .guide-article h2 { font-size: 1.55rem; margin: 36px 0 12px; }
+    .guide-article p, .guide-article li { font-size: 1.02rem; line-height: 1.62; color: var(--ink-muted); max-width: 65ch; }
+    .guide-article pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 14px 16px;
+      font-family: var(--font-mono); font-size: 0.77rem; line-height: 1.55; overflow-x: auto; margin: 16px 0;
+    }
+    .pin-aside { background: var(--surface); border: 2px solid var(--rule); padding: 20px; }
+    .pin-aside img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; border: 1px solid var(--rule-soft); }
+    .pin-aside p { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.5; margin: 14px 0 18px; }
+    .aside-actions { display: flex; flex-direction: column; gap: 10px; }
+    .site-footer { padding: 26px 0; border-top: 1px solid var(--rule-soft); font-size: 0.9rem; color: var(--ink-muted); }
+    .site-footer a { color: var(--ink); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .guide-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 16px; }
+      .wrap.header-inner { padding-top: 14px; padding-bottom: 16px; }
+      .guide-layout { padding: 32px 0 48px; }
+    }
+  </style>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://listingrail.com/packs/snapchat-stories-ops-pack/guide/#article","headline":"Run a 3-node offline n8n story metric change-review workflow and Notion alerts board","description":"Step-by-step rollout guide for the Snapchat Stories Ops Pack: run the 3-node offline n8n change-review workflow, attach your CSV reader, configure Notion alerts, and verify with story_ops.py.","url":"https://listingrail.com/packs/snapchat-stories-ops-pack/guide/","datePublished":"2026-12-17T00:00:00Z","dateModified":"2026-12-17T00:00:00Z","articleSection":"Social Media & Dev-Data Ops","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"publisher":{"@type":"Organization","name":"Listingrail","url":"https://listingrail.com"},"image":"https://listingrail.com/packs/snapchat-stories-ops-pack/pin-n8n-change-review-flow-2x3.png","mainEntityOfPage":"https://listingrail.com/packs/snapchat-stories-ops-pack/guide/"},{"@type":"TechArticle","@id":"https://listingrail.com/packs/snapchat-stories-ops-pack/guide/#tech","headline":"Snapchat Stories Ops Pack n8n Setup & CSV Schema Walkthrough","description":"Step-by-step rollout guide for the Snapchat Stories Ops Pack: run the 3-node offline n8n change-review workflow, attach your CSV reader, configure Notion alerts, and verify with story_ops.py.","url":"https://listingrail.com/packs/snapchat-stories-ops-pack/guide/","datePublished":"2026-12-17T00:00:00Z","dateModified":"2026-12-17T00:00:00Z","author":{"@type":"Person","name":"Ben (benthepythondev)","url":"https://benthepythondev.gumroad.com/"},"publisher":{"@type":"Organization","name":"Listingrail","url":"https://listingrail.com"},"image":"https://listingrail.com/packs/snapchat-stories-ops-pack/pin-n8n-change-review-flow-2x3.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Listingrail","item":"https://listingrail.com/"},{"@type":"ListItem","position":2,"name":"Ops Packs","item":"https://listingrail.com/packs/"},{"@type":"ListItem","position":3,"name":"Snapchat Stories Ops Pack","item":"https://listingrail.com/packs/snapchat-stories-ops-pack/"},{"@type":"ListItem","position":4,"name":"Setup Guide","item":"https://listingrail.com/packs/snapchat-stories-ops-pack/guide/"}]},{"@type":"ImageObject","name":"3-Node n8n Story Metric Change-Review Workflow & Notion Alert Setup Guide","description":"Vertical 2:3 dark obsidian blueprint showing the 3-node n8n workflow from Run example to Flag material changes at 10% threshold, Notion 3-view dashboard, and free MIT story_ops.py CLI.","contentUrl":"https://listingrail.com/packs/snapchat-stories-ops-pack/pin-n8n-change-review-flow-2x3.png","thumbnailUrl":"https://listingrail.com/packs/snapchat-stories-ops-pack/pin-n8n-change-review-flow-2x3.webp","width":1400,"height":2100,"encodingFormat":"image/png"}]}</script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../">Listingrail Ops Packs</a>
+      <nav class="top-nav" aria-label="Guide navigation">
+        <a href="../">Product page</a>
+        <a href="../#visual-catalog">Visual pins</a>
+        <a href="../#compare">Cost comparison</a>
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/plwkgl" data-gumroad-checkout data-pack-slug="snapchat-stories-ops-pack" data-pack-price="59" target="_blank" rel="noopener">Buy Pack ($59)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap guide-layout">
+    <article class="guide-article">
+      <h1>Run the 3-node n8n story change-review workflow</h1>
+      <p class="guide-meta">Updated 2026-12-17 by Ben (benthepythondev). Offline setup walkthrough for the $59 Snapchat Stories Ops Pack (not affiliated with Snap Inc.).</p>
+
+      <h2>1. Import snapchat-stories-ops-pack_workflow.json into n8n</h2>
+      <p>Unzip <code>snapchat-stories-ops-pack.zip</code> (5.88 KB) and import <code>snapchat-stories-ops-pack_workflow.json</code> into any self-hosted or cloud n8n workspace. Click Execute on <code>Run example</code> right away: no credentials, cookies, or outbound HTTP requests are required.</p>
+      <p>Node 2 (<code>Sample observations</code>) emits three dated synthetic points (<code>100</code>, <code>110</code>, <code>82</code>) and Node 3 (<code>Flag material changes</code>) evaluates consecutive deltas per <code>[id, currency]</code> series, flagging <code>+10%</code> and <code>-25.45%</code>.</p>
+
+      <h2>2. Swap in your own CSV reader and validate on the 400-row schema</h2>
+      <p>Replace <code>Sample observations</code> with a Read Binary File + Spreadsheet File (CSV) node pointing first at <code>snapchat-stories-ops-pack_sample_400.csv</code>. Every row requires five typed columns:</p>
+      <pre>id,entity_name,metric_value,currency,captured_at
+snapchat-stories-ops-pack-0001,Synthetic Dev Data Record 1,100.00,USD,2026-12-01T09:15:00Z
+snapchat-stories-ops-pack-0001,Synthetic Dev Data Record 1,110.00,USD,2026-12-01T09:30:00Z
+snapchat-stories-ops-pack-0001,Synthetic Dev Data Record 1,82.00,USD,2026-12-01T09:45:00Z</pre>
+
+      <h2>3. Tune minimumPercent and guard against conflicting timestamps</h2>
+      <p>Open <code>Flag material changes</code> and set <code>const minimumPercent = 10;</code> to your reporting threshold (for example <code>15</code> or <code>20</code>). A single observation has no prior comparison, and duplicate timestamps with conflicting values throw an explicit error so corrupt snapshots never reach your alerts view.</p>
+
+      <h2>4. Stand up the Notion Master Dashboard and free MIT CLI checks</h2>
+      <p>Use <code>NOTION_TEMPLATE.md</code> to create three views over one database: Table (full log), Pipeline (analyst review state), and Alerts (filtered to flagged rows). For CI or local CSV pre-checks, run the free MIT starter CLI (<a href="https://github.com/benthepythondev00/snapchat-stories-ops-pack-starter" target="_blank" rel="noopener">snapchat-stories-ops-pack-starter</a>):</p>
+      <pre>python3 story_ops.py review examples/story_metrics.csv --min-percent 10 --csv reports/review.csv --md reports/summary.md</pre>
+
+      <h2>5. Model analyst payback with snapchat-stories-ops-pack_calculator.csv</h2>
+      <p>Open <code>snapchat-stories-ops-pack_calculator.csv</code> with formula evaluation enabled in Excel or Google Sheets. Replace cells <code>C2</code> through <code>C5</code> with your monthly record count, hourly analyst rate, measured minutes saved per record, and ongoing monthly tool cost. At 600 records, $65/hr, 1 minute saved per record, and $50 monthly cost, the model yields $600 net monthly savings.</p>
+    </article>
+
+    <aside class="pin-aside" aria-label="Article Rich Pin visual">
+      <picture>
+        <source srcset="../pin-n8n-change-review-flow-2x3.webp" type="image/webp">
+        <img src="../pin-n8n-change-review-flow-2x3.png" alt="Vertical 2:3 dark obsidian blueprint showing the 3-node n8n workflow from Run example to Flag material changes at 10% threshold, Notion 3-view dashboard, and free MIT story_ops.py CLI." width="1000" height="1500" loading="eager" fetchpriority="high">
+      </picture>
+      <p>Article Rich Pin 2:3 blueprint showing the 3-node offline n8n change-review pipeline, Notion views, and MIT CLI companion.</p>
+      <div class="aside-actions">
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/plwkgl" data-gumroad-checkout data-pack-slug="snapchat-stories-ops-pack" data-pack-price="59" target="_blank" rel="noopener">Buy on Gumroad ($59)</a>
+        <a class="btn-secondary" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fsnapchat-stories-ops-pack%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Drich_pin%26utm_campaign%3Dsnapchat-stories-ops-pack%26utm_content%3Dpin_02_n8n_change_review_flow&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fsnapchat-stories-ops-pack%2Fpin-n8n-change-review-flow-2x3.png&amp;description=3-Node+n8n+Story+Metric+Change-Review+Workflow+%26+Notion+Setup+Guide+%7C+Step-by-step+guide+to+run+the+offline+3-node+n8n+workflow+%28Run+example+-%3E+Sample+observations+-%3E+Flag+material+changes%29%2C+swap+in+your+own+CSV+reader%2C+tune+minimumPercent%2C+set+up+Notion+Table%2C+Pipeline%2C+and+Alerts+views%2C+and+test+locally+with+the+free+MIT+story_ops.py+CLI." target="_blank" rel="noopener">Save Blueprint to Pinterest</a>
+        <a class="btn-secondary" href="../">Back to Product Page</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Listingrail Ops Packs by benthepythondev. <a href="../">Product page</a> | <a href="../../snapchat-stories-ops-pack.md">Markdown twin</a> | <a href="https://github.com/benthepythondev00/snapchat-stories-ops-pack-starter" target="_blank" rel="noopener">MIT CLI</a> | <a href="mailto:benthepythondev0@gmail.com">Support</a>. Not affiliated with Snap Inc.</span>
+    </div>
+  </footer>
+
+  <script src="../../packs.js" defer></script>
+</body>
+</html>
