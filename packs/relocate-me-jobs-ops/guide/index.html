@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Node Offline n8n Setup Guide for Relocate.me Jobs Ops Pack | Listingrail</title>
+  <meta name="description" content="Step-by-step setup guide for the Relocate.me Jobs Ops Pack: import the 3-node offline n8n JSON workflow, verify +10.00% and -25.45% flags, enforce conflict guards, and wire Notion views.">
+  <link rel="canonical" href="https://listingrail.com/packs/relocate-me-jobs-ops/guide/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="pinterest-rich-pin" content="true">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/relocate-me-jobs-ops/guide/">
+  <meta property="og:title" content="3-Node Offline n8n Relocation Jobs Pipeline &amp; Schema Setup Guide">
+  <meta property="og:description" content="Step-by-step setup guide: import the 3-node n8n workflow, verify +10.00% and -25.45% change flags offline with zero API keys, enforce same-timestamp conflict guards, and wire Notion Table, Pipeline, and Alerts views for Recruiting Ops.">
+  <meta property="og:image" content="https://listingrail.com/packs/relocate-me-jobs-ops/pin-relocate-n8n-pipeline-2x3.png">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="2100">
+  <meta property="article:author" content="Ben (benthepythondev)">
+  <meta property="article:section" content="Recruiting & Relocation Ops">
+  <meta property="article:published_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3-Node Offline n8n Recruiting Pipeline &amp; Conflict Guard">
+  <meta name="twitter:description" content="Step-by-step setup guide: import the 3-node n8n workflow, verify +10.00% and -25.45% change flags offline with zero API keys, enforce same-timestamp conflict guards, and wire Notion Table, Pipeline, and Alerts views for Recruiting Ops.">
+  <meta name="twitter:image" content="https://listingrail.com/packs/relocate-me-jobs-ops/pin-relocate-n8n-pipeline-2x3.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "3-node offline n8n setup guide for Relocate.me Jobs Ops Pack", "description": "Step-by-step setup guide: import the 3-node n8n workflow, verify +10.00% and -25.45% change flags offline with zero API keys, enforce same-timestamp conflict guards, and wire Notion Table, Pipeline, and Alerts views for Recruiting Ops.", "datePublished": "2026-12-18T00:00:00Z", "dateModified": "2026-12-18T00:00:00Z", "author": {"@type": "Person", "name": "Ben (benthepythondev)"}, "publisher": {"@type": "Organization", "name": "Listingrail", "url": "https://listingrail.com"}, "mainEntityOfPage": "https://listingrail.com/packs/relocate-me-jobs-ops/guide/", "image": "https://listingrail.com/packs/relocate-me-jobs-ops/pin-relocate-n8n-pipeline-2x3.png"}, {"@type": "TechArticle", "headline": "How to import, test, and extend the Relocate.me Jobs Ops Pack n8n workflow", "datePublished": "2026-12-18T00:00:00Z", "dateModified": "2026-12-18T00:00:00Z", "author": {"@type": "Person", "name": "Ben (benthepythondev)"}, "mainEntityOfPage": "https://listingrail.com/packs/relocate-me-jobs-ops/guide/", "dependencies": "n8n, Notion, spreadsheet software, optional Python 3.9+ for MIT relocate_ops.py CLI"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "Relocate.me Jobs Ops Pack", "item": "https://listingrail.com/packs/relocate-me-jobs-ops/"}, {"@type": "ListItem", "position": 4, "name": "Setup Guide", "item": "https://listingrail.com/packs/relocate-me-jobs-ops/guide/"}]}, {"@type": "ImageObject", "name": "3-Node Offline n8n Relocation Jobs Pipeline & Schema Setup Guide", "description": "Vertical 2:3 dark maritime architectural diagram of the 3-node offline n8n pipeline from Run example through Sample observations to Flag material changes with conflict guard", "contentUrl": "https://listingrail.com/packs/relocate-me-jobs-ops/pin-relocate-n8n-pipeline-2x3.png", "url": "https://listingrail.com/packs/relocate-me-jobs-ops/pin-relocate-n8n-pipeline-2x3.png", "width": 1400, "height": 2100, "encodingFormat": "image/png"}]}</script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+
+  <style>
+    :root {
+      --paper: #F6F8FA; --surface: #FFFFFF; --ink: #0E1726;
+      --ink-muted: #475569; --cobalt: #1446A0; --cobalt-dark: #0F357A; --border: #D5DCE6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; line-height: 1.62;
+    }
+    a { color: var(--cobalt); text-underline-offset: 3px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .bar {
+      display: flex; justify-content: space-between; align-items: center;
+      min-height: 68px; gap: 16px; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px;
+      color: var(--ink); text-decoration: none;
+    }
+    .guide-grid {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+      gap: 48px; padding: 44px 0 80px; align-items: start;
+    }
+    .guide-grid > article, .guide-grid > aside { min-width: 0; }
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.9rem, 3.4vw, 2.85rem); line-height: 1.08; letter-spacing: -0.025em;
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 24px; margin: 36px 0 12px; line-height: 1.2;
+    }
+    pre {
+      background: #0E1726; color: #E2E8F0; padding: 18px; max-width: 100%;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; overflow-x: auto;
+    }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+    .aside-card { background: var(--surface); padding: 20px; }
+    .aside-card img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; }
+    .aside-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .btn-primary {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 46px;
+      background: var(--cobalt); color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 10px 16px;
+    }
+    .btn-primary:hover { background: var(--cobalt-dark); }
+    .btn-outline {
+      display: inline-flex; justify-content: center; align-items: center; min-height: 44px;
+      border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600; padding: 8px 14px;
+    }
+    footer {
+      background: var(--ink); color: #CBD5E1; padding: 36px 0; font-size: 14px;
+    }
+    footer a { color: #93C5FD; }
+    @media (max-width: 860px) {
+      .guide-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 28px 0 56px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 18px; }
+      .bar { padding: 12px 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/">Listingrail Ops Packs</a>
+      <nav aria-label="Guide navigation" style="display:flex; gap:18px; align-items:center;">
+        <a href="../">Product Rich Pin</a>
+        <a href="../sample_observations.csv" download="sample_observations.csv">Free 12-Row CSV</a>
+        <a href="https://benthepythondev.gumroad.com/l/pnjpnt" data-gumroad-checkout data-pack-slug="relocate-me-jobs-ops" data-pack-price="79">Get Pack ($79)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap guide-grid">
+    <article>
+      <p style="font-size:14px; color:var(--ink-muted); margin-top:0;">
+        <a href="/">Listingrail</a> / <a href="/packs/">Ops Packs</a> / <a href="../">Relocate.me Jobs Ops Pack</a> / Setup Guide
+      </p>
+      <h1>3-node offline n8n setup guide for Relocate.me Jobs Ops Pack</h1>
+      <p>
+        Follow these four steps to import <code>relocate-me-jobs-ops-pack_workflow.json</code>, verify deterministic
+        material change flags offline without API keys, connect your own recurring CSV export, and route flagged
+        changes into Notion.
+      </p>
+
+      <h2>1. Import and run the offline demo</h2>
+      <ol>
+        <li>Open your n8n workspace and select <strong>Import from File</strong>.</li>
+        <li>Choose <code>relocate-me-jobs-ops-pack_workflow.json</code> (2,728 bytes, 3 connected nodes).</li>
+        <li>Click <strong>Test workflow</strong> on <strong>Run example</strong>. Zero credentials or network calls are made.</li>
+        <li>Inspect Node 3 (<strong>Flag material changes</strong>): confirm two output items appear for <code>demo-1</code>, reporting <code>+10.00%</code> (100 to 110) and <code>-25.45%</code> (110 to 82).</li>
+      </ol>
+
+      <h2>2. Validate the 5-column contract and conflict guard</h2>
+      <p>
+        Every row must supply <code>id</code>, <code>entity_name</code>, strictly positive <code>metric_value</code>,
+        <code>currency</code>, and an ISO-8601 UTC <code>captured_at</code> timestamp. Node 3 groups rows by
+        <code>[id, currency]</code> and sorts chronologically before evaluating consecutive percent swings.
+      </p>
+      <p>
+        If an upstream export sends two different values for the same <code>[id, currency]</code> at the exact same
+        timestamp, Node 3 halts with <code>Conflicting observations at one time</code> so bad imports never corrupt
+        downstream Notion alerts.
+      </p>
+
+      <h2>3. Connect your own recurring CSV export</h2>
+      <p>
+        When moving from the 500-row synthetic test dataset to your own authorized Recruiting Ops exports, keep one
+        stable <code>id</code> and three-letter <code>currency</code> per series and one row per timestamped
+        observation:
+      </p>
+      <pre>id,entity_name,metric_value,currency,captured_at
+relocate-me-jobs-ops-pack-0001,Synthetic Recruiting Ops Record 1,100.00,USD,2026-12-01T09:15:00Z
+relocate-me-jobs-ops-pack-0001,Synthetic Recruiting Ops Record 1,110.00,USD,2026-12-01T09:30:00Z
+relocate-me-jobs-ops-pack-0001,Synthetic Recruiting Ops Record 1,82.00,USD,2026-12-01T09:45:00Z</pre>
+
+      <h2>4. Wire Notion views and production triggers</h2>
+      <ul>
+        <li>Create the Master Dashboard database from <code>NOTION_TEMPLATE.md</code> with three views: <strong>Table</strong>, <strong>Pipeline</strong>, and <strong>Alerts</strong>.</li>
+        <li>Swap Node 1 (Manual Trigger) for a Schedule Trigger and replace Node 2 (Sample observations) with your own CSV Read Binary File or Google Sheets node.</li>
+        <li>Start with <code>minimumPercent = 10</code>, then raise to 15% or 20% if high-volume employer exports generate routine noise.</li>
+      </ul>
+
+      <h2>Explicit scope limits</h2>
+      <p>
+        Neither the $79 ZIP nor the MIT CLI scrapes Relocate.me or stores site credentials. For optional live public
+        job collection, pair your workflow separately with your own authorized export or the standalone
+        <a href="https://apify.com/benthepythondev/relocate-me-jobs-scraper" target="_blank" rel="noopener">Apify Relocate.me Jobs Scraper</a>.
+      </p>
+    </article>
+
+    <aside class="aside-card">
+      <picture>
+        <source srcset="../pin-relocate-n8n-pipeline-2x3.webp" type="image/webp">
+        <img src="../pin-relocate-n8n-pipeline-2x3.png" alt="Vertical 2:3 dark maritime architectural diagram of the 3-node offline n8n pipeline from Run example through Sample observations to Flag material changes with conflict guard" width="1000" height="1500" fetchpriority="high">
+      </picture>
+      <div class="aside-actions">
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/pnjpnt" data-gumroad-checkout data-pack-slug="relocate-me-jobs-ops" data-pack-price="79">Get Relocate.me Ops Pack ($79)</a>
+        <a class="btn-outline" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Frelocate-me-jobs-ops%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Dvisual_pin%26utm_campaign%3Drelocate-me-jobs-ops%26utm_content%3Dpin_relocate_n8n_pipeline&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Frelocate-me-jobs-ops%2Fpin-relocate-n8n-pipeline-2x3.png&amp;description=3-Node+Offline+n8n+Recruiting+Pipeline+%26+Conflict+Guard+%7C+Step-by-step+setup+guide%3A+import+the+3-node+n8n+workflow%2C+verify+%2B10.00%25+and+-25.45%25+change+flags+offline+with+zero+API+keys%2C+enforce+same-timestamp+conflict+guards%2C+and+wire+Notion+Table%2C+Pipeline%2C+and+Alerts+views+for+Recruiting+Ops." target="_blank" rel="noopener">Save blueprint on Pinterest</a>
+        <a class="btn-outline" href="../">Back to Product Rich Pin</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <span>Relocate.me Jobs Ops Pack Setup Guide | Listingrail (2026-12-18)</span>
+      <span><a href="../">Product page</a> | <a href="../sample_observations.csv" download="sample_observations.csv">Sample CSV</a> | <a href="/packs/">All packs</a></span>
+    </div>
+  </footer>
+
+  <script src="../../packs.js" defer></script>
+</body>
+</html>
