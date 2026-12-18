@@ -51,6 +51,7 @@ MD_TWIN_SLUGS = [
     "tech-stack-detector-ops-pack",
     "douyin-video-downloader-ops-pack",
     "threads-user-posts-ops-pack",
+    "relocate-me-jobs-ops",
 ]
 
 PACK_SLUGS = [
@@ -89,6 +90,7 @@ PACK_SLUGS = [
     "tech-stack-detector-ops-pack",
     "douyin-video-downloader-ops-pack",
     "threads-user-posts-ops-pack",
+    "relocate-me-jobs-ops",
 ]
 
 
@@ -132,6 +134,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Tech Stack Detector Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/tech-stack-detector-ops-pack/): $99 one-time 7.36 KB ZIP with 3-node offline n8n change-review JSON, 600-row synthetic CSV across 200 series (400 flags at 10%), Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/ntqopa)
 - [Douyin Video & Downloader Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/douyin-video-downloader-ops-pack/): $59 one-time 5.98 KB ZIP with 3-node offline n8n change-review JSON, 400-row synthetic CSV across 134 series (266 flags at 10%), Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/uandnc)
 - [Threads User Posts Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/threads-user-posts-ops-pack/): $59 one-time 5.91 KB ZIP with 3-node offline n8n change-review JSON, 400-row 5-column synthetic CSV, Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, MIT threads_ops.py CLI link, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/fcdxen)
+- [Relocate.me Jobs Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/relocate-me-jobs-ops/): $79 one-time 6.71 KB ZIP with 3-node offline n8n change-review JSON, 500-row 5-column synthetic CSV across 167 series (333 flags at 10%), Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/pnjpnt)
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
