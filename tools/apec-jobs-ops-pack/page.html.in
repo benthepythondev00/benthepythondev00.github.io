@@ -1,0 +1,49 @@
+<style>{{CSS}}</style>
+<script type="application/ld+json">{{SCHEMA}}</script>
+<main lang="en">
+  <header>
+    <div class="identity"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 5h24M3 12h17M3 19h10M3 26h6M16 23l4 4 9-12"/></svg>Recruiting ops</div>
+    <a class="offer" href="{{OFFER}}" target="_blank" rel="noopener noreferrer">APEC Jobs Ops Pack <strong>$79</strong></a>
+  </header>
+  <h1>Recruiter capacity calculator</h1>
+  <p class="intro">How long will it take to review your job posting changes? Try the example or enter your weekly workload.</p>
+  <div class="sheet">
+    <section class="inputs" aria-labelledby="inputTitle">
+      <div class="row"><h2 id="inputTitle">Review workload</h2><button id="reset" type="button">Reset example</button></div>
+      <label>Changes waiting now<input id="waiting" type="number" min="0" max="99999" step="1" value="72" required></label>
+      <label>New changes per week<input id="incoming" type="number" min="0" max="99999" step="1" value="18" required></label>
+      <label>Minutes per review<input id="minutes" type="number" min="1" max="1440" step="1" value="6" required></label>
+      <label>Team minutes per week<input id="budget" type="number" min="0" max="999999999" step="1" value="180" required></label>
+      <p id="error" role="alert" hidden></p>
+      <p class="hint">Count each change once. Include time to check the posting and record a decision.</p>
+    </section>
+    <section class="result" aria-label="Weekly forecast">
+      <div aria-live="polite"><h2 id="answer">The queue clears in 6 weeks</h2>
+      <p id="pace">30 reviews per week leave room for 12 from the backlog.</p></div>
+      <figure><figcaption>Changes still waiting</figcaption><ol id="chart"></ol></figure>
+      <div class="row"><p id="advice"></p><button id="target" type="button">Use 216 min/week</button></div>
+    </section>
+  </div>
+  <div class="export"><button id="copy" type="button">Copy weekly plan as CSV</button><span id="feedback" role="status"></span></div>
+  <textarea readonly hidden id="csv" aria-label="Weekly plan in CSV format" rows="8"></textarea>
+  <section class="notes">
+    <div>
+      <h2>How do I calculate review capacity?</h2>
+      <p>Divide weekly team minutes by minutes per review and round down. Subtract the new changes each week. If there are spare slots, divide the starting queue by that number and round up. With no spare slots, an existing backlog cannot shrink.</p>
+      <p>In the example, 180 minutes covers 30 reviews. After 18 new changes, 12 slots remain. Clearing 72 waiting changes takes 6 weeks.</p>
+      <details><summary>What does the four-week plan assume?</summary><p>Each week starts with the same number of new changes. To finish in four weeks, add one quarter of the starting queue to that number, rounding up to a whole review. Multiply by minutes per review. Unused minutes do not roll over.</p></details>
+      <details><summary>How do I use the weekly plan?</summary><p>Choose <b>Copy weekly plan as CSV</b> and paste into a spreadsheet. Split the columns on commas. Replace the opening queue each week with your actual count and recalculate if review times change.</p></details>
+    </div>
+    <div>
+      <h2>Review changes in n8n</h2>
+      <p>The APEC Jobs Ops Pack includes an n8n workflow with three nodes, a CSV with 500 synthetic rows, a Notion outline, an ROI spreadsheet and a setup guide.</p>
+      <p>Unzip the pack, import the workflow JSON into n8n and run the manual example before adding your own data. The pack includes no live job feed or Apec integration.</p>
+      <a class="offer" href="{{OFFER}}" target="_blank" rel="noopener noreferrer">View the pack on Gumroad <strong>$79 once</strong></a>
+    </div>
+  </section>
+  <footer>Free calculator by Ben the Python Dev. Workload figures stay in this tab.</footer>
+</main>
+<script>{{MODEL}}
+{{APP}}</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQG7BMFT"></script>
+<script async src="https://income.146-59-68-85.nip.io/api/public/capture/widget.js" data-business="factory_bundles" data-mode="inline" data-magnet="tool-apec-jobs-ops-pack" data-headline="Recruiting tools by email" data-subtext="Get occasional updates about recruiting workflows." data-cta="Subscribe" data-consent="I agree to receive recruiting workflow updates by email. I can unsubscribe at any time."></script>

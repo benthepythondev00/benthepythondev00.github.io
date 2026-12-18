@@ -1,0 +1,3 @@
+A recruiting operations lead has a queue of job posting changes, a weekly review budget and no need to share applicant details. The first decision is whether the queue will clear and how much time to reserve for a four week deadline.
+
+Use the APEC Jobs Ops Pack storefront’s ink, teal and fine outlines. Keep a single editable worksheet beside the six week forecast. Use tabular IBM Plex Sans figures, direct labels, keyboard controls and a text alternative to the chart. The four counts are local. Never infer live job board access, savings or an affiliation. The paid ZIP is a separate manual review workflow.
