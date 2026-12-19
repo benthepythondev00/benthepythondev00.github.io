@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+/* STYLES */
+</style>
+<main lang="en" id="watch">
+  <header>
+    <div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 5h10v9h9v10h9"/><circle cx="25" cy="7" r="4"/></svg>benthepythondev</div>
+    <a class="offer" href="https://benthepythondev.gumroad.com/l/yvjml">View Ops Pack</a>
+  </header>
+  <h1>Expired domain price checker</h1>
+  <p class="lead">Find price drops within budget. Compare the last two prices in your watchlist.</p>
+  <section class="sheet" aria-label="Watchlist">
+    <div class="source">
+      <strong id="dataset">Sample watchlist</strong>
+      <button id="edit" type="button">Paste CSV</button>
+    </div>
+    <div id="editor" hidden>
+      <label for="csv">Paste your observations, including the header</label>
+      <p>id,entity_name,metric_value,currency,captured_at</p>
+      <textarea id="csv" spellcheck="false" rows="7"></textarea>
+      <p id="error" role="alert"></p>
+      <div class="actions"><button id="apply" type="button">Check prices</button><button id="reset" type="button">Use sample</button><button id="cancel" type="button">Cancel</button></div>
+      <p>Use your own exports. This tool processes rows in your browser and sends no prices or domain names.</p>
+    </div>
+    <div class="controls">
+      <label>Minimum drop (%)<input type="number" id="drop" min="0" max="100" step="0.01" value="15" required></label>
+      <label>Max price<input type="number" id="max" min="0.01" step="0.01" value="100" required></label>
+      <label>Currency<select id="unit"></select></label>
+    </div>
+    <div class="summary"><h2 id="count" aria-live="polite"></h2><label><input id="only" type="checkbox"> Matches only</label></div>
+    <div id="results"></div>
+    <p class="key">Hollow circles show earlier prices. Solid dots show current prices. The dashed line marks your limit.</p>
+    <details id="copy"><summary>Copy the shortlist</summary>
+      <p>Select the text and copy it into your review notes.</p>
+      <textarea id="notes" aria-label="Shortlist" rows="5" readonly></textarea>
+      <button id="select" type="button">Select text</button>
+    </details>
+  </section>
+  <section class="guide">
+    <div>
+      <h2>How do I check a price drop?</h2>
+      <p>Subtract the latest price from the previous price, then divide by the previous price. A fall from $110 to $82 is $28 off, or 25.45%. It clears a 15% minimum and a $100 ceiling. A bid fee of $20 would put the total over budget, so check fees separately.</p>
+      <h2>Can I use my own auction data?</h2>
+      <p>Choose Paste CSV. Give each domain a stable ID and use the domain as its name. Enter positive prices with up to two decimals, a currency code and timestamps with a time zone. Keep bids and asking prices in separate series.</p>
+      <p>Only the latest two distinct times per ID and currency count. Repeated identical rows count once. Switch currencies to set a separate limit. No exchange rate is applied.</p>
+      <h2>Does a drop mean the domain is available?</h2>
+      <p>No. These are saved observations. Check the current listing, renewal price, prior use and trademark risk before bidding. The sample names and prices are fictional.</p>
+    </div>
+    <aside>
+      <h2>Repeat the review in n8n</h2>
+      <p>The Expired Domains Ops Pack includes a manual n8n workflow, 400 synthetic observations, a Notion outline and a spreadsheet for estimating review costs.</p>
+      <p>Import the workflow JSON into n8n and run the sample. Look for +10% and −25.45% before connecting your own CSV reader.</p>
+      <a class="offer" href="https://benthepythondev.gumroad.com/l/yvjml">See the Expired Domains Ops Pack</a>
+      <form data-gumroad-follow="">
+        <label for="email">Get Ben’s product updates by email</label>
+        <input type="email" name="email" id="email" autocomplete="email" required>
+        <p>Subscribe through Gumroad. Unsubscribe anytime. <a href="https://gumroad.com/privacy">Privacy policy</a></p>
+        <button type="submit">Subscribe</button><p data-gumroad-follow-message="" role="status"></p>
+      </form>
+    </aside>
+  </section>
+</main>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Expired domain price checker","url":"https://benthepythondev.gumroad.com/expired-domain-price-checker","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"description":"Compare the latest two saved prices per domain and currency against a budget and minimum percentage drop."}
+</script>
+<script>
+(() => {
+/* PRICES */
+/* APP */
+})();
+</script>
