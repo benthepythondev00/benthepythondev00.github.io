@@ -1,15 +1,15 @@
 ---
 name: apify-yahoo-finance
-description: "Yahoo Finance scraper and yfinance alternative: quotes, ratios, OHLCV history, financial statements, holders, news. One charge per ticker, no API key. Use when you are replacing yfinance or reading Yahoo Finance pages: quotes, ratios, OHLCV history, financial statements, holders and news, charged once per… Runs on Apify as benthepythondev/yahoo-finance-scraper at $0.002 per dataset row."
+description: "Yahoo Finance scraper and yfinance alternative: quotes, ratios, OHLCV history, financial statements, holders, news. One charge per ticker, no API key. Use when you are replacing yfinance or reading Yahoo Finance pages: quotes, ratios, OHLCV history, financial statements, holders and news, charged once per… Runs on Apify as benthepythondev/yahoo-finance-scraper at $0.00375 per result + $0.005 per Actor start."
 ---
 
-# Yahoo Finance Scraper: yfinance Alternative, Financials & News
+# Yahoo Finance Scraper: yfinance Alternative, Quotes
 
 Yahoo Finance scraper and yfinance alternative: quotes, ratios, OHLCV history, financial statements, holders, news. One charge per ticker, no API key.
 
 - Actor: [benthepythondev/yahoo-finance-scraper](https://apify.com/benthepythondev/yahoo-finance-scraper?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.41 of version 1.0, 2026-12-07
-- Price: $0.002 per dataset row
+- Build read: 1.0.44 of version 1.0, 2026-12-19
+- Price: $0.00375 per result + $0.005 per Actor start
 
 ## When to use
 
@@ -75,7 +75,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.002 per dataset row. 1,000 rows cost about $2.00 at the price read for this build.
+$0.00375 per result + $0.005 per Actor start. 1,000 rows cost about $3.755 plus one $0.005 Actor start at the price read for this build.
 
 ## Attribution
 

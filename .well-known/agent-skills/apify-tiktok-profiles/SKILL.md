@@ -1,6 +1,6 @@
 ---
 name: apify-tiktok-profiles
-description: "Export public TikTok profiles to CSV or JSON: exact followers, likes, bios, business category and the latest videos with play counts. No login needed. Use when you export public TikTok profiles with exact follower and like counts, bios, business category and the latest videos with play counts, without a… Runs on Apify as benthepythondev/tiktok-profile-scraper at $0.0015 per dataset row."
+description: "Export public TikTok profiles to CSV or JSON: exact followers, likes, bios, business category and the latest videos with play counts. No login needed. Use when you export public TikTok profiles with exact follower and like counts, bios, business category and the latest videos with play counts, without a… Runs on Apify as benthepythondev/tiktok-profile-scraper at $0.003 per result + $0.005 per Actor start."
 ---
 
 # TikTok Profile Scraper - Followers, Likes & Bios
@@ -8,8 +8,8 @@ description: "Export public TikTok profiles to CSV or JSON: exact followers, lik
 Export public TikTok profiles to CSV or JSON: exact followers, likes, bios, business category and the latest videos with play counts. No login needed.
 
 - Actor: [benthepythondev/tiktok-profile-scraper](https://apify.com/benthepythondev/tiktok-profile-scraper?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.27 of version 1.0, 2026-12-07
-- Price: $0.0015 per dataset row
+- Build read: 1.0.30 of version 1.0, 2026-12-19
+- Price: $0.003 per result + $0.005 per Actor start
 
 ## When to use
 
@@ -56,6 +56,7 @@ The Actor's own example input, copied from its current build:
 
 | Input | Type | Default or range | What it does |
 | --- | --- | --- | --- |
+| `preset` | string | one of `none`, `weekly_creator_snapshot`; default `none` | Optional bounded preset for repeat snapshots of the same profiles. Weekly creator snapshot fills unset fields (1000ms delay, recent videos with per-video stats for at… |
 | `profiles` | array | default `nasa`; at most 50 items | One to 10,000 usernames, @handles or canonical HTTPS profile URLs. Duplicate handles are looked up once. Video URLs and shortened share links are not accepted. |
 | `maxProfiles` | integer | default `3`; range 0-10000 | Maximum unique profiles to look up after duplicate removal. Zero processes the supplied list, up to 10,000 entries. |
 | `delayBetweenRequests` | integer | default `500`; range 0-10000 | Delay in milliseconds between requests to avoid rate limiting. Recommended: 500-1000ms |
@@ -67,7 +68,7 @@ The Actor's own example input, copied from its current build:
 
 Fields in the output example the Actor's README documents, in its order:
 
-`username`, `user_id`, `nickname`, `followers`, `following`, `likes`, `video_count`, `verified`, `bio_link`, `business_account`, `business_category`, `recent_videos`, `recent_avg_plays`, `recent_median_plays`, `posts_per_week`, `last_post_at`, `scraped_at`, `success`
+`username`, `user_id`, `nickname`, `followers`, `following`, `likes`, `video_count`, `bio`, `bio_link`, `avatar_url`, `verified`, `private_account`, `business_account`, `business_category`, `tiktok_shop_seller`, `recent_videos`, `id`, `url`, `description`, `plays`, `posted_at`, `pinned`, `cover_url`, `video_url`
 
 ```bash
 curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN&format=json&clean=true&limit=100" \
@@ -76,7 +77,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.0015 per dataset row. 1,000 rows cost about $1.50 at the price read for this build.
+$0.003 per result + $0.005 per Actor start. 1,000 rows cost about $3.005 plus one $0.005 Actor start at the price read for this build.
 
 ## Attribution
 

@@ -76,12 +76,29 @@ def money(value: float) -> str:
     return f"${text}"
 
 
-def price_parts(actor: dict) -> list[tuple[str, float | None]]:
-    """(label, usd) per billed event, longest list first; None means priced per run."""
+def current_pricing(actor: dict) -> dict | None:
+    """The pricing entry in force now: the latest whose startedAt is not in the future."""
     infos = actor.get("pricingInfos") or []
     if not infos:
+        return None
+    now = datetime.now(timezone.utc).isoformat()
+    past = [i for i in infos if (i.get("startedAt") or "") <= now]
+    return max(past, key=lambda i: i.get("startedAt") or "") if past else min(
+        infos, key=lambda i: i.get("startedAt") or "")
+
+
+def event_price(ev: dict) -> float | None:
+    price = ev.get("eventPriceUsd")
+    if price is None:
+        price = ((ev.get("eventTieredPricingUsd") or {}).get("FREE") or {}).get("tieredEventPriceUsd")
+    return float(price) if price is not None else None
+
+
+def price_parts(actor: dict) -> list[tuple[str, float | None]]:
+    """(label, usd) per billed event, longest list first; None means priced per run."""
+    info = current_pricing(actor)
+    if not info:
         return []
-    info = infos[0]
     model = info.get("pricingModel")
     if model == "PRICE_PER_DATASET_ITEM":
         per = info.get("pricePerUnitUsd")
@@ -92,8 +109,7 @@ def price_parts(actor: dict) -> list[tuple[str, float | None]]:
     out = []
     for key, ev in events.items():
         label = labels.get(key) or (ev.get("eventTitle") or key).lower()
-        price = ev.get("eventPriceUsd")
-        out.append((label, float(price) if price is not None else None))
+        out.append((label, event_price(ev)))
     return out
 
 
@@ -204,7 +220,7 @@ def output_fields(build: dict) -> list[str]:
 
     readme = build.get("readme") or ""
     for match in re.finditer(r"^(#{2,4})\s*([^\n]*)\n(.*?)(?=^\1?#{2,4}\s|\Z)", readme, re.M | re.S):
-        if not DOC_HEADING.search(match.group(2)):
+        if re.search(r"\binput", match.group(2), re.I) or not DOC_HEADING.search(match.group(2)):
             continue
         body = match.group(3)
         for block in re.findall(r"```json\s*(.*?)```", body, re.S):

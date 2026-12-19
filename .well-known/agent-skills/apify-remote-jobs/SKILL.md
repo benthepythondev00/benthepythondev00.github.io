@@ -1,6 +1,6 @@
 ---
 name: apify-remote-jobs
-description: "Remote jobs API alternative: aggregate remote listings across 7 boards with verified worldwide vs US-only eligibility proof and new-job monitoring. JSON & CSV. Use when you need remote job rows you can actually apply to: each row is labelled worldwide, region-restricted or unclear, and the employer's own sentence is… Runs on Apify as benthepythondev/remote-jobs-aggregator at $0.015 per dataset row."
+description: "Remote jobs API alternative: aggregate remote listings across 7 boards with verified worldwide vs US-only eligibility proof and new-job monitoring. JSON & CSV. Use when you need remote job rows you can actually apply to: each row is labelled worldwide, region-restricted or unclear, and the employer's own sentence is… Runs on Apify as benthepythondev/remote-jobs-aggregator at $0.0045 per result + $0.005 per Actor start + $0.003 salary extracted."
 ---
 
 # Remote Jobs Scraper: Worldwide vs US-only Filter, 7 Boards
@@ -8,8 +8,8 @@ description: "Remote jobs API alternative: aggregate remote listings across 7 bo
 Remote jobs API alternative: aggregate remote listings across 7 boards with verified worldwide vs US-only eligibility proof and new-job monitoring. JSON & CSV.
 
 - Actor: [benthepythondev/remote-jobs-aggregator](https://apify.com/benthepythondev/remote-jobs-aggregator?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.91 of version 1.0, 2026-12-07
-- Price: $0.015 per dataset row
+- Build read: 1.0.95 of version 1.0, 2026-12-19
+- Price: $0.0045 per result + $0.005 per Actor start + $0.003 salary extracted
 
 ## When to use
 
@@ -88,7 +88,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.015 per dataset row. 1,000 rows cost about $15.00 at the price read for this build.
+$0.0045 per result + $0.005 per Actor start + $0.003 salary extracted. 1,000 rows cost about $4.505 plus one $0.005 Actor start at the price read for this build.
 
 ## Attribution
 

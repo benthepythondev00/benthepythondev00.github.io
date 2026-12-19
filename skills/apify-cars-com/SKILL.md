@@ -1,6 +1,6 @@
 ---
 name: apify-cars-com
-description: "Scrape Cars.com listings: price, mileage, VIN, specs, CARFAX, dealer info, photos, deal ratings & flip scores. Search by ZIP or URL. Export JSON/CSV/Excel. Use when you need Cars.com listings with price, mileage, VIN, specs, CARFAX, dealer details, deal ratings and flip scores, searched by ZIP or by a search URL. Runs on Apify as benthepythondev/cars-com-scraper at $0.0025 per dataset row."
+description: "Scrape Cars.com listings: price, mileage, VIN, specs, CARFAX, dealer info, photos, deal ratings & flip scores. Search by ZIP or URL. Export JSON/CSV/Excel. Use when you need Cars.com listings with price, mileage, VIN, specs, CARFAX, dealer details, deal ratings and flip scores, searched by ZIP or by a search URL. Runs on Apify as benthepythondev/cars-com-scraper at $0.0025 per result + $0.00005 per Actor start."
 ---
 
 # Cars.com Scraper - Vehicle Data & Deal Finder
@@ -8,8 +8,8 @@ description: "Scrape Cars.com listings: price, mileage, VIN, specs, CARFAX, deal
 Scrape Cars.com listings: price, mileage, VIN, specs, CARFAX, dealer info, photos, deal ratings & flip scores. Search by ZIP or URL. Export JSON/CSV/Excel.
 
 - Actor: [benthepythondev/cars-com-scraper](https://apify.com/benthepythondev/cars-com-scraper?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.57 of version 1.0, 2026-12-07
-- Price: $0.0025 per dataset row
+- Build read: 1.0.58 of version 1.0, 2026-12-19
+- Price: $0.0025 per result + $0.00005 per Actor start
 
 ## When to use
 
@@ -81,7 +81,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.0025 per dataset row. 1,000 rows cost about $2.50 at the price read for this build.
+$0.0025 per result + $0.00005 per Actor start. 1,000 rows cost about $2.50005 plus one $0.00005 Actor start at the price read for this build.
 
 ## Attribution
 

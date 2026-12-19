@@ -1,6 +1,6 @@
 ---
 name: apify-favicon-extractor
-description: "Get favicons and logos from a list of domains in bulk: best icon size, apple-touch and manifest icons, PNG download, og:image. $2 per 1,000 sites. Use when you have a list of domains and need each site's best icon or logo at the largest size available, plus apple-touch, manifest icons and og:image, as a… Runs on Apify as benthepythondev/favicon-extractor at $0.00005 per Actor start + $0.001 per result."
+description: "Get favicons and logos from a list of domains in bulk: best icon size, apple-touch and manifest icons, PNG download, og:image. $2 per 1,000 sites. Use when you have a list of domains and need each site's best icon or logo at the largest size available, plus apple-touch, manifest icons and og:image, as a… Runs on Apify as benthepythondev/favicon-extractor at $0.005 per Actor start + $0.0018 per result."
 ---
 
 # Favicon Extractor: Bulk Favicon & Logo from Domain
@@ -8,8 +8,8 @@ description: "Get favicons and logos from a list of domains in bulk: best icon s
 Get favicons and logos from a list of domains in bulk: best icon size, apple-touch and manifest icons, PNG download, og:image. $2 per 1,000 sites.
 
 - Actor: [benthepythondev/favicon-extractor](https://apify.com/benthepythondev/favicon-extractor?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.19 of version 1.0, 2026-12-07
-- Price: $0.00005 per Actor start + $0.001 per result
+- Build read: 1.0.21 of version 1.0, 2026-12-19
+- Price: $0.005 per Actor start + $0.0018 per result
 
 ## When to use
 
@@ -76,7 +76,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.00005 per Actor start + $0.001 per result. 1,000 rows cost about $1.00005 plus one $0.00005 Actor start at the price read for this build.
+$0.005 per Actor start + $0.0018 per result. 1,000 rows cost about $1.805 plus one $0.005 Actor start at the price read for this build.
 
 ## Attribution
 

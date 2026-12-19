@@ -76,6 +76,78 @@
       "name": "apify-tiktok-profiles",
       "use": "You export public TikTok profiles with exact follower and like counts, bios, business category and the latest videos with play counts, without a login.",
       "notFor": "private accounts, direct messages, or video downloads (instagram-video-downloader covers Instagram video only)"
+    },
+    {
+      "actor": "x-profile-scraper",
+      "name": "apify-x-profiles",
+      "use": "You need X (Twitter) profiles without an account or API key: bio, followers, verification, join date, pictures and the latest posts a logged-out visitor sees with likes, reposts, replies and views.",
+      "notFor": "full post history, follower lists, search or replies to a post; this reads the profile record and the posts shown on the profile page"
+    },
+    {
+      "actor": "casa-it-scraper",
+      "name": "apify-casa-it",
+      "use": "You need Italian property listings from Casa.it for sale or rent: price, surface, rooms, floor, full address, coordinates, energy class, photos and the listing agency's phone and office address.",
+      "notFor": "portals outside Italy, or listings that Casa.it does not publish; includeDetails opens each listing page for the agency contact and price per square metre"
+    },
+    {
+      "actor": "facebook-profile-scraper",
+      "name": "apify-facebook-profiles",
+      "use": "You need what a logged-out visitor sees on public Facebook profiles and Pages: exact follower count, bio, verified badge, work, education, city, links, published email, phone, address and latest post date.",
+      "notFor": "private profiles, friends-only content, follower lists or posts; this reads the public profile card only"
+    },
+    {
+      "actor": "relocate-me-jobs-scraper",
+      "name": "apify-relocate-me-jobs",
+      "use": "You want Relocate.me tech jobs that mention relocation support or visa sponsorship, with title, company, country, city, description and listing link, searched by keyword or a Relocate.me URL.",
+      "notFor": "general job boards or remote-only listings; Relocate.me carries a smaller set focused on international roles"
+    },
+    {
+      "actor": "threads-user-posts-scraper",
+      "name": "apify-threads-user-posts",
+      "use": "You need every public post, reply or repost of a Threads account back to its first, with text, dates, likes, replies, reposts, media and links; set postedAfter and postedBefore for a date window.",
+      "notFor": "private accounts, DMs or search across Threads; it reads the posts, replies and reposts tabs of the accounts you name"
+    },
+    {
+      "actor": "expired-domains-scraper",
+      "name": "apify-expired-domains",
+      "use": "You are sourcing expired or deleted domains from ExpiredDomains.net and need backlinks, domain pop, Archive.org age, drop date, WHOIS status and TLD flags, filtered by TLD, backlinks, age or name length before saving.",
+      "notFor": "live domain registration, appraisal or purchase flows; it reads the public listing tables and can open a domain's ExpiredDomains search page"
+    },
+    {
+      "actor": "socialblade-scraper",
+      "name": "apify-socialblade",
+      "use": "You are vetting or benchmarking YouTube, TikTok, Instagram and Twitch creators and need SocialBlade grade, ranks, audience counts and up to 15 days of daily history, or the platform ranking list.",
+      "notFor": "private analytics or a creator's real-time view count; SocialBlade publishes the stats and history this returns"
+    },
+    {
+      "actor": "snapchat-stories-scraper",
+      "name": "apify-snapchat-stories",
+      "use": "You need the public Snapchat stories and saved highlights of creators as rows: media link, preview, type, timestamp, location and creator profile, with active stories kept separate from curated highlights.",
+      "notFor": "friends-only Snaps, private accounts, messages or a complete historical archive; it reads only what anonymous public profile pages expose"
+    },
+    {
+      "actor": "stock-sentiment-intelligence",
+      "name": "apify-stock-sentiment",
+      "use": "You want to see which stocks or crypto tickers Reddit is talking about now: mentions and upvotes in 24 hours, rank change, mention growth and a BULLISH, BEARISH or NEUTRAL signal from WallStreetBets, r/stocks and r/investing.",
+      "notFor": "price quotes, order books or trading signals by themselves; the sentiment comes from Reddit mentions and may lag the market"
+    },
+    {
+      "actor": "craigslist-real-estate-scraper",
+      "name": "apify-craigslist-real-estate",
+      "use": "You need Craigslist FSBO homes, apartments or rooms in a city with price, beds, baths, photos and owner contact flags, plus optional monitor mode that emits only new listings and price drops with neighborhood rent medians and a 0 to 100 lead score.",
+      "notFor": "rental portals other than Craigslist, or proving a listing is still live without a new run; monitor mode only tracks what the Actor has seen before"
+    },
+    {
+      "actor": "instagram-highlights-scraper",
+      "name": "apify-instagram-highlights",
+      "use": "You need the story highlights of public Instagram profiles: titles, covers, dates and every story inside with image, video, link stickers and mentions, without a login. Pass highlightUrls to read a specific highlight beyond the first ten shown on a profile.",
+      "notFor": "private accounts, unsaved active stories, or a profile's posts and followers"
+    },
+    {
+      "actor": "tiktok-scraper",
+      "name": "apify-tiktok-videos",
+      "use": "You need TikTok profile videos or single videos with exact dates, views, likes, shares, saves, sound and author bio, optionally with comments and transcripts, without a login or browser.",
+      "notFor": "hashtag, keyword or music search, related videos and follower lists; TikTok serves those to signed requests and this Actor reads profiles and single videos only"
     }
   ]
 }

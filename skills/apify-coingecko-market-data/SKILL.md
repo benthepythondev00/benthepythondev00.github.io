@@ -1,6 +1,6 @@
 ---
 name: apify-coingecko-market-data
-description: "Scrape CoinGecko crypto data: live prices, market caps, historical charts, trending coins & categories. Bitcoin, Ethereum & more. No API key. Export JSON/CSV. Use when you need CoinGecko market data without an API key: live prices, market caps, historical charts, trending coins and categories. Runs on Apify as benthepythondev/crypto-intelligence at $0.001 per dataset row."
+description: "Scrape CoinGecko crypto data: live prices, market caps, historical charts, trending coins & categories. Bitcoin, Ethereum & more. No API key. Export JSON/CSV. Use when you need CoinGecko market data without an API key: live prices, market caps, historical charts, trending coins and categories. Runs on Apify as benthepythondev/crypto-intelligence at $0.001 per result + $0.00005 per Actor start."
 ---
 
 # 🪙 Crypto Intelligence - CoinGecko Market Data
@@ -8,8 +8,8 @@ description: "Scrape CoinGecko crypto data: live prices, market caps, historical
 Scrape CoinGecko crypto data: live prices, market caps, historical charts, trending coins & categories. Bitcoin, Ethereum & more. No API key. Export JSON/CSV.
 
 - Actor: [benthepythondev/crypto-intelligence](https://apify.com/benthepythondev/crypto-intelligence?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.12 of version 1.0, 2026-12-07
-- Price: $0.001 per dataset row
+- Build read: 1.0.16 of version 1.0, 2026-12-19
+- Price: $0.001 per result + $0.00005 per Actor start
 
 ## When to use
 
@@ -78,7 +78,9 @@ The Actor's own example input, copied from its current build:
 
 ## Output
 
-The README documents the dataset on the Actor page; read it with the call below.
+Fields in the output example the Actor's README documents, in its order:
+
+`coin_id`, `last_updated_at`, `id`, `symbol`, `name`, `image`, `current_price`, `market_cap`, `market_cap_rank`, `fully_diluted_valuation`, `total_volume`, `high_24h`, `low_24h`, `price_change_24h`, `market_cap_change_24h`, `market_cap_change_percentage_24h`, `circulating_supply`, `total_supply`, `max_supply`, `ath`, `ath_change_percentage`, `ath_date`, `atl`, `atl_change_percentage`
 
 ```bash
 curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN&format=json&clean=true&limit=100" \
@@ -87,7 +89,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.001 per dataset row. 1,000 rows cost about $1.00 at the price read for this build.
+$0.001 per result + $0.00005 per Actor start. 1,000 rows cost about $1.00005 plus one $0.00005 Actor start at the price read for this build.
 
 ## Attribution
 

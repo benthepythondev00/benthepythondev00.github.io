@@ -1,6 +1,6 @@
 ---
 name: apify-best-buy-prices
-description: "Best Buy API alternative: export product prices, deals, open-box offers and SKUs, or schedule it to catch new deals and price drops automatically. JSON & CSV. Use when you track Best Buy prices: product rows with price, deals, open-box offers and SKU, and a scheduled monitor that flags new deals and price drops. Runs on Apify as benthepythondev/bestbuy-scraper at $0.0025 per dataset row."
+description: "Best Buy API alternative: export product prices, deals, open-box offers and SKUs, or schedule it to catch new deals and price drops automatically. JSON & CSV. Use when you track Best Buy prices: product rows with price, deals, open-box offers and SKU, and a scheduled monitor that flags new deals and price drops. Runs on Apify as benthepythondev/bestbuy-scraper at $0.004 per result + $0.00005 per Actor start."
 ---
 
 # Best Buy Scraper + Price Change Monitor: Deals & Open-Box
@@ -8,8 +8,8 @@ description: "Best Buy API alternative: export product prices, deals, open-box o
 Best Buy API alternative: export product prices, deals, open-box offers and SKUs, or schedule it to catch new deals and price drops automatically. JSON & CSV.
 
 - Actor: [benthepythondev/bestbuy-scraper](https://apify.com/benthepythondev/bestbuy-scraper?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.43 of version 1.0, 2026-12-07
-- Price: $0.0025 per dataset row
+- Build read: 1.0.48 of version 1.0, 2026-12-19
+- Price: $0.004 per result + $0.00005 per Actor start
 
 ## When to use
 
@@ -79,7 +79,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.0025 per dataset row. 1,000 rows cost about $2.50 at the price read for this build.
+$0.004 per result + $0.00005 per Actor start. 1,000 rows cost about $4.00005 plus one $0.00005 Actor start at the price read for this build.
 
 ## Attribution
 

@@ -1,15 +1,15 @@
 ---
 name: apify-zumper-rentals
-description: "Export Zumper apartment and house rentals for any US city. Schedule it to catch new listings and rent changes with the previous price. JSON, CSV, API. Use when you export Zumper rentals for a US city, or schedule it so new listings and rent changes arrive with the previous price attached. Runs on Apify as benthepythondev/zumper-rental-scraper at $0.015 per dataset row."
+description: "Zumper rental scraper with built-in rent-drop monitor and scheduled rental data feed. Catch US apartment rent cuts with previous price as JSON, CSV, or API. Use when you export Zumper rentals for a US city, or schedule it so new listings and rent changes arrive with the previous price attached. Runs on Apify as benthepythondev/zumper-rental-scraper at $0.015 per result + $0.00005 per Actor start + $0.01 contact phone."
 ---
 
-# Zumper Scraper: Apartments for Rent + Rent Change Monitor
+# Zumper Rental Scraper: Rent Drop Monitor & Apartment Feed
 
-Export Zumper apartment and house rentals for any US city. Schedule it to catch new listings and rent changes with the previous price. JSON, CSV, API.
+Zumper rental scraper with built-in rent-drop monitor and scheduled rental data feed. Catch US apartment rent cuts with previous price as JSON, CSV, or API.
 
 - Actor: [benthepythondev/zumper-rental-scraper](https://apify.com/benthepythondev/zumper-rental-scraper?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.1.64 of version 1.1, 2026-12-07
-- Price: $0.015 per dataset row
+- Build read: 1.1.72 of version 1.1, 2026-12-19
+- Price: $0.015 per result + $0.00005 per Actor start + $0.01 contact phone
 
 ## When to use
 
@@ -72,7 +72,7 @@ The Actor's own example input, copied from its current build:
 
 Fields in the output example the Actor's README documents, in its order:
 
-`listing_id`, `name`, `city`, `state`, `zipcode`, `price_min`, `price_max`, `beds_min`, `beds_max`, `lead_score`, `url`, `scraped_at`
+`source`, `scraped_at`, `listing_id`, `url`, `name`, `address`, `city`, `state`, `zipcode`, `neighborhood`, `latitude`, `longitude`, `price_min`, `price_max`, `beds_min`, `beds_max`, `baths_min`, `baths_max`, `rating`, `property_type`, `amenities`, `pets_allowed`, `phone`, `agent_name`
 
 ```bash
 curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN&format=json&clean=true&limit=100" \
@@ -81,7 +81,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.015 per dataset row. 1,000 rows cost about $15.00 at the price read for this build.
+$0.015 per result + $0.00005 per Actor start + $0.01 contact phone. 1,000 rows cost about $15.00005 plus one $0.00005 Actor start at the price read for this build.
 
 ## Attribution
 

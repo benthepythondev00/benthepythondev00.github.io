@@ -1,6 +1,6 @@
 ---
 name: apify-tech-stack-detector
-description: "Find a website's email provider and connected SaaS tools from DNS, plus its CMS, frameworks, analytics, payments and CDN. Bulk URLs, JSON, CSV and API. Use when you are qualifying a list of domains and need the email provider and SaaS tools read from DNS, plus CMS, frameworks, analytics, payments and CDN from… Runs on Apify as benthepythondev/tech-stack-detector at $0.0025 per dataset row."
+description: "Find a website's email provider and connected SaaS tools from DNS, plus its CMS, frameworks, analytics, payments and CDN. Bulk URLs, JSON, CSV and API. Use when you are qualifying a list of domains and need the email provider and SaaS tools read from DNS, plus CMS, frameworks, analytics, payments and CDN from… Runs on Apify as benthepythondev/tech-stack-detector at $0.002875 per result + $0.00005 per Actor start."
 ---
 
 # Tech Stack Detector - Wappalyzer & BuiltWith Alternative
@@ -8,8 +8,8 @@ description: "Find a website's email provider and connected SaaS tools from DNS,
 Find a website's email provider and connected SaaS tools from DNS, plus its CMS, frameworks, analytics, payments and CDN. Bulk URLs, JSON, CSV and API.
 
 - Actor: [benthepythondev/tech-stack-detector](https://apify.com/benthepythondev/tech-stack-detector?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.39 of version 1.0, 2026-12-07
-- Price: $0.0025 per dataset row
+- Build read: 1.0.44 of version 1.0, 2026-12-19
+- Price: $0.002875 per result + $0.00005 per Actor start
 
 ## When to use
 
@@ -57,7 +57,7 @@ The Actor's own example input, copied from its current build:
 | Input | Type | Default or range | What it does |
 | --- | --- | --- | --- |
 | `urls` | array | default `https://stripe.com`; at most 10000 items | List of website URLs to analyze. Can include or omit https:// |
-| `maxUrls` | integer | default `1`; range 0-10000 | Maximum number of URLs to analyze (0 = unlimited) |
+| `maxUrls` | integer | default `0`; range 0-10000 | Maximum number of URLs to analyze (0 = unlimited) |
 | `includeDns` | boolean | default true | Also read each domain's MX and TXT records (SPF and domain verification tokens) to find the email provider (Google Workspace, Microsoft 365, Zoho...), email senders… |
 
 ## Output
@@ -73,7 +73,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.0025 per dataset row. 1,000 rows cost about $2.50 at the price read for this build.
+$0.002875 per result + $0.00005 per Actor start. 1,000 rows cost about $2.87505 plus one $0.00005 Actor start at the price read for this build.
 
 ## Attribution
 
