@@ -62,15 +62,20 @@ def unicode_table(headers: Sequence[str], rows: Sequence[Sequence[object]]) -> s
     return "\n".join(out)
 
 
-def _ticker_row(entity: Dict[str, object]) -> List[object]:
+def _momentum_column(rows: Sequence[Dict[str, object]]) -> List[str]:
+    return ["Momentum"] if any("momentum_signal" in row for row in rows) else []
+
+
+def _ticker_row(entity: Dict[str, object], show_momentum: bool) -> List[object]:
     return [
         entity["ticker"],
         entity["name"],
         signed(entity["sentiment_index"]),
         signed(entity["prior_sentiment_index"]),
         signed(entity["sentiment_delta"]),
-        entity["direction"],
-        entity["label"],
+        entity["direction"] or "n/a",
+        entity["label"] or "n/a",
+        *([entity.get("momentum_signal", "n/a")] if show_momentum else []),
         number(entity["mentions_24h"]),
         signed_pct(entity["mention_change_pct"]),
         entity["rank"] if entity["rank"] is not None else "-",
@@ -80,6 +85,7 @@ def _ticker_row(entity: Dict[str, object]) -> List[object]:
 
 def analysis_markdown(result: Dict[str, object], entities: Sequence[Dict[str, object]]) -> str:
     m = result["metrics"]
+    momentum = _momentum_column(entities)
     lines = [
         f"# Stock sentiment report ({result['as_of']})",
         "",
@@ -140,11 +146,18 @@ def analysis_markdown(result: Dict[str, object], entities: Sequence[Dict[str, ob
         "## Tickers in the current window",
         "",
     ]
+    if "scored_current" in m:
+        lines.extend([
+            "Actor momentum reflects 24-hour mention growth and rank movement. "
+            f"Only separate sentiment scores enter the index ({m['scored_current']} current, "
+            f"{m['scored_prior']} prior). Mentions use the latest snapshot per ticker.",
+            "",
+        ])
     if entities:
         lines.append(
             markdown_table(
-                ["Ticker", "Name", "Index", "Prior", "Delta", "Direction", "Label", "Mentions", "Change", "Rank", "Obs"],
-                [_ticker_row(e) for e in entities],
+                ["Ticker", "Name", "Index", "Prior", "Delta", "Direction", "Label", *momentum, "Mentions", "Change", "Rank", "Obs"],
+                [_ticker_row(e, bool(momentum)) for e in entities],
             )
         )
     else:
@@ -183,7 +196,9 @@ def analysis_markdown(result: Dict[str, object], entities: Sequence[Dict[str, ob
             "## How the numbers are calculated",
             "",
             "- The current window covers the window_days calendar days ending on the as-of date; the prior window is the same length immediately before it.",
-            "- Each observation score is 100 for bullish, 0 for neutral and -100 for bearish. When a `sentiment_score` or `metric_value` column is present, that number from -100 to 100 is used instead.",
+            ("- Actor labels never supply a sentiment score. Use an independent `sentiment_score` or `metric_value` from -100 to 100."
+             if "scored_current" in m else
+             "- Each observation score is 100 for bullish, 0 for neutral and -100 for bearish. When a `sentiment_score` or `metric_value` column is present, that number from -100 to 100 is used instead."),
             "- A ticker sentiment index is the mean observation score weighted by `mentions_24h` in the window. Rows without mentions get a weight of 1. When every weight is zero, the plain mean is used.",
             "- The change compares the current index with the prior-window index. New tickers with no prior observations have no delta.",
             "- Alert points come from the bearish index, the drop against the prior window, mention change, rank gain, mixed bullish and bearish observations, and thin coverage. Adjust weights in `alert-config.json`.",
@@ -196,16 +211,18 @@ def analysis_markdown(result: Dict[str, object], entities: Sequence[Dict[str, ob
 def entity_table(rows: Sequence[Dict[str, object]]) -> str:
     if not rows:
         return "No matching tickers in the current window.\n"
+    momentum = _momentum_column(rows)
     return unicode_table(
-        ["Ticker", "Label", "Index", "Prior", "Delta", "Dir", "Mentions", "Change", "Rank", "Obs"],
+        ["Ticker", "Label", *momentum, "Index", "Prior", "Delta", "Dir", "Mentions", "Change", "Rank", "Obs"],
         [
             [
                 r["ticker"],
-                r["label"],
+                r["label"] or "n/a",
+                *([r.get("momentum_signal", "n/a")] if momentum else []),
                 signed(r["sentiment_index"]),
                 signed(r["prior_sentiment_index"]),
                 signed(r["sentiment_delta"]),
-                r["direction"],
+                r["direction"] or "n/a",
                 number(r["mentions_24h"]),
                 signed_pct(r["mention_change_pct"]),
                 r["rank"] if r["rank"] is not None else "-",
@@ -219,13 +236,15 @@ def entity_table(rows: Sequence[Dict[str, object]]) -> str:
 def alert_table(rows: Sequence[Dict[str, object]]) -> str:
     if not rows:
         return "No matching alerts in the current window.\n"
+    momentum = _momentum_column(rows)
     return unicode_table(
-        ["Ticker", "Score", "Band", "Index", "Delta", "Next step", "Signals"],
+        ["Ticker", "Score", "Band", *momentum, "Index", "Delta", "Next step", "Signals"],
         [
             [
                 r["ticker"],
                 r["alert_score"],
                 r["alert_band"],
+                *([r.get("momentum_signal", "n/a")] if momentum else []),
                 signed(r["sentiment_index"]),
                 signed(r["sentiment_delta"]),
                 r["next_step"],
@@ -276,6 +295,8 @@ ALERT_COLUMNS = [
 
 def rows_csv(rows: Sequence[Dict[str, object]], columns: Sequence[str]) -> str:
     out = io.StringIO()
+    if _momentum_column(rows):
+        columns = [*columns, "momentum_signal"]
     writer = csv.DictWriter(out, fieldnames=list(columns), extrasaction="ignore", lineterminator="\n")
     writer.writeheader()
     for row in rows:

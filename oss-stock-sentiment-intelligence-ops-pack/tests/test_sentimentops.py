@@ -285,7 +285,123 @@ class ValidationTest(unittest.TestCase):
         self.assertIn("days: must be >= 1", ctx.exception.errors[0])
 
 
+class ActorExportTest(unittest.TestCase):
+    actor = ASSET_ROOT / "tests" / "fixtures" / "actor.csv"
+
+    def test_all_five_actor_labels_describe_momentum_only(self):
+        observations = core.read_observations(self.actor, as_of=AS_OF)
+        self.assertTrue(all(o.score is None and not o.signal for o in observations))
+        entities = core.entity_rows(observations, AS_OF)
+        self.assertEqual([e["momentum_signal"] for e in entities], [
+            "STRONG_BULLISH", "BULLISH", "NEUTRAL", "BEARISH", "STRONG_BEARISH",
+        ])
+        for e in entities:
+            for field in ("sentiment_index", "prior_sentiment_index", "sentiment_delta",
+                          "direction", "label", "latest_signal"):
+                self.assertIsNone(e[field], (e["ticker"], field))
+            self.assertFalse(e["mixed_signals"])
+        self.assertEqual(core.entity_rows(observations, AS_OF, label="neutral"), [])
+        # AURG changed feeds. Keep the actor's 24h change, without comparing across feeds.
+        self.assertIsNone(entities[0]["mentions_prior"])
+        self.assertIsNone(entities[0]["rank_prior"])
+        self.assertEqual(entities[0]["mention_change_pct"], 300)
+        self.assertEqual(entities[0]["rank_gain"], 7)
+        result = core.analyze(observations, AS_OF)
+        for key in ("top_bullish", "top_bearish", "top_rising", "top_falling"):
+            self.assertIsNone(result[key])
+        for key in ("weighted_index_overall", "prior_index_overall", "overall_delta"):
+            self.assertIsNone(result["metrics"][key])
+        for key in ("bullish_tickers", "neutral_tickers", "bearish_tickers", "scored_current", "scored_prior"):
+            self.assertEqual(result["metrics"][key], 0)
+        self.assertEqual(result["metrics"]["total_mentions_current"], 185)
+        alerts = result["top_alerts"]
+        self.assertEqual(alerts[0]["alert_score"], 45)  # surge + rank + coverage
+        self.assertNotIn("positive", alerts[0]["next_step"])
+        self.assertEqual({a["ticker"]: a["alert_score"] for a in alerts}["KRVA"], 20)
+
+    def test_independent_scores_exclude_unscored_weights_and_actor_labels(self):
+        header = "ticker,scraped_at,sentiment_signal,rank_change,mentions_24h,sentiment_score\n"
+        body = (
+            "AURG,2026-12-07,BEARISH,0,10,20\n"
+            "AURG,2026-12-13,BULLISH,0,10,-40\n"
+            "AURG,2026-12-14,BEARISH,-2,900,\n"
+            "AURG,2026-12-15,BULLISH,0,30,-60\n"
+            "BRVQ,2026-12-15,NEUTRAL,0,100,\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            observations = core.read_observations(write_csv(Path(tmp), body, header), AS_OF)
+        scored, unscored = core.entity_rows(observations, AS_OF)
+        self.assertEqual(scored["sentiment_index"], -55)
+        self.assertEqual(scored["sentiment_delta"], -75)
+        self.assertEqual(scored["latest_signal"], "bearish")
+        self.assertEqual(scored["momentum_signal"], "BULLISH")
+        self.assertFalse(scored["mixed_signals"])
+        self.assertIsNone(unscored["sentiment_index"])
+        metrics = core.analyze(observations, AS_OF)["metrics"]
+        self.assertEqual(metrics["weighted_index_overall"], -55)
+        self.assertEqual(metrics["scored_current"], 2)
+        self.assertEqual(metrics["total_mentions_current"], 130)
+
+    def test_actor_rejects_unknown_signals_and_invalid_independent_scores(self):
+        header = "ticker,scraped_at,sentiment_signal,mentions_24h_ago,metric_value\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = write_csv(Path(tmp), "AURG,2026-12-15,MAYBE,1,\nBRVQ,2026-12-15,BULLISH,1,nan\n", header)
+            with self.assertRaises(core.ValidationError) as ctx:
+                core.read_observations(path, AS_OF)
+        self.assertIn("MAYBE", ctx.exception.errors[0])
+        self.assertIn("finite number", ctx.exception.errors[1])
+
+    def test_actor_zero_prior_rank_does_not_create_a_rank_change(self):
+        header = "ticker,scraped_at,sentiment_signal,mentions_24h_ago,rank,rank_24h_ago\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = write_csv(Path(tmp), "AURG,2026-12-15,NEUTRAL,0,9,0\n", header)
+            row, = core.entity_rows(core.read_observations(path, AS_OF), AS_OF)
+        self.assertIsNone(row["rank_gain"])
+        self.assertIsNone(row["label"])
+
+    def test_actor_cli_formats_keep_momentum_separate(self):
+        args = (str(self.actor), "--as-of", AS_OF.isoformat())
+        self.assertIn("0 rows have a separate sentiment score", run_cli("validate", *args).stdout)
+        report = run_cli("analyze", *args).stdout
+        self.assertIn("Actor momentum", report)
+        self.assertIn("Weighted sentiment index (current) | n/a", report)
+        for command in ("entities", "alerts"):
+            table = run_cli(command, *args).stdout
+            self.assertIn("Momentum", table)
+            self.assertNotIn("None", table)
+            rows = json.loads(run_cli(command, *args, "--format", "json").stdout)
+            self.assertIsNone(rows[0]["latest_signal"])
+            self.assertEqual(rows[0]["momentum_signal"], "STRONG_BULLISH")
+            exported = run_cli(command, *args, "--format", "csv")
+            first = next(csv.DictReader(exported.stdout.splitlines()))
+            self.assertEqual(first["sentiment_index"], "")
+            self.assertEqual(first["momentum_signal"], "STRONG_BULLISH")
+
+
 class SchemaVariantsTest(unittest.TestCase):
+    def test_weekly_scores_and_counts_are_already_aggregated(self):
+        end = date(2026, 9, 14)
+        path = ASSET_ROOT / "tests" / "fixtures" / "weekly.csv"
+        observations = core.read_observations(path, end)
+        aurg, brvq = core.entity_rows(observations, end)
+        self.assertEqual((aurg["prior_sentiment_index"], aurg["sentiment_index"]), (-12.5, 17.5))
+        self.assertEqual((aurg["mentions_prior"], aurg["mentions_24h"], aurg["mention_change_pct"]), (40, 60, 50))
+        self.assertEqual(brvq["mention_change_pct"], 100)
+        metrics = core.analyze(observations, end)["metrics"]
+        self.assertEqual(metrics["total_mentions_current"], 100)
+        self.assertEqual(metrics["weighted_index_overall"], 6.5)
+
+    def test_single_article_weights_do_not_become_window_totals(self):
+        header = "ticker,captured_at,sentiment_score,mentions\n"
+        body = "AURG,2026-12-05,10,1\nAURG,2026-12-14,50,1\nAURG,2026-12-15,-20,1\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            observations = core.read_observations(write_csv(Path(tmp), body, header), AS_OF)
+        row, = core.entity_rows(observations, AS_OF)
+        self.assertEqual(row["sentiment_index"], 15)
+        self.assertEqual(row["observations"], 2)
+        self.assertEqual((row["mentions_prior"], row["mentions_24h"], row["mention_change_pct"]), (1, 1, 0))
+        self.assertEqual(core.analyze(observations, AS_OF)["metrics"]["total_mentions_current"], 1)
+
     def test_paid_pack_observation_schema_is_accepted(self):
         # The paid pack uses id, entity_name, metric_value, currency, captured_at.
         header = "id,entity_name,metric_value,currency,captured_at\n"
