@@ -53,6 +53,7 @@ OFFERS = {
 class Guide:
     slug: str
     title: str
+    description: str
     intro: str
     result: str
     exercise: str
@@ -96,6 +97,7 @@ GUIDES = [
     Guide(
         "saas-onboarding-billing-ops-pack",
         "Reconcile onboarding invoices before renewal review",
+        "Sort open invoices by currency and check SaaS renewals in a practice worksheet.",
         "A provisioned account can still have an open invoice. Separate the billing queue by currency, then check upcoming renewals against a different list.",
         "USD 4,200 and EUR 1,180 need invoice checks.",
         """id,account,amount,currency,stage,expected_review
@@ -117,6 +119,7 @@ OB-1047,Cinder Robotics Corp,4200,USD,Invoice Check,4200""",
     Guide(
         "healthcare-clinic-intake-ops-pack",
         "Build a clinic intake paperwork queue",
+        "Use five paperwork checks to flag missing clinic intake forms in a practice CSV.",
         "Use five administrative checks to find which documents need follow-up. Practice with fictional reference codes only. No patient information is needed.",
         "HC-1002 scores 75, with insurance still open.",
         """intake,form,insurance,consent,referral,records,expected_score
@@ -134,6 +137,7 @@ HC-1012,0,0,0,0,0,0""",
     Guide(
         "zumper-rental-ops-pack",
         "Compare rental concessions and advertised price cuts",
+        "Compare rent cuts and one-time credits over the same lease term in a worksheet.",
         "A lower asking rent can still cost more over the lease. Compare the same unit and term across snapshots before labeling a listing as a price cut.",
         "$1,725 asking rent becomes $1,625 per month.",
         """snapshot,previous_usd,asking_usd,credit_usd,months,sqft,expected_monthly_usd
@@ -153,6 +157,7 @@ Z-02,1725,1725,1200,15,820,1645""",
     Guide(
         "local-seo-aeo-agency-audit-pack",
         "Turn a local search audit into a branch worklist",
+        "Match each branch before grading local search and answer engine signals.",
         "Start with a location match, then decide which profile needs attention. The starter scores local signals out of 60 and answer engine readiness out of 40.",
         "LS-1004 has 19 flags. Start with the business profile.",
         """audit_id,branch,total,expected_grade
@@ -173,7 +178,8 @@ LS-1004,Sample Pet Grooming,0,F""",
     Guide(
         "stock-sentiment-intelligence-ops-pack",
         "Separate mention spikes from sentiment changes",
-        "Compare two seven-day windows ending December 16. A growing conversation can move in either direction. Keep mention counts separate from the signed sentiment index.",
+        "Compare weekly stock mentions and sentiment scores in a spreadsheet.",
+        "Compare two weeks of news coverage in September 2026. A ticker can appear in more stories even as its average sentiment score falls.",
         "BRVQ gained 200% in mentions while its index fell 200 points.",
         """ticker,prior_mentions,latest_mentions,prior_index,current_index,expected_delta
 BRVQ,80,240,100,-100,-200
@@ -191,6 +197,7 @@ CDRA,50,90,0,50,50""",
     Guide(
         "seller-fees-and-return-costs",
         "Reconcile seller fees after a return",
+        "Trace a refund and fee credit to see what a returned order line still costs.",
         "Trace one order through settlement, refund and fee credit. Work at the order-line level so a returned item cannot erase the proceeds from a second item.",
         "A full refund still leaves $7 in costs on line A.",
         """line,sale,fee,refund,fee_credit,return_label,expected_net
@@ -209,6 +216,7 @@ C,60,9,20,3,0,34""",
     Guide(
         "legal-intake-compliance-ops-pack",
         "Route incomplete matter intake records",
+        "Check for duplicates and missing forms before assigning a legal intake inquiry.",
         "Give each fictional inquiry one next administrative step. Check for an existing record before asking a coordinator to repeat an intake request.",
         "Four submissions leave one handoff for staff review.",
         """submission,matter_ref,duplicate,form_complete,owner_assigned,expected_queue
@@ -225,6 +233,7 @@ S04,M03,0,1,0,Assign""",
     Guide(
         "relocate-me-jobs-ops-pack",
         "Separate relocation support from remote eligibility",
+        "Track relocation help and visa sponsorship separately from remote work.",
         "Build a shortlist from job descriptions you have permission to use. Track relocation, sponsorship and remote work as independent statements with a source date.",
         "Only J-14 explicitly mentions both forms of support.",
         """job,relocation,sponsorship,remote,expected_review
@@ -241,6 +250,7 @@ J-17,unknown,unknown,no,Verify""",
     Guide(
         "cold-outbound-deliverability-icp-pack",
         "Check list quality before reviewing account fit",
+        "Check suppression and address validity before reviewing a company’s fit.",
         "Audit suppression, address checks and target segment separately. A company can match the customer profile while the associated contact must stay excluded.",
         "One of four fictional records reaches account review.",
         """account,suppressed,address_checked,segment_match,expected_action
@@ -257,6 +267,7 @@ AC-04,0,1,1,Review""",
     Guide(
         "social-profile-and-post-metrics",
         "Compare engagement without mixing denominators",
+        "Calculate engagement per post and by channel using reach or impressions.",
         "Use an authorized account export to compare two posts on the same channel. Keep follower counts, reach, views and impressions in separate columns.",
         "Two posts with 60 interactions can have rates of 3% and 6%.",
         """post,interactions,exposures,basis,expected_percent
@@ -278,6 +289,7 @@ TH-2,8,0,impressions,Check""",
     Guide(
         "short-video-rights-and-archive-checks",
         "Check short video inventory before reuse",
+        "Match short videos to master files and permission records before reuse.",
         "Reconcile a creator-owned media library against a publishing log. Keep the platform post ID, original file reference and permission record together.",
         "Two posts share one master file. Only IG-01 has a permission record for it.",
         """post,master,permission_recorded,file_present,expected_queue
@@ -298,6 +310,7 @@ IG-04,M-29,0,0,Hold""",
     Guide(
         "domain-and-site-inventory",
         "Check domain changes against a site inventory",
+        "Check domain renewal dates and compare the tools recorded on each site.",
         "Review an owned domain register alongside dated site inventories. Separate a renewal deadline from a change in the tools recorded on a site.",
         domain_summary(DOMAIN_EXERCISE),
         DOMAIN_EXERCISE,

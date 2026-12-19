@@ -6,6 +6,7 @@ import html
 import json
 import re
 import xml.etree.ElementTree as ET
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -24,6 +25,7 @@ from scripts.deploy_packs_to_listingrail import (
     merge_sitemap_index,
 )
 from scripts.pack_examples import GUIDES, OFFERS, PROFILES, RELEASED, VERIFIED, domain_summary
+from scripts.pack_cases import HISTORY
 
 EXPECTED_GUMROAD_URLS = {
     "https://benthepythondev.gumroad.com/l/vqblwh",
@@ -368,7 +370,8 @@ def test_article_contains_worked_example_and_verified_offer_evidence(review):
         article = html.unescape(page.split("<article>")[1].split("</article>")[0])
         for item in (g.title, g.formula, g.explanation, g.question, g.answer, "fictional", "synthetic CSV"):
             assert item in article and item in md
-        snapshots = [json.loads(obj) for obj in re.findall(r"```json\n(.*?)\n```", md, re.S)]
+        contents = md.split("## Pack contents", 1)[1]
+        snapshots = [json.loads(obj) for obj in re.findall(r"```json\n(.*?)\n```", contents, re.S)]
         assert len(snapshots) == len(g.uses)
         for code, sample in zip(g.uses, snapshots):
             offer, profile = OFFERS[code], PROFILES[code]
@@ -385,6 +388,103 @@ def test_article_contains_worked_example_and_verified_offer_evidence(review):
             assert (ids < offer.rows) == offer.manual
             check = f"losing {offer.rows - ids} observations" if offer.manual else f"All {ids} IDs are distinct"
             assert check in article and check in md
+
+
+def test_worksheet_descriptions_and_case_boundaries(review):
+    cases = {"social-profile-and-post-metrics", "stock-sentiment-intelligence-ops-pack"}
+    assert len({g.description for g in GUIDES}) == 12
+    for g in GUIDES:
+        assert 15 <= len(g.description) <= 90
+        for root in (OUT_DIR, review):
+            page = (root / g.slug / "index.html").read_text()
+            assert f'name="description" content="{html.escape(g.description)}"' in page
+            assert f'property="og:description" content="{html.escape(g.description)}"' in page
+            assert _extract_jsonld(page)[0]["@graph"][1]["description"] == g.description
+            assert ('id="history"' in page) == (g.slug in cases)
+        md = (review / f"{g.slug}.md").read_text()
+        assert md.count("```json\n") == len(g.uses) + (g.slug in cases)
+
+
+def historical_rows(review, slug, links):
+    md = (review / f"{slug}.md").read_text().split("## Practice with fictional records")[0]
+    sample = json.loads(re.search(r"```json\n(.*?)\n```", md, re.S)[1])
+    assert "2026-12-16" in md
+    for root in (OUT_DIR, review):
+        page = (root / slug / "index.html").read_text()
+        case = page.split('id="history"', 1)[1].split("</section>", 1)[0]
+        assert "Download practice CSV" in page and 'href="#practice"' in page
+        assert 'id="practice"' in page and "Practice with fictional records" in page
+        assert "2026-12-16" in case and "gumroad" not in case
+        assert all(link in case and link in md for link in links)
+        assert json.loads(html.unescape(re.search(r"<pre[^>]*>(.*?)</pre>", case, re.S)[1])) == sample
+        rows = [re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', row)
+                for row in re.findall(r"<tr>(.*?)</tr>", case.split("<tbody>")[1])]
+        assert [line for line in md.splitlines() if line.startswith("| ")][2:] == [
+            "| " + " | ".join(row) + " |" for row in rows
+        ]
+    return sample, rows
+
+
+def two_places(value):
+    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def test_monthly_facebook_rates_and_unidentified_post_sample(review):
+    sample, rows = historical_rows(review, "social-profile-and-post-metrics", [
+        "https://doi.org/10.24432/C5QK55", "https://creativecommons.org/licenses/by/4.0/",
+    ])
+    assert sample == {"year": 2014, "posts": [
+        dict(month=12, paid=0, likes=79, comments=4, shares=17, interactions=100, reach=2752, impressions=5091),
+        dict(month=12, paid=0, likes=130, comments=5, shares=29, interactions=164, reach=10460, impressions=19057),
+    ]}
+    assert len(rows) == 12
+    counts = []
+    for month, (date, reach_rate, impression_rate, mean, *cells) in enumerate(rows, 1):
+        assert date == f"2014-{month:02}"
+        posts, actions, reach, impressions, likes, comments, shares = [int(c.replace(",", "")) for c in cells]
+        assert actions == likes + comments + shares
+        assert impressions >= reach > 0
+        assert Decimal(reach_rate) == two_places(Decimal(100 * actions) / reach)
+        assert Decimal(impression_rate) == two_places(Decimal(100 * actions) / impressions)
+        assert float(mean) == HISTORY["facebook"]["months"][str(month)]["mean_per_100_reach"]
+        counts.append((posts, actions, reach, impressions))
+    assert list(map(sum, zip(*counts))) == [353, 66770, 4110552, 9562566]
+    assert len({v for row in counts for v in row}) == 46
+
+
+def test_weekly_equity_scores_and_coverage(review):
+    sample, rows = historical_rows(review, "stock-sentiment-intelligence-ops-pack", [
+        "https://www.gdeltproject.org/", "https://www.gdeltproject.org/about.html#termsofuse",
+        "https://huggingface.co/cheruvo", "9116a2d4fb0808ab9586583337b6d563a5375aa6",
+    ])
+    assert set(sample) == {"ticker", "prior_utc", "latest_utc", "prior", "latest",
+                           "mention_growth_pct", "index_change_points"}
+    assert sample["ticker"] == "NVDA" and sample["index_change_points"] == -6.14
+    assert sample["prior_utc"] == "2026-09-01 through 2026-09-07"
+    assert sample["latest_utc"] == "2026-09-08 through 2026-09-14"
+    assert len(rows) == len({row[0] for row in rows}) == 19
+    counts, totals = set(), [0, 0]
+    growing = falling = gaps = 0
+    for ticker, *pairs, growth, change in rows:
+        weeks = list(zip(*(pair.split(" → ") for pair in pairs)))
+        assert len(weeks) == 2
+        indices = []
+        for i, (n, labels, days, score, index) in enumerate(weeks):
+            counts.update((int(n), int(labels)))
+            totals[i] += int(n)
+            assert int(n) >= 30 and 0 < int(labels) <= int(n) and 1 <= int(days) <= 7
+            indices.append(100 * Decimal(score) / int(n))
+            assert two_places(indices[i]) == Decimal(index)
+            if ticker == "NVDA":
+                assert sample[("prior", "latest")[i]] == dict(mentions=int(n), sources=int(labels),
+                    days_with_matches=int(days), score_sum=float(score), index=float(index))
+        gaps += any(int(w[2]) < 7 for w in weeks)
+        prior, latest = (int(w[0]) for w in weeks)
+        assert Decimal(growth.rstrip("%")) == two_places(Decimal(100 * (latest - prior)) / prior)
+        assert Decimal(change) == two_places(indices[1] - indices[0])
+        growing += latest > prior
+        falling += latest > prior and indices[1] < indices[0]
+    assert (totals, growing, falling, gaps, len(counts)) == ([1620, 2521], 14, 7, 4, 54)
 
 
 def test_stale_listing_stops_generation(monkeypatch, tmp_path):

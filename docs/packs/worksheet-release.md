@@ -4,7 +4,7 @@
 
 Hold all 12 routes. The public GitHub Pages build serves the corrected HTML to existing visitors with `noindex,follow` and an embedded CSV download. It omits the canonical, Open Graph URL, structured page URLs and Markdown alternate for the held pages. It emits no standalone worksheet CSV or Markdown that could be indexed independently. The hub retains 22 direct checkouts. The pack sitemap still covers the hub and 22 existing guides.
 
-The automatic GitHub Pages publish on merge only corrects that mirror. Keep this PR in review until independent QA has checked the exact head. Do not submit the mirror for indexing.
+Merging to main automatically updates the GitHub Pages mirror. Keep the change in review until independent QA has checked the exact head. Do not submit the mirror for indexing.
 
 ## Reproduce the two builds
 
@@ -22,7 +22,19 @@ The offline build simulates all candidates including canonical URLs and discover
 
 ## Check the evidence
 
-Each worksheet is fictional. The separate factory CSV is synthetic too. The measured evidence describes actual files and public offers. It cannot establish outcomes in the industries used in the exercises.
+Each downloadable worksheet is fictional. The separate factory CSV is synthetic too. File measurements and public offers cannot establish outcomes in the industries used in the exercises.
+
+Two guides include historical analyses before the practice worksheet. Their JSON samples come from the same public data as their tables. Neither analysis establishes that a first-party API serves current rows. Verify that requirement separately before considering a release. The other ten guides still lack direct observations for their questions.
+
+The normal build reads `scripts/pack_history.json` offline. To check the snapshot, download the two public sources in memory and compare the derived data. The inspection script pins both CSV hashes and stops on a source change. The verification date records the reviewed snapshot. Recheck terms and attribution before refreshing it.
+
+```sh
+python3 scripts/inspect_pack_history.py > "$review/history.json"
+cmp scripts/pack_history.json "$review/history.json"
+```
+
+* **Social engagement.** Moro, S., Rita, P., & Vala, B. (2016). [Facebook Metrics](https://doi.org/10.24432/C5QK55), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The adaptation filters 2014 posts, renames fields and aggregates lifetime measurements by publication month. Check the first two retained records, the 353 retained posts and the sensitivity to three inconsistent exposure pairs.
+* **Stock sentiment.** Data from [The GDELT Project](https://www.gdeltproject.org/). Sentiment scores computed by [Cheruvo](https://huggingface.co/cheruvo). Keep both credits, the [terms](https://www.gdeltproject.org/about.html#termsofuse) and the [pinned dataset card](https://huggingface.co/datasets/cheruvo/financial-news-sentiment/blob/9116a2d4fb0808ab9586583337b6d563a5375aa6/README.md). The card’s original author domain redirected to an unrelated site on December 16, 2026, so the credit links to the dataset owner’s profile. Check the two September weeks, deduplication across both weeks and changes before rounding. Only aggregate values belong in the output.
 
 * Read the public Gumroad Product JSON-LD without signing in or starting checkout. Match the canonical, name, offer URL, USD price and availability. Keep a private JSON array of records with UTC `time`, requested `url`, HTTP `status`, product `name`, and the flattened offer fields `offer` (URL), `price`, `currency` and `availability`.
 * Map each offer code to its authorized local factory ZIP in a separate private JSON object. Run `python3 scripts/inspect_pack_samples.py "$archives" "$listings" > "$review/profiles.json"` and compare against `scripts/pack_profiles.json`. Review changes in dates, archive contents, setup and public prices before refreshing the snapshot. Do not commit paths, private files or additional paid rows. Only the original three synthetic sample rows per pack appear in the guides.
