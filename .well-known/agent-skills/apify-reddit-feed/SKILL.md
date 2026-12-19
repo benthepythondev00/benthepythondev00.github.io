@@ -1,6 +1,6 @@
 ---
 name: apify-reddit-feed
-description: "Keep a subreddit feed after Reddit ends RSS on Nov 13, 2026. Scheduled runs return only new posts as RSS, JSON or CSV. $0.003 per post, no login. Use when you need a subreddit feed that survives the Reddit RSS shutdown: posts with full comment threads, and a scheduled mode that returns only posts it has… Runs on Apify as benthepythondev/reddit-scraper at $0.001 per dataset row."
+description: "Keep a subreddit feed after Reddit ends RSS on Nov 13, 2026. Scheduled runs return only new posts as RSS, JSON or CSV. $0.003 per post, no login. Use when you need a subreddit feed that survives the Reddit RSS shutdown: posts with full comment threads, and a scheduled mode that returns only posts it has… Runs on Apify as benthepythondev/reddit-scraper at $0.003 per result + $0.005 per Actor start."
 ---
 
 # Reddit Scraper: Posts & Full Comment Threads, Excel Rows, MCP
@@ -8,8 +8,8 @@ description: "Keep a subreddit feed after Reddit ends RSS on Nov 13, 2026. Sched
 Keep a subreddit feed after Reddit ends RSS on Nov 13, 2026. Scheduled runs return only new posts as RSS, JSON or CSV. $0.003 per post, no login.
 
 - Actor: [benthepythondev/reddit-scraper](https://apify.com/benthepythondev/reddit-scraper?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.6.110 of version 1.6, 2026-12-07
-- Price: $0.001 per dataset row
+- Build read: 1.6.118 of version 1.6, 2026-12-19
+- Price: $0.003 per result + $0.005 per Actor start
 
 ## When to use
 
@@ -81,7 +81,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.001 per dataset row. 1,000 rows cost about $1.00 at the price read for this build.
+$0.003 per result + $0.005 per Actor start. 1,000 rows cost about $3.005 plus one $0.005 Actor start at the price read for this build.
 
 ## Attribution
 

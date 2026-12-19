@@ -1,6 +1,6 @@
 ---
 name: apify-arbeitsagentur-jobs
-description: "Scrape Bundesagentur für Arbeit jobs with titles, employers, descriptions, locations, remote status, schedules and contacts. Export German jobs to JSON or CSV. Use when you want German vacancies from Bundesagentur fuer Arbeit with employer, location, remote status, schedule, description and contact details, not a… Runs on Apify as benthepythondev/arbeitsagentur-jobs-scraper at $0.00005 per Actor start + $0.0012 per result."
+description: "Scrape Bundesagentur für Arbeit jobs with titles, employers, descriptions, locations, remote status, schedules and contacts. Export German jobs to JSON or CSV. Use when you want German vacancies from Bundesagentur fuer Arbeit with employer, location, remote status, schedule, description and contact details, not a… Runs on Apify as benthepythondev/arbeitsagentur-jobs-scraper at $0.005 per Actor start + $0.0035 per result."
 ---
 
 # Arbeitsagentur Jobs Scraper: Stellenangebote & Jobbörse
@@ -8,8 +8,8 @@ description: "Scrape Bundesagentur für Arbeit jobs with titles, employers, desc
 Scrape Bundesagentur für Arbeit jobs with titles, employers, descriptions, locations, remote status, schedules and contacts. Export German jobs to JSON or CSV.
 
 - Actor: [benthepythondev/arbeitsagentur-jobs-scraper](https://apify.com/benthepythondev/arbeitsagentur-jobs-scraper?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.45 of version 1.0, 2026-12-07
-- Price: $0.00005 per Actor start + $0.0012 per result
+- Build read: 1.0.48 of version 1.0, 2026-12-19
+- Price: $0.005 per Actor start + $0.0035 per result
 
 ## When to use
 
@@ -90,7 +90,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.00005 per Actor start + $0.0012 per result. 1,000 rows cost about $1.20005 plus one $0.00005 Actor start at the price read for this build.
+$0.005 per Actor start + $0.0035 per result. 1,000 rows cost about $3.505 plus one $0.005 Actor start at the price read for this build.
 
 ## Attribution
 

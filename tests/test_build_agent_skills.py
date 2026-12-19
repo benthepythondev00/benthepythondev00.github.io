@@ -50,6 +50,24 @@ class PriceTest(unittest.TestCase):
         self.assertIn("Pricing tab", B.price_line(a))
         self.assertEqual(B.price_example(a), "")
 
+    def test_tiered_event_prices_read_the_free_tier(self):
+        a = {"pricingInfos": [{"pricingModel": "PAY_PER_EVENT", "startedAt": "2026-10-01T00:00:00Z",
+                               "pricingPerEvent": {"actorChargeEvents": {
+                                   "apify-actor-start": {"eventTieredPricingUsd": {"FREE": {"tieredEventPriceUsd": 0.005}}},
+                                   "apify-default-dataset-item": {"eventTieredPricingUsd": {"FREE": {"tieredEventPriceUsd": 0.004}}}}}}]}
+        self.assertEqual(B.price_line(a), "$0.005 per Actor start + $0.004 per result")
+
+    def test_latest_started_pricing_entry_wins_over_future_and_old(self):
+        a = {"pricingInfos": [
+            {"pricingModel": "PAY_PER_EVENT", "startedAt": "2026-10-01T00:00:00Z",
+             "pricingPerEvent": {"actorChargeEvents": {"apify-default-dataset-item": {"eventPriceUsd": 0.002}}}},
+            {"pricingModel": "PAY_PER_EVENT", "startedAt": "2026-11-09T00:00:00Z",
+             "pricingPerEvent": {"actorChargeEvents": {"apify-default-dataset-item": {"eventPriceUsd": 0.003}}}},
+            {"pricingModel": "PAY_PER_EVENT", "startedAt": "2999-01-01T00:00:00Z",
+             "pricingPerEvent": {"actorChargeEvents": {"apify-default-dataset-item": {"eventPriceUsd": 0.009}}}},
+        ]}
+        self.assertEqual(B.price_line(a), "$0.003 per result")
+
     def test_money_keeps_significant_digits(self):
         self.assertEqual(B.money(0.00005), "$0.00005")
         self.assertEqual(B.money(0.015), "$0.015")
@@ -100,6 +118,11 @@ class OutputFieldsTest(unittest.TestCase):
     def test_no_output_section_yields_no_fields(self):
         self.assertEqual(B.output_fields(build(readme="## Input\n\n```json\n{\"a\": 1}\n```\n")), [])
 
+    def test_input_fields_heading_is_not_an_output_section(self):
+        readme = ("### Input fields\n\n- `url`, `limit`, `mode`, `maxItems`\n\n"
+                  "## Output\n\n```json\n{\"title\": \"a\", \"price\": 1}\n```\n")
+        self.assertEqual(B.output_fields(build(readme=readme)), ["title", "price"])
+
 
 class DescriptionTest(unittest.TestCase):
     def test_use_clause_is_lowercased_and_punctuated(self):
@@ -114,9 +137,9 @@ class DescriptionTest(unittest.TestCase):
 
 
 class CommittedCatalogTest(unittest.TestCase):
-    def test_twelve_skills_with_unique_names(self):
-        self.assertEqual(len(NAMES), 12)
-        self.assertEqual(len(set(NAMES)), 12)
+    def test_skills_have_unique_names(self):
+        self.assertEqual(len(NAMES), 24)
+        self.assertEqual(len(set(NAMES)), 24)
 
     def test_every_skill_file_matches_its_catalog_entry(self):
         for skill in CATALOG["skills"]:
@@ -156,6 +179,14 @@ class CommittedCatalogTest(unittest.TestCase):
             with self.subTest(skill=entry["name"]):
                 self.assertEqual(entry["digest"], "sha256:" + hashlib.sha256(body.encode()).hexdigest())
                 self.assertEqual(entry["type"], "skill-md")
+
+    def test_json_ld_lists_every_skill(self):
+        page = (ROOT / "skills" / "index.html").read_text(encoding="utf-8")
+        match = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+        data = json.loads(match.group(1))
+        items = data["mainEntity"]["itemListElement"]
+        self.assertEqual(data["mainEntity"]["numberOfItems"], len(NAMES))
+        self.assertEqual([item["item"]["name"] for item in items], NAMES)
 
     def test_hub_page_lists_every_skill_once(self):
         page = (ROOT / "skills" / "index.html").read_text(encoding="utf-8")

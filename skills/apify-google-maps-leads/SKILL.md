@@ -1,6 +1,6 @@
 ---
 name: apify-google-maps-leads
-description: "Build local lead lists from Google Maps: name, phone, website, address and rating for any niche in any city. Emails from websites included. CSV or JSON. Use when you are building a local lead list for a niche in a city and need name, phone, website, address, rating and the emails published on each business's… Runs on Apify as benthepythondev/google-maps-business-scraper at $0.01 per dataset row."
+description: "Build local lead lists from Google Maps: name, phone, website, address and rating for any niche in any city. Emails from websites included. CSV or JSON. Use when you are building a local lead list for a niche in a city and need name, phone, website, address, rating and the emails published on each business's… Runs on Apify as benthepythondev/google-maps-business-scraper at $0.005 per Actor start + $0.004 per result."
 ---
 
 # Google Maps Scraper - Business Leads by City: Phone & Website
@@ -8,8 +8,8 @@ description: "Build local lead lists from Google Maps: name, phone, website, add
 Build local lead lists from Google Maps: name, phone, website, address and rating for any niche in any city. Emails from websites included. CSV or JSON.
 
 - Actor: [benthepythondev/google-maps-business-scraper](https://apify.com/benthepythondev/google-maps-business-scraper?utm_source=agent-skill&utm_medium=skill-md)
-- Build read: 1.0.54 of version 1.0, 2026-12-07
-- Price: $0.01 per dataset row
+- Build read: 1.0.57 of version 1.0, 2026-12-19
+- Price: $0.005 per Actor start + $0.004 per result
 
 ## When to use
 
@@ -83,7 +83,7 @@ curl -sS "https://api.apify.com/v2/datasets/$DATASET_ID/items?token=$APIFY_TOKEN
 
 ## Cost
 
-$0.01 per dataset row. 1,000 rows cost about $10.00 at the price read for this build.
+$0.005 per Actor start + $0.004 per result. 1,000 rows cost about $4.005 plus one $0.005 Actor start at the price read for this build.
 
 ## Attribution
 
