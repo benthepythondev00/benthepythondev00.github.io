@@ -1,0 +1,57 @@
+<style>
+@font-face{font-family:Space;src:url(data:font/woff2;base64,{{display}}) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Plex;src:url(data:font/woff2;base64,{{body}}) format("woff2");font-weight:100 700;font-display:swap}
+{{styles}}
+</style>
+<script type="application/ld+json">{{schema}}</script>
+<header><div class="wrap"><a class="brand" href="https://benthepythondev.gumroad.com/">Ben the Python Dev</a>
+<a class="pack" href="{{offer}}" data-offer>View Ops Pack</a></div></header>
+<main class="wrap">
+<h1>Instagram Highlights audit</h1>
+<p class="intro">Check saved Stories for broken links and old offers. Build a fix list you can send to your team without connecting an account.</p>
+<button id="jump" class="text">See review list</button>
+<div class="desk">
+<section class="edit" aria-labelledby="editor">
+<div class="line"><h2 id="editor">Your Highlights</h2><button class="text" id="reset">Start blank</button></div>
+<p class="hint" id="hint">Sample profile. Select a cover to edit it.</p>
+<div id="covers" role="group" aria-label="Select a Highlight"></div>
+<div class="fields">
+<label>Highlight name<input id="name" maxlength="60" placeholder="e.g. Studio hours"></label>
+<label>Last checked<input type="date" id="date" min="1900-01-01"></label>
+<label>What did you find?<select id="issue">
+<option value="unchecked">Still to check</option><option value="broken">Broken link</option>
+<option value="expired">Expired offer</option><option value="outdated">Outdated details</option>
+<option value="clear">No issue found</option></select></label>
+<label>Owner (optional)<input id="owner" maxlength="48" placeholder="e.g. Maya"></label>
+</div>
+<div class="line bottom"><button id="add">Add Highlight</button><button class="text" id="remove">Remove selected</button></div>
+<p id="notice" role="status"></p><button id="undo" class="text" hidden>Undo</button>
+</section>
+<section class="plan" aria-labelledby="heading">
+<div class="line"><h2 tabindex="-1" id="heading">Review list</h2>
+<label class="cadence">Check every <select id="days"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></label></div>
+<p id="count" aria-live="polite"></p>
+<ol id="list"></ol>
+<button id="copy">Copy review list</button>
+<p id="feedback" role="status"></p>
+<textarea id="result" aria-label="Review list text" rows="7" readonly hidden></textarea>
+</section>
+</div>
+<p class="privacy">Only enter details you have permission to review. Your notes stay in this tab and disappear on reload.</p>
+<section class="guide">
+<h2>How do I audit Instagram Highlights?</h2>
+<p>Open each Highlight on your phone. Tap its links and compare prices, hours and deadlines with your current information. Add one entry per Highlight here, choose what you found, then copy the list before closing the tab.</p>
+<h3>What should I fix first?</h3>
+<p>Broken links, expired offers and outdated details come first, even if you checked them today. Unchecked or undated Highlights need review. The rest come due on the date you last checked them plus your chosen interval.</p>
+<p>For example, with a 30 day interval, a Highlight checked on June 1 is due July 1. The interval is your team’s choice. Instagram doesn’t set it.</p>
+<h3>What’s in the paid pack?</h3>
+<p>The <a data-offer href="{{offer}}">Instagram Highlights Ops Pack</a> includes an n8n workflow, 400 synthetic records, a Notion blueprint, an ROI spreadsheet and a playbook for manual change reviews. It runs offline and doesn’t pull Instagram data.</p>
+<p class="privacy">Independent tool by Ben the Python Dev. No affiliation with Instagram or Meta.</p>
+</section>
+</main>
+<script>
+(() => {
+{{logic}}
+{{app}}
+})();
+</script>
