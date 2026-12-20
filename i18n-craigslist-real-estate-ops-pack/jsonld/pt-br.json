@@ -1,0 +1,143 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Craigslist Real Estate Ops Pack (revisão de aluguel no n8n + CSV de 600 linhas) | 99 USD",
+      "description": "Kit manual de revisão de mudanças no n8n: workflow inativo, 600 observações sintéticas de aluguel mensal em anúncios de locação do Craigslist, dois alertas esperados, planilha de revisão, calculadora de orçamento de tempo e guia de configuração. 99 USD em pagamento único.",
+      "url": "https://benthepythondev00.github.io/i18n-craigslist-real-estate-ops-pack/landing/pt-br.md",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Craigslist Real Estate Ops Pack: revisão de anúncios de aluguel no n8n, 600 observações e guia de configuração",
+      "description": "Kit operacional manual para proprietários, gestores de imóveis e analistas do setor imobiliário que comparam observações recorrentes de aluguel mensal em anúncios de locação do Craigslist por ID do anúncio e unidade, sinalizam mudanças de 10% ou mais no n8n e revisam em planilhas ou no Notion.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-craigslist-real-estate-ops-pack/landing/pt-br.md",
+      "inLanguage": "pt-BR",
+      "keywords": "craigslist aluguel, revisão de aluguel, n8n workflow, n8n template, rotina imobiliária, mudança de aluguel, 600 observações, csv dataset, notion worksheet, orçamento csv, alertas de aluguel, kit manual",
+      "featureList": [
+        "Workflow inativo do n8n que compara leituras consecutivas de aluguel mensal em anúncios de locação do Craigslist por ID do anúncio e unidade e sinaliza mudanças de 10% ou mais em qualquer direção",
+        "CSV com 600 observações sintéticas de aluguel em anúncios de locação e um CSV esperado com dois alertas de exemplo (+20% e -25%)",
+        "Planilha de revisão para triagem em planilhas eletrônicas ou no Notion",
+        "Calculadora de orçamento de tempo com fórmula funcional para horas economizadas e economia líquida mensal",
+        "Guia de configuração para importação, mapeamento de campos e limites; o arquivo original fica no ZIP como referência",
+        "O arquivo original permanece disponível como referência; seu workflow tem configurações vazias e você usa o novo guia e o novo workflow"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/vsdwj?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Configure o workflow",
+      "description": "Kit operacional manual para proprietários, gestores de imóveis e analistas do setor imobiliário que comparam observações recorrentes de aluguel mensal em anúncios de locação do Craigslist por ID do anúncio e unidade, sinalizam mudanças de 10% ou mais no n8n e revisam em planilhas ou no Notion.",
+      "inLanguage": "pt-BR",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Abra o ZIP START-HERE e importe o workflow",
+          "text": "Abra primeiro o ZIP START-HERE e leia o guia de configuração. Importe o workflow inativo no n8n e execute manualmente. As quatro observações integradas rodam sem credenciais, sem conexão ao vivo com o Craigslist e sem chamada de rede."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Compare os dois alertas integrados",
+          "text": "Execute o workflow e compare os dois itens de saída com o CSV esperado: +20% e -25% para Maple duplex 1. A leitura estável não gera alerta e o limite é inclusivo em 10% em qualquer direção."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Teste as 600 observações sintéticas",
+          "text": "Substitua a amostra integrada por um leitor de CSV que retorne um item por linha das 600 observações sintéticas. As 600 observações são sintéticas; use-as para confirmar a importação e o mapeamento de campos antes dos seus próprios dados."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Mapeie sua própria exportação de aluguéis",
+          "text": "Conecte um leitor de CSV e mapeie seus próprios campos exportados: mantenha o ID do anúncio estável entre revisões, use uma unidade por anúncio, valores numéricos positivos de aluguel e um timestamp ISO com fuso horário. Relacione a mesma unidade e prazo de locação, separe contas de consumo e concessões de entrada e compare janelas de tempo equivalentes. Uma única observação não tem comparação e leituras conflitantes no mesmo momento param a execução."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Faça a triagem com a planilha e o orçamento de tempo",
+          "text": "Use a planilha de revisão em planilhas eletrônicas ou no Notion, agrupe por status e filtre mudanças não revisadas. Registre a revisão de origem, o revisor e a decisão antes de agir. Importe a calculadora de orçamento de tempo com as fórmulas ativadas e substitua as entradas por números medidos de horas economizadas e economia líquida mensal. O workflow não grava planilhas."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O pacote faz scraping do Craigslist ao vivo ou baixa anúncios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. É um kit manual de revisão de mudanças no n8n para seus próprios valores exportados de aluguel mensal de anúncios de locação do Craigslist. Não inclui feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada com o Google Sheets. As quatro observações integradas rodam sem credenciais e a amostra de 600 linhas é sintética."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que está incluído no kit de 99 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O ZIP START-HERE contém um workflow inativo do n8n, 600 observações sintéticas de aluguel em anúncios de locação, um CSV esperado com dois alertas de exemplo (+20% e -25%), uma planilha de revisão para planilhas eletrônicas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. O arquivo original permanece disponível como referência com configurações vazias de workflow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como o workflow sinaliza mudanças de aluguel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ele compara leituras consecutivas por ID do anúncio e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. No exemplo integrado, Maple duplex 1 começa em 1.600 USD, sobe para 1.920 (+20%), fica estável e depois cai para 1.440 (-25%). A leitura estável não gera alerta e uma única observação não tem comparação. Leituras conflitantes no mesmo momento param a execução. O limite de 10% é inclusivo em qualquer direção; ajuste o limite para suas próprias séries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usar minha própria exportação de anúncios de locação do Craigslist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Conecte um leitor de CSV e mapeie seus próprios campos exportados. Mantenha o ID do anúncio estável entre revisões, use uma unidade por anúncio, valores numéricos positivos de aluguel e timestamps ISO com fuso horário. Relacione a mesma unidade e prazo de locação, separe contas de consumo e concessões de entrada e compare janelas de tempo equivalentes. Use as 600 observações sintéticas para confirmar a importação e o mapeamento de campos antes dos seus próprios dados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto custa o pacote e onde eu compro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O pacote custa 99 USD em pagamento único em USD no Gumroad. O Gumroad processa o checkout e a entrega digital como comerciante registrado. Após a compra, abra primeiro o ZIP START-HERE, importe o workflow inativo no n8n e execute manualmente sem credenciais."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "benthepythondev00.github.io",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Craigslist Real Estate Ops Pack: revisão de anúncios de aluguel no n8n, 600 observações e guia de configuração",
+          "item": "https://benthepythondev00.github.io/i18n-craigslist-real-estate-ops-pack/landing/pt-br.md"
+        }
+      ]
+    }
+  ]
+}
