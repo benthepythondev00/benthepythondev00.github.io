@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "B2B Lead Enrichment Ops CLI",
+  "description": "Zero-dependency Python CLI and read-only local JSON API that normalizes company domains, merges duplicate accounts, scores enrichment completeness, plans a budgeted provider waterfall and merges enrichment results from CSV without clobbering existing fields.",
+  "rules": [
+    "Run python3 lead_ops.py audit <accounts.csv> --csv reports/accounts.csv --md reports/summary.md --json reports/audit.json. Python 3.9+ and the standard library only.",
+    "Required columns are account_id, company_name and company_domain. Optional columns are contact_email, industry, employee_band, tech_stack_signal, crm_id and updated_at. Extra columns are preserved.",
+    "company_domain is normalized to a lowercase host without scheme, path, query, port, trailing dot or leading www. Other subdomains are kept. Rows sharing a canonical domain merge into the richest row, then latest updated_at, then smallest account_id.",
+    "Weights are contact_email 30, industry 20, employee_band 20, tech_stack_signal 15 and crm_id 15. Status is VERIFIED at 100, NEEDS_REVIEW at 50 to 99 and INCOMPLETE below 50. employee_band must be one of 1-10, 11-50, 51-200, 201-500, 501-1000, 1000+.",
+    "Run python3 lead_ops.py waterfall <accounts.csv> --config templates/waterfall.json. Providers are considered by ascending priority, then cost, then name. A provider is selected only when it fills a missing field; paid calls that exceed budget_usd are skipped; free calls still run.",
+    "Run python3 lead_ops.py apply <accounts.csv> <results.csv> --out reports/enriched.csv --min-confidence 0.7 --as-of 2026-12-15. Existing values stay unless --overwrite is passed. Updated rows record enrichment_source, confidence_score and last_synced.",
+    "Serve scored accounts with python3 lead_ops.py serve <accounts.csv> --port 8765. Routes are GET /accounts (filters status, missing, industry, domain), GET /accounts/{account_id}, GET /summary, GET /waterfall (optional budget), GET /schema and GET /health. OpenAPI 3.1 is openapi-3.1.json and the Postman Collection v2.1 is postman_collection.json.",
+    "The CLI does not call any enrichment provider, verify email deliverability, scrape websites or write to a CRM. Scores are transparent rules over the supplied CSV columns."
+  ]
+}

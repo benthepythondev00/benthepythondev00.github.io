@@ -1,0 +1,458 @@
+{
+  "summary": {
+    "accounts": 20,
+    "complete_accounts": 7,
+    "accounts_planned": 13,
+    "budget_capped_accounts": 0,
+    "lookups": 29,
+    "total_estimated_cost": 0.48,
+    "budget_usd": 10.0,
+    "remaining_budget": 9.52,
+    "gaps_before": 31,
+    "gaps_covered": 31,
+    "gaps_unresolved": 0
+  },
+  "config": {
+    "budget_usd": 10.0,
+    "providers": [
+      {
+        "name": "site_parser",
+        "fields": [
+          "tech_stack_signal",
+          "industry"
+        ],
+        "cost_per_call": 0.0,
+        "priority": 10,
+        "requires": [
+          "company_domain"
+        ]
+      },
+      {
+        "name": "crm_match",
+        "fields": [
+          "crm_id"
+        ],
+        "cost_per_call": 0.01,
+        "priority": 20,
+        "requires": [
+          "company_domain"
+        ]
+      },
+      {
+        "name": "directory_lookup",
+        "fields": [
+          "industry",
+          "employee_band"
+        ],
+        "cost_per_call": 0.02,
+        "priority": 30,
+        "requires": [
+          "company_domain"
+        ]
+      },
+      {
+        "name": "email_finder",
+        "fields": [
+          "contact_email"
+        ],
+        "cost_per_call": 0.05,
+        "priority": 40,
+        "requires": [
+          "company_domain"
+        ]
+      }
+    ]
+  },
+  "plans": [
+    {
+      "account_id": "ACC-0001",
+      "canonical_domain": "meridianlogistics.example",
+      "enrichment_status": "VERIFIED",
+      "missing_fields": [],
+      "providers": [],
+      "fields_covered": [],
+      "unresolved_fields": [],
+      "lookups": 0,
+      "estimated_cost_usd": 0.0,
+      "budget_status": "COMPLETE",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0002",
+      "canonical_domain": "kestrelbio.example",
+      "enrichment_status": "VERIFIED",
+      "missing_fields": [],
+      "providers": [],
+      "fields_covered": [],
+      "unresolved_fields": [],
+      "lookups": 0,
+      "estimated_cost_usd": 0.0,
+      "budget_status": "COMPLETE",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0003",
+      "canonical_domain": "foundryworks.example",
+      "enrichment_status": "VERIFIED",
+      "missing_fields": [],
+      "providers": [],
+      "fields_covered": [],
+      "unresolved_fields": [],
+      "lookups": 0,
+      "estimated_cost_usd": 0.0,
+      "budget_status": "COMPLETE",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0004",
+      "canonical_domain": "northstarfreight.example",
+      "enrichment_status": "VERIFIED",
+      "missing_fields": [],
+      "providers": [],
+      "fields_covered": [],
+      "unresolved_fields": [],
+      "lookups": 0,
+      "estimated_cost_usd": 0.0,
+      "budget_status": "COMPLETE",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0005",
+      "canonical_domain": "harborlane.example",
+      "enrichment_status": "VERIFIED",
+      "missing_fields": [],
+      "providers": [],
+      "fields_covered": [],
+      "unresolved_fields": [],
+      "lookups": 0,
+      "estimated_cost_usd": 0.0,
+      "budget_status": "COMPLETE",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0006",
+      "canonical_domain": "portal.vertexbio.example",
+      "enrichment_status": "VERIFIED",
+      "missing_fields": [],
+      "providers": [],
+      "fields_covered": [],
+      "unresolved_fields": [],
+      "lookups": 0,
+      "estimated_cost_usd": 0.0,
+      "budget_status": "COMPLETE",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0007",
+      "canonical_domain": "lumenanalytics.example",
+      "enrichment_status": "VERIFIED",
+      "missing_fields": [],
+      "providers": [],
+      "fields_covered": [],
+      "unresolved_fields": [],
+      "lookups": 0,
+      "estimated_cost_usd": 0.0,
+      "budget_status": "COMPLETE",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0008",
+      "canonical_domain": "cobalthealth.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "contact_email"
+      ],
+      "providers": [
+        "email_finder"
+      ],
+      "fields_covered": [
+        "contact_email"
+      ],
+      "unresolved_fields": [],
+      "lookups": 1,
+      "estimated_cost_usd": 0.05,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0009",
+      "canonical_domain": "graniteai.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "contact_email"
+      ],
+      "providers": [
+        "email_finder"
+      ],
+      "fields_covered": [
+        "contact_email"
+      ],
+      "unresolved_fields": [],
+      "lookups": 1,
+      "estimated_cost_usd": 0.05,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0010",
+      "canonical_domain": "fernco.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "contact_email"
+      ],
+      "providers": [
+        "email_finder"
+      ],
+      "fields_covered": [
+        "contact_email"
+      ],
+      "unresolved_fields": [],
+      "lookups": 1,
+      "estimated_cost_usd": 0.05,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0011",
+      "canonical_domain": "alderfinance.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "employee_band",
+        "crm_id"
+      ],
+      "providers": [
+        "crm_match",
+        "directory_lookup"
+      ],
+      "fields_covered": [
+        "crm_id",
+        "employee_band"
+      ],
+      "unresolved_fields": [],
+      "lookups": 2,
+      "estimated_cost_usd": 0.03,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0012",
+      "canonical_domain": "briarcloud.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "employee_band",
+        "crm_id"
+      ],
+      "providers": [
+        "crm_match",
+        "directory_lookup"
+      ],
+      "fields_covered": [
+        "crm_id",
+        "employee_band"
+      ],
+      "unresolved_fields": [],
+      "lookups": 2,
+      "estimated_cost_usd": 0.03,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0013",
+      "canonical_domain": "cedarhealth.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "employee_band",
+        "crm_id"
+      ],
+      "providers": [
+        "crm_match",
+        "directory_lookup"
+      ],
+      "fields_covered": [
+        "crm_id",
+        "employee_band"
+      ],
+      "unresolved_fields": [],
+      "lookups": 2,
+      "estimated_cost_usd": 0.03,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0014",
+      "canonical_domain": "deltasystems.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "employee_band",
+        "tech_stack_signal",
+        "crm_id"
+      ],
+      "providers": [
+        "site_parser",
+        "crm_match",
+        "directory_lookup"
+      ],
+      "fields_covered": [
+        "tech_stack_signal",
+        "crm_id",
+        "employee_band"
+      ],
+      "unresolved_fields": [],
+      "lookups": 3,
+      "estimated_cost_usd": 0.03,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0015",
+      "canonical_domain": "echotelecom.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "tech_stack_signal",
+        "crm_id"
+      ],
+      "providers": [
+        "site_parser",
+        "crm_match"
+      ],
+      "fields_covered": [
+        "tech_stack_signal",
+        "crm_id"
+      ],
+      "unresolved_fields": [],
+      "lookups": 2,
+      "estimated_cost_usd": 0.01,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0016",
+      "canonical_domain": "frostretail.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "employee_band",
+        "tech_stack_signal",
+        "crm_id"
+      ],
+      "providers": [
+        "site_parser",
+        "crm_match",
+        "directory_lookup"
+      ],
+      "fields_covered": [
+        "tech_stack_signal",
+        "crm_id",
+        "employee_band"
+      ],
+      "unresolved_fields": [],
+      "lookups": 3,
+      "estimated_cost_usd": 0.03,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0017",
+      "canonical_domain": "grovelabs.example",
+      "enrichment_status": "INCOMPLETE",
+      "missing_fields": [
+        "industry",
+        "employee_band",
+        "tech_stack_signal",
+        "crm_id"
+      ],
+      "providers": [
+        "site_parser",
+        "crm_match",
+        "directory_lookup"
+      ],
+      "fields_covered": [
+        "tech_stack_signal",
+        "industry",
+        "crm_id",
+        "employee_band"
+      ],
+      "unresolved_fields": [],
+      "lookups": 3,
+      "estimated_cost_usd": 0.03,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0018",
+      "canonical_domain": "horizonmedia.example",
+      "enrichment_status": "INCOMPLETE",
+      "missing_fields": [
+        "industry",
+        "employee_band",
+        "tech_stack_signal",
+        "crm_id"
+      ],
+      "providers": [
+        "site_parser",
+        "crm_match",
+        "directory_lookup"
+      ],
+      "fields_covered": [
+        "tech_stack_signal",
+        "industry",
+        "crm_id",
+        "employee_band"
+      ],
+      "unresolved_fields": [],
+      "lookups": 3,
+      "estimated_cost_usd": 0.03,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0019",
+      "canonical_domain": "ironcladrobotics.example",
+      "enrichment_status": "NEEDS_REVIEW",
+      "missing_fields": [
+        "employee_band",
+        "tech_stack_signal",
+        "crm_id"
+      ],
+      "providers": [
+        "site_parser",
+        "crm_match",
+        "directory_lookup"
+      ],
+      "fields_covered": [
+        "tech_stack_signal",
+        "crm_id",
+        "employee_band"
+      ],
+      "unresolved_fields": [],
+      "lookups": 3,
+      "estimated_cost_usd": 0.03,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    },
+    {
+      "account_id": "ACC-0020",
+      "canonical_domain": "junipertravel.example",
+      "enrichment_status": "INCOMPLETE",
+      "missing_fields": [
+        "contact_email",
+        "employee_band",
+        "crm_id"
+      ],
+      "providers": [
+        "crm_match",
+        "directory_lookup",
+        "email_finder"
+      ],
+      "fields_covered": [
+        "crm_id",
+        "employee_band",
+        "contact_email"
+      ],
+      "unresolved_fields": [],
+      "lookups": 3,
+      "estimated_cost_usd": 0.08,
+      "budget_status": "PLANNED",
+      "budget_capped": false
+    }
+  ]
+}

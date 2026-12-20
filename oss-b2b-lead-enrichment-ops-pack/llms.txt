@@ -1,0 +1,49 @@
+# B2B Lead Enrichment Ops Pack, open-source starter
+
+> Free MIT Python CLI and read-only local JSON API that normalizes company domains, merges duplicate accounts, scores enrichment completeness, plans a budgeted provider waterfall and merges enrichment results without clobbering existing fields.
+
+## Facts
+
+- Source repository: https://github.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter
+- Public Postman workspace: https://www.postman.com/benthepythondev0/b2b-lead-enrichment-ops-pack-starter/overview
+- Skills.sh listing: https://www.skills.sh/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/b2b-lead-enrichment-ops
+- Install the agent skill: `npx skills add benthepythondev00/b2b-lead-enrichment-ops-pack-starter`
+- Free CLI license: MIT, Python 3.9+, standard library only
+- Paid pack: $129 one time, instant ZIP download via Gumroad (Merchant of Record)
+- Store page: https://benthepythondev.gumroad.com/l/rdpjif
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/SKILL.md
+- Agent Skill (skills.sh layout): https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/skills/b2b-lead-enrichment-ops/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Audit: `python3 lead_ops.py audit examples/accounts.csv --csv reports/accounts.csv --md reports/summary.md --json reports/audit.json`
+- Waterfall: `python3 lead_ops.py waterfall examples/accounts.csv --config templates/waterfall.json --csv reports/plan.csv --json reports/waterfall.json`
+- Apply: `python3 lead_ops.py apply examples/accounts.csv examples/enrichment-results.csv --out reports/enriched.csv --json reports/apply.json --as-of 2026-12-15`
+- Local API: `python3 lead_ops.py serve examples/accounts.csv --port 8765`
+- Routes: `GET /accounts`, `GET /accounts/{account_id}`, `GET /summary`, `GET /waterfall`, `GET /schema`, `GET /health`
+- Filters on `/accounts`: `status`, `missing`, `industry`, `domain`
+- Required columns: `account_id`, `company_name`, `company_domain`
+- Weights: `contact_email` 30, `industry` 20, `employee_band` 20, `tech_stack_signal` 15, `crm_id` 15
+- Statuses: `VERIFIED` at 100, `NEEDS_REVIEW` at 50 to 99, `INCOMPLETE` below 50
+- Verified sample result: 24 input rows, 20 unique accounts, 4 duplicates merged, average completeness 71.0, VERIFIED 7, NEEDS_REVIEW 10, INCOMPLETE 3, 31 missing fields, 29 planned lookups at $0.48 of a $10.00 budget.
+
+## Paid pack files
+
+- `b2b-data-ops-enrichment-pack_workflow.json`: importable 4-node n8n workflow
+- `b2b-data-ops-enrichment-pack_sample_1000.csv`: 1,000-row structured sample dataset
+- `NOTION_TEMPLATE.md`: Notion dashboard blueprint
+- `b2b-data-ops-enrichment-pack_calculator.csv`: ROI spreadsheet calculator
+- `PLAYBOOK.md`: quickstart setup playbook
+
+## Limits
+
+- The CLI computes from the CSV you supply. It does not call Clearbit, Apollo, Hunter, Apify or any other provider, verify email deliverability, scrape websites or write to a CRM.
+- The 24 sample input rows and 20 companies are fictional and use `.example` domains.
+- The default waterfall costs are example values in `templates/waterfall.json`; edit them to match your own contracts.
+- Domain normalization removes scheme, path, query, port, trailing dot and a leading `www.`. It keeps other subdomains and does not use a public suffix list.
+- No legal, tax or marketing performance guarantee.

@@ -1,0 +1,60 @@
+{
+  "aid": "benthepythondev:b2b-lead-enrichment-ops-pack",
+  "name": "B2B Lead Enrichment Ops API",
+  "description": "Zero-dependency Python CLI and read-only local HTTP API that normalizes company domains, merges duplicate accounts, scores enrichment completeness, plans a budgeted provider waterfall and merges enrichment results from CSV. The open-source starter for the B2B Data Ops & Enrichment Automation Pack.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/apis.json",
+  "created": "2026-12-16",
+  "modified": "2026-12-20",
+  "specificationVersion": "0.19",
+  "tags": [
+    "B2B Data",
+    "Lead Enrichment",
+    "RevOps",
+    "Data Operations",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:b2b-lead-enrichment-ops-pack",
+      "name": "B2B Lead Enrichment Ops API",
+      "description": "Serves normalized and scored accounts from a local CSV: completeness score out of 100, status, missing fields, priority action and a budgeted waterfall plan. Routes: /accounts (status, missing, industry and domain filters), /accounts/{account_id}, /summary, /waterfall, /schema, /health.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/rdpjif",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "B2B Data",
+        "Lead Enrichment",
+        "RevOps",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter#readme"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/b2b-lead-enrichment-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/b2b-lead-enrichment-ops-pack-starter/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}
