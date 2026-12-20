@@ -1,0 +1,56 @@
+# Revue du volume d'admission en clinique pour n8n (kit manuel) : 400 observations et alertes à 10 %
+
+> Revue manuelle du volume d'admission en clinique pour n8n : 400 observations synthétiques, alertes à 10 %, CSV attendu, feuille de revue et guide. 119 USD.
+
+- locale: fr (Français)
+- landing: https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/landing/fr.md
+- store listing: https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/store-listings/fr.md
+- paid pack ($119 one-time): https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr
+- free MIT starter CLI: https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter
+- JSON-LD: https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/jsonld/fr.json
+- price: 119 USD (paiement unique)
+
+## Ce que vérifie le kit
+
+Le workflow compare des relevés consécutifs par id et par unité et signale les changements de 10 % ou plus dans les deux sens. Une ligne exige un id stable, un entity_name descriptif, un nombre completed_forms positif, une unit uniforme comme forms et un horodatage captured_at au format ISO avec fuseau horaire. Les 400 observations synthétiques montrent la règle en action avant de connecter vos propres données.
+
+Front desk queue 1 commence à 150 formulaires, monte à 180 (+20 %), reste stable, puis descend à 135 (-25 %). Le relevé stable ne déclenche aucune alerte. Comparez les relevés consécutifs dans l'ordre et confrontez les deux alertes au CSV attendu.
+
+## Contenu du téléchargement
+
+- Workflow n8n inactif avec quatre observations intégrées qui fonctionnent sans identifiants
+- 400 observations synthétiques pour comparer des relevés consécutifs par id et par unité (200 alertes attendues)
+- CSV attendu avec les deux alertes pour vérifier votre exécution
+- Feuille de revue pour tableurs ou Notion
+- Calculateur de budget de temps
+- Guide de configuration et archive START-HERE ; l'archive d'origine reste dans le téléchargement pour référence
+
+## Limites et périmètre
+
+Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. Aucun flux en direct, scraper, téléchargeur, sync planifié ou intégration Google Sheets connectée n'est inclus. Une seule observation n'a pas de comparaison, et des relevés contradictoires au même moment arrêtent l'exécution. L'archive d'origine reste disponible pour référence et son workflow a des réglages vides ; utilisez plutôt le nouveau guide et le nouveau workflow. Utilisez uniquement des comptages agrégés et excluez les identifiants de patients. Créé avec l'aide de l'IA.
+
+## FAQ acheteurs et AEO (fr)
+
+### Que contient le kit à 119 USD ?
+
+Le kit contient 400 observations synthétiques, un workflow n8n inactif avec quatre observations intégrées qui fonctionnent sans identifiants, un CSV attendu avec deux alertes, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide de configuration. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement pour référence.
+
+### Quels changements le workflow signale-t-il ?
+
+Le workflow compare des relevés consécutifs par id et par unité et signale les changements de 10 % ou plus dans les deux sens. Dans Front desk queue 1, les formulaires complétés passent de 150 à 180 (+20 %), restent stables à 180, puis descendent à 135 (-25 %). Le relevé stable ne déclenche aucune alerte.
+
+### De quoi chaque ligne d'observation a-t-elle besoin ?
+
+Chaque ligne a besoin d'un id stable, d'un entity_name descriptif, d'un nombre completed_forms positif, d'une unit uniforme comme forms et d'un horodatage captured_at au format ISO avec fuseau horaire. Une seule observation n'a pas de comparaison, et des relevés contradictoires au même moment arrêtent l'exécution.
+
+### Le kit extrait-il des données, synchronise-t-il des horaires ou écrit-il dans Google Sheets ?
+
+Non. Aucun flux en direct, scraper, téléchargeur, sync planifié ou intégration Google Sheets connectée n'est inclus. Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. L'archive d'origine reste pour référence et son workflow a des réglages vides.
+
+### Comment tester le workflow avec les observations synthétiques ?
+
+Ouvrez d'abord le ZIP START-HERE, importez review_workflow.json dans n8n et lancez-le manuellement sans identifiants. Les quatre observations intégrées produisent deux alertes à comparer avec expected.csv. Pour le test plus grand, remplacez Sample observations par un lecteur CSV sur observations.csv ; les 400 observations sont synthétiques et 200 alertes sont attendues.
+
+## Mots-clés de recherche
+
+admission clinique, admission patients, n8n workflow, opérations clinique, csv dataset, revue admission, flux de clinique, revue de données, modèle n8n, kit automatisation, modèle de données, pack ops b2b

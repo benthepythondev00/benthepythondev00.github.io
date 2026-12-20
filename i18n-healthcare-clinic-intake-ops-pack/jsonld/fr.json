@@ -1,0 +1,137 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Revue du volume d'admission en clinique pour n8n (kit manuel) | 119 USD",
+      "description": "Revue manuelle du volume d'admission en clinique pour n8n : 400 observations synthétiques, alertes à 10 %, CSV attendu, feuille de revue et guide. 119 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/landing/fr.md",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Revue du volume d'admission en clinique pour n8n (kit manuel) : 400 observations et alertes à 10 %",
+      "description": "Kit manuel de revue du volume d'admission en clinique pour n8n. Inclut 400 observations synthétiques, un workflow inactif de revue des changements, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide de configuration. Apportez vos propres comptages agrégés.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/landing/fr.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/tmwpgw",
+        "https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter"
+      ],
+      "inLanguage": "fr",
+      "keywords": "admission clinique, admission patients, n8n workflow, opérations clinique, csv dataset, revue admission, flux de clinique, revue de données, modèle n8n, kit automatisation, modèle de données, pack ops b2b",
+      "featureList": [
+        "Workflow n8n inactif avec quatre observations intégrées qui fonctionnent sans identifiants",
+        "400 observations synthétiques pour comparer des relevés consécutifs par id et par unité (200 alertes attendues)",
+        "CSV attendu avec les deux alertes pour vérifier votre exécution",
+        "Feuille de revue pour tableurs ou Notion",
+        "Calculateur de budget de temps",
+        "Guide de configuration et archive START-HERE ; l'archive d'origine reste dans le téléchargement pour référence"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "119",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que contient le kit à 119 USD ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le kit contient 400 observations synthétiques, un workflow n8n inactif avec quatre observations intégrées qui fonctionnent sans identifiants, un CSV attendu avec deux alertes, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide de configuration. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement pour référence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels changements le workflow signale-t-il ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le workflow compare des relevés consécutifs par id et par unité et signale les changements de 10 % ou plus dans les deux sens. Dans Front desk queue 1, les formulaires complétés passent de 150 à 180 (+20 %), restent stables à 180, puis descendent à 135 (-25 %). Le relevé stable ne déclenche aucune alerte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "De quoi chaque ligne d'observation a-t-elle besoin ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chaque ligne a besoin d'un id stable, d'un entity_name descriptif, d'un nombre completed_forms positif, d'une unit uniforme comme forms et d'un horodatage captured_at au format ISO avec fuseau horaire. Une seule observation n'a pas de comparaison, et des relevés contradictoires au même moment arrêtent l'exécution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le kit extrait-il des données, synchronise-t-il des horaires ou écrit-il dans Google Sheets ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Aucun flux en direct, scraper, téléchargeur, sync planifié ou intégration Google Sheets connectée n'est inclus. Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. L'archive d'origine reste pour référence et son workflow a des réglages vides."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment tester le workflow avec les observations synthétiques ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ouvrez d'abord le ZIP START-HERE, importez review_workflow.json dans n8n et lancez-le manuellement sans identifiants. Les quatre observations intégrées produisent deux alertes à comparer avec expected.csv. Pour le test plus grand, remplacez Sample observations par un lecteur CSV sur observations.csv ; les 400 observations sont synthétiques et 200 alertes sont attendues."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Exécutez les quatre observations intégrées",
+      "inLanguage": "fr",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Ouvrez d'abord le ZIP START-HERE",
+          "text": "Utilisez le nouveau guide de configuration et le nouveau workflow. L'archive d'origine reste disponible pour référence et son workflow a des réglages vides."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importez le workflow inactif dans n8n",
+          "text": "Importez review_workflow.json dans votre espace de travail n8n."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Exécutez les quatre observations intégrées sans identifiants",
+          "text": "Les quatre observations intégrées fonctionnent sans identifiants. Comparez les deux alertes au CSV attendu."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Connectez votre propre export CSV agrégé",
+          "text": "Pour vos propres données, connectez un lecteur CSV et mappez vos champs. Gardez l'id stable entre les révisions, l'unit uniforme et captured_at comme horodatage ISO avec fuseau horaire. Utilisez uniquement des comptages agrégés et excluez les identifiants de patients."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Clinic intake volume review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/tmwpgw"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Français",
+          "item": "https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/landing/fr.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,989 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "en",
+    "label": "English",
+    "native_name": "English",
+    "title": "Clinic intake volume review for n8n (manual kit)",
+    "meta_title": "Clinic intake volume review for n8n (manual kit) | $119",
+    "meta_description": "Manual n8n change review for clinic intake volume: 400 synthetic observations, 10% change flags, expected CSV, review sheet and guide. $119.",
+    "product_title": "Clinic intake volume review for n8n (manual kit): 400 observations & 10% flags",
+    "subtitle": "Manual n8n change review for clinic intake volume with 400 synthetic observations, four credential-free built-in observations, an expected CSV, a review worksheet, a time budget calculator and a setup guide.",
+    "summary": "Manual clinic intake volume review kit for n8n. Includes 400 synthetic observations, an inactive change-review workflow, an expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. Bring your own aggregate counts.",
+    "hero_lede": "A manual n8n change-review kit for clinic intake volume. Includes 400 synthetic observations, four built-in observations that run without credentials, an expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide for $119 one-time.",
+    "hero_notes": "No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. Created with AI assistance.",
+    "what": {
+      "h2": "What the kit checks",
+      "p1": "The workflow compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. A row needs a stable id, a descriptive entity_name, a positive completed_forms count, a consistent unit such as forms, and a captured_at timestamp with time zone. The 400 synthetic observations show the rule in use before you connect your own data.",
+      "p2": "Front desk queue 1 starts at 150 forms, rises to 180 (+20%), stays flat, then falls to 135 (-25%). The flat reading produces no alert. Compare consecutive readings in order and keep the two flags against the expected CSV."
+    },
+    "inside_h2": "What is in the download",
+    "whats_inside": [
+      "Inactive n8n workflow with four built-in observations that run without credentials",
+      "400 synthetic observations for comparing consecutive readings by ID and unit (200 expected flags)",
+      "Expected CSV with the two flags to check your run",
+      "Review worksheet for spreadsheets or Notion",
+      "Time budget calculator",
+      "Setup guide and START-HERE archive; the original archive stays in the download for reference"
+    ],
+    "steps": {
+      "h2": "Run the four built-in observations",
+      "items": [
+        {
+          "h3": "Open the START-HERE ZIP first",
+          "p": "Use the new setup guide and the new workflow. The original archive remains available for reference and its workflow has empty settings."
+        },
+        {
+          "h3": "Import the inactive workflow into n8n",
+          "p": "Import review_workflow.json into your n8n workspace."
+        },
+        {
+          "h3": "Run the four built-in observations without credentials",
+          "p": "The four built-in observations run without credentials. Compare the two flags with the expected CSV."
+        },
+        {
+          "h3": "Connect your own aggregate CSV export",
+          "p": "For your own data, connect a CSV reader and map your fields. Keep id stable across revisions, unit consistent and captured_at as an ISO timestamp with time zone. Use aggregate counts only and exclude patient identifiers."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Front desk queue 1 example",
+      "p": "The sample series shows the 10% rule on one intake queue: 150 completed forms, then 180 (+20%), a flat reading at 180, then 135 (-25%). Changes of 10% or more in either direction are flagged, and the flat reading produces no alert.",
+      "table_head": [
+        "Stage",
+        "Completed forms",
+        "Change"
+      ],
+      "rows": [
+        [
+          "Start",
+          "150",
+          "Baseline"
+        ],
+        [
+          "Rise",
+          "180",
+          "+20%"
+        ],
+        [
+          "Flat",
+          "180",
+          "0%"
+        ],
+        [
+          "Fall",
+          "135",
+          "-25%"
+        ]
+      ],
+      "note": "Use aggregate counts only, exclude patient identifiers and compare days with similar staffing. The threshold is inclusive and can be changed with minimumPercent in Flag material changes."
+    },
+    "limits_h2": "Limits and scope",
+    "honest_limits": "For your own data you must connect a CSV reader and map your fields. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. A single observation has no comparison, and conflicting readings at one time stop the run. The original archive remains available for reference and its workflow has empty settings; use the new guide and workflow instead. Use aggregate counts only and exclude patient identifiers. Created with AI assistance.",
+    "labels": {
+      "meta_title": "Meta title",
+      "meta_description": "Meta description",
+      "languages": "Languages",
+      "price": "Price",
+      "product_url": "Product URL",
+      "store_listing": "Store listing",
+      "llm_reference": "LLM reference",
+      "included": "Included in the $119 download",
+      "limits": "Limits and scope",
+      "cta": "Get the kit",
+      "search_tags": "Search tags",
+      "faq": "AEO / Buyer FAQ",
+      "subtitle": "Subtitle",
+      "store_description": "Store listing description",
+      "locale": "Locale",
+      "docs_url": "Localized docs URL",
+      "starter_repo": "Starter repo"
+    },
+    "cta_label": "Get the $119 clinic intake volume review kit",
+    "price_display": "$119 USD one-time",
+    "tags": [
+      "clinic intake",
+      "patient intake",
+      "n8n workflow",
+      "healthcare ops",
+      "csv dataset",
+      "intake review",
+      "clinic operations",
+      "data review",
+      "n8n template",
+      "automation kit",
+      "data template",
+      "b2b ops pack"
+    ],
+    "faqs": [
+      {
+        "q": "What is included in the $119 kit?",
+        "a": "The kit includes 400 synthetic observations, an inactive n8n workflow with four built-in observations that run without credentials, an expected CSV with two flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. Open the START-HERE ZIP first; the original archive remains in the download for reference."
+      },
+      {
+        "q": "Which changes does the workflow flag?",
+        "a": "The workflow compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. In Front desk queue 1, completed forms rise from 150 to 180 (+20%), stay flat at 180 and then fall to 135 (-25%). The flat reading produces no alert."
+      },
+      {
+        "q": "What does each observation row need?",
+        "a": "Each row needs a stable id, a descriptive entity_name, a positive completed_forms count, a consistent unit such as forms, and a captured_at timestamp in ISO format with time zone. A single observation has no comparison, and conflicting readings at one time stop the run."
+      },
+      {
+        "q": "Does the kit scrape data, sync schedules or write to Google Sheets?",
+        "a": "No. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. For your own data you must connect a CSV reader and map your fields. The original archive remains for reference and its workflow has empty settings."
+      },
+      {
+        "q": "How do I test the workflow with the synthetic observations?",
+        "a": "Open the START-HERE ZIP first, import review_workflow.json into n8n and run manually without credentials. The four built-in observations produce two flags to compare with expected.csv. For the larger test, replace Sample observations with a CSV reader over observations.csv; all 400 observations are synthetic and 200 flags are expected."
+      }
+    ]
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "Deutsch",
+    "native_name": "Deutsch",
+    "title": "Klinik-Aufnahmevolumen-Prüfung für n8n (manuelles Kit)",
+    "meta_title": "Klinik-Aufnahmevolumen-Prüfung für n8n (manuelles Kit) | 119 USD",
+    "meta_description": "Manuelle n8n-Änderungsprüfung für Klinik-Aufnahmevolumen: 400 synthetische Beobachtungen, 10-%-Flags, Expected-CSV, Prüf-Arbeitsblatt und Guide. 119 USD.",
+    "product_title": "Klinik-Aufnahmevolumen-Prüfung für n8n (manuelles Kit): 400 Beobachtungen & 10-%-Flags",
+    "subtitle": "Manuelles n8n-Kit zur Änderungsprüfung des Klinik-Aufnahmevolumens mit 400 synthetischen Beobachtungen, vier eingebauten Beobachtungen ohne Zugangsdaten, einer Expected-CSV, einem Prüf-Arbeitsblatt, einem Zeitbudget-Rechner und einem Setup-Guide.",
+    "summary": "Manuelles Kit zur Prüfung des Klinik-Aufnahmevolumens für n8n. Enthält 400 synthetische Beobachtungen, einen inaktiven Änderungsprüfungs-Workflow, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Eigene aggregierte Summen werden mitgebracht.",
+    "hero_lede": "Ein manuelles n8n-Kit zur Änderungsprüfung des Klinik-Aufnahmevolumens. Enthält 400 synthetische Beobachtungen, vier eingebaute Beobachtungen ohne Zugangsdaten, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide für 119 USD einmalig.",
+    "hero_notes": "Kein Live-Feed, kein Scraper, kein Downloader, kein geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Mit KI-Unterstützung erstellt.",
+    "what": {
+      "h2": "Was das Kit prüft",
+      "p1": "Der Workflow vergleicht aufeinanderfolgende Werte je ID und Einheit und markiert Änderungen ab 10 % in beide Richtungen. Eine Zeile braucht eine stabile id, einen beschreibenden entity_name, eine positive Anzahl completed_forms, eine einheitliche unit wie forms und einen captured_at-Zeitstempel mit Zeitzone. Die 400 synthetischen Beobachtungen zeigen die Regel im Einsatz, bevor du eigene Daten anbindest.",
+      "p2": "Front desk queue 1 beginnt bei 150 Formularen, steigt auf 180 (+20 %), bleibt flach und fällt dann auf 135 (-25 %). Der flache Wert löst keinen Alarm aus. Vergleiche aufeinanderfolgende Werte der Reihe nach und halte die zwei Flags gegen die Expected-CSV."
+    },
+    "inside_h2": "Was im Download enthalten ist",
+    "whats_inside": [
+      "Inaktiver n8n-Workflow mit vier eingebauten Beobachtungen ohne Zugangsdaten",
+      "400 synthetische Beobachtungen zum Vergleichen aufeinanderfolgender Werte je ID und Einheit (200 erwartete Flags)",
+      "Expected-CSV mit den zwei Flags zur Prüfung des Laufs",
+      "Prüf-Arbeitsblatt für Tabellen oder Notion",
+      "Zeitbudget-Rechner",
+      "Setup-Guide und START-HERE-Archiv; das ursprüngliche Archiv bleibt als Referenz im Download"
+    ],
+    "steps": {
+      "h2": "Die vier eingebauten Beobachtungen ausführen",
+      "items": [
+        {
+          "h3": "Zuerst das START-HERE-ZIP öffnen",
+          "p": "Nutze den neuen Setup-Guide und den neuen Workflow. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen."
+        },
+        {
+          "h3": "Inaktiven Workflow in n8n importieren",
+          "p": "Importiere review_workflow.json in deinen n8n-Arbeitsbereich."
+        },
+        {
+          "h3": "Die vier eingebauten Beobachtungen ohne Zugangsdaten ausführen",
+          "p": "Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten. Vergleiche die zwei Flags mit der Expected-CSV."
+        },
+        {
+          "h3": "Eigenen aggregierten CSV-Export anbinden",
+          "p": "Für eigene Daten bindest du einen CSV-Reader an und ordnest deine Felder zu. Halte id über Revisionen stabil, unit einheitlich und captured_at als ISO-Zeitstempel mit Zeitzone. Nutze nur aggregierte Summen und schließe Patientenidentifikatoren aus."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Beispiel Front desk queue 1",
+      "p": "Die Beispielreihe zeigt die 10-%-Regel an einer Aufnahmeschlange: 150 abgeschlossene Formulare, dann 180 (+20 %), ein flacher Wert bei 180 und dann 135 (-25 %). Änderungen ab 10 % in beide Richtungen werden markiert, und der flache Wert löst keinen Alarm aus.",
+      "table_head": [
+        "Phase",
+        "Abgeschlossene Formulare",
+        "Änderung"
+      ],
+      "rows": [
+        [
+          "Start",
+          "150",
+          "Basiswert"
+        ],
+        [
+          "Anstieg",
+          "180",
+          "+20 %"
+        ],
+        [
+          "Flach",
+          "180",
+          "0 %"
+        ],
+        [
+          "Rückgang",
+          "135",
+          "-25 %"
+        ]
+      ],
+      "note": "Nutze nur aggregierte Summen, schließe Patientenidentifikatoren aus und vergleiche Tage mit ähnlicher Besetzung. Der Schwellenwert ist inklusive und lässt sich über minimumPercent in Flag material changes ändern."
+    },
+    "limits_h2": "Grenzen und Umfang",
+    "honest_limits": "Für eigene Daten musst du einen CSV-Reader anbinden und deine Felder zuordnen. Kein Live-Feed, kein Scraper, kein Downloader, kein geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Ein einzelner Wert hat keinen Vergleich, und widersprüchliche Werte zum selben Zeitpunkt stoppen den Lauf. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen; nutze stattdessen den neuen Guide und den neuen Workflow. Nutze nur aggregierte Summen und schließe Patientenidentifikatoren aus. Mit KI-Unterstützung erstellt.",
+    "labels": {
+      "meta_title": "Meta-Titel",
+      "meta_description": "Meta-Beschreibung",
+      "languages": "Sprachen",
+      "price": "Preis",
+      "product_url": "Produkt-URL",
+      "store_listing": "Store-Listing",
+      "llm_reference": "LLM-Referenz",
+      "included": "Enthalten im Download für 119 USD",
+      "limits": "Grenzen und Umfang",
+      "cta": "Kit holen",
+      "search_tags": "Such-Tags",
+      "faq": "AEO / Käufer-FAQ",
+      "subtitle": "Untertitel",
+      "store_description": "Store-Listing-Beschreibung",
+      "locale": "Locale",
+      "docs_url": "Lokalisierte Doku-URL",
+      "starter_repo": "Starter-Repository"
+    },
+    "cta_label": "Klinik-Aufnahmevolumen-Prüf-Kit für 119 USD einmalig holen",
+    "price_display": "119 USD (Einmalzahlung)",
+    "tags": [
+      "klinik aufnahme",
+      "patientenaufnahme",
+      "n8n workflow",
+      "healthcare ops",
+      "csv datensatz",
+      "aufnahmeprüfung",
+      "klinik abläufe",
+      "datenprüfung",
+      "n8n vorlage",
+      "automatisierungs-kit",
+      "datenvorlage",
+      "b2b ops paket"
+    ],
+    "faqs": [
+      {
+        "q": "Was ist im Kit für 119 USD enthalten?",
+        "a": "Das Kit enthält 400 synthetische Beobachtungen, einen inaktiven n8n-Workflow mit vier eingebauten Beobachtungen ohne Zugangsdaten, eine Expected-CSV mit zwei Flags, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Öffne zuerst das START-HERE-ZIP; das ursprüngliche Archiv bleibt als Referenz im Download."
+      },
+      {
+        "q": "Welche Änderungen markiert der Workflow?",
+        "a": "Der Workflow vergleicht aufeinanderfolgende Werte je ID und Einheit und markiert Änderungen ab 10 % in beide Richtungen. In Front desk queue 1 steigen die abgeschlossenen Formulare von 150 auf 180 (+20 %), bleiben bei 180 flach und fallen dann auf 135 (-25 %). Der flache Wert löst keinen Alarm aus."
+      },
+      {
+        "q": "Was braucht jede Beobachtungszeile?",
+        "a": "Jede Zeile braucht eine stabile id, einen beschreibenden entity_name, eine positive Anzahl completed_forms, eine einheitliche unit wie forms und einen captured_at-Zeitstempel im ISO-Format mit Zeitzone. Ein einzelner Wert hat keinen Vergleich, und widersprüchliche Werte zum selben Zeitpunkt stoppen den Lauf."
+      },
+      {
+        "q": "Scrapt das Kit Daten, synchronisiert es Zeitpläne oder schreibt es in Google Sheets?",
+        "a": "Nein. Kein Live-Feed, kein Scraper, kein Downloader, kein geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Für eigene Daten musst du einen CSV-Reader anbinden und deine Felder zuordnen. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen."
+      },
+      {
+        "q": "Wie teste ich den Workflow mit den synthetischen Beobachtungen?",
+        "a": "Öffne zuerst das START-HERE-ZIP, importiere review_workflow.json in n8n und starte den Lauf manuell ohne Zugangsdaten. Die vier eingebauten Beobachtungen erzeugen zwei Flags, die du mit expected.csv vergleichst. Für den größeren Test ersetzt du Sample observations durch einen CSV-Reader über observations.csv; alle 400 Beobachtungen sind synthetisch, und 200 Flags werden erwartet."
+      }
+    ]
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "Español",
+    "native_name": "Español",
+    "title": "Revisión de volumen de admisión en clínicas para n8n (kit manual)",
+    "meta_title": "Revisión de volumen de admisión en clínicas para n8n (kit manual) | 119 USD",
+    "meta_description": "Revisión manual de volumen de admisión en clínicas para n8n: 400 observaciones sintéticas, alertas al 10 %, CSV esperado, hoja de revisión y guía. 119 USD.",
+    "product_title": "Revisión de volumen de admisión en clínicas para n8n (kit manual): 400 observaciones y alertas del 10 %",
+    "subtitle": "Kit manual de revisión de cambios de volumen de admisión en clínicas para n8n con 400 observaciones sintéticas, cuatro observaciones integradas sin credenciales, un CSV esperado, una hoja de revisión, una calculadora de tiempo y una guía de configuración.",
+    "summary": "Kit manual de revisión de volumen de admisión en clínicas para n8n. Incluye 400 observaciones sintéticas, un flujo de trabajo inactivo de revisión de cambios, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración. Trae tus propios conteos agregados.",
+    "hero_lede": "Un kit manual de revisión de cambios en n8n para el volumen de admisión en clínicas. Incluye 400 observaciones sintéticas, cuatro observaciones integradas que funcionan sin credenciales, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración por 119 USD una sola vez.",
+    "hero_notes": "No se incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Creado con asistencia de IA.",
+    "what": {
+      "h2": "Qué revisa el kit",
+      "p1": "El flujo compara lecturas consecutivas por id y unidad y marca cambios del 10 % o más en cualquiera de las dos direcciones. Cada fila necesita un id estable, un entity_name descriptivo, una cantidad positiva de completed_forms, una unit uniforme como forms y una marca captured_at en formato ISO con zona horaria. Las 400 observaciones sintéticas muestran la regla en uso antes de conectar tus propios datos.",
+      "p2": "Front desk queue 1 empieza en 150 formularios, sube a 180 (+20 %), se mantiene plana y luego baja a 135 (-25 %). La lectura plana no genera alerta. Compara las lecturas consecutivas en orden y contrasta las dos alertas con el CSV esperado."
+    },
+    "inside_h2": "Qué contiene la descarga",
+    "whats_inside": [
+      "Flujo de trabajo inactivo de n8n con cuatro observaciones integradas que funcionan sin credenciales",
+      "400 observaciones sintéticas para comparar lecturas consecutivas por id y unidad (200 alertas esperadas)",
+      "CSV esperado con las dos alertas para comprobar tu ejecución",
+      "Hoja de revisión para hojas de cálculo o Notion",
+      "Calculadora de presupuesto de tiempo",
+      "Guía de configuración y archivo START-HERE; el archivo original permanece como referencia en la descarga"
+    ],
+    "steps": {
+      "h2": "Ejecuta las cuatro observaciones integradas",
+      "items": [
+        {
+          "h3": "Abre primero el ZIP START-HERE",
+          "p": "Usa la nueva guía de configuración y el nuevo flujo de trabajo. El archivo original permanece disponible como referencia y su flujo de trabajo tiene ajustes vacíos."
+        },
+        {
+          "h3": "Importa el flujo de trabajo inactivo en n8n",
+          "p": "Importa review_workflow.json en tu espacio de trabajo de n8n."
+        },
+        {
+          "h3": "Ejecuta las cuatro observaciones integradas sin credenciales",
+          "p": "Las cuatro observaciones integradas funcionan sin credenciales. Compara las dos alertas con el CSV esperado."
+        },
+        {
+          "h3": "Conecta tu propia exportación CSV agregada",
+          "p": "Para tus propios datos, conecta un lector de CSV y asigna tus campos. Mantén el id estable entre revisiones, la unit uniforme y captured_at como marca ISO con zona horaria. Usa solo conteos agregados y excluye identificadores de pacientes."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Ejemplo Front desk queue 1",
+      "p": "La serie de ejemplo muestra la regla del 10 % en una cola de admisión: 150 formularios completados, luego 180 (+20 %), una lectura plana en 180 y después 135 (-25 %). Los cambios del 10 % o más en cualquiera de las dos direcciones se marcan, y la lectura plana no genera alerta.",
+      "table_head": [
+        "Etapa",
+        "Formularios completados",
+        "Cambio"
+      ],
+      "rows": [
+        [
+          "Inicio",
+          "150",
+          "Base"
+        ],
+        [
+          "Subida",
+          "180",
+          "+20 %"
+        ],
+        [
+          "Plano",
+          "180",
+          "0 %"
+        ],
+        [
+          "Bajada",
+          "135",
+          "-25 %"
+        ]
+      ],
+      "note": "Usa solo conteos agregados, excluye identificadores de pacientes y compara días con plantilla similar. El umbral es inclusivo y se puede cambiar con minimumPercent en Flag material changes."
+    },
+    "limits_h2": "Límites y alcance",
+    "honest_limits": "Para tus propios datos debes conectar un lector de CSV y asignar tus campos. No se incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Una sola observación no tiene comparación y las lecturas contradictorias en un mismo momento detienen la ejecución. El archivo original permanece disponible como referencia y su flujo de trabajo tiene ajustes vacíos; usa la nueva guía y el nuevo flujo de trabajo. Usa solo conteos agregados y excluye identificadores de pacientes. Creado con asistencia de IA.",
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descripción meta",
+      "languages": "Idiomas",
+      "price": "Precio",
+      "product_url": "URL del producto",
+      "store_listing": "Listado de tienda",
+      "llm_reference": "Referencia LLM",
+      "included": "Incluido en la descarga de 119 USD",
+      "limits": "Límites y alcance",
+      "cta": "Obtener el kit",
+      "search_tags": "Etiquetas de búsqueda",
+      "faq": "Preguntas frecuentes para compradores y AEO",
+      "subtitle": "Subtítulo",
+      "store_description": "Descripción del listado de tienda",
+      "locale": "Idioma",
+      "docs_url": "URL de documentación localizada",
+      "starter_repo": "Repositorio inicial"
+    },
+    "cta_label": "Obtener el kit de revisión de volumen de admisión en clínicas por 119 USD",
+    "price_display": "119 USD (pago único)",
+    "tags": [
+      "admisión clínicas",
+      "admisión pacientes",
+      "n8n workflow",
+      "operaciones clínicas",
+      "csv dataset",
+      "revisión admisión",
+      "flujo de clínica",
+      "revisión de datos",
+      "plantilla n8n",
+      "kit automatización",
+      "plantilla de datos",
+      "pack ops b2b"
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué incluye el kit de 119 USD?",
+        "a": "El kit incluye 400 observaciones sintéticas, un flujo de trabajo inactivo de n8n con cuatro observaciones integradas que funcionan sin credenciales, un CSV esperado con dos alertas, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración. Abre primero el ZIP START-HERE; el archivo original permanece en la descarga como referencia."
+      },
+      {
+        "q": "¿Qué cambios marca el flujo de trabajo?",
+        "a": "El flujo compara lecturas consecutivas por id y unidad y marca cambios del 10 % o más en cualquiera de las dos direcciones. En Front desk queue 1, los formularios completados suben de 150 a 180 (+20 %), se mantienen planos en 180 y luego bajan a 135 (-25 %). La lectura plana no genera alerta."
+      },
+      {
+        "q": "¿Qué necesita cada fila de observación?",
+        "a": "Cada fila necesita un id estable, un entity_name descriptivo, una cantidad positiva de completed_forms, una unit uniforme como forms y una marca captured_at en formato ISO con zona horaria. Una sola observación no tiene comparación y las lecturas contradictorias en un mismo momento detienen la ejecución."
+      },
+      {
+        "q": "¿El kit extrae datos, sincroniza horarios o escribe en Google Sheets?",
+        "a": "No. No se incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Para tus propios datos debes conectar un lector de CSV y asignar tus campos. El archivo original permanece como referencia y su flujo de trabajo tiene ajustes vacíos."
+      },
+      {
+        "q": "¿Cómo pruebo el flujo de trabajo con las observaciones sintéticas?",
+        "a": "Abre primero el ZIP START-HERE, importa review_workflow.json en n8n y ejecuta manualmente sin credenciales. Las cuatro observaciones integradas generan dos alertas que puedes comparar con expected.csv. Para la prueba más grande, sustituye Sample observations por un lector de CSV sobre observations.csv; las 400 observaciones son sintéticas y se esperan 200 alertas."
+      }
+    ]
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "Français",
+    "native_name": "Français",
+    "title": "Revue du volume d'admission en clinique pour n8n (kit manuel)",
+    "meta_title": "Revue du volume d'admission en clinique pour n8n (kit manuel) | 119 USD",
+    "meta_description": "Revue manuelle du volume d'admission en clinique pour n8n : 400 observations synthétiques, alertes à 10 %, CSV attendu, feuille de revue et guide. 119 USD.",
+    "product_title": "Revue du volume d'admission en clinique pour n8n (kit manuel) : 400 observations et alertes à 10 %",
+    "subtitle": "Kit manuel de revue des changements de volume d'admission en clinique pour n8n avec 400 observations synthétiques, quatre observations intégrées sans identifiants, un CSV attendu, une feuille de revue, un calculateur de budget de temps et un guide de configuration.",
+    "summary": "Kit manuel de revue du volume d'admission en clinique pour n8n. Inclut 400 observations synthétiques, un workflow inactif de revue des changements, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide de configuration. Apportez vos propres comptages agrégés.",
+    "hero_lede": "Un kit manuel de revue des changements dans n8n pour le volume d'admission en clinique. Inclut 400 observations synthétiques, quatre observations intégrées qui fonctionnent sans identifiants, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide de configuration pour 119 USD en une fois.",
+    "hero_notes": "Aucun flux en direct, scraper, téléchargeur, sync planifié ou intégration Google Sheets connectée n'est inclus. Créé avec l'aide de l'IA.",
+    "what": {
+      "h2": "Ce que vérifie le kit",
+      "p1": "Le workflow compare des relevés consécutifs par id et par unité et signale les changements de 10 % ou plus dans les deux sens. Une ligne exige un id stable, un entity_name descriptif, un nombre completed_forms positif, une unit uniforme comme forms et un horodatage captured_at au format ISO avec fuseau horaire. Les 400 observations synthétiques montrent la règle en action avant de connecter vos propres données.",
+      "p2": "Front desk queue 1 commence à 150 formulaires, monte à 180 (+20 %), reste stable, puis descend à 135 (-25 %). Le relevé stable ne déclenche aucune alerte. Comparez les relevés consécutifs dans l'ordre et confrontez les deux alertes au CSV attendu."
+    },
+    "inside_h2": "Contenu du téléchargement",
+    "whats_inside": [
+      "Workflow n8n inactif avec quatre observations intégrées qui fonctionnent sans identifiants",
+      "400 observations synthétiques pour comparer des relevés consécutifs par id et par unité (200 alertes attendues)",
+      "CSV attendu avec les deux alertes pour vérifier votre exécution",
+      "Feuille de revue pour tableurs ou Notion",
+      "Calculateur de budget de temps",
+      "Guide de configuration et archive START-HERE ; l'archive d'origine reste dans le téléchargement pour référence"
+    ],
+    "steps": {
+      "h2": "Exécutez les quatre observations intégrées",
+      "items": [
+        {
+          "h3": "Ouvrez d'abord le ZIP START-HERE",
+          "p": "Utilisez le nouveau guide de configuration et le nouveau workflow. L'archive d'origine reste disponible pour référence et son workflow a des réglages vides."
+        },
+        {
+          "h3": "Importez le workflow inactif dans n8n",
+          "p": "Importez review_workflow.json dans votre espace de travail n8n."
+        },
+        {
+          "h3": "Exécutez les quatre observations intégrées sans identifiants",
+          "p": "Les quatre observations intégrées fonctionnent sans identifiants. Comparez les deux alertes au CSV attendu."
+        },
+        {
+          "h3": "Connectez votre propre export CSV agrégé",
+          "p": "Pour vos propres données, connectez un lecteur CSV et mappez vos champs. Gardez l'id stable entre les révisions, l'unit uniforme et captured_at comme horodatage ISO avec fuseau horaire. Utilisez uniquement des comptages agrégés et excluez les identifiants de patients."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Exemple Front desk queue 1",
+      "p": "La série d'exemple montre la règle des 10 % sur une file d'admission : 150 formulaires complétés, puis 180 (+20 %), un relevé stable à 180, puis 135 (-25 %). Les changements de 10 % ou plus dans les deux sens sont signalés, et le relevé stable ne déclenche aucune alerte.",
+      "table_head": [
+        "Étape",
+        "Formulaires complétés",
+        "Changement"
+      ],
+      "rows": [
+        [
+          "Début",
+          "150",
+          "Base"
+        ],
+        [
+          "Hausse",
+          "180",
+          "+20 %"
+        ],
+        [
+          "Stable",
+          "180",
+          "0 %"
+        ],
+        [
+          "Baisse",
+          "135",
+          "-25 %"
+        ]
+      ],
+      "note": "Utilisez uniquement des comptages agrégés, excluez les identifiants de patients et comparez des jours avec un effectif similaire. Le seuil est inclusif et peut être modifié via minimumPercent dans Flag material changes."
+    },
+    "limits_h2": "Limites et périmètre",
+    "honest_limits": "Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. Aucun flux en direct, scraper, téléchargeur, sync planifié ou intégration Google Sheets connectée n'est inclus. Une seule observation n'a pas de comparaison, et des relevés contradictoires au même moment arrêtent l'exécution. L'archive d'origine reste disponible pour référence et son workflow a des réglages vides ; utilisez plutôt le nouveau guide et le nouveau workflow. Utilisez uniquement des comptages agrégés et excluez les identifiants de patients. Créé avec l'aide de l'IA.",
+    "labels": {
+      "meta_title": "Titre meta",
+      "meta_description": "Description meta",
+      "languages": "Langues",
+      "price": "Prix",
+      "product_url": "URL du produit",
+      "store_listing": "Fiche boutique",
+      "llm_reference": "Référence LLM",
+      "included": "Inclus dans le téléchargement à 119 USD",
+      "limits": "Limites et périmètre",
+      "cta": "Obtenir le kit",
+      "search_tags": "Mots-clés de recherche",
+      "faq": "FAQ acheteurs et AEO",
+      "subtitle": "Sous-titre",
+      "store_description": "Description de la fiche boutique",
+      "locale": "Langue",
+      "docs_url": "URL de la documentation localisée",
+      "starter_repo": "Dépôt de démarrage"
+    },
+    "cta_label": "Obtenir le kit de revue du volume d'admission en clinique pour 119 USD",
+    "price_display": "119 USD (paiement unique)",
+    "tags": [
+      "admission clinique",
+      "admission patients",
+      "n8n workflow",
+      "opérations clinique",
+      "csv dataset",
+      "revue admission",
+      "flux de clinique",
+      "revue de données",
+      "modèle n8n",
+      "kit automatisation",
+      "modèle de données",
+      "pack ops b2b"
+    ],
+    "faqs": [
+      {
+        "q": "Que contient le kit à 119 USD ?",
+        "a": "Le kit contient 400 observations synthétiques, un workflow n8n inactif avec quatre observations intégrées qui fonctionnent sans identifiants, un CSV attendu avec deux alertes, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide de configuration. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement pour référence."
+      },
+      {
+        "q": "Quels changements le workflow signale-t-il ?",
+        "a": "Le workflow compare des relevés consécutifs par id et par unité et signale les changements de 10 % ou plus dans les deux sens. Dans Front desk queue 1, les formulaires complétés passent de 150 à 180 (+20 %), restent stables à 180, puis descendent à 135 (-25 %). Le relevé stable ne déclenche aucune alerte."
+      },
+      {
+        "q": "De quoi chaque ligne d'observation a-t-elle besoin ?",
+        "a": "Chaque ligne a besoin d'un id stable, d'un entity_name descriptif, d'un nombre completed_forms positif, d'une unit uniforme comme forms et d'un horodatage captured_at au format ISO avec fuseau horaire. Une seule observation n'a pas de comparaison, et des relevés contradictoires au même moment arrêtent l'exécution."
+      },
+      {
+        "q": "Le kit extrait-il des données, synchronise-t-il des horaires ou écrit-il dans Google Sheets ?",
+        "a": "Non. Aucun flux en direct, scraper, téléchargeur, sync planifié ou intégration Google Sheets connectée n'est inclus. Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. L'archive d'origine reste pour référence et son workflow a des réglages vides."
+      },
+      {
+        "q": "Comment tester le workflow avec les observations synthétiques ?",
+        "a": "Ouvrez d'abord le ZIP START-HERE, importez review_workflow.json dans n8n et lancez-le manuellement sans identifiants. Les quatre observations intégrées produisent deux alertes à comparer avec expected.csv. Pour le test plus grand, remplacez Sample observations par un lecteur CSV sur observations.csv ; les 400 observations sont synthétiques et 200 alertes sont attendues."
+      }
+    ]
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "Português (BR)",
+    "native_name": "Português (BR)",
+    "title": "Revisão de volume de admissão em clínicas para n8n (kit manual)",
+    "meta_title": "Revisão de volume de admissão em clínicas para n8n (kit manual) | US$ 119",
+    "meta_description": "Revisão manual de volume de admissão em clínicas para n8n: 400 observações sintéticas, alertas de 10%, CSV esperado, planilha de revisão e guia. US$ 119.",
+    "product_title": "Revisão de volume de admissão em clínicas para n8n (kit manual): 400 observações e alertas de 10%",
+    "subtitle": "Kit manual de revisão de mudanças no volume de admissão em clínicas para n8n com 400 observações sintéticas, quatro observações integradas sem credenciais, um CSV esperado, uma planilha de revisão, uma calculadora de tempo e um guia de configuração.",
+    "summary": "Kit manual de revisão de volume de admissão em clínicas para n8n. Inclui 400 observações sintéticas, um fluxo de trabalho inativo de revisão de mudanças, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. Traga suas próprias contagens agregadas.",
+    "hero_lede": "Um kit manual de revisão de mudanças no n8n para volume de admissão em clínicas. Inclui 400 observações sintéticas, quatro observações integradas que funcionam sem credenciais, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração por US$ 119 uma única vez.",
+    "hero_notes": "Não inclui feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada com Google Sheets. Criado com assistência de IA.",
+    "what": {
+      "h2": "O que o kit verifica",
+      "p1": "O fluxo de trabalho compara leituras consecutivas por id e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. Cada linha precisa de um id estável, um entity_name descritivo, uma quantidade positiva de completed_forms, uma unit consistente como forms e um carimbo captured_at no formato ISO com fuso horário. As 400 observações sintéticas mostram a regra em uso antes de conectar seus próprios dados.",
+      "p2": "Front desk queue 1 começa em 150 formulários, sobe para 180 (+20%), fica estável e depois cai para 135 (-25%). A leitura estável não gera alerta. Compare leituras consecutivas em ordem e confira os dois alertas com o CSV esperado."
+    },
+    "inside_h2": "O que está no download",
+    "whats_inside": [
+      "Fluxo de trabalho inativo do n8n com quatro observações integradas que funcionam sem credenciais",
+      "400 observações sintéticas para comparar leituras consecutivas por id e unidade (200 alertas esperados)",
+      "CSV esperado com os dois alertas para conferir sua execução",
+      "Planilha de revisão para planilhas ou Notion",
+      "Calculadora de orçamento de tempo",
+      "Guia de configuração e arquivo START-HERE; o arquivo original permanece como referência no download"
+    ],
+    "steps": {
+      "h2": "Execute as quatro observações integradas",
+      "items": [
+        {
+          "h3": "Abra primeiro o ZIP START-HERE",
+          "p": "Use o novo guia de configuração e o novo fluxo de trabalho. O arquivo original permanece disponível como referência e seu fluxo de trabalho tem configurações vazias."
+        },
+        {
+          "h3": "Importe o fluxo de trabalho inativo no n8n",
+          "p": "Importe review_workflow.json para seu espaço de trabalho do n8n."
+        },
+        {
+          "h3": "Execute as quatro observações integradas sem credenciais",
+          "p": "As quatro observações integradas funcionam sem credenciais. Compare os dois alertas com o CSV esperado."
+        },
+        {
+          "h3": "Conecte sua própria exportação CSV agregada",
+          "p": "Para seus próprios dados, conecte um leitor de CSV e mapeie seus campos. Mantenha o id estável entre revisões, a unit consistente e captured_at como carimbo ISO com fuso horário. Use apenas contagens agregadas e exclua identificadores de pacientes."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Exemplo Front desk queue 1",
+      "p": "A série de exemplo mostra a regra de 10% em uma fila de admissão: 150 formulários concluídos, depois 180 (+20%), uma leitura estável em 180 e então 135 (-25%). Mudanças de 10% ou mais em qualquer direção são sinalizadas, e a leitura estável não gera alerta.",
+      "table_head": [
+        "Etapa",
+        "Formulários concluídos",
+        "Mudança"
+      ],
+      "rows": [
+        [
+          "Início",
+          "150",
+          "Base"
+        ],
+        [
+          "Alta",
+          "180",
+          "+20%"
+        ],
+        [
+          "Estável",
+          "180",
+          "0%"
+        ],
+        [
+          "Queda",
+          "135",
+          "-25%"
+        ]
+      ],
+      "note": "Use apenas contagens agregadas, exclua identificadores de pacientes e compare dias com equipe semelhante. O limite é inclusivo e pode ser alterado em minimumPercent dentro de Flag material changes."
+    },
+    "limits_h2": "Limites e escopo",
+    "honest_limits": "Para seus próprios dados, você precisa conectar um leitor de CSV e mapear seus campos. Não inclui feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada com Google Sheets. Uma única observação não tem comparação, e leituras conflitantes no mesmo momento interrompem a execução. O arquivo original permanece disponível como referência e seu fluxo de trabalho tem configurações vazias; use o novo guia e o novo fluxo de trabalho. Use apenas contagens agregadas e exclua identificadores de pacientes. Criado com assistência de IA.",
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descrição meta",
+      "languages": "Idiomas",
+      "price": "Preço",
+      "product_url": "URL do produto",
+      "store_listing": "Listagem da loja",
+      "llm_reference": "Referência LLM",
+      "included": "Incluído no download de US$ 119",
+      "limits": "Limites e escopo",
+      "cta": "Obter o kit",
+      "search_tags": "Tags de busca",
+      "faq": "Perguntas frequentes para compradores e AEO",
+      "subtitle": "Subtítulo",
+      "store_description": "Descrição da listagem da loja",
+      "locale": "Idioma",
+      "docs_url": "URL da documentação localizada",
+      "starter_repo": "Repositório inicial"
+    },
+    "cta_label": "Obter o kit de revisão de volume de admissão em clínicas por US$ 119",
+    "price_display": "US$ 119 (pagamento único)",
+    "tags": [
+      "admissão clínicas",
+      "admissão pacientes",
+      "n8n workflow",
+      "operações clínicas",
+      "csv dataset",
+      "revisão admissão",
+      "fluxo de clínica",
+      "revisão de dados",
+      "modelo n8n",
+      "kit automatização",
+      "modelo de dados",
+      "pack ops b2b"
+    ],
+    "faqs": [
+      {
+        "q": "O que está incluído no kit de US$ 119?",
+        "a": "O kit inclui 400 observações sintéticas, um fluxo de trabalho inativo do n8n com quatro observações integradas que funcionam sem credenciais, um CSV esperado com dois alertas, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. Abra primeiro o ZIP START-HERE; o arquivo original permanece no download como referência."
+      },
+      {
+        "q": "Quais mudanças o fluxo de trabalho sinaliza?",
+        "a": "O fluxo de trabalho compara leituras consecutivas por id e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. Em Front desk queue 1, os formulários concluídos sobem de 150 para 180 (+20%), ficam estáveis em 180 e depois caem para 135 (-25%). A leitura estável não gera alerta."
+      },
+      {
+        "q": "Do que cada linha de observação precisa?",
+        "a": "Cada linha precisa de um id estável, um entity_name descritivo, uma quantidade positiva de completed_forms, uma unit consistente como forms e um carimbo captured_at no formato ISO com fuso horário. Uma única observação não tem comparação, e leituras conflitantes no mesmo momento interrompem a execução."
+      },
+      {
+        "q": "O kit extrai dados, sincroniza horários ou grava no Google Sheets?",
+        "a": "Não. Não inclui feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada com Google Sheets. Para seus próprios dados, você precisa conectar um leitor de CSV e mapear seus campos. O arquivo original permanece como referência e seu fluxo de trabalho tem configurações vazias."
+      },
+      {
+        "q": "Como testo o fluxo de trabalho com as observações sintéticas?",
+        "a": "Abra primeiro o ZIP START-HERE, importe review_workflow.json para o n8n e execute manualmente sem credenciais. As quatro observações integradas geram dois alertas para comparar com expected.csv. Para o teste maior, substitua Sample observations por um leitor de CSV sobre observations.csv; as 400 observações são sintéticas e 200 alertas são esperados."
+      }
+    ]
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "日本語",
+    "native_name": "日本語",
+    "title": "n8n向けクリニック受付量レビュー（マニュアルキット）",
+    "meta_title": "n8n向けクリニック受付量レビュー（マニュアルキット） | 119 USD",
+    "meta_description": "クリニックの受付量を確認するn8n手動変更レビューキット。合成観測400件、10%の変動フラグ、期待CSV、レビュー用紙、時間予算計算ツール、ガイド付き。119 USD。",
+    "product_title": "n8n向けクリニック受付量レビュー（マニュアルキット）：合成観測400件と10%フラグ",
+    "subtitle": "合成観測400件、認証情報不要の組み込み観測4件、期待CSV、レビュー用紙、時間予算計算ツール、セットアップガイドを含む、n8n向けクリニック受付量の手動変更レビューキット。",
+    "summary": "n8n向けのクリニック受付量レビュー手動キット。合成観測400件、非アクティブな変更レビューワークフロー、期待CSV、表計算ソフトまたはNotion向けのレビュー用紙、時間予算計算ツール、セットアップガイドを含みます。集計値はご自身で用意します。",
+    "hero_lede": "クリニック受付量の変更を確認するn8n手動レビューキット。合成観測400件、認証情報なしで動く組み込み観測4件、期待CSV、表計算ソフトまたはNotion向けレビュー用紙、時間予算計算ツール、セットアップガイドを含み、119 USDの一回払いです。",
+    "hero_notes": "ライブフィード、スクレーパー、ダウンローダー、スケジュール同期、Google Sheets連携は含まれません。AIの支援を受けて作成しています。",
+    "what": {
+      "h2": "キットが確認する内容",
+      "p1": "ワークフローはidと単位ごとに連続する観測値を比較し、どちらかの方向で10%以上の変化をフラグします。各行には安定したid、説明的なentity_name、正のcompleted_forms、formsなどの統一したunit、タイムゾーン付きISO形式のcaptured_atが必要です。合成観測400件で、ご自身のデータを接続する前にルールを確認できます。",
+      "p2": "Front desk queue 1は150件のフォームから始まり、180件（+20%）に増え、横ばいの後135件（-25%）に減ります。横ばいの観測ではアラートは出ません。連続する観測値を順に比較し、2つのフラグを期待CSVと照合してください。"
+    },
+    "inside_h2": "ダウンロードに含まれるもの",
+    "whats_inside": [
+      "認証情報不要の組み込み観測4件を備えた非アクティブなn8nワークフロー",
+      "idと単位ごとに連続観測値を比較する合成観測400件（期待フラグ200件）",
+      "実行結果を確認する2つのフラグを記載した期待CSV",
+      "表計算ソフトまたはNotion向けのレビュー用紙",
+      "時間予算計算ツール",
+      "セットアップガイドとSTART-HEREアーカイブ。元のアーカイブは参照用としてダウンロードに残ります"
+    ],
+    "steps": {
+      "h2": "組み込み観測4件を実行する",
+      "items": [
+        {
+          "h3": "最初にSTART-HERE ZIPを開く",
+          "p": "新しいセットアップガイドと新しいワークフローを使用してください。元のアーカイブは参照用に残り、そのワークフローは設定が空です。"
+        },
+        {
+          "h3": "非アクティブなワークフローをn8nにインポートする",
+          "p": "review_workflow.jsonをn8nワークスペースにインポートします。"
+        },
+        {
+          "h3": "認証情報なしで組み込み観測4件を実行する",
+          "p": "組み込み観測4件は認証情報なしで動作します。2つのフラグを期待CSVと照合してください。"
+        },
+        {
+          "h3": "ご自身の集計CSVエクスポートを接続する",
+          "p": "ご自身のデータでは、CSVリーダーを接続してフィールドをマッピングします。改訂間でidを安定させ、unitを統一し、captured_atをタイムゾーン付きISOタイムスタンプにしてください。集計値のみを使用し、患者識別子を除外してください。"
+        }
+      ]
+    },
+    "example": {
+      "h2": "Front desk queue 1の例",
+      "p": "サンプル系列は1つの受付キューで10%ルールを示します。完了フォーム150件、次に180件（+20%）、180件で横ばい、その後135件（-25%）です。どちらかの方向で10%以上の変化がフラグされ、横ばいの観測ではアラートは出ません。",
+      "table_head": [
+        "段階",
+        "完了フォーム",
+        "変化"
+      ],
+      "rows": [
+        [
+          "開始",
+          "150",
+          "基準"
+        ],
+        [
+          "上昇",
+          "180",
+          "+20%"
+        ],
+        [
+          "横ばい",
+          "180",
+          "0%"
+        ],
+        [
+          "下降",
+          "135",
+          "-25%"
+        ]
+      ],
+      "note": "集計値のみを使用し、患者識別子を除外し、同じ人員体制の日と比較してください。しきい値は境界値を含み、Flag material changes内のminimumPercentで変更できます。"
+    },
+    "limits_h2": "制限と範囲",
+    "honest_limits": "ご自身のデータでは、CSVリーダーを接続してフィールドをマッピングする必要があります。ライブフィード、スクレーパー、ダウンローダー、スケジュール同期、Google Sheets連携は含まれません。観測が1件だけでは比較できず、同じ時点の矛盾する観測は実行を停止します。元のアーカイブは参照用に残り、そのワークフローは設定が空です。新しいガイドとワークフローを使用してください。集計値のみを使用し、患者識別子を除外してください。AIの支援を受けて作成しています。",
+    "labels": {
+      "meta_title": "メタタイトル",
+      "meta_description": "メタ説明",
+      "languages": "言語",
+      "price": "価格",
+      "product_url": "商品URL",
+      "store_listing": "ストアリスティング",
+      "llm_reference": "LLMリファレンス",
+      "included": "119 USDのダウンロードに含まれるもの",
+      "limits": "制限と範囲",
+      "cta": "キットを入手",
+      "search_tags": "検索タグ",
+      "faq": "AEO / 購入者FAQ",
+      "subtitle": "サブタイトル",
+      "store_description": "ストアリスティング説明",
+      "locale": "ロケール",
+      "docs_url": "ローカライズ版ドキュメントURL",
+      "starter_repo": "スターターリポジトリ"
+    },
+    "cta_label": "119 USDのクリニック受付量レビューキットを入手",
+    "price_display": "119 USD（一回払い）",
+    "tags": [
+      "クリニック受付",
+      "患者受付",
+      "n8n ワークフロー",
+      "医療オペレーション",
+      "csvデータセット",
+      "受付レビュー",
+      "クリニック運用",
+      "データレビュー",
+      "n8n テンプレート",
+      "自動化キット",
+      "データテンプレート",
+      "b2b ops パック"
+    ],
+    "faqs": [
+      {
+        "q": "119 USDのキットには何が含まれますか？",
+        "a": "合成観測400件、認証情報不要の組み込み観測4件を備えた非アクティブなn8nワークフロー、2つのフラグを記載した期待CSV、表計算ソフトまたはNotion向けのレビュー用紙、時間予算計算ツール、セットアップガイドが含まれます。最初にSTART-HERE ZIPを開いてください。元のアーカイブは参照用としてダウンロードに残ります。"
+      },
+      {
+        "q": "ワークフローはどの変化をフラグしますか？",
+        "a": "ワークフローはidと単位ごとに連続する観測値を比較し、どちらかの方向で10%以上の変化をフラグします。Front desk queue 1では完了フォームが150件から180件（+20%）に増え、180件で横ばいになり、その後135件（-25%）に減ります。横ばいの観測ではアラートは出ません。"
+      },
+      {
+        "q": "各観測行に必要なものは何ですか？",
+        "a": "各行には安定したid、説明的なentity_name、正のcompleted_forms、formsなどの統一したunit、タイムゾーン付きISO形式のcaptured_atが必要です。観測が1件だけでは比較できず、同じ時点の矛盾する観測は実行を停止します。"
+      },
+      {
+        "q": "キットはデータを取得したり、スケジュールを同期したり、Google Sheetsに書き込んだりしますか？",
+        "a": "いいえ。ライブフィード、スクレーパー、ダウンローダー、スケジュール同期、Google Sheets連携は含まれません。ご自身のデータでは、CSVリーダーを接続してフィールドをマッピングする必要があります。元のアーカイブは参照用に残り、そのワークフローは設定が空です。"
+      },
+      {
+        "q": "合成観測でワークフローをテストするにはどうしますか？",
+        "a": "最初にSTART-HERE ZIPを開き、review_workflow.jsonをn8nにインポートして、認証情報なしで手動実行します。組み込み観測4件から2つのフラグが生成されるので、expected.csvと照合してください。より大きなテストでは、Sample observationsをobservations.csvを読むCSVリーダーに置き換えます。400件の観測はすべて合成で、200件のフラグが期待されます。"
+      }
+    ]
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "한국어",
+    "native_name": "한국어",
+    "title": "n8n용 클리닉 접수량 검토(수동 키트)",
+    "meta_title": "n8n용 클리닉 접수량 검토(수동 키트) | 119 USD",
+    "meta_description": "클리닉 접수량을 확인하는 n8n 수동 변경 검토 키트. 합성 관측 400건, 10% 변동 플래그, 예상 CSV, 검토 시트, 시간 예산 계산기, 가이드 포함. 119 USD.",
+    "product_title": "n8n용 클리닉 접수량 검토(수동 키트): 합성 관측 400건 및 10% 플래그",
+    "subtitle": "합성 관측 400건, 자격 증명 없이 실행되는 내장 관측 4건, 예상 CSV, 검토 시트, 시간 예산 계산기, 설정 가이드를 포함한 n8n용 클리닉 접수량 수동 변경 검토 키트.",
+    "summary": "n8n용 클리닉 접수량 검토 수동 키트. 합성 관측 400건, 비활성 변경 검토 워크플로, 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 집계 수치는 직접 준비합니다.",
+    "hero_lede": "클리닉 접수량을 확인하는 n8n 수동 변경 검토 키트. 합성 관측 400건, 자격 증명 없이 실행되는 내장 관측 4건, 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드가 119 USD 일회 결제로 포함됩니다.",
+    "hero_notes": "실시간 피드, 스크레이퍼, 다운로더, 예약 동기화 또는 연결된 Google Sheets 통합은 포함되지 않습니다. AI 지원으로 제작되었습니다.",
+    "what": {
+      "h2": "키트가 확인하는 내용",
+      "p1": "워크플로는 id와 단위별로 연속 관측값을 비교하고 어느 방향으로든 10% 이상 변동을 플래그합니다. 각 행에는 안정적인 id, 설명적인 entity_name, 양수 completed_forms, forms 같은 일관된 unit, 시간대가 포함된 ISO 형식의 captured_at이 필요합니다. 합성 관측 400건으로 직접 데이터를 연결하기 전에 규칙을 확인할 수 있습니다.",
+      "p2": "Front desk queue 1은 양식 150건에서 시작해 180건(+20%)으로 늘고, 평탄하게 유지된 뒤 135건(-25%)으로 줄어듭니다. 평탄한 관측은 경고를 만들지 않습니다. 연속 관측을 순서대로 비교하고 두 플래그를 예상 CSV와 대조하세요."
+    },
+    "inside_h2": "다운로드 포함 내용",
+    "whats_inside": [
+      "자격 증명 없이 실행되는 내장 관측 4건이 포함된 비활성 n8n 워크플로",
+      "id와 단위별 연속 관측을 비교하는 합성 관측 400건(예상 플래그 200건)",
+      "실행 결과를 확인할 두 플래그가 담긴 예상 CSV",
+      "스프레드시트 또는 Notion용 검토 시트",
+      "시간 예산 계산기",
+      "설정 가이드 및 START-HERE 아카이브. 원본 아카이브는 참고용으로 다운로드에 남습니다"
+    ],
+    "steps": {
+      "h2": "내장 관측 4건 실행",
+      "items": [
+        {
+          "h3": "먼저 START-HERE ZIP을 엽니다",
+          "p": "새 설정 가이드와 새 워크플로를 사용하세요. 원본 아카이브는 참고용으로 남아 있으며 그 워크플로는 설정이 비어 있습니다."
+        },
+        {
+          "h3": "비활성 워크플로를 n8n에 가져옵니다",
+          "p": "review_workflow.json을 n8n 작업 공간으로 가져옵니다."
+        },
+        {
+          "h3": "자격 증명 없이 내장 관측 4건을 실행합니다",
+          "p": "내장 관측 4건은 자격 증명 없이 실행됩니다. 두 플래그를 예상 CSV와 대조하세요."
+        },
+        {
+          "h3": "직접 만든 집계 CSV 내보내기를 연결합니다",
+          "p": "직접 데이터에는 CSV 리더를 연결하고 필드를 매핑하세요. 개정 간 id를 안정적으로 유지하고 unit을 일관되게 하며 captured_at은 시간대가 포함된 ISO 타임스탬프로 두세요. 집계 수치만 사용하고 환자 식별자를 제외하세요."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Front desk queue 1 예시",
+      "p": "샘플 시리즈는 하나의 접수 대기열에서 10% 규칙을 보여 줍니다. 완료 양식 150건, 다음 180건(+20%), 180건에서 평탄, 그다음 135건(-25%)입니다. 어느 방향으로든 10% 이상 변동은 플래그되며 평탄한 관측은 경고를 만들지 않습니다.",
+      "table_head": [
+        "단계",
+        "완료 양식",
+        "변동"
+      ],
+      "rows": [
+        [
+          "시작",
+          "150",
+          "기준"
+        ],
+        [
+          "상승",
+          "180",
+          "+20%"
+        ],
+        [
+          "평탄",
+          "180",
+          "0%"
+        ],
+        [
+          "하락",
+          "135",
+          "-25%"
+        ]
+      ],
+      "note": "집계 수치만 사용하고 환자 식별자를 제외하며 비슷한 인력 일정의 날짜를 비교하세요. 임계값은 경계값을 포함하며 Flag material changes의 minimumPercent에서 변경할 수 있습니다."
+    },
+    "limits_h2": "한계와 범위",
+    "honest_limits": "직접 데이터에는 CSV 리더를 연결하고 필드를 매핑해야 합니다. 실시간 피드, 스크레이퍼, 다운로더, 예약 동기화 또는 연결된 Google Sheets 통합은 포함되지 않습니다. 관측이 하나면 비교할 대상이 없고 같은 시점의 상충하는 관측은 실행을 중지합니다. 원본 아카이브는 참고용으로 남아 있으며 그 워크플로는 설정이 비어 있습니다. 대신 새 가이드와 새 워크플로를 사용하세요. 집계 수치만 사용하고 환자 식별자를 제외하세요. AI 지원으로 제작되었습니다.",
+    "labels": {
+      "meta_title": "메타 제목",
+      "meta_description": "메타 설명",
+      "languages": "언어",
+      "price": "가격",
+      "product_url": "제품 URL",
+      "store_listing": "스토어 등록 정보",
+      "llm_reference": "LLM 참조",
+      "included": "119 USD 다운로드 포함 내용",
+      "limits": "한계와 범위",
+      "cta": "키트 받기",
+      "search_tags": "검색 태그",
+      "faq": "AEO / 구매자 FAQ",
+      "subtitle": "부제목",
+      "store_description": "스토어 등록 설명",
+      "locale": "로케일",
+      "docs_url": "현지화 문서 URL",
+      "starter_repo": "스타터 저장소"
+    },
+    "cta_label": "119 USD 클리닉 접수량 검토 키트 받기",
+    "price_display": "119 USD (일회 결제)",
+    "tags": [
+      "클리닉 접수",
+      "환자 접수",
+      "n8n 워크플로",
+      "의료 운영",
+      "csv 데이터셋",
+      "접수 검토",
+      "클리닉 운영",
+      "데이터 검토",
+      "n8n 템플릿",
+      "자동화 키트",
+      "데이터 템플릿",
+      "b2b ops 팩"
+    ],
+    "faqs": [
+      {
+        "q": "119 USD 키트에는 무엇이 포함되나요?",
+        "a": "합성 관측 400건, 자격 증명 없이 실행되는 내장 관측 4건이 포함된 비활성 n8n 워크플로, 두 플래그가 담긴 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 먼저 START-HERE ZIP을 여세요. 원본 아카이브는 참고용으로 다운로드에 남습니다."
+      },
+      {
+        "q": "워크플로는 어떤 변동을 플래그하나요?",
+        "a": "워크플로는 id와 단위별로 연속 관측을 비교하고 어느 방향으로든 10% 이상 변동을 플래그합니다. Front desk queue 1에서는 완료 양식이 150건에서 180건(+20%)으로 늘고, 180건에서 평탄하게 유지된 뒤 135건(-25%)으로 줄어듭니다. 평탄한 관측은 경고를 만들지 않습니다."
+      },
+      {
+        "q": "각 관측 행에는 무엇이 필요한가요?",
+        "a": "각 행에는 안정적인 id, 설명적인 entity_name, 양수 completed_forms, forms 같은 일관된 unit, 시간대가 포함된 ISO 형식의 captured_at이 필요합니다. 관측이 하나면 비교할 대상이 없고 같은 시점의 상충하는 관측은 실행을 중지합니다."
+      },
+      {
+        "q": "키트가 데이터를 수집하거나 일정을 동기화하거나 Google Sheets에 쓰나요?",
+        "a": "아니요. 실시간 피드, 스크레이퍼, 다운로더, 예약 동기화 또는 연결된 Google Sheets 통합은 포함되지 않습니다. 직접 데이터에는 CSV 리더를 연결하고 필드를 매핑해야 합니다. 원본 아카이브는 참고용으로 남아 있으며 그 워크플로는 설정이 비어 있습니다."
+      },
+      {
+        "q": "합성 관측으로 워크플로를 어떻게 테스트하나요?",
+        "a": "먼저 START-HERE ZIP을 열고 review_workflow.json을 n8n에 가져와 자격 증명 없이 수동 실행하세요. 내장 관측 4건이 두 플래그를 만들므로 expected.csv와 대조하세요. 더 큰 테스트에서는 Sample observations를 observations.csv를 읽는 CSV 리더로 바꾸세요. 400건 관측은 모두 합성이며 200건 플래그가 예상됩니다."
+      }
+    ]
+  }
+}

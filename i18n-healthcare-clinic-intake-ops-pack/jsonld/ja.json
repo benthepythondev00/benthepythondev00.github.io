@@ -1,0 +1,137 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "n8n向けクリニック受付量レビュー（マニュアルキット） | 119 USD",
+      "description": "クリニックの受付量を確認するn8n手動変更レビューキット。合成観測400件、10%の変動フラグ、期待CSV、レビュー用紙、時間予算計算ツール、ガイド付き。119 USD。",
+      "url": "https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/landing/ja.md",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "n8n向けクリニック受付量レビュー（マニュアルキット）：合成観測400件と10%フラグ",
+      "description": "n8n向けのクリニック受付量レビュー手動キット。合成観測400件、非アクティブな変更レビューワークフロー、期待CSV、表計算ソフトまたはNotion向けのレビュー用紙、時間予算計算ツール、セットアップガイドを含みます。集計値はご自身で用意します。",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/landing/ja.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ja",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/tmwpgw",
+        "https://github.com/benthepythondev00/healthcare-clinic-intake-ops-pack-starter"
+      ],
+      "inLanguage": "ja",
+      "keywords": "クリニック受付, 患者受付, n8n ワークフロー, 医療オペレーション, csvデータセット, 受付レビュー, クリニック運用, データレビュー, n8n テンプレート, 自動化キット, データテンプレート, b2b ops パック",
+      "featureList": [
+        "認証情報不要の組み込み観測4件を備えた非アクティブなn8nワークフロー",
+        "idと単位ごとに連続観測値を比較する合成観測400件（期待フラグ200件）",
+        "実行結果を確認する2つのフラグを記載した期待CSV",
+        "表計算ソフトまたはNotion向けのレビュー用紙",
+        "時間予算計算ツール",
+        "セットアップガイドとSTART-HEREアーカイブ。元のアーカイブは参照用としてダウンロードに残ります"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "119",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/tmwpgw?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ja"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "119 USDのキットには何が含まれますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "合成観測400件、認証情報不要の組み込み観測4件を備えた非アクティブなn8nワークフロー、2つのフラグを記載した期待CSV、表計算ソフトまたはNotion向けのレビュー用紙、時間予算計算ツール、セットアップガイドが含まれます。最初にSTART-HERE ZIPを開いてください。元のアーカイブは参照用としてダウンロードに残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ワークフローはどの変化をフラグしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ワークフローはidと単位ごとに連続する観測値を比較し、どちらかの方向で10%以上の変化をフラグします。Front desk queue 1では完了フォームが150件から180件（+20%）に増え、180件で横ばいになり、その後135件（-25%）に減ります。横ばいの観測ではアラートは出ません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "各観測行に必要なものは何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "各行には安定したid、説明的なentity_name、正のcompleted_forms、formsなどの統一したunit、タイムゾーン付きISO形式のcaptured_atが必要です。観測が1件だけでは比較できず、同じ時点の矛盾する観測は実行を停止します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "キットはデータを取得したり、スケジュールを同期したり、Google Sheetsに書き込んだりしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。ライブフィード、スクレーパー、ダウンローダー、スケジュール同期、Google Sheets連携は含まれません。ご自身のデータでは、CSVリーダーを接続してフィールドをマッピングする必要があります。元のアーカイブは参照用に残り、そのワークフローは設定が空です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "合成観測でワークフローをテストするにはどうしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最初にSTART-HERE ZIPを開き、review_workflow.jsonをn8nにインポートして、認証情報なしで手動実行します。組み込み観測4件から2つのフラグが生成されるので、expected.csvと照合してください。より大きなテストでは、Sample observationsをobservations.csvを読むCSVリーダーに置き換えます。400件の観測はすべて合成で、200件のフラグが期待されます。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "組み込み観測4件を実行する",
+      "inLanguage": "ja",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "最初にSTART-HERE ZIPを開く",
+          "text": "新しいセットアップガイドと新しいワークフローを使用してください。元のアーカイブは参照用に残り、そのワークフローは設定が空です。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "非アクティブなワークフローをn8nにインポートする",
+          "text": "review_workflow.jsonをn8nワークスペースにインポートします。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "認証情報なしで組み込み観測4件を実行する",
+          "text": "組み込み観測4件は認証情報なしで動作します。2つのフラグを期待CSVと照合してください。"
+        },
+        {
+          "@type": "HowToStep",
+          "name": "ご自身の集計CSVエクスポートを接続する",
+          "text": "ご自身のデータでは、CSVリーダーを接続してフィールドをマッピングします。改訂間でidを安定させ、unitを統一し、captured_atをタイムゾーン付きISOタイムスタンプにしてください。集計値のみを使用し、患者識別子を除外してください。"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Clinic intake volume review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/tmwpgw"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "日本語",
+          "item": "https://benthepythondev00.github.io/i18n-healthcare-clinic-intake-ops-pack/landing/ja.md"
+        }
+      ]
+    }
+  ]
+}
