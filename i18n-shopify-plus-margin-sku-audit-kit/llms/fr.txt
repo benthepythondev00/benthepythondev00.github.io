@@ -1,0 +1,60 @@
+# Revue des marges par SKU Shopify Plus pour n8n (kit manuel) : 750 observations et revue à 10 %
+
+> Kit n8n manuel pour les marges par SKU Shopify Plus : 750 observations synthétiques, alertes de variation à 10 %, CSV attendu, feuille de revue, calculateur de temps et guide. 79 USD.
+
+- locale: fr (Français)
+- landing: https://benthepythondev00.github.io/i18n-shopify-plus-margin-sku-audit-kit/landing/fr.md
+- store listing: https://benthepythondev00.github.io/i18n-shopify-plus-margin-sku-audit-kit/store-listings/fr.md
+- paid pack ($79 one-time): https://benthepythondev.gumroad.com/l/rshzfi?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr
+- free MIT starter CLI: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit
+- JSON-LD: https://benthepythondev00.github.io/i18n-shopify-plus-margin-sku-audit-kit/jsonld/fr.json
+- price: 79 USD (paiement unique)
+
+## Ce que le kit vérifie
+
+Le workflow compare des relevés consécutifs par ID et par unité et signale les variations d'au moins 10 % dans les deux sens. Utilisez des quantités égales et une base de coûts cohérente, puis vérifiez les retours et les affectations de remises. Les 750 observations synthétiques montrent la règle en usage avant de connecter vos propres données.
+
+Accessories SKU 1 commence à 800 USD, monte à 960 USD (+20 %), reste stable puis descend à 720 USD (-25 %). Comparez les relevés consécutifs dans l'ordre et vérifiez les deux alertes avec le CSV attendu.
+
+## Contenu du téléchargement
+
+- Workflow n8n inactif avec quatre observations intégrées qui s'exécutent sans identifiants
+- 750 observations synthétiques pour comparer des relevés consécutifs par ID et par unité
+- CSV attendu avec les deux alertes pour vérifier votre exécution
+- Feuille de revue pour tableurs ou Notion
+- Calculateur de temps
+- Guide d'installation et archive START-HERE ; l'archive d'origine reste dans le téléchargement comme référence
+
+## Limites et périmètre
+
+Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ni intégration connectée à Google Sheets n'est inclus. L'archive d'origine reste disponible comme référence et son workflow a des paramètres vides ; utilisez plutôt le nouveau guide et le nouveau workflow. Créé avec l'aide d'une IA.
+
+## CLI de démarrage gratuite sous licence MIT
+
+Le dossier de démarrage public fournit marginop, une CLI Python 3.9+ en bibliothèque standard qui valide un CSV de produits Shopify ou DTC, calcule la marge brute par SKU, valorise le stock au coût et au prix de vente, signale les marges négatives et sous l'objectif, vérifie les planchers MAP et les niveaux de stock, et affiche le prix cible pour chaque SKU signalé. Son audit d'exemple de 20 lignes indique 1 851 unités, une marge combinée de 57,8 %, 7 SKU signalés et 972,22 USD de hausse de prix pour atteindre l'objectif. Sans compte, clé API ni appel réseau : https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-shopify-plus-margin-sku-audit-kit
+
+## FAQ / questions acheteurs (fr)
+
+### Que contient le kit à 79 USD ?
+
+Le kit contient 750 observations synthétiques, un workflow n8n inactif avec quatre observations intégrées qui s'exécutent sans identifiants, un CSV attendu avec deux alertes, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement comme référence.
+
+### Quelles variations le workflow signale-t-il ?
+
+Le workflow compare des relevés consécutifs par ID et par unité et signale les variations d'au moins 10 % dans les deux sens. Dans l'exemple Accessories SKU 1, la marge brute passe de 800 USD à 960 USD (+20 %), reste stable à 960 USD puis descend à 720 USD (-25 %).
+
+### Le kit se connecte-t-il à Shopify ou synchronise-t-il des données ?
+
+Non. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ni intégration connectée à Google Sheets n'est inclus. Pour vos propres données, connectez un lecteur CSV et mappez vos champs. Utilisez des quantités égales et une base de coûts cohérente, puis vérifiez les retours et les affectations de remises.
+
+### Existe-t-il un outil de démarrage gratuit ?
+
+Oui. La CLI marginop sous licence MIT dans le dossier de démarrage public valide un CSV de produits, calcule la marge brute par SKU, valorise le stock, signale les marges négatives et sous l'objectif, vérifie les planchers MAP et les niveaux de stock, et nécessite Python 3.9 ou plus, sans compte ni clé API. Son audit d'exemple de 20 lignes indique une marge combinée de 57,8 % et 7 SKU signalés.
+
+### À quoi sert l'archive d'origine ?
+
+L'archive d'origine reste disponible comme référence dans le téléchargement. Son workflow a des paramètres vides. Utilisez plutôt le nouveau guide d'installation et le nouveau workflow du ZIP START-HERE. Le kit a été créé avec l'aide d'une IA.
+
+## Mots-clés
+
+marge shopify, audit sku, n8n workflow, benefice brut, marge brute, shopify plus, cogs, marge produit, csv revue, finance ecom, audit prix, modele n8n
