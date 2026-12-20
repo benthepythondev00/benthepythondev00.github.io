@@ -1,0 +1,75 @@
+{
+  "name": "Snapchat Stories Ops Pack • Authorized Stories Expiry Diff",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample story reads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"story_id\": \"ST-01\", \"timestamp\": \"2026-12-18T10:00:00Z\", \"visibility\": \"public\", \"expiry\": \"2026-12-19T08:00:00Z\", \"read_status\": \"ok\"}, {\"story_id\": \"\", \"timestamp\": \"2026-12-19T09:00:00Z\", \"visibility\": \"public\", \"expiry\": \"\", \"read_status\": \"failed\"}, {\"story_id\": \"ST-02\", \"timestamp\": \"2026-12-19T10:00:00Z\", \"visibility\": \"public\", \"expiry\": \"2026-12-20T10:00:00Z\", \"read_status\": \"ok\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Separate new vs expired stories safely",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const reads = new Map();\nfor (const {json: row} of $input.all()) {\n  const tsStr = String(row.timestamp || '').trim();\n  const ts = Date.parse(tsStr);\n  const status = String(row.read_status || '').trim().toLowerCase();\n  if (!Number.isFinite(ts) || !status) throw new Error('Require valid ISO timestamp and read_status');\n  if (!reads.has(tsStr)) reads.set(tsStr, {ts, status, stories: new Map()});\n  const snap = reads.get(tsStr);\n  if (status !== 'ok') snap.status = status;\n  const sid = String(row.story_id || '').trim();\n  if (snap.status === 'ok' && sid) {\n    const expStr = String(row.expiry || '').trim();\n    const expMs = Date.parse(expStr);\n    if (!Number.isFinite(expMs)) throw new Error('Require valid ISO expiry for story ' + sid);\n    snap.stories.set(sid, {story_id: sid, visibility: String(row.visibility || '').trim() || 'unknown', expiry: expStr, expMs});\n  }\n}\nconst ordered = [...reads.values()].sort((a, b) => a.ts - b.ts);\nconst failedIgnored = ordered.filter(r => r.status !== 'ok').length;\nconst okReads = ordered.filter(r => r.status === 'ok');\nif (okReads.length === 0 || ordered[ordered.length - 1].status !== 'ok') {\n  return [{json: {story_id: null, event_type: 'read_failed_state_preserved', visibility: null, expiry: null, failed_reads_ignored: failedIgnored}}];\n}\nif (okReads.length < 2) return [];\nconst prior = okReads[okReads.length - 2];\nconst curr = okReads[okReads.length - 1];\nconst out = [];\nfor (const [sid, s] of [...prior.stories.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {\n  if (!curr.stories.has(sid)) {\n    const ev = s.expMs <= curr.ts ? 'expired_story' : 'missing_before_expiry';\n    out.push({json: {story_id: sid, event_type: ev, visibility: s.visibility, expiry: s.expiry, failed_reads_ignored: failedIgnored}});\n  }\n}\nfor (const [sid, s] of [...curr.stories.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {\n  if (!prior.stories.has(sid) && s.expMs > curr.ts) {\n    out.push({json: {story_id: sid, event_type: 'new_story', visibility: s.visibility, expiry: s.expiry, failed_reads_ignored: failedIgnored}});\n  }\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample story reads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample story reads": {
+      "main": [
+        [
+          {
+            "node": "Separate new vs expired stories safely",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-snapchat-stories-ops-pack"
+  }
+}
