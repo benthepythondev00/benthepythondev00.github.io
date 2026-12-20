@@ -1,0 +1,146 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Zumper Rental Ops Pack (n8n-Mietänderungsprüfung + CSV mit 600 Zeilen) | 99 USD",
+      "description": "Manuelles n8n-Kit zur Änderungsprüfung: inaktiver Workflow, 600 synthetische Monatsmiet-Beobachtungen, zwei erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 99 USD einmalig.",
+      "url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/de.md",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Zumper Rental Ops Pack: n8n-Mietänderungsprüfung, 600 Beobachtungen & Setup-Guide",
+      "description": "Manuelles Betriebs-Kit für Hausverwaltungen und Vermietungsteams, die wiederkehrende Monatsmiet-Beobachtungen nach ID und Einheit vergleichen, Änderungen ab 10% in n8n markieren und in Tabellen oder Notion prüfen.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/de.md",
+      "inLanguage": "de",
+      "keywords": "zumper n8n, mietänderung, monatsmiete, n8n workflow, n8n template, preisprüfung, 600 beobachtungen, csv datensatz, notion worksheet, zeitbudget csv, 10 prozent flags, manuelles kit",
+      "featureList": [
+        "Inaktiver n8n-Workflow, der aufeinanderfolgende Monatsmiet-Werte nach ID und Einheit vergleicht und Änderungen ab 10% in beide Richtungen markiert",
+        "observations.csv mit 600 synthetischen Monatsmiet-Beobachtungen und expected.csv mit zwei Beispielmarkierungen (+20% und -25%)",
+        "Prüf-Arbeitsblatt (review_queue.csv) für die Triage in Tabellen oder Notion",
+        "Zeitbudget-Rechner (time_budget.csv) mit funktionierender Formel für gesparte Stunden und monatliche Nettoersparnis",
+        "Setup-Guide (START_HERE.md) für Import, Feldzuordnung und Grenzen; das ursprüngliche Archiv bleibt als Referenz im ZIP",
+        "Das ursprüngliche Archiv bleibt als Referenz verfügbar; sein Workflow hat leere Einstellungen, und du nutzt stattdessen den neuen Guide und Workflow"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/qulzg?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de"
+      },
+      "sameAs": [
+        "https://github.com/benthepythondev00/zumper-rental-ops-pack-starter"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Workflow einrichten",
+      "description": "Manuelles Betriebs-Kit für Hausverwaltungen und Vermietungsteams, die wiederkehrende Monatsmiet-Beobachtungen nach ID und Einheit vergleichen, Änderungen ab 10% in n8n markieren und in Tabellen oder Notion prüfen.",
+      "inLanguage": "de",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "START-HERE-ZIP öffnen und Workflow importieren",
+          "text": "Öffne zuerst das START-HERE-ZIP und lies START_HERE.md. Importiere die inaktive review_workflow.json in n8n und starte sie manuell. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten, Zumper-Login oder Netzwerkaufruf."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Die zwei eingebauten Markierungen vergleichen",
+          "text": "Starte den Workflow und vergleiche die zwei Ausgabeobjekte mit expected.csv: +20% und -25% für Harbor studio 1. Der flache Wert löst keinen Alarm aus, und der Grenzwert ist einschließlich 10% in beide Richtungen."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Alle 600 synthetischen Beobachtungen testen",
+          "text": "Ersetze die eingebaute Stichprobe durch einen CSV-Reader, der ein Element pro Zeile aus observations.csv liefert. Alle 600 Beobachtungen sind synthetisch, und die 10%-Regel markiert 300 davon; nutze die Datei, um Import und Feldzuordnung vor deinen eigenen Daten zu prüfen."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Deinen eigenen Export zuordnen",
+          "text": "Verbinde einen CSV-Reader und ordne deinen eigenen autorisierten Export denselben Spalten zu: Halte id über Revisionen stabil, entity_name beschreibend, monthly_rent positiv und numerisch, unit einheitlich (USD) und captured_at als ISO-Zeitstempel mit Zeitzone. Rechne Beträge zuerst in dieselbe Einheit um. Eine einzelne Beobachtung hat keinen Vergleich, und widersprüchliche Werte zur selben Zeit stoppen den Lauf. Vergleiche dieselbe Einheit und Mietdauer und trenne die ausgeschriebene Miete von Einzugsrabatten."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Mit Arbeitsblatt und Zeitbudget triagieren",
+          "text": "Nutze review_queue.csv in Tabellen oder Notion, gruppiere nach Status und filtere nach nicht geprüften Änderungen. Halte Quellrevision, Prüfer und Entscheidung fest, bevor du handelst. Importiere time_budget.csv mit aktivierten Formeln und ersetze B2 bis B5 durch gemessene Zahlen; bei 120 Prüfungen, je 5 gesparten Minuten, 30 USD pro Stunde und 50 USD Kosten bleibt netto 250 USD. Der Workflow schreibt keine Tabellen."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ruft das Paket Live-Angebote von Zumper ab oder holt es Mietdaten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Es ist ein manuelles n8n-Kit zur Änderungsprüfung für deine eigenen autorisierten Monatsmiet-Exporte. Es enthält keinen Live-Feed, Scraper, Downloader, geplanten Sync und keine angebundene Google-Sheets-Integration. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten, und die Stichprobe mit 600 Zeilen ist synthetisch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist im 99-USD-Kit enthalten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das START-HERE-ZIP enthält einen inaktiven n8n-Workflow (review_workflow.json), 600 synthetische Monatsmiet-Beobachtungen (observations.csv), eine erwartete CSV mit zwei Beispielmarkierungen (+20% und -25%), ein Prüf-Arbeitsblatt (review_queue.csv) für Tabellen oder Notion, einen Zeitbudget-Rechner (time_budget.csv) und einen Setup-Guide (START_HERE.md). Das ursprüngliche Archiv bleibt als Referenz mit leeren Workflow-Einstellungen verfügbar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie markiert der Workflow Mietänderungen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Er vergleicht aufeinanderfolgende Werte nach ID und Einheit und markiert Änderungen ab 10% in beide Richtungen. Im eingebauten Beispiel startet Harbor studio 1 bei 1.800 USD, steigt auf 2.160 (+20%), bleibt flach und fällt dann auf 1.620 (-25%). Der flache Wert löst keinen Alarm aus, und eine einzelne Beobachtung hat keinen Vergleich. Widersprüchliche Werte zur selben Zeit stoppen den Lauf. Über die gesamte observations.csv erzeugen 300 der 600 synthetischen Werte Markierungen. Der Grenzwert von 10% ist einschließlich in beide Richtungen; ändere minimumPercent in Flag material changes, um ihn anzupassen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich meinen eigenen Monatsmiet-Export nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Verbinde einen CSV-Reader und ordne deinen eigenen autorisierten Export denselben Spalten zu: Halte id über Revisionen stabil, entity_name beschreibend, monthly_rent positiv und numerisch, unit einheitlich (USD) und captured_at als ISO-Zeitstempel mit Zeitzone. Rechne Beträge zuerst in dieselbe Einheit um. Vergleiche dieselbe Einheit und Mietdauer und trenne die ausgeschriebene Miete von Einzugsrabatten. Nutze die 600 synthetischen Beobachtungen, um Import und Feldzuordnung vor deinen eigenen Daten zu prüfen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie viel kostet das Paket und wo kaufe ich es?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das Paket kostet 99 USD einmalig auf Gumroad. Gumroad übernimmt Checkout und digitale Lieferung als Merchant of Record. Öffne nach dem Kauf zuerst das START-HERE-ZIP, importiere dann review_workflow.json in n8n und starte ihn manuell ohne Zugangsdaten."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "benthepythondev00.github.io",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Zumper Rental Ops Pack: n8n-Mietänderungsprüfung, 600 Beobachtungen & Setup-Guide",
+          "item": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/de.md"
+        }
+      ]
+    }
+  ]
+}
