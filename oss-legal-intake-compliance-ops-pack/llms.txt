@@ -1,0 +1,97 @@
+# Legal Intake & Compliance Ops Pack: free starter CLI (intakeops)
+
+> intakeops is a free MIT-licensed Python CLI and local read-only JSON API that validates legal intake backlog observations from CSV or JSON, compares consecutive readings by id and unit, flags changes at or above 10 percent in either direction, routes incomplete matter intake submissions with the Duplicate/Form/Assign/Review worksheet rule, resolves a raw-grid time budget workbook and writes deterministic review files. No network calls, no n8n login, no API key.
+
+## Quick facts
+
+- Repository and source: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack
+- Paid pack ($129 one-time): https://benthepythondev.gumroad.com/l/umnkgs?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=oss-legal-intake-compliance-ops-pack
+- Postman workspace: https://www.postman.com/benthepythondev0/legal-intake-compliance-ops-pack-starter/overview
+- Skills.sh listing: https://www.skills.sh/benthepythondev00/oss-legal-intake-compliance-ops-pack/legal-intake-compliance-ops
+- License: MIT
+- Requirements: Python 3.9+, standard library only
+- Agent skill: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/SKILL.md
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/postman_collection.json
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/apis.json
+
+## Quickstart
+
+```bash
+git clone https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack.git
+cd oss-legal-intake-compliance-ops-pack
+python3 intakeops.py review examples/intake_team_sample.csv --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/report.json
+python3 intakeops.py review examples/sample_observations.csv --threshold 10 --quiet
+python3 intakeops.py route examples/intake_worksheet.csv --csv reports/queues.csv --md reports/queues.md --json reports/queues.json
+python3 intakeops.py budget examples/time_budget_template.csv --set minutes_saved=5 --set monthly_expenses_usd=50
+python3 intakeops.py serve examples/intake_team_sample.csv --port 8765
+```
+
+## Commands
+
+- `review INPUT [--threshold PCT] [--csv PATH] [--md PATH] [--json PATH] [--quiet] [--strict]`: validates observations, compares consecutive readings per id and unit, and flags material changes. `--strict` exits 1 when at least one material change is flagged.
+- `route INPUT [--csv PATH] [--md PATH] [--json PATH] [--quiet] [--strict]`: routes incomplete matter intake submissions to Duplicate, Form, Assign or Review and checks an optional expected_queue. `--strict` exits 1 when a submission needs a follow-up queue or an expected queue mismatches.
+- `budget INPUT [--set LABEL=VALUE ...] [--json PATH] [--quiet]`: resolves a raw-grid CSV workbook with cell references and `+ - * /`.
+- `serve INPUT [--port 8765] [--threshold PCT]`: local read-only JSON API.
+- `scaffold DIR [--force]`: copies the example CSV files.
+- `--version`: prints `intakeops 1.0.0`.
+
+`INPUT` is `.csv`, `.json` or `.jsonl`, or `-` for stdin. JSON may be a list or an object with a `rows`, `observations`, `submissions`, `data` or `items` array.
+
+## Input schema for review
+
+Required columns: `id`, `metric_value`, `captured_at`. Optional columns: `entity_name`, `unit`, `currency`. Header aliases are matched case-insensitively, with spaces, hyphens and slashes treated as underscores. The paid pack 5-column schema (`id, entity_name, metric_value, currency, captured_at`) loads directly with `currency` as the unit when `unit` is absent.
+
+Rules:
+
+- `metric_value` must be a finite number greater than 0. Plain, comma grouped or dollar prefixed values are accepted.
+- `captured_at` must be `YYYY-MM-DD` or an ISO 8601 datetime with a time zone, for example `2026-12-02T09:00:00Z`. Naive datetimes are rejected.
+- Group by `(id, unit)` and order by UTC instant. Each consecutive pair is one comparison.
+- `change_percent = (metric_value - previous) / previous * 100`, rounded half-up to 2 decimals.
+- A change is material when its absolute percent change is at or above the threshold (default 10) in either direction. The threshold is inclusive.
+- Exact duplicate rows at one timestamp are skipped and counted. Conflicting values at the same id, unit and timestamp stop the run with the line number and exit code 2 before any output file is written.
+- An `entity_name` change inside one series stops the run with the line number and exit code 2.
+
+## Matter intake routing
+
+Required columns: `submission`, `matter_ref`, `duplicate`, `form_complete`, `owner_assigned`; optional `expected_queue`. Queue rule, checked in order: `duplicate=1` -> `Duplicate`; otherwise `form_complete=0` -> `Form`; otherwise `owner_assigned=0` -> `Assign`; otherwise `Review`. Submission ids are unique keys. Shared matter references are reported. A mismatch with `expected_queue` is flagged `expected_mismatch`. The worksheet routes paperwork only and cannot perform a conflicts check or establish compliance.
+
+## Outputs
+
+- `review --csv`: material changes with columns `id,entity_name,metric_value,unit,captured_at,previous,change_percent`.
+- `review --md`: Markdown summary with counts, top increase, top decrease and a table of material changes.
+- `review --json`: `generated_by`, `product`, `threshold_percent`, `summary`, `series`, `changes`, `attribution`.
+- `route --csv`: `submission,matter_ref,duplicate,form_complete,owner_assigned,queue,expected_queue,flags`.
+- `route --json`: `generated_by`, `product`, `summary`, `matters`, `rows`, `attribution`.
+- `budget --json`: `generated_by`, `workbook`, `formula`, resolved `values`, `attribution`.
+
+## Local API routes
+
+`GET /health`, `GET /schema`, `GET /summary`, `GET /observations`, `GET /observations/{id}`, `GET /series`, `GET /changes`. Unknown paths return JSON 404 and non-GET methods return JSON 405 with `allowed: ["GET"]`.
+
+OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/openapi-3.1.json
+
+Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/postman_collection.json
+
+Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/SKILL.md
+
+APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/apis.json
+
+## Committed examples
+
+- `examples/intake_team_sample.csv`: 4 rows for Intake team 1 (60, 72, 72, 54 cases). Output matches `examples/expected_flags.csv` byte for byte: +20% and -25%, one flat reading within threshold. It matches the listing example.
+- `examples/sample_observations.csv`, `examples/sample_review.json`, `examples/sample_flags.csv`, `examples/sample_review_summary.md`: 12 fictional rows in the 5-column pack schema, 11 unique observations, 3 series, 8 comparisons, 5 material changes (2 increases, 3 decreases), 3 within threshold, 1 duplicate skipped. Includes +10.00% and -10.00% boundary cases.
+- `examples/pack_schema_sample.csv`: 3 fictional rows in the 5-column pack schema.
+- `examples/intake_worksheet.csv` and `examples/expected_queues.csv`: 4 submissions, 3 matters, 1 shared matter, queues Duplicate 1, Form 1, Assign 1, Review 1, 0 expected mismatches.
+- `examples/time_budget_template.csv`: raw grid formula `=B2*B3/60*B4-B5`. Default inputs resolve to `net_usd: 0.0`; `minutes_saved=5` and `monthly_expenses_usd=50` resolve to `net_usd: 250.0`.
+- `examples/sample_route_report.json`, `examples/sample_route_summary.md`: output generated from `examples/intake_worksheet.csv`.
+
+## Limits
+
+The starter does not perform conflicts checks, verify identities, establish compliance, provide legal advice, call external services or connect to n8n or a practice-management system. Sample rows are fictional. The time budget workbook resolver accepts only cell references, numbers, parentheses and `+ - * /`; it is not a full spreadsheet engine. The local API binds 127.0.0.1 only and has no authentication. Not affiliated with n8n, Gumroad, Notion or any legal software vendor.
+
+## Paid pack
+
+The $129 one-time Legal Intake & Compliance Ops Pack is a manual n8n change review kit: 400 synthetic observations, an inactive 3-node n8n workflow with four built-in observations that run without credentials, an expected CSV with two flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. It compares exported counts only and does not include a live feed, scraper, downloader, scheduled sync or connected Google Sheets integration:
+https://benthepythondev.gumroad.com/l/umnkgs?utm_source=llms_txt&utm_medium=agent_discovery_footer&utm_campaign=oss-legal-intake-compliance-ops-pack

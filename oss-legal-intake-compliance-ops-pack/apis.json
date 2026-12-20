@@ -1,0 +1,63 @@
+{
+  "aid": "benthepythondev:legal-intake-compliance-ops-pack",
+  "name": "Legal Intake Backlog Review Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that validates legal intake backlog observations from CSV or JSON, compares consecutive readings by id and unit, flags changes at or above a threshold in either direction, routes incomplete matter intake submissions and resolves a raw-grid time budget workbook. The open-source starter for the Legal Intake & Compliance Ops Pack (Legal intake backlog review for n8n manual kit).",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/apis.json",
+  "created": "2026-12-20",
+  "modified": "2026-12-20",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Legal Intake",
+    "Compliance Ops",
+    "Legal Ops",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:legal-intake-compliance-ops-pack",
+      "name": "Legal Intake Backlog Review API",
+      "description": "Serves validated legal intake backlog observations, per-series summaries, material percent-change flags and worksheet routing rules from a local CSV or JSON export. Routes: /health, /schema, /summary, /observations, /observations/{id}, /series, /changes.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/umnkgs",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Legal Intake",
+        "Backlog Review",
+        "Change Review",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/blob/main/README.md"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/legal-intake-compliance-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-legal-intake-compliance-ops-pack/main/SKILL.md"
+        },
+        {
+          "type": "Skills.sh",
+          "url": "https://www.skills.sh/benthepythondev00/oss-legal-intake-compliance-ops-pack/legal-intake-compliance-ops"
+        }
+      ]
+    }
+  ]
+}
