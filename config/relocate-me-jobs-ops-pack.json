@@ -1,0 +1,100 @@
+{
+  "slug": "relocate-me-jobs-ops-pack",
+  "productId": "prd_93b7d642ba6d4077",
+  "name": "Relocate.me Jobs Ops Pack",
+  "priceUsd": 79,
+  "priceCents": 7900,
+  "currency": "USD",
+  "checkoutUrl": "https://benthepythondev.gumroad.com/l/pnjpnt",
+  "gumroadProductId": "8-ajWHxTWOxXA4KNj21m9Q==",
+  "bundleFormat": "domain_workflow_v2",
+  "workflowKind": "relocate_me_visa_matching",
+  "workflowVersion": "2.0",
+  "workflowFingerprint": "b8f2b9d477926865",
+  "processFingerprint": "8ab90699c02e1227",
+  "workflowFilename": "relocate-me-jobs-ops-pack_workflow_v2.json",
+  "sampleNodeName": "Sample relocation vacancies",
+  "processNodeName": "Match location & explicit visa support",
+  "vertical": "recruiting_ops",
+  "datasetRows": 500,
+  "datasetColumns": [
+    "vacancy_id",
+    "location",
+    "visa_support",
+    "observed_date"
+  ],
+  "notionViews": [
+    "Explicit Relocation Matches",
+    "Unknown Support Queue",
+    "Excluded Roles"
+  ],
+  "refreshSourceDir": "v2",
+  "originalArchive": {
+    "name": "relocate-me-jobs-ops-pack.zip",
+    "bytes": 6709,
+    "sha256": "90fb6de1fcf4a56acd278e9a90186933e9465a2f6e00f61c5e73f1e31260f962",
+    "files": [
+      "relocate-me-jobs-ops-pack_workflow.json",
+      "relocate-me-jobs-ops-pack_sample_500.csv",
+      "NOTION_TEMPLATE.md",
+      "relocate-me-jobs-ops-pack_calculator.csv",
+      "PLAYBOOK.md"
+    ]
+  },
+  "refreshArchive": {
+    "name": "V2-relocate-me-jobs-ops-pack.zip",
+    "bytes": 5138,
+    "sha256": "fe9afa0b6c61ec7824e20173146a03f1d2c2d9cd17c79a45aae5cae4e659ab99",
+    "files": [
+      "PLAYBOOK.md",
+      "relocate-me-jobs-ops-pack_workflow_v2.json",
+      "relocate-me-jobs-ops-pack_sample_500.csv",
+      "relocate-me-jobs-ops-pack_expected_output.json",
+      "NOTION_TEMPLATE.md",
+      "relocate-me-jobs-ops-pack_calculator.csv"
+    ]
+  },
+  "listingCopy": {
+    "name": "Relocate.me Jobs Ops Pack",
+    "description": "<p><strong>Relocate.me Jobs Ops Pack</strong></p>\n<p>This offline n8n workflow checks city and country together and distinguishes explicit visa support from unknown support. One-time digital kit ($79).</p>\n<h3>What's Included (V2 Domain Release)</h3>\n<ul>\n<li><strong>Importable n8n Workflow (<code>relocate-me-jobs-ops-pack_workflow_v2.json</code>):</strong> Offline 3-node workflow for Location &amp; Explicit Visa Support Match.</li>\n<li><strong>Synthetic Sample Dataset (<code>relocate-me-jobs-ops-pack_sample_500.csv</code>):</strong> 500 rows with columns (vacancy_id, location, visa_support, observed_date).</li>\n<li><strong>Expected Sample Output (<code>relocate-me-jobs-ops-pack_expected_output.json</code>):</strong> 4 verified reference results.</li>\n<li><strong>Notion Blueprint &amp; ROI Calculator:</strong> Structured review views and editable time/cost sheet.</li>\n</ul>\n<h3>Verified Rules</h3>\n<ul>\n<li>The default targets are exactly `Berlin, Germany` and `Amsterdam, Netherlands`. Case and spaces around the comma are ignored. A city alone, an extra region or a different country yields `excluded_location_mismatch`.</li>\n<li>Only explicit support at a target location yields `matched_explicit_relocation`. Missing or unrecognized support stays `unknown` and yields `location_matched_support_unknown` at a target location.</li>\n</ul>\n<p><strong>Disclosure:</strong> Open the V2 ZIP first; the original archive remains attached for reference. All vacancies are synthetic. No live Relocate.me feed or job-application automation is included. No live data or vendor integration is included. Created with AI assistance and verified in code.</p>",
+    "custom_summary": "This offline n8n workflow checks city and country together and distinguishes explicit visa support from unknown support. Includes 500 synthetic rows. Bring your own data."
+  },
+  "sampleExpectedOutput": [
+    {
+      "vacancy_id": "VAC-01",
+      "location": "Berlin, Germany",
+      "visa_support": "explicit_yes",
+      "location_matched": true,
+      "match_status": "matched_explicit_relocation",
+      "observed_date": "2026-12-19"
+    },
+    {
+      "vacancy_id": "VAC-02",
+      "location": "Berlin, Germany",
+      "visa_support": "unknown",
+      "location_matched": true,
+      "match_status": "location_matched_support_unknown",
+      "observed_date": "2026-12-19"
+    },
+    {
+      "vacancy_id": "VAC-03",
+      "location": "Berlin, Germany",
+      "visa_support": "no",
+      "location_matched": true,
+      "match_status": "excluded_no_relocation",
+      "observed_date": "2026-12-19"
+    },
+    {
+      "vacancy_id": "VAC-04",
+      "location": "Austin, US",
+      "visa_support": "explicit_yes",
+      "location_matched": false,
+      "match_status": "excluded_location_mismatch",
+      "observed_date": "2026-12-19"
+    }
+  ],
+  "coverAssetUrls": [
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-relocate-me-jobs-ops-pack-hero.png",
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-relocate-me-jobs-ops-pack-preview.png"
+  ]
+}
