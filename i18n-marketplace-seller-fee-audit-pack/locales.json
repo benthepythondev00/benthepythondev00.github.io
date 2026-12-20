@@ -1,0 +1,1017 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "en",
+    "label": "English",
+    "native_name": "English",
+    "title": "Marketplace seller fee review for n8n (manual kit)",
+    "meta_title": "Marketplace seller fee review for n8n (manual kit) | $79",
+    "meta_description": "Manual n8n kit for marketplace seller fees: 800 synthetic observations, 10% change flags, expected CSV, review worksheet, time budget calculator and setup guide. $79.",
+    "product_title": "Marketplace seller fee review for n8n (manual kit)",
+    "subtitle": "Manual n8n change review for selling fees with 800 synthetic observations, four credential-free built-in observations, an expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide.",
+    "summary": "Manual marketplace seller fee review kit for n8n. Includes 800 synthetic observations, an inactive change-review workflow, an expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. Bring your own data.",
+    "hero_lede": "A manual n8n change-review kit for marketplace selling fees. Includes 800 synthetic observations, four built-in observations that run without credentials, an expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide for $79 one-time.",
+    "hero_notes": "No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. Created with AI assistance.",
+    "what": {
+      "h2": "What the kit checks",
+      "p1": "The workflow compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. The 800 synthetic observations show the rule in use before you connect your own data. For your own export, compare the same order volume and check category changes, promotions and fulfillment fees before acting on a flag.",
+      "p2": "Outdoor SKU batch 1 starts at 240 USD, rises to 288 (+20%), stays flat, then falls to 216 (-25%). Compare consecutive readings in order and check the two flags against the expected CSV."
+    },
+    "inside_h2": "What is in the download",
+    "whats_inside": [
+      "Inactive n8n workflow with four built-in observations that run without credentials",
+      "800 synthetic observations for comparing consecutive readings by ID and unit",
+      "Expected CSV with the two flags to check your run",
+      "Review worksheet for spreadsheets or Notion",
+      "Time budget calculator",
+      "Setup guide and START-HERE archive; the original archive stays in the download for reference"
+    ],
+    "steps": {
+      "h2": "Run the four built-in observations",
+      "items": [
+        {
+          "h3": "Open the START-HERE ZIP first",
+          "p": "Use the new setup guide and the new workflow. The original archive remains available for reference and its workflow has empty settings."
+        },
+        {
+          "h3": "Import the inactive workflow into n8n",
+          "p": "Import the workflow JSON into your n8n workspace."
+        },
+        {
+          "h3": "Run the four built-in observations without credentials",
+          "p": "The four built-in observations run without credentials. Compare the two flags with the expected CSV."
+        },
+        {
+          "h3": "Connect your own CSV export",
+          "p": "For your own data, connect a CSV reader and map your fields. Compare the same order volume and check category changes, promotions and fulfillment fees."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Outdoor SKU batch 1 example",
+      "p": "The sample series shows the 10% rule on one SKU: 240 USD, then 288 USD (+20%), a flat reading at 288 USD, then 216 USD (-25%). Changes of 10% or more in either direction are flagged.",
+      "table_head": [
+        "Stage",
+        "Value (USD)",
+        "Change"
+      ],
+      "rows": [
+        [
+          "Start",
+          "240",
+          "Baseline"
+        ],
+        [
+          "Rise",
+          "288",
+          "+20%"
+        ],
+        [
+          "Flat",
+          "288",
+          "0%"
+        ],
+        [
+          "Fall",
+          "216",
+          "-25%"
+        ]
+      ],
+      "note": "Compare consecutive readings by ID and unit, keep the same order volume, and check category changes, promotions and fulfillment fees before you act on a fee change."
+    },
+    "limits_h2": "Limits and scope",
+    "honest_limits": "For your own data you must connect a CSV reader and map your fields. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. The original archive remains available for reference and its workflow has empty settings; use the new guide and workflow instead. Created with AI assistance.",
+    "starter": {
+      "h2": "Free MIT starter CLI",
+      "p": "The public starter repository ships feeaudit.py, a Python 3.9+ standard library CLI and local read-only JSON API that audits a marketplace settlement CSV for total seller fees, fee rate, take rate, net revenue, net profit, net margin, profit per unit, marketplace summaries and flags. On the included 16-SKU sample across five marketplaces it reports 58,010.00 USD gross revenue, 16,288.23 USD fees, a 28.1% blended fee rate, 39,491.47 USD net revenue, 5,174.17 USD net profit and a 9.7% blended net margin, with 1 row missing COGS. It needs no account, API key or network call: https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter"
+    },
+    "labels": {
+      "meta_title": "Meta title",
+      "meta_description": "Meta description",
+      "languages": "Languages",
+      "price": "Price",
+      "product_url": "Product URL",
+      "store_listing": "Store listing",
+      "llm_reference": "LLM reference",
+      "included": "Included in the $79 download",
+      "limits": "Limits and scope",
+      "cta": "Get the kit",
+      "search_tags": "Search tags",
+      "faq": "AEO / Buyer FAQ",
+      "subtitle": "Subtitle",
+      "store_description": "Store listing description",
+      "locale": "Locale",
+      "docs_url": "Localized docs URL",
+      "starter_repo": "Free MIT starter repo"
+    },
+    "cta_label": "Get the $79 seller fee review kit",
+    "price_display": "$79 USD one-time",
+    "tags": [
+      "seller fees",
+      "marketplace fees",
+      "n8n workflow",
+      "fee audit",
+      "profit margin",
+      "net margin",
+      "ecommerce csv",
+      "settlement csv",
+      "amazon fees",
+      "etsy fees",
+      "n8n template",
+      "margin audit"
+    ],
+    "faqs": [
+      {
+        "q": "What is included in the $79 kit?",
+        "a": "The kit includes 800 synthetic observations, an inactive n8n workflow with four built-in observations that run without credentials, an expected CSV with two flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. Open the START-HERE ZIP first; the original archive remains in the download for reference."
+      },
+      {
+        "q": "Which changes does the workflow flag?",
+        "a": "The workflow compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. In the Outdoor SKU batch 1 example, the value goes from 240 USD to 288 USD (+20%), stays flat at 288 USD and then falls to 216 USD (-25%)."
+      },
+      {
+        "q": "Does the kit scrape marketplaces or sync data?",
+        "a": "No. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. For your own data, connect a CSV reader and map your fields."
+      },
+      {
+        "q": "Is there a free version?",
+        "a": "Yes. The free MIT starter CLI feeaudit.py on GitHub audits a marketplace settlement CSV with Python 3.9+ and the standard library, writes an enriched CSV, a Markdown summary and JSON, and serves a local read-only JSON API. The starter sample uses 16 fictional SKUs across Amazon, eBay, Etsy, Walmart and TikTok Shop. It needs no account, API key or network call."
+      },
+      {
+        "q": "Is the pack accounting, tax or investment advice?",
+        "a": "No. The 10% change rule and the free CLI flags are screening heuristics that show rows to review. Confirm fee categories, refunds and missing COGS against your settlement reports before acting on a flag. The sample rows are fictional."
+      }
+    ]
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "Deutsch",
+    "native_name": "Deutsch",
+    "title": "Prüfung der Marktplatz-Verkäufergebühren für n8n (manuelles Kit)",
+    "meta_title": "Prüfung der Marktplatz-Verkäufergebühren für n8n (manuelles Kit) | 79 USD",
+    "meta_description": "Manuelles n8n-Kit für Marktplatz-Verkäufergebühren: 800 synthetische Beobachtungen, 10-%-Flags, Expected-CSV, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 79 USD.",
+    "product_title": "Prüfung der Marktplatz-Verkäufergebühren für n8n (manuelles Kit): 800 Beobachtungen & 10-%-Flags",
+    "subtitle": "Manuelles n8n-Kit zur Änderungsprüfung bei Verkäufergebühren auf Marktplätzen mit 800 synthetischen Beobachtungen, vier eingebauten Beobachtungen ohne Zugangsdaten, einer Expected-CSV, einem Prüf-Arbeitsblatt für Tabellen oder Notion, einem Zeitbudget-Rechner und einem Setup-Guide.",
+    "summary": "Manuelles Kit zur Prüfung von Verkäufergebühren auf Marktplätzen für n8n. Enthält 800 synthetische Beobachtungen, einen inaktiven Änderungsprüfungs-Workflow, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Eigene Daten werden mitgebracht.",
+    "hero_lede": "Ein manuelles n8n-Kit zur Änderungsprüfung bei Verkäufergebühren auf Marktplätzen. Enthält 800 synthetische Beobachtungen, vier eingebaute Beobachtungen ohne Zugangsdaten, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide für 79 USD einmalig.",
+    "hero_notes": "Kein Live-Feed, kein Scraper, kein Downloader, kein geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Mit KI-Unterstützung erstellt.",
+    "what": {
+      "h2": "Was das Kit prüft",
+      "p1": "Der Workflow vergleicht aufeinanderfolgende Werte je ID und Einheit und markiert Änderungen ab 10 % in beide Richtungen. Die 800 synthetischen Beobachtungen zeigen die Regel im Einsatz, bevor eigene Daten angebunden werden. Bei einem eigenen Export vergleichst du dasselbe Bestellvolumen und prüfst Kategorieänderungen, Aktionen und Versandgebühren, bevor du auf ein Flag reagierst.",
+      "p2": "Outdoor SKU batch 1 beginnt bei 240 USD, steigt auf 288 USD (+20 %), bleibt flach und fällt dann auf 216 USD (-25 %). Vergleiche aufeinanderfolgende Werte in Reihenfolge und prüfe die zwei Flags gegen die Expected-CSV."
+    },
+    "inside_h2": "Was im Download enthalten ist",
+    "whats_inside": [
+      "Inaktiver n8n-Workflow mit vier eingebauten Beobachtungen ohne Zugangsdaten",
+      "800 synthetische Beobachtungen zum Vergleichen aufeinanderfolgender Werte je ID und Einheit",
+      "Expected-CSV mit den zwei Flags zur Prüfung des Laufs",
+      "Prüf-Arbeitsblatt für Tabellen oder Notion",
+      "Zeitbudget-Rechner",
+      "Setup-Guide und START-HERE-Archiv; das ursprüngliche Archiv bleibt als Referenz im Download"
+    ],
+    "steps": {
+      "h2": "Die vier eingebauten Beobachtungen ausführen",
+      "items": [
+        {
+          "h3": "Zuerst das START-HERE-ZIP öffnen",
+          "p": "Nutze den neuen Setup-Guide und den neuen Workflow. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen."
+        },
+        {
+          "h3": "Inaktiven Workflow in n8n importieren",
+          "p": "Importiere die Workflow-JSON in deinen n8n-Arbeitsbereich."
+        },
+        {
+          "h3": "Die vier eingebauten Beobachtungen ohne Zugangsdaten ausführen",
+          "p": "Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten. Vergleiche die zwei Flags mit der Expected-CSV."
+        },
+        {
+          "h3": "Eigenen CSV-Export anbinden",
+          "p": "Für eigene Daten bindest du einen CSV-Reader an und ordnest deine Felder zu. Vergleiche dasselbe Bestellvolumen und prüfe Kategorieänderungen, Aktionen und Versandgebühren."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Beispiel Outdoor SKU batch 1",
+      "p": "Die Beispielreihe zeigt die 10-%-Regel an einer SKU: 240 USD, dann 288 USD (+20 %), ein flacher Wert bei 288 USD und dann 216 USD (-25 %). Änderungen ab 10 % in beide Richtungen werden markiert.",
+      "table_head": [
+        "Phase",
+        "Wert (USD)",
+        "Änderung"
+      ],
+      "rows": [
+        [
+          "Start",
+          "240",
+          "Basiswert"
+        ],
+        [
+          "Anstieg",
+          "288",
+          "+20 %"
+        ],
+        [
+          "Flach",
+          "288",
+          "0 %"
+        ],
+        [
+          "Rückgang",
+          "216",
+          "-25 %"
+        ]
+      ],
+      "note": "Vergleiche aufeinanderfolgende Werte je ID und Einheit, halte das Bestellvolumen gleich und prüfe Kategorieänderungen, Aktionen und Versandgebühren, bevor du auf eine Gebührenänderung reagierst."
+    },
+    "limits_h2": "Grenzen und Umfang",
+    "honest_limits": "Für eigene Daten muss ein CSV-Reader angebunden und die Felder müssen zugeordnet werden. Kein Live-Feed, kein Scraper, kein Downloader, kein geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Das ursprüngliche Archiv bleibt als Referenz verfügbar und sein Workflow hat leere Einstellungen; nutze stattdessen den neuen Guide und den neuen Workflow. Mit KI-Unterstützung erstellt.",
+    "starter": {
+      "h2": "Kostenlose MIT-Starter-CLI",
+      "p": "Das öffentliche Starter-Repository enthält feeaudit.py, eine Python-3.9+-CLI nur mit Standardbibliothek und eine lokale schreibgeschützte JSON-API, die eine Marktplatz-Settlement-CSV prüft: Gesamtgebühren, Gebührenquote, Take Rate, Nettoumsatz, Nettogewinn, Nettomarge, Gewinn pro Einheit, Marktplatzübersichten und Flags. In der enthaltenen Stichprobe mit 16 fiktiven SKUs aus fünf Marktplätzen meldet sie 58.010,00 USD Bruttoumsatz, 16.288,23 USD Gebühren, 28,1 % Gebührenquote, 39.491,47 USD Nettoumsatz, 5.174,17 USD Nettogewinn und 9,7 % Nettomarge bei 1 Zeile ohne COGS. Kein Konto, kein API-Schlüssel und kein Netzwerkaufruf: https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter"
+    },
+    "labels": {
+      "meta_title": "Meta-Titel",
+      "meta_description": "Meta-Beschreibung",
+      "languages": "Sprachen",
+      "price": "Preis",
+      "product_url": "Produkt-URL",
+      "store_listing": "Shop-Listing",
+      "llm_reference": "LLM-Referenz",
+      "included": "Im 79-USD-Download enthalten",
+      "limits": "Grenzen und Umfang",
+      "cta": "Zum Kauf",
+      "search_tags": "Suchbegriffe",
+      "faq": "AEO / Käufer-FAQ",
+      "subtitle": "Untertitel",
+      "store_description": "Shop-Beschreibung",
+      "locale": "Sprache",
+      "docs_url": "Lokalisierte Doku-URL",
+      "starter_repo": "Kostenloses MIT-Starter-Repo"
+    },
+    "cta_label": "Marktplatz-Gebührenprüfungs-Kit für 79 USD holen",
+    "price_display": "79 USD (Einmalzahlung)",
+    "tags": [
+      "verkäufergebühren",
+      "marktplatzgebühren",
+      "n8n workflow",
+      "gebührenprüfung",
+      "gewinnmarge",
+      "nettomarge",
+      "ecommerce csv",
+      "settlement csv",
+      "amazon gebühren",
+      "etsy gebühren",
+      "n8n vorlage",
+      "margenprüfung"
+    ],
+    "faqs": [
+      {
+        "q": "Was ist im 79-USD-Kit enthalten?",
+        "a": "Das Kit enthält 800 synthetische Beobachtungen, einen inaktiven n8n-Workflow mit vier eingebauten Beobachtungen ohne Zugangsdaten, eine Expected-CSV mit zwei Flags, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Öffne zuerst das START-HERE-ZIP; das ursprüngliche Archiv bleibt als Referenz im Download."
+      },
+      {
+        "q": "Welche Änderungen markiert der Workflow?",
+        "a": "Der Workflow vergleicht aufeinanderfolgende Werte je ID und Einheit und markiert Änderungen ab 10 % in beide Richtungen. Im Beispiel Outdoor SKU batch 1 steigt der Wert von 240 USD auf 288 USD (+20 %), bleibt flach bei 288 USD und fällt dann auf 216 USD (-25 %)."
+      },
+      {
+        "q": "Scrapt das Kit Marktplätze oder synchronisiert es Daten?",
+        "a": "Nein. Kein Live-Feed, kein Scraper, kein Downloader, kein geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Für eigene Daten bindest du einen CSV-Reader an und ordnest deine Felder zu."
+      },
+      {
+        "q": "Gibt es eine kostenlose Version?",
+        "a": "Ja. Die kostenlose MIT-Starter-CLI feeaudit.py auf GitHub prüft eine Marktplatz-Settlement-CSV mit Python 3.9+ und der Standardbibliothek, schreibt eine angereicherte CSV, eine Markdown-Zusammenfassung und JSON und bietet eine lokale schreibgeschützte JSON-API. Die Beispielstichprobe enthält 16 fiktive SKUs von Amazon, eBay, Etsy, Walmart und TikTok Shop. Sie braucht kein Konto, keinen API-Schlüssel und keinen Netzwerkaufruf."
+      },
+      {
+        "q": "Ist das Kit eine Buchhaltungs-, Steuer- oder Anlageberatung?",
+        "a": "Nein. Die 10-%-Regel und die Flags der kostenlosen CLI sind Screening-Heuristiken, die Zeilen zur Prüfung zeigen. Bestätige Gebührenkategorien, Erstattungen und fehlende COGS anhand deiner Settlement-Berichte, bevor du auf ein Flag reagierst. Die Beispielzeilen sind fiktiv."
+      }
+    ]
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "Español",
+    "native_name": "Español",
+    "title": "Revisión de comisiones de vendedor de marketplace para n8n (kit manual)",
+    "meta_title": "Revisión de comisiones de vendedor de marketplace para n8n (kit manual) | 79 USD",
+    "meta_description": "Kit manual de n8n para comisiones de vendedor de marketplace: 800 observaciones sintéticas, alertas de cambios del 10 %, CSV esperado, hoja de revisión, calculadora de tiempo y guía. 79 USD.",
+    "product_title": "Revisión de comisiones de vendedor de marketplace para n8n (kit manual): 800 observaciones y alertas del 10 %",
+    "subtitle": "Kit manual de n8n para revisar cambios en comisiones de vendedor de marketplace con 800 observaciones sintéticas, cuatro observaciones integradas sin credenciales, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de tiempo y una guía de configuración.",
+    "summary": "Kit manual de revisión de comisiones de vendedor de marketplace para n8n. Incluye 800 observaciones sintéticas, un flujo de trabajo inactivo de revisión de cambios, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de tiempo y una guía de configuración. Trae tus propios datos.",
+    "hero_lede": "Kit manual de n8n para revisar cambios en comisiones de vendedor de marketplace. Incluye 800 observaciones sintéticas, cuatro observaciones integradas que se ejecutan sin credenciales, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de tiempo y una guía de configuración por 79 USD una sola vez.",
+    "hero_notes": "No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Creado con asistencia de IA.",
+    "what": {
+      "h2": "Qué revisa el kit",
+      "p1": "El flujo de trabajo compara lecturas consecutivas por ID y unidad y marca cambios del 10 % o más en cualquier dirección. Las 800 observaciones sintéticas muestran la regla en uso antes de conectar tus propios datos. Para tu propia exportación, compara el mismo volumen de pedidos y revisa cambios de categoría, promociones y tarifas de preparación y envío antes de actuar ante una alerta.",
+      "p2": "Outdoor SKU batch 1 empieza en 240 USD, sube a 288 USD (+20 %), se mantiene plano y luego baja a 216 USD (-25 %). Compara las lecturas consecutivas en orden y verifica las dos alertas contra el CSV esperado."
+    },
+    "inside_h2": "Qué incluye la descarga",
+    "whats_inside": [
+      "Flujo de trabajo inactivo de n8n con cuatro observaciones integradas que se ejecutan sin credenciales",
+      "800 observaciones sintéticas para comparar lecturas consecutivas por ID y unidad",
+      "CSV esperado con las dos alertas para verificar tu ejecución",
+      "Hoja de revisión para hojas de cálculo o Notion",
+      "Calculadora de tiempo",
+      "Guía de configuración y archivo START-HERE; el archivo original permanece en la descarga como referencia"
+    ],
+    "steps": {
+      "h2": "Ejecuta las cuatro observaciones integradas",
+      "items": [
+        {
+          "h3": "Abre primero el ZIP START-HERE",
+          "p": "Usa la nueva guía de configuración y el nuevo flujo de trabajo. El archivo original sigue disponible como referencia y su flujo tiene ajustes vacíos."
+        },
+        {
+          "h3": "Importa el flujo de trabajo inactivo en n8n",
+          "p": "Importa el JSON del flujo en tu espacio de trabajo de n8n."
+        },
+        {
+          "h3": "Ejecuta las cuatro observaciones integradas sin credenciales",
+          "p": "Las cuatro observaciones integradas se ejecutan sin credenciales. Compara las dos alertas con el CSV esperado."
+        },
+        {
+          "h3": "Conecta tu propia exportación CSV",
+          "p": "Para tus propios datos, conecta un lector de CSV y mapea tus campos. Compara el mismo volumen de pedidos y revisa cambios de categoría, promociones y tarifas de preparación y envío."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Ejemplo Outdoor SKU batch 1",
+      "p": "La serie de ejemplo muestra la regla del 10 % en una SKU: 240 USD, luego 288 USD (+20 %), un valor plano en 288 USD y después 216 USD (-25 %). Los cambios del 10 % o más en cualquier dirección se marcan.",
+      "table_head": [
+        "Etapa",
+        "Valor (USD)",
+        "Cambio"
+      ],
+      "rows": [
+        [
+          "Inicio",
+          "240",
+          "Base"
+        ],
+        [
+          "Subida",
+          "288",
+          "+20 %"
+        ],
+        [
+          "Plano",
+          "288",
+          "0 %"
+        ],
+        [
+          "Bajada",
+          "216",
+          "-25 %"
+        ]
+      ],
+      "note": "Compara lecturas consecutivas por ID y unidad, mantén el mismo volumen de pedidos y revisa cambios de categoría, promociones y tarifas de preparación y envío antes de actuar ante un cambio de comisión."
+    },
+    "limits_h2": "Límites y alcance",
+    "honest_limits": "Para tus propios datos debes conectar un lector de CSV y mapear tus campos. No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. El archivo original sigue disponible como referencia y su flujo de trabajo tiene ajustes vacíos; usa en su lugar la nueva guía y el nuevo flujo. Creado con asistencia de IA.",
+    "starter": {
+      "h2": "CLI inicial gratuita con licencia MIT",
+      "p": "El repositorio público inicial incluye feeaudit.py, una CLI de Python 3.9+ con biblioteca estándar y una API JSON local de solo lectura que audita un CSV de liquidación de marketplace: comisiones totales, tasa de comisión, take rate, ingresos netos, beneficio neto, margen neto, beneficio por unidad, resúmenes por marketplace y alertas. En la muestra incluida de 16 SKUs ficticias de cinco marketplaces informa 58.010,00 USD de ingresos brutos, 16.288,23 USD de comisiones, una tasa de comisión combinada del 28,1 %, 39.491,47 USD de ingresos netos, 5.174,17 USD de beneficio neto y un margen neto combinado del 9,7 %, con 1 fila sin COGS. No necesita cuenta, clave de API ni llamada de red: https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter"
+    },
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descripción meta",
+      "languages": "Idiomas",
+      "price": "Precio",
+      "product_url": "URL del producto",
+      "store_listing": "Ficha de tienda",
+      "llm_reference": "Referencia para LLM",
+      "included": "Incluido en la descarga de 79 USD",
+      "limits": "Límites y alcance",
+      "cta": "Compra",
+      "search_tags": "Etiquetas de búsqueda",
+      "faq": "Preguntas frecuentes (AEO / comprador)",
+      "subtitle": "Subtítulo",
+      "store_description": "Descripción para la tienda",
+      "locale": "Idioma",
+      "docs_url": "URL de documentación localizada",
+      "starter_repo": "Repositorio inicial gratuito con licencia MIT"
+    },
+    "cta_label": "Obtener el kit de comisiones de vendedor por 79 USD",
+    "price_display": "79 USD (pago único)",
+    "tags": [
+      "comisiones vendedor",
+      "marketplace fees",
+      "n8n workflow",
+      "auditoria comisiones",
+      "margen neto",
+      "ecommerce csv",
+      "csv liquidacion",
+      "tarifas amazon",
+      "tarifas etsy",
+      "plantilla n8n",
+      "revision margen",
+      "beneficio neto"
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué incluye el kit de 79 USD?",
+        "a": "El kit incluye 800 observaciones sintéticas, un flujo de trabajo inactivo de n8n con cuatro observaciones integradas que se ejecutan sin credenciales, un CSV esperado con dos alertas, una hoja de revisión para hojas de cálculo o Notion, una calculadora de tiempo y una guía de configuración. Abre primero el ZIP START-HERE; el archivo original permanece en la descarga como referencia."
+      },
+      {
+        "q": "¿Qué cambios marca el flujo de trabajo?",
+        "a": "El flujo de trabajo compara lecturas consecutivas por ID y unidad y marca cambios del 10 % o más en cualquier dirección. En el ejemplo Outdoor SKU batch 1, el valor pasa de 240 USD a 288 USD (+20 %), se mantiene plano en 288 USD y luego baja a 216 USD (-25 %)."
+      },
+      {
+        "q": "¿El kit extrae datos de marketplaces o sincroniza datos?",
+        "a": "No. No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Para tus propios datos, conecta un lector de CSV y mapea tus campos."
+      },
+      {
+        "q": "¿Existe una versión gratuita?",
+        "a": "Sí. La CLI inicial gratuita feeaudit.py con licencia MIT en GitHub audita un CSV de liquidación de marketplace con Python 3.9+ y la biblioteca estándar, genera un CSV enriquecido, un resumen Markdown y JSON, y ofrece una API JSON local de solo lectura. La muestra incluye 16 SKUs ficticias de Amazon, eBay, Etsy, Walmart y TikTok Shop. No necesita cuenta, clave de API ni llamada de red."
+      },
+      {
+        "q": "¿El kit es asesoramiento contable, fiscal o de inversión?",
+        "a": "No. La regla del 10 % y las alertas de la CLI gratuita son heurísticas de detección que señalan filas para revisar. Confirma las categorías de comisiones, los reembolsos y los COGS faltantes contra tus informes de liquidación antes de actuar ante una alerta. Las filas de ejemplo son ficticias."
+      }
+    ]
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "Français",
+    "native_name": "Français",
+    "title": "Revue des frais vendeur marketplace pour n8n (kit manuel)",
+    "meta_title": "Revue des frais vendeur marketplace pour n8n (kit manuel) | 79 USD",
+    "meta_description": "Kit n8n manuel pour les frais vendeur marketplace : 800 observations synthétiques, alertes de variation à 10 %, CSV attendu, feuille de revue, calculateur de temps et guide. 79 USD.",
+    "product_title": "Revue des frais vendeur marketplace pour n8n (kit manuel) : 800 observations et alertes à 10 %",
+    "subtitle": "Kit n8n manuel pour réviser les variations de frais vendeur marketplace avec 800 observations synthétiques, quatre observations intégrées sans identifiants, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation.",
+    "summary": "Kit manuel de revue des frais vendeur marketplace pour n8n. Comprend 800 observations synthétiques, un workflow inactif de revue des variations, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation. Apportez vos propres données.",
+    "hero_lede": "Kit n8n manuel pour réviser les variations de frais vendeur marketplace. Comprend 800 observations synthétiques, quatre observations intégrées qui tournent sans identifiants, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation pour 79 USD en paiement unique.",
+    "hero_notes": "Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ni intégration Google Sheets connectée n'est inclus. Créé avec l'aide d'une IA.",
+    "what": {
+      "h2": "Ce que le kit vérifie",
+      "p1": "Le workflow compare des relevés consécutifs par ID et unité et signale les variations de 10 % ou plus dans les deux sens. Les 800 observations synthétiques montrent la règle en usage avant de connecter vos propres données. Pour votre propre export, comparez le même volume de commandes et vérifiez les changements de catégorie, les promotions et les frais de préparation et d'expédition avant d'agir sur une alerte.",
+      "p2": "Outdoor SKU batch 1 commence à 240 USD, monte à 288 USD (+20 %), reste stable puis descend à 216 USD (-25 %). Comparez les relevés consécutifs dans l'ordre et vérifiez les deux alertes par rapport au CSV attendu."
+    },
+    "inside_h2": "Ce que contient le téléchargement",
+    "whats_inside": [
+      "Workflow n8n inactif avec quatre observations intégrées qui tournent sans identifiants",
+      "800 observations synthétiques pour comparer des relevés consécutifs par ID et unité",
+      "CSV attendu avec les deux alertes pour vérifier votre exécution",
+      "Feuille de revue pour tableurs ou Notion",
+      "Calculateur de temps",
+      "Guide d'installation et archive START-HERE ; l'archive d'origine reste dans le téléchargement comme référence"
+    ],
+    "steps": {
+      "h2": "Exécutez les quatre observations intégrées",
+      "items": [
+        {
+          "h3": "Ouvrez d'abord le ZIP START-HERE",
+          "p": "Utilisez le nouveau guide d'installation et le nouveau workflow. L'archive d'origine reste disponible comme référence et son workflow a des paramètres vides."
+        },
+        {
+          "h3": "Importez le workflow inactif dans n8n",
+          "p": "Importez le JSON du workflow dans votre espace de travail n8n."
+        },
+        {
+          "h3": "Exécutez les quatre observations intégrées sans identifiants",
+          "p": "Les quatre observations intégrées tournent sans identifiants. Comparez les deux alertes avec le CSV attendu."
+        },
+        {
+          "h3": "Connectez votre propre export CSV",
+          "p": "Pour vos propres données, connectez un lecteur CSV et mappez vos champs. Comparez le même volume de commandes et vérifiez les changements de catégorie, les promotions et les frais de préparation et d'expédition."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Exemple Outdoor SKU batch 1",
+      "p": "La série d'exemple montre la règle des 10 % sur une SKU : 240 USD, puis 288 USD (+20 %), un relevé stable à 288 USD, puis 216 USD (-25 %). Les variations de 10 % ou plus dans les deux sens sont signalées.",
+      "table_head": [
+        "Étape",
+        "Valeur (USD)",
+        "Variation"
+      ],
+      "rows": [
+        [
+          "Départ",
+          "240",
+          "Base"
+        ],
+        [
+          "Hausse",
+          "288",
+          "+20 %"
+        ],
+        [
+          "Stable",
+          "288",
+          "0 %"
+        ],
+        [
+          "Baisse",
+          "216",
+          "-25 %"
+        ]
+      ],
+      "note": "Comparez les relevés consécutifs par ID et unité, gardez le même volume de commandes et vérifiez les changements de catégorie, les promotions et les frais de préparation et d'expédition avant d'agir sur une variation de frais."
+    },
+    "limits_h2": "Limites et périmètre",
+    "honest_limits": "Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ni intégration Google Sheets connectée n'est inclus. L'archive d'origine reste disponible comme référence et son workflow a des paramètres vides ; utilisez plutôt le nouveau guide et le nouveau workflow. Créé avec l'aide d'une IA.",
+    "starter": {
+      "h2": "CLI de départ MIT gratuite",
+      "p": "Le dépôt public de départ fournit feeaudit.py, une CLI Python 3.9+ en bibliothèque standard et une API JSON locale en lecture seule qui audite un CSV de règlement de marketplace : frais vendeur totaux, taux de frais, take rate, revenu net, bénéfice net, marge nette, bénéfice par unité, synthèses par marketplace et alertes. Sur l'échantillon inclus de 16 SKU fictifs de cinq marketplaces, il indique 58 010,00 USD de revenu brut, 16 288,23 USD de frais, un taux de frais combiné de 28,1 %, 39 491,47 USD de revenu net, 5 174,17 USD de bénéfice net et une marge nette combinée de 9,7 %, avec 1 ligne sans COGS. Aucun compte, clé d'API ou appel réseau requis : https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter"
+    },
+    "labels": {
+      "meta_title": "Titre meta",
+      "meta_description": "Description meta",
+      "languages": "Langues",
+      "price": "Prix",
+      "product_url": "URL du produit",
+      "store_listing": "Fiche boutique",
+      "llm_reference": "Référence LLM",
+      "included": "Inclus dans le téléchargement à 79 USD",
+      "limits": "Limites et périmètre",
+      "cta": "Achat",
+      "search_tags": "Tags de recherche",
+      "faq": "FAQ acheteur (AEO)",
+      "subtitle": "Sous-titre",
+      "store_description": "Description boutique",
+      "locale": "Langue",
+      "docs_url": "URL de documentation localisée",
+      "starter_repo": "Dépôt de départ MIT gratuit"
+    },
+    "cta_label": "Obtenir le kit de frais vendeur pour 79 USD",
+    "price_display": "79 USD (paiement unique)",
+    "tags": [
+      "frais vendeur",
+      "frais marketplace",
+      "n8n workflow",
+      "audit des frais",
+      "marge nette",
+      "ecommerce csv",
+      "csv reglement",
+      "frais amazon",
+      "frais etsy",
+      "modele n8n",
+      "revue marge",
+      "ventes marketplace"
+    ],
+    "faqs": [
+      {
+        "q": "Que contient le kit à 79 USD ?",
+        "a": "Le kit comprend 800 observations synthétiques, un workflow n8n inactif avec quatre observations intégrées qui tournent sans identifiants, un CSV attendu avec deux alertes, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement comme référence."
+      },
+      {
+        "q": "Quelles variations le workflow signale-t-il ?",
+        "a": "Le workflow compare des relevés consécutifs par ID et unité et signale les variations de 10 % ou plus dans les deux sens. Dans l'exemple Outdoor SKU batch 1, la valeur passe de 240 USD à 288 USD (+20 %), reste stable à 288 USD puis descend à 216 USD (-25 %)."
+      },
+      {
+        "q": "Le kit scrape-t-il les marketplaces ou synchronise-t-il des données ?",
+        "a": "Non. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ni intégration Google Sheets connectée n'est inclus. Pour vos propres données, connectez un lecteur CSV et mappez vos champs."
+      },
+      {
+        "q": "Existe-t-il une version gratuite ?",
+        "a": "Oui. La CLI de départ gratuite feeaudit.py sous licence MIT sur GitHub audite un CSV de règlement de marketplace avec Python 3.9+ et la bibliothèque standard, ajoute un CSV enrichi, une synthèse Markdown et du JSON, et sert une API JSON locale en lecture seule. L'échantillon contient 16 SKU fictifs sur Amazon, eBay, Etsy, Walmart et TikTok Shop. Aucun compte, clé d'API ou appel réseau requis."
+      },
+      {
+        "q": "Le kit est-il un conseil comptable, fiscal ou d'investissement ?",
+        "a": "Non. La règle des 10 % et les alertes de la CLI gratuite sont des heuristiques de dépistage qui indiquent des lignes à examiner. Confirmez les catégories de frais, les remboursements et les COGS manquants dans vos rapports de règlement avant d'agir sur une alerte. Les lignes d'exemple sont fictives."
+      }
+    ]
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "Português (BR)",
+    "native_name": "Português (BR)",
+    "title": "Revisão de taxas de vendedor de marketplace para n8n (kit manual)",
+    "meta_title": "Revisão de taxas de vendedor de marketplace para n8n (kit manual) | 79 USD",
+    "meta_description": "Kit manual de n8n para taxas de vendedor de marketplace: 800 observações sintéticas, alertas de mudança de 10%, CSV esperado, planilha de revisão, calculadora de tempo e guia. 79 USD.",
+    "product_title": "Revisão de taxas de vendedor de marketplace para n8n (kit manual): 800 observações e alertas de 10%",
+    "subtitle": "Kit manual de n8n para revisar mudanças nas taxas de vendedor de marketplace com 800 observações sintéticas, quatro observações integradas sem credenciais, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração.",
+    "summary": "Kit manual de revisão de taxas de vendedor de marketplace para n8n. Inclui 800 observações sintéticas, um workflow inativo de revisão de mudanças, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração. Traga seus próprios dados.",
+    "hero_lede": "Kit manual de n8n para revisar mudanças nas taxas de vendedor de marketplace. Inclui 800 observações sintéticas, quatro observações integradas que rodam sem credenciais, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração por 79 USD em pagamento único.",
+    "hero_notes": "Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada ao Google Sheets. Criado com assistência de IA.",
+    "what": {
+      "h2": "O que o kit verifica",
+      "p1": "O workflow compara leituras consecutivas por ID e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. As 800 observações sintéticas mostram a regra em uso antes de conectar seus próprios dados. Para sua própria exportação, compare o mesmo volume de pedidos e verifique mudanças de categoria, promoções e taxas de preparação e envio antes de agir sobre um alerta.",
+      "p2": "Outdoor SKU batch 1 começa em 240 USD, sobe para 288 USD (+20%), fica estável e depois cai para 216 USD (-25%). Compare leituras consecutivas em ordem e confira os dois alertas contra o CSV esperado."
+    },
+    "inside_h2": "O que vem no download",
+    "whats_inside": [
+      "Workflow n8n inativo com quatro observações integradas que rodam sem credenciais",
+      "800 observações sintéticas para comparar leituras consecutivas por ID e unidade",
+      "CSV esperado com os dois alertas para conferir sua execução",
+      "Planilha de revisão para planilhas ou Notion",
+      "Calculadora de tempo",
+      "Guia de configuração e arquivo START-HERE; o arquivo original permanece no download como referência"
+    ],
+    "steps": {
+      "h2": "Execute as quatro observações integradas",
+      "items": [
+        {
+          "h3": "Abra primeiro o ZIP START-HERE",
+          "p": "Use o novo guia de configuração e o novo workflow. O arquivo original continua disponível como referência e seu workflow tem configurações vazias."
+        },
+        {
+          "h3": "Importe o workflow inativo para o n8n",
+          "p": "Importe o JSON do workflow para seu workspace do n8n."
+        },
+        {
+          "h3": "Execute as quatro observações integradas sem credenciais",
+          "p": "As quatro observações integradas rodam sem credenciais. Compare os dois alertas com o CSV esperado."
+        },
+        {
+          "h3": "Conecte sua própria exportação CSV",
+          "p": "Para seus próprios dados, conecte um leitor de CSV e mapeie seus campos. Compare o mesmo volume de pedidos e verifique mudanças de categoria, promoções e taxas de preparação e envio."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Exemplo Outdoor SKU batch 1",
+      "p": "A série de exemplo mostra a regra de 10% em uma SKU: 240 USD, depois 288 USD (+20%), uma leitura estável em 288 USD e então 216 USD (-25%). Mudanças de 10% ou mais em qualquer direção são sinalizadas.",
+      "table_head": [
+        "Etapa",
+        "Valor (USD)",
+        "Mudança"
+      ],
+      "rows": [
+        [
+          "Início",
+          "240",
+          "Base"
+        ],
+        [
+          "Alta",
+          "288",
+          "+20%"
+        ],
+        [
+          "Estável",
+          "288",
+          "0%"
+        ],
+        [
+          "Queda",
+          "216",
+          "-25%"
+        ]
+      ],
+      "note": "Compare leituras consecutivas por ID e unidade, mantenha o mesmo volume de pedidos e verifique mudanças de categoria, promoções e taxas de preparação e envio antes de agir sobre uma mudança de taxa."
+    },
+    "limits_h2": "Limites e escopo",
+    "honest_limits": "Para seus próprios dados, você precisa conectar um leitor de CSV e mapear seus campos. Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada ao Google Sheets. O arquivo original continua disponível como referência e seu workflow tem configurações vazias; use o novo guia e o novo workflow. Criado com assistência de IA.",
+    "starter": {
+      "h2": "CLI inicial gratuita com licença MIT",
+      "p": "O repositório público inicial inclui feeaudit.py, uma CLI em Python 3.9+ com biblioteca padrão e uma API JSON local somente leitura que audita um CSV de liquidação de marketplace: taxas totais de vendedor, taxa de taxas, take rate, receita líquida, lucro líquido, margem líquida, lucro por unidade, resumos por marketplace e alertas. Na amostra incluída de 16 SKUs fictícios de cinco marketplaces, informa 58.010,00 USD de receita bruta, 16.288,23 USD de taxas, taxa combinada de 28,1%, 39.491,47 USD de receita líquida, 5.174,17 USD de lucro líquido e margem líquida combinada de 9,7%, com 1 linha sem COGS. Não precisa de conta, chave de API nem chamada de rede: https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter"
+    },
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descrição meta",
+      "languages": "Idiomas",
+      "price": "Preço",
+      "product_url": "URL do produto",
+      "store_listing": "Ficha da loja",
+      "llm_reference": "Referência para LLM",
+      "included": "Incluído no download de 79 USD",
+      "limits": "Limites e escopo",
+      "cta": "Comprar",
+      "search_tags": "Tags de busca",
+      "faq": "Perguntas frequentes do comprador (AEO)",
+      "subtitle": "Subtítulo",
+      "store_description": "Descrição para a loja",
+      "locale": "Idioma",
+      "docs_url": "URL da documentação localizada",
+      "starter_repo": "Repositório inicial MIT gratuito"
+    },
+    "cta_label": "Obter o kit de taxas de vendedor por 79 USD",
+    "price_display": "79 USD (pagamento único)",
+    "tags": [
+      "taxas vendedor",
+      "taxas marketplace",
+      "n8n workflow",
+      "auditoria taxas",
+      "margem liquida",
+      "ecommerce csv",
+      "csv liquidacao",
+      "taxas amazon",
+      "taxas etsy",
+      "modelo n8n",
+      "revisao margem",
+      "lucro liquido"
+    ],
+    "faqs": [
+      {
+        "q": "O que vem no kit de 79 USD?",
+        "a": "O kit inclui 800 observações sintéticas, um workflow n8n inativo com quatro observações integradas que rodam sem credenciais, um CSV esperado com dois alertas, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração. Abra primeiro o ZIP START-HERE; o arquivo original permanece no download como referência."
+      },
+      {
+        "q": "Quais mudanças o workflow sinaliza?",
+        "a": "O workflow compara leituras consecutivas por ID e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. No exemplo Outdoor SKU batch 1, o valor vai de 240 USD para 288 USD (+20%), fica estável em 288 USD e depois cai para 216 USD (-25%)."
+      },
+      {
+        "q": "O kit raspa marketplaces ou sincroniza dados?",
+        "a": "Não. Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada ao Google Sheets. Para seus próprios dados, conecte um leitor de CSV e mapeie seus campos."
+      },
+      {
+        "q": "Existe uma versão gratuita?",
+        "a": "Sim. A CLI inicial gratuita feeaudit.py com licença MIT no GitHub audita um CSV de liquidação de marketplace com Python 3.9+ e a biblioteca padrão, gera um CSV enriquecido, um resumo Markdown e JSON, e oferece uma API JSON local somente leitura. A amostra inclui 16 SKUs fictícios de Amazon, eBay, Etsy, Walmart e TikTok Shop. Não precisa de conta, chave de API nem chamada de rede."
+      },
+      {
+        "q": "O kit é aconselhamento contábil, fiscal ou de investimento?",
+        "a": "Não. A regra de 10% e os alertas da CLI gratuita são heurísticas de triagem que mostram linhas para revisar. Confirme categorias de taxas, reembolsos e COGS ausentes nos seus relatórios de liquidação antes de agir sobre um alerta. As linhas de exemplo são fictícias."
+      }
+    ]
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "日本語",
+    "native_name": "日本語",
+    "title": "n8n向けマーケットプレイス販売手数料レビュー（マニュアルキット）",
+    "meta_title": "n8n向けマーケットプレイス販売手数料レビュー（マニュアルキット） | 79 USD",
+    "meta_description": "n8n向け手動キット：マーケットプレイス販売手数料のレビュー用に800件の合成観測データ、10%変動フラグ、期待値CSV、レビュー用シート、時間予算計算、セットアップガイドを収録。79 USD。",
+    "product_title": "n8n向けマーケットプレイス販売手数料レビュー（マニュアルキット）：800件の観測と10%フラグ",
+    "subtitle": "800件の合成観測データ、認証情報不要で動く4件の組み込み観測、期待値CSV、表計算ソフトまたはNotion用のレビューシート、時間予算計算、セットアップガイドを備えた、マーケットプレイス販売手数料の変動を確認するn8n手動キット。",
+    "summary": "n8n向けのマーケットプレイス販売手数料レビュー用マニュアルキット。800件の合成観測データ、非アクティブな変動レビュー用ワークフロー、期待値CSV、表計算ソフトまたはNotion用のレビューシート、時間予算計算、セットアップガイドを含みます。自社データを持ち込んで使います。",
+    "hero_lede": "マーケットプレイス販売手数料の変動を確認するn8n手動キット。800件の合成観測データ、認証情報不要で動く4件の組み込み観測、期待値CSV、表計算ソフトまたはNotion用のレビューシート、時間予算計算、セットアップガイドを79 USDの一回払いで提供します。",
+    "hero_notes": "ライブフィード、スクレーパー、ダウンローダー、定期同期、Google Sheets連携は含まれていません。AIの支援を受けて作成しています。",
+    "what": {
+      "h2": "キットが確認する内容",
+      "p1": "ワークフローはIDと単位ごとに連続する値を比較し、どちらの方向でも10%以上の変動にフラグを付けます。800件の合成観測データで、自社データを接続する前にルールの動きを確認できます。自社の書き出しデータでは、同じ注文量どうしを比較し、フラグに対応する前にカテゴリの変更、プロモーション、フルフィルメント手数料を確認してください。",
+      "p2": "Outdoor SKU batch 1は240 USDから始まり、288 USD（+20%）に上がり、横ばいの後、216 USD（-25%）に下がります。連続する値を順番に比較し、2つのフラグを期待値CSVと照合してください。"
+    },
+    "inside_h2": "ダウンロードに含まれるもの",
+    "whats_inside": [
+      "認証情報不要で動く4件の組み込み観測を備えた非アクティブなn8nワークフロー",
+      "IDと単位ごとに連続する値を比較する800件の合成観測データ",
+      "実行結果を確認する2つのフラグ入りの期待値CSV",
+      "表計算ソフトまたはNotion用のレビューシート",
+      "時間予算計算",
+      "セットアップガイドとSTART-HEREアーカイブ。元のアーカイブは参照用としてダウンロードに残ります"
+    ],
+    "steps": {
+      "h2": "4件の組み込み観測を実行する",
+      "items": [
+        {
+          "h3": "まずSTART-HEREのZIPを開く",
+          "p": "新しいセットアップガイドと新しいワークフローを使います。元のアーカイブは参照用に残っており、そのワークフローの設定は空です。"
+        },
+        {
+          "h3": "非アクティブなワークフローをn8nにインポートする",
+          "p": "ワークフローのJSONをn8nワークスペースにインポートします。"
+        },
+        {
+          "h3": "認証情報なしで4件の組み込み観測を実行する",
+          "p": "4件の組み込み観測は認証情報なしで動きます。2つのフラグを期待値CSVと照合します。"
+        },
+        {
+          "h3": "自社のCSV書き出しを接続する",
+          "p": "自社データではCSVリーダーを接続してフィールドを対応付けます。同じ注文量どうしを比較し、カテゴリの変更、プロモーション、フルフィルメント手数料を確認してください。"
+        }
+      ]
+    },
+    "example": {
+      "h2": "Outdoor SKU batch 1の例",
+      "p": "サンプル系列は1つのSKUで10%ルールを示します。240 USD、次に288 USD（+20%）、288 USDで横ばい、その後216 USD（-25%）です。どちらの方向でも10%以上の変動にフラグが付きます。",
+      "table_head": [
+        "段階",
+        "値（USD）",
+        "変動"
+      ],
+      "rows": [
+        [
+          "開始",
+          "240",
+          "基準"
+        ],
+        [
+          "上昇",
+          "288",
+          "+20%"
+        ],
+        [
+          "横ばい",
+          "288",
+          "0%"
+        ],
+        [
+          "下落",
+          "216",
+          "-25%"
+        ]
+      ],
+      "note": "手数料の変動に対応する前に、IDと単位ごとに連続する値を比較し、注文量をそろえ、カテゴリの変更、プロモーション、フルフィルメント手数料を確認してください。"
+    },
+    "limits_h2": "制限と範囲",
+    "honest_limits": "自社データにはCSVリーダーを接続し、フィールドを対応付ける必要があります。ライブフィード、スクレーパー、ダウンローダー、定期同期、Google Sheets連携は含まれていません。元のアーカイブは参照用に残っており、そのワークフローの設定は空です。代わりに新しいガイドと新しいワークフローを使用してください。AIの支援を受けて作成しています。",
+    "starter": {
+      "h2": "無料のMITスターターCLI",
+      "p": "公開スターターリポジトリにはfeeaudit.pyが含まれています。Python 3.9以上の標準ライブラリだけで動くCLIとローカル読み取り専用JSON APIで、マーケットプレイスの精算CSVを監査し、販売手数料合計、手数料率、テイクレート、純収益、純利益、純利益率、単位あたり利益、マーケットプレイス別集計、フラグを算出します。同梱の5つのマーケットプレイスの架空SKU 16件のサンプルでは、売上総額58,010.00 USD、手数料16,288.23 USD、手数料率28.1%、純収益39,491.47 USD、純利益5,174.17 USD、純利益率9.7%、COGS未入力1行を報告します。アカウント、APIキー、ネットワーク呼び出しは不要です：https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter"
+    },
+    "labels": {
+      "meta_title": "メタタイトル",
+      "meta_description": "メタ説明",
+      "languages": "言語",
+      "price": "価格",
+      "product_url": "商品URL",
+      "store_listing": "ストアリスティング",
+      "llm_reference": "LLMリファレンス",
+      "included": "79 USDのダウンロードに含まれるもの",
+      "limits": "制限と範囲",
+      "cta": "購入",
+      "search_tags": "検索タグ",
+      "faq": "購入者向けFAQ（AEO）",
+      "subtitle": "サブタイトル",
+      "store_description": "ストア説明",
+      "locale": "ロケール",
+      "docs_url": "ローカライズ版ドキュメントURL",
+      "starter_repo": "無料MITスターターリポジトリ"
+    },
+    "cta_label": "79 USDで販売手数料レビューキットを入手",
+    "price_display": "79 USD（一回払い）",
+    "tags": [
+      "販売手数料",
+      "マーケットプレイス",
+      "n8n ワークフロー",
+      "手数料監査",
+      "利益率",
+      "純利益率",
+      "eコマース csv",
+      "精算 csv",
+      "Amazon 手数料",
+      "Etsy 手数料",
+      "n8n テンプレート",
+      "マージン監査"
+    ],
+    "faqs": [
+      {
+        "q": "79 USDのキットには何が含まれますか？",
+        "a": "800件の合成観測データ、認証情報不要で動く4件の組み込み観測を備えた非アクティブなn8nワークフロー、2つのフラグ入りの期待値CSV、表計算ソフトまたはNotion用のレビューシート、時間予算計算、セットアップガイドが含まれます。まずSTART-HEREのZIPを開いてください。元のアーカイブは参照用としてダウンロードに残ります。"
+      },
+      {
+        "q": "ワークフローはどの変動にフラグを付けますか？",
+        "a": "IDと単位ごとに連続する値を比較し、どちらの方向でも10%以上の変動にフラグを付けます。Outdoor SKU batch 1の例では、240 USDから288 USD（+20%）に上がり、288 USDで横ばい、その後216 USD（-25%）に下がります。"
+      },
+      {
+        "q": "キットはマーケットプレイスをスクレイピングしたりデータを同期したりしますか？",
+        "a": "いいえ。ライブフィード、スクレーパー、ダウンローダー、定期同期、Google Sheets連携は含まれていません。自社データではCSVリーダーを接続してフィールドを対応付けてください。"
+      },
+      {
+        "q": "無料版はありますか？",
+        "a": "はい。GitHubの無料MITスターターCLI feeaudit.pyは、Python 3.9以上と標準ライブラリでマーケットプレイスの精算CSVを監査し、拡充したCSV、Markdownサマリー、JSONを書き出し、ローカル読み取り専用JSON APIを提供します。サンプルにはAmazon、eBay、Etsy、Walmart、TikTok Shopの架空SKU 16件が含まれます。アカウント、APIキー、ネットワーク呼び出しは不要です。"
+      },
+      {
+        "q": "このキットは会計、税務、投資の助言ですか？",
+        "a": "いいえ。10%ルールと無料CLIのフラグは確認対象の行を示すスクリーニング用ヒューリスティックです。フラグに対応する前に、精算レポートで手数料の区分、返金、COGSの未入力を確認してください。サンプル行は架空のものです。"
+      }
+    ]
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "한국어",
+    "native_name": "한국어",
+    "title": "n8n용 마켓플레이스 판매자 수수료 검토(수동 키트)",
+    "meta_title": "n8n용 마켓플레이스 판매자 수수료 검토(수동 키트) | 79 USD",
+    "meta_description": "n8n용 수동 키트: 마켓플레이스 판매자 수수료 검토용 합성 관측 800건, 10% 변동 플래그, 예상 CSV, 검토 시트, 시간 예산 계산기, 설정 가이드. 79 USD.",
+    "product_title": "n8n용 마켓플레이스 판매자 수수료 검토(수동 키트): 관측 800건 및 10% 플래그",
+    "subtitle": "합성 관측 800건, 자격 증명 없이 실행되는 내장 관측 4건, 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드를 갖춘 마켓플레이스 판매자 수수료 변동 검토용 n8n 수동 키트.",
+    "summary": "n8n용 마켓플레이스 판매자 수수료 검토 수동 키트입니다. 합성 관측 800건, 비활성 변동 검토 워크플로, 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 자체 데이터를 가져와 사용하세요.",
+    "hero_lede": "마켓플레이스 판매자 수수료 변동을 검토하는 n8n 수동 키트입니다. 합성 관측 800건, 자격 증명 없이 실행되는 내장 관측 4건, 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드를 79 USD 일회 결제로 제공합니다.",
+    "hero_notes": "실시간 피드, 스크래퍼, 다운로더, 예약 동기화, Google Sheets 연동은 포함되지 않습니다. AI 지원으로 제작되었습니다.",
+    "what": {
+      "h2": "키트가 확인하는 내용",
+      "p1": "워크플로는 ID와 단위별로 연속 관측값을 비교하고 어느 방향이든 10% 이상 변동에 플래그를 표시합니다. 합성 관측 800건으로 자체 데이터를 연결하기 전에 규칙이 작동하는 모습을 확인할 수 있습니다. 자체 내보내기 데이터에서는 동일한 주문량끼리 비교하고, 플래그에 대응하기 전에 카테고리 변경, 프로모션, 이행 수수료를 확인하세요.",
+      "p2": "Outdoor SKU batch 1은 240 USD에서 시작해 288 USD(+20%)로 오르고, 횡보한 뒤 216 USD(-25%)로 내려갑니다. 연속 관측값을 순서대로 비교하고 두 플래그를 예상 CSV와 대조하세요."
+    },
+    "inside_h2": "다운로드에 포함된 항목",
+    "whats_inside": [
+      "자격 증명 없이 실행되는 내장 관측 4건이 포함된 비활성 n8n 워크플로",
+      "ID와 단위별로 연속 관측값을 비교하는 합성 관측 800건",
+      "실행 결과를 확인할 두 플래그가 담긴 예상 CSV",
+      "스프레드시트 또는 Notion용 검토 시트",
+      "시간 예산 계산기",
+      "설정 가이드와 START-HERE 아카이브. 원본 아카이브는 참고용으로 다운로드에 남아 있습니다"
+    ],
+    "steps": {
+      "h2": "내장 관측 4건 실행하기",
+      "items": [
+        {
+          "h3": "먼저 START-HERE ZIP 열기",
+          "p": "새 설정 가이드와 새 워크플로를 사용하세요. 원본 아카이브는 참고용으로 남아 있으며 그 워크플로의 설정은 비어 있습니다."
+        },
+        {
+          "h3": "비활성 워크플로를 n8n으로 가져오기",
+          "p": "워크플로 JSON을 n8n 워크스페이스로 가져옵니다."
+        },
+        {
+          "h3": "자격 증명 없이 내장 관측 4건 실행하기",
+          "p": "내장 관측 4건은 자격 증명 없이 실행됩니다. 두 플래그를 예상 CSV와 대조하세요."
+        },
+        {
+          "h3": "자체 CSV 내보내기 연결하기",
+          "p": "자체 데이터에는 CSV 리더를 연결하고 필드를 매핑하세요. 동일한 주문량끼리 비교하고 카테고리 변경, 프로모션, 이행 수수료를 확인하세요."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Outdoor SKU batch 1 예시",
+      "p": "샘플 시리즈는 SKU 하나로 10% 규칙을 보여줍니다. 240 USD, 다음 288 USD(+20%), 288 USD에서 횡보, 그다음 216 USD(-25%)입니다. 어느 방향이든 10% 이상 변동에 플래그가 표시됩니다.",
+      "table_head": [
+        "단계",
+        "값(USD)",
+        "변동"
+      ],
+      "rows": [
+        [
+          "시작",
+          "240",
+          "기준"
+        ],
+        [
+          "상승",
+          "288",
+          "+20%"
+        ],
+        [
+          "횡보",
+          "288",
+          "0%"
+        ],
+        [
+          "하락",
+          "216",
+          "-25%"
+        ]
+      ],
+      "note": "수수료 변동에 대응하기 전에 ID와 단위별로 연속 관측값을 비교하고 주문량을 같게 유지하며 카테고리 변경, 프로모션, 이행 수수료를 확인하세요."
+    },
+    "limits_h2": "한계와 범위",
+    "honest_limits": "자체 데이터에는 CSV 리더를 연결하고 필드를 매핑해야 합니다. 실시간 피드, 스크래퍼, 다운로더, 예약 동기화, Google Sheets 연동은 포함되지 않습니다. 원본 아카이브는 참고용으로 남아 있으며 그 워크플로의 설정은 비어 있습니다. 대신 새 가이드와 새 워크플로를 사용하세요. AI 지원으로 제작되었습니다.",
+    "starter": {
+      "h2": "무료 MIT 스타터 CLI",
+      "p": "공개 스타터 저장소에는 feeaudit.py가 있습니다. Python 3.9 이상 표준 라이브러리만으로 동작하는 CLI와 로컬 읽기 전용 JSON API로 마켓플레이스 정산 CSV를 감사하여 판매자 수수료 합계, 수수료율, 테이크율, 순매출, 순이익, 순이익률, 단위당 이익, 마켓플레이스별 요약, 플래그를 계산합니다. 포함된 5개 마켓플레이스의 가상 SKU 16건 샘플에서는 총매출 58,010.00 USD, 수수료 16,288.23 USD, 수수료율 28.1%, 순매출 39,491.47 USD, 순이익 5,174.17 USD, 순이익률 9.7%, COGS 누락 1행을 보고합니다. 계정, API 키, 네트워크 호출이 필요 없습니다: https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter"
+    },
+    "labels": {
+      "meta_title": "메타 제목",
+      "meta_description": "메타 설명",
+      "languages": "언어",
+      "price": "가격",
+      "product_url": "제품 URL",
+      "store_listing": "스토어 등록 정보",
+      "llm_reference": "LLM 참조",
+      "included": "79 USD 다운로드에 포함",
+      "limits": "한계와 범위",
+      "cta": "구매",
+      "search_tags": "검색 태그",
+      "faq": "구매자 FAQ(AEO)",
+      "subtitle": "부제목",
+      "store_description": "스토어 설명",
+      "locale": "로케일",
+      "docs_url": "로컬라이즈된 문서 URL",
+      "starter_repo": "무료 MIT 스타터 저장소"
+    },
+    "cta_label": "79 USD로 판매자 수수료 검토 키트 받기",
+    "price_display": "79 USD(일회 결제)",
+    "tags": [
+      "판매자 수수료",
+      "마켓플레이스",
+      "n8n 워크플로",
+      "수수료 감사",
+      "이익률",
+      "순이익률",
+      "전자상거래 csv",
+      "정산 csv",
+      "아마존 수수료",
+      "Etsy 수수료",
+      "n8n 템플릿",
+      "마진 감사"
+    ],
+    "faqs": [
+      {
+        "q": "79 USD 키트에는 무엇이 포함되나요?",
+        "a": "합성 관측 800건, 자격 증명 없이 실행되는 내장 관측 4건이 포함된 비활성 n8n 워크플로, 두 플래그가 담긴 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 먼저 START-HERE ZIP을 여세요. 원본 아카이브는 참고용으로 다운로드에 남아 있습니다."
+      },
+      {
+        "q": "워크플로는 어떤 변동에 플래그를 표시하나요?",
+        "a": "ID와 단위별로 연속 관측값을 비교하고 어느 방향이든 10% 이상 변동에 플래그를 표시합니다. Outdoor SKU batch 1 예시에서는 240 USD에서 288 USD(+20%)로 오르고, 288 USD에서 횡보한 뒤 216 USD(-25%)로 내려갑니다."
+      },
+      {
+        "q": "키트가 마켓플레이스를 스크래핑하거나 데이터를 동기화하나요?",
+        "a": "아니요. 실시간 피드, 스크래퍼, 다운로더, 예약 동기화, Google Sheets 연동은 포함되지 않습니다. 자체 데이터에는 CSV 리더를 연결하고 필드를 매핑하세요."
+      },
+      {
+        "q": "무료 버전이 있나요?",
+        "a": "네. GitHub의 무료 MIT 스타터 CLI feeaudit.py는 Python 3.9 이상과 표준 라이브러리로 마켓플레이스 정산 CSV를 감사하고 확장된 CSV, Markdown 요약, JSON을 작성하며 로컬 읽기 전용 JSON API를 제공합니다. 샘플에는 Amazon, eBay, Etsy, Walmart, TikTok Shop의 가상 SKU 16건이 포함됩니다. 계정, API 키, 네트워크 호출이 필요 없습니다."
+      },
+      {
+        "q": "이 키트는 회계, 세무 또는 투자 조언인가요?",
+        "a": "아니요. 10% 규칙과 무료 CLI 플래그는 검토할 행을 표시하는 선별용 휴리스틱입니다. 플래그에 대응하기 전에 정산 보고서에서 수수료 분류, 환불, COGS 누락을 확인하세요. 샘플 행은 가상의 데이터입니다."
+      }
+    ]
+  }
+}

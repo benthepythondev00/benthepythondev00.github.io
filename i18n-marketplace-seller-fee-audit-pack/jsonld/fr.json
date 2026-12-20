@@ -1,0 +1,137 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Revue des frais vendeur marketplace pour n8n (kit manuel) | 79 USD",
+      "description": "Kit n8n manuel pour les frais vendeur marketplace : 800 observations synthétiques, alertes de variation à 10 %, CSV attendu, feuille de revue, calculateur de temps et guide. 79 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-marketplace-seller-fee-audit-pack/landing/fr.md",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-marketplace-seller-fee-audit-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Revue des frais vendeur marketplace pour n8n (kit manuel) : 800 observations et alertes à 10 %",
+      "description": "Kit manuel de revue des frais vendeur marketplace pour n8n. Comprend 800 observations synthétiques, un workflow inactif de revue des variations, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation. Apportez vos propres données.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-marketplace-seller-fee-audit-pack/landing/fr.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/zsrqge?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/zsrqge",
+        "https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter"
+      ],
+      "inLanguage": "fr",
+      "keywords": "frais vendeur, frais marketplace, n8n workflow, audit des frais, marge nette, ecommerce csv, csv reglement, frais amazon, frais etsy, modele n8n, revue marge, ventes marketplace",
+      "featureList": [
+        "Workflow n8n inactif avec quatre observations intégrées qui tournent sans identifiants",
+        "800 observations synthétiques pour comparer des relevés consécutifs par ID et unité",
+        "CSV attendu avec les deux alertes pour vérifier votre exécution",
+        "Feuille de revue pour tableurs ou Notion",
+        "Calculateur de temps",
+        "Guide d'installation et archive START-HERE ; l'archive d'origine reste dans le téléchargement comme référence"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "79",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/zsrqge?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que contient le kit à 79 USD ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le kit comprend 800 observations synthétiques, un workflow n8n inactif avec quatre observations intégrées qui tournent sans identifiants, un CSV attendu avec deux alertes, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement comme référence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelles variations le workflow signale-t-il ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le workflow compare des relevés consécutifs par ID et unité et signale les variations de 10 % ou plus dans les deux sens. Dans l'exemple Outdoor SKU batch 1, la valeur passe de 240 USD à 288 USD (+20 %), reste stable à 288 USD puis descend à 216 USD (-25 %)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le kit scrape-t-il les marketplaces ou synchronise-t-il des données ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ni intégration Google Sheets connectée n'est inclus. Pour vos propres données, connectez un lecteur CSV et mappez vos champs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe-t-il une version gratuite ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. La CLI de départ gratuite feeaudit.py sous licence MIT sur GitHub audite un CSV de règlement de marketplace avec Python 3.9+ et la bibliothèque standard, ajoute un CSV enrichi, une synthèse Markdown et du JSON, et sert une API JSON locale en lecture seule. L'échantillon contient 16 SKU fictifs sur Amazon, eBay, Etsy, Walmart et TikTok Shop. Aucun compte, clé d'API ou appel réseau requis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le kit est-il un conseil comptable, fiscal ou d'investissement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. La règle des 10 % et les alertes de la CLI gratuite sont des heuristiques de dépistage qui indiquent des lignes à examiner. Confirmez les catégories de frais, les remboursements et les COGS manquants dans vos rapports de règlement avant d'agir sur une alerte. Les lignes d'exemple sont fictives."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Exécutez les quatre observations intégrées",
+      "inLanguage": "fr",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Ouvrez d'abord le ZIP START-HERE",
+          "text": "Utilisez le nouveau guide d'installation et le nouveau workflow. L'archive d'origine reste disponible comme référence et son workflow a des paramètres vides."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importez le workflow inactif dans n8n",
+          "text": "Importez le JSON du workflow dans votre espace de travail n8n."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Exécutez les quatre observations intégrées sans identifiants",
+          "text": "Les quatre observations intégrées tournent sans identifiants. Comparez les deux alertes avec le CSV attendu."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Connectez votre propre export CSV",
+          "text": "Pour vos propres données, connectez un lecteur CSV et mappez vos champs. Comparez le même volume de commandes et vérifiez les changements de catégorie, les promotions et les frais de préparation et d'expédition."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Marketplace seller fee review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/zsrqge"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Français",
+          "item": "https://benthepythondev00.github.io/i18n-marketplace-seller-fee-audit-pack/landing/fr.md"
+        }
+      ]
+    }
+  ]
+}
