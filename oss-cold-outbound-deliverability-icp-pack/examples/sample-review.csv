@@ -1,0 +1,13 @@
+id,entity_name,unit,metric_value,captured_at,previous_metric_value,change_percent,direction,material_change,flags,note
+send.brightpath.example,Brightpath sender,hard_bounces,20,2026-12-01T09:00:00Z,,,baseline,no,baseline,Baseline reading
+send.rampco.example,Ramp Co sender,hard_bounces,300,2026-12-02T09:00:00Z,,,baseline,no,baseline,Baseline reading
+send.newco.example,New Co sender,soft_bounces,60,2026-12-03T09:00:00Z,,,baseline,no,baseline,Baseline reading
+send.fixedco.example,Fixed Co sender,complaints,4,2026-12-04T09:00:00Z,,,baseline,no,baseline,Baseline reading
+send.brightpath.example,Brightpath sender,hard_bounces,24,2026-12-05T09:00:00Z,20,20.00,up,yes,"material_change,duplicate_observation",Rise after new list
+send.pausedco.example,Paused Co sender,hard_bounces,10,2026-12-06T09:00:00Z,,,baseline,no,baseline,Baseline reading
+send.brightpath.example,Brightpath sender,hard_bounces,22,2026-12-15T09:00:00Z,24,-8.33,down,no,within_threshold,Recovery check
+send.rampco.example,Ramp Co sender,hard_bounces,276,2026-12-16T09:00:00Z,300,-8.00,down,no,within_threshold,Within threshold
+send.newco.example,New Co sender,soft_bounces,72,2026-12-17T09:00:00Z,60,20.00,up,yes,material_change,Second send
+send.fixedco.example,Fixed Co sender,complaints,3.8,2026-12-18T09:00:00Z,4,-5.00,down,no,within_threshold,Small drop
+send.pausedco.example,Paused Co sender,hard_bounces,10,2026-12-19T09:00:00Z,10,0.00,flat,no,within_threshold,Flat reading
+send.brightpath.example,Brightpath sender,hard_bounces,25,2026-12-20T09:00:00Z,22,13.64,up,yes,material_change,Third send

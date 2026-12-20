@@ -1,0 +1,342 @@
+{
+  "summary": {
+    "observations": 12,
+    "series": 5,
+    "changes": 7,
+    "material_changes": 3,
+    "within_threshold": 4,
+    "baselines": 5,
+    "duplicate_observations": 1,
+    "min_percent": 10.0,
+    "units": [
+      "complaints",
+      "hard_bounces",
+      "soft_bounces"
+    ],
+    "date_range": {
+      "start": "2026-12-01T09:00:00Z",
+      "end": "2026-12-20T09:00:00Z"
+    },
+    "largest_increase": {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "captured_at": "2026-12-05T09:00:00Z",
+      "change_percent": 20.0
+    },
+    "largest_decrease": {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "captured_at": "2026-12-15T09:00:00Z",
+      "change_percent": -8.33
+    },
+    "flag_counts": {
+      "baseline": 5,
+      "material_change": 3,
+      "duplicate_observation": 1,
+      "within_threshold": 4
+    }
+  },
+  "series": [
+    {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "observations": 4,
+      "changes": 3,
+      "material_changes": 2,
+      "first_captured_at": "2026-12-01T09:00:00Z",
+      "last_captured_at": "2026-12-20T09:00:00Z",
+      "latest_metric_value": 25.0
+    },
+    {
+      "id": "send.fixedco.example",
+      "entity_name": "Fixed Co sender",
+      "unit": "complaints",
+      "observations": 2,
+      "changes": 1,
+      "material_changes": 0,
+      "first_captured_at": "2026-12-04T09:00:00Z",
+      "last_captured_at": "2026-12-18T09:00:00Z",
+      "latest_metric_value": 3.8
+    },
+    {
+      "id": "send.newco.example",
+      "entity_name": "New Co sender",
+      "unit": "soft_bounces",
+      "observations": 2,
+      "changes": 1,
+      "material_changes": 1,
+      "first_captured_at": "2026-12-03T09:00:00Z",
+      "last_captured_at": "2026-12-17T09:00:00Z",
+      "latest_metric_value": 72.0
+    },
+    {
+      "id": "send.pausedco.example",
+      "entity_name": "Paused Co sender",
+      "unit": "hard_bounces",
+      "observations": 2,
+      "changes": 1,
+      "material_changes": 0,
+      "first_captured_at": "2026-12-06T09:00:00Z",
+      "last_captured_at": "2026-12-19T09:00:00Z",
+      "latest_metric_value": 10.0
+    },
+    {
+      "id": "send.rampco.example",
+      "entity_name": "Ramp Co sender",
+      "unit": "hard_bounces",
+      "observations": 2,
+      "changes": 1,
+      "material_changes": 0,
+      "first_captured_at": "2026-12-02T09:00:00Z",
+      "last_captured_at": "2026-12-16T09:00:00Z",
+      "latest_metric_value": 276.0
+    }
+  ],
+  "observations": [
+    {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "metric_value": 20.0,
+      "captured_at": "2026-12-01T09:00:00Z",
+      "previous_metric_value": null,
+      "change_percent": null,
+      "direction": "baseline",
+      "material_change": "no",
+      "flags": [
+        "baseline"
+      ],
+      "note": "Baseline reading"
+    },
+    {
+      "id": "send.rampco.example",
+      "entity_name": "Ramp Co sender",
+      "unit": "hard_bounces",
+      "metric_value": 300.0,
+      "captured_at": "2026-12-02T09:00:00Z",
+      "previous_metric_value": null,
+      "change_percent": null,
+      "direction": "baseline",
+      "material_change": "no",
+      "flags": [
+        "baseline"
+      ],
+      "note": "Baseline reading"
+    },
+    {
+      "id": "send.newco.example",
+      "entity_name": "New Co sender",
+      "unit": "soft_bounces",
+      "metric_value": 60.0,
+      "captured_at": "2026-12-03T09:00:00Z",
+      "previous_metric_value": null,
+      "change_percent": null,
+      "direction": "baseline",
+      "material_change": "no",
+      "flags": [
+        "baseline"
+      ],
+      "note": "Baseline reading"
+    },
+    {
+      "id": "send.fixedco.example",
+      "entity_name": "Fixed Co sender",
+      "unit": "complaints",
+      "metric_value": 4.0,
+      "captured_at": "2026-12-04T09:00:00Z",
+      "previous_metric_value": null,
+      "change_percent": null,
+      "direction": "baseline",
+      "material_change": "no",
+      "flags": [
+        "baseline"
+      ],
+      "note": "Baseline reading"
+    },
+    {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "metric_value": 24.0,
+      "captured_at": "2026-12-05T09:00:00Z",
+      "previous_metric_value": 20.0,
+      "change_percent": 20.0,
+      "direction": "up",
+      "material_change": "yes",
+      "flags": [
+        "material_change",
+        "duplicate_observation"
+      ],
+      "note": "Rise after new list"
+    },
+    {
+      "id": "send.pausedco.example",
+      "entity_name": "Paused Co sender",
+      "unit": "hard_bounces",
+      "metric_value": 10.0,
+      "captured_at": "2026-12-06T09:00:00Z",
+      "previous_metric_value": null,
+      "change_percent": null,
+      "direction": "baseline",
+      "material_change": "no",
+      "flags": [
+        "baseline"
+      ],
+      "note": "Baseline reading"
+    },
+    {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "metric_value": 22.0,
+      "captured_at": "2026-12-15T09:00:00Z",
+      "previous_metric_value": 24.0,
+      "change_percent": -8.33,
+      "direction": "down",
+      "material_change": "no",
+      "flags": [
+        "within_threshold"
+      ],
+      "note": "Recovery check"
+    },
+    {
+      "id": "send.rampco.example",
+      "entity_name": "Ramp Co sender",
+      "unit": "hard_bounces",
+      "metric_value": 276.0,
+      "captured_at": "2026-12-16T09:00:00Z",
+      "previous_metric_value": 300.0,
+      "change_percent": -8.0,
+      "direction": "down",
+      "material_change": "no",
+      "flags": [
+        "within_threshold"
+      ],
+      "note": "Within threshold"
+    },
+    {
+      "id": "send.newco.example",
+      "entity_name": "New Co sender",
+      "unit": "soft_bounces",
+      "metric_value": 72.0,
+      "captured_at": "2026-12-17T09:00:00Z",
+      "previous_metric_value": 60.0,
+      "change_percent": 20.0,
+      "direction": "up",
+      "material_change": "yes",
+      "flags": [
+        "material_change"
+      ],
+      "note": "Second send"
+    },
+    {
+      "id": "send.fixedco.example",
+      "entity_name": "Fixed Co sender",
+      "unit": "complaints",
+      "metric_value": 3.8,
+      "captured_at": "2026-12-18T09:00:00Z",
+      "previous_metric_value": 4.0,
+      "change_percent": -5.0,
+      "direction": "down",
+      "material_change": "no",
+      "flags": [
+        "within_threshold"
+      ],
+      "note": "Small drop"
+    },
+    {
+      "id": "send.pausedco.example",
+      "entity_name": "Paused Co sender",
+      "unit": "hard_bounces",
+      "metric_value": 10.0,
+      "captured_at": "2026-12-19T09:00:00Z",
+      "previous_metric_value": 10.0,
+      "change_percent": 0.0,
+      "direction": "flat",
+      "material_change": "no",
+      "flags": [
+        "within_threshold"
+      ],
+      "note": "Flat reading"
+    },
+    {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "metric_value": 25.0,
+      "captured_at": "2026-12-20T09:00:00Z",
+      "previous_metric_value": 22.0,
+      "change_percent": 13.64,
+      "direction": "up",
+      "material_change": "yes",
+      "flags": [
+        "material_change"
+      ],
+      "note": "Third send"
+    }
+  ],
+  "changes": [
+    {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "metric_value": 24.0,
+      "captured_at": "2026-12-05T09:00:00Z",
+      "previous_metric_value": 20.0,
+      "change_percent": 20.0,
+      "direction": "up",
+      "material_change": "yes",
+      "flags": [
+        "material_change",
+        "duplicate_observation"
+      ],
+      "note": "Rise after new list"
+    },
+    {
+      "id": "send.newco.example",
+      "entity_name": "New Co sender",
+      "unit": "soft_bounces",
+      "metric_value": 72.0,
+      "captured_at": "2026-12-17T09:00:00Z",
+      "previous_metric_value": 60.0,
+      "change_percent": 20.0,
+      "direction": "up",
+      "material_change": "yes",
+      "flags": [
+        "material_change"
+      ],
+      "note": "Second send"
+    },
+    {
+      "id": "send.brightpath.example",
+      "entity_name": "Brightpath sender",
+      "unit": "hard_bounces",
+      "metric_value": 25.0,
+      "captured_at": "2026-12-20T09:00:00Z",
+      "previous_metric_value": 22.0,
+      "change_percent": 13.64,
+      "direction": "up",
+      "material_change": "yes",
+      "flags": [
+        "material_change"
+      ],
+      "note": "Third send"
+    }
+  ],
+  "columns": [
+    "id",
+    "entity_name",
+    "unit",
+    "metric_value",
+    "captured_at",
+    "previous_metric_value",
+    "change_percent",
+    "direction",
+    "material_change",
+    "flags",
+    "note"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "aid": "benthepythondev:cold-outbound-deliverability-icp-pack",
+  "name": "Cold Outbound Delivery Review API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that validates outbound hard-bounce readings, compares consecutive observations by id and unit, flags changes at or above 10 percent in either direction and summarizes series and material changes. The open-source starter for the Cold Outbound Deliverability & ICP Ops Pack (Outbound delivery review for n8n manual kit).",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/apis.json",
+  "created": "2026-12-20",
+  "modified": "2026-12-20",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Cold Outbound",
+    "Email Deliverability",
+    "RevOps",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:cold-outbound-deliverability-icp-pack",
+      "name": "Cold Outbound Delivery Review API",
+      "description": "Serves reviewed hard-bounce observations from a local CSV: previous reading, change percent, direction, material_change at the 10 percent threshold, flags, per-series summaries and filtered lookups. Routes: /health, /schema, /summary, /observations, /observations/{id}, /changes, /series.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/pnyxfw",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Cold Outbound",
+        "Deliverability",
+        "Hard Bounces",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/blob/main/README.md"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/cold-outbound-deliverability-icp-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

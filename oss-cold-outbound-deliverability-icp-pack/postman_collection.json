@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "Cold Outbound Delivery Review API",
+    "description": "Local read-only API for the free Cold Outbound Deliverability & ICP Ops Pack starter CLI. Start it with: python3 outbound_review.py serve examples/observations.csv --port 8765. OpenAPI 3.1 spec: https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/openapi-3.1.json. Paid manual kit ($99): https://benthepythondev.gumroad.com/l/pnyxfw",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "c4f2b7a1-9d3e-4e5f-8a61-2f7c9d0b3e14"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8765", "type": "string"},
+    {"key": "seriesId", "value": "send.brightpath.example", "type": "string"}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"]},
+        "description": "Confirm the local server is ready and see how many rows and series are loaded."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('ok status', () => pm.expect(body.status).to.eql('ok'));",
+              "pm.test('has observation count', () => pm.expect(body.observations).to.be.a('number'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/schema", "host": ["{{baseUrl}}"], "path": ["schema"]},
+        "description": "JSON Schema and review rules for one outbound delivery observation row."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('requires metric_value', () => pm.expect(body.required).to.include('metric_value'));",
+              "pm.test('documents the 10 percent rule', () => pm.expect(body['x-review-rules'].threshold_percent).to.eql(10));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/summary", "host": ["{{baseUrl}}"], "path": ["summary"]},
+        "description": "Review totals, threshold, units, date range and largest increase and decrease."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has observations', () => pm.expect(body.observations).to.be.above(0));",
+              "pm.test('has material changes', () => pm.expect(body.material_changes).to.be.a('number'));",
+              "pm.test('threshold is 10 percent', () => pm.expect(body.min_percent).to.eql(10));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List observations",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/observations", "host": ["{{baseUrl}}"], "path": ["observations"]},
+        "description": "All reviewed readings in input order."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has observations array', () => pm.expect(body.observations).to.be.an('array'));",
+              "pm.test('count matches array', () => pm.expect(body.count).to.eql(body.observations.length));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get observations for series",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/observations/{{seriesId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["observations", "{{seriesId}}"]
+        },
+        "description": "All reviewed readings for one series id."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200 or 404', () => pm.expect([200, 404]).to.include(pm.response.code));",
+              "const body = pm.response.json();",
+              "pm.test('has series id on success', () => { if (pm.response.code === 200) pm.expect(body.id).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Material changes",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/changes", "host": ["{{baseUrl}}"], "path": ["changes"]},
+        "description": "Material changes at or above the threshold, largest absolute move first."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has changes array', () => pm.expect(body.changes).to.be.an('array'));",
+              "pm.test('threshold is 10 percent', () => pm.expect(body.min_percent).to.eql(10));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Series",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/series", "host": ["{{baseUrl}}"], "path": ["series"]},
+        "description": "Per-series counts, date bounds and latest values."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has series array', () => pm.expect(body.series).to.be.an('array'));",
+              "pm.test('count matches array', () => pm.expect(body.count).to.eql(body.series.length));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

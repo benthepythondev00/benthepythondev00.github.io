@@ -1,0 +1,58 @@
+# Cold Outbound Delivery Review CLI
+
+> Free MIT Python CLI and local read-only JSON API that reviews outbound hard-bounce readings (CSV), compares consecutive observations per id and unit, flags changes at or above 10 percent in either direction and serves the reviewed rows locally.
+
+## Facts
+
+- Repository: https://github.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack
+- License: MIT, Python 3.9+, standard library only
+- Docs: https://github.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/blob/main/README.md
+- Paid manual kit: https://benthepythondev.gumroad.com/l/pnyxfw ($99 one time, instant ZIP download)
+- Postman workspace: https://www.postman.com/benthepythondev0/cold-outbound-deliverability-icp-ops-pack-starter/overview
+- Skills.sh listing: https://www.skills.sh/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/cold-outbound-deliverability-icp-ops
+- Install the agent skill: `npx skills add benthepythondev00/oss-cold-outbound-deliverability-icp-pack`
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/SKILL.md
+- Agent Skill (skills layout): https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/skills/cold-outbound-deliverability-icp-ops/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-cold-outbound-deliverability-icp-pack/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Commands
+
+- `python3 outbound_review.py review examples/partner_cohort.csv --min-percent 10 --csv reports/review.csv --md reports/summary.md --json reports/review.json`
+- `python3 outbound_review.py validate examples/observations.csv`
+- `python3 outbound_review.py review examples/observations.csv`
+- `python3 outbound_review.py serve examples/observations.csv --port 8765`
+- `python3 outbound_review.py scaffold ./my-outbound-review`
+
+## Local API routes
+
+GET /health, GET /schema, GET /summary, GET /observations, GET /observations/{id}, GET /changes, GET /series
+
+## Verified sample results
+
+- Partner cohort 1: 4 observations, 1 series, 3 changes, 2 material changes at or above 10 percent (+20.00% and -25.00%), 1 within threshold, largest increase cohort-1 hard_bounces +20.00%, largest decrease cohort-1 hard_bounces -25.00%. The two material rows match `examples/expected_flags.csv`.
+- Example observations: 12 observations, 5 series, 7 changes, 3 material changes, 4 within threshold, 5 baselines, 1 duplicate observation skipped, units complaints, hard_bounces, soft_bounces, largest increase send.brightpath.example hard_bounces +20.00%, largest decrease send.brightpath.example hard_bounces -8.33%.
+
+## Input columns
+
+Required: `id`, `metric_value`, `captured_at`. Optional: `entity_name` (defaults to id), `unit` (defaults to currency, then default), `currency`. Extra columns are preserved. The paid 5-column schema `id, entity_name, metric_value, currency, captured_at` loads directly.
+
+## Rules
+
+- Series are grouped by `id` and `unit` and sorted by `captured_at`.
+- `previous_metric_value` is the prior reading; `change_percent = (metric_value - previous_metric_value) / previous_metric_value * 100`, rounded half-up to 2 decimals. Both are blank on a baseline row.
+- `material_change` is `yes` when the absolute raw percent change is at or above `--min-percent`, default 10. `direction` is `baseline`, `up`, `down` or `flat`.
+- A change from 0 to a positive value has a blank `change_percent` and flags `material_change` and `from_zero`. A 0 to 0 change is 0.00 percent and `within_threshold`.
+- `entity_name` must stay constant inside one series. Exact duplicate rows at one timestamp and value collapse and are flagged `duplicate_observation`. Conflicting values at one timestamp stop the run with the CSV line number and exit code 2.
+- Flags: `baseline`, `material_change`, `within_threshold`, `from_zero`, `duplicate_observation`.
+
+## Paid manual kit
+
+The $99 one-time kit, sold on Gumroad as Outbound delivery review for n8n (manual kit), adds 650 synthetic observations, an inactive n8n workflow with four built-in observations that run without credentials, an expected CSV with two flags, a review worksheet for spreadsheets or Notion, a time budget calculator, a setup guide and the START-HERE archive. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. The kit was created with AI assistance.
+
+## Limits
+
+Computes only from the CSV supplied by the user. Does not connect to an ESP, send email, scrape or verify SPF, DKIM or DMARC records. Sample rows are fictional. Not affiliated with n8n, Gumroad, Google, Microsoft or any email provider; all names are trademarks of their owners.

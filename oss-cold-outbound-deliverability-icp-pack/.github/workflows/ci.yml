@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate and review the example observations
+        run: |
+          python3 outbound_review.py validate examples/observations.csv
+          python3 outbound_review.py review examples/partner_cohort.csv --min-percent 10 --md reports/partner.md --json reports/partner.json --quiet
+          python3 outbound_review.py review examples/observations.csv --min-percent 10 --csv reports/review.csv --md reports/summary.md --json reports/review.json --quiet
+          test -s reports/review.csv
+          test -s reports/review.json
