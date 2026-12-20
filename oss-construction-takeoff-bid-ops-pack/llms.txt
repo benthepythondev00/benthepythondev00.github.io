@@ -1,12 +1,15 @@
 # Construction Takeoff & Bid Tracking Ops Pack, open-source starter (takeoffops)
 
-> Free MIT-licensed Python CLI that validates a construction bid log CSV, calculates weighted pipeline and win rate, lists overdue and upcoming bid deadlines, and audits takeoff quantity x unit cost margin locally. Zero dependencies, no upload.
+> Free MIT-licensed Python CLI that validates a construction bid log CSV, calculates weighted pipeline and win rate, lists overdue and upcoming bid deadlines, and audits takeoff quantity x unit cost margin locally, plus a $139 one-time manual n8n change review kit with 550 synthetic observations, four built-in observations, an expected CSV with two flags, a review worksheet, a time budget calculator and a setup guide. Zero dependencies, no upload.
 
 Guide and source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-construction-takeoff-bid-ops-pack
 Paid ops pack ($139 one-time, Gumroad): https://benthepythondev.gumroad.com/l/noheb?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
 Buyer guide: https://listingrail.com/packs/construction-takeoff-bid-tracking/
+Localized editions (de, es, fr, pt-BR, ja, ko): https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/README.md
+Localized landing copies: https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/en.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/de.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/es.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/fr.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/pt-br.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/ja.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/ko.md
+Localized store listings: https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/de.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/es.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/fr.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/pt-BR.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/ja.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/ko.md
 License: MIT
-Verified: 2026-12-15
+Verified: 2026-12-15 (localized editions added 2026-12-20)
 
 ## Install and run
 
@@ -46,4 +49,14 @@ python3 -m takeoffops takeoff templates/bid-log.csv --as-of 2026-12-15
 
 ## Paid companion pack
 
-The Construction Takeoff & Bid Tracking Ops Pack ($139 one-time) includes a 3-node n8n workflow, a 550-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a setup playbook. Buy it at https://benthepythondev.gumroad.com/l/noheb?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+- Title: Construction bid revision review for n8n (manual kit)
+- Manual n8n change review for bid amount. Includes 550 synthetic observations. Bring your own data.
+- Compare consecutive readings by ID and unit. The workflow flags changes of 10% or more in either direction.
+- Example: Level 2 framing 1 starts at 15,000 USD, rises to 18,000 (+20%), stays flat, then falls to 13,500 (-25%). Match trade, bid package and scope. Check the revised takeoff quantity and unit rate against the addendum.
+- Open the START-HERE ZIP first. Import the inactive workflow into n8n and run the four built-in observations without credentials. Compare the two flags with the expected CSV.
+- The kit includes a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide.
+- For your own data, connect a CSV reader and map your fields.
+- No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included.
+- The original archive remains available for reference. Its workflow has empty settings. Use the new guide and workflow instead. Created with AI assistance.
+
+The Construction Takeoff & Bid Tracking Ops Pack ($139 one-time, 2 ZIP files totaling 13,653 bytes on 2026-12-20) is sold at https://benthepythondev.gumroad.com/l/noheb?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles

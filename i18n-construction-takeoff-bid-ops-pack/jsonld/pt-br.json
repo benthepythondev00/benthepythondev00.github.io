@@ -1,0 +1,137 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Revisão de alterações em propostas de construção para n8n (kit manual) | 139 USD",
+      "description": "Kit manual do n8n para revisões de propostas de construção: 550 observações sintéticas, alertas de 10%, CSV esperado, planilha de revisão, calculadora de tempo e guia. 139 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/pt-br.md",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Revisão de alterações em propostas de construção para n8n (kit manual): 550 observações e verificação de 10%",
+      "description": "Kit manual de revisão de propostas de construção para n8n. Inclui 550 observações sintéticas, um fluxo inativo de revisão de mudanças, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de instalação. Traga seus próprios dados.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/pt-br.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/noheb?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/noheb",
+        "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-construction-takeoff-bid-ops-pack"
+      ],
+      "inLanguage": "pt-BR",
+      "keywords": "propostas de obra, revisão propostas, fluxo n8n, medição quantidades, revisão de mudança, obra, orçamento, revisão csv, margem takeoff, modelo n8n, construtoras, prazo licitação",
+      "featureList": [
+        "Fluxo n8n inativo com quatro observações integradas que rodam sem credenciais",
+        "550 observações sintéticas para comparar leituras consecutivas por ID e unidade",
+        "CSV esperado com os dois alertas para conferir sua execução",
+        "Planilha de revisão para planilhas ou Notion",
+        "Calculadora de orçamento de tempo",
+        "Guia de instalação e arquivo START-HERE; o arquivo original permanece no download como referência"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "139",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/noheb?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que está incluído no kit de 139 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O kit inclui 550 observações sintéticas, um fluxo n8n inativo com quatro observações integradas que rodam sem credenciais, um CSV esperado com dois alertas, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de instalação. Abra primeiro o ZIP START-HERE; o arquivo original permanece no download como referência."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais mudanças o fluxo marca?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O fluxo compara leituras consecutivas por ID e unidade e marca mudanças de 10% ou mais em qualquer direção. No exemplo Level 2 framing 1, o valor da proposta vai de 15.000 USD para 18.000 USD (+20%), fica estável em 18.000 USD e depois cai para 13.500 USD (-25%)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O kit baixa dados de licitações ao vivo ou sincroniza o Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada ao Google Sheets. Para seus próprios dados, conecte um leitor de CSV e mapeie seus campos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe um início gratuito de código aberto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O repositório inicial MIT traz a CLI takeoffops para Python 3.9+ sem dependências externas. Ela valida um CSV de registro de licitações, calcula o valor ativo das propostas, o pipeline ponderado e a taxa de vitória, lista prazos e audita a margem de quantidade de medição por custo unitário. A amostra incluída de 20 propostas gera 7.957.500,00 USD de valor ativo, 2.316.025,00 USD de pipeline ponderado e 12,96% de margem de takeoff (uma proposta de margem negativa, BID-417)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Para que serve o arquivo original?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O arquivo original permanece disponível para referência no download. O fluxo dele tem configurações vazias. Use o novo guia de instalação e o novo fluxo do ZIP START-HERE. O kit foi criado com auxílio de IA."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Rodar as quatro observações integradas",
+      "inLanguage": "pt-BR",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Abra primeiro o ZIP START-HERE",
+          "text": "Use o novo guia de instalação e o novo fluxo. O arquivo original continua disponível como referência e o fluxo dele tem configurações vazias."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importe o fluxo inativo para o n8n",
+          "text": "Importe o JSON do fluxo para seu espaço de trabalho do n8n."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Rode as quatro observações integradas sem credenciais",
+          "text": "As quatro observações integradas rodam sem credenciais. Compare os dois alertas com o CSV esperado."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Conecte sua própria exportação CSV",
+          "text": "Para seus próprios dados, conecte um leitor de CSV e mapeie seus campos. Combine ofício, pacote de proposta e escopo, e confira a quantidade de medição e a taxa unitária contra o aditivo."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Construction bid revision review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/noheb"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Português (BR)",
+          "item": "https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/pt-br.md"
+        }
+      ]
+    }
+  ]
+}
