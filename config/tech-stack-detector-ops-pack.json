@@ -1,0 +1,134 @@
+{
+  "slug": "tech-stack-detector-ops-pack",
+  "productId": "prd_d1c4c23078ca493f",
+  "name": "Tech Stack Detector Ops Pack",
+  "priceUsd": 99,
+  "priceCents": 9900,
+  "currency": "USD",
+  "checkoutUrl": "https://benthepythondev.gumroad.com/l/ntqopa",
+  "gumroadProductId": "pj9WoWnfkHYVgejhblFOqA==",
+  "bundleFormat": "domain_workflow_v2",
+  "workflowKind": "tech_stack_two_scan_confirm",
+  "workflowVersion": "2.0",
+  "workflowFingerprint": "3c5ed6017e643dc8",
+  "processFingerprint": "264048f76167fcd0",
+  "workflowFilename": "tech-stack-detector-ops-pack_workflow_v2.json",
+  "sampleNodeName": "Sample domain tech scans",
+  "processNodeName": "Confirm added dependencies across 2 scans",
+  "vertical": "b2b_saas_ops",
+  "datasetRows": 600,
+  "datasetColumns": [
+    "domain",
+    "technology",
+    "timestamp",
+    "confidence",
+    "scan_status"
+  ],
+  "notionViews": [
+    "Confirmed Additions",
+    "Unconfirmed Changes",
+    "Failed Scans"
+  ],
+  "refreshSourceDir": "v2",
+  "originalArchive": {
+    "name": "tech-stack-detector-ops-pack.zip",
+    "bytes": 7538,
+    "sha256": "ab071cb3bcc0db1d0f711dfb2ae35f1bb4932500949ee76421076c514829111d",
+    "files": [
+      "tech-stack-detector-ops-pack_workflow.json",
+      "tech-stack-detector-ops-pack_sample_600.csv",
+      "NOTION_TEMPLATE.md",
+      "tech-stack-detector-ops-pack_calculator.csv",
+      "PLAYBOOK.md"
+    ]
+  },
+  "refreshArchive": {
+    "name": "V2-tech-stack-detector-ops-pack.zip",
+    "bytes": 5515,
+    "sha256": "8aed83b0d98946d2c029b2c8696498c16e614c04fa140a243d37c35e6106c844",
+    "files": [
+      "PLAYBOOK.md",
+      "tech-stack-detector-ops-pack_workflow_v2.json",
+      "tech-stack-detector-ops-pack_sample_600.csv",
+      "tech-stack-detector-ops-pack_expected_output.json",
+      "NOTION_TEMPLATE.md",
+      "tech-stack-detector-ops-pack_calculator.csv"
+    ]
+  },
+  "listingCopy": {
+    "name": "Tech Stack Detector Ops Pack",
+    "description": "<p><strong>Tech Stack Detector Ops Pack</strong></p>\n<p>Offline n8n tech-stack change verifier: confirms newly detected dependencies only after two complete high-confidence scans and ignores failed scans. One-time digital kit ($99).</p>\n<h3>What's Included (V2 Domain Release)</h3>\n<ul>\n<li><strong>Importable n8n Workflow (<code>tech-stack-detector-ops-pack_workflow_v2.json</code>):</strong> Offline 3-node workflow for Two-Scan Tech Stack Confirmation.</li>\n<li><strong>Synthetic Sample Dataset (<code>tech-stack-detector-ops-pack_sample_600.csv</code>):</strong> 600 rows with columns (domain, technology, timestamp, confidence, scan_status).</li>\n<li><strong>Expected Sample Output (<code>tech-stack-detector-ops-pack_expected_output.json</code>):</strong> 2 verified reference results.</li>\n<li><strong>Notion Blueprint &amp; ROI Calculator:</strong> Structured review views and editable time/cost sheet.</li>\n</ul>\n<h3>Verified Rules</h3>\n<ul>\n<li>Ignores failed scans (`scan_status != &#x27;complete&#x27;`) and detections below 0.7 confidence.</li>\n<li>Marks a dependency `confirmed_added` only after appearing in two consecutive complete scans after baseline; single-scan additions stay `unconfirmed_change`.</li>\n</ul>\n<p><strong>Disclosure:</strong> Open the V2 ZIP first; the original archive remains attached for reference. All domains and scan records are synthetic. No live web scanner or crawler is included. No live data or vendor integration is included. Created with AI assistance and verified in code.</p>",
+    "custom_summary": "Offline n8n tech-stack change verifier: confirms newly detected dependencies only after two complete high-confidence scans and ignores failed scans. Includes 600 synthetic rows. Bring your own data."
+  },
+  "sampleRows": [
+    {
+      "domain": "example.test",
+      "technology": "React",
+      "timestamp": "2026-12-17T09:00:00Z",
+      "confidence": 0.95,
+      "scan_status": "complete"
+    },
+    {
+      "domain": "example.test",
+      "technology": "",
+      "timestamp": "2026-12-18T09:00:00Z",
+      "confidence": 0,
+      "scan_status": "failed"
+    },
+    {
+      "domain": "example.test",
+      "technology": "React",
+      "timestamp": "2026-12-19T09:00:00Z",
+      "confidence": 0.95,
+      "scan_status": "complete"
+    },
+    {
+      "domain": "example.test",
+      "technology": "Stripe",
+      "timestamp": "2026-12-19T09:00:00Z",
+      "confidence": 0.92,
+      "scan_status": "complete"
+    },
+    {
+      "domain": "example.test",
+      "technology": "Hotjar",
+      "timestamp": "2026-12-19T09:00:00Z",
+      "confidence": 0.85,
+      "scan_status": "complete"
+    },
+    {
+      "domain": "example.test",
+      "technology": "React",
+      "timestamp": "2026-12-20T09:00:00Z",
+      "confidence": 0.95,
+      "scan_status": "complete"
+    },
+    {
+      "domain": "example.test",
+      "technology": "Stripe",
+      "timestamp": "2026-12-20T09:00:00Z",
+      "confidence": 0.94,
+      "scan_status": "complete"
+    }
+  ],
+  "sampleExpectedOutput": [
+    {
+      "domain": "example.test",
+      "technology": "Hotjar",
+      "event_type": "unconfirmed_change",
+      "confirming_scans": 1,
+      "failed_scans_ignored": 1
+    },
+    {
+      "domain": "example.test",
+      "technology": "Stripe",
+      "event_type": "confirmed_added",
+      "confirming_scans": 2,
+      "failed_scans_ignored": 1
+    }
+  ],
+  "coverAssetUrls": [
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-tech-stack-detector-ops-pack-hero.png",
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-tech-stack-detector-ops-pack-preview.png"
+  ]
+}
