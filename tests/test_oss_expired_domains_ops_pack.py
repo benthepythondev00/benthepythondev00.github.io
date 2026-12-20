@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -181,6 +182,19 @@ class OssExpiredDomainsStarterTest(unittest.TestCase):
             "## Limits",
         ):
             self.assertIn(heading, skill)
+        request = urllib.request.Request(
+            SKILLS,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; oss-funnel-link-check/1.0)"},
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            self.assertEqual(response.status, 200)
+            body = response.read().decode("utf-8", "replace")
+        lower_body = body.lower()
+        self.assertIn("expired-domains-ops", body)
+        self.assertIn("domain expiry and status split", lower_body)
+        self.assertNotIn("available in this repository", lower_body)
+        self.assertNotIn("isn’t available", lower_body)
+        self.assertNotIn("isn't available", lower_body)
 
     def test_no_em_or_en_dashes_in_asset_prose_and_metadata(self):
         for path in sorted(ASSET.rglob("*")):
@@ -325,6 +339,15 @@ class OssExpiredDomainsStarterTest(unittest.TestCase):
         self.assertEqual(payload["values"]["net_monthly_savings_usd"], 600.0)
         self.assertEqual(payload["formula"], "=C6*C3-C5")
         self.assertEqual(payload["hours_formula"], "=C2*C4/60")
+
+    def test_mirror_folder_is_repo_only_source_sync(self):
+        note = (ROOT / "changes" / "job_be1e38adb63d42d7.md").read_text(encoding="utf-8")
+        self.assertIn("source sync only", note.lower())
+        self.assertIn("no hosted html", note.lower())
+        self.assertNotIn("deploys with this PR on merge", note)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("oss-expired-domains-ops-pack/", readme)
+        self.assertNotIn("oss-expired-domains-ops-pack/", (ROOT / "llms.txt").read_text(encoding="utf-8"))
 
     def test_retired_host_guard_passes(self):
         result = subprocess.run(
