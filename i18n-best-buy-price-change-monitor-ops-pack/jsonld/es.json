@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Revisión de exportación de precios de Best Buy para n8n (kit manual) | 79 USD",
+      "description": "Kit manual de n8n para revisar cambios de precio de estantería: 500 observaciones sintéticas, alertas del 10 %, CSV esperado, hoja de revisión, calculadora de tiempo y guía de configuración. 79 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-best-buy-price-change-monitor-ops-pack/landing/es.md",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-best-buy-price-change-monitor-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Revisión de exportación de precios de Best Buy para n8n (kit manual): 500 observaciones y alertas del 10 %",
+      "description": "Kit manual de revisión de exportaciones de precios de Best Buy para n8n. Incluye 500 observaciones sintéticas, un flujo de trabajo inactivo de revisión de cambios, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de tiempo y una guía de configuración. Trae tus propios datos.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-best-buy-price-change-monitor-ops-pack/landing/es.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/opwcmp?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/opwcmp"
+      ],
+      "inLanguage": "es",
+      "keywords": "precios best buy, revisión de precios, n8n workflow, monitor de precios, alerta de precio, precio estante, seguimiento precios, ecommerce ops, csv dataset, revisión manual, n8n template, best buy ops",
+      "featureList": [
+        "Flujo de trabajo inactivo de n8n con cuatro observaciones integradas que funcionan sin credenciales",
+        "500 observaciones sintéticas para comparar lecturas consecutivas por ID y unidad (250 alertas esperadas)",
+        "CSV esperado con las dos alertas para comprobar tu ejecución",
+        "Hoja de revisión para hojas de cálculo o Notion (review_queue.csv)",
+        "Calculadora de tiempo (time_budget.csv)",
+        "Guía de configuración y archivo START-HERE; el archivo original permanece en la descarga para referencia"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "79",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/opwcmp?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué incluye el kit de 79 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El kit incluye 500 observaciones sintéticas en observations.csv, un flujo de trabajo inactivo de n8n (review_workflow.json) con cuatro observaciones integradas que funcionan sin credenciales, un CSV esperado (expected.csv) con dos alertas, una hoja de revisión (review_queue.csv) para hojas de cálculo o Notion, una calculadora de tiempo (time_budget.csv) y una guía de configuración. Abre primero el ZIP START-HERE; el archivo original permanece en la descarga como referencia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué cambios marca el flujo de trabajo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El flujo compara lecturas consecutivas por ID y unidad y marca cambios de 10 % o más en cualquier dirección. El umbral es inclusivo y se puede cambiar en minimumPercent. En la serie de muestra, Monitor SKU 42 1 empieza en 300 USD, sube a 360 (+20 %), sigue estable en 360 y luego baja a 270 (-25 %)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué cuenta como una fila de observación válida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada fila necesita un id no vacío, una unidad, un shelf_price positivo y numérico y un captured_at ISO con zona horaria. Mantén id estable entre revisiones y convierte los importes a la misma unidad primero. Una sola observación no tiene comparación y las lecturas conflictivas a la misma hora detienen la ejecución."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El kit extrae datos de Best Buy o escribe en Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. No se incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Para tus datos debes conectar un lector CSV y asignar tus campos. Haz coincidir modelo, condición y vendedor, y registra los precios de membresía como una serie aparte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona la calculadora de tiempo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "time_budget.csv usa la fórmula =B2*B3/60*B4-B5. Con 120 revisiones, 5 minutos ahorrados por revisión, 30 USD por hora y 50 USD de costos, el valor neto en B6 es 250 USD. Reemplaza B2 a B5 con datos medidos y activa las fórmulas al importar el CSV."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Ejecuta las cuatro observaciones integradas",
+      "inLanguage": "es",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Abre primero el ZIP START-HERE",
+          "text": "Usa la nueva guía de configuración y el nuevo flujo de trabajo. El archivo original sigue disponible como referencia y su flujo tiene ajustes vacíos."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importa el flujo inactivo en n8n",
+          "text": "Importa review_workflow.json en tu espacio de n8n y ejecútalo manualmente."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Ejecuta las cuatro observaciones integradas sin credenciales",
+          "text": "Las cuatro observaciones integradas funcionan sin credenciales. Compara las dos alertas con el CSV esperado."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Conecta tu propia exportación CSV",
+          "text": "Para tus datos, conecta un lector CSV y asigna tus campos. Mantén id estable entre revisiones, la unidad coherente (USD), shelf_price positivo y numérico y captured_at como marca de tiempo ISO con zona horaria."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Best Buy price export review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/opwcmp"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Español",
+          "item": "https://benthepythondev00.github.io/i18n-best-buy-price-change-monitor-ops-pack/landing/es.md"
+        }
+      ]
+    }
+  ]
+}
