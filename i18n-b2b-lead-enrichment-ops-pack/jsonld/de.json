@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "B2B-Enrichment-Abdeckungsprüfung für n8n (manuelles Kit) | 129 USD",
+      "description": "Manuelles n8n-Kit zur Änderungsprüfung vollständiger Accounts: 1000 synthetische Beobachtungen, 10-%-Flags, Expected-CSV, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Guide. 129 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/de.md",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "B2B-Enrichment-Abdeckungsprüfung für n8n (manuelles Kit): 1000 Beobachtungen & 10-%-Prüfung",
+      "description": "Manuelles Kit zur B2B-Enrichment-Abdeckungsprüfung für n8n. Enthält 1000 synthetische Beobachtungen, einen inaktiven Änderungsprüfungs-Workflow, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Eigene Daten werden mitgebracht.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/de.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/rdpjif"
+      ],
+      "inLanguage": "de",
+      "keywords": "b2b anreicherung, datenanreicherung, n8n workflow, b2b daten ops, lead anreicherung, account abdeckung, revops, csv datensatz, datenprüfung, enrichment prüfung, n8n vorlage, b2b ops paket",
+      "featureList": [
+        "Inaktiver n8n-Workflow mit vier eingebauten Beobachtungen ohne Zugangsdaten",
+        "1000 synthetische Beobachtungen zum Vergleichen aufeinanderfolgender Werte je ID und Einheit (500 erwartete Flags)",
+        "Expected-CSV mit den zwei Flags zur Prüfung des Laufs",
+        "Prüf-Arbeitsblatt für Tabellen oder Notion",
+        "Zeitbudget-Rechner",
+        "Setup-Guide und START-HERE-Archiv; das ursprüngliche Archiv bleibt als Referenz im Download"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "129",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist im Kit für 129 USD enthalten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das Kit enthält 1000 synthetische Beobachtungen, einen inaktiven n8n-Workflow mit vier eingebauten Beobachtungen ohne Zugangsdaten, eine Expected-CSV mit zwei Flags, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Öffne zuerst das START-HERE-ZIP; das ursprüngliche Archiv bleibt als Referenz im Download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Änderungen markiert der Workflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Workflow vergleicht aufeinanderfolgende Werte je ID und Einheit und markiert Änderungen ab 10 % in beide Richtungen. In Partner list 1 steigen die vollständigen Accounts von 400 auf 480 (+20 %), bleiben bei 480 flach und fallen dann auf 360 (-25 %)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was zählt als vollständige Account-Zeile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jede vollständige Zeile braucht sowohl eine Domain als auch eine Branche, und alle Werte nutzen dieselbe Account-Kohorte. Ein einzelner Wert hat keinen Vergleich, und widersprüchliche Werte zum selben Zeitpunkt stoppen den Lauf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Scrapt das Kit Daten, synchronisiert es Zeitpläne oder schreibt es in Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Kein Live-Feed, kein Scraper, kein Downloader, kein geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Für eigene Daten musst du einen CSV-Reader anbinden und deine Felder zuordnen. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie teste ich den Workflow mit den synthetischen Beobachtungen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Öffne zuerst das START-HERE-ZIP, importiere review_workflow.json in n8n und starte den Lauf manuell ohne Zugangsdaten. Die vier eingebauten Beobachtungen erzeugen zwei Flags, die du mit expected.csv vergleichst. Für den größeren Test ersetzt du Sample observations durch einen CSV-Reader über observations.csv; alle 1000 Beobachtungen sind synthetisch, und 500 Flags werden erwartet."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Die vier eingebauten Beobachtungen ausführen",
+      "inLanguage": "de",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Zuerst das START-HERE-ZIP öffnen",
+          "text": "Nutze den neuen Setup-Guide und den neuen Workflow. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Inaktiven Workflow in n8n importieren",
+          "text": "Importiere review_workflow.json in deinen n8n-Arbeitsbereich."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Die vier eingebauten Beobachtungen ohne Zugangsdaten ausführen",
+          "text": "Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten. Vergleiche die zwei Flags mit der Expected-CSV."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Eigenen CSV-Export anbinden",
+          "text": "Für eigene Daten bindest du einen CSV-Reader an und ordnest deine Felder zu. Bleibe bei derselben Account-Kohorte und verlange für jede vollständige Zeile sowohl eine Domain als auch eine Branche."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "B2B enrichment coverage review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/rdpjif"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Deutsch",
+          "item": "https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/de.md"
+        }
+      ]
+    }
+  ]
+}
