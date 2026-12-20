@@ -1,0 +1,134 @@
+{
+  "generated_by": "intakeops 1.0.0",
+  "product": "Legal intake backlog review for n8n (manual kit)",
+  "threshold_percent": 10,
+  "summary": {
+    "observations": 11,
+    "series": 3,
+    "comparisons": 8,
+    "material_changes": 5,
+    "within_threshold": 3,
+    "duplicates_skipped": 1,
+    "increases": 2,
+    "decreases": 3,
+    "top_increase": {
+      "id": "intake-team-1",
+      "entity_name": "Intake team 1",
+      "unit": "USD",
+      "captured_at": "2026-12-02T09:00:00Z",
+      "change_percent": 20
+    },
+    "top_decrease": {
+      "id": "intake-team-1",
+      "entity_name": "Intake team 1",
+      "unit": "USD",
+      "captured_at": "2026-12-04T09:00:00Z",
+      "change_percent": -25
+    }
+  },
+  "series": [
+    {
+      "id": "compliance-queue",
+      "entity_name": "Compliance queue",
+      "unit": "USD",
+      "readings": 3,
+      "comparisons": 2,
+      "flag_count": 1,
+      "first_captured_at": "2026-12-01T09:00:00Z",
+      "last_captured_at": "2026-12-03T09:00:00Z",
+      "first_metric_value": 52.75,
+      "last_metric_value": 40.2,
+      "change_percent": -23.79
+    },
+    {
+      "id": "intake-team-1",
+      "entity_name": "Intake team 1",
+      "unit": "USD",
+      "readings": 4,
+      "comparisons": 3,
+      "flag_count": 2,
+      "first_captured_at": "2026-12-01T09:00:00Z",
+      "last_captured_at": "2026-12-04T09:00:00Z",
+      "first_metric_value": 60,
+      "last_metric_value": 54,
+      "change_percent": -10
+    },
+    {
+      "id": "intake-team-2",
+      "entity_name": "Intake team 2",
+      "unit": "USD",
+      "readings": 4,
+      "comparisons": 3,
+      "flag_count": 2,
+      "first_captured_at": "2026-12-01T09:00:00Z",
+      "last_captured_at": "2026-12-04T09:00:00Z",
+      "first_metric_value": 200,
+      "last_metric_value": 216,
+      "change_percent": 8
+    }
+  ],
+  "changes": [
+    {
+      "id": "compliance-queue",
+      "entity_name": "Compliance queue",
+      "metric_value": 40.2,
+      "unit": "USD",
+      "captured_at": "2026-12-03T09:00:00Z",
+      "previous": 50.25,
+      "change_percent": -20,
+      "direction": "decrease",
+      "summary": "compliance-queue -20.00% (2026-12-02T09:00:00Z -> 2026-12-03T09:00:00Z)"
+    },
+    {
+      "id": "intake-team-1",
+      "entity_name": "Intake team 1",
+      "metric_value": 72,
+      "unit": "USD",
+      "captured_at": "2026-12-02T09:00:00Z",
+      "previous": 60,
+      "change_percent": 20,
+      "direction": "increase",
+      "summary": "intake-team-1 +20.00% (2026-12-01T09:00:00Z -> 2026-12-02T09:00:00Z)"
+    },
+    {
+      "id": "intake-team-1",
+      "entity_name": "Intake team 1",
+      "metric_value": 54,
+      "unit": "USD",
+      "captured_at": "2026-12-04T09:00:00Z",
+      "previous": 72,
+      "change_percent": -25,
+      "direction": "decrease",
+      "summary": "intake-team-1 -25.00% (2026-12-03T09:00:00Z -> 2026-12-04T09:00:00Z)"
+    },
+    {
+      "id": "intake-team-2",
+      "entity_name": "Intake team 2",
+      "metric_value": 220,
+      "unit": "USD",
+      "captured_at": "2026-12-02T09:00:00Z",
+      "previous": 200,
+      "change_percent": 10,
+      "direction": "increase",
+      "summary": "intake-team-2 +10.00% (2026-12-01T09:00:00Z -> 2026-12-02T09:00:00Z)"
+    },
+    {
+      "id": "intake-team-2",
+      "entity_name": "Intake team 2",
+      "metric_value": 216,
+      "unit": "USD",
+      "captured_at": "2026-12-04T09:00:00Z",
+      "previous": 240,
+      "change_percent": -10,
+      "direction": "decrease",
+      "summary": "intake-team-2 -10.00% (2026-12-03T09:00:00Z -> 2026-12-04T09:00:00Z)"
+    }
+  ],
+  "attribution": {
+    "product": "Legal intake backlog review for n8n (manual kit)",
+    "pack": "Legal Intake & Compliance Ops Pack",
+    "price_usd": "129.00",
+    "starter_repo": "https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack",
+    "paid_pack_url": "https://benthepythondev.gumroad.com/l/umnkgs?utm_source=cli_report&utm_medium=oss_starter&utm_campaign=oss-legal-intake-compliance-ops-pack"
+  }
+}

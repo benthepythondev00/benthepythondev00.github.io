@@ -1,0 +1,110 @@
+{
+  "generated_by": "intakeops 1.0.0",
+  "product": "Legal intake backlog review for n8n (manual kit)",
+  "summary": {
+    "submissions": 4,
+    "matters": 3,
+    "shared_matters": 1,
+    "queues": {
+      "Duplicate": 1,
+      "Form": 1,
+      "Assign": 1,
+      "Review": 1
+    },
+    "duplicate_submissions": 1,
+    "incomplete_forms": 1,
+    "unassigned_owners": 2,
+    "expected_checked": 4,
+    "expected_mismatches": 0
+  },
+  "matters": [
+    {
+      "matter_ref": "M01",
+      "count": 2,
+      "submissions": [
+        "S01",
+        "S02"
+      ],
+      "shared": true
+    },
+    {
+      "matter_ref": "M02",
+      "count": 1,
+      "submissions": [
+        "S03"
+      ],
+      "shared": false
+    },
+    {
+      "matter_ref": "M03",
+      "count": 1,
+      "submissions": [
+        "S04"
+      ],
+      "shared": false
+    }
+  ],
+  "rows": [
+    {
+      "line": 2,
+      "submission": "S01",
+      "matter_ref": "M01",
+      "duplicate": 0,
+      "form_complete": 1,
+      "owner_assigned": 1,
+      "queue": "Review",
+      "expected_queue": "Review",
+      "flags": [
+        "shared_matter"
+      ]
+    },
+    {
+      "line": 3,
+      "submission": "S02",
+      "matter_ref": "M01",
+      "duplicate": 1,
+      "form_complete": 1,
+      "owner_assigned": 0,
+      "queue": "Duplicate",
+      "expected_queue": "Duplicate",
+      "flags": [
+        "duplicate_submission",
+        "unassigned_owner",
+        "shared_matter"
+      ]
+    },
+    {
+      "line": 4,
+      "submission": "S03",
+      "matter_ref": "M02",
+      "duplicate": 0,
+      "form_complete": 0,
+      "owner_assigned": 1,
+      "queue": "Form",
+      "expected_queue": "Form",
+      "flags": [
+        "incomplete_form"
+      ]
+    },
+    {
+      "line": 5,
+      "submission": "S04",
+      "matter_ref": "M03",
+      "duplicate": 0,
+      "form_complete": 1,
+      "owner_assigned": 0,
+      "queue": "Assign",
+      "expected_queue": "Assign",
+      "flags": [
+        "unassigned_owner"
+      ]
+    }
+  ],
+  "attribution": {
+    "product": "Legal intake backlog review for n8n (manual kit)",
+    "pack": "Legal Intake & Compliance Ops Pack",
+    "price_usd": "129.00",
+    "starter_repo": "https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack",
+    "paid_pack_url": "https://benthepythondev.gumroad.com/l/umnkgs?utm_source=cli_report&utm_medium=oss_starter&utm_campaign=oss-legal-intake-compliance-ops-pack"
+  }
+}

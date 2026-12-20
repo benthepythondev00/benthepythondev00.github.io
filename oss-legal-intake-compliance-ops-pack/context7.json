@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Legal Intake Backlog Review CLI",
+  "description": "Zero-dependency Python CLI and local read-only JSON API that validates legal intake backlog observations from CSV or JSON, compares consecutive readings by id and unit, flags changes at or above 10 percent in either direction, routes incomplete matter intake submissions with the Duplicate/Form/Assign/Review worksheet rule and resolves a raw-grid time budget workbook.",
+  "rules": [
+    "Run python3 intakeops.py review <observations.csv> --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/report.json. Python 3.9+ and the standard library only.",
+    "Required columns for review are id, metric_value and captured_at. Optional columns are entity_name (defaults to id), unit and currency. The paid pack 5-column schema id, entity_name, metric_value, currency, captured_at loads directly with currency used as the unit when unit is blank or absent.",
+    "Group readings by id and unit, order them by captured_at in UTC, and compare each reading with the previous one. change_percent = (metric_value - previous) / previous * 100 rounded half-up to 2 decimals. Flag a change when its absolute percent change is at or above the threshold, default 10, in either direction.",
+    "metric_value must be a finite number greater than 0. captured_at must be YYYY-MM-DD or an ISO 8601 datetime with a time zone. Exact duplicate readings at one timestamp are skipped and counted; conflicting values at one timestamp in one series stop the run with the line number and exit code 2 before any output file is written.",
+    "The flags CSV has columns id, entity_name, metric_value, unit, captured_at, previous, change_percent. It matches the committed examples/expected_flags.csv for examples/intake_team_sample.csv: +20% and -25%.",
+    "Run python3 intakeops.py route <intake_worksheet.csv> --csv reports/queues.csv --md reports/queues.md --json reports/queues.json. Required columns are submission, matter_ref, duplicate, form_complete and owner_assigned; expected_queue is optional.",
+    "Route each submission in order: duplicate=1 -> Duplicate; otherwise form_complete=0 -> Form; otherwise owner_assigned=0 -> Assign; otherwise Review. Submission ids are unique keys, shared matter references are reported, and a mismatch with expected_queue is flagged expected_mismatch.",
+    "Run python3 intakeops.py budget <workbook.csv> --set minutes_saved=5 --set monthly_expenses_usd=50 for a raw-grid time budget formula such as =B2*B3/60*B4-B5. Only + - * / and parentheses are accepted.",
+    "Serve results locally with python3 intakeops.py serve <observations.csv> --port 8765. Routes are GET /health, GET /schema, GET /summary, GET /observations, GET /observations/{id}, GET /series and GET /changes. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The starter does not perform conflicts checks, verify identities, establish compliance, provide legal advice, scrape court records or connect to n8n or a practice-management system. The paid pack is a manual n8n review kit with 400 synthetic observations and an inactive 3-node workflow; no live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. Sample rows are fictional."
+  ]
+}
