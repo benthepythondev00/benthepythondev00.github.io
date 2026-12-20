@@ -1,0 +1,1045 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "en",
+    "label": "English",
+    "native_name": "English",
+    "title": "Legal intake backlog review for n8n (manual kit)",
+    "meta_title": "Legal intake backlog review for n8n (manual kit) | $129",
+    "meta_description": "Manual n8n change review for legal intake backlog: 400 synthetic observations, 10% flags, expected CSV, review worksheet and guide. $129.",
+    "product_title": "Legal intake backlog review for n8n (manual kit): 400 observations & 10% flags",
+    "subtitle": "Manual n8n change review kit for legal intake backlog with 400 synthetic observations, four built-in observations that run without credentials, an expected CSV, a review worksheet, a time budget calculator and a setup guide.",
+    "summary": "Manual legal intake backlog review kit for n8n. Includes 400 synthetic observations, an inactive change-review workflow, expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. Bring your own aggregate counts.",
+    "hero_lede": "A manual n8n change-review kit for legal intake backlog. Includes 400 synthetic observations, four built-in observations that run without credentials, an expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide for $129 one-time.",
+    "hero_notes": "No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. Created with AI assistance.",
+    "what": {
+      "h2": "What the kit checks",
+      "p1": "The workflow compares consecutive pending review counts by ID and unit and flags changes of 10% or more in either direction. Each row needs a stable id, a descriptive entity_name, a positive pending_reviews count, a consistent unit such as cases, and a captured_at timestamp with time zone. The 400 synthetic observations show the rule in use before you connect your own data.",
+      "p2": "Intake team 1 starts at 60 cases, rises to 72 (+20%), stays flat at 72, then falls to 54 (-25%). The flat reading produces no alert. Compare consecutive readings in order and check the two flags against the expected CSV."
+    },
+    "inside_h2": "What is in the download",
+    "whats_inside": [
+      "Inactive n8n workflow (review_workflow.json) with four built-in observations that run without credentials",
+      "400 synthetic observations for comparing consecutive pending_reviews counts by ID and unit (200 expected flags)",
+      "Expected CSV with the two flags to check your run",
+      "Review worksheet (review_queue.csv) for spreadsheets or Notion",
+      "Time budget calculator (time_budget.csv, net_usd formula =B2*B3/60*B4-B5)",
+      "Setup guide and START-HERE archive; the original archive stays in the download for reference"
+    ],
+    "steps": {
+      "h2": "Run the four built-in observations",
+      "items": [
+        {
+          "h3": "Open the START-HERE ZIP first",
+          "p": "Use the new START_HERE.md guide and review_workflow.json. The original archive remains available for reference, its schedule stays disabled and its workflow has empty settings."
+        },
+        {
+          "h3": "Import the inactive workflow into n8n",
+          "p": "Import review_workflow.json into your n8n workspace. It contains Run example, Sample observations and Flag material changes."
+        },
+        {
+          "h3": "Run the four built-in observations without credentials",
+          "p": "Run the workflow manually. The four built-in observations produce two flags to compare with expected.csv. The threshold is inclusive and can be changed with minimumPercent in Flag material changes."
+        },
+        {
+          "h3": "Connect your own aggregate CSV export",
+          "p": "For your own data, replace Sample observations with a CSV reader returning one item per row. Keep id stable across revisions, unit consistent (cases), pending_reviews positive and numeric, and captured_at an ISO timestamp with time zone. Convert amounts to the same unit first. Use anonymous totals only and exclude client or patient identifiers."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Intake team 1 example",
+      "p": "The sample series shows the 10% rule on one intake queue: 60 pending cases, then 72 (+20%), a flat reading at 72, then 54 (-25%). Changes of 10% or more in either direction are flagged, and the flat reading produces no alert.",
+      "table_head": [
+        "Stage",
+        "Pending reviews",
+        "Change"
+      ],
+      "rows": [
+        [
+          "Start",
+          "60",
+          "Baseline"
+        ],
+        [
+          "Rise",
+          "72",
+          "+20%"
+        ],
+        [
+          "Flat",
+          "72",
+          "0%"
+        ],
+        [
+          "Fall",
+          "54",
+          "-25%"
+        ]
+      ],
+      "note": "Use anonymous totals only, check staffing and queue age before reallocating reviews, and compare periods with similar intake volume. The threshold is inclusive and can be changed with minimumPercent in Flag material changes."
+    },
+    "limits_h2": "Limits and scope",
+    "honest_limits": "For your own data you must connect a CSV reader and map your fields. No live feed, third-party downloader, scheduled sync or spreadsheet write is included. A single observation has no comparison, and conflicting readings at one time stop the run. The original archive remains available for reference and its workflow has empty settings; use the new guide and workflow instead. Use anonymous aggregate totals only and exclude client or patient identifiers. Created with AI assistance.",
+    "starter": {
+      "h2": "Free MIT starter CLI",
+      "p": "The public starter repository ships intakeops.py, a free Python 3.9+ standard library CLI and local read-only JSON API that validates legal intake backlog observations from CSV or JSON, compares consecutive readings by id and unit, flags changes at or above 10 percent in either direction, routes incomplete matter intake submissions to Duplicate, Form, Assign or Review, and resolves a raw-grid time budget workbook. It needs no account, API key or network call: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+    },
+    "labels": {
+      "meta_title": "Meta title",
+      "meta_description": "Meta description",
+      "languages": "Languages",
+      "price": "Price",
+      "product_url": "Product URL",
+      "store_listing": "Store listing",
+      "llm_reference": "LLM reference",
+      "included": "Included in the $129 download",
+      "limits": "Limits and scope",
+      "cta": "Get the kit",
+      "search_tags": "Search tags",
+      "faq": "AEO / buyer FAQ",
+      "subtitle": "Subtitle",
+      "store_description": "Store listing description",
+      "locale": "Locale",
+      "docs_url": "Localized docs URL",
+      "starter_repo": "Free MIT starter repo"
+    },
+    "cta_label": "Get the $129 legal intake backlog review kit",
+    "price_display": "$129 USD one-time",
+    "tags": [
+      "legal intake",
+      "law firm intake",
+      "n8n workflow",
+      "legal ops",
+      "csv dataset",
+      "backlog review",
+      "legal operations",
+      "data review",
+      "n8n template",
+      "automation kit",
+      "data template",
+      "b2b ops pack"
+    ],
+    "faqs": [
+      {
+        "q": "What is included in the $129 kit?",
+        "a": "The kit includes 400 synthetic observations, an inactive n8n workflow with four built-in observations that run without credentials, an expected CSV with two flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. Open the START-HERE ZIP first; the original archive stays in the download for reference."
+      },
+      {
+        "q": "Which changes does the workflow flag?",
+        "a": "It compares consecutive pending_reviews counts by ID and unit and flags changes of 10% or more in either direction. Intake team 1 rises from 60 to 72 cases (+20%), stays flat at 72, then falls to 54 (-25%). The flat reading produces no alert."
+      },
+      {
+        "q": "What does each observation row need?",
+        "a": "Each row needs a stable id, a descriptive entity_name, a positive pending_reviews count, a consistent unit such as cases, and a captured_at ISO timestamp with time zone. Convert amounts to the same unit first. A single observation has no comparison, and conflicting readings at one time stop the run."
+      },
+      {
+        "q": "Does the kit scrape data, sync schedules or write to Google Sheets?",
+        "a": "No. No live feed, third-party downloads, scheduling or spreadsheet writes are configured. Connect a CSV reader and map your fields. The original archive remains for reference and its schedule is disabled with empty workflow settings. Use anonymous totals only."
+      },
+      {
+        "q": "How do I test the workflow with the synthetic observations?",
+        "a": "Open the START-HERE ZIP first, import review_workflow.json into n8n and run the workflow manually without credentials. The four built-in observations produce two flags to compare with expected.csv. For a larger test, replace Sample observations with a CSV reader over observations.csv; all 400 observations are synthetic and 200 flags are expected. The optional time budget CSV formula =B2*B3/60*B4-B5 returns $250 for 120 reviews, 5 minutes saved each, $30/hour and $50 in costs."
+      },
+      {
+        "q": "Is there a free version?",
+        "a": "Yes. The public starter repository ships intakeops.py, a free MIT Python 3.9+ CLI and local read-only JSON API for validating legal intake backlog observations from CSV or JSON and flagging 10% changes, with no account, API key or network call: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+      }
+    ]
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "Deutsch",
+    "native_name": "Deutsch",
+    "title": "Legal-Intake-Backlog-Prüfung für n8n (manuelles Kit)",
+    "meta_title": "Legal-Intake-Backlog-Prüfung für n8n (manuelles Kit) | 129 USD",
+    "meta_description": "Manuelle n8n-Änderungsprüfung für das Legal-Intake-Backlog: 400 synthetische Beobachtungen, 10-%-Flags, Expected-CSV, Prüf-Arbeitsblatt und Guide. 129 USD.",
+    "product_title": "Legal-Intake-Backlog-Prüfung für n8n (manuelles Kit): 400 Beobachtungen & 10-%-Flags",
+    "subtitle": "Manuelles n8n-Kit zur Änderungsprüfung des Legal-Intake-Backlogs mit 400 synthetischen Beobachtungen, vier eingebauten Beobachtungen ohne Zugangsdaten, einer Expected-CSV, einem Prüf-Arbeitsblatt, einem Zeitbudget-Rechner und einem Setup-Guide.",
+    "summary": "Manuelles Kit zur Prüfung des Legal-Intake-Backlogs für n8n. Enthält 400 synthetische Beobachtungen, einen inaktiven Änderungsprüfungs-Workflow, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Eigene aggregierte Summen werden mitgebracht.",
+    "hero_lede": "Ein manuelles n8n-Kit zur Änderungsprüfung des Legal-Intake-Backlogs. Enthält 400 synthetische Beobachtungen, vier eingebaute Beobachtungen ohne Zugangsdaten, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide für 129 USD einmalig.",
+    "hero_notes": "Kein Live-Feed, kein Scraper, kein Downloader, kein geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Mit KI-Unterstützung erstellt.",
+    "what": {
+      "h2": "Was das Kit prüft",
+      "p1": "Der Workflow vergleicht aufeinanderfolgende Werte offener Prüfungen je ID und Einheit und markiert Änderungen ab 10 % in beide Richtungen. Eine Zeile braucht eine stabile id, einen beschreibenden entity_name, eine positive Anzahl pending_reviews, eine einheitliche unit wie cases und einen captured_at-Zeitstempel mit Zeitzone. Die 400 synthetischen Beobachtungen zeigen die Regel im Einsatz, bevor du eigene Daten anbindest.",
+      "p2": "Intake team 1 beginnt bei 60 Fällen, steigt auf 72 (+20 %), bleibt flach bei 72 und fällt dann auf 54 (-25 %). Der flache Wert löst keinen Alarm aus. Vergleiche aufeinanderfolgende Werte der Reihe nach und halte die zwei Flags gegen die Expected-CSV."
+    },
+    "inside_h2": "Was im Download enthalten ist",
+    "whats_inside": [
+      "Inaktiver n8n-Workflow (review_workflow.json) mit vier eingebauten Beobachtungen ohne Zugangsdaten",
+      "400 synthetische Beobachtungen zum Vergleichen aufeinanderfolgender pending_reviews-Werte je ID und Einheit (200 erwartete Flags)",
+      "Expected-CSV mit den zwei Flags zur Prüfung des Laufs",
+      "Prüf-Arbeitsblatt (review_queue.csv) für Tabellen oder Notion",
+      "Zeitbudget-Rechner (time_budget.csv, net_usd-Formel =B2*B3/60*B4-B5)",
+      "Setup-Guide und START-HERE-Archiv; das ursprüngliche Archiv bleibt als Referenz im Download"
+    ],
+    "steps": {
+      "h2": "Die vier eingebauten Beobachtungen ausführen",
+      "items": [
+        {
+          "h3": "Zuerst das START-HERE-ZIP öffnen",
+          "p": "Nutze den neuen Setup-Guide START_HERE.md und review_workflow.json. Das ursprüngliche Archiv bleibt als Referenz erhalten, sein Zeitplan bleibt deaktiviert und sein Workflow hat leere Einstellungen."
+        },
+        {
+          "h3": "Inaktiven Workflow in n8n importieren",
+          "p": "Importiere review_workflow.json in deinen n8n-Arbeitsbereich. Er enthält Run example, Sample observations und Flag material changes."
+        },
+        {
+          "h3": "Die vier eingebauten Beobachtungen ohne Zugangsdaten ausführen",
+          "p": "Starte den Workflow manuell. Die vier eingebauten Beobachtungen erzeugen zwei Flags, die du mit expected.csv vergleichst. Der Schwellenwert ist inklusive und lässt sich über minimumPercent in Flag material changes ändern."
+        },
+        {
+          "h3": "Eigenen aggregierten CSV-Export anbinden",
+          "p": "Für eigene Daten ersetzt du Sample observations durch einen CSV-Reader, der pro Zeile ein Element zurückgibt. Halte id über Revisionen stabil, unit einheitlich (cases), pending_reviews positiv und numerisch und captured_at als ISO-Zeitstempel mit Zeitzone. Rechne Beträge zuerst in dieselbe Einheit um. Nutze nur anonyme Summen und schließe Mandanten- oder Patientenidentifikatoren aus."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Beispiel Intake team 1",
+      "p": "Die Beispielreihe zeigt die 10-%-Regel an einer Aufnahmeschlange: 60 offene Fälle, dann 72 (+20 %), ein flacher Wert bei 72 und dann 54 (-25 %). Änderungen ab 10 % in beide Richtungen werden markiert, und der flache Wert löst keinen Alarm aus.",
+      "table_head": [
+        "Phase",
+        "Offene Prüfungen",
+        "Änderung"
+      ],
+      "rows": [
+        [
+          "Start",
+          "60",
+          "Basiswert"
+        ],
+        [
+          "Anstieg",
+          "72",
+          "+20 %"
+        ],
+        [
+          "Flach",
+          "72",
+          "0 %"
+        ],
+        [
+          "Rückgang",
+          "54",
+          "-25 %"
+        ]
+      ],
+      "note": "Nutze nur anonyme Summen, prüfe Besetzung und Alter der Warteschlange, bevor du Prüfungen neu verteilst, und vergleiche Zeiträume mit ähnlichem Aufnahmevolumen. Der Schwellenwert ist inklusive und lässt sich über minimumPercent in Flag material changes ändern."
+    },
+    "limits_h2": "Grenzen und Umfang",
+    "honest_limits": "Für eigene Daten musst du einen CSV-Reader anbinden und deine Felder zuordnen. Kein Live-Feed, Downloader von Drittanbietern, geplanter Sync und keine Tabellen-Schreibzugriffe enthalten. Ein einzelner Wert hat keinen Vergleich, und widersprüchliche Werte zum selben Zeitpunkt stoppen den Lauf. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen; nutze stattdessen den neuen Guide und den neuen Workflow. Nutze nur anonyme aggregierte Summen und schließe Mandanten- oder Patientenidentifikatoren aus. Mit KI-Unterstützung erstellt.",
+    "starter": {
+      "h2": "Kostenlose MIT-Starter-CLI",
+      "p": "Das öffentliche Starter-Repository enthält intakeops.py, eine kostenlose Python-3.9+-CLI nur mit Standardbibliothek und eine lokale schreibgeschützte JSON-API. Sie prüft Beobachtungen des Legal-Intake-Backlogs aus CSV oder JSON, vergleicht aufeinanderfolgende Werte nach id und Einheit, markiert Änderungen von 10 % oder mehr in beide Richtungen, verteilt unvollständige Matter-Intake-Anfragen auf Duplicate, Form, Assign oder Review und wertet ein Zeitbudget-Arbeitsblatt mit Zellbezügen aus. Kein Konto, kein API-Schlüssel und kein Netzwerkaufruf: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+    },
+    "labels": {
+      "meta_title": "Meta-Titel",
+      "meta_description": "Meta-Beschreibung",
+      "languages": "Sprachen",
+      "price": "Preis",
+      "product_url": "Produkt-URL",
+      "store_listing": "Store-Listing",
+      "llm_reference": "LLM-Referenz",
+      "included": "Enthalten im Download für 129 USD",
+      "limits": "Grenzen und Umfang",
+      "cta": "Kit holen",
+      "search_tags": "Such-Tags",
+      "faq": "AEO / Käufer-FAQ",
+      "subtitle": "Untertitel",
+      "store_description": "Store-Listing-Beschreibung",
+      "locale": "Locale",
+      "docs_url": "Lokalisierte Doku-URL",
+      "starter_repo": "Kostenloses MIT-Starter-Repo"
+    },
+    "cta_label": "Legal-Intake-Backlog-Prüf-Kit für 129 USD einmalig holen",
+    "price_display": "129 USD (Einmalzahlung)",
+    "tags": [
+      "legal intake",
+      "kanzlei intake",
+      "n8n workflow",
+      "legal ops",
+      "csv datensatz",
+      "intake prüfung",
+      "kanzlei abläufe",
+      "datenprüfung",
+      "n8n vorlage",
+      "automatisierungs-kit",
+      "datenvorlage",
+      "b2b ops paket"
+    ],
+    "faqs": [
+      {
+        "q": "Was ist im Kit für 129 USD enthalten?",
+        "a": "Das Kit enthält 400 synthetische Beobachtungen, einen inaktiven n8n-Workflow mit vier eingebauten Beobachtungen ohne Zugangsdaten, eine Expected-CSV mit zwei Flags, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Öffne zuerst das START-HERE-ZIP; das ursprüngliche Archiv bleibt als Referenz im Download."
+      },
+      {
+        "q": "Welche Änderungen markiert der Workflow?",
+        "a": "Er vergleicht aufeinanderfolgende pending_reviews-Werte je ID und Einheit und markiert Änderungen ab 10 % in beide Richtungen. Intake team 1 steigt von 60 auf 72 Fälle (+20 %), bleibt bei 72 flach und fällt dann auf 54 (-25 %). Der flache Wert löst keinen Alarm aus."
+      },
+      {
+        "q": "Was braucht jede Beobachtungszeile?",
+        "a": "Jede Zeile braucht eine stabile id, einen beschreibenden entity_name, eine positive Anzahl pending_reviews, eine einheitliche unit wie cases und einen captured_at-Zeitstempel im ISO-Format mit Zeitzone. Rechne Beträge zuerst in dieselbe Einheit um. Ein einzelner Wert hat keinen Vergleich, und widersprüchliche Werte zum selben Zeitpunkt stoppen den Lauf."
+      },
+      {
+        "q": "Scrapt das Kit Daten, synchronisiert es Zeitpläne oder schreibt es in Google Sheets?",
+        "a": "Nein. Live-Feed, Downloads von Drittanbietern, Zeitpläne und Tabellen-Schreibzugriffe sind nicht konfiguriert. Binde einen CSV-Reader an und ordne deine Felder zu. Das ursprüngliche Archiv bleibt als Referenz erhalten, sein Zeitplan ist deaktiviert und sein Workflow hat leere Einstellungen. Nutze nur anonyme Summen."
+      },
+      {
+        "q": "Wie teste ich den Workflow mit den synthetischen Beobachtungen?",
+        "a": "Öffne zuerst das START-HERE-ZIP, importiere review_workflow.json in n8n und starte den Workflow manuell ohne Zugangsdaten. Die vier eingebauten Beobachtungen erzeugen zwei Flags, die du mit expected.csv vergleichst. Für einen größeren Test ersetzt du Sample observations durch einen CSV-Reader über observations.csv; alle 400 Beobachtungen sind synthetisch und 200 Flags werden erwartet. Die optionale Zeitbudget-CSV-Formel =B2*B3/60*B4-B5 liefert 250 USD bei 120 Reviews, je 5 Minuten Ersparnis, 30 USD/Stunde und 50 USD Kosten."
+      },
+      {
+        "q": "Gibt es eine kostenlose Version?",
+        "a": "Ja. Das öffentliche Starter-Repository enthält intakeops.py, eine kostenlose MIT-CLI für Python 3.9+ und eine lokale schreibgeschützte JSON-API, die Beobachtungen des Legal-Intake-Backlogs aus CSV oder JSON prüft und Änderungen von 10 % markiert, ohne Konto, API-Schlüssel oder Netzwerkaufruf: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+      }
+    ]
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "Español",
+    "native_name": "Español",
+    "title": "Revisión del backlog de intake legal para n8n (kit manual)",
+    "meta_title": "Revisión del backlog de intake legal para n8n (kit manual) | 129 USD",
+    "meta_description": "Revisión manual de cambios del backlog de intake legal para n8n: 400 observaciones sintéticas, alertas al 10 %, CSV esperado, hoja de revisión y guía. 129 USD.",
+    "product_title": "Revisión del backlog de intake legal para n8n (kit manual): 400 observaciones y alertas al 10 %",
+    "subtitle": "Kit manual de n8n para revisar cambios del backlog de intake legal con 400 observaciones sintéticas, cuatro observaciones integradas sin credenciales, un CSV esperado, una hoja de revisión, una calculadora de presupuesto de tiempo y una guía de configuración.",
+    "summary": "Kit manual para revisar el backlog de intake legal en n8n. Incluye 400 observaciones sintéticas, un flujo de trabajo inactivo de revisión de cambios, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración. Tú aportas tus propios totales agregados.",
+    "hero_lede": "Kit manual de n8n para revisar cambios del backlog de intake legal. Incluye 400 observaciones sintéticas, cuatro observaciones integradas que funcionan sin credenciales, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración por 129 USD una sola vez.",
+    "hero_notes": "No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Creado con asistencia de IA.",
+    "what": {
+      "h2": "Qué revisa el kit",
+      "p1": "El flujo de trabajo compara recuentos consecutivos de revisiones pendientes por ID y unidad y marca cambios de 10 % o más en cualquier dirección. Cada fila necesita un id estable, un entity_name descriptivo, un pending_reviews positivo, una unit coherente como cases y un captured_at en formato ISO con zona horaria. Las 400 observaciones sintéticas muestran la regla en uso antes de conectar tus propios datos.",
+      "p2": "Intake team 1 empieza con 60 casos, sube a 72 (+20 %), se mantiene en 72 y luego baja a 54 (-25 %). La lectura estable no genera alerta. Compara las lecturas consecutivas en orden y contrasta las dos alertas con el CSV esperado."
+    },
+    "inside_h2": "Qué incluye la descarga",
+    "whats_inside": [
+      "Flujo de trabajo inactivo de n8n (review_workflow.json) con cuatro observaciones integradas que funcionan sin credenciales",
+      "400 observaciones sintéticas para comparar recuentos consecutivos de pending_reviews por ID y unidad (200 alertas esperadas)",
+      "CSV esperado con las dos alertas para comprobar la ejecución",
+      "Hoja de revisión (review_queue.csv) para hojas de cálculo o Notion",
+      "Calculadora de presupuesto de tiempo (time_budget.csv, fórmula net_usd =B2*B3/60*B4-B5)",
+      "Guía de configuración y archivo START-HERE; el archivo original permanece en la descarga como referencia"
+    ],
+    "steps": {
+      "h2": "Ejecutar las cuatro observaciones integradas",
+      "items": [
+        {
+          "h3": "Abre primero el ZIP START-HERE",
+          "p": "Usa la nueva guía START_HERE.md y review_workflow.json. El archivo original sigue disponible como referencia, su programación permanece desactivada y su flujo de trabajo tiene ajustes vacíos."
+        },
+        {
+          "h3": "Importa el flujo de trabajo inactivo en n8n",
+          "p": "Importa review_workflow.json en tu espacio de trabajo de n8n. Contiene Run example, Sample observations y Flag material changes."
+        },
+        {
+          "h3": "Ejecuta las cuatro observaciones integradas sin credenciales",
+          "p": "Ejecuta el flujo de trabajo de forma manual. Las cuatro observaciones integradas generan dos alertas que debes comparar con expected.csv. El umbral es inclusivo y se puede cambiar con minimumPercent en Flag material changes."
+        },
+        {
+          "h3": "Conecta tu propio export CSV agregado",
+          "p": "Para tus propios datos, sustituye Sample observations por un lector CSV que devuelva un elemento por fila. Mantén id estable entre revisiones, unit coherente (cases), pending_reviews positivo y numérico, y captured_at como marca de tiempo ISO con zona horaria. Convierte primero los importes a la misma unidad. Usa solo totales anónimos y excluye identificadores de clientes o pacientes."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Ejemplo de Intake team 1",
+      "p": "La serie de ejemplo muestra la regla del 10 % en una cola de intake: 60 casos pendientes, luego 72 (+20 %), una lectura estable en 72 y después 54 (-25 %). Los cambios de 10 % o más en cualquier dirección se marcan y la lectura estable no genera alerta.",
+      "table_head": [
+        "Etapa",
+        "Revisiones pendientes",
+        "Cambio"
+      ],
+      "rows": [
+        [
+          "Inicio",
+          "60",
+          "Base"
+        ],
+        [
+          "Subida",
+          "72",
+          "+20 %"
+        ],
+        [
+          "Estable",
+          "72",
+          "0 %"
+        ],
+        [
+          "Bajada",
+          "54",
+          "-25 %"
+        ]
+      ],
+      "note": "Usa solo totales anónimos, revisa la plantilla y la antigüedad de la cola antes de reasignar revisiones y compara periodos con volumen de intake similar. El umbral es inclusivo y se puede cambiar con minimumPercent en Flag material changes."
+    },
+    "limits_h2": "Límites y alcance",
+    "honest_limits": "Para tus propios datos debes conectar un lector CSV y mapear tus campos. No se incluye feed en vivo, descargador de terceros, sincronización programada ni escritura en hojas de cálculo. Una sola observación no tiene comparación y las lecturas contradictorias en el mismo momento detienen la ejecución. El archivo original sigue disponible como referencia y su flujo de trabajo tiene ajustes vacíos; usa la nueva guía y el nuevo flujo de trabajo. Usa solo totales agregados anónimos y excluye identificadores de clientes o pacientes. Creado con asistencia de IA.",
+    "starter": {
+      "h2": "CLI inicial gratuita con licencia MIT",
+      "p": "El repositorio público inicial incluye intakeops.py, una CLI gratuita de Python 3.9+ solo con biblioteca estándar y una API JSON local de solo lectura. Valida observaciones del backlog de intake legal desde CSV o JSON, compara lecturas consecutivas por id y unidad, marca cambios del 10 % o más en cualquier dirección, enruta envíos incompletos de intake de asuntos a Duplicate, Form, Assign o Review y resuelve un libro de presupuesto de tiempo con referencias de celdas. No requiere cuenta, clave de API ni llamada de red: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+    },
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descripción meta",
+      "languages": "Idiomas",
+      "price": "Precio",
+      "product_url": "URL del producto",
+      "store_listing": "Ficha de tienda",
+      "llm_reference": "Referencia LLM",
+      "included": "Incluido en la descarga por 129 USD",
+      "limits": "Límites y alcance",
+      "cta": "Obtener el kit",
+      "search_tags": "Etiquetas de búsqueda",
+      "faq": "FAQ de AEO / comprador",
+      "subtitle": "Subtítulo",
+      "store_description": "Descripción de la ficha de tienda",
+      "locale": "Locale",
+      "docs_url": "URL de documentación localizada",
+      "starter_repo": "Repositorio inicial gratuito con licencia MIT"
+    },
+    "cta_label": "Obtén el kit de revisión del backlog de intake legal por 129 USD una sola vez",
+    "price_display": "129 USD (pago único)",
+    "tags": [
+      "intake legal",
+      "intake despacho",
+      "n8n workflow",
+      "legal ops",
+      "csv dataset",
+      "revisión de intake",
+      "operaciones legales",
+      "revisión de datos",
+      "plantilla n8n",
+      "kit automatización",
+      "plantilla de datos",
+      "pack ops b2b"
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué incluye el kit de 129 USD?",
+        "a": "El kit incluye 400 observaciones sintéticas, un flujo de trabajo inactivo de n8n con cuatro observaciones integradas que funcionan sin credenciales, un CSV esperado con dos alertas, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración. Abre primero el ZIP START-HERE; el archivo original permanece en la descarga como referencia."
+      },
+      {
+        "q": "¿Qué cambios marca el flujo de trabajo?",
+        "a": "Compara recuentos consecutivos de pending_reviews por ID y unidad y marca cambios de 10 % o más en cualquier dirección. Intake team 1 sube de 60 a 72 casos (+20 %), se mantiene en 72 y luego baja a 54 (-25 %). La lectura estable no genera alerta."
+      },
+      {
+        "q": "¿Qué necesita cada fila de observación?",
+        "a": "Cada fila necesita un id estable, un entity_name descriptivo, un recuento pending_reviews positivo, una unit coherente como cases y un captured_at ISO con zona horaria. Convierte primero los importes a la misma unidad. Una sola observación no tiene comparación y las lecturas contradictorias en el mismo momento detienen la ejecución."
+      },
+      {
+        "q": "¿El kit extrae datos, sincroniza programaciones o escribe en Google Sheets?",
+        "a": "No. No hay feed en vivo, descargas de terceros, programaciones ni escritura en hojas de cálculo configurados. Conecta un lector CSV y mapea tus campos. El archivo original permanece como referencia y su programación está desactivada con ajustes vacíos en el flujo de trabajo. Usa solo totales anónimos."
+      },
+      {
+        "q": "¿Cómo pruebo el flujo de trabajo con las observaciones sintéticas?",
+        "a": "Abre primero el ZIP START-HERE, importa review_workflow.json en n8n y ejecuta el flujo de trabajo manualmente sin credenciales. Las cuatro observaciones integradas generan dos alertas para comparar con expected.csv. Para una prueba mayor, sustituye Sample observations por un lector CSV sobre observations.csv; las 400 observaciones son sintéticas y se esperan 200 alertas. La fórmula opcional del CSV de presupuesto de tiempo =B2*B3/60*B4-B5 devuelve 250 USD con 120 revisiones, 5 minutos ahorrados cada una, 30 USD/hora y 50 USD de costes."
+      },
+      {
+        "q": "¿Hay una versión gratuita?",
+        "a": "Sí. El repositorio público inicial incluye intakeops.py, una CLI gratuita MIT para Python 3.9+ y una API JSON local de solo lectura que valida observaciones del backlog de intake legal desde CSV o JSON y marca cambios del 10 %, sin cuenta, clave de API ni llamada de red: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+      }
+    ]
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "Français",
+    "native_name": "Français",
+    "title": "Revue du backlog d'intake juridique pour n8n (kit manuel)",
+    "meta_title": "Revue du backlog d'intake juridique pour n8n (kit manuel) | 129 USD",
+    "meta_description": "Revue manuelle des changements du backlog d'intake juridique pour n8n : 400 observations synthétiques, alertes à 10 %, CSV attendu, feuille de revue et guide. 129 USD.",
+    "product_title": "Revue du backlog d'intake juridique pour n8n (kit manuel) : 400 observations et alertes à 10 %",
+    "subtitle": "Kit n8n manuel pour revoir les changements du backlog d'intake juridique avec 400 observations synthétiques, quatre observations intégrées sans identifiants, un CSV attendu, une feuille de revue, un calculateur de budget de temps et un guide d'installation.",
+    "summary": "Kit manuel de revue du backlog d'intake juridique pour n8n. Comprend 400 observations synthétiques, un workflow inactif de revue des changements, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide d'installation. Vous apportez vos propres totaux agrégés.",
+    "hero_lede": "Kit n8n manuel de revue des changements du backlog d'intake juridique. Comprend 400 observations synthétiques, quatre observations intégrées qui fonctionnent sans identifiants, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide d'installation pour 129 USD en paiement unique.",
+    "hero_notes": "Aucun flux en direct, scraper, téléchargeur, sync planifié ni intégration Google Sheets connectée n'est inclus. Créé avec l'aide d'une IA.",
+    "what": {
+      "h2": "Ce que le kit vérifie",
+      "p1": "Le workflow compare des comptages consécutifs de revues en attente par ID et unité et signale les changements de 10 % ou plus dans les deux sens. Chaque ligne exige un id stable, un entity_name descriptif, un pending_reviews positif, une unit comme cases cohérente et un captured_at au format ISO avec fuseau horaire. Les 400 observations synthétiques montrent la règle en usage avant de connecter vos propres données.",
+      "p2": "Intake team 1 commence à 60 dossiers, monte à 72 (+20 %), reste stable à 72 puis descend à 54 (-25 %). La lecture stable ne déclenche aucune alerte. Comparez les lectures consécutives dans l'ordre et vérifiez les deux alertes par rapport au CSV attendu."
+    },
+    "inside_h2": "Contenu du téléchargement",
+    "whats_inside": [
+      "Workflow n8n inactif (review_workflow.json) avec quatre observations intégrées qui fonctionnent sans identifiants",
+      "400 observations synthétiques pour comparer les comptages consécutifs de pending_reviews par ID et unité (200 alertes attendues)",
+      "CSV attendu avec les deux alertes pour vérifier l'exécution",
+      "Feuille de revue (review_queue.csv) pour tableurs ou Notion",
+      "Calculateur de budget de temps (time_budget.csv, formule net_usd =B2*B3/60*B4-B5)",
+      "Guide d'installation et archive START-HERE ; l'archive d'origine reste dans le téléchargement pour référence"
+    ],
+    "steps": {
+      "h2": "Exécuter les quatre observations intégrées",
+      "items": [
+        {
+          "h3": "Ouvrez d'abord le ZIP START-HERE",
+          "p": "Utilisez le nouveau guide START_HERE.md et review_workflow.json. L'archive d'origine reste disponible pour référence, sa planification reste désactivée et son workflow a des paramètres vides."
+        },
+        {
+          "h3": "Importez le workflow inactif dans n8n",
+          "p": "Importez review_workflow.json dans votre espace de travail n8n. Il contient Run example, Sample observations et Flag material changes."
+        },
+        {
+          "h3": "Exécutez les quatre observations intégrées sans identifiants",
+          "p": "Lancez le workflow manuellement. Les quatre observations intégrées produisent deux alertes à comparer avec expected.csv. Le seuil est inclusif et se modifie via minimumPercent dans Flag material changes."
+        },
+        {
+          "h3": "Connectez votre propre export CSV agrégé",
+          "p": "Pour vos propres données, remplacez Sample observations par un lecteur CSV renvoyant un élément par ligne. Gardez id stable entre les révisions, unit cohérente (cases), pending_reviews positif et numérique, et captured_at comme horodatage ISO avec fuseau horaire. Convertissez d'abord les montants dans la même unité. Utilisez uniquement des totaux anonymes et excluez les identifiants de clients ou de patients."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Exemple Intake team 1",
+      "p": "La série d'exemple montre la règle des 10 % sur une file d'intake : 60 dossiers en attente, puis 72 (+20 %), une lecture stable à 72, puis 54 (-25 %). Les changements de 10 % ou plus dans les deux sens sont signalés et la lecture stable ne déclenche aucune alerte.",
+      "table_head": [
+        "Étape",
+        "Revues en attente",
+        "Changement"
+      ],
+      "rows": [
+        [
+          "Début",
+          "60",
+          "Référence"
+        ],
+        [
+          "Hausse",
+          "72",
+          "+20 %"
+        ],
+        [
+          "Stable",
+          "72",
+          "0 %"
+        ],
+        [
+          "Baisse",
+          "54",
+          "-25 %"
+        ]
+      ],
+      "note": "Utilisez uniquement des totaux anonymes, vérifiez les effectifs et l'ancienneté de la file avant de réaffecter les revues, et comparez des périodes à volume d'intake similaire. Le seuil est inclusif et se modifie via minimumPercent dans Flag material changes."
+    },
+    "limits_h2": "Limites et portée",
+    "honest_limits": "Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. Aucun flux en direct, téléchargeur tiers, sync planifié ou écriture dans un tableur n'est inclus. Une observation seule n'a pas de comparaison et des lectures contradictoires au même moment arrêtent l'exécution. L'archive d'origine reste disponible pour référence et son workflow a des paramètres vides ; utilisez le nouveau guide et le nouveau workflow. Utilisez uniquement des totaux agrégés anonymes et excluez les identifiants de clients ou de patients. Créé avec l'aide d'une IA.",
+    "starter": {
+      "h2": "CLI de départ MIT gratuite",
+      "p": "Le dépôt public de départ fournit intakeops.py, une CLI Python 3.9+ en bibliothèque standard et une API JSON locale en lecture seule. Elle valide des observations du backlog d'intake juridique depuis CSV ou JSON, compare des lectures consécutives par id et unité, signale les changements de 10 % ou plus dans l'un ou l'autre sens, oriente les soumissions d'intake de dossier incomplètes vers Duplicate, Form, Assign ou Review et résout un classeur de budget temps par références de cellules. Aucun compte, clé d'API ou appel réseau requis : https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+    },
+    "labels": {
+      "meta_title": "Titre meta",
+      "meta_description": "Description meta",
+      "languages": "Langues",
+      "price": "Prix",
+      "product_url": "URL du produit",
+      "store_listing": "Fiche boutique",
+      "llm_reference": "Référence LLM",
+      "included": "Inclus dans le téléchargement pour 129 USD",
+      "limits": "Limites et portée",
+      "cta": "Obtenir le kit",
+      "search_tags": "Tags de recherche",
+      "faq": "FAQ AEO / acheteur",
+      "subtitle": "Sous-titre",
+      "store_description": "Description de la fiche boutique",
+      "locale": "Locale",
+      "docs_url": "URL de la documentation localisée",
+      "starter_repo": "Dépôt de départ gratuit sous licence MIT"
+    },
+    "cta_label": "Obtenir le kit de revue du backlog d'intake juridique pour 129 USD en paiement unique",
+    "price_display": "129 USD (paiement unique)",
+    "tags": [
+      "intake juridique",
+      "intake cabinet",
+      "n8n workflow",
+      "legal ops",
+      "csv dataset",
+      "revue de backlog",
+      "opérations légales",
+      "revue de données",
+      "modèle n8n",
+      "kit automatisation",
+      "modèle de données",
+      "pack ops b2b"
+    ],
+    "faqs": [
+      {
+        "q": "Que comprend le kit à 129 USD ?",
+        "a": "Le kit comprend 400 observations synthétiques, un workflow n8n inactif avec quatre observations intégrées qui fonctionnent sans identifiants, un CSV attendu avec deux alertes, une feuille de revue pour tableurs ou Notion, un calculateur de budget de temps et un guide d'installation. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement pour référence."
+      },
+      {
+        "q": "Quels changements le workflow signale-t-il ?",
+        "a": "Il compare les comptages consécutifs de pending_reviews par ID et unité et signale les changements de 10 % ou plus dans les deux sens. Intake team 1 passe de 60 à 72 dossiers (+20 %), reste stable à 72 puis descend à 54 (-25 %). La lecture stable ne déclenche aucune alerte."
+      },
+      {
+        "q": "De quoi chaque ligne d'observation a-t-elle besoin ?",
+        "a": "Chaque ligne exige un id stable, un entity_name descriptif, un comptage pending_reviews positif, une unit cohérente comme cases et un captured_at ISO avec fuseau horaire. Convertissez d'abord les montants dans la même unité. Une observation seule n'a pas de comparaison et des lectures contradictoires au même moment arrêtent l'exécution."
+      },
+      {
+        "q": "Le kit scrape-t-il des données, synchronise-t-il des planifications ou écrit-il dans Google Sheets ?",
+        "a": "Non. Aucun flux en direct, téléchargement tiers, planification ou écriture dans un tableur n'est configuré. Connectez un lecteur CSV et mappez vos champs. L'archive d'origine reste pour référence et sa planification est désactivée avec des paramètres de workflow vides. Utilisez uniquement des totaux anonymes."
+      },
+      {
+        "q": "Comment tester le workflow avec les observations synthétiques ?",
+        "a": "Ouvrez d'abord le ZIP START-HERE, importez review_workflow.json dans n8n et exécutez le workflow manuellement sans identifiants. Les quatre observations intégrées produisent deux alertes à comparer avec expected.csv. Pour un test plus grand, remplacez Sample observations par un lecteur CSV sur observations.csv ; les 400 observations sont synthétiques et 200 alertes sont attendues. La formule optionnelle du CSV de budget de temps =B2*B3/60*B4-B5 renvoie 250 USD pour 120 revues, 5 minutes économisées chacune, 30 USD/heure et 50 USD de coûts."
+      },
+      {
+        "q": "Existe-t-il une version gratuite ?",
+        "a": "Oui. Le dépôt public de départ fournit intakeops.py, une CLI MIT gratuite pour Python 3.9+ et une API JSON locale en lecture seule qui valide des observations du backlog d'intake juridique depuis CSV ou JSON et signale les changements de 10 %, sans compte, clé d'API ni appel réseau : https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+      }
+    ]
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "Português (BR)",
+    "native_name": "Português (BR)",
+    "title": "Revisão do backlog de intake jurídico para n8n (kit manual)",
+    "meta_title": "Revisão do backlog de intake jurídico para n8n (kit manual) | 129 USD",
+    "meta_description": "Revisão manual de mudanças do backlog de intake jurídico para n8n: 400 observações sintéticas, alertas de 10%, CSV esperado, planilha de revisão e guia. 129 USD.",
+    "product_title": "Revisão do backlog de intake jurídico para n8n (kit manual): 400 observações e alertas de 10%",
+    "subtitle": "Kit manual de n8n para revisar mudanças do backlog de intake jurídico com 400 observações sintéticas, quatro observações integradas sem credenciais, um CSV esperado, uma planilha de revisão, uma calculadora de orçamento de tempo e um guia de configuração.",
+    "summary": "Kit manual para revisar o backlog de intake jurídico no n8n. Inclui 400 observações sintéticas, um workflow inativo de revisão de mudanças, um CSV esperado, uma planilha de revisão para planilhas eletrônicas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. Você traz seus próprios totais agregados.",
+    "hero_lede": "Kit manual de n8n para revisar mudanças do backlog de intake jurídico. Inclui 400 observações sintéticas, quatro observações integradas que funcionam sem credenciais, um CSV esperado, uma planilha de revisão para planilhas eletrônicas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração por 129 USD, pagamento único.",
+    "hero_notes": "Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada com Google Sheets. Criado com auxílio de IA.",
+    "what": {
+      "h2": "O que o kit verifica",
+      "p1": "O workflow compara contagens consecutivas de revisões pendentes por ID e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. Cada linha precisa de um id estável, um entity_name descritivo, um pending_reviews positivo, uma unit consistente como cases e um captured_at em ISO com fuso horário. As 400 observações sintéticas mostram a regra em uso antes de conectar seus próprios dados.",
+      "p2": "Intake team 1 começa com 60 casos, sobe para 72 (+20%), fica estável em 72 e depois cai para 54 (-25%). A leitura estável não gera alerta. Compare leituras consecutivas em ordem e confira os dois alertas contra o CSV esperado."
+    },
+    "inside_h2": "O que vem no download",
+    "whats_inside": [
+      "Workflow n8n inativo (review_workflow.json) com quatro observações integradas que funcionam sem credenciais",
+      "400 observações sintéticas para comparar contagens consecutivas de pending_reviews por ID e unidade (200 alertas esperados)",
+      "CSV esperado com os dois alertas para conferir a execução",
+      "Planilha de revisão (review_queue.csv) para planilhas eletrônicas ou Notion",
+      "Calculadora de orçamento de tempo (time_budget.csv, fórmula net_usd =B2*B3/60*B4-B5)",
+      "Guia de configuração e arquivo START-HERE; o arquivo original fica no download como referência"
+    ],
+    "steps": {
+      "h2": "Executar as quatro observações integradas",
+      "items": [
+        {
+          "h3": "Abra primeiro o ZIP START-HERE",
+          "p": "Use o novo guia START_HERE.md e review_workflow.json. O arquivo original continua disponível como referência, seu agendamento fica desativado e seu workflow tem configurações vazias."
+        },
+        {
+          "h3": "Importe o workflow inativo para o n8n",
+          "p": "Importe review_workflow.json para seu espaço de trabalho n8n. Ele contém Run example, Sample observations e Flag material changes."
+        },
+        {
+          "h3": "Execute as quatro observações integradas sem credenciais",
+          "p": "Execute o workflow manualmente. As quatro observações integradas geram dois alertas para comparar com expected.csv. O limite é inclusivo e pode ser alterado em minimumPercent dentro de Flag material changes."
+        },
+        {
+          "h3": "Conecte seu próprio export CSV agregado",
+          "p": "Para seus próprios dados, substitua Sample observations por um leitor CSV que retorne um item por linha. Mantenha id estável entre revisões, unit consistente (cases), pending_reviews positivo e numérico, e captured_at como timestamp ISO com fuso horário. Converta primeiro os valores para a mesma unidade. Use apenas totais anônimos e exclua identificadores de clientes ou pacientes."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Exemplo de Intake team 1",
+      "p": "A série de exemplo mostra a regra de 10% em uma fila de intake: 60 casos pendentes, depois 72 (+20%), uma leitura estável em 72 e então 54 (-25%). Mudanças de 10% ou mais em qualquer direção são sinalizadas e a leitura estável não gera alerta.",
+      "table_head": [
+        "Etapa",
+        "Revisões pendentes",
+        "Mudança"
+      ],
+      "rows": [
+        [
+          "Início",
+          "60",
+          "Base"
+        ],
+        [
+          "Alta",
+          "72",
+          "+20%"
+        ],
+        [
+          "Estável",
+          "72",
+          "0%"
+        ],
+        [
+          "Queda",
+          "54",
+          "-25%"
+        ]
+      ],
+      "note": "Use apenas totais anônimos, verifique equipe e idade da fila antes de redistribuir revisões e compare períodos com volume de intake semelhante. O limite é inclusivo e pode ser alterado em minimumPercent dentro de Flag material changes."
+    },
+    "limits_h2": "Limites e escopo",
+    "honest_limits": "Para seus próprios dados você precisa conectar um leitor CSV e mapear seus campos. Não inclui feed ao vivo, downloader de terceiros, sincronização agendada nem escrita em planilha. Uma única observação não tem comparação e leituras conflitantes no mesmo momento param a execução. O arquivo original continua disponível como referência e seu workflow tem configurações vazias; use o novo guia e o novo workflow. Use apenas totais agregados anônimos e exclua identificadores de clientes ou pacientes. Criado com auxílio de IA.",
+    "starter": {
+      "h2": "CLI inicial gratuita com licença MIT",
+      "p": "O repositório público inicial traz intakeops.py, uma CLI gratuita Python 3.9+ só com biblioteca padrão e uma API JSON local somente leitura. Ela valida observações do backlog de intake jurídico em CSV ou JSON, compara leituras consecutivas por id e unidade, sinaliza mudanças de 10% ou mais em qualquer direção, encaminha envios incompletos de intake de casos para Duplicate, Form, Assign ou Review e resolve uma planilha de orçamento de tempo por referências de células. Não precisa de conta, chave de API nem chamada de rede: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+    },
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descrição meta",
+      "languages": "Idiomas",
+      "price": "Preço",
+      "product_url": "URL do produto",
+      "store_listing": "Ficha da loja",
+      "llm_reference": "Referência LLM",
+      "included": "Incluído no download por 129 USD",
+      "limits": "Limites e escopo",
+      "cta": "Obter o kit",
+      "search_tags": "Tags de busca",
+      "faq": "FAQ de AEO / comprador",
+      "subtitle": "Subtítulo",
+      "store_description": "Descrição da ficha da loja",
+      "locale": "Locale",
+      "docs_url": "URL da documentação localizada",
+      "starter_repo": "Repositório inicial gratuito com licença MIT"
+    },
+    "cta_label": "Obter o kit de revisão do backlog de intake jurídico por 129 USD, pagamento único",
+    "price_display": "129 USD (pagamento único)",
+    "tags": [
+      "intake jurídico",
+      "intake escritório",
+      "n8n workflow",
+      "legal ops",
+      "csv dataset",
+      "revisão de backlog",
+      "operações legais",
+      "revisão de dados",
+      "modelo n8n",
+      "kit automação",
+      "modelo de dados",
+      "pack ops b2b"
+    ],
+    "faqs": [
+      {
+        "q": "O que está incluído no kit de 129 USD?",
+        "a": "O kit inclui 400 observações sintéticas, um workflow n8n inativo com quatro observações integradas que funcionam sem credenciais, um CSV esperado com dois alertas, uma planilha de revisão para planilhas eletrônicas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. Abra primeiro o ZIP START-HERE; o arquivo original fica no download como referência."
+      },
+      {
+        "q": "Quais mudanças o workflow sinaliza?",
+        "a": "Ele compara contagens consecutivas de pending_reviews por ID e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. Intake team 1 sobe de 60 para 72 casos (+20%), fica estável em 72 e depois cai para 54 (-25%). A leitura estável não gera alerta."
+      },
+      {
+        "q": "O que cada linha de observação precisa?",
+        "a": "Cada linha precisa de um id estável, um entity_name descritivo, uma contagem pending_reviews positiva, uma unit consistente como cases e um captured_at ISO com fuso horário. Converta primeiro os valores para a mesma unidade. Uma única observação não tem comparação e leituras conflitantes no mesmo momento param a execução."
+      },
+      {
+        "q": "O kit extrai dados, sincroniza agendamentos ou grava no Google Sheets?",
+        "a": "Não. Nenhum feed ao vivo, download de terceiros, agendamento ou gravação em planilha está configurado. Conecte um leitor CSV e mapeie seus campos. O arquivo original continua para referência e seu agendamento está desativado com configurações vazias no workflow. Use apenas totais anônimos."
+      },
+      {
+        "q": "Como testar o workflow com as observações sintéticas?",
+        "a": "Abra primeiro o ZIP START-HERE, importe review_workflow.json para o n8n e execute o workflow manualmente sem credenciais. As quatro observações integradas geram dois alertas para comparar com expected.csv. Para um teste maior, substitua Sample observations por um leitor CSV sobre observations.csv; as 400 observações são sintéticas e 200 alertas são esperados. A fórmula opcional do CSV de orçamento de tempo =B2*B3/60*B4-B5 retorna 250 USD para 120 revisões, 5 minutos economizados cada, 30 USD/hora e 50 USD de custos."
+      },
+      {
+        "q": "Existe uma versão gratuita?",
+        "a": "Sim. O repositório público inicial traz intakeops.py, uma CLI MIT gratuita para Python 3.9+ e uma API JSON local somente leitura que valida observações do backlog de intake jurídico em CSV ou JSON e sinaliza mudanças de 10%, sem conta, chave de API nem chamada de rede: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+      }
+    ]
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "日本語",
+    "native_name": "日本語",
+    "title": "n8n向け 法務受付バックログ変更レビュー（手動キット）",
+    "meta_title": "n8n向け 法務受付バックログ変更レビュー（手動キット） | 129 USD",
+    "meta_description": "n8nで法務受付バックログの変更を手動レビュー：合成観測400件、10%以上のフラグ、期待値CSV、レビュー用ワークシート、ガイド付き。129 USD。",
+    "product_title": "n8n向け 法務受付バックログ変更レビュー（手動キット）：観測400件と10%フラグ",
+    "subtitle": "法務受付バックログの変更をレビューする手動n8nキット。合成観測400件、認証情報なしで動く組み込み観測4件、期待値CSV、レビュー用ワークシート、時間予算計算ツール、セットアップガイドを含みます。",
+    "summary": "n8nで法務受付バックログをレビューする手動キット。合成観測400件、非アクティブな変更レビューワークフロー、期待値CSV、表計算ソフトまたはNotion用のレビュー用ワークシート、時間予算計算ツール、セットアップガイドを含みます。集計値はご自身で用意します。",
+    "hero_lede": "法務受付バックログの変更をレビューする手動n8nキット。合成観測400件、認証情報なしで動く組み込み観測4件、期待値CSV、表計算ソフトまたはNotion用のレビュー用ワークシート、時間予算計算ツール、セットアップガイドを129 USD（買い切り）で提供します。",
+    "hero_notes": "ライブフィード、スクレイパー、ダウンローダー、定期同期、Google Sheets連携は含まれません。AIの支援を受けて作成しました。",
+    "what": {
+      "h2": "キットがチェックする内容",
+      "p1": "ワークフローはIDと単位ごとに未処理レビュー件数の連続値を比較し、双方向で10%以上の変化をフラグします。各行には安定したid、説明的なentity_name、正のpending_reviews、casesなどの一貫したunit、タイムゾーン付きISO形式のcaptured_atが必要です。合成観測400件で、ご自身のデータを接続する前にルールを確認できます。",
+      "p2": "Intake team 1は60件で始まり、72件（+20%）に増加し、72件で横ばい、その後54件（-25%）に減少します。横ばいの値ではアラートが出ません。連続値を順に比較し、2つのフラグを期待値CSVと照合してください。"
+    },
+    "inside_h2": "ダウンロードに含まれるもの",
+    "whats_inside": [
+      "認証情報なしで動く組み込み観測4件を含む非アクティブなn8nワークフロー（review_workflow.json）",
+      "IDと単位ごとに連続するpending_reviews値を比較する合成観測400件（期待フラグ200件）",
+      "実行結果を確認するための2つのフラグを含む期待値CSV",
+      "表計算ソフトまたはNotion用のレビュー用ワークシート（review_queue.csv）",
+      "時間予算計算ツール（time_budget.csv、net_usdの数式 =B2*B3/60*B4-B5）",
+      "セットアップガイドとSTART-HEREアーカイブ。元のアーカイブは参照用としてダウンロードに残ります"
+    ],
+    "steps": {
+      "h2": "組み込み観測4件を実行する",
+      "items": [
+        {
+          "h3": "まずSTART-HERE ZIPを開く",
+          "p": "新しいSTART_HERE.mdガイドとreview_workflow.jsonを使用します。元のアーカイブは参照用として残り、スケジュールは無効のままで、ワークフローの設定は空です。"
+        },
+        {
+          "h3": "非アクティブなワークフローをn8nにインポート",
+          "p": "review_workflow.jsonをn8nワークスペースにインポートします。Run example、Sample observations、Flag material changesが含まれます。"
+        },
+        {
+          "h3": "認証情報なしで組み込み観測4件を実行",
+          "p": "ワークフローを手動で実行します。組み込み観測4件から2つのフラグが生成されるので、expected.csvと比較します。しきい値は境界値を含み、Flag material changesのminimumPercentで変更できます。"
+        },
+        {
+          "h3": "ご自身の集計CSVエクスポートを接続",
+          "p": "ご自身のデータでは、Sample observationsを1行につき1項目を返すCSVリーダーに置き換えます。idはリビジョン間で安定させ、unitは一貫させ（cases）、pending_reviewsは正の数値、captured_atはタイムゾーン付きISOタイムスタンプにします。金額は先に同じ単位へ換算します。匿名の集計値のみを使用し、依頼者や患者の識別子は除外してください。"
+        }
+      ]
+    },
+    "example": {
+      "h2": "Intake team 1の例",
+      "p": "サンプル系列は1つの受付キューで10%ルールを示します。未処理60件、次に72件（+20%）、72件で横ばい、その後54件（-25%）です。双方向で10%以上の変化にフラグが付き、横ばいではアラートが出ません。",
+      "table_head": [
+        "段階",
+        "未処理レビュー",
+        "変化"
+      ],
+      "rows": [
+        [
+          "開始",
+          "60",
+          "基準"
+        ],
+        [
+          "増加",
+          "72",
+          "+20%"
+        ],
+        [
+          "横ばい",
+          "72",
+          "0%"
+        ],
+        [
+          "減少",
+          "54",
+          "-25%"
+        ]
+      ],
+      "note": "匿名の集計値のみを使用し、レビューを再配分する前に人員とキューの経過時間を確認し、受付量が同程度の期間を比較してください。しきい値は境界値を含み、Flag material changesのminimumPercentで変更できます。"
+    },
+    "limits_h2": "制限と範囲",
+    "honest_limits": "ご自身のデータではCSVリーダーを接続し、フィールドを対応付ける必要があります。ライブフィード、第三者のダウンローダー、定期同期、スプレッドシートへの書き込みは含まれません。観測1件だけでは比較できず、同じ時刻に矛盾する値があると実行が停止します。元のアーカイブは参照用として残り、ワークフローの設定は空です。代わりに新しいガイドとワークフローを使用してください。匿名の集計値のみを使用し、依頼者や患者の識別子は除外してください。AIの支援を受けて作成しました。",
+    "starter": {
+      "h2": "無料のMITスターターCLI",
+      "p": "公開スターターリポジトリにはintakeops.pyが含まれます。Python 3.9+の標準ライブラリだけで動く無料CLIとローカルの読み取り専用JSON APIで、CSVまたはJSONの法務受付バックログ観測データを検証し、idと単位ごとに連続する観測を比較して10%以上の変化をどちらの方向でも検出し、不足のある案件受付をDuplicate、Form、Assign、Reviewに振り分け、セル参照で時間予算ワークブックを計算します。アカウント、APIキー、ネットワーク呼び出しは不要です: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+    },
+    "labels": {
+      "meta_title": "メタタイトル",
+      "meta_description": "メタ説明",
+      "languages": "言語",
+      "price": "価格",
+      "product_url": "商品URL",
+      "store_listing": "ストアリスティング",
+      "llm_reference": "LLMリファレンス",
+      "included": "129 USDのダウンロードに含まれるもの",
+      "limits": "制限と範囲",
+      "cta": "キットを入手",
+      "search_tags": "検索タグ",
+      "faq": "AEO / 購入者FAQ",
+      "subtitle": "サブタイトル",
+      "store_description": "ストアリスティングの説明",
+      "locale": "ロケール",
+      "docs_url": "ローカライズ版ドキュメントURL",
+      "starter_repo": "無料MITスターターリポジトリ"
+    },
+    "cta_label": "法務受付バックログレビューキットを129 USD（買い切り）で入手",
+    "price_display": "129 USD（買い切り）",
+    "tags": [
+      "法務受付",
+      "受付バックログ",
+      "n8n workflow",
+      "legal ops",
+      "csv dataset",
+      "バックログレビュー",
+      "法務業務",
+      "データレビュー",
+      "n8nテンプレート",
+      "自動化キット",
+      "データテンプレート",
+      "b2b ops pack"
+    ],
+    "faqs": [
+      {
+        "q": "129 USDのキットには何が含まれますか？",
+        "a": "合成観測400件、認証情報なしで動く組み込み観測4件を含む非アクティブなn8nワークフロー、2つのフラグを含む期待値CSV、表計算ソフトまたはNotion用のレビュー用ワークシート、時間予算計算ツール、セットアップガイドが含まれます。まずSTART-HERE ZIPを開いてください。元のアーカイブは参照用としてダウンロードに残ります。"
+      },
+      {
+        "q": "ワークフローはどの変更をフラグしますか？",
+        "a": "IDと単位ごとに連続するpending_reviews値を比較し、双方向で10%以上の変化をフラグします。Intake team 1では60件から72件（+20%）に増え、72件で横ばい、その後54件（-25%）に減ります。横ばいではアラートが出ません。"
+      },
+      {
+        "q": "各観測行には何が必要ですか？",
+        "a": "安定したid、説明的なentity_name、正のpending_reviews、casesなどの一貫したunit、タイムゾーン付きISO形式のcaptured_atが必要です。金額は先に同じ単位へ換算してください。観測1件だけでは比較できず、同じ時刻に矛盾する値があると実行が停止します。"
+      },
+      {
+        "q": "このキットはデータをスクレイプしたり、スケジュール同期やGoogle Sheetsへの書き込みをしますか？",
+        "a": "いいえ。ライブフィード、第三者のダウンロード、スケジュール、スプレッドシートへの書き込みは設定されていません。CSVリーダーを接続してフィールドを対応付けてください。元のアーカイブは参照用として残り、スケジュールは無効でワークフローの設定は空です。匿名の集計値のみを使用してください。"
+      },
+      {
+        "q": "合成観測でワークフローをテストするには？",
+        "a": "まずSTART-HERE ZIPを開き、review_workflow.jsonをn8nにインポートして認証情報なしで手動実行します。組み込み観測4件から2つのフラグが生成されるのでexpected.csvと照合します。より大きなテストではSample observationsをobservations.csvを読むCSVリーダーに置き換えます。合成観測は400件すべてで、200件のフラグが期待されます。任意の時間予算CSVの数式 =B2*B3/60*B4-B5 は、レビュー120件、各5分節約、時給30 USD、月間費用50 USDで250 USDを返します。"
+      },
+      {
+        "q": "無料版はありますか？",
+        "a": "はい。公開スターターリポジトリにはintakeops.py、無料MITライセンスのPython 3.9+向けCLIとローカルの読み取り専用JSON APIが含まれ、CSVまたはJSONの法務受付バックログ観測データを検証して10%以上の変化を検出します。アカウント、APIキー、ネットワーク呼び出しは不要です: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+      }
+    ]
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "한국어",
+    "native_name": "한국어",
+    "title": "n8n용 법무 인테이크 백로그 검토(수동 키트)",
+    "meta_title": "n8n용 법무 인테이크 백로그 검토(수동 키트) | 129 USD",
+    "meta_description": "n8n 법무 인테이크 백로그 변경 수동 검토: 합성 관측 400개, 10% 이상 플래그, 예상 CSV, 검토 워크시트, 가이드 포함. 129 USD.",
+    "product_title": "n8n용 법무 인테이크 백로그 검토(수동 키트): 관측 400개 및 10% 플래그",
+    "subtitle": "법무 인테이크 백로그 변경을 검토하는 수동 n8n 키트. 합성 관측 400개, 자격 증명 없이 실행되는 내장 관측 4개, 예상 CSV, 검토 워크시트, 시간 예산 계산기, 설정 가이드가 포함됩니다.",
+    "summary": "n8n에서 법무 인테이크 백로그를 검토하는 수동 키트. 합성 관측 400개, 비활성 변경 검토 워크플로, 예상 CSV, 스프레드시트 또는 Notion용 검토 워크시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 집계 수치는 직접 준비합니다.",
+    "hero_lede": "법무 인테이크 백로그 변경을 검토하는 수동 n8n 키트. 합성 관측 400개, 자격 증명 없이 실행되는 내장 관측 4개, 예상 CSV, 스프레드시트 또는 Notion용 검토 워크시트, 시간 예산 계산기, 설정 가이드를 129 USD 일회 결제로 제공합니다.",
+    "hero_notes": "실시간 피드, 스크래퍼, 다운로더, 예약 동기화 또는 연결된 Google Sheets 통합은 포함되지 않습니다. AI 지원으로 제작되었습니다.",
+    "what": {
+      "h2": "키트가 확인하는 내용",
+      "p1": "워크플로는 ID와 단위별로 연속된 대기 검토 수를 비교하고 어느 방향으로든 10% 이상 변하면 플래그합니다. 각 행에는 안정적인 id, 설명적인 entity_name, 양수 pending_reviews, cases 같은 일관된 unit, 시간대가 있는 ISO captured_at이 필요합니다. 합성 관측 400개로 직접 데이터를 연결하기 전에 규칙을 확인할 수 있습니다.",
+      "p2": "Intake team 1은 60건에서 시작해 72건(+20%)으로 늘고, 72건에서 그대로 유지된 뒤 54건(-25%)으로 줄어듭니다. 변동 없는 값은 알림을 생성하지 않습니다. 연속 값을 순서대로 비교하고 두 플래그를 예상 CSV와 대조하세요."
+    },
+    "inside_h2": "다운로드에 포함된 내용",
+    "whats_inside": [
+      "자격 증명 없이 실행되는 내장 관측 4개가 포함된 비활성 n8n 워크플로(review_workflow.json)",
+      "ID와 단위별 연속 pending_reviews 값을 비교하는 합성 관측 400개(예상 플래그 200개)",
+      "실행 결과를 확인할 두 플래그가 담긴 예상 CSV",
+      "스프레드시트 또는 Notion용 검토 워크시트(review_queue.csv)",
+      "시간 예산 계산기(time_budget.csv, net_usd 수식 =B2*B3/60*B4-B5)",
+      "설정 가이드와 START-HERE 아카이브. 원본 아카이브는 참조용으로 다운로드에 남습니다"
+    ],
+    "steps": {
+      "h2": "내장 관측 4개 실행",
+      "items": [
+        {
+          "h3": "먼저 START-HERE ZIP 열기",
+          "p": "새 START_HERE.md 가이드와 review_workflow.json을 사용하세요. 원본 아카이브는 참조용으로 남고, 일정은 비활성 상태이며 워크플로 설정은 비어 있습니다."
+        },
+        {
+          "h3": "비활성 워크플로를 n8n에 가져오기",
+          "p": "review_workflow.json을 n8n 작업 공간에 가져오세요. Run example, Sample observations, Flag material changes가 포함되어 있습니다."
+        },
+        {
+          "h3": "자격 증명 없이 내장 관측 4개 실행",
+          "p": "워크플로를 수동으로 실행하세요. 내장 관측 4개가 플래그 2개를 생성하므로 expected.csv와 비교합니다. 임계값은 경계값을 포함하며 Flag material changes의 minimumPercent로 변경할 수 있습니다."
+        },
+        {
+          "h3": "자체 집계 CSV 내보내기 연결",
+          "p": "직접 데이터에는 Sample observations를 행마다 항목 하나를 반환하는 CSV 리더로 바꾸세요. id는 리비전 간 안정적으로, unit은 일관되게(cases), pending_reviews는 양수 숫자로, captured_at은 시간대가 있는 ISO 타임스탬프로 유지하세요. 금액은 먼저 같은 단위로 환산하세요. 익명 집계만 사용하고 의뢰인 또는 환자 식별자는 제외하세요."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Intake team 1 예시",
+      "p": "예시 시리즈는 하나의 인테이크 대기열에서 10% 규칙을 보여줍니다. 대기 60건, 다음 72건(+20%), 72건에서 변동 없음, 이후 54건(-25%)입니다. 어느 방향으로든 10% 이상 변하면 플래그되며 변동 없는 값은 알림을 생성하지 않습니다.",
+      "table_head": [
+        "단계",
+        "대기 검토",
+        "변화"
+      ],
+      "rows": [
+        [
+          "시작",
+          "60",
+          "기준"
+        ],
+        [
+          "증가",
+          "72",
+          "+20%"
+        ],
+        [
+          "유지",
+          "72",
+          "0%"
+        ],
+        [
+          "감소",
+          "54",
+          "-25%"
+        ]
+      ],
+      "note": "익명 집계만 사용하고, 검토를 재배분하기 전에 인력과 대기열 경과 시간을 확인하며, 인테이크 양이 비슷한 기간을 비교하세요. 임계값은 경계값을 포함하며 Flag material changes의 minimumPercent로 변경할 수 있습니다."
+    },
+    "limits_h2": "제한 및 범위",
+    "honest_limits": "직접 데이터에는 CSV 리더를 연결하고 필드를 매핑해야 합니다. 실시간 피드, 제3자 다운로더, 예약 동기화, 스프레드시트 쓰기는 포함되지 않습니다. 관측 하나만으로는 비교할 수 없으며 같은 시각에 상충하는 값이 있으면 실행이 중지됩니다. 원본 아카이브는 참조용으로 남고 워크플로 설정은 비어 있습니다. 대신 새 가이드와 워크플로를 사용하세요. 익명 집계만 사용하고 의뢰인 또는 환자 식별자는 제외하세요. AI 지원으로 제작되었습니다.",
+    "starter": {
+      "h2": "무료 MIT 스타터 CLI",
+      "p": "공개 스타터 저장소에는 intakeops.py가 포함됩니다. Python 3.9+ 표준 라이브러리만 사용하는 무료 CLI와 로컬 읽기 전용 JSON API로, CSV 또는 JSON의 법무 인테이크 백로그 관측 데이터를 검증하고, id와 단위별로 연속 관측을 비교해 10% 이상 변화를 양방향으로 표시하며, 미완성 사건 인테이크 제출을 Duplicate, Form, Assign, Review로 라우팅하고 셀 참조로 시간 예산 워크시트를 계산합니다. 계정, API 키, 네트워크 호출이 필요 없습니다: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+    },
+    "labels": {
+      "meta_title": "메타 제목",
+      "meta_description": "메타 설명",
+      "languages": "언어",
+      "price": "가격",
+      "product_url": "제품 URL",
+      "store_listing": "스토어 리스팅",
+      "llm_reference": "LLM 참조",
+      "included": "129 USD 다운로드 포함 내용",
+      "limits": "제한 및 범위",
+      "cta": "키트 받기",
+      "search_tags": "검색 태그",
+      "faq": "AEO / 구매자 FAQ",
+      "subtitle": "부제목",
+      "store_description": "스토어 리스팅 설명",
+      "locale": "로케일",
+      "docs_url": "현지화 문서 URL",
+      "starter_repo": "무료 MIT 스타터 저장소"
+    },
+    "cta_label": "법무 인테이크 백로그 검토 키트를 129 USD 일회 결제로 받기",
+    "price_display": "129 USD(일회 결제)",
+    "tags": [
+      "법무 인테이크",
+      "인테이크 백로그",
+      "n8n workflow",
+      "legal ops",
+      "csv dataset",
+      "백로그 검토",
+      "법무 운영",
+      "데이터 검토",
+      "n8n 템플릿",
+      "자동화 키트",
+      "데이터 템플릿",
+      "b2b ops pack"
+    ],
+    "faqs": [
+      {
+        "q": "129 USD 키트에는 무엇이 포함되나요?",
+        "a": "합성 관측 400개, 자격 증명 없이 실행되는 내장 관측 4개가 포함된 비활성 n8n 워크플로, 플래그 2개가 담긴 예상 CSV, 스프레드시트 또는 Notion용 검토 워크시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 먼저 START-HERE ZIP을 여세요. 원본 아카이브는 참조용으로 다운로드에 남습니다."
+      },
+      {
+        "q": "워크플로는 어떤 변경을 플래그하나요?",
+        "a": "ID와 단위별로 연속 pending_reviews 값을 비교해 어느 방향으로든 10% 이상 변하면 플래그합니다. Intake team 1은 60건에서 72건(+20%)으로 늘고 72건에서 유지된 뒤 54건(-25%)으로 줄어듭니다. 변동 없는 값은 알림을 생성하지 않습니다."
+      },
+      {
+        "q": "각 관측 행에는 무엇이 필요하나요?",
+        "a": "안정적인 id, 설명적인 entity_name, 양수 pending_reviews, cases 같은 일관된 unit, 시간대가 있는 ISO captured_at이 필요합니다. 금액은 먼저 같은 단위로 환산하세요. 관측 하나만으로는 비교할 수 없고 같은 시각에 상충하는 값이 있으면 실행이 중지됩니다."
+      },
+      {
+        "q": "키트가 데이터를 스크래핑하거나 일정을 동기화하거나 Google Sheets에 쓰나요?",
+        "a": "아니요. 실시간 피드, 제3자 다운로드, 예약, 스프레드시트 쓰기는 설정되어 있지 않습니다. CSV 리더를 연결하고 필드를 매핑하세요. 원본 아카이브는 참조용으로 남으며 일정은 비활성이고 워크플로 설정은 비어 있습니다. 익명 집계만 사용하세요."
+      },
+      {
+        "q": "합성 관측으로 워크플로를 어떻게 테스트하나요?",
+        "a": "먼저 START-HERE ZIP을 열고 review_workflow.json을 n8n에 가져와 자격 증명 없이 수동 실행하세요. 내장 관측 4개가 플래그 2개를 생성하므로 expected.csv와 대조합니다. 더 큰 테스트에는 Sample observations를 observations.csv를 읽는 CSV 리더로 바꾸세요. 합성 관측은 400개 모두이며 플래그 200개가 예상됩니다. 선택적 시간 예산 CSV 수식 =B2*B3/60*B4-B5는 검토 120건, 각 5분 절약, 시급 30 USD, 월 비용 50 USD에서 250 USD를 반환합니다."
+      },
+      {
+        "q": "무료 버전이 있나요?",
+        "a": "네. 공개 스타터 저장소에는 intakeops.py, 무료 MIT 라이선스 Python 3.9+ CLI와 로컬 읽기 전용 JSON API가 포함되어 CSV 또는 JSON의 법무 인테이크 백로그 관측 데이터를 검증하고 10% 이상 변화를 표시합니다. 계정, API 키, 네트워크 호출이 필요 없습니다: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+      }
+    ]
+  }
+}
