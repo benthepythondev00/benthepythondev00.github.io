@@ -1,0 +1,1010 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "en",
+    "label": "English",
+    "native_name": "English",
+    "title": "Best Buy price export review for n8n (manual kit)",
+    "meta_title": "Best Buy price export review for n8n (manual kit) | $79",
+    "meta_description": "Manual n8n change review for shelf price: 500 synthetic observations, 10% change flags, expected CSV, review worksheet, time budget calculator and setup guide. $79.",
+    "product_title": "Best Buy price export review for n8n (manual kit): 500 observations & 10% flags",
+    "subtitle": "Manual n8n change review for shelf price with 500 synthetic observations, four credential-free built-in observations, an expected CSV, a review worksheet, a time budget calculator and a setup guide.",
+    "summary": "Manual Best Buy price export review kit for n8n. Includes 500 synthetic observations, an inactive change-review workflow, an expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. Bring your own data.",
+    "hero_lede": "A manual n8n change-review kit for shelf price exports. Includes 500 synthetic observations, four built-in observations that run without credentials, an expected CSV, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide for $79 one-time.",
+    "hero_notes": "No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. Not affiliated with Best Buy. Created with AI assistance.",
+    "what": {
+      "h2": "What the kit checks",
+      "p1": "The workflow compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. It checks that id, unit and captured_at are present and that shelf_price is positive and numeric. The 500 synthetic observations show the rule in use before you connect your own data.",
+      "p2": "Monitor SKU 42 1 starts at 300 USD, rises to 360 (+20%), stays flat, then falls to 270 (-25%). The flat reading produces no alert. Match model, condition and seller, and record membership prices as a separate series. A single observation has no comparison, and conflicting readings at one time stop the run."
+    },
+    "inside_h2": "What is in the download",
+    "whats_inside": [
+      "Inactive n8n workflow with four built-in observations that run without credentials",
+      "500 synthetic observations for comparing consecutive readings by ID and unit (250 expected flags)",
+      "Expected CSV with the two flags to check your run",
+      "Review worksheet for spreadsheets or Notion (review_queue.csv)",
+      "Time budget calculator (time_budget.csv)",
+      "Setup guide and START-HERE archive; the original archive stays in the download for reference"
+    ],
+    "steps": {
+      "h2": "Run the four built-in observations",
+      "items": [
+        {
+          "h3": "Open the START-HERE ZIP first",
+          "p": "Use the new setup guide and the new workflow. The original archive remains available for reference and its workflow has empty settings."
+        },
+        {
+          "h3": "Import the inactive workflow into n8n",
+          "p": "Import review_workflow.json into your n8n workspace and run it manually."
+        },
+        {
+          "h3": "Run the four built-in observations without credentials",
+          "p": "The four built-in observations run without credentials. Compare the two flags with the expected CSV."
+        },
+        {
+          "h3": "Connect your own CSV export",
+          "p": "For your own data, connect a CSV reader and map your fields. Keep id stable across revisions, unit consistent (USD), shelf_price positive and numeric, and captured_at an ISO timestamp with time zone."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Monitor SKU 42 1 example",
+      "p": "The sample series shows the 10% rule for one SKU: 300 USD, then 360 USD (+20%), a flat reading at 360 USD, then 270 USD (-25%). Changes of 10% or more in either direction are flagged, and the flat reading produces no alert.",
+      "table_head": [
+        "Stage",
+        "Shelf price (USD)",
+        "Change"
+      ],
+      "rows": [
+        [
+          "Start",
+          "300",
+          "Baseline"
+        ],
+        [
+          "Rise",
+          "360",
+          "+20%"
+        ],
+        [
+          "Flat",
+          "360",
+          "0%"
+        ],
+        [
+          "Fall",
+          "270",
+          "-25%"
+        ]
+      ],
+      "note": "Match model, condition and seller, and record membership prices as a separate series."
+    },
+    "limits_h2": "Limits and scope",
+    "honest_limits": "For your own data you must connect a CSV reader and map your fields. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. The original archive remains available for reference and its workflow has empty settings; use the new guide and workflow instead. Not affiliated with Best Buy. Created with AI assistance.",
+    "labels": {
+      "meta_title": "Meta title",
+      "meta_description": "Meta description",
+      "languages": "Languages",
+      "price": "Price",
+      "product_url": "Product URL",
+      "store_listing": "Store listing",
+      "llm_reference": "LLM reference",
+      "included": "Included in the $79 download",
+      "limits": "Limits and scope",
+      "cta": "Get the kit",
+      "search_tags": "Search tags",
+      "faq": "AEO / Buyer FAQ",
+      "subtitle": "Subtitle",
+      "store_description": "Store listing description",
+      "locale": "Locale",
+      "docs_url": "Localized docs URL"
+    },
+    "cta_label": "Get the $79 Best Buy price export review kit",
+    "price_display": "$79 USD one-time",
+    "tags": [
+      "best buy prices",
+      "price export review",
+      "n8n workflow",
+      "price monitor",
+      "price change alert",
+      "shelf price",
+      "price tracking",
+      "ecommerce ops",
+      "csv dataset",
+      "manual review",
+      "n8n template",
+      "best buy ops"
+    ],
+    "faqs": [
+      {
+        "q": "What is included in the $79 kit?",
+        "a": "The kit includes 500 synthetic observations in observations.csv, an inactive n8n workflow (review_workflow.json) with four built-in observations that run without credentials, an expected CSV (expected.csv) with two flags, a review worksheet (review_queue.csv) for spreadsheets or Notion, a time budget calculator (time_budget.csv) and a setup guide. Open the START-HERE ZIP first; the original archive remains in the download for reference."
+      },
+      {
+        "q": "Which changes does the workflow flag?",
+        "a": "The workflow compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. The threshold is inclusive and can be changed in minimumPercent. In the sample series, Monitor SKU 42 1 starts at 300 USD, rises to 360 (+20%), stays flat at 360 and then falls to 270 (-25%)."
+      },
+      {
+        "q": "What counts as a valid observation row?",
+        "a": "Each row needs a non-empty id, a unit, a positive numeric shelf_price and an ISO captured_at timestamp with time zone. Keep id stable across revisions and convert amounts to the same unit first. A single observation has no comparison, and conflicting readings at one time stop the run."
+      },
+      {
+        "q": "Does the kit scrape Best Buy or write to Google Sheets?",
+        "a": "No. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. For your own data you must connect a CSV reader and map your fields. Match model, condition and seller, and record membership prices as a separate series."
+      },
+      {
+        "q": "How does the time budget calculator work?",
+        "a": "time_budget.csv uses the formula =B2*B3/60*B4-B5. With 120 reviews, 5 minutes saved per review, $30 per hour and $50 in costs, the net value in B6 is $250. Replace B2 to B5 with measured inputs and enable formulas when you import the CSV."
+      }
+    ],
+    "companion": {
+      "h2": "Optional companion data source",
+      "p": "The separate benthepythondev/bestbuy-scraper actor on Apify exports Best Buy product prices by keyword, category or product URL and supports a monitor mode for price changes; $0.0025 per result and 161 total users as of 2026-12-20. It is not part of this $79 kit."
+    }
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "Deutsch",
+    "native_name": "Deutsch",
+    "title": "Best-Buy-Preisexport-Prüfung für n8n (manuelles Kit)",
+    "meta_title": "Best-Buy-Preisexport-Prüfung für n8n (manuelles Kit) | 79 USD",
+    "meta_description": "Manuelle n8n-Änderungsprüfung für Regalpreise: 500 synthetische Beobachtungen, 10-%-Flags, Expected-CSV, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Einrichtungsanleitung. 79 USD.",
+    "product_title": "Best-Buy-Preisexport-Prüfung für n8n (manuelles Kit): 500 Beobachtungen & 10-%-Flags",
+    "subtitle": "Manuelles n8n-Kit zur Änderungsprüfung von Regalpreisen mit 500 synthetischen Beobachtungen, vier eingebauten Beobachtungen ohne Zugangsdaten, einer Expected-CSV, einem Prüf-Arbeitsblatt, einem Zeitbudget-Rechner und einer Einrichtungsanleitung.",
+    "summary": "Manuelles Best-Buy-Preisexport-Prüf-Kit für n8n. Enthält 500 synthetische Beobachtungen, einen inaktiven Änderungsprüfungs-Workflow, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und eine Einrichtungsanleitung. Eigene Daten mitbringen.",
+    "hero_lede": "Ein manuelles n8n-Kit zur Änderungsprüfung von Regalpreis-Exporten. Enthält 500 synthetische Beobachtungen, vier eingebaute Beobachtungen ohne Zugangsdaten, eine Expected-CSV, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und eine Einrichtungsanleitung für einmalig 79 USD.",
+    "hero_notes": "Es sind kein Live-Feed, kein Scraper, kein Downloader, keine geplante Synchronisierung und keine verbundene Google-Sheets-Integration enthalten. Nicht mit Best Buy verbunden. Mit KI-Unterstützung erstellt.",
+    "what": {
+      "h2": "Was das Kit prüft",
+      "p1": "Der Workflow vergleicht aufeinanderfolgende Messwerte nach ID und Einheit und markiert Änderungen von 10 % oder mehr in beide Richtungen. Er prüft, ob id, unit und captured_at vorhanden sind und ob shelf_price positiv und numerisch ist. Die 500 synthetischen Beobachtungen zeigen die Regel im Einsatz, bevor eigene Daten angebunden werden.",
+      "p2": "Monitor SKU 42 1 startet bei 300 USD, steigt auf 360 (+20 %), bleibt flach und fällt dann auf 270 (-25 %). Die flache Messung löst keinen Alarm aus. Modell, Zustand und Verkäufer müssen übereinstimmen; Mitgliederpreise werden als separate Reihe erfasst. Eine einzelne Beobachtung hat keinen Vergleich, und widersprüchliche Messwerte zum selben Zeitpunkt brechen den Lauf ab."
+    },
+    "inside_h2": "Was im Download enthalten ist",
+    "whats_inside": [
+      "Inaktiver n8n-Workflow mit vier eingebauten Beobachtungen, die ohne Zugangsdaten laufen",
+      "500 synthetische Beobachtungen zum Vergleich aufeinanderfolgender Messwerte nach ID und Einheit (250 erwartete Flags)",
+      "Expected-CSV mit den zwei Flags zur Kontrolle des Laufs",
+      "Prüf-Arbeitsblatt für Tabellen oder Notion (review_queue.csv)",
+      "Zeitbudget-Rechner (time_budget.csv)",
+      "Einrichtungsanleitung und START-HERE-Archiv; das ursprüngliche Archiv bleibt als Referenz im Download"
+    ],
+    "steps": {
+      "h2": "Die vier eingebauten Beobachtungen ausführen",
+      "items": [
+        {
+          "h3": "Zuerst das START-HERE-ZIP öffnen",
+          "p": "Nutze die neue Einrichtungsanleitung und den neuen Workflow. Das ursprüngliche Archiv bleibt als Referenz verfügbar und sein Workflow hat leere Einstellungen."
+        },
+        {
+          "h3": "Den inaktiven Workflow in n8n importieren",
+          "p": "Importiere review_workflow.json in deinen n8n-Workspace und führe ihn manuell aus."
+        },
+        {
+          "h3": "Die vier eingebauten Beobachtungen ohne Zugangsdaten ausführen",
+          "p": "Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten. Vergleiche die zwei Flags mit der Expected-CSV."
+        },
+        {
+          "h3": "Eigenen CSV-Export anbinden",
+          "p": "Für eigene Daten verbinde einen CSV-Reader und ordne deine Felder zu. Halte id über Revisionen stabil, die Einheit konsistent (USD), shelf_price positiv und numerisch und captured_at als ISO-Zeitstempel mit Zeitzone."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Beispiel Monitor SKU 42 1",
+      "p": "Die Beispielreihe zeigt die 10-%-Regel für eine SKU: 300 USD, dann 360 USD (+20 %), eine flache Messung bei 360 USD und dann 270 USD (-25 %). Änderungen von 10 % oder mehr in beide Richtungen werden markiert, die flache Messung löst keinen Alarm aus.",
+      "table_head": [
+        "Phase",
+        "Regalpreis (USD)",
+        "Änderung"
+      ],
+      "rows": [
+        [
+          "Start",
+          "300",
+          "Basiswert"
+        ],
+        [
+          "Anstieg",
+          "360",
+          "+20 %"
+        ],
+        [
+          "Flach",
+          "360",
+          "0 %"
+        ],
+        [
+          "Rückgang",
+          "270",
+          "-25 %"
+        ]
+      ],
+      "note": "Modell, Zustand und Verkäufer müssen übereinstimmen; Mitgliederpreise werden als separate Reihe erfasst."
+    },
+    "limits_h2": "Grenzen und Umfang",
+    "honest_limits": "Für eigene Daten musst du einen CSV-Reader anbinden und deine Felder zuordnen. Es sind kein Live-Feed, kein Scraper, kein Downloader, keine geplante Synchronisierung und keine verbundene Google-Sheets-Integration enthalten. Das ursprüngliche Archiv bleibt als Referenz verfügbar und sein Workflow hat leere Einstellungen; nutze stattdessen die neue Anleitung und den neuen Workflow. Nicht mit Best Buy verbunden. Mit KI-Unterstützung erstellt.",
+    "labels": {
+      "meta_title": "Meta-Titel",
+      "meta_description": "Meta-Beschreibung",
+      "languages": "Sprachen",
+      "price": "Preis",
+      "product_url": "Produkt-URL",
+      "store_listing": "Store-Eintrag",
+      "llm_reference": "LLM-Referenz",
+      "included": "Im 79-USD-Download enthalten",
+      "limits": "Grenzen und Umfang",
+      "cta": "Kit holen",
+      "search_tags": "Suchbegriffe",
+      "faq": "AEO / Käufer-FAQ",
+      "subtitle": "Untertitel",
+      "store_description": "Store-Beschreibung",
+      "locale": "Locale",
+      "docs_url": "Lokalisierte Dokumentations-URL"
+    },
+    "cta_label": "Best-Buy-Preisexport-Prüf-Kit für 79 USD einmalig holen",
+    "price_display": "79 USD (Einmalzahlung)",
+    "tags": [
+      "best buy preise",
+      "preisexport prüfung",
+      "n8n workflow",
+      "preis monitor",
+      "preis alarm",
+      "regalpreis",
+      "preisverfolgung",
+      "ecommerce ops",
+      "csv dataset",
+      "manuelle prüfung",
+      "n8n template",
+      "best buy ops"
+    ],
+    "faqs": [
+      {
+        "q": "Was ist im 79-USD-Kit enthalten?",
+        "a": "Das Kit enthält 500 synthetische Beobachtungen in observations.csv, einen inaktiven n8n-Workflow (review_workflow.json) mit vier eingebauten Beobachtungen ohne Zugangsdaten, eine Expected-CSV (expected.csv) mit zwei Flags, ein Prüf-Arbeitsblatt (review_queue.csv) für Tabellen oder Notion, einen Zeitbudget-Rechner (time_budget.csv) und eine Einrichtungsanleitung. Öffne zuerst das START-HERE-ZIP; das ursprüngliche Archiv bleibt als Referenz im Download."
+      },
+      {
+        "q": "Welche Änderungen markiert der Workflow?",
+        "a": "Der Workflow vergleicht aufeinanderfolgende Messwerte nach ID und Einheit und markiert Änderungen von 10 % oder mehr in beide Richtungen. Der Schwellenwert ist inklusiv und kann in minimumPercent geändert werden. In der Beispielreihe startet Monitor SKU 42 1 bei 300 USD, steigt auf 360 (+20 %), bleibt flach bei 360 und fällt dann auf 270 (-25 %)."
+      },
+      {
+        "q": "Was gilt als gültige Beobachtungszeile?",
+        "a": "Jede Zeile braucht eine nicht leere id, eine Einheit, einen positiven numerischen shelf_price und einen ISO-Zeitstempel captured_at mit Zeitzone. Halte id über Revisionen stabil und rechne Beträge zuerst auf dieselbe Einheit um. Eine einzelne Beobachtung hat keinen Vergleich, und widersprüchliche Messwerte zum selben Zeitpunkt brechen den Lauf ab."
+      },
+      {
+        "q": "Scrapt das Kit Best Buy oder schreibt es in Google Sheets?",
+        "a": "Nein. Es sind kein Live-Feed, kein Scraper, kein Downloader, keine geplante Synchronisierung und keine verbundene Google-Sheets-Integration enthalten. Für eigene Daten musst du einen CSV-Reader anbinden und deine Felder zuordnen. Modell, Zustand und Verkäufer müssen übereinstimmen; Mitgliederpreise werden als separate Reihe erfasst."
+      },
+      {
+        "q": "Wie funktioniert der Zeitbudget-Rechner?",
+        "a": "time_budget.csv nutzt die Formel =B2*B3/60*B4-B5. Bei 120 Prüfungen, 5 Minuten Ersparnis pro Prüfung, 30 USD pro Stunde und 50 USD Kosten beträgt der Nettowert in B6 250 USD. Ersetze B2 bis B5 durch gemessene Werte und aktiviere Formeln beim CSV-Import."
+      }
+    ],
+    "companion": {
+      "h2": "Optionale Begleitdatenquelle",
+      "p": "Der separate Actor benthepythondev/bestbuy-scraper auf Apify exportiert Best-Buy-Preise nach Keyword, Kategorie oder Produkt-URL und unterstützt einen Monitor-Modus für Preisänderungen; 0,0025 USD pro Ergebnis und 161 Nutzer insgesamt (Stand 2026-12-20). Er ist nicht Teil dieses 79-USD-Kits."
+    }
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "Español",
+    "native_name": "Español",
+    "title": "Revisión de exportación de precios de Best Buy para n8n (kit manual)",
+    "meta_title": "Revisión de exportación de precios de Best Buy para n8n (kit manual) | 79 USD",
+    "meta_description": "Kit manual de n8n para revisar cambios de precio de estantería: 500 observaciones sintéticas, alertas del 10 %, CSV esperado, hoja de revisión, calculadora de tiempo y guía de configuración. 79 USD.",
+    "product_title": "Revisión de exportación de precios de Best Buy para n8n (kit manual): 500 observaciones y alertas del 10 %",
+    "subtitle": "Kit manual de n8n para revisar cambios de precio de estantería con 500 observaciones sintéticas, cuatro observaciones integradas sin credenciales, un CSV esperado, una hoja de revisión, una calculadora de tiempo y una guía de configuración.",
+    "summary": "Kit manual de revisión de exportaciones de precios de Best Buy para n8n. Incluye 500 observaciones sintéticas, un flujo de trabajo inactivo de revisión de cambios, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de tiempo y una guía de configuración. Trae tus propios datos.",
+    "hero_lede": "Kit manual de n8n para revisar cambios en exportaciones de precio de estantería. Incluye 500 observaciones sintéticas, cuatro observaciones integradas que funcionan sin credenciales, un CSV esperado, una hoja de revisión para hojas de cálculo o Notion, una calculadora de tiempo y una guía de configuración por 79 USD (pago único).",
+    "hero_notes": "No se incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Sin afiliación con Best Buy. Creado con asistencia de IA.",
+    "what": {
+      "h2": "Qué revisa el kit",
+      "p1": "El flujo compara lecturas consecutivas por ID y unidad y marca cambios de 10 % o más en cualquier dirección. Comprueba que id, unit y captured_at existan y que shelf_price sea positivo y numérico. Las 500 observaciones sintéticas muestran la regla en uso antes de conectar tus datos.",
+      "p2": "Monitor SKU 42 1 empieza en 300 USD, sube a 360 (+20 %), se mantiene estable y luego baja a 270 (-25 %). La lectura estable no genera alerta. Haz coincidir modelo, condición y vendedor, y registra los precios de membresía como una serie aparte. Una sola observación no tiene comparación y las lecturas conflictivas a la misma hora detienen la ejecución."
+    },
+    "inside_h2": "Qué incluye la descarga",
+    "whats_inside": [
+      "Flujo de trabajo inactivo de n8n con cuatro observaciones integradas que funcionan sin credenciales",
+      "500 observaciones sintéticas para comparar lecturas consecutivas por ID y unidad (250 alertas esperadas)",
+      "CSV esperado con las dos alertas para comprobar tu ejecución",
+      "Hoja de revisión para hojas de cálculo o Notion (review_queue.csv)",
+      "Calculadora de tiempo (time_budget.csv)",
+      "Guía de configuración y archivo START-HERE; el archivo original permanece en la descarga para referencia"
+    ],
+    "steps": {
+      "h2": "Ejecuta las cuatro observaciones integradas",
+      "items": [
+        {
+          "h3": "Abre primero el ZIP START-HERE",
+          "p": "Usa la nueva guía de configuración y el nuevo flujo de trabajo. El archivo original sigue disponible como referencia y su flujo tiene ajustes vacíos."
+        },
+        {
+          "h3": "Importa el flujo inactivo en n8n",
+          "p": "Importa review_workflow.json en tu espacio de n8n y ejecútalo manualmente."
+        },
+        {
+          "h3": "Ejecuta las cuatro observaciones integradas sin credenciales",
+          "p": "Las cuatro observaciones integradas funcionan sin credenciales. Compara las dos alertas con el CSV esperado."
+        },
+        {
+          "h3": "Conecta tu propia exportación CSV",
+          "p": "Para tus datos, conecta un lector CSV y asigna tus campos. Mantén id estable entre revisiones, la unidad coherente (USD), shelf_price positivo y numérico y captured_at como marca de tiempo ISO con zona horaria."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Ejemplo Monitor SKU 42 1",
+      "p": "La serie de muestra muestra la regla del 10 % para un SKU: 300 USD, luego 360 USD (+20 %), una lectura estable en 360 USD y después 270 USD (-25 %). Los cambios de 10 % o más en cualquier dirección se marcan y la lectura estable no genera alerta.",
+      "table_head": [
+        "Etapa",
+        "Precio de estantería (USD)",
+        "Cambio"
+      ],
+      "rows": [
+        [
+          "Inicio",
+          "300",
+          "Base"
+        ],
+        [
+          "Subida",
+          "360",
+          "+20 %"
+        ],
+        [
+          "Estable",
+          "360",
+          "0 %"
+        ],
+        [
+          "Bajada",
+          "270",
+          "-25 %"
+        ]
+      ],
+      "note": "Haz coincidir modelo, condición y vendedor, y registra los precios de membresía como una serie aparte."
+    },
+    "limits_h2": "Límites y alcance",
+    "honest_limits": "Para tus propios datos debes conectar un lector CSV y asignar tus campos. No se incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. El archivo original sigue disponible como referencia y su flujo tiene ajustes vacíos; usa la nueva guía y el nuevo flujo. Sin afiliación con Best Buy. Creado con asistencia de IA.",
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descripción meta",
+      "languages": "Idiomas",
+      "price": "Precio",
+      "product_url": "URL del producto",
+      "store_listing": "Ficha de tienda",
+      "llm_reference": "Referencia para LLM",
+      "included": "Incluido en la descarga de 79 USD",
+      "limits": "Límites y alcance",
+      "cta": "Obtener el kit",
+      "search_tags": "Etiquetas de búsqueda",
+      "faq": "Preguntas frecuentes de compradores / AEO",
+      "subtitle": "Subtítulo",
+      "store_description": "Descripción de la ficha",
+      "locale": "Idioma",
+      "docs_url": "URL de documentación localizada"
+    },
+    "cta_label": "Obtén el kit de revisión de precios de Best Buy por 79 USD",
+    "price_display": "79 USD (pago único)",
+    "tags": [
+      "precios best buy",
+      "revisión de precios",
+      "n8n workflow",
+      "monitor de precios",
+      "alerta de precio",
+      "precio estante",
+      "seguimiento precios",
+      "ecommerce ops",
+      "csv dataset",
+      "revisión manual",
+      "n8n template",
+      "best buy ops"
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué incluye el kit de 79 USD?",
+        "a": "El kit incluye 500 observaciones sintéticas en observations.csv, un flujo de trabajo inactivo de n8n (review_workflow.json) con cuatro observaciones integradas que funcionan sin credenciales, un CSV esperado (expected.csv) con dos alertas, una hoja de revisión (review_queue.csv) para hojas de cálculo o Notion, una calculadora de tiempo (time_budget.csv) y una guía de configuración. Abre primero el ZIP START-HERE; el archivo original permanece en la descarga como referencia."
+      },
+      {
+        "q": "¿Qué cambios marca el flujo de trabajo?",
+        "a": "El flujo compara lecturas consecutivas por ID y unidad y marca cambios de 10 % o más en cualquier dirección. El umbral es inclusivo y se puede cambiar en minimumPercent. En la serie de muestra, Monitor SKU 42 1 empieza en 300 USD, sube a 360 (+20 %), sigue estable en 360 y luego baja a 270 (-25 %)."
+      },
+      {
+        "q": "¿Qué cuenta como una fila de observación válida?",
+        "a": "Cada fila necesita un id no vacío, una unidad, un shelf_price positivo y numérico y un captured_at ISO con zona horaria. Mantén id estable entre revisiones y convierte los importes a la misma unidad primero. Una sola observación no tiene comparación y las lecturas conflictivas a la misma hora detienen la ejecución."
+      },
+      {
+        "q": "¿El kit extrae datos de Best Buy o escribe en Google Sheets?",
+        "a": "No. No se incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Para tus datos debes conectar un lector CSV y asignar tus campos. Haz coincidir modelo, condición y vendedor, y registra los precios de membresía como una serie aparte."
+      },
+      {
+        "q": "¿Cómo funciona la calculadora de tiempo?",
+        "a": "time_budget.csv usa la fórmula =B2*B3/60*B4-B5. Con 120 revisiones, 5 minutos ahorrados por revisión, 30 USD por hora y 50 USD de costos, el valor neto en B6 es 250 USD. Reemplaza B2 a B5 con datos medidos y activa las fórmulas al importar el CSV."
+      }
+    ],
+    "companion": {
+      "h2": "Fuente de datos complementaria opcional",
+      "p": "El actor independiente benthepythondev/bestbuy-scraper en Apify exporta precios de Best Buy por palabra clave, categoría o URL de producto y admite un modo de monitorización de cambios de precio; 0,0025 USD por resultado y 161 usuarios en total (a 20 de diciembre de 2026). No forma parte de este kit de 79 USD."
+    }
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "Français",
+    "native_name": "Français",
+    "title": "Revue des exports de prix Best Buy pour n8n (kit manuel)",
+    "meta_title": "Revue des exports de prix Best Buy pour n8n (kit manuel) | 79 USD",
+    "meta_description": "Kit n8n manuel pour revoir les variations de prix en rayon : 500 observations synthétiques, alertes à 10 %, CSV attendu, feuille de revue, calculateur de temps et guide d'installation. 79 USD.",
+    "product_title": "Revue des exports de prix Best Buy pour n8n (kit manuel) : 500 observations et alertes à 10 %",
+    "subtitle": "Kit n8n manuel pour revoir les variations de prix en rayon avec 500 observations synthétiques, quatre observations intégrées sans identifiants, un CSV attendu, une feuille de revue, un calculateur de temps et un guide d'installation.",
+    "summary": "Kit manuel de revue des exports de prix Best Buy pour n8n. Comprend 500 observations synthétiques, un workflow de revue des variations inactif, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation. Apportez vos propres données.",
+    "hero_lede": "Kit n8n manuel pour revoir les variations dans les exports de prix en rayon. Comprend 500 observations synthétiques, quatre observations intégrées qui fonctionnent sans identifiants, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation pour 79 USD en paiement unique.",
+    "hero_notes": "Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou intégration Google Sheets connectée n'est inclus. Sans affiliation avec Best Buy. Créé avec l'assistance de l'IA.",
+    "what": {
+      "h2": "Ce que le kit vérifie",
+      "p1": "Le workflow compare des relevés consécutifs par ID et unité et signale les variations de 10 % ou plus dans les deux sens. Il vérifie que id, unit et captured_at sont présents et que shelf_price est positif et numérique. Les 500 observations synthétiques montrent la règle en action avant de connecter vos données.",
+      "p2": "Monitor SKU 42 1 commence à 300 USD, monte à 360 (+20 %), reste stable, puis descend à 270 (-25 %). Le relevé stable ne déclenche aucune alerte. Faites correspondre le modèle, l'état et le vendeur, et enregistrez les prix membres dans une série distincte. Une seule observation n'a pas de comparaison, et des relevés contradictoires au même instant arrêtent l'exécution."
+    },
+    "inside_h2": "Ce que contient le téléchargement",
+    "whats_inside": [
+      "Workflow n8n inactif avec quatre observations intégrées qui fonctionnent sans identifiants",
+      "500 observations synthétiques pour comparer des relevés consécutifs par ID et unité (250 alertes attendues)",
+      "CSV attendu avec les deux alertes pour contrôler votre exécution",
+      "Feuille de revue pour tableurs ou Notion (review_queue.csv)",
+      "Calculateur de temps (time_budget.csv)",
+      "Guide d'installation et archive START-HERE ; l'archive d'origine reste dans le téléchargement pour référence"
+    ],
+    "steps": {
+      "h2": "Exécutez les quatre observations intégrées",
+      "items": [
+        {
+          "h3": "Ouvrez d'abord le ZIP START-HERE",
+          "p": "Utilisez le nouveau guide d'installation et le nouveau workflow. L'archive d'origine reste disponible pour référence et son workflow a des paramètres vides."
+        },
+        {
+          "h3": "Importez le workflow inactif dans n8n",
+          "p": "Importez review_workflow.json dans votre espace de travail n8n et exécutez-le manuellement."
+        },
+        {
+          "h3": "Exécutez les quatre observations intégrées sans identifiants",
+          "p": "Les quatre observations intégrées fonctionnent sans identifiants. Comparez les deux alertes avec le CSV attendu."
+        },
+        {
+          "h3": "Connectez votre propre export CSV",
+          "p": "Pour vos données, connectez un lecteur CSV et mappez vos champs. Gardez id stable entre les révisions, l'unité cohérente (USD), shelf_price positif et numérique, et captured_at un horodatage ISO avec fuseau horaire."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Exemple Monitor SKU 42 1",
+      "p": "La série d'exemple montre la règle des 10 % pour un SKU : 300 USD, puis 360 USD (+20 %), un relevé stable à 360 USD, puis 270 USD (-25 %). Les variations de 10 % ou plus dans les deux sens sont signalées et le relevé stable ne déclenche aucune alerte.",
+      "table_head": [
+        "Étape",
+        "Prix en rayon (USD)",
+        "Variation"
+      ],
+      "rows": [
+        [
+          "Départ",
+          "300",
+          "Base"
+        ],
+        [
+          "Hausse",
+          "360",
+          "+20 %"
+        ],
+        [
+          "Stable",
+          "360",
+          "0 %"
+        ],
+        [
+          "Baisse",
+          "270",
+          "-25 %"
+        ]
+      ],
+      "note": "Faites correspondre le modèle, l'état et le vendeur, et enregistrez les prix membres dans une série distincte."
+    },
+    "limits_h2": "Limites et périmètre",
+    "honest_limits": "Pour vos propres données, vous devez connecter un lecteur CSV et mapper vos champs. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou intégration Google Sheets connectée n'est inclus. L'archive d'origine reste disponible pour référence et son workflow a des paramètres vides ; utilisez le nouveau guide et le nouveau workflow. Sans affiliation avec Best Buy. Créé avec l'assistance de l'IA.",
+    "labels": {
+      "meta_title": "Titre méta",
+      "meta_description": "Description méta",
+      "languages": "Langues",
+      "price": "Prix",
+      "product_url": "URL du produit",
+      "store_listing": "Fiche boutique",
+      "llm_reference": "Référence pour LLM",
+      "included": "Inclus dans le téléchargement à 79 USD",
+      "limits": "Limites et périmètre",
+      "cta": "Obtenir le kit",
+      "search_tags": "Mots-clés de recherche",
+      "faq": "FAQ acheteurs / AEO",
+      "subtitle": "Sous-titre",
+      "store_description": "Description de la fiche",
+      "locale": "Langue",
+      "docs_url": "URL de documentation localisée"
+    },
+    "cta_label": "Obtenir le kit de revue des prix Best Buy pour 79 USD",
+    "price_display": "79 USD (paiement unique)",
+    "tags": [
+      "prix best buy",
+      "revue des prix",
+      "n8n workflow",
+      "veille des prix",
+      "alerte prix",
+      "prix en rayon",
+      "suivi des prix",
+      "ecommerce ops",
+      "csv dataset",
+      "revue manuelle",
+      "n8n template",
+      "best buy ops"
+    ],
+    "faqs": [
+      {
+        "q": "Que contient le kit à 79 USD ?",
+        "a": "Le kit comprend 500 observations synthétiques dans observations.csv, un workflow n8n inactif (review_workflow.json) avec quatre observations intégrées qui fonctionnent sans identifiants, un CSV attendu (expected.csv) avec deux alertes, une feuille de revue (review_queue.csv) pour tableurs ou Notion, un calculateur de temps (time_budget.csv) et un guide d'installation. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement pour référence."
+      },
+      {
+        "q": "Quelles variations le workflow signale-t-il ?",
+        "a": "Le workflow compare des relevés consécutifs par ID et unité et signale les variations de 10 % ou plus dans les deux sens. Le seuil est inclusif et peut être modifié dans minimumPercent. Dans la série d'exemple, Monitor SKU 42 1 commence à 300 USD, monte à 360 (+20 %), reste stable à 360 puis descend à 270 (-25 %)."
+      },
+      {
+        "q": "Qu'est-ce qu'une ligne d'observation valide ?",
+        "a": "Chaque ligne a besoin d'un id non vide, d'une unité, d'un shelf_price positif et numérique et d'un captured_at ISO avec fuseau horaire. Gardez id stable entre les révisions et convertissez d'abord les montants dans la même unité. Une seule observation n'a pas de comparaison, et des relevés contradictoires au même instant arrêtent l'exécution."
+      },
+      {
+        "q": "Le kit extrait-il des données Best Buy ou écrit-il dans Google Sheets ?",
+        "a": "Non. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou intégration Google Sheets connectée n'est inclus. Pour vos données, vous devez connecter un lecteur CSV et mapper vos champs. Faites correspondre le modèle, l'état et le vendeur, et enregistrez les prix membres dans une série distincte."
+      },
+      {
+        "q": "Comment fonctionne le calculateur de temps ?",
+        "a": "time_budget.csv utilise la formule =B2*B3/60*B4-B5. Avec 120 revues, 5 minutes gagnées par revue, 30 USD par heure et 50 USD de coûts, la valeur nette en B6 est de 250 USD. Remplacez B2 à B5 par des valeurs mesurées et activez les formules lors de l'import du CSV."
+      }
+    ],
+    "companion": {
+      "h2": "Source de données complémentaire facultative",
+      "p": "L'actor distinct benthepythondev/bestbuy-scraper sur Apify exporte les prix Best Buy par mot-clé, catégorie ou URL de produit et prend en charge un mode de suivi des variations de prix ; 0,0025 USD par résultat et 161 utilisateurs au total (au 20 décembre 2026). Il ne fait pas partie de ce kit à 79 USD."
+    }
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "Português (BR)",
+    "native_name": "Português (BR)",
+    "title": "Revisão de exportação de preços da Best Buy para n8n (kit manual)",
+    "meta_title": "Revisão de exportação de preços da Best Buy para n8n (kit manual) | 79 USD",
+    "meta_description": "Kit manual de n8n para revisar mudanças de preço de prateleira: 500 observações sintéticas, alertas de 10%, CSV esperado, planilha de revisão, calculadora de tempo e guia de configuração. 79 USD.",
+    "product_title": "Revisão de exportação de preços da Best Buy para n8n (kit manual): 500 observações e alertas de 10%",
+    "subtitle": "Kit manual de n8n para revisar mudanças de preço de prateleira com 500 observações sintéticas, quatro observações integradas sem credenciais, um CSV esperado, uma planilha de revisão, uma calculadora de tempo e um guia de configuração.",
+    "summary": "Kit manual de revisão de exportações de preços da Best Buy para n8n. Inclui 500 observações sintéticas, um fluxo de trabalho inativo de revisão de mudanças, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração. Traga seus próprios dados.",
+    "hero_lede": "Kit manual de n8n para revisar mudanças em exportações de preço de prateleira. Inclui 500 observações sintéticas, quatro observações integradas que rodam sem credenciais, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração por 79 USD em pagamento único.",
+    "hero_notes": "Nenhum feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada com o Google Sheets está incluído. Sem afiliação com a Best Buy. Criado com assistência de IA.",
+    "what": {
+      "h2": "O que o kit verifica",
+      "p1": "O fluxo compara leituras consecutivas por ID e unidade e marca mudanças de 10% ou mais em qualquer direção. Ele verifica se id, unit e captured_at existem e se shelf_price é positivo e numérico. As 500 observações sintéticas mostram a regra em uso antes de você conectar seus dados.",
+      "p2": "Monitor SKU 42 1 começa em 300 USD, sobe para 360 (+20%), fica estável e depois cai para 270 (-25%). A leitura estável não gera alerta. Combine modelo, condição e vendedor, e registre preços de associação como uma série separada. Uma única observação não tem comparação, e leituras conflitantes no mesmo horário interrompem a execução."
+    },
+    "inside_h2": "O que está no download",
+    "whats_inside": [
+      "Fluxo de trabalho inativo do n8n com quatro observações integradas que rodam sem credenciais",
+      "500 observações sintéticas para comparar leituras consecutivas por ID e unidade (250 alertas esperados)",
+      "CSV esperado com os dois alertas para conferir sua execução",
+      "Planilha de revisão para planilhas ou Notion (review_queue.csv)",
+      "Calculadora de tempo (time_budget.csv)",
+      "Guia de configuração e arquivo START-HERE; o arquivo original permanece no download para referência"
+    ],
+    "steps": {
+      "h2": "Execute as quatro observações integradas",
+      "items": [
+        {
+          "h3": "Abra primeiro o ZIP START-HERE",
+          "p": "Use o novo guia de configuração e o novo fluxo de trabalho. O arquivo original continua disponível como referência e seu fluxo tem configurações vazias."
+        },
+        {
+          "h3": "Importe o fluxo inativo para o n8n",
+          "p": "Importe review_workflow.json para o seu espaço de trabalho no n8n e execute manualmente."
+        },
+        {
+          "h3": "Execute as quatro observações integradas sem credenciais",
+          "p": "As quatro observações integradas rodam sem credenciais. Compare os dois alertas com o CSV esperado."
+        },
+        {
+          "h3": "Conecte sua própria exportação CSV",
+          "p": "Para seus dados, conecte um leitor CSV e mapeie seus campos. Mantenha id estável entre revisões, unidade consistente (USD), shelf_price positivo e numérico e captured_at como carimbo de data e hora ISO com fuso horário."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Exemplo Monitor SKU 42 1",
+      "p": "A série de exemplo mostra a regra de 10% para um SKU: 300 USD, depois 360 USD (+20%), uma leitura estável em 360 USD e depois 270 USD (-25%). Mudanças de 10% ou mais em qualquer direção são marcadas e a leitura estável não gera alerta.",
+      "table_head": [
+        "Etapa",
+        "Preço de prateleira (USD)",
+        "Mudança"
+      ],
+      "rows": [
+        [
+          "Início",
+          "300",
+          "Base"
+        ],
+        [
+          "Alta",
+          "360",
+          "+20%"
+        ],
+        [
+          "Estável",
+          "360",
+          "0%"
+        ],
+        [
+          "Queda",
+          "270",
+          "-25%"
+        ]
+      ],
+      "note": "Combine modelo, condição e vendedor, e registre preços de associação como uma série separada."
+    },
+    "limits_h2": "Limites e escopo",
+    "honest_limits": "Para seus próprios dados você precisa conectar um leitor CSV e mapear seus campos. Nenhum feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada com o Google Sheets está incluído. O arquivo original continua disponível como referência e seu fluxo tem configurações vazias; use o novo guia e o novo fluxo. Sem afiliação com a Best Buy. Criado com assistência de IA.",
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descrição meta",
+      "languages": "Idiomas",
+      "price": "Preço",
+      "product_url": "URL do produto",
+      "store_listing": "Anúncio na loja",
+      "llm_reference": "Referência para LLM",
+      "included": "Incluído no download de 79 USD",
+      "limits": "Limites e escopo",
+      "cta": "Obter o kit",
+      "search_tags": "Tags de busca",
+      "faq": "Perguntas frequentes do comprador / AEO",
+      "subtitle": "Subtítulo",
+      "store_description": "Descrição do anúncio",
+      "locale": "Idioma",
+      "docs_url": "URL da documentação localizada"
+    },
+    "cta_label": "Obtenha o kit de revisão de preços da Best Buy por 79 USD",
+    "price_display": "79 USD (pagamento único)",
+    "tags": [
+      "preços best buy",
+      "revisão de preços",
+      "n8n workflow",
+      "monitor de preços",
+      "alerta de preço",
+      "preço prateleira",
+      "rastreio de preços",
+      "ecommerce ops",
+      "csv dataset",
+      "revisão manual",
+      "n8n template",
+      "best buy ops"
+    ],
+    "faqs": [
+      {
+        "q": "O que está incluído no kit de 79 USD?",
+        "a": "O kit inclui 500 observações sintéticas em observations.csv, um fluxo de trabalho inativo do n8n (review_workflow.json) com quatro observações integradas que rodam sem credenciais, um CSV esperado (expected.csv) com dois alertas, uma planilha de revisão (review_queue.csv) para planilhas ou Notion, uma calculadora de tempo (time_budget.csv) e um guia de configuração. Abra primeiro o ZIP START-HERE; o arquivo original permanece no download para referência."
+      },
+      {
+        "q": "Quais mudanças o fluxo de trabalho marca?",
+        "a": "O fluxo compara leituras consecutivas por ID e unidade e marca mudanças de 10% ou mais em qualquer direção. O limite é inclusivo e pode ser alterado em minimumPercent. Na série de exemplo, Monitor SKU 42 1 começa em 300 USD, sobe para 360 (+20%), fica estável em 360 e depois cai para 270 (-25%)."
+      },
+      {
+        "q": "O que conta como uma linha de observação válida?",
+        "a": "Cada linha precisa de um id não vazio, uma unidade, um shelf_price positivo e numérico e um captured_at ISO com fuso horário. Mantenha id estável entre revisões e converta os valores para a mesma unidade primeiro. Uma única observação não tem comparação, e leituras conflitantes no mesmo horário interrompem a execução."
+      },
+      {
+        "q": "O kit extrai dados da Best Buy ou grava no Google Sheets?",
+        "a": "Não. Nenhum feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada com o Google Sheets está incluído. Para seus dados você precisa conectar um leitor CSV e mapear seus campos. Combine modelo, condição e vendedor, e registre preços de associação como uma série separada."
+      },
+      {
+        "q": "Como funciona a calculadora de tempo?",
+        "a": "time_budget.csv usa a fórmula =B2*B3/60*B4-B5. Com 120 revisões, 5 minutos economizados por revisão, 30 USD por hora e 50 USD em custos, o valor líquido em B6 é 250 USD. Substitua B2 a B5 por valores medidos e ative as fórmulas ao importar o CSV."
+      }
+    ],
+    "companion": {
+      "h2": "Fonte de dados complementar opcional",
+      "p": "O actor separado benthepythondev/bestbuy-scraper no Apify exporta preços da Best Buy por palavra-chave, categoria ou URL de produto e oferece um modo de monitoramento de mudanças de preço; 0,0025 USD por resultado e 161 usuários no total (em 20 de dezembro de 2026). Ele não faz parte deste kit de 79 USD."
+    }
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "日本語",
+    "native_name": "日本語",
+    "title": "Best Buy価格エクスポートレビュー for n8n（マニュアルキット）",
+    "meta_title": "Best Buy価格エクスポートレビュー for n8n（マニュアルキット） | 79 USD",
+    "meta_description": "n8n向けの店頭価格の変更を手動でレビューするキット。500件の合成観測、10%変動フラグ、期待値CSV、レビュー用シート、時間予算計算、セットアップガイド付き。79 USD。",
+    "product_title": "Best Buy価格エクスポートレビュー for n8n（マニュアルキット）：500件の観測と10%フラグ",
+    "subtitle": "店頭価格の変更をレビューするn8n手動キット。500件の合成観測、認証情報なしで実行できる4件の組み込み観測、期待値CSV、レビュー用シート、時間予算計算、セットアップガイドを含みます。",
+    "summary": "Best Buyの価格エクスポートをレビューするn8n向け手動キット。500件の合成観測、停止状態の変更レビューワークフロー、期待値CSV、表計算またはNotion用のレビューシート、時間予算計算、セットアップガイドを含みます。ご自身のデータを持ち込んでください。",
+    "hero_lede": "店頭価格エクスポートの変更をレビューするn8n手動キット。500件の合成観測、認証情報なしで実行できる4件の組み込み観測、期待値CSV、表計算またはNotion用のレビューシート、時間予算計算、セットアップガイドを79 USDの一回払いで提供します。",
+    "hero_notes": "ライブフィード、スクレーパー、ダウンローダー、定期同期、接続済みのGoogle Sheets連携は含まれません。Best Buyとは提携していません。AIの支援を受けて作成しました。",
+    "what": {
+      "h2": "キットが確認する内容",
+      "p1": "ワークフローはIDと単位ごとに連続する観測値を比較し、どちらの方向でも10%以上の変動をフラグします。id、unit、captured_atが存在し、shelf_priceが正の数値であることを確認します。500件の合成観測で、ご自身のデータを接続する前にルールの動作を確認できます。",
+      "p2": "Monitor SKU 42 1は300 USDから始まり、360（+20%）に上がり、横ばいの後、270（-25%）に下がります。横ばいの観測ではアラートは出ません。モデル、状態、販売店を一致させ、会員価格は別シリーズとして記録してください。観測が1件だけの場合は比較対象がなく、同じ時刻に矛盾する観測があると実行が停止します。"
+    },
+    "inside_h2": "ダウンロード内容",
+    "whats_inside": [
+      "認証情報なしで実行できる4件の組み込み観測を含む停止状態のn8nワークフロー",
+      "IDと単位ごとに連続観測を比較する500件の合成観測（期待フラグ250件）",
+      "実行結果を確認する2件のフラグを含む期待値CSV",
+      "表計算またはNotion用のレビューシート（review_queue.csv）",
+      "時間予算計算（time_budget.csv）",
+      "セットアップガイドとSTART-HEREアーカイブ。元のアーカイブは参照用としてダウンロード内に残ります"
+    ],
+    "steps": {
+      "h2": "4件の組み込み観測を実行する",
+      "items": [
+        {
+          "h3": "最初にSTART-HERE ZIPを開く",
+          "p": "新しいセットアップガイドと新しいワークフローを使用してください。元のアーカイブは参照用に残っており、そのワークフローの設定は空です。"
+        },
+        {
+          "h3": "停止状態のワークフローをn8nにインポートする",
+          "p": "review_workflow.jsonをn8nワークスペースにインポートし、手動で実行します。"
+        },
+        {
+          "h3": "認証情報なしで4件の組み込み観測を実行する",
+          "p": "4件の組み込み観測は認証情報なしで実行できます。2件のフラグを期待値CSVと比較してください。"
+        },
+        {
+          "h3": "ご自身のCSVエクスポートを接続する",
+          "p": "ご自身のデータにはCSVリーダーを接続し、フィールドをマッピングします。idは改訂間で安定させ、単位は一貫（USD）、shelf_priceは正の数値、captured_atはタイムゾーン付きISOタイムスタンプにします。"
+        }
+      ]
+    },
+    "example": {
+      "h2": "Monitor SKU 42 1の例",
+      "p": "サンプル系列は1つのSKUで10%ルールを示します。300 USD、次に360 USD（+20%）、360 USDで横ばい、その後270 USD（-25%）です。どちらの方向でも10%以上の変動がフラグされ、横ばいの観測ではアラートは出ません。",
+      "table_head": [
+        "段階",
+        "店頭価格（USD）",
+        "変動"
+      ],
+      "rows": [
+        [
+          "開始",
+          "300",
+          "基準"
+        ],
+        [
+          "上昇",
+          "360",
+          "+20%"
+        ],
+        [
+          "横ばい",
+          "360",
+          "0%"
+        ],
+        [
+          "下落",
+          "270",
+          "-25%"
+        ]
+      ],
+      "note": "モデル、状態、販売店を一致させ、会員価格は別シリーズとして記録してください。"
+    },
+    "limits_h2": "制限と範囲",
+    "honest_limits": "ご自身のデータにはCSVリーダーを接続し、フィールドをマッピングする必要があります。ライブフィード、スクレーパー、ダウンローダー、定期同期、接続済みのGoogle Sheets連携は含まれません。元のアーカイブは参照用に残っており、そのワークフローの設定は空です。新しいガイドとワークフローを使用してください。Best Buyとは提携していません。AIの支援を受けて作成しました。",
+    "labels": {
+      "meta_title": "メタタイトル",
+      "meta_description": "メタディスクリプション",
+      "languages": "言語",
+      "price": "価格",
+      "product_url": "商品URL",
+      "store_listing": "ストア掲載文",
+      "llm_reference": "LLMリファレンス",
+      "included": "79 USDダウンロードに含まれるもの",
+      "limits": "制限と範囲",
+      "cta": "キットを入手",
+      "search_tags": "検索タグ",
+      "faq": "購入者向けFAQ / AEO",
+      "subtitle": "サブタイトル",
+      "store_description": "ストア説明文",
+      "locale": "ロケール",
+      "docs_url": "ローカライズ版ドキュメントURL"
+    },
+    "cta_label": "79 USDでBest Buy価格エクスポートレビューキットを入手",
+    "price_display": "79 USD（一回払い）",
+    "tags": [
+      "best buy 価格",
+      "価格エクスポート",
+      "n8n workflow",
+      "価格モニター",
+      "価格変動アラート",
+      "店頭価格",
+      "価格追跡",
+      "ecommerce ops",
+      "csv dataset",
+      "手動レビュー",
+      "n8n template",
+      "best buy ops"
+    ],
+    "faqs": [
+      {
+        "q": "79 USDのキットには何が含まれますか？",
+        "a": "キットにはobservations.csvの500件の合成観測、認証情報なしで実行できる4件の組み込み観測を含む停止状態のn8nワークフロー（review_workflow.json）、2件のフラグを含む期待値CSV（expected.csv）、表計算またはNotion用のレビューシート（review_queue.csv）、時間予算計算（time_budget.csv）、セットアップガイドが含まれます。最初にSTART-HERE ZIPを開き、元のアーカイブは参照用に残ります。"
+      },
+      {
+        "q": "ワークフローはどの変動をフラグしますか？",
+        "a": "ワークフローはIDと単位ごとに連続する観測値を比較し、どちらの方向でも10%以上の変動をフラグします。しきい値は境界値を含み、minimumPercentで変更できます。サンプル系列では、Monitor SKU 42 1は300 USDから始まり、360（+20%）に上がり、360で横ばい、その後270（-25%）に下がります。"
+      },
+      {
+        "q": "有効な観測行とは何ですか？",
+        "a": "各行には空でないid、unit、正の数値のshelf_price、タイムゾーン付きのISO形式captured_atが必要です。idは改訂間で安定させ、金額を先に同じ単位へ換算してください。観測が1件だけの場合は比較対象がなく、同じ時刻に矛盾する観測があると実行が停止します。"
+      },
+      {
+        "q": "キットはBest BuyをスクレイプしたりGoogle Sheetsに書き込みますか？",
+        "a": "いいえ。ライブフィード、スクレーパー、ダウンローダー、定期同期、接続済みのGoogle Sheets連携は含まれません。ご自身のデータにはCSVリーダーを接続し、フィールドをマッピングする必要があります。モデル、状態、販売店を一致させ、会員価格は別シリーズとして記録してください。"
+      },
+      {
+        "q": "時間予算計算はどのように使いますか？",
+        "a": "time_budget.csvは=B2*B3/60*B4-B5の式を使用します。120件のレビュー、1件あたり5分の節約、時給30 USD、コスト50 USDの場合、B6の純額は250 USDです。B2からB5を実測値に置き換え、CSVインポート時に数式を有効にしてください。"
+      }
+    ],
+    "companion": {
+      "h2": "任意の補助データソース",
+      "p": "別製品のApify上のbenthepythondev/bestbuy-scraperは、キーワード、カテゴリ、商品URLでBest Buyの価格をエクスポートし、価格変動のモニターモードに対応しています。1結果あたり0.0025 USD、総ユーザー数161人（2026年12月20日時点）。この79 USDキットには含まれません。"
+    }
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "한국어",
+    "native_name": "한국어",
+    "title": "n8n용 Best Buy 가격 내보내기 검토(매뉴얼 키트)",
+    "meta_title": "n8n용 Best Buy 가격 내보내기 검토(매뉴얼 키트) | 79 USD",
+    "meta_description": "n8n용 진열 가격 변경 수동 검토 키트. 500개 합성 관측, 10% 변화 플래그, 예상 CSV, 검토 시트, 시간 예산 계산기, 설정 가이드 포함. 79 USD.",
+    "product_title": "n8n용 Best Buy 가격 내보내기 검토(매뉴얼 키트): 500개 관측 및 10% 플래그",
+    "subtitle": "진열 가격 변경을 검토하는 n8n 매뉴얼 키트. 500개 합성 관측, 자격 증명 없이 실행되는 4개 기본 관측, 예상 CSV, 검토 시트, 시간 예산 계산기, 설정 가이드 포함.",
+    "summary": "Best Buy 가격 내보내기를 검토하는 n8n용 매뉴얼 키트. 500개 합성 관측, 비활성 변경 검토 워크플로, 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드 포함. 직접 준비한 데이터를 사용하세요.",
+    "hero_lede": "진열 가격 내보내기의 변경을 검토하는 n8n 매뉴얼 키트. 500개 합성 관측, 자격 증명 없이 실행되는 4개 기본 관측, 예상 CSV, 스프레드시트 또는 Notion용 검토 시트, 시간 예산 계산기, 설정 가이드를 79 USD 일회 결제로 제공합니다.",
+    "hero_notes": "실시간 피드, 스크래퍼, 다운로더, 예약 동기화 또는 연결된 Google Sheets 통합은 포함되지 않습니다. Best Buy와 제휴하지 않았습니다. AI 지원으로 제작했습니다.",
+    "what": {
+      "h2": "키트가 확인하는 내용",
+      "p1": "워크플로는 ID와 단위별로 연속 관측을 비교하고 양방향 모두 10% 이상 변화를 플래그합니다. id, unit, captured_at이 있는지와 shelf_price가 양수이며 숫자인지 확인합니다. 500개 합성 관측으로 데이터를 연결하기 전에 규칙의 작동을 확인할 수 있습니다.",
+      "p2": "Monitor SKU 42 1은 300 USD에서 시작해 360(+20%)으로 오르고, 보합을 유지한 뒤 270(-25%)으로 내립니다. 보합 관측은 알림을 만들지 않습니다. 모델, 상태, 판매자를 일치시키고 회원 가격은 별도 시리즈로 기록하세요. 관측이 하나뿐이면 비교가 없으며, 같은 시각의 상충하는 관측은 실행을 중단합니다."
+    },
+    "inside_h2": "다운로드에 포함된 내용",
+    "whats_inside": [
+      "자격 증명 없이 실행되는 4개 기본 관측이 포함된 비활성 n8n 워크플로",
+      "ID와 단위별 연속 관측 비교용 500개 합성 관측(예상 플래그 250개)",
+      "실행을 확인할 두 플래그가 담긴 예상 CSV",
+      "스프레드시트 또는 Notion용 검토 시트(review_queue.csv)",
+      "시간 예산 계산기(time_budget.csv)",
+      "설정 가이드 및 START-HERE 아카이브. 원본 아카이브는 참고용으로 다운로드에 남습니다"
+    ],
+    "steps": {
+      "h2": "4개 기본 관측 실행",
+      "items": [
+        {
+          "h3": "먼저 START-HERE ZIP 열기",
+          "p": "새 설정 가이드와 새 워크플로를 사용하세요. 원본 아카이브는 참고용으로 남아 있으며 그 워크플로의 설정은 비어 있습니다."
+        },
+        {
+          "h3": "비활성 워크플로를 n8n에 가져오기",
+          "p": "review_workflow.json을 n8n 작업 공간으로 가져와 수동으로 실행합니다."
+        },
+        {
+          "h3": "자격 증명 없이 4개 기본 관측 실행하기",
+          "p": "4개 기본 관측은 자격 증명 없이 실행됩니다. 두 플래그를 예상 CSV와 비교하세요."
+        },
+        {
+          "h3": "내 CSV 내보내기 연결하기",
+          "p": "내 데이터에는 CSV 리더를 연결하고 필드를 매핑하세요. id는 버전 간에 안정적으로 유지하고, 단위는 일관되게(USD), shelf_price는 양수 숫자로, captured_at은 시간대가 있는 ISO 타임스탬프로 유지하세요."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Monitor SKU 42 1 예시",
+      "p": "샘플 시리즈는 SKU 하나에 대한 10% 규칙을 보여줍니다. 300 USD, 다음 360 USD(+20%), 360 USD에서 보합, 그다음 270 USD(-25%)입니다. 양방향 모두 10% 이상 변화가 플래그되며 보합 관측은 알림을 만들지 않습니다.",
+      "table_head": [
+        "단계",
+        "진열 가격(USD)",
+        "변화"
+      ],
+      "rows": [
+        [
+          "시작",
+          "300",
+          "기준"
+        ],
+        [
+          "상승",
+          "360",
+          "+20%"
+        ],
+        [
+          "보합",
+          "360",
+          "0%"
+        ],
+        [
+          "하락",
+          "270",
+          "-25%"
+        ]
+      ],
+      "note": "모델, 상태, 판매자를 일치시키고 회원 가격은 별도 시리즈로 기록하세요."
+    },
+    "limits_h2": "한계와 범위",
+    "honest_limits": "내 데이터에는 CSV 리더를 연결하고 필드를 매핑해야 합니다. 실시간 피드, 스크래퍼, 다운로더, 예약 동기화 또는 연결된 Google Sheets 통합은 포함되지 않습니다. 원본 아카이브는 참고용으로 남아 있으며 그 워크플로의 설정은 비어 있습니다. 새 가이드와 워크플로를 사용하세요. Best Buy와 제휴하지 않았습니다. AI 지원으로 제작했습니다.",
+    "labels": {
+      "meta_title": "메타 제목",
+      "meta_description": "메타 설명",
+      "languages": "언어",
+      "price": "가격",
+      "product_url": "제품 URL",
+      "store_listing": "스토어 등록 정보",
+      "llm_reference": "LLM 참조",
+      "included": "79 USD 다운로드 포함 항목",
+      "limits": "한계와 범위",
+      "cta": "키트 받기",
+      "search_tags": "검색 태그",
+      "faq": "구매자 FAQ / AEO",
+      "subtitle": "부제목",
+      "store_description": "스토어 설명",
+      "locale": "로케일",
+      "docs_url": "현지화 문서 URL"
+    },
+    "cta_label": "79 USD로 Best Buy 가격 내보내기 검토 키트 받기",
+    "price_display": "79 USD(일회 결제)",
+    "tags": [
+      "best buy 가격",
+      "가격 내보내기 검토",
+      "n8n workflow",
+      "가격 모니터",
+      "가격 변동 알림",
+      "진열 가격",
+      "가격 추적",
+      "ecommerce ops",
+      "csv dataset",
+      "수동 검토",
+      "n8n template",
+      "best buy ops"
+    ],
+    "faqs": [
+      {
+        "q": "79 USD 키트에는 무엇이 포함되나요?",
+        "a": "키트에는 observations.csv의 500개 합성 관측, 자격 증명 없이 실행되는 4개 기본 관측이 포함된 비활성 n8n 워크플로(review_workflow.json), 두 플래그가 담긴 예상 CSV(expected.csv), 스프레드시트 또는 Notion용 검토 시트(review_queue.csv), 시간 예산 계산기(time_budget.csv), 설정 가이드가 포함됩니다. 먼저 START-HERE ZIP을 열고 원본 아카이브는 참고용으로 다운로드에 남습니다."
+      },
+      {
+        "q": "워크플로는 어떤 변화를 플래그하나요?",
+        "a": "워크플로는 ID와 단위별로 연속 관측을 비교하고 양방향 모두 10% 이상 변화를 플래그합니다. 임계값은 경계값을 포함하며 minimumPercent에서 변경할 수 있습니다. 샘플 시리즈에서 Monitor SKU 42 1은 300 USD에서 시작해 360(+20%)으로 오르고, 360에서 보합을 유지한 뒤 270(-25%)으로 내립니다."
+      },
+      {
+        "q": "유효한 관측 행은 무엇인가요?",
+        "a": "각 행에는 비어 있지 않은 id, 단위, 양수 숫자 shelf_price, 시간대가 있는 ISO captured_at이 필요합니다. id는 버전 간에 안정적으로 유지하고 금액을 먼저 같은 단위로 환산하세요. 관측이 하나뿐이면 비교가 없으며, 같은 시각의 상충하는 관측은 실행을 중단합니다."
+      },
+      {
+        "q": "키트가 Best Buy를 스크래핑하거나 Google Sheets에 쓰나요?",
+        "a": "아니요. 실시간 피드, 스크래퍼, 다운로더, 예약 동기화 또는 연결된 Google Sheets 통합은 포함되지 않습니다. 내 데이터에는 CSV 리더를 연결하고 필드를 매핑해야 합니다. 모델, 상태, 판매자를 일치시키고 회원 가격은 별도 시리즈로 기록하세요."
+      },
+      {
+        "q": "시간 예산 계산기는 어떻게 작동하나요?",
+        "a": "time_budget.csv는 =B2*B3/60*B4-B5 수식을 사용합니다. 리뷰 120건, 건당 5분 절약, 시급 30 USD, 비용 50 USD이면 B6의 순가는 250 USD입니다. B2부터 B5를 측정값으로 바꾸고 CSV 가져오기 시 수식을 활성화하세요."
+      }
+    ],
+    "companion": {
+      "h2": "선택적 보조 데이터 소스",
+      "p": "별도 제품인 Apify의 benthepythondev/bestbuy-scraper는 키워드, 카테고리 또는 제품 URL로 Best Buy 가격을 내보내고 가격 변동 모니터 모드를 지원합니다. 결과당 0.0025 USD, 총 사용자 161명(2026년 12월 20일 기준). 이 79 USD 키트에는 포함되지 않습니다."
+    }
+  }
+}
