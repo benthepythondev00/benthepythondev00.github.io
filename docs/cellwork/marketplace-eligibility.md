@@ -143,3 +143,85 @@ Supporting listing facts read on 2026-12-20:
 - Submitted: no.
 - Verified new public listing: no.
 - Paid destination sales: 0. Source Gumroad remains live at $79 with 0 sales on 2026-12-20.
+# Cross-List Marketplace Eligibility Audit: Cellwork - Small Business & Trade Bookkeeping Suite (Excel + Google Sheets + PDF)
+
+Date: 2026-12-20
+Product ID: `gumroad:D68dp6QdXhRmq6cTPsKCIQ==`
+Live source URL: https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite
+
+## 1. Product Verification (File Type, Source, Existing Storefronts, Rights)
+
+- Actual file type: digital ZIP archive, `cellwork-trade-bookkeeping-suite.zip`, 245,487 bytes, SHA-256 `76c97d336c5cff5596c8055dac208c7e7fea8e8c52717b4c0d927c109eb170c7`, downloaded from the Gumroad product API and inspected with Python zipfile on 2026-12-20. Not an ebook, printed book, PLR bundle, or resale-rights product.
+- Archive contents: `trade-bookkeeping-suite/en/` and `trade-bookkeeping-suite/de/` each hold an Excel workbook (.xlsx, 11 tabs: Dashboard/Uebersicht, Job Costing/Auftragskalkulation, Estimate Calc/Angebotsrechner, Income Ledger/Einnahmen, Expense Ledger/Ausgaben, Monthly P&L/Monats-GuV, Tax & VAT Reserve/Steuer_Ruecklage, Invoices & AR/Rechnungen_OP, Crew Timesheet/Stundenzettel, Vehicle & Tools/Fahrzeug_Werkzeug, Import Guide/Anleitung), a Google Sheets import .xlsx with the same 11 tabs, 11 CSV tab files, `GOOGLE_SHEETS_IMPORT_GUIDE.md`, a 100-page A4 PDF (English 204,672 bytes; German 206,383 bytes; both `%PDF-1.4` with EOF), and `manifest.json`.
+- Source: original product authored and published by Ben (`benthepythondev00`). The free 3-tab starter builder exists in this repo at `scripts/build_cellwork_trade_starter.py`, the free starter workbook is `cellwork/trade-bookkeeping/cellwork-trade-pl-starter.xlsx` (5,787 bytes), and the live Gumroad product is published at $29 one-time with tags `small business`, `google sheets`, `bookkeeping excel`, `job costing`, `profit loss sheet`, `contractor profit`, `trade estimator`.
+- Existing storefronts and discovery surfaces:
+  - Gumroad live source listing (HTTP 200, published, $29 one-time, 0 sales on 2026-12-20): https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite
+  - Gumroad 3-suite bundle ($79): https://benthepythondev.gumroad.com/l/cellwork-all-three-suite
+  - Owned Listingrail pack page (HTTP 200, canonical, meta robots `index,follow`): https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/
+  - Owned GitHub Pages guide (HTTP 200, meta robots `noindex,follow` after repo commit `12350df`): https://benthepythondev00.github.io/cellwork/trade-bookkeeping/
+  - Owned free calculator (HTTP 200): https://benthepythondev00.github.io/cellwork/calculators/trade-profit/
+  - Books catalog twins: https://benthepythondev00.github.io/books/cellwork-trade-bookkeeping-suite.md, `books/catalog.json`, `books/llms.txt`
+  - Pinterest 2:3 Rich Pin assets and catalog feeds: `packs/cellwork-trade-bookkeeping-suite/`
+  - No Whop listing and no Etsy listing found for this exact product on 2026-12-20.
+- Distribution rights: 100% original work by Ben with full non-exclusive resale rights as the author. Buyers receive a single-business-use license (use and edit for their own business, no resale or redistribution); this is not a PLR or resale-rights product. Gumroad is non-exclusive and the product can be cross-listed. No third-party stock assets or upstream open-source license obligations were found in the archive.
+- Reusable existing assets: the paid ZIP (kept on Gumroad, not copied into this public repo), the free 3-tab starter workbook, the 1280x720 cover at `covers/cellwork-trade-bookkeeping-suite.png`, three 1400x2100 2:3 mockups in `packs/cellwork-trade-bookkeeping-suite/`, and the existing product copy.
+
+## 2. Destination-by-Destination Eligibility Matrix
+
+### Indexed Searchable Marketplaces
+
+| Destination | Verdict | Exact Product Check (2026-12-20) | Seller Access (Bulgaria / EU) | Fees | Exclusivity & Rights | Prohibited Content, Originality, AI Disclosure, Duplicate Limits | 
+| --- | --- | --- | --- | --- | --- | --- |
+| **Whop Marketplace** (`whop.com`) | **ELIGIBLE #1 - STAGED** | No Cellwork listing. `GET https://api.whop.com/api/v5/company/products` returned 11 products for Content Rewards (business id `biz_9yjg9N1XyXntvc`), including the sibling `ClearLedger 2027 Complete Budget & Debt Spreadsheet Bundle`, none Cellwork. `GET https://api.whop.com/api/v1/products?company_id=biz_9yjg9N1XyXntvc&query=cellwork` returned 0 results. | Verified Whop API key (`whop-api-key.txt`) already works for the company (HTTP 200 on `/api/v5/company`); payouts cover 170+ countries per Whop docs. | `$0` listing fee found; 2.7% + $0.30 per domestic card transaction, +1.5% international cards, +1% currency conversion; payout fees listed at https://docs.whop.com/payments-and-billing/fees/fees.md. | Non-exclusive; original digital downloads allowed; no lifetime-access offers (use one-time purchase only). | Spreadsheet/bookkeeping template is not on the prohibited list (https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md). No explicit AI disclosure clause found in Whop prohibited-businesses or community-guidelines docs. Off-platform payment/marketplace steering is forbidden, so the listing copy contains no Gumroad/Etsy/Payhip/Stripe checkout links; the sample only links to our own free guide page. No numeric duplicate cap found; one Cellwork product only. |
+| **Etsy** (`etsy.com`, digital downloads) | **ELIGIBLE #2 - DEFERRED** (not staged now) | No Cellwork listing found. Seller account is not connected: no `etsy-token.json`, `etsy-keystring.txt`, or `etsy-shared-secret.txt` in `~/.secrets`; engine `etsy.connected()` is false. | Etsy Payments lists Bulgaria (https://help.etsy.com/hc/en-us/articles/115015710408-Countries-Eligible-for-Etsy-Payments); payment processing for Bulgarian bank accounts is 4% + EUR 0.30 (https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy). | $0.20 USD listing fee per listing, charged even with no sale; 6.5% transaction fee; 4% + EUR 0.30 payment processing for Bulgaria; one-time shop setup fee varies by location; Etsy collects/remits VAT on digital items. | Non-exclusive; digital items must be made/designed by the seller; reselling and drop shipping are prohibited. | Up to 5 digital files, max 20 MB each; supported file types include `.zip` and `.pdf` (`.xlsx` is not listed, so upload the ZIP). Digital items with a visual component need a preview of the actual content and at least one unedited photo where required. AI-generated items are allowed only with a clear seller creative role and disclosure; AI-made functional guides (patterns, recipes, instructions) are banned (https://help.etsy.com/hc/en-us/articles/44297885802647-How-Do-Etsy-s-Listing-Image-Requirements-Apply-to-My-Listings). No duplicate cap published. Deferred because shop opening, OAuth connection, setup fee, and the $0.20 listing fee are new spend/account setup not allowed in this job. |
+| **Gumroad** (`gumroad.com`) | Existing source storefront (not a new cross-list) | Live, 0 sales, published, $29. | Existing account. | 10% + $0.50 direct, 30% via Discover (https://gumroad.com/pricing). | Non-exclusive. | Product already listed and indexed; no second listing needed. |
+| **Creative Market** | **REJECT** (deferred/approval, low margin) | Not listed; no seller account. | Application and approval required; no signup allowed in this job. | 40-50% commission (third-party sources), monthly Tipalti payout with $20 minimum. | Non-exclusive, but low net share on a $29 product. | Template marketplace fit exists, but margin and approval gate make it a poor second destination now. |
+| **Teachers Pay Teachers** | **REJECT** (poor fit) | Not listed. | Seller account required. | Free Basic Seller vs paid Premium; Basic Seller exclusivity rules restrict cross-listing. | N/A. | Classroom teacher resources, not contractor or trade bookkeeping; buyer task does not match. |
+| **Amazon KDP** | **REJECT** (wrong file type) | Not listed. | KDP accepts books/eBooks/paperbacks, not spreadsheet ZIPs. | N/A. | N/A. | Cannot deliver `.xlsx`, Google Sheets import files, CSVs, and a PDF logbook as a KDP digital product; not a book. |
+| **CodeCanyon / Envato** | **REJECT** (access blocked) | Not listed. | New author applications are paused/invitation only (https://help.author.envato.com/hc/en-us/articles/53981083605913-Author-applications-are-paused-new-authors-join-by-invitation-only). | 50% author fee or similar high share; invitation gate. | N/A. | Code marketplace, not spreadsheet templates; cannot self-serve apply. |
+| **itch.io** | **REJECT** (poor fit + signup needed) | Not listed. | New account signup required. | $0 listing, open revenue share 0-10% + processing. | Non-exclusive; AI disclosure field required. | Games and game-asset audience, not contractor bookkeeping buyers; no signup allowed here. |
+
+### Checkout-Only Links (Separated From Indexed Discovery)
+
+- **Payhip**: checkout and storefront link only for this buyer task, 5% free-plan fee plus payment processing per engine ecommerce research; no meaningful native search discovery for trade bookkeeping spreadsheets and no signed-in account. Checkout-only, not staged.
+- **Lemon Squeezy**: merchant-of-record checkout only (5% + $0.50 per transaction); no buyer marketplace search. Checkout-only, not staged.
+- **Polar / Stripe Payment Links / direct Stripe checkout**: checkout-only links requiring external traffic; not indexed discovery.
+- **Gumroad product and bundle URLs**: checkout links already live; they are the source storefront, not a new discovery marketplace.
+- **Listingrail pack page**: owned product page with checkout link; it is indexed discovery for our own brand but is not a third-party buyer marketplace.
+
+## 3. Searchable Marketplaces and Free Organic Entry Points for This Exact Buyer Task
+
+### Indexed discovery (searchable, crawlable pages)
+
+- **Whop product page (staged, to be created after approval)**: Whop product pages are public and `index,follow` with self-canonical URLs (verified on sibling product https://whop.com/content-rewards-45f2/clearledger-2027-complete-budget-debt-spreadsheet-bundle/, HTTP 200, meta robots `index, follow`). Whop's top-level `/discover` currently redirects to the Whop home page, so do not rely on a Whop keyword search; discovery is the public product page, store page, and indexability. Passive discovery is enough for this free listing.
+- **Etsy search (deferred)**: best native buyer-search fit for contractor bookkeeping spreadsheet templates (rivals sell there at $14.99 to $29), blocked until the Etsy shop and OAuth are connected and the $0.20 listing fee is approved.
+- **Gumroad Discover (source)**: live listing; tracked buyer terms returned 0 to 43 results and the Cellwork listing was not found in the checked results on 2026-12-19 (`config/cellwork-trade-bookkeeping-suite.json`).
+- **Listingrail pack page**: https://listingrail.com/packs/cellwork-trade-bookkeeping-suite/ (HTTP 200, canonical, `index,follow`) with free starter, FAQ, worked example, and comparison table.
+- **Owned free guide and calculator**: https://benthepythondev00.github.io/cellwork/trade-bookkeeping/ (HTTP 200, currently `noindex,follow`) and https://benthepythondev00.github.io/cellwork/calculators/trade-profit/ (HTTP 200). GitHub Pages host has 0 of 162 inspected pages indexed per repo commit `12350df`, so treat these as direct/free-sample and AI-crawler entry pages, not Google-indexed discovery.
+- **Books markdown/catalog/llms twins**: https://benthepythondev00.github.io/books/cellwork-trade-bookkeeping-suite.md and https://benthepythondev00.github.io/books/llms.txt (public, agent-readable; same unindexed host).
+- **Pinterest Rich Pins / visual catalog**: existing 2:3 pins and CSV/XML/JSON catalog feeds under `packs/cellwork-trade-bookkeeping-suite/`; searchable visual discovery for "contractor bookkeeping spreadsheet" and "job costing spreadsheet". No new posts made in this job.
+- **Community and forum replies**: drafts for Ben only where self-promotion is allowed; the engine never posts them automatically and never fabricates reviews.
+
+### Checkout-only links (not discovery)
+
+- https://benthepythondev.gumroad.com/l/cellwork-trade-bookkeeping-suite ($29 source checkout)
+- https://benthepythondev.gumroad.com/l/cellwork-all-three-suite ($79 bundle checkout)
+- Future Whop product checkout page (will be both product page and checkout once published; only a public HTTP 200 Whop buyer URL for this exact product counts as live)
+- Any Payhip, Lemon Squeezy, Polar, or direct Stripe link (not created)
+
+## 4. Staged Destination Package Summary
+
+- Selected destination: **Whop Marketplace** (`products/cellwork-trade-bookkeeping-suite/whop/`)
+- Staged files: `listing.json`, `description.md`, `status.json`, `sample/cellwork-trade-pl-starter.xlsx`, `sample/README.md`.
+- Sample: original free 3-tab Quarter P&L and Job-Costing starter workbook (README, Quarter P&L, Job Costing) with the Gumroad checkout URL replaced by the source-specific owned-guide link using `utm_source=whop_sample&utm_medium=starter_sample&utm_campaign=cellwork_trade_bookkeeping`. The paid archive is referenced by name, size, SHA-256 and contents in `listing.json`; it stays on Gumroad and is not committed to this public repo.
+- Actions taken: staged locally in git only. Zero uploads, zero posts, zero spend, zero signups, zero outreach, zero permission changes. No Whop, Gumroad, Etsy, or Pinterest API writes were made.
+
+## 5. Separate Lifecycle and Outcome Status
+
+- **Staged**: yes (`products/cellwork-trade-bookkeeping-suite/whop/`, verified by `tests/test_cellwork_crosslist_package.py`).
+- **Submitted**: no (`submittedAt: null`, `destinationProductId: null`).
+- **Verified public**: no (`publicBuyerUrl: null`); only a public HTTP 200 Whop buyer URL for this exact product counts as live.
+- **Outcomes tracked separately in `status.json`**:
+  - `referral`: 0 visits tagged `utm_source=whop_sample`.
+  - `first_use`: 0 free starter downloads or Google Sheets imports.
+  - `paid`: 0 orders / $0 gross revenue.
