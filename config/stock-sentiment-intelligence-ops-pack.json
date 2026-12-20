@@ -1,0 +1,136 @@
+{
+  "slug": "stock-sentiment-intelligence-ops-pack",
+  "productId": "prd_82ddd61dfdd24fa0",
+  "name": "Stock Sentiment Intelligence Ops Pack",
+  "priceUsd": 59,
+  "priceCents": 5900,
+  "currency": "USD",
+  "checkoutUrl": "https://benthepythondev.gumroad.com/l/wacqv",
+  "gumroadProductId": "Jbxz0V83Ns7zsx1ekat7ww==",
+  "bundleFormat": "domain_workflow_v2",
+  "workflowKind": "stock_sentiment_window_agg",
+  "workflowVersion": "2.0",
+  "workflowFingerprint": "8c7bc67af98c9e40",
+  "processFingerprint": "0a93e3c3bb358801",
+  "workflowFilename": "stock-sentiment-intelligence-ops-pack_workflow_v2.json",
+  "sampleNodeName": "Sample ticker observations",
+  "processNodeName": "Aggregate by ticker/window & guard empties",
+  "vertical": "dev_data",
+  "datasetRows": 400,
+  "datasetColumns": [
+    "ticker",
+    "source",
+    "window",
+    "timestamp",
+    "mentions",
+    "score"
+  ],
+  "notionViews": [
+    "Ticker Window Scores",
+    "Score Deltas",
+    "Empty Observations"
+  ],
+  "refreshSourceDir": "v2",
+  "originalArchive": {
+    "name": "stock-sentiment-intelligence-ops-pack.zip",
+    "bytes": 6224,
+    "sha256": "29524f81fbbe80454cc920093da71be16457d4dcb5d27f65bf445314a19341ac",
+    "files": [
+      "stock-sentiment-intelligence-ops-pack_workflow.json",
+      "stock-sentiment-intelligence-ops-pack_sample_400.csv",
+      "NOTION_TEMPLATE.md",
+      "stock-sentiment-intelligence-ops-pack_calculator.csv",
+      "PLAYBOOK.md"
+    ]
+  },
+  "refreshArchive": {
+    "name": "V2-stock-sentiment-intelligence-ops-pack.zip",
+    "bytes": 5939,
+    "sha256": "94a10e66308d6892ab5e8f4172b7191f24f040b482d39acacadc3b7d6863a66b",
+    "files": [
+      "PLAYBOOK.md",
+      "stock-sentiment-intelligence-ops-pack_workflow_v2.json",
+      "stock-sentiment-intelligence-ops-pack_sample_400.csv",
+      "stock-sentiment-intelligence-ops-pack_expected_output.json",
+      "NOTION_TEMPLATE.md",
+      "stock-sentiment-intelligence-ops-pack_calculator.csv"
+    ]
+  },
+  "listingCopy": {
+    "name": "Stock Sentiment Intelligence Ops Pack",
+    "description": "<p><strong>Stock Sentiment Intelligence Ops Pack</strong></p>\n<p>Offline n8n ticker sentiment aggregator: computes mention-weighted scores and window-over-window deltas while keeping zero-mention observations unscored. One-time digital kit ($59).</p>\n<h3>What's Included (V2 Domain Release)</h3>\n<ul>\n<li><strong>Importable n8n Workflow (<code>stock-sentiment-intelligence-ops-pack_workflow_v2.json</code>):</strong> Offline 3-node workflow for Ticker Sentiment Window Aggregation.</li>\n<li><strong>Synthetic Sample Dataset (<code>stock-sentiment-intelligence-ops-pack_sample_400.csv</code>):</strong> 400 rows with columns (ticker, source, window, timestamp, mentions, score).</li>\n<li><strong>Expected Sample Output (<code>stock-sentiment-intelligence-ops-pack_expected_output.json</code>):</strong> 3 verified reference results.</li>\n<li><strong>Notion Blueprint &amp; ROI Calculator:</strong> Structured review views and editable time/cost sheet.</li>\n</ul>\n<h3>Verified Rules</h3>\n<ul>\n<li>Groups observations by `(ticker, window)` and computes mention-weighted `weighted_score`, `sample_size`, and `score_change`.</li>\n<li>Empty observations (`mentions == 0` or missing score) return `weighted_score: null` (`empty_observation`) rather than fabricating a 0 score.</li>\n</ul>\n<p><strong>Disclosure:</strong> Open the V2 ZIP first; the original archive remains attached for reference. All tickers, mentions, and scores are synthetic. No market data feed, financial advice, or broker integration is included. No live data or vendor integration is included. Created with AI assistance and verified in code.</p>",
+    "custom_summary": "Offline n8n ticker sentiment aggregator: computes mention-weighted scores and window-over-window deltas while keeping zero-mention observations unscored. Includes 400 synthetic rows. Bring your own data."
+  },
+  "sampleRows": [
+    {
+      "ticker": "ACME",
+      "source": "feed_a",
+      "window": "2026-W50",
+      "timestamp": "2026-12-10T10:00:00Z",
+      "mentions": 10,
+      "score": 0.2
+    },
+    {
+      "ticker": "ACME",
+      "source": "feed_b",
+      "window": "2026-W50",
+      "timestamp": "2026-12-11T10:00:00Z",
+      "mentions": 30,
+      "score": 0.6
+    },
+    {
+      "ticker": "ACME",
+      "source": "feed_a",
+      "window": "2026-W51",
+      "timestamp": "2026-12-17T10:00:00Z",
+      "mentions": 20,
+      "score": 0.8
+    },
+    {
+      "ticker": "ACME",
+      "source": "feed_b",
+      "window": "2026-W51",
+      "timestamp": "2026-12-18T10:00:00Z",
+      "mentions": 20,
+      "score": 0.6
+    },
+    {
+      "ticker": "ZERO",
+      "source": "feed_a",
+      "window": "2026-W51",
+      "timestamp": "2026-12-18T10:00:00Z",
+      "mentions": 0,
+      "score": null
+    }
+  ],
+  "sampleExpectedOutput": [
+    {
+      "ticker": "ACME",
+      "window": "2026-W50",
+      "sample_size": 40,
+      "weighted_score": 0.5,
+      "score_change": null,
+      "status": "scored"
+    },
+    {
+      "ticker": "ACME",
+      "window": "2026-W51",
+      "sample_size": 40,
+      "weighted_score": 0.7,
+      "score_change": 0.2,
+      "status": "scored"
+    },
+    {
+      "ticker": "ZERO",
+      "window": "2026-W51",
+      "sample_size": 0,
+      "weighted_score": null,
+      "score_change": null,
+      "status": "empty_observation"
+    }
+  ],
+  "coverAssetUrls": [
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-stock-sentiment-intelligence-ops-pack-hero.png",
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-stock-sentiment-intelligence-ops-pack-preview.png"
+  ]
+}

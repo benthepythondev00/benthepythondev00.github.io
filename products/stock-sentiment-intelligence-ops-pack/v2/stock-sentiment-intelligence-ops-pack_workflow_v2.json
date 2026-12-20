@@ -1,0 +1,75 @@
+{
+  "name": "Stock Sentiment Intelligence Ops Pack • Ticker Sentiment Window Aggregation",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample ticker observations",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"ticker\": \"ACME\", \"source\": \"feed_a\", \"window\": \"2026-W50\", \"timestamp\": \"2026-12-10T10:00:00Z\", \"mentions\": 10, \"score\": 0.2}, {\"ticker\": \"ACME\", \"source\": \"feed_b\", \"window\": \"2026-W50\", \"timestamp\": \"2026-12-11T10:00:00Z\", \"mentions\": 30, \"score\": 0.6}, {\"ticker\": \"ACME\", \"source\": \"feed_a\", \"window\": \"2026-W51\", \"timestamp\": \"2026-12-17T10:00:00Z\", \"mentions\": 20, \"score\": 0.8}, {\"ticker\": \"ACME\", \"source\": \"feed_b\", \"window\": \"2026-W51\", \"timestamp\": \"2026-12-18T10:00:00Z\", \"mentions\": 20, \"score\": 0.6}, {\"ticker\": \"ZERO\", \"source\": \"feed_a\", \"window\": \"2026-W51\", \"timestamp\": \"2026-12-18T10:00:00Z\", \"mentions\": 0, \"score\": null}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Aggregate by ticker/window & guard empties",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const byTicker = new Map();\nfor (const {json: row} of $input.all()) {\n  const ticker = String(row.ticker || '').trim().toUpperCase();\n  const win = String(row.window || '').trim();\n  const ts = Date.parse(row.timestamp);\n  const mentions = Number(row.mentions);\n  const rawScore = row.score;\n  const score = rawScore === '' || rawScore === null || rawScore === undefined ? NaN : Number(rawScore);\n  if (!ticker || !win || !Number.isFinite(ts) || !Number.isFinite(mentions) || mentions < 0) {\n    throw new Error('Require ticker, window, valid ISO timestamp and non-negative mentions');\n  }\n  if (!byTicker.has(ticker)) byTicker.set(ticker, new Map());\n  const wins = byTicker.get(ticker);\n  if (!wins.has(win)) wins.set(win, {mentions: 0, weightedSum: 0});\n  const bucket = wins.get(win);\n  if (mentions > 0 && Number.isFinite(score)) {\n    bucket.mentions += mentions;\n    bucket.weightedSum += mentions * score;\n  }\n}\nconst out = [];\nfor (const [ticker, wins] of [...byTicker.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {\n  let prevScore = null;\n  for (const [win, b] of [...wins.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {\n    if (b.mentions <= 0) {\n      out.push({json: {ticker, window: win, sample_size: 0, weighted_score: null, score_change: null, status: 'empty_observation'}});\n      continue;\n    }\n    const wScore = +(b.weightedSum / b.mentions).toFixed(4);\n    const delta = prevScore === null ? null : +(wScore - prevScore).toFixed(4);\n    out.push({json: {ticker, window: win, sample_size: b.mentions, weighted_score: wScore, score_change: delta, status: 'scored'}});\n    prevScore = wScore;\n  }\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample ticker observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample ticker observations": {
+      "main": [
+        [
+          {
+            "node": "Aggregate by ticker/window & guard empties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-stock-sentiment-intelligence-ops-pack"
+  }
+}
