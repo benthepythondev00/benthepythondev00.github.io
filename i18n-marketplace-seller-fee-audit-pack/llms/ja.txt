@@ -1,0 +1,60 @@
+# n8n向けマーケットプレイス販売手数料レビュー（マニュアルキット）：800件の観測と10%フラグ
+
+> n8n向け手動キット：マーケットプレイス販売手数料のレビュー用に800件の合成観測データ、10%変動フラグ、期待値CSV、レビュー用シート、時間予算計算、セットアップガイドを収録。79 USD。
+
+- locale: ja (日本語)
+- landing: https://benthepythondev00.github.io/i18n-marketplace-seller-fee-audit-pack/landing/ja.md
+- store listing: https://benthepythondev00.github.io/i18n-marketplace-seller-fee-audit-pack/store-listings/ja.md
+- paid pack ($79 one-time): https://benthepythondev.gumroad.com/l/zsrqge?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ja
+- free MIT starter CLI: https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter
+- JSON-LD: https://benthepythondev00.github.io/i18n-marketplace-seller-fee-audit-pack/jsonld/ja.json
+- price: 79 USD（一回払い）
+
+## キットが確認する内容
+
+ワークフローはIDと単位ごとに連続する値を比較し、どちらの方向でも10%以上の変動にフラグを付けます。800件の合成観測データで、自社データを接続する前にルールの動きを確認できます。自社の書き出しデータでは、同じ注文量どうしを比較し、フラグに対応する前にカテゴリの変更、プロモーション、フルフィルメント手数料を確認してください。
+
+Outdoor SKU batch 1は240 USDから始まり、288 USD（+20%）に上がり、横ばいの後、216 USD（-25%）に下がります。連続する値を順番に比較し、2つのフラグを期待値CSVと照合してください。
+
+## ダウンロードに含まれるもの
+
+- 認証情報不要で動く4件の組み込み観測を備えた非アクティブなn8nワークフロー
+- IDと単位ごとに連続する値を比較する800件の合成観測データ
+- 実行結果を確認する2つのフラグ入りの期待値CSV
+- 表計算ソフトまたはNotion用のレビューシート
+- 時間予算計算
+- セットアップガイドとSTART-HEREアーカイブ。元のアーカイブは参照用としてダウンロードに残ります
+
+## 制限と範囲
+
+自社データにはCSVリーダーを接続し、フィールドを対応付ける必要があります。ライブフィード、スクレーパー、ダウンローダー、定期同期、Google Sheets連携は含まれていません。元のアーカイブは参照用に残っており、そのワークフローの設定は空です。代わりに新しいガイドと新しいワークフローを使用してください。AIの支援を受けて作成しています。
+
+## 無料のMITスターターCLI
+
+公開スターターリポジトリにはfeeaudit.pyが含まれています。Python 3.9以上の標準ライブラリだけで動くCLIとローカル読み取り専用JSON APIで、マーケットプレイスの精算CSVを監査し、販売手数料合計、手数料率、テイクレート、純収益、純利益、純利益率、単位あたり利益、マーケットプレイス別集計、フラグを算出します。同梱の5つのマーケットプレイスの架空SKU 16件のサンプルでは、売上総額58,010.00 USD、手数料16,288.23 USD、手数料率28.1%、純収益39,491.47 USD、純利益5,174.17 USD、純利益率9.7%、COGS未入力1行を報告します。アカウント、APIキー、ネットワーク呼び出しは不要です：https://github.com/benthepythondev00/marketplace-seller-fee-audit-pack-starter
+
+## 購入者向けFAQ（AEO） (ja)
+
+### 79 USDのキットには何が含まれますか？
+
+800件の合成観測データ、認証情報不要で動く4件の組み込み観測を備えた非アクティブなn8nワークフロー、2つのフラグ入りの期待値CSV、表計算ソフトまたはNotion用のレビューシート、時間予算計算、セットアップガイドが含まれます。まずSTART-HEREのZIPを開いてください。元のアーカイブは参照用としてダウンロードに残ります。
+
+### ワークフローはどの変動にフラグを付けますか？
+
+IDと単位ごとに連続する値を比較し、どちらの方向でも10%以上の変動にフラグを付けます。Outdoor SKU batch 1の例では、240 USDから288 USD（+20%）に上がり、288 USDで横ばい、その後216 USD（-25%）に下がります。
+
+### キットはマーケットプレイスをスクレイピングしたりデータを同期したりしますか？
+
+いいえ。ライブフィード、スクレーパー、ダウンローダー、定期同期、Google Sheets連携は含まれていません。自社データではCSVリーダーを接続してフィールドを対応付けてください。
+
+### 無料版はありますか？
+
+はい。GitHubの無料MITスターターCLI feeaudit.pyは、Python 3.9以上と標準ライブラリでマーケットプレイスの精算CSVを監査し、拡充したCSV、Markdownサマリー、JSONを書き出し、ローカル読み取り専用JSON APIを提供します。サンプルにはAmazon、eBay、Etsy、Walmart、TikTok Shopの架空SKU 16件が含まれます。アカウント、APIキー、ネットワーク呼び出しは不要です。
+
+### このキットは会計、税務、投資の助言ですか？
+
+いいえ。10%ルールと無料CLIのフラグは確認対象の行を示すスクリーニング用ヒューリスティックです。フラグに対応する前に、精算レポートで手数料の区分、返金、COGSの未入力を確認してください。サンプル行は架空のものです。
+
+## 検索タグ
+
+販売手数料, マーケットプレイス, n8n ワークフロー, 手数料監査, 利益率, 純利益率, eコマース csv, 精算 csv, Amazon 手数料, Etsy 手数料, n8n テンプレート, マージン監査
