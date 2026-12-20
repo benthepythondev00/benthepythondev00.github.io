@@ -47,6 +47,7 @@ python3 job_ops.py payback
 | `normalize INPUT --out DIR` | Write `jobs.jsonl`, `jobs_handoff.json`, `sheets.csv`, `duplicates.csv` and `report.json`. Add `--strict` to exit 1 when there are duplicates or warnings. |
 | `audit INPUT` | Print the same report as JSON and write nothing. Supports `--strict`. |
 | `monitor INPUT --state FILE --out DIR` | Compare rows against the JSON state file and write `new_jobs.jsonl`, `new_jobs.json`, `new_jobs.csv`, `duplicates.csv` and `report.json` with only new or changed jobs. Add `--dry-run` to leave the state file untouched, or `--now ISO8601` to fix the run timestamp. |
+| `serve INPUT [--host 127.0.0.1] [--port 8765]` | Run a local read-only JSON HTTP API exposing `/health`, `/schema`, `/summary`, `/jobs` (filters `q`, `city`, `region`, `remote`, `full_time`, `currency`, `min_salary`) and `/jobs/{job_id}`. |
 | `payback` | Compute monthly time value, monthly benefit, payback days and first-year net from editable defaults. Override with `--hours-saved-weekly`, `--hourly-rate`, `--saas-monthly`, `--pack-price`. |
 | `--version` | Print the CLI version. |
 
@@ -117,12 +118,46 @@ These are model inputs you control, not a guarantee of savings. Replace them wit
 - It does not replace an n8n workflow. It prepares clean JSON and CSV payloads for your existing automation step and handles change detection for repeated runs.
 - It does not bundle the paid pack's n8n workflow, 500-row sample dataset, Notion template, ROI spreadsheet or quickstart playbook.
 
+## Local JSON API, OpenAPI 3.1 and Postman
+
+Start the local read-only JSON server on loopback (no API key, no outbound network call):
+
+```bash
+python3 job_ops.py serve examples/sample_jobs.csv --port 8765
+```
+
+- OpenAPI 3.1 specification: `openapi-3.1.json`
+- Postman Collection v2.1: `postman_collection.json`
+- APIs.json discovery manifest: `apis.json`
+- Context7 coding-agent index config: `context7.json`
+- Agent skill manifest: `SKILL.md` and `skills/arbeitsagentur-jobs-ops-pack/SKILL.md`
+- Standalone public repository: https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
+
+## Localized documentation and store metadata
+
+Localized landing pages, interactive sample inspector UI, `llms.txt` references and store listing metadata are available in six languages:
+
+- Deutsch (`de`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/de/
+- Espanol (`es`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/es/
+- Francais (`fr`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/fr/
+- Portugues do Brasil (`pt-BR`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/pt-br/
+- Japanese (`ja`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/ja/
+- Korean (`ko`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/ko/
+
+Localized store listing drafts and metadata packages live in `i18n/locales.json` and `i18n/store-listings/`.
+
 ## Tests
 
 From the repository root:
 
 ```bash
 python3 -m unittest tests.test_arbeitsagentur_jobs_ops_oss_starter
+```
+
+From the starter directory:
+
+```bash
+python3 -m unittest discover -s tests -v
 ```
 
 ## Paid pack

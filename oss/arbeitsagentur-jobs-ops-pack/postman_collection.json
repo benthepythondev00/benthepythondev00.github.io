@@ -1,0 +1,111 @@
+{
+  "info": {
+    "_postman_id": "a7b8c9d0-1e2f-4a3b-9c4d-5e6f7a8b9c0d",
+    "name": "Arbeitsagentur Jobs Ops Local API",
+    "description": "Postman Collection v2.1 for the free job-ops local JSON API. Start the server with `python3 job_ops.py serve examples/sample_jobs.csv --port 8765` and run the requests against http://127.0.0.1:8765. Read-only, no API key, no network calls. Source and docs: https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack and https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/. Paid Arbeitsagentur Jobs Ops Pack ($99 one-time): https://benthepythondev.gumroad.com/l/zepsx?utm_source=postman&utm_medium=collection&utm_campaign=factory_bundles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8765"},
+    {"key": "job_id", "value": "A-1001"}
+  ],
+  "item": [
+    {
+      "name": "Health and schema",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"]},
+            "description": "Check that the local job-ops server is running."
+          }
+        },
+        {
+          "name": "Schema and aliases",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/schema", "host": ["{{baseUrl}}"], "path": ["schema"]},
+            "description": "Canonical fields, header aliases and warning codes."
+          }
+        },
+        {
+          "name": "Audit summary",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/summary", "host": ["{{baseUrl}}"], "path": ["summary"]},
+            "description": "Counts by city, currency, remote status and warnings for the loaded export."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "List all jobs",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{baseUrl}}/jobs", "host": ["{{baseUrl}}"], "path": ["jobs"]},
+            "description": "All accepted normalized jobs in input order."
+          }
+        },
+        {
+          "name": "Filter remote jobs in Berlin with minimum salary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/jobs?city=Berlin&remote=true&min_salary=65000",
+              "host": ["{{baseUrl}}"],
+              "path": ["jobs"],
+              "query": [
+                {"key": "city", "value": "Berlin"},
+                {"key": "remote", "value": "true"},
+                {"key": "min_salary", "value": "65000"}
+              ]
+            },
+            "description": "Combine city, remote and min_salary filters."
+          }
+        },
+        {
+          "name": "Search jobs by keyword",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/jobs?q=Backend",
+              "host": ["{{baseUrl}}"],
+              "path": ["jobs"],
+              "query": [{"key": "q", "value": "Backend"}]
+            },
+            "description": "Case-insensitive substring match over job_id, title, occupation, employer, city and region."
+          }
+        },
+        {
+          "name": "Filter by currency",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/jobs?currency=EUR",
+              "host": ["{{baseUrl}}"],
+              "path": ["jobs"],
+              "query": [{"key": "currency", "value": "EUR"}]
+            },
+            "description": "Accepted jobs whose currency code matches EUR."
+          }
+        },
+        {
+          "name": "Read one job",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/jobs/{{job_id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["jobs", "{{job_id}}"]
+            },
+            "description": "One normalized job by job_id, or 404 when the id is unknown."
+          }
+        }
+      ]
+    }
+  ]
+}

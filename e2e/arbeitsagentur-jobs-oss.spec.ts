@@ -220,6 +220,22 @@ test.describe('Free Arbeitsagentur jobs ops CLI starter', () => {
       expect(broken, `broken images at ${width}`).toBe(0)
       await shot(page, `arbeitsagentur-jobs-oss-${width}`)
     }
+    // Quickstart code blocks must not break URLs/paths mid-word or orphan `cd` at 390px.
+    await page.setViewportSize({ width: 390, height: 844 })
+    const quickstartPre = await page.evaluate(() => {
+      const pres = [...document.querySelectorAll('#quickstart pre')] as HTMLElement[]
+      return pres.map((pre) => ({
+        whiteSpace: getComputedStyle(pre).whiteSpace,
+        overflowX: getComputedStyle(pre).overflowX,
+        height: pre.getBoundingClientRect().height,
+      }))
+    })
+    expect(quickstartPre.length).toBeGreaterThanOrEqual(4)
+    for (const item of quickstartPre) {
+      expect(item.whiteSpace).toBe('pre')
+      expect(item.overflowX).toBe('auto')
+    }
+    expect(quickstartPre[0].height).toBeLessThan(90)
     expect(errors).toEqual([])
   })
 })
