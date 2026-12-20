@@ -1,0 +1,145 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Revisão do backlog de intake jurídico para n8n (kit manual) | 129 USD",
+      "description": "Revisão manual de mudanças do backlog de intake jurídico para n8n: 400 observações sintéticas, alertas de 10%, CSV esperado, planilha de revisão e guia. 129 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-legal-intake-compliance-ops-pack/landing/pt-br.md",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-legal-intake-compliance-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Revisão do backlog de intake jurídico para n8n (kit manual): 400 observações e alertas de 10%",
+      "description": "Kit manual para revisar o backlog de intake jurídico no n8n. Inclui 400 observações sintéticas, um workflow inativo de revisão de mudanças, um CSV esperado, uma planilha de revisão para planilhas eletrônicas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. Você traz seus próprios totais agregados.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-legal-intake-compliance-ops-pack/landing/pt-br.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/umnkgs?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/umnkgs",
+        "https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+      ],
+      "inLanguage": "pt-BR",
+      "keywords": "intake jurídico, intake escritório, n8n workflow, legal ops, csv dataset, revisão de backlog, operações legais, revisão de dados, modelo n8n, kit automação, modelo de dados, pack ops b2b",
+      "featureList": [
+        "Workflow n8n inativo (review_workflow.json) com quatro observações integradas que funcionam sem credenciais",
+        "400 observações sintéticas para comparar contagens consecutivas de pending_reviews por ID e unidade (200 alertas esperados)",
+        "CSV esperado com os dois alertas para conferir a execução",
+        "Planilha de revisão (review_queue.csv) para planilhas eletrônicas ou Notion",
+        "Calculadora de orçamento de tempo (time_budget.csv, fórmula net_usd =B2*B3/60*B4-B5)",
+        "Guia de configuração e arquivo START-HERE; o arquivo original fica no download como referência"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "129",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/umnkgs?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que está incluído no kit de 129 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O kit inclui 400 observações sintéticas, um workflow n8n inativo com quatro observações integradas que funcionam sem credenciais, um CSV esperado com dois alertas, uma planilha de revisão para planilhas eletrônicas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. Abra primeiro o ZIP START-HERE; o arquivo original fica no download como referência."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais mudanças o workflow sinaliza?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ele compara contagens consecutivas de pending_reviews por ID e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. Intake team 1 sobe de 60 para 72 casos (+20%), fica estável em 72 e depois cai para 54 (-25%). A leitura estável não gera alerta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que cada linha de observação precisa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada linha precisa de um id estável, um entity_name descritivo, uma contagem pending_reviews positiva, uma unit consistente como cases e um captured_at ISO com fuso horário. Converta primeiro os valores para a mesma unidade. Uma única observação não tem comparação e leituras conflitantes no mesmo momento param a execução."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O kit extrai dados, sincroniza agendamentos ou grava no Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Nenhum feed ao vivo, download de terceiros, agendamento ou gravação em planilha está configurado. Conecte um leitor CSV e mapeie seus campos. O arquivo original continua para referência e seu agendamento está desativado com configurações vazias no workflow. Use apenas totais anônimos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como testar o workflow com as observações sintéticas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abra primeiro o ZIP START-HERE, importe review_workflow.json para o n8n e execute o workflow manualmente sem credenciais. As quatro observações integradas geram dois alertas para comparar com expected.csv. Para um teste maior, substitua Sample observations por um leitor CSV sobre observations.csv; as 400 observações são sintéticas e 200 alertas são esperados. A fórmula opcional do CSV de orçamento de tempo =B2*B3/60*B4-B5 retorna 250 USD para 120 revisões, 5 minutos economizados cada, 30 USD/hora e 50 USD de custos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe uma versão gratuita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O repositório público inicial traz intakeops.py, uma CLI MIT gratuita para Python 3.9+ e uma API JSON local somente leitura que valida observações do backlog de intake jurídico em CSV ou JSON e sinaliza mudanças de 10%, sem conta, chave de API nem chamada de rede: https://github.com/benthepythondev00/oss-legal-intake-compliance-ops-pack"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Executar as quatro observações integradas",
+      "inLanguage": "pt-BR",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Abra primeiro o ZIP START-HERE",
+          "text": "Use o novo guia START_HERE.md e review_workflow.json. O arquivo original continua disponível como referência, seu agendamento fica desativado e seu workflow tem configurações vazias."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importe o workflow inativo para o n8n",
+          "text": "Importe review_workflow.json para seu espaço de trabalho n8n. Ele contém Run example, Sample observations e Flag material changes."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Execute as quatro observações integradas sem credenciais",
+          "text": "Execute o workflow manualmente. As quatro observações integradas geram dois alertas para comparar com expected.csv. O limite é inclusivo e pode ser alterado em minimumPercent dentro de Flag material changes."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Conecte seu próprio export CSV agregado",
+          "text": "Para seus próprios dados, substitua Sample observations por um leitor CSV que retorne um item por linha. Mantenha id estável entre revisões, unit consistente (cases), pending_reviews positivo e numérico, e captured_at como timestamp ISO com fuso horário. Converta primeiro os valores para a mesma unidade. Use apenas totais anônimos e exclua identificadores de clientes ou pacientes."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Legal intake backlog review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/umnkgs"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Português (BR)",
+          "item": "https://benthepythondev00.github.io/i18n-legal-intake-compliance-ops-pack/landing/pt-br.md"
+        }
+      ]
+    }
+  ]
+}
