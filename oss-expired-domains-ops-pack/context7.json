@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Expired Domains Ops Pack Domain Split CLI",
+  "description": "Zero-dependency Python CLI and local read-only JSON API that validates domain registry snapshots from CSV or JSON, groups them by domain and observed_date, splits domains into upcoming_expiry, status_changed, past_expiry_status_unconfirmed or monitored_unchanged with available_confirmed false on every result, and resolves the raw-grid time budget workbook with =C2*C4/60 and =C6*C3-C5.",
+  "folders": [
+    "."
+  ],
+  "rules": [
+    "Run python3 domain_ops.py split <snapshots.csv> --upcoming-days 30 --csv reports/domains.csv --md reports/summary.md --json reports/report.json. Python 3.9+ and the standard library only.",
+    "Required columns are domain, observed_date, status and expiry_date. Dates must be YYYY-MM-DD. Header names are matched case-insensitively with spaces, hyphens and slashes treated as underscores. Extra columns are ignored.",
+    "Normalize domains to lowercase ASCII without scheme, path, www prefix or trailing dot, and normalize status to lowercase. Invalid or empty domains, statuses and dates stop the run with the line number and exit code 2 before any output file is written.",
+    "Group snapshots by domain and order them by observed_date. Compare the latest snapshot status with the previous snapshot status, and compute days_to_expiry = expiry_date - observed_date for the latest snapshot.",
+    "Bucket precedence in order: a status change between the latest two snapshots becomes status_changed; otherwise days_to_expiry below 0 becomes past_expiry_status_unconfirmed; otherwise days_to_expiry at or below upcoming_days (default 30) becomes upcoming_expiry; otherwise monitored_unchanged.",
+    "Every result keeps available_confirmed false and availability_note 'Expiration date alone never establishes registration availability.'. Exact duplicate snapshots for one domain and observed_date are skipped and counted; conflicting status or expiry_date at one domain and observed_date stops the run with the line number and exit code 2.",
+    "The committed examples/reference_sample.csv has 5 rows across 3 domains and reproduces the 3 verified reference results: alpha.example upcoming_expiry at 6 days, beta.example status_changed at -9 days and gamma.example past_expiry_status_unconfirmed at -18 days.",
+    "Run python3 domain_ops.py budget examples/time_budget_template.csv --set monthly_records=600 --set minutes_saved_per_record=1 --set monthly_cost_usd=50 to resolve the raw-grid time budget workbook formulas =C2*C4/60 and =C6*C3-C5. Only numbers, cell references, parentheses and + - * / are accepted.",
+    "Serve split results locally with python3 domain_ops.py serve examples/reference_sample.csv --port 8765. Routes are GET /health, GET /schema, GET /summary, GET /domains (filters bucket, status, q), GET /domains/{domain}, GET /buckets and GET /snapshots. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The starter computes only from the file supplied. It makes no network calls, no WHOIS or RDAP lookups, no registrar checks and no live data fetch. The paid V2 kit adds 400 synthetic rows across 300 unique domains, an inactive 3-node n8n workflow, 3 verified reference results, a Notion blueprint, a spreadsheet calculator and a setup playbook; expiration dates never confirm registration availability."
+  ]
+}

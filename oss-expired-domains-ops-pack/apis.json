@@ -1,0 +1,64 @@
+{
+  "aid": "benthepythondev:expired-domains-ops-pack",
+  "name": "Expired Domains Ops Pack Domain Split Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that validates domain registry snapshot exports from CSV or JSON, groups snapshots by domain and observed_date, splits domains into upcoming_expiry, status_changed, past_expiry_status_unconfirmed or monitored_unchanged, keeps available_confirmed false on every result and resolves the raw-grid time budget workbook. The open-source starter for the Expired Domains Ops Pack V2 Domain Expiry and Status Split kit.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-expired-domains-ops-pack/main/apis.json",
+  "created": "2026-12-16",
+  "modified": "2026-12-20",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Expired Domains",
+    "Domain Expiry",
+    "Domain Status",
+    "Domain Research",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:expired-domains-ops-pack",
+      "name": "Domain Expiry and Status Split API",
+      "description": "Serves split domain registry snapshots from a local CSV or JSON export: bucket, previous_status, current_status, expiry_date, days_to_expiry, available_confirmed false and availability_note. Routes: /health, /schema, /summary, /domains (filters bucket, status, q), /domains/{domain}, /buckets, /snapshots.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/yvjml",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Expired Domains",
+        "Domain Expiry",
+        "Status Split",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-expired-domains-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-expired-domains-ops-pack/blob/main/README.md"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-expired-domains-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-expired-domains-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/expired-domains-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-expired-domains-ops-pack/main/SKILL.md"
+        },
+        {
+          "type": "Skills.sh",
+          "url": "https://www.skills.sh/benthepythondev00/oss-expired-domains-ops-pack/expired-domains-ops"
+        }
+      ]
+    }
+  ]
+}

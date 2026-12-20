@@ -1,0 +1,29 @@
+name: Domain expiry and status split
+
+on:
+  push:
+    paths:
+      - "examples/sample_snapshots.csv"
+      - "domain_ops.py"
+  schedule:
+    - cron: "20 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Split the sample domain snapshots
+        run: |
+          python3 domain_ops.py split examples/sample_snapshots.csv --csv reports/domains.csv --md reports/summary.md --json reports/report.json --quiet
+          python3 domain_ops.py budget examples/time_budget_template.csv --set monthly_records=600 --set minutes_saved_per_record=1 --set monthly_cost_usd=50 --json reports/budget.json --quiet
+      - name: Publish the summary
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expired-domains-status-split
+          path: reports/
