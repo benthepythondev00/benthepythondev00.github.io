@@ -173,7 +173,7 @@ curl -sS http://127.0.0.1:8765/comps?bedrooms=2\&lease_months=12\&subject_sqft=8
 | `GET /schema` | JSON Schema for one reading row. |
 | `GET /health` | Server status, counts and whether comps and yield files are loaded. |
 
-The server binds to `127.0.0.1` by default, has no authentication and makes no outbound calls. The OpenAPI 3.1 spec is [openapi-3.1.json](openapi-3.1.json) and the Postman Collection v2.1 is [postman_collection.json](postman_collection.json). A public copy lives in the [Postman workspace](https://www.postman.com/benthepythondev0/multi-portal-rental-comps-yield-kit-starter/overview).
+The server binds to `127.0.0.1` by default, has no authentication and makes no outbound calls. The OpenAPI 3.1 spec is [openapi-3.1.json](openapi-3.1.json) and the Postman Collection v2.1 is [postman_collection.json](postman_collection.json). Import the bundled JSON into Postman for local use. The optional [Postman workspace](https://www.postman.com/benthepythondev0/multi-portal-rental-comps-yield-kit-starter/overview) link is not yet verified for anonymous access, so use the bundled collection if the workspace asks for a sign-in.
 
 ## Sample files
 

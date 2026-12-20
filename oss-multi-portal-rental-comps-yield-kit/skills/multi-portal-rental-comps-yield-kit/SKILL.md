@@ -9,7 +9,7 @@ description: "Review a multi-portal rental comps and readings CSV with a zero-de
 
 - Free CLI docs: https://github.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit/blob/main/README.md
 - Source: https://github.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit
-- Public Postman workspace: https://www.postman.com/benthepythondev0/multi-portal-rental-comps-yield-kit-starter/overview
+- Bundled Postman Collection v2.1: `postman_collection.json` (optional workspace link, not yet verified for anonymous access: https://www.postman.com/benthepythondev0/multi-portal-rental-comps-yield-kit-starter/overview)
 - Paid manual kit ($99 one-time: 650 synthetic observations, importable n8n change-review workflow, review worksheet, time budget calculator, setup guide): https://benthepythondev.gumroad.com/l/yphvuz?utm_source=agent-skill&utm_medium=skill-md&utm_campaign=oss-multi-portal-rental-comps-yield-kit
 
 ## When to use

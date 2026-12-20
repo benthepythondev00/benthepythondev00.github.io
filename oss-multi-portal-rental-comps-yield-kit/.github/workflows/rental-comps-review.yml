@@ -3,9 +3,9 @@ name: Rental comps reading review
 on:
   push:
     paths:
-      - "rental_readings.csv"
-      - "rental_comps.csv"
-      - "yield_inputs.csv"
+      - "examples/rental_readings.csv"
+      - "examples/rental_comps.csv"
+      - "examples/yield_inputs.csv"
       - "rental_comps_ops.py"
   schedule:
     - cron: "40 6 * * 1"

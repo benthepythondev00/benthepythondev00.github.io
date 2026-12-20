@@ -51,7 +51,7 @@ class MultiPortalRentalCompsYieldStarterTest(unittest.TestCase):
         for pattern in ("*.html", "*.htm", "*.css", "*.scss", "*.jsx", "*.tsx", "*.vue", "*.svelte", "*.astro", "*.woff", "*.woff2"):
             self.assertEqual(list(ASSET.rglob(pattern)), [], pattern)
 
-    def test_docs_link_live_product_starter_and_public_postman_workspace(self):
+    def test_docs_link_live_product_starter_and_bundled_postman_collection(self):
         readme = (ASSET / "README.md").read_text(encoding="utf-8")
         skill = (ASSET / "SKILL.md").read_text(encoding="utf-8")
         nested = (ASSET / "skills" / "multi-portal-rental-comps-yield-kit" / "SKILL.md").read_text(encoding="utf-8")
@@ -61,6 +61,10 @@ class MultiPortalRentalCompsYieldStarterTest(unittest.TestCase):
             self.assertIn(PRODUCT_URL, text)
             self.assertIn("$99", text)
             self.assertNotIn("benthepythondev00.github.io", text)
+            self.assertIn("postman_collection.json", text)
+            self.assertNotIn("Public Postman workspace", text)
+            self.assertNotIn("A public copy", text)
+            self.assertIn("not yet verified for anonymous access", text)
         self.assertIn(STARTER, readme)
         self.assertIn(STARTER, skill)
         self.assertIn(STARTER, llms)
@@ -122,13 +126,25 @@ class MultiPortalRentalCompsYieldStarterTest(unittest.TestCase):
         prop_urls = {prop["url"] for prop in api["properties"]}
         self.assertIn(RAW + "openapi-3.1.json", prop_urls)
         self.assertIn(RAW + "postman_collection.json", prop_urls)
-        self.assertIn(POSTMAN, prop_urls)
+        self.assertNotIn(POSTMAN, prop_urls)
+        self.assertNotIn("Postman Workspace", {prop["type"] for prop in api["properties"]})
         self.assertNotIn("benthepythondev00.github.io", json.dumps(apis))
         context7 = json.loads((ASSET / "context7.json").read_text(encoding="utf-8"))
         self.assertEqual(context7["projectTitle"], "Multi-Portal Rental Comps & Yield CLI")
         self.assertGreaterEqual(len(context7["rules"]), 6)
         self.assertIn("rental_comps_ops.py", " ".join(context7["rules"]))
         self.assertIn("MIT", (ASSET / "LICENSE").read_text(encoding="utf-8"))
+
+    def test_workflow_push_paths_watch_example_inputs(self):
+        workflow = (ASSET / ".github" / "workflows" / "rental-comps-review.yml").read_text(encoding="utf-8")
+        for path in (
+            "examples/rental_readings.csv",
+            "examples/rental_comps.csv",
+            "examples/yield_inputs.csv",
+        ):
+            self.assertIn(f'- "{path}"', workflow)
+        for stale in ("- \"rental_readings.csv\"", "- \"rental_comps.csv\"", "- \"yield_inputs.csv\""):
+            self.assertNotIn(stale, workflow)
 
     def test_no_em_or_en_dashes_in_asset_prose_and_metadata(self):
         for path in sorted(ASSET.rglob("*")):
