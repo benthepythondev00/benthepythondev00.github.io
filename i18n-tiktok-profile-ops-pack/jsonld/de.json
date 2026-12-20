@@ -1,0 +1,146 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "TikTok Profile Ops Pack (n8n-TikTok-Insights-Prüfung + CSV mit 400 Zeilen) | 59 USD",
+      "description": "Manuelles n8n-Kit zur Änderungsprüfung: inaktiver Workflow, 400 synthetische TikTok-Profilaufruf-Beobachtungen, zwei erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 59 USD einmalig.",
+      "url": "https://benthepythondev00.github.io/i18n-tiktok-profile-ops-pack/landing/de.md",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "TikTok Profile Ops Pack: n8n-Prüfung der Profil-Insights, 400 Beobachtungen & Setup-Guide",
+      "description": "Manuelles Betriebs-Kit für Social-Media- und Analyse-Teams, die wiederkehrende TikTok-Profilaufruf-Beobachtungen nach ID und Einheit vergleichen, Änderungen ab 10% in n8n markieren und in Tabellen oder Notion prüfen.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-tiktok-profile-ops-pack/landing/de.md",
+      "inLanguage": "de",
+      "keywords": "tiktok n8n, profil-insights, n8n workflow, n8n template, tiktok analyse, change review, 400 beobachtungen, csv datensatz, notion worksheet, zeitbudget csv, aufruf-alerts, manuelles kit",
+      "featureList": [
+        "Inaktiver n8n-Workflow, der aufeinanderfolgende TikTok-Profilaufruf-Werte nach ID und Einheit vergleicht und Änderungen ab 10% in beide Richtungen markiert",
+        "CSV mit 400 synthetischen Profilaufruf-Beobachtungen und eine erwartete CSV mit zwei Beispielmarkierungen (+20% und -25%)",
+        "Prüf-Arbeitsblatt für die Triage in Tabellen oder Notion",
+        "Zeitbudget-Rechner mit funktionierender Formel für gesparte Stunden und monatliche Nettoersparnis",
+        "Setup-Guide für Import, Feldzuordnung und Grenzen; das ursprüngliche Archiv bleibt als Referenz im ZIP",
+        "Das ursprüngliche Archiv bleibt als Referenz verfügbar; sein Workflow hat leere Einstellungen, und du nutzt stattdessen den neuen Guide und den neuen Workflow"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/zookrm?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de"
+      },
+      "sameAs": [
+        "https://github.com/benthepythondev00/oss-tiktok-profile-ops-pack"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Workflow einrichten",
+      "description": "Manuelles Betriebs-Kit für Social-Media- und Analyse-Teams, die wiederkehrende TikTok-Profilaufruf-Beobachtungen nach ID und Einheit vergleichen, Änderungen ab 10% in n8n markieren und in Tabellen oder Notion prüfen.",
+      "inLanguage": "de",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "START-HERE-ZIP öffnen und Workflow importieren",
+          "text": "Öffne zuerst das START-HERE-ZIP und lies den Setup-Guide. Importiere den inaktiven Workflow in n8n und starte ihn manuell. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten, ohne TikTok-Login und ohne Netzwerkaufruf."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Die zwei eingebauten Markierungen vergleichen",
+          "text": "Starte den Workflow und vergleiche die zwei Ausgaben mit der erwarteten CSV: +20% und -25% für Maker profile 1. Der flache Wert löst keinen Alarm aus, und der Schwellenwert liegt einschließlich bei 10% in beide Richtungen."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Alle 400 synthetischen Beobachtungen testen",
+          "text": "Ersetze die eingebaute Stichprobe durch einen CSV-Reader, der pro Zeile aus den 400 synthetischen Beobachtungen ein Item liefert. Alle 400 Beobachtungen sind synthetisch; nutze sie, um Import und Feldzuordnung vor deinen eigenen Daten zu prüfen."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Eigenen Export zuordnen",
+          "text": "Verbinde einen CSV-Reader und ordne deine eigenen exportierten Felder zu: Halte die Serien-ID über Revisionen stabil, nutze eine einheitliche Einheit, positive numerische Werte und einen ISO-Zeitstempel mit Zeitzone. Eine einzelne Beobachtung hat keinen Vergleich, und widersprüchliche Werte zur selben Zeit stoppen den Lauf. Vergleiche gleiche Zeitfenster, prüfe die Posting-Frequenz und trenne bezahlte Clips ab."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Mit Arbeitsblatt und Zeitbudget prüfen",
+          "text": "Nutze das Prüf-Arbeitsblatt in Tabellen oder Notion, gruppiere nach status und filtere unreviewed changes. Halte Quellrevision, Prüfer und Entscheidung vor einer Aktion fest. Importiere den Zeitbudget-Rechner mit aktivierten Formeln und ersetze die Eingaben durch gemessene Werte für gesparte Stunden und monatliche Nettoersparnis. Der Workflow schreibt keine Tabellen."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Durchsucht das Paket TikTok live oder lädt es Videos herunter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Es ist ein manuelles n8n-Kit zur Änderungsprüfung für deine eigenen exportierten TikTok-Profilaufruf-Insights. Es enthält keinen Live-Feed, Scraper, Downloader, geplanten Sync und keine angebundene Google-Sheets-Integration. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten, und die Stichprobe mit 400 Zeilen ist synthetisch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist im 59-USD-Kit enthalten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das START-HERE-ZIP enthält einen inaktiven n8n-Workflow, 400 synthetische Profilaufruf-Beobachtungen, eine erwartete CSV mit zwei Beispielmarkierungen (+20% und -25%), ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und einen Setup-Guide. Das ursprüngliche Archiv bleibt als Referenz mit leeren Workflow-Einstellungen verfügbar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie markiert der Workflow Änderungen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Er vergleicht aufeinanderfolgende Werte nach ID und Einheit und markiert Änderungen ab 10% in beide Richtungen. Im eingebauten Beispiel startet Maker profile 1 bei 4.500 Aufrufen, steigt auf 5.400 (+20%), bleibt flach und fällt dann auf 4.050 (-25%). Der flache Wert löst keinen Alarm aus, und eine einzelne Beobachtung hat keinen Vergleich. Widersprüchliche Werte zur selben Zeit stoppen den Lauf. Der Grenzwert von 10% ist einschließlich in beide Richtungen; passe ihn für deine eigenen Reihen an."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich meinen eigenen TikTok-Profil-Analytics-Export nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Verbinde einen CSV-Reader und ordne deine eigenen exportierten Felder zu. Halte die Serien-ID über Revisionen stabil, nutze eine einheitliche Einheit, positive Zahlen und ISO-Zeitstempel mit Zeitzone. Vergleiche gleiche Zeitfenster, prüfe die Posting-Frequenz und trenne bezahlte Clips ab. Nutze die 400 synthetischen Beobachtungen, um Import und Feldzuordnung vor deinen eigenen Daten zu prüfen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie viel kostet das Paket und wo kaufe ich es?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das Paket kostet 59 USD einmalig auf Gumroad. Gumroad übernimmt Checkout und digitale Lieferung als Merchant of Record. Öffne nach dem Kauf zuerst das START-HERE-ZIP, importiere dann den inaktiven Workflow in n8n und starte ihn manuell ohne Zugangsdaten."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "benthepythondev00.github.io",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "TikTok Profile Ops Pack: n8n-Prüfung der Profil-Insights, 400 Beobachtungen & Setup-Guide",
+          "item": "https://benthepythondev00.github.io/i18n-tiktok-profile-ops-pack/landing/de.md"
+        }
+      ]
+    }
+  ]
+}

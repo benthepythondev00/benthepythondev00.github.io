@@ -1,0 +1,146 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "TikTok Profile Ops Pack (revue des insights TikTok n8n + CSV de 400 lignes) | 59 USD",
+      "description": "Kit manuel de revue des changements n8n : workflow inactif, 400 observations synthétiques de vues de profil TikTok, deux alertes attendues, feuille de revue, calculateur de budget temps et guide d'installation. 59 USD en paiement unique.",
+      "url": "https://benthepythondev00.github.io/i18n-tiktok-profile-ops-pack/landing/fr.md",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "TikTok Profile Ops Pack : revue des insights de profil n8n, 400 observations et guide d'installation",
+      "description": "Kit opérationnel manuel pour les équipes social media et analytics qui comparent des observations récurrentes de vues de profil TikTok par ID et unité, signalent les changements de 10 % ou plus dans n8n et les revoient dans un tableur ou Notion.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-tiktok-profile-ops-pack/landing/fr.md",
+      "inLanguage": "fr",
+      "keywords": "tiktok n8n, insights profil, n8n workflow, n8n template, analytics tiktok, change review, 400 observations, csv dataset, notion worksheet, budget temps csv, alertes de vues, kit manuel",
+      "featureList": [
+        "Workflow n8n inactif qui compare les relevés consécutifs de vues de profil TikTok par ID et unité et signale les changements de 10 % ou plus dans les deux sens",
+        "CSV avec 400 observations synthétiques de vues de profil et un CSV attendu avec deux alertes d'exemple (+20 % et -25 %)",
+        "Feuille de revue pour le tri dans un tableur ou Notion",
+        "Calculateur de budget temps avec une formule opérationnelle pour les heures gagnées et l'économie nette mensuelle",
+        "Guide d'installation pour l'import, le mappage des champs et les limites ; l'archive d'origine reste dans le ZIP pour référence",
+        "L'archive d'origine reste disponible pour référence ; son workflow a des paramètres vides et vous utilisez le nouveau guide et le nouveau workflow à la place"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/zookrm?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr"
+      },
+      "sameAs": [
+        "https://github.com/benthepythondev00/oss-tiktok-profile-ops-pack"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Configurer le workflow",
+      "description": "Kit opérationnel manuel pour les équipes social media et analytics qui comparent des observations récurrentes de vues de profil TikTok par ID et unité, signalent les changements de 10 % ou plus dans n8n et les revoient dans un tableur ou Notion.",
+      "inLanguage": "fr",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Ouvrir le ZIP START-HERE et importer le workflow",
+          "text": "Ouvrez d'abord le ZIP START-HERE et lisez le guide d'installation. Importez le workflow inactif dans n8n et exécutez-le manuellement. Les quatre observations intégrées s'exécutent sans identifiants, sans connexion TikTok et sans appel réseau."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Comparer les deux alertes intégrées",
+          "text": "Executez le workflow et comparez les deux éléments de sortie avec le CSV attendu : +20 % et -25 % pour Maker profile 1. Le relevé stable ne produit aucune alerte et le seuil inclut 10 % dans les deux sens."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Tester les 400 observations synthétiques",
+          "text": "Remplacez l'échantillon intégré par un lecteur CSV qui renvoie un élément par ligne depuis les 400 observations synthétiques. Les 400 observations sont synthétiques ; servez-vous-en pour confirmer l'import et le mappage avant vos propres données."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Mapper votre propre export",
+          "text": "Connectez un lecteur CSV et mappez vos propres champs exportés : gardez l'ID de serie stable entre les révisions, utilisez une unité cohérente, des valeurs numeriques positives et un horodatage ISO avec fuseau horaire. Une observation seule n'a pas de comparaison et des relevés contradictoires au même instant arrêtent l'exécution. Comparez des fenêtres egales, vérifiez la fréquence de publication et séparez les clips promus."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Trier avec la feuille et le budget temps",
+          "text": "Utilisez la feuille de revue dans un tableur ou Notion, regroupez par status et filtrez unreviewed changes. Notez la révision source, le relecteur et la décision avant d'agir. Importez le calculateur de budget temps avec les formules activées et remplacez les entrées par des chiffres mesurés d'heures gagnées et d'économie nette mensuelle. Le workflow n'écrit dans aucun tableur."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Le pack scrape-t-il TikTok en direct ou télécharge-t-il des vidéos ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. C'est un kit manuel de revue des changements n8n pour vos propres insights exportés de vues de profil TikTok. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou intégration Google Sheets connectée n'est inclus. Les quatre observations intégrées s'exécutent sans identifiants et l'échantillon de 400 lignes est synthétique."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que contient le kit à 59 USD ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le ZIP START-HERE contient un workflow n8n inactif, 400 observations synthétiques de vues de profil, un CSV attendu avec deux alertes d'exemple (+20 % et -25 %), une feuille de revue pour un tableur ou Notion, un calculateur de budget temps et un guide d'installation. L'archive d'origine reste disponible pour référence avec des paramètres de workflow vides."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment le workflow signale-t-il les changements ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il compare les relevés consécutifs par ID et unité et signale les changements de 10 % ou plus dans les deux sens. Dans l'exemple intégré, Maker profile 1 démarre à 4 500 vues, monte à 5 400 (+20 %), reste stable puis descend à 4 050 (-25 %). Le relevé stable ne produit aucune alerte et une seule observation n'a pas de comparaison. Des relevés contradictoires au même instant arrêtent l'exécution. La limite de 10 % est incluse dans les deux sens ; ajustez le seuil pour vos propres series."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je utiliser mon propre export d'analytics de profil TikTok ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Connectez un lecteur CSV et mappez vos propres champs exportés. Gardez l'ID de chaque serie stable entre les révisions, utilisez une unité cohérente, des valeurs numeriques positives et des horodatages ISO avec fuseau horaire. Comparez des fenêtres egales, vérifiez la fréquence de publication et séparez les clips promus. Utilisez les 400 observations synthétiques pour confirmer l'import et le mappage des champs avant vos propres données."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coute le pack et ou l'acheter ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le pack coute 59 USD en paiement unique en USD sur Gumroad. Gumroad gère le paiement et la livraison numérique comme marchand enregistré. Apres l'achat, ouvrez d'abord le ZIP START-HERE, importez le workflow inactif dans n8n et exécutez-le manuellement sans identifiants."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "benthepythondev00.github.io",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "TikTok Profile Ops Pack : revue des insights de profil n8n, 400 observations et guide d'installation",
+          "item": "https://benthepythondev00.github.io/i18n-tiktok-profile-ops-pack/landing/fr.md"
+        }
+      ]
+    }
+  ]
+}
