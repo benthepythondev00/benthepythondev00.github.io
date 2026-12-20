@@ -1,0 +1,75 @@
+{
+  "name": "Threads User Posts Ops Pack • Redacted Post Change Report",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample post snapshots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"post_id\": \"POST-101\", \"author_handle\": \"@alice_demo\", \"edit_timestamp\": \"2026-12-18T08:00:00Z\", \"text_version\": \"v1\", \"snapshot_date\": \"2026-12-18\"}, {\"post_id\": \"POST-101\", \"author_handle\": \"@alice_demo\", \"edit_timestamp\": \"2026-12-19T07:30:00Z\", \"text_version\": \"v2\", \"snapshot_date\": \"2026-12-19\"}, {\"post_id\": \"POST-101\", \"author_handle\": \"@alice_demo\", \"edit_timestamp\": \"2026-12-19T07:30:00Z\", \"text_version\": \"v2\", \"snapshot_date\": \"2026-12-19\"}, {\"post_id\": \"POST-102\", \"author_handle\": \"@bob_demo\", \"edit_timestamp\": \"2026-12-19T09:00:00Z\", \"text_version\": \"v1\", \"snapshot_date\": \"2026-12-19\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Diff posts, suppress duplicates & redact authors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const bySnap = new Map();\nfor (const {json: row} of $input.all()) {\n  const postId = String(row.post_id || '').trim();\n  const editTs = String(row.edit_timestamp || '').trim();\n  const version = String(row.text_version || '').trim();\n  const snapDate = String(row.snapshot_date || '').trim();\n  if (!postId || !version || !Number.isFinite(Date.parse(editTs)) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(snapDate)) {\n    throw new Error('Require post_id, text_version, valid ISO edit_timestamp and YYYY-MM-DD snapshot_date');\n  }\n  if (!bySnap.has(snapDate)) bySnap.set(snapDate, new Map());\n  const snap = bySnap.get(snapDate);\n  if (snap.has(postId)) {\n    const existing = snap.get(postId);\n    if (existing.text_version !== version || existing.edit_timestamp !== editTs) {\n      throw new Error('Conflicting post versions on ' + snapDate + ' for ' + postId);\n    }\n    existing.dups += 1;\n  } else {\n    snap.set(postId, {post_id: postId, edit_timestamp: editTs, text_version: version, dups: 0});\n  }\n}\nconst dates = [...bySnap.keys()].sort();\nif (dates.length < 2) throw new Error('Need at least two dated post snapshots');\nconst prior = bySnap.get(dates[dates.length - 2]);\nconst curr = bySnap.get(dates[dates.length - 1]);\nconst out = [];\nfor (const [postId, rec] of [...curr.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {\n  const prev = prior.get(postId);\n  if (!prev) {\n    out.push({json: {\n      post_id: postId, event_type: 'new_post', previous_version: null, current_version: rec.text_version,\n      edit_timestamp: rec.edit_timestamp, author_redacted: true, duplicates_suppressed: rec.dups,\n    }});\n  } else if (prev.text_version !== rec.text_version || prev.edit_timestamp !== rec.edit_timestamp) {\n    out.push({json: {\n      post_id: postId, event_type: 'edited_post', previous_version: prev.text_version, current_version: rec.text_version,\n      edit_timestamp: rec.edit_timestamp, author_redacted: true, duplicates_suppressed: rec.dups,\n    }});\n  }\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample post snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample post snapshots": {
+      "main": [
+        [
+          {
+            "node": "Diff posts, suppress duplicates & redact authors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-threads-user-posts-ops-pack"
+  }
+}
