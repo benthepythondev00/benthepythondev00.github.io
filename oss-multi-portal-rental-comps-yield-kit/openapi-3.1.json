@@ -1,0 +1,596 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Multi-Portal Rental Comps & Yield API",
+    "version": "1.0.0",
+    "summary": "Read-only local HTTP API for reviewing rental readings, comps and short-term rental yield.",
+    "description": "Serves reviewed rental readings, material rent changes, deduplicated rent-per-square-foot comps and short-term rental yield underwriting from local CSV files. The API computes from local data only, makes no portal or external calls and requires no credentials.",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/yphvuz"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local read-only server started by rental_comps_ops.py serve"
+    }
+  ],
+  "tags": [
+    {"name": "Readings", "description": "Reviewed rental readings and material changes"},
+    {"name": "Comps", "description": "Rent-per-square-foot comps and syndicated duplicate review"},
+    {"name": "Yield", "description": "Short-term rental yield underwriting"},
+    {"name": "Report", "description": "Summary and schema metadata"},
+    {"name": "Health", "description": "Server liveness"}
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "operationId": "getHealth",
+        "summary": "Check the local server",
+        "responses": {
+          "200": {
+            "description": "Server is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "observations", "series", "min_percent", "comps_loaded", "yield_loaded"],
+                  "properties": {
+                    "status": {"type": "string", "const": "ok"},
+                    "observations": {"type": "integer", "minimum": 0},
+                    "series": {"type": "integer", "minimum": 0},
+                    "min_percent": {"type": "number"},
+                    "comps_loaded": {"type": "boolean"},
+                    "yield_loaded": {"type": "boolean"}
+                  }
+                },
+                "example": {
+                  "status": "ok",
+                  "observations": 12,
+                  "series": 5,
+                  "min_percent": 10.0,
+                  "comps_loaded": true,
+                  "yield_loaded": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "tags": ["Report"],
+        "operationId": "getSchema",
+        "summary": "Get the JSON Schema for one reading row",
+        "responses": {
+          "200": {
+            "description": "Input schema for a rental reading",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/InputSchema"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "tags": ["Report"],
+        "operationId": "getSummary",
+        "summary": "Get change review totals and extremes",
+        "responses": {
+          "200": {
+            "description": "Reading review summary",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ReviewSummary"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations": {
+      "get": {
+        "tags": ["Readings"],
+        "operationId": "listObservations",
+        "summary": "List reviewed rental readings in input order",
+        "responses": {
+          "200": {
+            "description": "Reviewed readings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "observations"],
+                  "properties": {
+                    "count": {"type": "integer", "minimum": 0},
+                    "observations": {"type": "array", "items": {"$ref": "#/components/schemas/Observation"}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations/{id}": {
+      "get": {
+        "tags": ["Readings"],
+        "operationId": "getObservation",
+        "summary": "List reviewed readings for one id",
+        "parameters": [
+          {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}, "description": "Reading id, for example r-001."}
+        ],
+        "responses": {
+          "200": {
+            "description": "Readings for one id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "count", "observations"],
+                  "properties": {
+                    "id": {"type": "string"},
+                    "count": {"type": "integer", "minimum": 0},
+                    "observations": {"type": "array", "items": {"$ref": "#/components/schemas/Observation"}}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No readings for this id",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "example": {"error": "observation_not_found", "id": "missing"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes": {
+      "get": {
+        "tags": ["Readings"],
+        "operationId": "listChanges",
+        "summary": "List material rent changes sorted by absolute change",
+        "responses": {
+          "200": {
+            "description": "Material changes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "min_percent", "changes"],
+                  "properties": {
+                    "count": {"type": "integer", "minimum": 0},
+                    "min_percent": {"type": "number"},
+                    "changes": {"type": "array", "items": {"$ref": "#/components/schemas/Observation"}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/series": {
+      "get": {
+        "tags": ["Readings"],
+        "operationId": "listSeries",
+        "summary": "List per-series counts, date bounds and latest value",
+        "responses": {
+          "200": {
+            "description": "Reading series",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "series"],
+                  "properties": {
+                    "count": {"type": "integer", "minimum": 0},
+                    "series": {"type": "array", "items": {"$ref": "#/components/schemas/Series"}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comps": {
+      "get": {
+        "tags": ["Comps"],
+        "operationId": "getComps",
+        "summary": "Get deduplicated rent-per-square-foot comps and summary",
+        "description": "Loads the comps CSV passed with --comps. Query filters recompute the summary from the same rows.",
+        "parameters": [
+          {"name": "bedrooms", "in": "query", "schema": {"type": "number", "minimum": 0}, "description": "Keep comps with this bedroom count."},
+          {"name": "lease_months", "in": "query", "schema": {"type": "number", "exclusiveMinimum": 0}, "description": "Keep comps with this lease length."},
+          {"name": "subject_sqft", "in": "query", "schema": {"type": "number", "exclusiveMinimum": 0}, "description": "Subject area for target rent at average and extremes."}
+        ],
+        "responses": {
+          "200": {
+            "description": "Comps result",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/CompsResult"}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameters",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "example": {"error": "invalid_query", "detail": "could not convert string to float"}
+              }
+            }
+          },
+          "404": {
+            "description": "Server started without --comps",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "example": {"error": "comps_not_loaded"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comps/{id}": {
+      "get": {
+        "tags": ["Comps"],
+        "operationId": "getComp",
+        "summary": "Get one deduplicated comp row",
+        "parameters": [
+          {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}, "description": "Comp id, for example comp-001."}
+        ],
+        "responses": {
+          "200": {
+            "description": "One comp row",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Comp"}
+              }
+            }
+          },
+          "404": {
+            "description": "Comps not loaded or comp not found",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "examples": {
+                  "not_loaded": {"value": {"error": "comps_not_loaded"}},
+                  "not_found": {"value": {"error": "comp_not_found", "id": "missing"}}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/duplicates": {
+      "get": {
+        "tags": ["Comps"],
+        "operationId": "listDuplicates",
+        "summary": "List syndicated duplicate comp rows dropped from the comps set",
+        "responses": {
+          "200": {
+            "description": "Dropped duplicates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "duplicates"],
+                  "properties": {
+                    "count": {"type": "integer", "minimum": 0},
+                    "duplicates": {"type": "array", "items": {"$ref": "#/components/schemas/Duplicate"}}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Server started without --comps",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "example": {"error": "comps_not_loaded"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/yield": {
+      "get": {
+        "tags": ["Yield"],
+        "operationId": "getYield",
+        "summary": "Get short-term rental yield underwriting summary and properties",
+        "responses": {
+          "200": {
+            "description": "Yield result",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/YieldResult"}
+              }
+            }
+          },
+          "404": {
+            "description": "Server started without --yield",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "example": {"error": "yield_not_loaded"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/yield/{id}": {
+      "get": {
+        "tags": ["Yield"],
+        "operationId": "getYieldProperty",
+        "summary": "Get one underwriting row",
+        "parameters": [
+          {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}, "description": "Property id, for example prop-001."}
+        ],
+        "responses": {
+          "200": {
+            "description": "One underwriting row",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/YieldProperty"}
+              }
+            }
+          },
+          "404": {
+            "description": "Yield not loaded or property not found",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "examples": {
+                  "not_loaded": {"value": {"error": "yield_not_loaded"}},
+                  "not_found": {"value": {"error": "property_not_found", "id": "missing"}}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"},
+          "id": {"type": "string"},
+          "path": {"type": "string"},
+          "detail": {"type": "string"}
+        }
+      },
+      "InputSchema": {
+        "type": "object",
+        "required": ["title", "type", "required", "properties"],
+        "properties": {
+          "title": {"type": "string"},
+          "type": {"type": "string", "const": "object"},
+          "required": {"type": "array", "items": {"type": "string"}},
+          "properties": {"type": "object", "additionalProperties": true},
+          "additionalProperties": {"type": "boolean"}
+        }
+      },
+      "Observation": {
+        "type": "object",
+        "required": ["id", "entity_name", "metric_value", "currency", "captured_at", "previous_metric_value", "change_percent", "material_change", "flags"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "metric_value": {"type": "number"},
+          "currency": {"type": "string"},
+          "captured_at": {"type": "string"},
+          "previous_metric_value": {"type": ["number", "null"]},
+          "change_percent": {"type": ["number", "null"]},
+          "material_change": {"type": "string", "enum": ["yes", "no"]},
+          "flags": {"type": "array", "items": {"type": "string", "enum": ["baseline", "material_change", "within_threshold", "duplicate_observation"]}},
+          "portal": {"type": "string"},
+          "address": {"type": "string"},
+          "bedrooms": {"type": "string"},
+          "area_sqft": {"type": "string"},
+          "lease_months": {"type": "string"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": true
+      },
+      "Series": {
+        "type": "object",
+        "required": ["id", "entity_name", "currency", "observations", "changes", "material_changes", "first_captured_at", "last_captured_at", "latest_metric_value"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "currency": {"type": "string"},
+          "observations": {"type": "integer", "minimum": 1},
+          "changes": {"type": "integer", "minimum": 0},
+          "material_changes": {"type": "integer", "minimum": 0},
+          "first_captured_at": {"type": "string"},
+          "last_captured_at": {"type": "string"},
+          "latest_metric_value": {"type": "number"}
+        }
+      },
+      "ReviewSummary": {
+        "type": "object",
+        "required": ["observations", "series", "changes", "material_changes", "within_threshold", "baselines", "duplicate_observations", "min_percent", "currencies", "date_range", "largest_increase", "largest_decrease", "flag_counts"],
+        "properties": {
+          "observations": {"type": "integer", "minimum": 0},
+          "series": {"type": "integer", "minimum": 0},
+          "changes": {"type": "integer", "minimum": 0},
+          "material_changes": {"type": "integer", "minimum": 0},
+          "within_threshold": {"type": "integer", "minimum": 0},
+          "baselines": {"type": "integer", "minimum": 0},
+          "duplicate_observations": {"type": "integer", "minimum": 0},
+          "min_percent": {"type": "number"},
+          "currencies": {"type": "array", "items": {"type": "string"}},
+          "date_range": {
+            "type": "object",
+            "required": ["start", "end"],
+            "properties": {"start": {"type": "string"}, "end": {"type": "string"}}
+          },
+          "largest_increase": {"$ref": "#/components/schemas/ChangeExtreme"},
+          "largest_decrease": {"$ref": "#/components/schemas/ChangeExtreme"},
+          "flag_counts": {"type": "object", "additionalProperties": {"type": "integer"}}
+        }
+      },
+      "ChangeExtreme": {
+        "type": ["object", "null"],
+        "required": ["id", "entity_name", "currency", "captured_at", "change_percent"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "currency": {"type": "string"},
+          "captured_at": {"type": "string"},
+          "change_percent": {"type": "number"}
+        }
+      },
+      "Comp": {
+        "type": "object",
+        "required": ["id", "entity_name", "address", "portal", "bedrooms", "area_sqft", "lease_months", "metric_value", "currency", "captured_at", "rent_per_sqft", "asking_price", "price_per_sqft", "gross_yield_pct"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "address": {"type": "string"},
+          "portal": {"type": "string"},
+          "bedrooms": {"type": ["number", "null"]},
+          "area_sqft": {"type": "number"},
+          "lease_months": {"type": ["number", "null"]},
+          "metric_value": {"type": "number"},
+          "currency": {"type": "string"},
+          "captured_at": {"type": "string"},
+          "rent_per_sqft": {"type": "number"},
+          "asking_price": {"type": ["number", "null"]},
+          "price_per_sqft": {"type": ["number", "null"]},
+          "gross_yield_pct": {"type": ["number", "null"]}
+        }
+      },
+      "CompsSummary": {
+        "type": "object",
+        "required": ["comps", "duplicates_dropped", "currency", "bedrooms_filter", "lease_months_filter", "subject_sqft", "average_rent", "average_rent_per_sqft", "min_rent_per_sqft", "max_rent_per_sqft", "spread_per_sqft", "spread_pct", "target_rent_at_average", "target_rent_at_min", "target_rent_at_max", "average_asking_price_per_sqft", "average_gross_yield_pct"],
+        "properties": {
+          "comps": {"type": "integer", "minimum": 1},
+          "duplicates_dropped": {"type": "integer", "minimum": 0},
+          "currency": {"type": "string"},
+          "bedrooms_filter": {"type": ["number", "null"]},
+          "lease_months_filter": {"type": ["number", "null"]},
+          "subject_sqft": {"type": ["number", "null"]},
+          "average_rent": {"type": "number"},
+          "average_rent_per_sqft": {"type": "number"},
+          "min_rent_per_sqft": {"type": "number"},
+          "max_rent_per_sqft": {"type": "number"},
+          "spread_per_sqft": {"type": "number"},
+          "spread_pct": {"type": "number"},
+          "target_rent_at_average": {"type": ["number", "null"]},
+          "target_rent_at_min": {"type": ["number", "null"]},
+          "target_rent_at_max": {"type": ["number", "null"]},
+          "average_asking_price_per_sqft": {"type": ["number", "null"]},
+          "average_gross_yield_pct": {"type": ["number", "null"]}
+        }
+      },
+      "CompsResult": {
+        "type": "object",
+        "required": ["summary", "comps", "duplicates"],
+        "properties": {
+          "summary": {"$ref": "#/components/schemas/CompsSummary"},
+          "comps": {"type": "array", "items": {"$ref": "#/components/schemas/Comp"}},
+          "duplicates": {"type": "array", "items": {"$ref": "#/components/schemas/Duplicate"}}
+        }
+      },
+      "Duplicate": {
+        "type": "object",
+        "required": ["id", "entity_name", "portal", "kept_id", "kept_portal", "address", "bedrooms", "area_sqft", "lease_months", "match"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "portal": {"type": "string"},
+          "kept_id": {"type": "string"},
+          "kept_portal": {"type": "string"},
+          "address": {"type": "string"},
+          "bedrooms": {"type": ["number", "null"]},
+          "area_sqft": {"type": "number"},
+          "lease_months": {"type": ["number", "null"]},
+          "match": {"type": "string"}
+        }
+      },
+      "YieldProperty": {
+        "type": "object",
+        "required": ["id", "entity_name", "currency", "captured_at", "monthly_rent", "nightly_rate", "occupancy_pct", "utilities_monthly", "insurance_monthly", "gross_monthly_revenue", "total_monthly_cost", "monthly_profit", "annual_profit", "break_even_occupancy_pct", "rent_to_revenue_pct", "verdict", "flags"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "currency": {"type": "string"},
+          "captured_at": {"type": "string"},
+          "monthly_rent": {"type": "number"},
+          "nightly_rate": {"type": "number"},
+          "occupancy_pct": {"type": "number"},
+          "utilities_monthly": {"type": "number"},
+          "insurance_monthly": {"type": "number"},
+          "gross_monthly_revenue": {"type": "number"},
+          "total_monthly_cost": {"type": "number"},
+          "monthly_profit": {"type": "number"},
+          "annual_profit": {"type": "number"},
+          "break_even_occupancy_pct": {"type": ["number", "null"]},
+          "rent_to_revenue_pct": {"type": ["number", "null"]},
+          "verdict": {"type": "string", "enum": ["healthy", "thin", "loss"]},
+          "flags": {"type": "array", "items": {"type": "string", "enum": ["negative_profit", "below_break_even", "high_rent_to_revenue"]}},
+          "notes": {"type": "string"}
+        }
+      },
+      "YieldSummary": {
+        "type": "object",
+        "required": ["properties", "currencies", "days_per_month", "max_rent_to_revenue_pct", "total_monthly_profit", "average_monthly_profit", "verdict_counts", "flag_counts", "below_break_even", "high_rent_to_revenue"],
+        "properties": {
+          "properties": {"type": "integer", "minimum": 1},
+          "currencies": {"type": "array", "items": {"type": "string"}},
+          "days_per_month": {"type": "number"},
+          "max_rent_to_revenue_pct": {"type": "number"},
+          "total_monthly_profit": {"type": "number"},
+          "average_monthly_profit": {"type": "number"},
+          "verdict_counts": {
+            "type": "object",
+            "required": ["healthy", "thin", "loss"],
+            "properties": {
+              "healthy": {"type": "integer", "minimum": 0},
+              "thin": {"type": "integer", "minimum": 0},
+              "loss": {"type": "integer", "minimum": 0}
+            }
+          },
+          "flag_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "below_break_even": {"type": "integer", "minimum": 0},
+          "high_rent_to_revenue": {"type": "integer", "minimum": 0}
+        }
+      },
+      "YieldResult": {
+        "type": "object",
+        "required": ["summary", "properties"],
+        "properties": {
+          "summary": {"$ref": "#/components/schemas/YieldSummary"},
+          "properties": {"type": "array", "items": {"$ref": "#/components/schemas/YieldProperty"}}
+        }
+      }
+    }
+  }
+}

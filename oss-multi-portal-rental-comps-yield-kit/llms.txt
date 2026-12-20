@@ -1,0 +1,55 @@
+# Multi-Portal Rental Comps & Yield CLI
+
+> Free MIT Python CLI and local read-only JSON API that reviews multi-portal rental readings (CSV), flags material rent changes between consecutive observations, deduplicates syndicated listings, computes rent-per-square-foot comp ranges and underwrites short-term rental yield.
+
+## Facts
+
+- Repository: https://github.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit
+- License: MIT, Python 3.9+, standard library only
+- Docs: https://github.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit/blob/main/README.md
+- Paid kit: https://benthepythondev.gumroad.com/l/yphvuz ($99 one time, instant ZIP download)
+- Bundled Postman Collection v2.1: postman_collection.json (optional workspace link, not yet verified for anonymous access: https://www.postman.com/benthepythondev0/multi-portal-rental-comps-yield-kit-starter/overview)
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit/main/SKILL.md
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit/main/apis.json
+
+## Commands
+
+- `python3 rental_comps_ops.py review examples/rental_readings.csv --min-percent 10 --csv reports/review.csv --md reports/summary.md --json reports/review.json`
+- `python3 rental_comps_ops.py validate examples/rental_readings.csv`
+- `python3 rental_comps_ops.py comps examples/rental_comps.csv --subject-sqft 850 --bedrooms 2 --lease-months 12`
+- `python3 rental_comps_ops.py yield examples/yield_inputs.csv`
+- `python3 rental_comps_ops.py serve examples/rental_readings.csv --comps examples/rental_comps.csv --yield examples/yield_inputs.csv --port 8765`
+- `python3 rental_comps_ops.py scaffold ./my-comps-review`
+
+## Local API routes
+
+GET /observations, GET /observations/{id}, GET /changes, GET /series, GET /summary, GET /comps, GET /comps/{id}, GET /duplicates, GET /yield, GET /yield/{id}, GET /schema, GET /health
+
+## Verified sample results
+
+- Readings: 12 observations, 5 series, 7 changes, 3 material changes at or above 10 percent, 4 within threshold, 1 duplicate observation skipped, largest increase r-001 USD +20.00%, largest decrease r-001 USD -25.00%.
+- Comps (2BR, 12-month, subject 850 sqft): 4 comps, 1 syndicated duplicate dropped, average rent 2272.50 USD, average rent per sqft 2.48 USD, min 2.40, max 2.57, spread 0.17 (6.80%), target rent at average 2106.48, low 2040.00, high 2183.16, average asking price per sqft 352.38, average gross yield 8.44%.
+- Yield: 5 properties, verdicts healthy 1, thin 3, loss 1, total monthly profit 9067.50, average monthly profit 1813.50, below break-even occupancy 1, high rent-to-revenue 4.
+
+## Input columns
+
+Readings core: id, entity_name, metric_value, currency, captured_at. Optional: portal, address, bedrooms, area_sqft, lease_months, asking_price, notes and any extra column.
+Comps rows need area_sqft. Yield rows need id, entity_name, monthly_rent, nightly_rate, occupancy_pct, currency, captured_at and optional utilities_monthly, insurance_monthly, notes.
+
+## Rules
+
+- Series are grouped by id and currency and sorted by captured_at.
+- change_percent = (metric_value - previous_metric_value) / previous_metric_value * 100, rounded half-up to 2 decimals.
+- material_change is yes when the absolute raw percent change is at or above --min-percent, default 10.
+- bedrooms, area_sqft and lease_months must stay constant inside one series; a change stops the run with the CSV line number and exit code 2.
+- Exact duplicate readings at one timestamp and value are collapsed and flagged duplicate_observation. Conflicting values at one timestamp stop the run with the CSV line number and exit code 2.
+- Comps dedupe applies to the latest reading per id; a syndicated duplicate shares normalized address plus bedrooms, area_sqft and lease_months. One currency per comps file.
+- Yield: gross_monthly_revenue = nightly_rate * days_per_month * occupancy_pct / 100 with days_per_month default 30; total_monthly_cost = monthly_rent + utilities_monthly + insurance_monthly; break_even_occupancy_pct = total_monthly_cost / (nightly_rate * days_per_month) * 100; rent_to_revenue_pct = monthly_rent / gross_monthly_revenue * 100; flags are negative_profit, below_break_even and high_rent_to_revenue (default threshold 30 percent); verdicts are loss, thin and healthy.
+- Rent per sqft is metric_value / area_sqft and gross_yield_pct is metric_value * 12 / asking_price * 100 when asking_price is present.
+
+## Limits
+
+Computes only from the CSV supplied by the user. Does not connect to Zillow, Apartments.com, Craigslist, Zumper or any portal, does not scrape, log in or refresh data. Sample rows are fictional. Not affiliated with any portal or marketplace; all names are trademarks of their owners.

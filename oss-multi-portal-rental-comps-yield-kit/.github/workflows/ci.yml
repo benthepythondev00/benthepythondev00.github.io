@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate and review the example readings
+        run: |
+          python3 rental_comps_ops.py validate examples/rental_readings.csv
+          python3 rental_comps_ops.py review examples/rental_readings.csv --min-percent 10 --csv reports/review.csv --md reports/summary.md --json reports/review.json --quiet
+          python3 rental_comps_ops.py comps examples/rental_comps.csv --subject-sqft 850 --bedrooms 2 --lease-months 12 --json reports/comps.json --quiet
+          python3 rental_comps_ops.py yield examples/yield_inputs.csv --json reports/yield.json --quiet

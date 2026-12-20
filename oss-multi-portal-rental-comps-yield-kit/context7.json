@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Multi-Portal Rental Comps & Yield CLI",
+  "description": "Zero-dependency Python CLI and local JSON API that reviews multi-portal rental readings, flags material rent changes per id and currency, deduplicates syndicated comps, computes rent-per-square-foot ranges and target rents, and underwrites short-term rental yield.",
+  "rules": [
+    "Run python3 rental_comps_ops.py review <readings.csv> --min-percent 10 --csv reports/review.csv --md reports/summary.md --json reports/review.json. Python 3.9+ and the standard library only.",
+    "Required reading and comps columns are id, entity_name, metric_value, currency and captured_at. Optional columns are portal, address, bedrooms, area_sqft, lease_months, asking_price and notes; extra columns are preserved. Comps rows need area_sqft.",
+    "Series are grouped by id and currency and sorted by captured_at. previous_metric_value is the prior reading; change_percent = (metric_value - previous_metric_value) / previous_metric_value * 100 rounded half-up to 2 decimals. material_change is yes when the absolute raw percent change is at or above --min-percent, default 10.",
+    "bedrooms, area_sqft and lease_months must stay constant inside one series; a change stops the run with the CSV line number and exit code 2. Exact duplicate readings at one timestamp and value collapse into one row flagged duplicate_observation; conflicting values at one timestamp stop the run with the CSV line number and exit code 2.",
+    "Run python3 rental_comps_ops.py comps <comps.csv> --subject-sqft 850 --bedrooms 2 --lease-months 12. Comps keep the latest reading per id, count syndicated duplicates sharing normalized address plus bedrooms, area_sqft and lease_months once, and reject mixed currencies. rent_per_sqft = metric_value / area_sqft. gross_yield_pct = metric_value * 12 / asking_price * 100 when asking_price is present.",
+    "Run python3 rental_comps_ops.py yield <yield.csv>. Required columns: id, entity_name, monthly_rent, nightly_rate, occupancy_pct, currency, captured_at. gross_monthly_revenue = nightly_rate * days_per_month * occupancy_pct / 100 with days_per_month default 30. total_monthly_cost = monthly_rent + utilities_monthly + insurance_monthly. Flags: negative_profit, below_break_even, high_rent_to_revenue (default threshold 30 percent). Verdicts: loss, thin, healthy.",
+    "Serve read-only results with python3 rental_comps_ops.py serve <readings.csv> --comps <comps.csv> --yield <yield.csv> --port 8765. Routes: /observations, /observations/{id}, /changes, /series, /summary, /comps, /comps/{id}, /duplicates, /yield, /yield/{id}, /schema, /health. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The CLI never connects to Zillow, Apartments.com, Craigslist, Zumper or any portal and never scrapes. It computes only from the CSV supplied. Sample rows are fictional."
+  ]
+}
