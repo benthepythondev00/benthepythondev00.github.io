@@ -1,0 +1,513 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "en",
+    "label": "EN",
+    "native_name": "English",
+    "title": "Instagram Video Downloader Ops Pack: n8n video insights review, 400 observations & setup guide | 59 USD",
+    "meta_title": "Instagram Video Downloader Ops Pack (n8n video insights review + 400-row CSV) | 59 USD",
+    "meta_description": "Manual n8n change-review kit: inactive 3-node workflow, 400 synthetic Instagram video-play observations, two expected flags, review worksheet, time budget calculator and setup guide. 59 USD one-time.",
+    "og_title": "Instagram Video Downloader Ops Pack: manual n8n video insights review",
+    "og_description": "Compare consecutive Instagram video-play readings by ID and unit in n8n. 400 synthetic observations, expected flags, review worksheet, time budget calculator and setup guide for 59 USD one-time.",
+    "twitter_description": "Manual n8n change review for Instagram video plays: 400 synthetic observations, 10% flags, review worksheet, time budget calculator and setup guide. 59 USD one-time.",
+    "lang_nav_label": "Languages",
+    "hero": {
+      "h1": "Review Instagram video play changes in n8n without a live feed",
+      "lede": "A manual kit for social media and analytics teams: import the inactive 3-node n8n workflow, compare consecutive video-play readings by ID and unit, flag changes of 10% or more, and triage them in spreadsheets or Notion. The 400-row sample is synthetic. Bring your own authorized export for real reviews.",
+      "notes": "59 USD one-time on Gumroad. The built-in four observations run without credentials or an Instagram login. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included."
+    },
+    "what": {
+      "h2": "What the kit does",
+      "answer": "This manual kit reviews exported Instagram video-play counts. The inactive n8n workflow compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. The ZIP includes a 400-row synthetic sample, two expected flags, a review worksheet, a time budget calculator and a setup guide. You connect your own CSV reader and map your fields for real exports.",
+      "files_h3": "Files in the START-HERE ZIP"
+    },
+    "example": {
+      "h2": "Worked example: Studio reel 1",
+      "p1": "Studio reel 1 starts at 5,000 plays, rises to 6,000 (+20%), stays flat, then falls to 4,500 (-25%). The four built-in observations in review_workflow.json produce those two flags, and expected.csv lists the same two flags for comparison.",
+      "p2": "For the full 400-row synthetic observations.csv, expect 200 flags across 100 series with four readings each. Use your own exported insights for real work, compare equal time windows and separate promoted plays."
+    },
+    "quickstart": {
+      "h2": "Set up the workflow",
+      "steps": [
+        {
+          "h3": "Open the START-HERE ZIP and import the workflow",
+          "p": "Open START_HERE.md first. Import review_workflow.json into n8n and run the inactive workflow manually. The built-in four observations run without credentials, an Instagram login or a network call."
+        },
+        {
+          "h3": "Compare the two built-in flags",
+          "p": "Run the workflow and open the Flag material changes node. Compare the two output items with expected.csv: +20% and -25% for Studio reel 1. The flat reading produces no alert, and the threshold is inclusive at 10% in either direction. Edit minimumPercent in the Code node to change it."
+        },
+        {
+          "h3": "Test all 400 synthetic observations",
+          "p": "Replace Sample observations with a CSV reader that returns one item per row from observations.csv. All 400 observations are synthetic. Expect 200 flags: two per series across 100 series with four readings each."
+        },
+        {
+          "h3": "Map your own export",
+          "p": "Connect a CSV reader and map your fields: id stable across revisions, entity_name descriptive, video_plays positive and numeric, unit consistent (plays) and captured_at an ISO timestamp with time zone. Convert values to the same unit first. A single observation has no comparison, and conflicting readings at one time stop the run. Compare equal time windows and separate promoted plays."
+        },
+        {
+          "h3": "Triage with the worksheet and time budget",
+          "p": "Use review_queue.csv in spreadsheets or Notion, group by status and filter for unreviewed changes. Record the source revision, reviewer and decision before acting. Import time_budget.csv with formulas enabled and replace B2 to B5 with measured inputs: 120 reviews, 5 minutes saved each, 30 USD per hour and 50 USD costs return 250 USD. The workflow writes no spreadsheets."
+        }
+      ]
+    },
+    "limits": {
+      "h2": "Limits and scope",
+      "items": [
+        "No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included.",
+        "The kit reviews exported video-play counts. It does not download Instagram videos, read private accounts or bypass access controls.",
+        "The built-in four observations run without credentials. For your own data, connect a CSV reader and map your fields.",
+        "The original archive stays in the ZIP for reference and its workflow has empty settings. Use the new guide and workflow instead.",
+        "Independent kit, not affiliated with or endorsed by Instagram or Meta. Created with AI assistance."
+      ]
+    },
+    "cta": {
+      "h2": "Get the kit",
+      "p": "One-time 59 USD on Gumroad for the START-HERE ZIP: inactive 3-node n8n workflow, 400 synthetic observations, expected flags, review worksheet, time budget calculator and setup guide. Gumroad handles checkout and digital delivery as merchant of record.",
+      "primary": "Buy on Gumroad (59 USD one-time)",
+      "secondary": "Read the English copy"
+    },
+    "footer": {
+      "note": "Prices and pack facts checked on 2026-12-20 against the live Gumroad listing https://benthepythondev.gumroad.com/l/hngpcu. Localized copy for de, es, fr, pt-BR, ja and ko is generated from i18n/locales.json and i18n/store-listings.json by scripts/build_i18n_docs.py."
+    }
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "DE",
+    "native_name": "Deutsch",
+    "title": "Instagram Video Downloader Ops Pack: n8n-Video-Insights-Prüfung, 400 Beobachtungen & Setup-Guide | 59 USD",
+    "meta_title": "Instagram Video Downloader Ops Pack (n8n-Video-Insights-Prüfung + CSV mit 400 Zeilen) | 59 USD",
+    "meta_description": "Manuelles n8n-Kit zur Änderungsprüfung: inaktiver 3-Node-Workflow, 400 synthetische Instagram-Video-Play-Beobachtungen, zwei erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 59 USD einmalig.",
+    "og_title": "Instagram Video Downloader Ops Pack: manuelle n8n-Prüfung der Video-Insights",
+    "og_description": "Aufeinanderfolgende Instagram-Video-Play-Werte nach ID und Einheit in n8n vergleichen. 400 synthetische Beobachtungen, erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide für 59 USD einmalig.",
+    "twitter_description": "Manuelle n8n-Änderungsprüfung für Instagram-Video-Plays: 400 synthetische Beobachtungen, 10%-Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 59 USD einmalig.",
+    "lang_nav_label": "Sprachen",
+    "hero": {
+      "h1": "Änderungen bei Instagram-Video-Plays in n8n prüfen, ohne Live-Feed",
+      "lede": "Ein manuelles Kit für Social-Media- und Analyse-Teams: den inaktiven 3-Node-n8n-Workflow importieren, aufeinanderfolgende Video-Play-Werte nach ID und Einheit vergleichen, Änderungen ab 10% markieren und in Tabellen oder Notion prüfen. Die 400-Zeilen-Stichprobe ist synthetisch. Für echte Prüfungen nutzt du deinen eigenen, zulässigen Export.",
+      "notes": "59 USD einmalig auf Gumroad. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten und ohne Instagram-Login. Kein Live-Feed, Scraper, Downloader, geplanter Sync und keine angebundene Google-Sheets-Integration enthalten."
+    },
+    "what": {
+      "h2": "Was das Kit leistet",
+      "answer": "Dieses manuelle Kit prüft exportierte Instagram-Video-Play-Zahlen. Der inaktive n8n-Workflow vergleicht aufeinanderfolgende Werte nach ID und Einheit und markiert Änderungen ab 10% in beide Richtungen. Das ZIP enthält eine synthetische Stichprobe mit 400 Zeilen, zwei erwartete Markierungen, ein Prüf-Arbeitsblatt, einen Zeitbudget-Rechner und einen Setup-Guide. Für eigene Exporte verbindest du einen CSV-Reader und ordnest deine Felder zu.",
+      "files_h3": "Dateien im START-HERE-ZIP"
+    },
+    "example": {
+      "h2": "Gerechnetes Beispiel: Studio reel 1",
+      "p1": "Studio reel 1 startet bei 5.000 Plays, steigt auf 6.000 (+20%), bleibt flach und fällt dann auf 4.500 (-25%). Die vier eingebauten Beobachtungen in review_workflow.json erzeugen diese zwei Markierungen; expected.csv listet dieselben zwei Markierungen zum Vergleich.",
+      "p2": "Für die vollständige synthetische observations.csv mit 400 Zeilen sind 200 Markierungen zu erwarten, über 100 Reihen mit je vier Werten. Für echte Arbeit nutzt du eigene exportierte Insights, vergleichst gleiche Zeitfenster und trennst bezahlte Plays ab."
+    },
+    "quickstart": {
+      "h2": "Workflow einrichten",
+      "steps": [
+        {
+          "h3": "START-HERE-ZIP öffnen und Workflow importieren",
+          "p": "Öffne zuerst START_HERE.md. Importiere review_workflow.json in n8n und starte den inaktiven Workflow manuell. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten, ohne Instagram-Login und ohne Netzwerkaufruf."
+        },
+        {
+          "h3": "Die zwei eingebauten Markierungen vergleichen",
+          "p": "Starte den Workflow und öffne den Node Flag material changes. Vergleiche die zwei Ausgaben mit expected.csv: +20% und -25% für Studio reel 1. Der flache Wert löst keinen Alarm aus, und der Schwellenwert liegt einschließlich bei 10% in beide Richtungen. Ändere minimumPercent im Code-Node, um ihn anzupassen."
+        },
+        {
+          "h3": "Alle 400 synthetischen Beobachtungen testen",
+          "p": "Ersetze Sample observations durch einen CSV-Reader, der pro Zeile aus observations.csv ein Item liefert. Alle 400 Beobachtungen sind synthetisch. Erwarte 200 Markierungen: zwei pro Reihe bei 100 Reihen mit je vier Werten."
+        },
+        {
+          "h3": "Eigenen Export zuordnen",
+          "p": "Verbinde einen CSV-Reader und ordne deine Felder zu: id über Revisionen stabil, entity_name beschreibend, video_plays positiv und numerisch, unit einheitlich (plays) und captured_at als ISO-Zeitstempel mit Zeitzone. Rechne Werte zuerst auf dieselbe Einheit um. Eine einzelne Beobachtung hat keinen Vergleich, und widersprüchliche Werte zur selben Zeit stoppen den Lauf. Vergleiche gleiche Zeitfenster und trenne bezahlte Plays ab."
+        },
+        {
+          "h3": "Mit Arbeitsblatt und Zeitbudget prüfen",
+          "p": "Nutze review_queue.csv in Tabellen oder Notion, gruppiere nach status und filtere unreviewed changes. Halte Quellrevision, Prüfer und Entscheidung vor einer Aktion fest. Importiere time_budget.csv mit aktivierten Formeln und ersetze B2 bis B5 durch gemessene Werte: 120 Prüfungen, 5 gesparte Minuten pro Prüfung, 30 USD pro Stunde und 50 USD Kosten ergeben 250 USD. Der Workflow schreibt keine Tabellen."
+        }
+      ]
+    },
+    "limits": {
+      "h2": "Grenzen und Umfang",
+      "items": [
+        "Kein Live-Feed, Scraper, Downloader, geplanter Sync und keine angebundene Google-Sheets-Integration enthalten.",
+        "Das Kit prüft exportierte Video-Play-Zahlen. Es lädt keine Instagram-Videos herunter, liest keine privaten Konten und umgeht keine Zugriffsbeschränkungen.",
+        "Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten. Für eigene Daten verbindest du einen CSV-Reader und ordnest deine Felder zu.",
+        "Das ursprüngliche Archiv bleibt als Referenz im ZIP, und sein Workflow hat leere Einstellungen. Nutze stattdessen den neuen Guide und den neuen Workflow.",
+        "Unabhängiges Kit, weder mit Instagram noch mit Meta verbunden oder von ihnen unterstützt. Mit KI-Unterstützung erstellt."
+      ]
+    },
+    "cta": {
+      "h2": "Kit kaufen",
+      "p": "59 USD einmalig auf Gumroad für das START-HERE-ZIP: inaktiver 3-Node-n8n-Workflow, 400 synthetische Beobachtungen, erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. Gumroad übernimmt Zahlung und digitale Lieferung als Merchant of Record.",
+      "primary": "Auf Gumroad kaufen (59 USD einmalig)",
+      "secondary": "Englische Fassung lesen"
+    },
+    "footer": {
+      "note": "Preise und Pack-Angaben am 2026-12-20 gegen das Live-Listing auf Gumroad geprüft: https://benthepythondev.gumroad.com/l/hngpcu. Die lokalisierten Fassungen für de, es, fr, pt-BR, ja und ko werden von scripts/build_i18n_docs.py aus i18n/locales.json und i18n/store-listings.json erzeugt."
+    }
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "ES",
+    "native_name": "Español",
+    "title": "Instagram Video Downloader Ops Pack: revisión de insights de video en n8n, 400 observaciones y guía de configuración | 59 USD",
+    "meta_title": "Instagram Video Downloader Ops Pack (revisión de insights de video en n8n + CSV de 400 filas) | 59 USD",
+    "meta_description": "Kit manual de revisión de cambios en n8n: flujo inactivo de 3 nodos, 400 observaciones sintéticas de reproducciones de video de Instagram, dos marcas esperadas, hoja de revisión, calculadora de presupuesto de tiempo y guía de configuración. 59 USD pago único.",
+    "og_title": "Instagram Video Downloader Ops Pack: revisión manual de insights de video en n8n",
+    "og_description": "Compara lecturas consecutivas de reproducciones de video de Instagram por ID y unidad en n8n. 400 observaciones sintéticas, marcas esperadas, hoja de revisión, calculadora de presupuesto de tiempo y guía de configuración por 59 USD pago único.",
+    "twitter_description": "Revisión manual de cambios en n8n para reproducciones de video de Instagram: 400 observaciones sintéticas, marcas del 10%, hoja de revisión, calculadora de presupuesto de tiempo y guía de configuración. 59 USD pago único.",
+    "lang_nav_label": "Idiomas",
+    "hero": {
+      "h1": "Revisa cambios de reproducciones de video de Instagram en n8n sin feed en vivo",
+      "lede": "Un kit manual para equipos de redes sociales y analítica: importa el flujo inactivo de 3 nodos en n8n, compara lecturas consecutivas de reproducciones de video por ID y unidad, marca cambios del 10% o más y revísalos en hojas de cálculo o Notion. La muestra de 400 filas es sintética. Usa tu propia exportación autorizada para revisiones reales.",
+      "notes": "59 USD pago único en Gumroad. Las cuatro observaciones integradas se ejecutan sin credenciales ni inicio de sesión en Instagram. No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets."
+    },
+    "what": {
+      "h2": "Qué hace el kit",
+      "answer": "Este kit manual revisa recuentos exportados de reproducciones de video de Instagram. El flujo inactivo de n8n compara lecturas consecutivas por ID y unidad y marca cambios del 10% o más en cualquier dirección. El ZIP incluye una muestra sintética de 400 filas, dos marcas esperadas, una hoja de revisión, una calculadora de presupuesto de tiempo y una guía de configuración. Para exportaciones reales conectas tu propio lector CSV y mapeas tus campos.",
+      "files_h3": "Archivos del ZIP START-HERE"
+    },
+    "example": {
+      "h2": "Ejemplo resuelto: Studio reel 1",
+      "p1": "Studio reel 1 empieza en 5.000 reproducciones, sube a 6.000 (+20%), se mantiene plana y luego baja a 4.500 (-25%). Las cuatro observaciones integradas de review_workflow.json producen esas dos marcas, y expected.csv lista las mismas dos marcas para comparar.",
+      "p2": "Para observations.csv sintético completo de 400 filas, espera 200 marcas en 100 series con cuatro lecturas cada una. Usa tus propios insights exportados para trabajo real, compara ventanas de tiempo iguales y separa las reproducciones promocionadas."
+    },
+    "quickstart": {
+      "h2": "Configura el flujo",
+      "steps": [
+        {
+          "h3": "Abre el ZIP START-HERE e importa el flujo",
+          "p": "Abre primero START_HERE.md. Importa review_workflow.json en n8n y ejecuta el flujo inactivo manualmente. Las cuatro observaciones integradas se ejecutan sin credenciales, sin inicio de sesión en Instagram y sin llamada de red."
+        },
+        {
+          "h3": "Compara las dos marcas integradas",
+          "p": "Ejecuta el flujo y abre el nodo Flag material changes. Compara los dos elementos de salida con expected.csv: +20% y -25% para Studio reel 1. La lectura plana no genera alerta, y el umbral incluye el 10% en cualquier dirección. Edita minimumPercent en el nodo Code para cambiarlo."
+        },
+        {
+          "h3": "Prueba las 400 observaciones sintéticas",
+          "p": "Sustituye Sample observations por un lector CSV que devuelva un elemento por fila desde observations.csv. Las 400 observaciones son sintéticas. Espera 200 marcas: dos por serie en 100 series con cuatro lecturas cada una."
+        },
+        {
+          "h3": "Mapea tu propia exportación",
+          "p": "Conecta un lector CSV y mapea tus campos: id estable entre revisiones, entity_name descriptivo, video_plays positivo y numérico, unit consistente (plays) y captured_at como fecha ISO con zona horaria. Convierte antes los valores a la misma unidad. Una sola observación no tiene comparación y las lecturas contradictorias en un mismo momento detienen la ejecución. Compara ventanas de tiempo iguales y separa las reproducciones promocionadas."
+        },
+        {
+          "h3": "Revisa con la hoja y el presupuesto de tiempo",
+          "p": "Usa review_queue.csv en hojas de cálculo o Notion, agrupa por status y filtra los cambios unreviewed. Registra la revisión de origen, el revisor y la decisión antes de actuar. Importa time_budget.csv con las fórmulas activadas y reemplaza B2 a B5 con datos medidos: 120 revisiones, 5 minutos ahorrados por revisión, 30 USD por hora y 50 USD de costos devuelven 250 USD. El flujo no escribe hojas de cálculo."
+        }
+      ]
+    },
+    "limits": {
+      "h2": "Límites y alcance",
+      "items": [
+        "No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets.",
+        "El kit revisa recuentos exportados de reproducciones de video. No descarga videos de Instagram, no lee cuentas privadas ni elude controles de acceso.",
+        "Las cuatro observaciones integradas se ejecutan sin credenciales. Para tus propios datos, conecta un lector CSV y mapea tus campos.",
+        "El archivo original permanece en el ZIP como referencia y su flujo tiene ajustes vacíos. Usa la nueva guía y el nuevo flujo.",
+        "Kit independiente, no afiliado ni respaldado por Instagram o Meta. Creado con asistencia de IA."
+      ]
+    },
+    "cta": {
+      "h2": "Consigue el kit",
+      "p": "59 USD pago único en Gumroad por el ZIP START-HERE: flujo inactivo de 3 nodos en n8n, 400 observaciones sintéticas, marcas esperadas, hoja de revisión, calculadora de presupuesto de tiempo y guía de configuración. Gumroad gestiona el pago y la entrega digital como comerciante registrado.",
+      "primary": "Comprar en Gumroad (59 USD pago único)",
+      "secondary": "Leer la copia en inglés"
+    },
+    "footer": {
+      "note": "Precios y datos del paquete verificados el 2026-12-20 contra el anuncio en vivo de Gumroad https://benthepythondev.gumroad.com/l/hngpcu. Las copias localizadas para de, es, fr, pt-BR, ja y ko se generan desde i18n/locales.json e i18n/store-listings.json con scripts/build_i18n_docs.py."
+    }
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "FR",
+    "native_name": "Français",
+    "title": "Instagram Video Downloader Ops Pack : revue des insights vidéo dans n8n, 400 observations et guide d'installation | 59 USD",
+    "meta_title": "Instagram Video Downloader Ops Pack (revue des insights vidéo n8n + CSV de 400 lignes) | 59 USD",
+    "meta_description": "Kit manuel de revue des changements dans n8n : workflow inactif à 3 nœuds, 400 observations synthétiques de lectures vidéo Instagram, deux alertes attendues, feuille de revue, calculateur de budget temps et guide d'installation. 59 USD paiement unique.",
+    "og_title": "Instagram Video Downloader Ops Pack : revue manuelle des insights vidéo dans n8n",
+    "og_description": "Comparez des lectures successives de vidéos Instagram par ID et unité dans n8n. 400 observations synthétiques, alertes attendues, feuille de revue, calculateur de budget temps et guide d'installation pour 59 USD paiement unique.",
+    "twitter_description": "Revue manuelle des changements n8n pour les lectures vidéo Instagram : 400 observations synthétiques, alertes de 10%, feuille de revue, calculateur de budget temps et guide d'installation. 59 USD paiement unique.",
+    "lang_nav_label": "Langues",
+    "hero": {
+      "h1": "Suivre les variations des lectures vidéo Instagram dans n8n sans flux en direct",
+      "lede": "Un kit manuel pour les équipes social media et analytics : importez le workflow inactif à 3 nœuds dans n8n, comparez des lectures successives de vidéos par ID et unité, signalez les changements de 10% ou plus et triez-les dans un tableur ou Notion. L'échantillon de 400 lignes est synthétique. Utilisez votre propre export autorisé pour de vraies revues.",
+      "notes": "59 USD paiement unique sur Gumroad. Les quatre observations intégrées s'exécutent sans identifiants ni connexion Instagram. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou intégration Google Sheets connectée n'est inclus."
+    },
+    "what": {
+      "h2": "Ce que fait le kit",
+      "answer": "Ce kit manuel examine des compteurs de lectures vidéo Instagram exportés. Le workflow n8n inactif compare des lectures successives par ID et unité et signale les changements de 10% ou plus dans les deux sens. Le ZIP contient un échantillon synthétique de 400 lignes, deux alertes attendues, une feuille de revue, un calculateur de budget temps et un guide d'installation. Pour vos exports réels, vous connectez votre propre lecteur CSV et mappez vos champs.",
+      "files_h3": "Fichiers du ZIP START-HERE"
+    },
+    "example": {
+      "h2": "Exemple travaillé : Studio reel 1",
+      "p1": "Studio reel 1 commence à 5 000 lectures, monte à 6 000 (+20%), reste stable puis descend à 4 500 (-25%). Les quatre observations intégrées dans review_workflow.json produisent ces deux alertes, et expected.csv liste les mêmes deux alertes pour comparaison.",
+      "p2": "Pour observations.csv synthétique complet de 400 lignes, attendez 200 alertes sur 100 séries de quatre lectures chacune. Utilisez vos propres insights exportés pour le travail réel, comparez des fenêtres de temps égales et séparez les lectures sponsorisées."
+    },
+    "quickstart": {
+      "h2": "Configurer le workflow",
+      "steps": [
+        {
+          "h3": "Ouvrir le ZIP START-HERE et importer le workflow",
+          "p": "Ouvrez d'abord START_HERE.md. Importez review_workflow.json dans n8n et lancez le workflow inactif manuellement. Les quatre observations intégrées s'exécutent sans identifiants, sans connexion Instagram et sans appel réseau."
+        },
+        {
+          "h3": "Comparer les deux alertes intégrées",
+          "p": "Lancez le workflow et ouvrez le nœud Flag material changes. Comparez les deux sorties avec expected.csv : +20% et -25% pour Studio reel 1. La lecture stable ne déclenche aucune alerte, et le seuil inclut 10% dans les deux sens. Modifiez minimumPercent dans le nœud Code pour le changer."
+        },
+        {
+          "h3": "Tester les 400 observations synthétiques",
+          "p": "Remplacez Sample observations par un lecteur CSV qui renvoie un élément par ligne depuis observations.csv. Les 400 observations sont synthétiques. Attendez 200 alertes : deux par série sur 100 séries de quatre lectures chacune."
+        },
+        {
+          "h3": "Mapper votre propre export",
+          "p": "Connectez un lecteur CSV et mappez vos champs : id stable entre les révisions, entity_name descriptif, video_plays positif et numérique, unit constant (plays) et captured_at un horodatage ISO avec fuseau horaire. Convertissez d'abord les valeurs dans la même unité. Une seule observation n'a pas de comparaison et des lectures contradictoires à un même instant arrêtent l'exécution. Comparez des fenêtres égales et séparez les lectures sponsorisées."
+        },
+        {
+          "h3": "Trier avec la feuille et le budget temps",
+          "p": "Utilisez review_queue.csv dans un tableur ou Notion, regroupez par status et filtrez les changements unreviewed. Notez la révision source, le relecteur et la décision avant d'agir. Importez time_budget.csv avec les formules activées et remplacez B2 à B5 par des valeurs mesurées : 120 revues, 5 minutes gagnées chacune, 30 USD de l'heure et 50 USD de coûts donnent 250 USD. Le workflow n'écrit aucune feuille de calcul."
+        }
+      ]
+    },
+    "limits": {
+      "h2": "Limites et périmètre",
+      "items": [
+        "Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou intégration Google Sheets connectée n'est inclus.",
+        "Le kit examine des compteurs exportés de lectures vidéo. Il ne télécharge pas de vidéos Instagram, ne lit pas de comptes privés et ne contourne pas les contrôles d'accès.",
+        "Les quatre observations intégrées s'exécutent sans identifiants. Pour vos propres données, connectez un lecteur CSV et mappez vos champs.",
+        "L'archive d'origine reste dans le ZIP pour référence et son workflow a des réglages vides. Utilisez plutôt le nouveau guide et le nouveau workflow.",
+        "Kit indépendant, non affilié ni approuvé par Instagram ou Meta. Créé avec l'aide d'une IA."
+      ]
+    },
+    "cta": {
+      "h2": "Obtenir le kit",
+      "p": "59 USD paiement unique sur Gumroad pour le ZIP START-HERE : workflow n8n inactif à 3 nœuds, 400 observations synthétiques, alertes attendues, feuille de revue, calculateur de budget temps et guide d'installation. Gumroad gère le paiement et la livraison numérique comme marchand de référence.",
+      "primary": "Acheter sur Gumroad (59 USD paiement unique)",
+      "secondary": "Lire la version anglaise"
+    },
+    "footer": {
+      "note": "Prix et faits du pack vérifiés le 2026-12-20 sur la fiche Gumroad en ligne https://benthepythondev.gumroad.com/l/hngpcu. Les copies localisées pour de, es, fr, pt-BR, ja et ko sont générées à partir de i18n/locales.json et i18n/store-listings.json par scripts/build_i18n_docs.py."
+    }
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "PT",
+    "native_name": "Português (BR)",
+    "title": "Instagram Video Downloader Ops Pack: revisão de insights de vídeo no n8n, 400 observações e guia de configuração | 59 USD",
+    "meta_title": "Instagram Video Downloader Ops Pack (revisão de insights de vídeo no n8n + CSV de 400 linhas) | 59 USD",
+    "meta_description": "Kit manual de revisão de mudanças no n8n: fluxo inativo de 3 nós, 400 observações sintéticas de reproduções de vídeo do Instagram, duas marcações esperadas, planilha de revisão, calculadora de orçamento de tempo e guia de configuração. 59 USD pagamento único.",
+    "og_title": "Instagram Video Downloader Ops Pack: revisão manual de insights de vídeo no n8n",
+    "og_description": "Compare leituras consecutivas de reproduções de vídeo do Instagram por ID e unidade no n8n. 400 observações sintéticas, marcações esperadas, planilha de revisão, calculadora de orçamento de tempo e guia de configuração por 59 USD pagamento único.",
+    "twitter_description": "Revisão manual de mudanças no n8n para reproduções de vídeo do Instagram: 400 observações sintéticas, marcações de 10%, planilha de revisão, calculadora de orçamento de tempo e guia de configuração. 59 USD pagamento único.",
+    "lang_nav_label": "Idiomas",
+    "hero": {
+      "h1": "Revise mudanças nas reproduções de vídeo do Instagram no n8n sem feed ao vivo",
+      "lede": "Um kit manual para equipes de redes sociais e analytics: importe o fluxo inativo de 3 nós no n8n, compare leituras consecutivas de reproduções de vídeo por ID e unidade, marque mudanças de 10% ou mais e trie em planilhas ou no Notion. A amostra de 400 linhas é sintética. Use sua própria exportação autorizada para revisões reais.",
+      "notes": "59 USD pagamento único no Gumroad. As quatro observações integradas rodam sem credenciais e sem login no Instagram. Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada com Google Sheets."
+    },
+    "what": {
+      "h2": "O que o kit faz",
+      "answer": "Este kit manual revisa contagens exportadas de reproduções de vídeo do Instagram. O fluxo inativo do n8n compara leituras consecutivas por ID e unidade e marca mudanças de 10% ou mais em qualquer direção. O ZIP inclui uma amostra sintética de 400 linhas, duas marcações esperadas, uma planilha de revisão, uma calculadora de orçamento de tempo e um guia de configuração. Para exportações reais, conecte seu próprio leitor CSV e mapeie seus campos.",
+      "files_h3": "Arquivos do ZIP START-HERE"
+    },
+    "example": {
+      "h2": "Exemplo resolvido: Studio reel 1",
+      "p1": "Studio reel 1 começa com 5.000 reproduções, sobe para 6.000 (+20%), fica estável e depois cai para 4.500 (-25%). As quatro observações integradas em review_workflow.json geram essas duas marcações, e expected.csv lista as mesmas duas marcações para comparação.",
+      "p2": "Para o observations.csv sintético completo de 400 linhas, espere 200 marcações em 100 séries com quatro leituras cada. Use seus próprios insights exportados no trabalho real, compare janelas de tempo iguais e separe as reproduções promovidas."
+    },
+    "quickstart": {
+      "h2": "Configure o fluxo",
+      "steps": [
+        {
+          "h3": "Abra o ZIP START-HERE e importe o fluxo",
+          "p": "Abra START_HERE.md primeiro. Importe review_workflow.json no n8n e execute o fluxo inativo manualmente. As quatro observações integradas rodam sem credenciais, sem login no Instagram e sem chamada de rede."
+        },
+        {
+          "h3": "Compare as duas marcações integradas",
+          "p": "Execute o fluxo e abra o nó Flag material changes. Compare os dois itens de saída com expected.csv: +20% e -25% para Studio reel 1. A leitura estável não gera alerta, e o limite inclui 10% em qualquer direção. Edite minimumPercent no nó Code para mudar."
+        },
+        {
+          "h3": "Teste todas as 400 observações sintéticas",
+          "p": "Substitua Sample observations por um leitor CSV que devolva um item por linha de observations.csv. Todas as 400 observações são sintéticas. Espere 200 marcações: duas por série em 100 séries com quatro leituras cada."
+        },
+        {
+          "h3": "Mapeie sua própria exportação",
+          "p": "Conecte um leitor CSV e mapeie seus campos: id estável entre revisões, entity_name descritivo, video_plays positivo e numérico, unit consistente (plays) e captured_at um carimbo ISO com fuso horário. Converta antes os valores para a mesma unidade. Uma única observação não tem comparação e leituras conflitantes no mesmo instante param a execução. Compare janelas iguais e separe as reproduções promovidas."
+        },
+        {
+          "h3": "Trie com a planilha e o orçamento de tempo",
+          "p": "Use review_queue.csv em planilhas ou no Notion, agrupe por status e filtre mudanças unreviewed. Registre a revisão de origem, o revisor e a decisão antes de agir. Importe time_budget.csv com as fórmulas ativadas e substitua B2 a B5 por dados medidos: 120 revisões, 5 minutos economizados cada, 30 USD por hora e 50 USD de custos retornam 250 USD. O fluxo não grava planilhas."
+        }
+      ]
+    },
+    "limits": {
+      "h2": "Limites e escopo",
+      "items": [
+        "Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada com Google Sheets.",
+        "O kit revisa contagens exportadas de reproduções de vídeo. Não baixa vídeos do Instagram, não lê contas privadas e não contorna controles de acesso.",
+        "As quatro observações integradas rodam sem credenciais. Para seus próprios dados, conecte um leitor CSV e mapeie seus campos.",
+        "O arquivo original permanece no ZIP como referência e seu fluxo tem configurações vazias. Use o novo guia e o novo fluxo.",
+        "Kit independente, sem afiliação ou endosso do Instagram ou da Meta. Criado com assistência de IA."
+      ]
+    },
+    "cta": {
+      "h2": "Obtenha o kit",
+      "p": "59 USD pagamento único no Gumroad pelo ZIP START-HERE: fluxo inativo de 3 nós no n8n, 400 observações sintéticas, marcações esperadas, planilha de revisão, calculadora de orçamento de tempo e guia de configuração. O Gumroad cuida do pagamento e da entrega digital como merchant of record.",
+      "primary": "Comprar no Gumroad (59 USD pagamento único)",
+      "secondary": "Ler a versão em inglês"
+    },
+    "footer": {
+      "note": "Preços e dados do pacote verificados em 2026-12-20 na listagem ativa do Gumroad https://benthepythondev.gumroad.com/l/hngpcu. As cópias localizadas para de, es, fr, pt-BR, ja e ko são geradas de i18n/locales.json e i18n/store-listings.json por scripts/build_i18n_docs.py."
+    }
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "JA",
+    "native_name": "日本語",
+    "title": "Instagram Video Downloader Ops Pack：n8nで動画再生数の変化をレビュー、400件の観測データとセットアップガイド | 59 USD",
+    "meta_title": "Instagram Video Downloader Ops Pack（n8n動画インサイトレビュー + 400行CSV）| 59 USD",
+    "meta_description": "手動n8n変更レビューキット：非アクティブ3ノードワークフロー、Instagram動画再生数の合成観測データ400件、期待フラグ2件、レビューシート、時間予算計算ツール、セットアップガイド。買い切り59 USD。",
+    "og_title": "Instagram Video Downloader Ops Pack：n8nで動画インサイトを手動レビュー",
+    "og_description": "n8nでInstagram動画の再生数をIDと単位ごとに連続比較。合成観測データ400件、期待フラグ、レビューシート、時間予算計算ツール、セットアップガイドを買い切り59 USDで。",
+    "twitter_description": "Instagram動画再生数の手動n8n変更レビュー：合成観測データ400件、10%フラグ、レビューシート、時間予算計算ツール、セットアップガイド。買い切り59 USD。",
+    "lang_nav_label": "言語",
+    "hero": {
+      "h1": "ライブフィードなしで、n8nでInstagram動画の再生数変化をレビュー",
+      "lede": "SNS・分析チーム向けの手動キットです。非アクティブな3ノードのn8nワークフローをインポートし、動画再生数の連続観測をIDと単位ごとに比較して10%以上の変化をフラグし、表計算ソフトやNotionでトリアージします。400行のサンプルは合成データです。実際のレビューには、権限のある自分のエクスポートを使ってください。",
+      "notes": "Gumroadで買い切り59 USD。内蔵の4件の観測は、認証情報もInstagramログインもなしで実行できます。ライブフィード、スクレイパー、ダウンローダー、定期同期、接続済みのGoogleスプレッドシート連携は含まれません。"
+    },
+    "what": {
+      "h2": "このキットでできること",
+      "answer": "この手動キットは、エクスポートしたInstagram動画の再生数データをレビューします。非アクティブなn8nワークフローが連続する観測をIDと単位ごとに比較し、どちらの方向でも10%以上の変化をフラグします。ZIPには400行の合成サンプル、期待フラグ2件、レビューシート、時間予算計算ツール、セットアップガイドが入っています。実際のエクスポートでは、自分のCSVリーダーを接続してフィールドをマッピングします。",
+      "files_h3": "START-HERE ZIPのファイル"
+    },
+    "example": {
+      "h2": "計算例：Studio reel 1",
+      "p1": "Studio reel 1は5,000再生から始まり、6,000再生（+20%）に上がり、横ばいの後に4,500再生（-25%）へ下がります。review_workflow.json内蔵の4件の観測がこの2つのフラグを出し、expected.csvにも比較用に同じ2つのフラグが記載されています。",
+      "p2": "400行の合成observations.csv全体では、各4件の観測を持つ100シリーズで200フラグが期待されます。実際の作業では自分のエクスポート済みインサイトを使い、等しい期間で比較し、プロモーション再生は分けてください。"
+    },
+    "quickstart": {
+      "h2": "ワークフローをセットアップ",
+      "steps": [
+        {
+          "h3": "START-HERE ZIPを開いてワークフローをインポート",
+          "p": "まずSTART_HERE.mdを開きます。review_workflow.jsonをn8nにインポートし、非アクティブなワークフローを手動で実行します。内蔵の4件の観測は、認証情報、Instagramログイン、ネットワーク呼び出しなしで実行できます。"
+        },
+        {
+          "h3": "内蔵の2つのフラグを比較",
+          "p": "ワークフローを実行し、Flag material changesノードを開きます。2つの出力項目をexpected.csvと比較します。Studio reel 1は+20%と-25%です。横ばいの観測ではアラートは出ず、しきい値は両方向とも10%を含みます。変更するにはCodeノードのminimumPercentを編集します。"
+        },
+        {
+          "h3": "400件の合成観測をすべてテスト",
+          "p": "Sample observationsを、observations.csvの各行を1アイテムとして返すCSVリーダーに置き換えます。400件の観測はすべて合成データです。100シリーズが各4件で、各シリーズ2件ずつ、合計200フラグが期待されます。"
+        },
+        {
+          "h3": "自分のエクスポートをマッピング",
+          "p": "CSVリーダーを接続し、フィールドをマッピングします。idは改訂間で安定、entity_nameは説明的、video_playsは正の数値、unitは一貫（plays）、captured_atはタイムゾーン付きISOタイムスタンプにします。先に値を同じ単位へ換算してください。単一の観測には比較対象がなく、同じ時刻に矛盾する観測があると実行が停止します。等しい期間で比較し、プロモーション再生は分けてください。"
+        },
+        {
+          "h3": "シートと時間予算でトリアージ",
+          "p": "review_queue.csvを表計算ソフトやNotionで使い、statusでグループ化してunreviewed changesを絞り込みます。対応前に元の改訂、レビュアー、判断を記録します。time_budget.csvを数式有効でインポートし、B2からB5を実測値に置き換えます。120件のレビュー、1件あたり5分短縮、時給30 USD、コスト50 USDなら250 USDになります。ワークフローはスプレッドシートに書き込みません。"
+        }
+      ]
+    },
+    "limits": {
+      "h2": "制限と範囲",
+      "items": [
+        "ライブフィード、スクレイパー、ダウンローダー、定期同期、接続済みのGoogleスプレッドシート連携は含まれません。",
+        "このキットはエクスポートした動画再生数をレビューします。Instagram動画のダウンロード、非公開アカウントの読み取り、アクセス制御の回避は行いません。",
+        "内蔵の4件の観測は認証情報なしで実行できます。自分のデータにはCSVリーダーを接続してフィールドをマッピングしてください。",
+        "元のアーカイブは参照用にZIPへ残り、そのワークフローの設定は空です。代わりに新しいガイドとワークフローを使ってください。",
+        "独立したキットであり、InstagramやMetaとの提携や承認はありません。AIの支援を受けて作成。"
+      ]
+    },
+    "cta": {
+      "h2": "キットを購入",
+      "p": "Gumroadで買い切り59 USD。START-HERE ZIPには、非アクティブな3ノードn8nワークフロー、合成観測データ400件、期待フラグ、レビューシート、時間予算計算ツール、セットアップガイドが含まれます。決済とデジタル配信はGumroadがマーチャント・オブ・レコードとして処理します。",
+      "primary": "Gumroadで購入（買い切り59 USD）",
+      "secondary": "英語版を読む"
+    },
+    "footer": {
+      "note": "価格とパックの内容は2026-12-20にGumroadのライブ一覧 https://benthepythondev.gumroad.com/l/hngpcu で確認しました。de、es、fr、pt-BR、ja、koのローカライズ版は、scripts/build_i18n_docs.pyがi18n/locales.jsonとi18n/store-listings.jsonから生成します。"
+    }
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "KO",
+    "native_name": "한국어",
+    "title": "Instagram Video Downloader Ops Pack: n8n 비디오 인사이트 검토, 관측 400건 및 설정 가이드 | 59 USD",
+    "meta_title": "Instagram Video Downloader Ops Pack (n8n 비디오 인사이트 검토 + 400행 CSV) | 59 USD",
+    "meta_description": "수동 n8n 변경 검토 키트: 비활성 3노드 워크플로, Instagram 비디오 재생 수 합성 관측 400건, 예상 플래그 2건, 검토 시트, 시간 예산 계산기, 설정 가이드. 1회 결제 59 USD.",
+    "og_title": "Instagram Video Downloader Ops Pack: n8n에서 비디오 인사이트 수동 검토",
+    "og_description": "n8n에서 Instagram 비디오 재생 수를 ID와 단위별로 연속 비교합니다. 합성 관측 400건, 예상 플래그, 검토 시트, 시간 예산 계산기, 설정 가이드를 1회 결제 59 USD로.",
+    "twitter_description": "Instagram 비디오 재생 수 수동 n8n 변경 검토: 합성 관측 400건, 10% 플래그, 검토 시트, 시간 예산 계산기, 설정 가이드. 1회 결제 59 USD.",
+    "lang_nav_label": "언어",
+    "hero": {
+      "h1": "라이브 피드 없이 n8n에서 Instagram 비디오 재생 수 변화 검토",
+      "lede": "소셜 미디어 및 분석 팀을 위한 수동 키트입니다. 비활성 3노드 n8n 워크플로를 가져와 비디오 재생 수 연속 관측을 ID와 단위별로 비교하고, 10% 이상 변화를 표시한 뒤 스프레드시트나 Notion에서 검토합니다. 400행 샘플은 합성 데이터입니다. 실제 검토에는 권한이 있는 자신의 내보내기 데이터를 사용하세요.",
+      "notes": "Gumroad에서 1회 결제 59 USD. 내장 관측 4건은 자격 증명이나 Instagram 로그인 없이 실행됩니다. 라이브 피드, 스크레이퍼, 다운로더, 예약 동기화, 연결된 Google 스프레드시트 통합은 포함되지 않습니다."
+    },
+    "what": {
+      "h2": "키트가 하는 일",
+      "answer": "이 수동 키트는 내보낸 Instagram 비디오 재생 수 데이터를 검토합니다. 비활성 n8n 워크플로가 연속 관측을 ID와 단위별로 비교하고 양방향에서 10% 이상 변화를 표시합니다. ZIP에는 합성 샘플 400행, 예상 플래그 2건, 검토 시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 실제 내보내기 데이터에는 자신의 CSV 리더를 연결하고 필드를 매핑합니다.",
+      "files_h3": "START-HERE ZIP의 파일"
+    },
+    "example": {
+      "h2": "계산 예시: Studio reel 1",
+      "p1": "Studio reel 1은 5,000회 재생에서 시작해 6,000회(+20%)로 오르고, 그대로 유지된 뒤 4,500회(-25%)로 내려갑니다. review_workflow.json에 내장된 관측 4건이 이 두 플래그를 만들고, expected.csv에 비교용으로 같은 두 플래그가 나열됩니다.",
+      "p2": "400행 합성 observations.csv 전체에서는 각 4건 관측을 가진 100개 시리즈에서 플래그 200건이 예상됩니다. 실제 작업에는 자신의 내보낸 인사이트를 사용하고 같은 기간과 비교하며 프로모션 재생은 분리하세요."
+    },
+    "quickstart": {
+      "h2": "워크플로 설정",
+      "steps": [
+        {
+          "h3": "START-HERE ZIP 열고 워크플로 가져오기",
+          "p": "먼저 START_HERE.md를 엽니다. review_workflow.json을 n8n으로 가져오고 비활성 워크플로를 수동으로 실행합니다. 내장 관측 4건은 자격 증명, Instagram 로그인, 네트워크 호출 없이 실행됩니다."
+        },
+        {
+          "h3": "내장 플래그 두 개 비교",
+          "p": "워크플로를 실행하고 Flag material changes 노드를 엽니다. 출력 항목 두 개를 expected.csv와 비교합니다. Studio reel 1은 +20%와 -25%입니다. 변화가 없는 관측은 알림을 만들지 않으며, 임계값은 양방향 10%를 포함합니다. 변경하려면 Code 노드의 minimumPercent를 편집합니다."
+        },
+        {
+          "h3": "합성 관측 400건 모두 테스트",
+          "p": "Sample observations를 observations.csv의 각 행을 항목 하나로 반환하는 CSV 리더로 바꿉니다. 관측 400건은 모두 합성 데이터입니다. 100개 시리즈가 각 4건이고 시리즈마다 2건씩 총 200개 플래그가 예상됩니다."
+        },
+        {
+          "h3": "자신의 내보내기 매핑",
+          "p": "CSV 리더를 연결하고 필드를 매핑합니다. id는 수정본 간에 안정적, entity_name은 설명형, video_plays는 양수 숫자, unit은 일관되게(plays), captured_at은 시간대가 포함된 ISO 타임스탬프여야 합니다. 먼저 값을 같은 단위로 변환하세요. 관측이 하나만 있으면 비교 대상이 없고 같은 시각에 모순되는 관측이 있으면 실행이 중지됩니다. 같은 기간과 비교하고 프로모션 재생은 분리하세요."
+        },
+        {
+          "h3": "시트와 시간 예산으로 검토",
+          "p": "review_queue.csv를 스프레드시트나 Notion에서 사용하고 status로 묶어 unreviewed changes를 필터링합니다. 조치 전에 원본 수정본, 검토자, 결정을 기록합니다. time_budget.csv를 수식 활성화 상태로 가져오고 B2부터 B5까지를 측정값으로 바꿉니다. 검토 120건, 건당 5분 절약, 시급 30 USD, 비용 50 USD일 때 250 USD가 됩니다. 워크플로는 스프레드시트에 쓰지 않습니다."
+        }
+      ]
+    },
+    "limits": {
+      "h2": "제한과 범위",
+      "items": [
+        "라이브 피드, 스크레이퍼, 다운로더, 예약 동기화, 연결된 Google 스프레드시트 통합은 포함되지 않습니다.",
+        "이 키트는 내보낸 비디오 재생 수를 검토합니다. Instagram 비디오를 다운로드하거나 비공개 계정을 읽거나 접근 제어를 우회하지 않습니다.",
+        "내장 관측 4건은 자격 증명 없이 실행됩니다. 자신의 데이터에는 CSV 리더를 연결하고 필드를 매핑하세요.",
+        "원본 아카이브는 참고용으로 ZIP에 남아 있으며 워크플로 설정이 비어 있습니다. 대신 새 가이드와 새 워크플로를 사용하세요.",
+        "독립 키트이며 Instagram 또는 Meta와 제휴하거나 승인받지 않았습니다. AI 지원으로 제작했습니다."
+      ]
+    },
+    "cta": {
+      "h2": "키트 구매",
+      "p": "Gumroad에서 1회 결제 59 USD로 START-HERE ZIP을 받습니다. 비활성 3노드 n8n 워크플로, 합성 관측 400건, 예상 플래그, 검토 시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 결제와 디지털 배포는 Gumroad가 기록 판매자(merchant of record)로 처리합니다.",
+      "primary": "Gumroad에서 구매 (1회 결제 59 USD)",
+      "secondary": "영어 사본 읽기"
+    },
+    "footer": {
+      "note": "가격과 팩 정보는 2026-12-20에 Gumroad 라이브 목록 https://benthepythondev.gumroad.com/l/hngpcu 에서 확인했습니다. de, es, fr, pt-BR, ja, ko 현지화 사본은 scripts/build_i18n_docs.py가 i18n/locales.json과 i18n/store-listings.json에서 생성합니다."
+    }
+  }
+}

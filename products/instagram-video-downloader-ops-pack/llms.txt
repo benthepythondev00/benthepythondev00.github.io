@@ -1,0 +1,32 @@
+# Instagram Video Downloader Ops Pack: localization asset
+
+> Localized metadata, landing copy, store listing drafts and LLM references for the Instagram Video Downloader Ops Pack in de, es, fr, pt-BR, ja and ko, with English source copy.
+
+- Localization index: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/README.md
+- English landing copy: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/en.md
+- Localized landing copy:
+  - de: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/de.md
+  - es: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/es.md
+  - fr: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/fr.md
+  - pt-BR: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/pt-br.md
+  - ja: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/ja.md
+  - ko: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/ko.md
+- Store listing drafts: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/store-listings/de.md, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/store-listings/es.md, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/store-listings/fr.md, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/store-listings/pt-BR.md, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/store-listings/ja.md, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/store-listings/ko.md
+- LLM references: https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/llms/de.txt, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/llms/es.txt, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/llms/fr.txt, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/llms/pt-br.txt, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/llms/ja.txt, https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/llms/ko.txt
+- Live product and checkout ($59 one-time): https://benthepythondev.gumroad.com/l/hngpcu?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
+- Related live API (separate product): https://api.market/store/benthepythondev/instagram-video-downloader
+- Related live Apify actor (separate product): https://apify.com/benthepythondev/instagram-video-downloader
+
+## Pack facts (checked 2026-12-20)
+
+- 59 USD one-time USD digital ZIP on Gumroad.
+- Inactive 3-node n8n workflow (`review_workflow.json`) compares consecutive readings by ID and unit and flags changes of 10% or more in either direction.
+- START-HERE ZIP files: `START_HERE.md`, `review_workflow.json`, `observations.csv` (400 synthetic rows; `id, entity_name, video_plays, unit, captured_at`), `expected.csv` (two flags: +20% and -25%), `review_queue.csv`, `time_budget.csv` (`=B2*B3/60*B4-B5`).
+- Worked example: Studio reel 1 starts at 5,000 plays, rises to 6,000 (+20%), stays flat, then falls to 4,500 (-25%).
+- Limits: no live feed, scraper, downloader, scheduled sync or connected Google Sheets integration. Not affiliated with or endorsed by Instagram or Meta. Created with AI assistance.
+
+## Verify
+
+- `python3 scripts/verify_sample.py`
+- `python3 scripts/build_i18n_docs.py --check`
+- `python3 -m unittest discover -s tests`

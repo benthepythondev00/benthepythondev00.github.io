@@ -1,0 +1,142 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Instagram Video Downloader Ops Pack (n8n video insights review + 400-row CSV) | 59 USD",
+      "description": "Manual n8n change-review kit: inactive 3-node workflow, 400 synthetic Instagram video-play observations, two expected flags, review worksheet, time budget calculator and setup guide. 59 USD one-time.",
+      "url": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/en.md",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Instagram Video Downloader Ops Pack: n8n video insights review, 400 observations & setup guide",
+      "description": "Manual n8n change-review kit: inactive 3-node workflow, 400 synthetic Instagram video-play observations, two expected flags, review worksheet, time budget calculator and setup guide. 59 USD one-time.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/en.md",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/hngpcu?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=en"
+      },
+      "featureList": [
+        "Inactive 3-node n8n workflow (review_workflow.json) that compares consecutive readings by ID and unit and flags changes of 10% or more in either direction",
+        "CSV with 400 synthetic observations (observations.csv; id, entity_name, video_plays, unit, captured_at) and expected.csv with two verified example flags (+20% and -25%)",
+        "Review worksheet (review_queue.csv) for triage in spreadsheets or Notion",
+        "Time budget calculator (time_budget.csv) with a working formula for saved hours and monthly net savings",
+        "Setup guide (START_HERE.md) for import, field mapping and limits; the original archive stays in the ZIP for reference",
+        "Original archive stays available for reference; its workflow has empty settings and you use the new guide and workflow instead"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Set up the workflow",
+      "description": "Manual operations kit for social media and analytics teams that compare recurring Instagram video-play observations by ID and unit, flag changes of 10% or more in n8n, and review them in spreadsheets or Notion.",
+      "inLanguage": "en",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Open the START-HERE ZIP and import the workflow",
+          "text": "Open START_HERE.md first. Import review_workflow.json into n8n and run the inactive workflow manually. The built-in four observations run without credentials, an Instagram login or a network call."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Compare the two built-in flags",
+          "text": "Run the workflow and open the Flag material changes node. Compare the two output items with expected.csv: +20% and -25% for Studio reel 1. The flat reading produces no alert, and the threshold is inclusive at 10% in either direction. Edit minimumPercent in the Code node to change it."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Test all 400 synthetic observations",
+          "text": "Replace Sample observations with a CSV reader that returns one item per row from observations.csv. All 400 observations are synthetic. Expect 200 flags: two per series across 100 series with four readings each."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Map your own export",
+          "text": "Connect a CSV reader and map your fields: id stable across revisions, entity_name descriptive, video_plays positive and numeric, unit consistent (plays) and captured_at an ISO timestamp with time zone. Convert values to the same unit first. A single observation has no comparison, and conflicting readings at one time stop the run. Compare equal time windows and separate promoted plays."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Triage with the worksheet and time budget",
+          "text": "Use review_queue.csv in spreadsheets or Notion, group by status and filter for unreviewed changes. Record the source revision, reviewer and decision before acting. Import time_budget.csv with formulas enabled and replace B2 to B5 with measured inputs: 120 reviews, 5 minutes saved each, 30 USD per hour and 50 USD costs return 250 USD. The workflow writes no spreadsheets."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the pack download Instagram videos or scrape live data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a manual n8n change-review kit for your own exported Instagram video-play insights. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. The built-in four observations run without credentials, and the 400-row sample is synthetic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is inside the 59 USD kit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The START-HERE ZIP contains an inactive 3-node n8n workflow (review_workflow.json), 400 synthetic observations (observations.csv), expected.csv with two example flags (+20% and -25%), a review worksheet (review_queue.csv), a time budget calculator (time_budget.csv) and a setup guide (START_HERE.md). The original archive stays available for reference with empty workflow settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the workflow flag changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. In the built-in example, Studio reel 1 starts at 5,000 plays, rises to 6,000 (+20%), stays flat, then falls to 4,500 (-25%). The flat reading produces no alert, and a single observation has no comparison. Conflicting readings at one time stop the run. Edit minimumPercent in the Flag material changes node to change the inclusive threshold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my own Instagram video insights export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Connect a CSV reader and map your fields to id, entity_name, video_plays, unit and captured_at. Keep id stable across revisions, entity_name descriptive, video_plays positive and numeric, unit consistent (plays) and captured_at an ISO timestamp with time zone. Compare equal time windows and separate promoted plays. For the full 400-row synthetic test, expect 200 flags. The time budget calculator starts at 120 reviews, 0 minutes saved, 30 USD per hour and 0 USD expenses with the formula =B2*B3/60*B4-B5; with 5 minutes saved and 50 USD costs it returns 250 USD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the pack cost and where do I buy it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The pack costs 59 USD one-time in USD on Gumroad. Gumroad handles checkout and digital delivery as merchant of record. After purchase, open the START-HERE ZIP first, then import review_workflow.json into n8n and run it manually without credentials."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "benthepythondev00.github.io",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Instagram Video Downloader Ops Pack: n8n video insights review, 400 observations & setup guide",
+          "item": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/en.md"
+        }
+      ]
+    }
+  ]
+}
