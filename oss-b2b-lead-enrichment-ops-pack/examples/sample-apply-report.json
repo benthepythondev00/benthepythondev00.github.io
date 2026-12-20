@@ -1,0 +1,58 @@
+{
+  "summary": {
+    "result_rows": 5,
+    "applied_rows": 3,
+    "unchanged_rows": 0,
+    "low_confidence_rows": 1,
+    "no_match_rows": 1,
+    "fields_updated": 4,
+    "accounts_updated": 3,
+    "min_confidence": 0.7,
+    "overwrite": false,
+    "as_of": "2026-12-15"
+  },
+  "applied": [
+    {
+      "line": 2,
+      "account_id": "ACC-0008",
+      "fields": [
+        "contact_email"
+      ],
+      "enrichment_source": "email_finder",
+      "confidence_score": 0.92
+    },
+    {
+      "line": 3,
+      "account_id": "ACC-0011",
+      "fields": [
+        "employee_band"
+      ],
+      "enrichment_source": "directory_lookup",
+      "confidence_score": 0.85
+    },
+    {
+      "line": 4,
+      "account_id": "ACC-0014",
+      "fields": [
+        "tech_stack_signal",
+        "crm_id"
+      ],
+      "enrichment_source": "directory_lookup",
+      "confidence_score": 0.95
+    }
+  ],
+  "skipped": [
+    {
+      "line": 5,
+      "reason": "low_confidence",
+      "account_id": "ACC-0017",
+      "confidence_score": 0.4
+    },
+    {
+      "line": 6,
+      "reason": "no_match",
+      "account_id": "ACC-9999",
+      "company_domain": "unknown.example"
+    }
+  ]
+}

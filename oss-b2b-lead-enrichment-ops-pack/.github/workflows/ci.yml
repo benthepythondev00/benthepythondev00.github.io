@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s tests -v
+      - run: python lead_ops.py audit examples/accounts.csv --quiet
+      - run: python lead_ops.py waterfall examples/accounts.csv --quiet
+      - run: python lead_ops.py apply examples/accounts.csv examples/enrichment-results.csv --out reports/enriched.csv --as-of 2026-12-15 --quiet

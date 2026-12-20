@@ -1,0 +1,21 @@
+account_id,company_name,company_domain,canonical_domain,contact_email,industry,employee_band,tech_stack_signal,crm_id,updated_at,completeness_score,enrichment_status,missing_fields,priority_action,enrichment_source,confidence_score,last_synced
+ACC-0001,Meridian Logistics,https://www.meridianlogistics.example/about,meridianlogistics.example,ops@meridianlogistics.example,Freight & Logistics,51-200,HubSpot; Snowflake,CRM-1001,2026-12-01,100,VERIFIED,,Ready for CRM sync,,,
+ACC-0002,Kestrel Bio,KestrelBio.EXAMPLE,kestrelbio.example,hello@kestrelbio.example,Biotech,11-50,AWS; Salesforce,CRM-1002,2026-12-01,100,VERIFIED,,Ready for CRM sync,,,
+ACC-0003,Foundry Works,http://foundryworks.example/,foundryworks.example,sales@foundryworks.example,Industrial SaaS,201-500,Postgres; Segment,CRM-1003,2026-12-02,100,VERIFIED,,Ready for CRM sync,,,
+ACC-0004,Northstar Freight,https://northstarfreight.example?ref=directory,northstarfreight.example,dispatch@northstarfreight.example,Supply Chain,51-200,Pipedrive; Stripe,CRM-1004,2026-12-02,100,VERIFIED,,Ready for CRM sync,,,
+ACC-0005,Harbor Lane,www.harborlane.example.,harborlane.example,team@harborlane.example,Retail,11-50,Klaviyo; Shopify,CRM-1005,2026-12-03,100,VERIFIED,,Ready for CRM sync,,,
+ACC-0006,Vertex Bio,https://portal.vertexbio.example/login,portal.vertexbio.example,lab@vertexbio.example,Biotech,201-500,AWS; Benchling,CRM-1006,2026-12-03,100,VERIFIED,,Ready for CRM sync,,,
+ACC-0007,Lumen Analytics,https://www.lumenanalytics.example/,lumenanalytics.example,ops@lumenanalytics.example,Analytics,11-50,BigQuery; Segment,CRM-1007,2026-12-04,100,VERIFIED,,Ready for CRM sync,,,
+ACC-0008,Cobalt Health,cobalthealth.example,cobalthealth.example,ops@cobalthealth.example,Healthcare,51-200,Salesforce; Snowflake,CRM-1008,2026-12-04,100,VERIFIED,,Ready for CRM sync,email_finder,0.92,2026-12-15
+ACC-0009,Granite AI,https://www.graniteai.example/,graniteai.example,,AI Infrastructure,11-50,AWS; Postgres,CRM-1009,2026-12-04,70,NEEDS_REVIEW,contact_email,Find and verify a work email,,,
+ACC-0010,Fern & Co,fernco.example,fernco.example,,Consumer Goods,1-10,Klaviyo; Shopify,CRM-1010,2026-12-05,70,NEEDS_REVIEW,contact_email,Find and verify a work email,,,
+ACC-0011,Alder Finance,https://alderfinance.example/,alderfinance.example,ops@alderfinance.example,Fintech,51-200,AWS; Stripe,,2026-12-05,85,NEEDS_REVIEW,crm_id,Link the account in your CRM,directory_lookup,0.85,2026-12-15
+ACC-0012,Briar Cloud,briarcloud.example,briarcloud.example,team@briarcloud.example,Cloud Infrastructure,,Google Cloud; Kubernetes,,2026-12-05,65,NEEDS_REVIEW,"employee_band,crm_id",Fill the employee headcount band,,,
+ACC-0013,Cedar Health,https://cedarhealth.example,cedarhealth.example,care@cedarhealth.example,Healthcare,,Salesforce; Twilio,,2026-12-06,65,NEEDS_REVIEW,"employee_band,crm_id",Fill the employee headcount band,,,
+ACC-0014,Delta Systems,deltasystems.example,deltasystems.example,sales@deltasystems.example,Industrial SaaS,,AWS; Snowflake,CRM-1014,2026-12-06,80,NEEDS_REVIEW,employee_band,Fill the employee headcount band,directory_lookup,0.95,2026-12-15
+ACC-0015,Echo Telecom,https://www.echotelecom.example/,echotelecom.example,support@echotelecom.example,Telecommunications,201-500,,,2026-12-06,70,NEEDS_REVIEW,"tech_stack_signal,crm_id",Detect the technology stack,,,
+ACC-0016,Frost Retail,frostretail.example,frostretail.example,hello@frostretail.example,Retail,,,,2026-12-07,50,NEEDS_REVIEW,"employee_band,tech_stack_signal,crm_id",Fill the employee headcount band,,,
+ACC-0017,Grove Labs,grovelabs.example,grovelabs.example,research@grovelabs.example,,,,,2026-12-07,30,INCOMPLETE,"industry,employee_band,tech_stack_signal,crm_id",Classify the company industry,,,
+ACC-0018,Horizon Media,https://horizonmedia.example/,horizonmedia.example,press@horizonmedia.example,,,,,2026-12-07,30,INCOMPLETE,"industry,employee_band,tech_stack_signal,crm_id",Classify the company industry,,,
+ACC-0019,Ironclad Robotics,ironcladrobotics.example,ironcladrobotics.example,dev@ironcladrobotics.example,Robotics,,,,2026-12-08,50,NEEDS_REVIEW,"employee_band,tech_stack_signal,crm_id",Fill the employee headcount band,,,
+ACC-0020,Juniper Travel,www.junipertravel.example,junipertravel.example,,Travel,,Pipedrive; Twilio,,2026-12-08,35,INCOMPLETE,"contact_email,employee_band,crm_id",Find and verify a work email,,,

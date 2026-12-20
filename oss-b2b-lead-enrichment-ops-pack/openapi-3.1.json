@@ -1,0 +1,449 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "B2B Lead Enrichment Ops API",
+    "version": "1.0.0",
+    "description": "Read-only local API over a normalized company account CSV. Start it with python3 lead_ops.py serve examples/accounts.csv --port 8765. Scores are transparent rules over the supplied CSV columns; no provider is called and no email deliverability is verified.",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/rdpjif"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local read-only server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Accounts",
+      "description": "Normalized, deduplicated and scored accounts."
+    },
+    {
+      "name": "Waterfall",
+      "description": "Budgeted enrichment provider plan."
+    },
+    {
+      "name": "Meta",
+      "description": "Summary, schema and health."
+    }
+  ],
+  "paths": {
+    "/accounts": {
+      "get": {
+        "tags": ["Accounts"],
+        "operationId": "listAccounts",
+        "summary": "List normalized accounts",
+        "description": "Returns all normalized accounts, optionally filtered by status, missing field, industry or canonical domain.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string", "enum": ["VERIFIED", "NEEDS_REVIEW", "INCOMPLETE"]},
+            "description": "Filter by enrichment status. Case-insensitive."
+          },
+          {
+            "name": "missing",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["contact_email", "industry", "employee_band", "tech_stack_signal", "crm_id"]
+            },
+            "description": "Only accounts missing this enrichment field."
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"},
+            "description": "Exact industry match, case-insensitive."
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"},
+            "description": "Canonical domain match after the same normalization as input rows."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching accounts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "accounts"],
+                  "properties": {
+                    "count": {"type": "integer"},
+                    "accounts": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Account"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown missing field.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/accounts/{account_id}": {
+      "get": {
+        "tags": ["Accounts"],
+        "operationId": "getAccount",
+        "summary": "Get one account",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "The account_id value from the input CSV."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One normalized account.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Account"}
+              }
+            }
+          },
+          "404": {
+            "description": "Account not found.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "tags": ["Meta"],
+        "operationId": "getSummary",
+        "summary": "Audit summary",
+        "description": "Counts, average completeness, status distribution and missing field frequencies.",
+        "responses": {
+          "200": {
+            "description": "Summary object.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Summary"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/waterfall": {
+      "get": {
+        "tags": ["Waterfall"],
+        "operationId": "getWaterfallPlan",
+        "summary": "Plan enrichment lookups under a budget",
+        "description": "Greedy provider plan in priority order with costs in USD. Providers are selected only when they fill a missing field. Paid calls that exceed the budget are skipped; free calls still run.",
+        "parameters": [
+          {
+            "name": "budget",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "number", "minimum": 0},
+            "description": "Override the configured budget_usd for this response."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Waterfall plan and summary.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/WaterfallReport"}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid budget.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "tags": ["Meta"],
+        "operationId": "getSchema",
+        "summary": "Schema and scoring rules",
+        "description": "Required and optional columns, weights, status rules, routes and scoring note.",
+        "responses": {
+          "200": {
+            "description": "Schema object.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Schema"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": ["Meta"],
+        "operationId": "getHealth",
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "Server status, account count and version.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Health"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Account": {
+        "type": "object",
+        "required": [
+          "account_id",
+          "company_name",
+          "company_domain",
+          "canonical_domain",
+          "completeness_score",
+          "enrichment_status",
+          "missing_fields",
+          "priority_action"
+        ],
+        "properties": {
+          "account_id": {"type": "string"},
+          "company_name": {"type": "string"},
+          "company_domain": {"type": "string", "description": "Original input value."},
+          "canonical_domain": {"type": "string", "description": "Lowercase host without scheme, path or leading www."},
+          "contact_email": {"type": "string"},
+          "industry": {"type": "string"},
+          "employee_band": {"type": "string"},
+          "tech_stack_signal": {"type": "string"},
+          "crm_id": {"type": "string"},
+          "updated_at": {"type": "string"},
+          "completeness_score": {"type": "integer", "minimum": 0, "maximum": 100},
+          "enrichment_status": {"type": "string", "enum": ["VERIFIED", "NEEDS_REVIEW", "INCOMPLETE"]},
+          "missing_fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["contact_email", "industry", "employee_band", "tech_stack_signal", "crm_id"]
+            }
+          },
+          "priority_action": {"type": "string"},
+          "enrichment_source": {"type": "string"},
+          "confidence_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "last_synced": {"type": "string"}
+        },
+        "additionalProperties": true
+      },
+      "Summary": {
+        "type": "object",
+        "required": [
+          "input_rows",
+          "accounts",
+          "duplicates_removed",
+          "average_completeness",
+          "status_counts",
+          "missing_field_counts",
+          "ready_for_crm"
+        ],
+        "properties": {
+          "input_rows": {"type": "integer"},
+          "accounts": {"type": "integer"},
+          "duplicates_removed": {"type": "integer"},
+          "average_completeness": {"type": "number"},
+          "status_counts": {
+            "type": "object",
+            "required": ["VERIFIED", "NEEDS_REVIEW", "INCOMPLETE"],
+            "properties": {
+              "VERIFIED": {"type": "integer"},
+              "NEEDS_REVIEW": {"type": "integer"},
+              "INCOMPLETE": {"type": "integer"}
+            }
+          },
+          "missing_field_counts": {
+            "type": "object",
+            "required": ["contact_email", "industry", "employee_band", "tech_stack_signal", "crm_id"],
+            "properties": {
+              "contact_email": {"type": "integer"},
+              "industry": {"type": "integer"},
+              "employee_band": {"type": "integer"},
+              "tech_stack_signal": {"type": "integer"},
+              "crm_id": {"type": "integer"}
+            }
+          },
+          "ready_for_crm": {"type": "integer"}
+        }
+      },
+      "WaterfallPlan": {
+        "type": "object",
+        "required": [
+          "account_id",
+          "canonical_domain",
+          "enrichment_status",
+          "missing_fields",
+          "providers",
+          "fields_covered",
+          "unresolved_fields",
+          "lookups",
+          "estimated_cost_usd",
+          "budget_status"
+        ],
+        "properties": {
+          "account_id": {"type": "string"},
+          "canonical_domain": {"type": "string"},
+          "enrichment_status": {"type": "string", "enum": ["VERIFIED", "NEEDS_REVIEW", "INCOMPLETE"]},
+          "missing_fields": {"type": "array", "items": {"type": "string"}},
+          "providers": {"type": "array", "items": {"type": "string"}},
+          "fields_covered": {"type": "array", "items": {"type": "string"}},
+          "unresolved_fields": {"type": "array", "items": {"type": "string"}},
+          "lookups": {"type": "integer"},
+          "estimated_cost_usd": {"type": "number", "minimum": 0},
+          "budget_status": {
+            "type": "string",
+            "enum": ["COMPLETE", "PLANNED", "PARTIAL", "BUDGET_CAPPED", "UNRESOLVED"]
+          },
+          "budget_capped": {"type": "boolean"}
+        }
+      },
+      "WaterfallReport": {
+        "type": "object",
+        "required": ["summary", "config", "plans"],
+        "properties": {
+          "summary": {
+            "type": "object",
+            "required": [
+              "accounts",
+              "complete_accounts",
+              "accounts_planned",
+              "budget_capped_accounts",
+              "lookups",
+              "total_estimated_cost",
+              "budget_usd",
+              "remaining_budget",
+              "gaps_before",
+              "gaps_covered",
+              "gaps_unresolved"
+            ],
+            "properties": {
+              "accounts": {"type": "integer"},
+              "complete_accounts": {"type": "integer"},
+              "accounts_planned": {"type": "integer"},
+              "budget_capped_accounts": {"type": "integer"},
+              "lookups": {"type": "integer"},
+              "total_estimated_cost": {"type": "number"},
+              "budget_usd": {"type": "number"},
+              "remaining_budget": {"type": "number"},
+              "gaps_before": {"type": "integer"},
+              "gaps_covered": {"type": "integer"},
+              "gaps_unresolved": {"type": "integer"}
+            }
+          },
+          "config": {
+            "type": "object",
+            "required": ["budget_usd", "providers"],
+            "properties": {
+              "budget_usd": {"type": "number"},
+              "providers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "fields", "cost_per_call", "priority", "requires"],
+                  "properties": {
+                    "name": {"type": "string"},
+                    "fields": {"type": "array", "items": {"type": "string"}},
+                    "cost_per_call": {"type": "number"},
+                    "priority": {"type": "number"},
+                    "requires": {"type": "array", "items": {"type": "string"}}
+                  }
+                }
+              }
+            }
+          },
+          "plans": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/WaterfallPlan"}
+          }
+        }
+      },
+      "Schema": {
+        "type": "object",
+        "required": [
+          "version",
+          "required_columns",
+          "optional_columns",
+          "computed_columns",
+          "enrichment_fields",
+          "weights",
+          "employee_bands",
+          "statuses",
+          "missing_field_priority",
+          "routes",
+          "note"
+        ],
+        "properties": {
+          "version": {"type": "string"},
+          "required_columns": {"type": "array", "items": {"type": "string"}},
+          "optional_columns": {"type": "array", "items": {"type": "string"}},
+          "computed_columns": {"type": "array", "items": {"type": "string"}},
+          "enrichment_fields": {"type": "array", "items": {"type": "string"}},
+          "weights": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "employee_bands": {"type": "array", "items": {"type": "string"}},
+          "statuses": {"type": "object", "additionalProperties": {"type": "string"}},
+          "missing_field_priority": {"type": "array", "items": {"type": "string"}},
+          "routes": {"type": "object", "additionalProperties": {"type": "string"}},
+          "note": {"type": "string"}
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": ["status", "accounts", "version"],
+        "properties": {
+          "status": {"type": "string"},
+          "accounts": {"type": "integer"},
+          "version": {"type": "string"}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"},
+          "account_id": {"type": "string"},
+          "path": {"type": "string"}
+        }
+      }
+    }
+  }
+}

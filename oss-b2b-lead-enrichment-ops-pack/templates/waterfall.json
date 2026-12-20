@@ -1,0 +1,33 @@
+{
+  "budget_usd": 10.0,
+  "providers": [
+    {
+      "name": "site_parser",
+      "fields": ["tech_stack_signal", "industry"],
+      "cost_per_call": 0.0,
+      "priority": 10,
+      "requires": ["company_domain"]
+    },
+    {
+      "name": "crm_match",
+      "fields": ["crm_id"],
+      "cost_per_call": 0.01,
+      "priority": 20,
+      "requires": ["company_domain"]
+    },
+    {
+      "name": "directory_lookup",
+      "fields": ["industry", "employee_band"],
+      "cost_per_call": 0.02,
+      "priority": 30,
+      "requires": ["company_domain"]
+    },
+    {
+      "name": "email_finder",
+      "fields": ["contact_email"],
+      "cost_per_call": 0.05,
+      "priority": 40,
+      "requires": ["company_domain"]
+    }
+  ]
+}

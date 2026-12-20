@@ -1,0 +1,30 @@
+name: lead-ops-audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      csv:
+        description: Path to an accounts CSV
+        required: true
+        default: examples/accounts.csv
+  schedule:
+    - cron: "0 14 * * 1"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit accounts and plan waterfall
+        env:
+          ACCOUNTS_CSV: ${{ github.event.inputs.csv || 'examples/accounts.csv' }}
+        run: |
+          python lead_ops.py audit "$ACCOUNTS_CSV" --csv reports/accounts.csv --md reports/summary.md --json reports/audit.json --quiet
+          python lead_ops.py waterfall "$ACCOUNTS_CSV" --csv reports/plan.csv --json reports/waterfall.json --quiet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lead-ops-audit
+          path: reports/

@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "B2B Lead Enrichment Ops API",
+    "description": "Read-only local API over a normalized company account CSV. Start the server with: python3 lead_ops.py serve examples/accounts.csv --port 8765",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765"
+    }
+  ],
+  "item": [
+    {
+      "name": "health",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"]},
+        "description": "Server status, account count and version."
+      }
+    },
+    {
+      "name": "schema",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/schema", "host": ["{{baseUrl}}"], "path": ["schema"]},
+        "description": "Required columns, weights, status bands and routes."
+      }
+    },
+    {
+      "name": "accounts",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/accounts", "host": ["{{baseUrl}}"], "path": ["accounts"]},
+        "description": "All normalized, scored accounts."
+      }
+    },
+    {
+      "name": "accounts_filtered",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/accounts?status=NEEDS_REVIEW&missing=contact_email",
+          "host": ["{{baseUrl}}"],
+          "path": ["accounts"],
+          "query": [
+            {"key": "status", "value": "NEEDS_REVIEW"},
+            {"key": "missing", "value": "contact_email"}
+          ]
+        },
+        "description": "Filter accounts by status, missing field, industry or canonical domain. Remove a parameter to widen the query."
+      }
+    },
+    {
+      "name": "account_detail",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/accounts/ACC-0008",
+          "host": ["{{baseUrl}}"],
+          "path": ["accounts", "ACC-0008"]
+        },
+        "description": "One account by account_id."
+      }
+    },
+    {
+      "name": "summary",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/summary", "host": ["{{baseUrl}}"], "path": ["summary"]},
+        "description": "Counts, average completeness, status distribution and missing field frequencies."
+      }
+    },
+    {
+      "name": "waterfall",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/waterfall", "host": ["{{baseUrl}}"], "path": ["waterfall"]},
+        "description": "Budgeted enrichment provider plan using the server config."
+      }
+    },
+    {
+      "name": "waterfall_budget",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/waterfall?budget=0.05",
+          "host": ["{{baseUrl}}"],
+          "path": ["waterfall"],
+          "query": [
+            {"key": "budget", "value": "0.05"}
+          ]
+        },
+        "description": "Waterfall plan with a lower budget override in USD."
+      }
+    }
+  ]
+}
