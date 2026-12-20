@@ -1,0 +1,555 @@
+{
+  "en": {
+    "locale": "en",
+    "native_name": "English",
+    "price_display": "99 USD (one-time)",
+    "product_title": "Zumper Rental Ops Pack: n8n rent revision review, 600 observations & setup guide",
+    "subtitle": "Manual n8n change-review kit for monthly rent observations (600 synthetic rows, 10% flags), 99 USD one-time",
+    "meta_title": "Zumper Rental Ops Pack (n8n rent revision review + 600-row CSV) | 99 USD",
+    "meta_description": "Manual n8n change-review kit: inactive workflow, 600 synthetic monthly rent observations, two expected flags, review worksheet, time budget calculator and setup guide. 99 USD one-time.",
+    "summary": "Manual operations kit for property managers and leasing teams that compare recurring monthly rent observations by ID and unit, flag changes of 10% or more in n8n, and review them in spreadsheets or Notion.",
+    "whats_inside": [
+      "Inactive n8n workflow that compares consecutive monthly rent readings by ID and unit and flags changes of 10% or more in either direction",
+      "observations.csv with 600 synthetic monthly rent observations and expected.csv with two example flags (+20% and -25%)",
+      "Review worksheet (review_queue.csv) for triage in spreadsheets or Notion",
+      "Time budget calculator (time_budget.csv) with a working formula for saved hours and monthly net savings",
+      "Setup guide (START_HERE.md) for import, field mapping and limits; the original archive stays in the ZIP for reference",
+      "Original archive stays available for reference; its workflow has empty settings and you use the new guide and workflow instead"
+    ],
+    "honest_limits": "No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. Use your own authorized monthly rent export or the 600 synthetic observations. This kit reviews rent revision rows and does not fetch listings from Zumper, call a data API or read a database. The original archive stays in the ZIP for reference and its workflow has empty settings; use the new guide and workflow. Independent kit, not affiliated with or endorsed by Zumper. Created with AI assistance.",
+    "tags": [
+      "zumper n8n",
+      "rent revision",
+      "monthly rent",
+      "n8n workflow",
+      "n8n template",
+      "rent change review",
+      "600 observations",
+      "csv dataset",
+      "notion worksheet",
+      "time budget csv",
+      "10 percent flags",
+      "manual kit"
+    ],
+    "cta_label": "Get the Zumper Rental Ops Pack for 99 USD one-time",
+    "labels": {
+      "locale": "Locale",
+      "product_url": "Product URL",
+      "price": "Price",
+      "docs_url": "Localized landing copy",
+      "english_copy": "English landing copy",
+      "store_listing": "Store listing draft",
+      "llms": "LLM reference",
+      "meta_title": "Meta title",
+      "meta_description": "Meta description",
+      "subtitle": "Subtitle",
+      "store_description": "Store description",
+      "included": "Included in the 99 USD ZIP",
+      "limits": "Limits and scope",
+      "cta": "Call to action",
+      "search_tags": "Search tags",
+      "faq": "Buyer questions and answers",
+      "starter_cli": "Free MIT starter CLI"
+    },
+    "faqs": [
+      {
+        "q": "Does the pack scrape live Zumper listings or fetch rent data?",
+        "a": "No. It is a manual n8n change-review kit for your own authorized monthly rent exports. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. The built-in four observations run without credentials, and the 600-row sample is synthetic."
+      },
+      {
+        "q": "What is inside the 99 USD kit?",
+        "a": "The START-HERE ZIP contains an inactive n8n workflow (review_workflow.json), 600 synthetic monthly rent observations (observations.csv), an expected CSV with two example flags (+20% and -25%), a review worksheet (review_queue.csv) for spreadsheets or Notion, a time budget calculator (time_budget.csv) and a setup guide (START_HERE.md). The original archive stays available for reference with empty workflow settings."
+      },
+      {
+        "q": "How does the workflow flag rent changes?",
+        "a": "It compares consecutive readings by ID and unit and flags changes of 10% or more in either direction. In the built-in example, Harbor studio 1 starts at 1,800 USD, rises to 2,160 (+20%), stays flat, then falls to 1,620 (-25%). The flat reading produces no alert, and a single observation has no comparison. Conflicting readings at one time stop the run. Across the full observations.csv, 300 of the 600 synthetic readings produce flags. The 10% limit is inclusive in either direction; edit minimumPercent in Flag material changes to change it."
+      },
+      {
+        "q": "Can I use my own monthly rent export?",
+        "a": "Yes. Connect a CSV reader and map your own authorized export to the same headers: keep id stable across revisions, entity_name descriptive, monthly_rent positive and numeric, unit consistent (USD) and captured_at an ISO timestamp with a time zone. Convert amounts to the same unit first. Compare the same unit and lease duration, and separate advertised rent from move-in concessions. Use the 600 synthetic observations to confirm the import and field mapping before your own data."
+      },
+      {
+        "q": "How much does the pack cost and where do I buy it?",
+        "a": "The pack costs 99 USD one-time in USD on Gumroad. Gumroad handles checkout and digital delivery as merchant of record. After purchase, open the START-HERE ZIP first, then import review_workflow.json into n8n and run it manually without credentials."
+      }
+    ],
+    "docs_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/en.md",
+    "llms_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/llms/en.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/qulzg?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=en",
+    "price_usd": 99
+  },
+  "de": {
+    "locale": "de",
+    "native_name": "Deutsch",
+    "price_display": "99 USD (einmalig)",
+    "product_title": "Zumper Rental Ops Pack: n8n-Mietänderungsprüfung, 600 Beobachtungen & Setup-Guide",
+    "subtitle": "Manuelles n8n-Kit zur Änderungsprüfung für Monatsmiet-Beobachtungen (600 synthetische Zeilen, 10%-Markierungen), 99 USD einmalig",
+    "meta_title": "Zumper Rental Ops Pack (n8n-Mietänderungsprüfung + CSV mit 600 Zeilen) | 99 USD",
+    "meta_description": "Manuelles n8n-Kit zur Änderungsprüfung: inaktiver Workflow, 600 synthetische Monatsmiet-Beobachtungen, zwei erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 99 USD einmalig.",
+    "summary": "Manuelles Betriebs-Kit für Hausverwaltungen und Vermietungsteams, die wiederkehrende Monatsmiet-Beobachtungen nach ID und Einheit vergleichen, Änderungen ab 10% in n8n markieren und in Tabellen oder Notion prüfen.",
+    "whats_inside": [
+      "Inaktiver n8n-Workflow, der aufeinanderfolgende Monatsmiet-Werte nach ID und Einheit vergleicht und Änderungen ab 10% in beide Richtungen markiert",
+      "observations.csv mit 600 synthetischen Monatsmiet-Beobachtungen und expected.csv mit zwei Beispielmarkierungen (+20% und -25%)",
+      "Prüf-Arbeitsblatt (review_queue.csv) für die Triage in Tabellen oder Notion",
+      "Zeitbudget-Rechner (time_budget.csv) mit funktionierender Formel für gesparte Stunden und monatliche Nettoersparnis",
+      "Setup-Guide (START_HERE.md) für Import, Feldzuordnung und Grenzen; das ursprüngliche Archiv bleibt als Referenz im ZIP",
+      "Das ursprüngliche Archiv bleibt als Referenz verfügbar; sein Workflow hat leere Einstellungen, und du nutzt stattdessen den neuen Guide und Workflow"
+    ],
+    "honest_limits": "Kein Live-Feed, Scraper, Downloader, geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Nutze deinen eigenen autorisierten Monatsmiet-Export oder die 600 synthetischen Beobachtungen. Dieses Kit prüft Mietänderungszeilen und ruft keine Angebote von Zumper ab, ruft keine Daten-API auf und liest keine Datenbank. Das ursprüngliche Archiv bleibt als Referenz im ZIP und sein Workflow hat leere Einstellungen; nutze den neuen Guide und Workflow. Unabhängiges Kit, weder mit Zumper verbunden noch von Zumper unterstützt. Mit KI-Unterstützung erstellt.",
+    "tags": [
+      "zumper n8n",
+      "mietänderung",
+      "monatsmiete",
+      "n8n workflow",
+      "n8n template",
+      "preisprüfung",
+      "600 beobachtungen",
+      "csv datensatz",
+      "notion worksheet",
+      "zeitbudget csv",
+      "10 prozent flags",
+      "manuelles kit"
+    ],
+    "cta_label": "Zumper Rental Ops Pack für 99 USD einmalig holen",
+    "labels": {
+      "locale": "Gebietsschema",
+      "product_url": "Produkt-URL",
+      "price": "Preis",
+      "docs_url": "Lokalisierte Landing-Copy",
+      "english_copy": "Englische Landing-Copy",
+      "store_listing": "Store-Listing-Entwurf",
+      "llms": "LLM-Referenz",
+      "meta_title": "Meta-Titel",
+      "meta_description": "Meta-Beschreibung",
+      "subtitle": "Untertitel",
+      "store_description": "Store-Beschreibung",
+      "included": "Im 99-USD-ZIP enthalten",
+      "limits": "Grenzen und Umfang",
+      "cta": "Handlungsaufruf",
+      "search_tags": "Such-Tags",
+      "faq": "Käuferfragen und Antworten",
+      "starter_cli": "Kostenlose MIT-Starter-CLI"
+    },
+    "faqs": [
+      {
+        "q": "Ruft das Paket Live-Angebote von Zumper ab oder holt es Mietdaten?",
+        "a": "Nein. Es ist ein manuelles n8n-Kit zur Änderungsprüfung für deine eigenen autorisierten Monatsmiet-Exporte. Es enthält keinen Live-Feed, Scraper, Downloader, geplanten Sync und keine angebundene Google-Sheets-Integration. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten, und die Stichprobe mit 600 Zeilen ist synthetisch."
+      },
+      {
+        "q": "Was ist im 99-USD-Kit enthalten?",
+        "a": "Das START-HERE-ZIP enthält einen inaktiven n8n-Workflow (review_workflow.json), 600 synthetische Monatsmiet-Beobachtungen (observations.csv), eine erwartete CSV mit zwei Beispielmarkierungen (+20% und -25%), ein Prüf-Arbeitsblatt (review_queue.csv) für Tabellen oder Notion, einen Zeitbudget-Rechner (time_budget.csv) und einen Setup-Guide (START_HERE.md). Das ursprüngliche Archiv bleibt als Referenz mit leeren Workflow-Einstellungen verfügbar."
+      },
+      {
+        "q": "Wie markiert der Workflow Mietänderungen?",
+        "a": "Er vergleicht aufeinanderfolgende Werte nach ID und Einheit und markiert Änderungen ab 10% in beide Richtungen. Im eingebauten Beispiel startet Harbor studio 1 bei 1.800 USD, steigt auf 2.160 (+20%), bleibt flach und fällt dann auf 1.620 (-25%). Der flache Wert löst keinen Alarm aus, und eine einzelne Beobachtung hat keinen Vergleich. Widersprüchliche Werte zur selben Zeit stoppen den Lauf. Über die gesamte observations.csv erzeugen 300 der 600 synthetischen Werte Markierungen. Der Grenzwert von 10% ist einschließlich in beide Richtungen; ändere minimumPercent in Flag material changes, um ihn anzupassen."
+      },
+      {
+        "q": "Kann ich meinen eigenen Monatsmiet-Export nutzen?",
+        "a": "Ja. Verbinde einen CSV-Reader und ordne deinen eigenen autorisierten Export denselben Spalten zu: Halte id über Revisionen stabil, entity_name beschreibend, monthly_rent positiv und numerisch, unit einheitlich (USD) und captured_at als ISO-Zeitstempel mit Zeitzone. Rechne Beträge zuerst in dieselbe Einheit um. Vergleiche dieselbe Einheit und Mietdauer und trenne die ausgeschriebene Miete von Einzugsrabatten. Nutze die 600 synthetischen Beobachtungen, um Import und Feldzuordnung vor deinen eigenen Daten zu prüfen."
+      },
+      {
+        "q": "Wie viel kostet das Paket und wo kaufe ich es?",
+        "a": "Das Paket kostet 99 USD einmalig auf Gumroad. Gumroad übernimmt Checkout und digitale Lieferung als Merchant of Record. Öffne nach dem Kauf zuerst das START-HERE-ZIP, importiere dann review_workflow.json in n8n und starte ihn manuell ohne Zugangsdaten."
+      }
+    ],
+    "docs_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/de.md",
+    "llms_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/llms/de.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/qulzg?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de",
+    "price_usd": 99
+  },
+  "es": {
+    "locale": "es",
+    "native_name": "Español",
+    "price_display": "99 USD (pago único)",
+    "product_title": "Zumper Rental Ops Pack: revisión de cambios de alquiler en n8n, 600 observaciones y guía de configuración",
+    "subtitle": "Kit manual de revisión de cambios en n8n para observaciones de renta mensual (600 filas sintéticas, alertas del 10 %), 99 USD pago único",
+    "meta_title": "Zumper Rental Ops Pack (revisión de cambios de alquiler en n8n + CSV de 600 filas) | 99 USD",
+    "meta_description": "Kit manual de revisión de cambios en n8n: flujo inactivo, 600 observaciones sintéticas de renta mensual, dos alertas esperadas, hoja de revisión, calculadora de tiempo y guía de configuración. 99 USD pago único.",
+    "summary": "Kit operativo manual para administradores de propiedades y equipos de alquiler que comparan observaciones recurrentes de renta mensual por ID y unidad, marcan cambios del 10 % o más en n8n y los revisan en hojas de cálculo o Notion.",
+    "whats_inside": [
+      "Flujo inactivo de n8n que compara lecturas consecutivas de renta mensual por ID y unidad y marca cambios del 10 % o más en cualquier dirección",
+      "observations.csv con 600 observaciones sintéticas de renta mensual y expected.csv con dos alertas de ejemplo (+20 % y -25 %)",
+      "Hoja de revisión (review_queue.csv) para clasificar en hojas de cálculo o Notion",
+      "Calculadora de presupuesto de tiempo (time_budget.csv) con fórmula funcional para horas ahorradas y ahorro neto mensual",
+      "Guía de configuración (START_HERE.md) para importación, mapeo de campos y límites; el archivo original permanece en el ZIP como referencia",
+      "El archivo original permanece disponible como referencia; su flujo tiene ajustes vacíos y usas la nueva guía y el nuevo flujo"
+    ],
+    "honest_limits": "No se incluye fuente en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Usa tu propia exportación autorizada de renta mensual o las 600 observaciones sintéticas. El kit revisa filas de cambios de alquiler y no obtiene anuncios de Zumper, no llama a una API de datos ni lee bases de datos. El archivo original permanece en el ZIP como referencia y su flujo tiene ajustes vacíos; usa la nueva guía y el nuevo flujo. Kit independiente, no afiliado ni respaldado por Zumper. Creado con ayuda de IA.",
+    "tags": [
+      "zumper n8n",
+      "cambio de alquiler",
+      "renta mensual",
+      "n8n workflow",
+      "n8n template",
+      "revisión de renta",
+      "600 observaciones",
+      "csv datos",
+      "notion worksheet",
+      "presupuesto csv",
+      "alertas 10 %",
+      "kit manual"
+    ],
+    "cta_label": "Consigue Zumper Rental Ops Pack por 99 USD pago único",
+    "labels": {
+      "locale": "Idioma",
+      "product_url": "URL del producto",
+      "price": "Precio",
+      "docs_url": "Copia de aterrizaje localizada",
+      "english_copy": "Copia de aterrizaje en inglés",
+      "store_listing": "Borrador de ficha de tienda",
+      "llms": "Referencia para LLM",
+      "meta_title": "Título meta",
+      "meta_description": "Descripción meta",
+      "subtitle": "Subtítulo",
+      "store_description": "Descripción de tienda",
+      "included": "Incluido en el ZIP de 99 USD",
+      "limits": "Límites y alcance",
+      "cta": "Llamada a la acción",
+      "search_tags": "Etiquetas de búsqueda",
+      "faq": "Preguntas y respuestas del comprador",
+      "starter_cli": "CLI inicial gratuita con licencia MIT"
+    },
+    "faqs": [
+      {
+        "q": "¿El paquete obtiene anuncios en vivo de Zumper o datos de renta?",
+        "a": "No. Es un kit manual de revisión de cambios en n8n para tus propias exportaciones autorizadas de renta mensual. No se incluye fuente en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Las cuatro observaciones integradas se ejecutan sin credenciales y la muestra de 600 filas es sintética."
+      },
+      {
+        "q": "¿Qué incluye el kit de 99 USD?",
+        "a": "El ZIP START-HERE contiene un flujo inactivo de n8n (review_workflow.json), 600 observaciones sintéticas de renta mensual (observations.csv), un CSV esperado con dos alertas de ejemplo (+20 % y -25 %), una hoja de revisión (review_queue.csv) para hojas de cálculo o Notion, una calculadora de tiempo (time_budget.csv) y una guía de configuración (START_HERE.md). El archivo original permanece disponible como referencia con ajustes de flujo vacíos."
+      },
+      {
+        "q": "¿Cómo marca el flujo los cambios de renta?",
+        "a": "Compara lecturas consecutivas por ID y unidad y marca cambios del 10 % o más en cualquier dirección. En el ejemplo integrado, Harbor studio 1 empieza en 1.800 USD, sube a 2.160 (+20 %), se mantiene sin cambios y luego baja a 1.620 (-25 %). La lectura sin cambios no genera alerta y una sola observación no tiene comparación. Las lecturas contradictorias en un mismo momento detienen la ejecución. En todo observations.csv, 300 de las 600 lecturas sintéticas generan alertas. El límite del 10 % incluye ambos extremos; edita minimumPercent en Flag material changes para cambiarlo."
+      },
+      {
+        "q": "¿Puedo usar mi propia exportación de renta mensual?",
+        "a": "Sí. Conecta un lector CSV y asigna tu propia exportación autorizada a las mismas columnas: mantén id estable entre revisiones, entity_name descriptivo, monthly_rent positivo y numérico, unit consistente (USD) y captured_at como marca de tiempo ISO con zona horaria. Convierte primero los importes a la misma unidad. Compara la misma unidad y duración de contrato, y separa la renta publicada de las concesiones por mudanza. Usa las 600 observaciones sintéticas para confirmar la importación y el mapeo de campos antes de tus propios datos."
+      },
+      {
+        "q": "¿Cuánto cuesta el paquete y dónde lo compro?",
+        "a": "El paquete cuesta 99 USD pago único en USD en Gumroad. Gumroad gestiona el pago y la entrega digital como comerciante registrado. Después de la compra, abre primero el ZIP START-HERE, importa review_workflow.json en n8n y ejecútalo manualmente sin credenciales."
+      }
+    ],
+    "docs_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/es.md",
+    "llms_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/llms/es.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/qulzg?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es",
+    "price_usd": 99
+  },
+  "fr": {
+    "locale": "fr",
+    "native_name": "Français",
+    "price_display": "99 USD (paiement unique)",
+    "product_title": "Zumper Rental Ops Pack : revue des changements de loyer dans n8n, 600 observations et guide d'installation",
+    "subtitle": "Kit manuel de revue des changements dans n8n pour observations de loyer mensuel (600 lignes synthétiques, alertes à 10 %), 99 USD en paiement unique",
+    "meta_title": "Zumper Rental Ops Pack (revue des changements de loyer n8n + CSV de 600 lignes) | 99 USD",
+    "meta_description": "Kit manuel de revue des changements dans n8n : workflow inactif, 600 observations synthétiques de loyer mensuel, deux alertes attendues, feuille de revue, calculateur de temps et guide d'installation. 99 USD en paiement unique.",
+    "summary": "Kit opérationnel manuel pour les gestionnaires immobiliers et les équipes de location qui comparent des observations récurrentes de loyer mensuel par ID et unité, signalent les changements de 10 % ou plus dans n8n et les examinent dans des tableurs ou Notion.",
+    "whats_inside": [
+      "Workflow n8n inactif qui compare des relevés consécutifs de loyer mensuel par ID et unité et signale les changements de 10 % ou plus dans les deux sens",
+      "observations.csv avec 600 observations synthétiques de loyer mensuel et expected.csv avec deux alertes d'exemple (+20 % et -25 %)",
+      "Feuille de revue (review_queue.csv) pour le tri dans des tableurs ou Notion",
+      "Calculateur de budget temps (time_budget.csv) avec une formule fonctionnelle pour les heures gagnées et l'économie nette mensuelle",
+      "Guide d'installation (START_HERE.md) pour l'import, le mapping des champs et les limites ; l'archive d'origine reste dans le ZIP pour référence",
+      "L'archive d'origine reste disponible pour référence ; son workflow a des paramètres vides et vous utilisez le nouveau guide et le nouveau workflow"
+    ],
+    "honest_limits": "Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou intégration Google Sheets connectée n'est inclus. Utilisez votre propre export autorisé de loyer mensuel ou les 600 observations synthétiques. Ce kit examine des lignes de changements de loyer et ne récupère pas d'annonces sur Zumper, n'appelle pas d'API de données et ne lit pas de base de données. L'archive d'origine reste dans le ZIP pour référence et son workflow a des paramètres vides ; utilisez le nouveau guide et le nouveau workflow. Kit indépendant, sans affiliation ni approbation de Zumper. Créé avec l'aide de l'IA.",
+    "tags": [
+      "zumper n8n",
+      "changement loyer",
+      "loyer mensuel",
+      "n8n workflow",
+      "n8n template",
+      "revue de loyer",
+      "600 observations",
+      "csv données",
+      "notion worksheet",
+      "budget temps csv",
+      "alertes 10 %",
+      "kit manuel"
+    ],
+    "cta_label": "Obtenir le Zumper Rental Ops Pack pour 99 USD en paiement unique",
+    "labels": {
+      "locale": "Paramètre régional",
+      "product_url": "URL du produit",
+      "price": "Prix",
+      "docs_url": "Copie de landing localisée",
+      "english_copy": "Copie de landing anglaise",
+      "store_listing": "Brouillon de fiche boutique",
+      "llms": "Référence LLM",
+      "meta_title": "Titre meta",
+      "meta_description": "Description meta",
+      "subtitle": "Sous-titre",
+      "store_description": "Description boutique",
+      "included": "Inclus dans le ZIP à 99 USD",
+      "limits": "Limites et périmètre",
+      "cta": "Appel à l'action",
+      "search_tags": "Tags de recherche",
+      "faq": "Questions et réponses acheteurs",
+      "starter_cli": "CLI de démarrage gratuite sous licence MIT"
+    },
+    "faqs": [
+      {
+        "q": "Le pack récupère-t-il des annonces Zumper en direct ou des données de loyer ?",
+        "a": "Non. C'est un kit manuel de revue des changements dans n8n pour vos propres exports autorisés de loyer mensuel. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou intégration Google Sheets connectée n'est inclus. Les quatre observations intégrées s'exécutent sans identifiants et l'échantillon de 600 lignes est synthétique."
+      },
+      {
+        "q": "Que contient le kit à 99 USD ?",
+        "a": "Le ZIP START-HERE contient un workflow n8n inactif (review_workflow.json), 600 observations synthétiques de loyer mensuel (observations.csv), un CSV attendu avec deux alertes d'exemple (+20 % et -25 %), une feuille de revue (review_queue.csv) pour des tableurs ou Notion, un calculateur de temps (time_budget.csv) et un guide d'installation (START_HERE.md). L'archive d'origine reste disponible pour référence avec des paramètres de workflow vides."
+      },
+      {
+        "q": "Comment le workflow signale-t-il les changements de loyer ?",
+        "a": "Il compare des relevés consécutifs par ID et unité et signale les changements de 10 % ou plus dans les deux sens. Dans l'exemple intégré, Harbor studio 1 commence à 1 800 USD, monte à 2 160 (+20 %), reste stable, puis descend à 1 620 (-25 %). Le relevé stable ne produit aucune alerte et une seule observation n'a pas de comparaison. Des relevés contradictoires au même instant arrêtent l'exécution. Sur l'ensemble d'observations.csv, 300 des 600 relevés synthétiques produisent des alertes. Le seuil de 10 % inclut les bornes dans les deux sens ; modifiez minimumPercent dans Flag material changes pour le changer."
+      },
+      {
+        "q": "Puis-je utiliser mon propre export de loyer mensuel ?",
+        "a": "Oui. Connectez un lecteur CSV et mappez votre propre export autorisé sur les mêmes colonnes : gardez id stable entre les révisions, entity_name descriptif, monthly_rent positif et numérique, unit cohérent (USD) et captured_at comme horodatage ISO avec fuseau horaire. Convertissez d'abord les montants dans la même unité. Comparez la même unité et la même durée de bail, et séparez le loyer affiché des concessions de déménagement. Utilisez les 600 observations synthétiques pour confirmer l'import et le mapping des champs avant vos propres données."
+      },
+      {
+        "q": "Combien coûte le pack et où l'acheter ?",
+        "a": "Le pack coûte 99 USD en paiement unique en USD sur Gumroad. Gumroad gère le paiement et la livraison numérique en tant que marchand de référence. Après l'achat, ouvrez d'abord le ZIP START-HERE, importez review_workflow.json dans n8n et exécutez-le manuellement sans identifiants."
+      }
+    ],
+    "docs_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/fr.md",
+    "llms_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/llms/fr.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/qulzg?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr",
+    "price_usd": 99
+  },
+  "pt-BR": {
+    "locale": "pt-BR",
+    "native_name": "Português (BR)",
+    "price_display": "99 USD (pagamento único)",
+    "product_title": "Zumper Rental Ops Pack: revisão de mudanças de aluguel no n8n, 600 observações e guia de configuração",
+    "subtitle": "Kit manual de revisão de mudanças no n8n para observações de aluguel mensal (600 linhas sintéticas, alertas de 10%), 99 USD em pagamento único",
+    "meta_title": "Zumper Rental Ops Pack (revisão de mudanças de aluguel no n8n + CSV com 600 linhas) | 99 USD",
+    "meta_description": "Kit manual de revisão de mudanças no n8n: fluxo inativo, 600 observações sintéticas de aluguel mensal, dois alertas esperados, planilha de revisão, calculadora de tempo e guia de configuração. 99 USD em pagamento único.",
+    "summary": "Kit operacional manual para gestores de imóveis e equipes de locação que comparam observações recorrentes de aluguel mensal por ID e unidade, marcam mudanças de 10% ou mais no n8n e as revisam em planilhas ou Notion.",
+    "whats_inside": [
+      "Fluxo inativo do n8n que compara leituras consecutivas de aluguel mensal por ID e unidade e marca mudanças de 10% ou mais em qualquer direção",
+      "observations.csv com 600 observações sintéticas de aluguel mensal e expected.csv com dois alertas de exemplo (+20% e -25%)",
+      "Planilha de revisão (review_queue.csv) para triagem em planilhas ou Notion",
+      "Calculadora de orçamento de tempo (time_budget.csv) com fórmula funcional para horas economizadas e economia líquida mensal",
+      "Guia de configuração (START_HERE.md) para importação, mapeamento de campos e limites; o arquivo original permanece no ZIP como referência",
+      "O arquivo original permanece disponível como referência; seu fluxo tem configurações vazias e você usa o novo guia e o novo fluxo"
+    ],
+    "honest_limits": "Não inclui fonte ao vivo, scraper, downloader, sincronização agendada nem integração conectada com Google Sheets. Use sua própria exportação autorizada de aluguel mensal ou as 600 observações sintéticas. Este kit revisa linhas de mudanças de aluguel e não busca anúncios no Zumper, não chama API de dados e não lê bancos de dados. O arquivo original permanece no ZIP como referência e seu fluxo tem configurações vazias; use o novo guia e o novo fluxo. Kit independente, sem afiliação ou endosso do Zumper. Criado com auxílio de IA.",
+    "tags": [
+      "zumper n8n",
+      "mudança aluguel",
+      "aluguel mensal",
+      "n8n workflow",
+      "n8n template",
+      "revisão aluguel",
+      "600 observações",
+      "csv dados",
+      "notion worksheet",
+      "tempo csv",
+      "alertas 10%",
+      "kit manual"
+    ],
+    "cta_label": "Obtenha o Zumper Rental Ops Pack por 99 USD em pagamento único",
+    "labels": {
+      "locale": "Idioma",
+      "product_url": "URL do produto",
+      "price": "Preço",
+      "docs_url": "Cópia de landing localizada",
+      "english_copy": "Cópia de landing em inglês",
+      "store_listing": "Rascunho de listagem da loja",
+      "llms": "Referência para LLM",
+      "meta_title": "Título meta",
+      "meta_description": "Descrição meta",
+      "subtitle": "Subtítulo",
+      "store_description": "Descrição da loja",
+      "included": "Incluído no ZIP de 99 USD",
+      "limits": "Limites e escopo",
+      "cta": "Chamada para ação",
+      "search_tags": "Tags de busca",
+      "faq": "Perguntas e respostas do comprador",
+      "starter_cli": "CLI inicial gratuita com licença MIT"
+    },
+    "faqs": [
+      {
+        "q": "O pacote busca anúncios ao vivo no Zumper ou dados de aluguel?",
+        "a": "Não. É um kit manual de revisão de mudanças no n8n para suas próprias exportações autorizadas de aluguel mensal. Não inclui fonte ao vivo, scraper, downloader, sincronização agendada nem integração conectada com Google Sheets. As quatro observações integradas rodam sem credenciais e a amostra de 600 linhas é sintética."
+      },
+      {
+        "q": "O que está incluído no kit de 99 USD?",
+        "a": "O ZIP START-HERE contém um fluxo inativo do n8n (review_workflow.json), 600 observações sintéticas de aluguel mensal (observations.csv), um CSV esperado com dois alertas de exemplo (+20% e -25%), uma planilha de revisão (review_queue.csv) para planilhas ou Notion, uma calculadora de tempo (time_budget.csv) e um guia de configuração (START_HERE.md). O arquivo original permanece disponível como referência com configurações de fluxo vazias."
+      },
+      {
+        "q": "Como o fluxo marca mudanças de aluguel?",
+        "a": "Ele compara leituras consecutivas por ID e unidade e marca mudanças de 10% ou mais em qualquer direção. No exemplo integrado, Harbor studio 1 começa em 1.800 USD, sobe para 2.160 (+20%), fica estável e depois cai para 1.620 (-25%). A leitura estável não gera alerta e uma única observação não tem comparação. Leituras conflitantes no mesmo horário interrompem a execução. Em todo o observations.csv, 300 das 600 leituras sintéticas geram alertas. O limite de 10% inclui as extremidades nas duas direções; edite minimumPercent em Flag material changes para alterá-lo."
+      },
+      {
+        "q": "Posso usar minha própria exportação de aluguel mensal?",
+        "a": "Sim. Conecte um leitor CSV e mapeie sua própria exportação autorizada para as mesmas colunas: mantenha id estável entre revisões, entity_name descritivo, monthly_rent positivo e numérico, unit consistente (USD) e captured_at como carimbo de tempo ISO com fuso horário. Converta primeiro os valores para a mesma unidade. Compare a mesma unidade e duração de contrato, e separe o aluguel anunciado das concessões de mudança. Use as 600 observações sintéticas para confirmar a importação e o mapeamento de campos antes dos seus próprios dados."
+      },
+      {
+        "q": "Quanto custa o pacote e onde eu compro?",
+        "a": "O pacote custa 99 USD em pagamento único em USD no Gumroad. O Gumroad cuida do checkout e da entrega digital como comerciante registrado. Após a compra, abra primeiro o ZIP START-HERE, importe review_workflow.json no n8n e execute manualmente sem credenciais."
+      }
+    ],
+    "docs_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/pt-br.md",
+    "llms_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/llms/pt-br.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/qulzg?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR",
+    "price_usd": 99
+  },
+  "ja": {
+    "locale": "ja",
+    "native_name": "日本語",
+    "price_display": "99 USD（買い切り）",
+    "product_title": "Zumper Rental Ops Pack：n8nで家賃改定レビュー、600件の観測データとセットアップガイド",
+    "subtitle": "月額家賃の観測データ向け手動n8n変更レビューキット（合成データ600行、10%フラグ）、買い切り99 USD",
+    "meta_title": "Zumper Rental Ops Pack（n8n家賃改定レビュー + 600行CSV）| 99 USD",
+    "meta_description": "手動n8n変更レビューキット：非アクティブなワークフロー、月額家賃の合成観測データ600件、期待フラグ2件、レビューシート、時間予算計算ツール、セットアップガイド。買い切り99 USD。",
+    "summary": "月額家賃の継続観測をIDと単位ごとに比較し、n8nで10%以上の変動をフラグして表計算ソフトやNotionでレビューする、物件管理者と賃貸チーム向けの手動運用キット。",
+    "whats_inside": [
+      "月額家賃の連続観測をIDと単位ごとに比較し、どちら方向でも10%以上の変動をフラグする非アクティブなn8nワークフロー",
+      "月額家賃の合成観測データ600件を含むobservations.csvと、例示フラグ2件（+20%と-25%）を含むexpected.csv",
+      "表計算ソフトやNotionでトリアージするためのレビューシート（review_queue.csv）",
+      "節約時間と月間純節約額の実用的な数式を含む時間予算計算ツール（time_budget.csv）",
+      "インポート、フィールド割り当て、制限を説明するセットアップガイド（START_HERE.md）。元のアーカイブは参照用としてZIP内に残ります",
+      "元のアーカイブは参照用として利用できます。そのワークフローは設定が空で、新しいガイドとワークフローを使用します"
+    ],
+    "honest_limits": "ライブフィード、スクレイパー、ダウンローダー、定期同期、Google Sheetsとの接続は含まれません。権限のある自分の月額家賃エクスポートまたは600件の合成観測を使用してください。このキットは家賃改定の行をレビューするもので、Zumperから物件情報を取得せず、データAPIを呼び出さず、データベースも読みません。元のアーカイブは参照用としてZIP内に残り、そのワークフローは設定が空です。新しいガイドとワークフローを使用してください。Zumperとは提携しておらず、承認も受けていない独立キットです。AIの支援を受けて作成しました。",
+    "tags": [
+      "zumper n8n",
+      "家賃改定",
+      "月額家賃",
+      "n8n workflow",
+      "n8n template",
+      "家賃レビュー",
+      "観測600件",
+      "csvデータ",
+      "notionシート",
+      "時間予算csv",
+      "10%フラグ",
+      "手動キット"
+    ],
+    "cta_label": "Zumper Rental Ops Packを買い切り99 USDで入手",
+    "labels": {
+      "locale": "ロケール",
+      "product_url": "商品URL",
+      "price": "価格",
+      "docs_url": "ローカライズ版ランディングコピー",
+      "english_copy": "英語版ランディングコピー",
+      "store_listing": "ストア出品の下書き",
+      "llms": "LLM向けリファレンス",
+      "meta_title": "メタタイトル",
+      "meta_description": "メタ説明",
+      "subtitle": "サブタイトル",
+      "store_description": "ストア説明",
+      "included": "99 USDのZIPに含まれるもの",
+      "limits": "制限と範囲",
+      "cta": "行動喚起",
+      "search_tags": "検索タグ",
+      "faq": "購入者向けQ&A",
+      "starter_cli": "無料MITスターターCLI"
+    },
+    "faqs": [
+      {
+        "q": "このパックはZumperのライブ物件情報を取得したり家賃データを取得したりしますか？",
+        "a": "いいえ。権限のある自分の月額家賃エクスポート向けの手動n8n変更レビューキットです。ライブフィード、スクレイパー、ダウンローダー、定期同期、Google Sheetsとの接続は含まれません。組み込みの4件の観測は認証情報なしで実行でき、600行のサンプルは合成データです。"
+      },
+      {
+        "q": "99 USDのキットには何が入っていますか？",
+        "a": "START-HERE ZIPには、非アクティブなn8nワークフロー（review_workflow.json）、月額家賃の合成観測データ600件（observations.csv）、例示フラグ2件（+20%と-25%）を含むexpected.csv、表計算ソフトやNotion向けのレビューシート（review_queue.csv）、時間予算計算ツール（time_budget.csv）、セットアップガイド（START_HERE.md）が含まれます。元のアーカイブはワークフロー設定が空の状態で参照用として残ります。"
+      },
+      {
+        "q": "ワークフローは家賃の変動をどうフラグしますか？",
+        "a": "IDと単位ごとに連続観測を比較し、どちら方向でも10%以上の変動をフラグします。組み込み例では、Harbor studio 1が1,800 USDから始まり、2,160 (+20%)に上昇し、横ばいの後、1,620 (-25%)に下落します。横ばいの観測はアラートを出さず、1件だけの観測には比較対象がありません。同じ時刻の矛盾する観測は実行を停止します。observations.csv全体では、600件の合成観測のうち300件がフラグを生成します。10%のしきい値はどちら方向でも境界を含みます。変更するにはFlag material changesのminimumPercentを編集してください。"
+      },
+      {
+        "q": "自分の月額家賃エクスポートを使えますか？",
+        "a": "はい。CSVリーダーを接続し、権限のある自分のエクスポートを同じ列に割り当てます。idは改定をまたいで安定させ、entity_nameは説明的に、monthly_rentは正の数値に、unitは統一（USD）し、captured_atはタイムゾーン付きのISOタイムスタンプにします。金額は先に同じ単位へ換算します。同じ単位と同じ賃貸期間で比較し、広告家賃と入居時の特典を分けて確認します。自分のデータの前に、600件の合成観測でインポートとフィールド割り当てを確認してください。"
+      },
+      {
+        "q": "パックの価格と購入方法を教えてください。",
+        "a": "パックはGumroadでUSDの買い切り99 USDです。決済とデジタル配信は販売事業者としてGumroadが担当します。購入後はまずSTART-HERE ZIPを開き、review_workflow.jsonをn8nにインポートして認証情報なしで手動実行してください。"
+      }
+    ],
+    "docs_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/ja.md",
+    "llms_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/llms/ja.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/qulzg?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ja",
+    "price_usd": 99
+  },
+  "ko": {
+    "locale": "ko",
+    "native_name": "한국어",
+    "price_display": "99 USD (일회성)",
+    "product_title": "Zumper Rental Ops Pack: n8n 월세 변경 검토, 600개 관측 및 설정 가이드",
+    "subtitle": "월세 관측을 위한 수동 n8n 변경 검토 키트(합성 행 600개, 10% 플래그), 99 USD 일회성",
+    "meta_title": "Zumper Rental Ops Pack (n8n 월세 변경 검토 + 600행 CSV) | 99 USD",
+    "meta_description": "수동 n8n 변경 검토 키트: 비활성 워크플로, 월세 합성 관측 600개, 예상 플래그 2개, 검토 시트, 시간 예산 계산기, 설정 가이드. 99 USD 일회성 구매.",
+    "summary": "월세 반복 관측을 ID와 단위별로 비교하고 n8n에서 10% 이상 변동을 플래그한 뒤 스프레드시트나 Notion에서 검토하는 임대 관리자와 리징 팀용 수동 운영 키트.",
+    "whats_inside": [
+      "월세 연속 관측을 ID와 단위별로 비교하고 어느 방향이든 10% 이상 변동을 플래그하는 비활성 n8n 워크플로",
+      "월세 합성 관측 600개가 담긴 observations.csv와 예시 플래그 2개(+20%, -25%)가 담긴 expected.csv",
+      "스프레드시트나 Notion에서 분류하기 위한 검토 시트(review_queue.csv)",
+      "절약 시간과 월 순절감액을 위한 작동 수식이 있는 시간 예산 계산기(time_budget.csv)",
+      "가져오기, 필드 매핑, 한계를 설명하는 설정 가이드(START_HERE.md). 원본 아카이브는 참고용으로 ZIP에 남아 있습니다",
+      "원본 아카이브는 참고용으로 남아 있으며 워크플로 설정이 비어 있습니다. 새 가이드와 새 워크플로를 사용하세요"
+    ],
+    "honest_limits": "라이브 피드, 스크레이퍼, 다운로더, 예약 동기화, 연결된 Google Sheets 통합은 포함되지 않습니다. 권한이 있는 본인의 월세 내보내기 데이터나 합성 관측 600개를 사용하세요. 이 키트는 임대료 개정 행을 검토하며 Zumper에서 매물을 가져오지 않고, 데이터 API를 호출하지 않으며, 데이터베이스를 읽지 않습니다. 원본 아카이브는 참고용으로 ZIP에 남아 있고 워크플로 설정이 비어 있습니다. 새 가이드와 새 워크플로를 사용하세요. Zumper와 제휴하거나 Zumper의 승인을 받지 않은 독립 키트입니다. AI 도움을 받아 작성했습니다.",
+    "tags": [
+      "zumper n8n",
+      "월세 변경",
+      "월세",
+      "n8n workflow",
+      "n8n template",
+      "임대료 검토",
+      "관측 600개",
+      "csv 데이터",
+      "notion 시트",
+      "시간 예산 csv",
+      "10% 플래그",
+      "수동 키트"
+    ],
+    "cta_label": "Zumper Rental Ops Pack을 99 USD 일회성으로 받기",
+    "labels": {
+      "locale": "로케일",
+      "product_url": "상품 URL",
+      "price": "가격",
+      "docs_url": "현지화 랜딩 카피",
+      "english_copy": "영어 랜딩 카피",
+      "store_listing": "스토어 리스팅 초안",
+      "llms": "LLM 참고 문서",
+      "meta_title": "메타 제목",
+      "meta_description": "메타 설명",
+      "subtitle": "부제목",
+      "store_description": "스토어 설명",
+      "included": "99 USD ZIP에 포함된 항목",
+      "limits": "한계와 범위",
+      "cta": "행동 유도",
+      "search_tags": "검색 태그",
+      "faq": "구매자 질문과 답변",
+      "starter_cli": "무료 MIT 스타터 CLI"
+    },
+    "faqs": [
+      {
+        "q": "이 팩은 Zumper의 라이브 매물이나 임대료 데이터를 가져오나요?",
+        "a": "아니요. 권한이 있는 본인의 월세 내보내기 데이터를 위한 수동 n8n 변경 검토 키트입니다. 라이브 피드, 스크레이퍼, 다운로더, 예약 동기화, 연결된 Google Sheets 통합은 포함되지 않습니다. 기본 제공되는 4개 관측은 자격 증명 없이 실행되며 600행 샘플은 합성 데이터입니다."
+      },
+      {
+        "q": "99 USD 키트에는 무엇이 들어 있나요?",
+        "a": "START-HERE ZIP에는 비활성 n8n 워크플로(review_workflow.json), 월세 합성 관측 600개(observations.csv), 예시 플래그 2개(+20%, -25%)가 담긴 expected.csv, 스프레드시트나 Notion용 검토 시트(review_queue.csv), 시간 예산 계산기(time_budget.csv), 설정 가이드(START_HERE.md)가 포함됩니다. 원본 아카이브는 워크플로 설정이 비어 있는 상태로 참고용으로 남아 있습니다."
+      },
+      {
+        "q": "워크플로는 임대료 변동을 어떻게 플래그하나요?",
+        "a": "ID와 단위별로 연속 관측을 비교하고 어느 방향이든 10% 이상 변동을 플래그합니다. 기본 예시에서 Harbor studio 1은 1,800 USD로 시작해 2,160(+20%)으로 오르고, 횡보한 뒤 1,620(-25%)으로 내려갑니다. 횡보 관측은 알림을 만들지 않으며 관측이 하나면 비교 대상이 없습니다. 같은 시각의 상충하는 관측은 실행을 중단합니다. observations.csv 전체에서는 합성 관측 600개 중 300개가 플래그를 만듭니다. 10% 기준값은 양쪽 방향 모두 경계를 포함하며, 변경하려면 Flag material changes의 minimumPercent를 편집하세요."
+      },
+      {
+        "q": "본인의 월세 내보내기 데이터를 사용할 수 있나요?",
+        "a": "네. CSV 리더를 연결하고 권한이 있는 본인의 내보내기 데이터를 같은 열에 매핑하세요. id는 개정 간에 안정적으로 유지하고, entity_name은 설명적으로, monthly_rent는 양의 숫자로, unit은 일관되게(USD), captured_at은 시간대가 포함된 ISO 타임스탬프로 설정합니다. 금액은 먼저 같은 단위로 환산하세요. 같은 단위와 임대 기간으로 비교하고, 광고 임대료와 입주 혜택을 구분하세요. 본인 데이터 전에 합성 관측 600개로 가져오기와 필드 매핑을 확인하세요."
+      },
+      {
+        "q": "팩 가격과 구매 방법을 알려주세요.",
+        "a": "이 팩은 Gumroad에서 USD 기준 99 USD 일회성 구매입니다. 결제와 디지털 배포는 판매자로서 Gumroad가 처리합니다. 구매 후 먼저 START-HERE ZIP을 열고 review_workflow.json을 n8n으로 가져와 자격 증명 없이 수동으로 실행하세요."
+      }
+    ],
+    "docs_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/landing/ko.md",
+    "llms_url": "https://benthepythondev00.github.io/i18n-zumper-rental-ops-pack/llms/ko.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/qulzg?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ko",
+    "price_usd": 99
+  }
+}

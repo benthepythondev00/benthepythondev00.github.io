@@ -1,0 +1,143 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Craigslist Real Estate Ops Pack (revisión de renta en n8n + CSV de 600 filas) | 99 USD",
+      "description": "Kit manual de revisión de cambios en n8n: workflow inactivo, 600 observaciones sintéticas de renta mensual en anuncios de alquiler de Craigslist, dos alertas esperadas, hoja de trabajo, calculadora de presupuesto de tiempo y guía de configuración. 99 USD pago único.",
+      "url": "https://benthepythondev00.github.io/i18n-craigslist-real-estate-ops-pack/landing/es.md",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Craigslist Real Estate Ops Pack: revisión de anuncios de alquiler en n8n, 600 observaciones y guía de configuración",
+      "description": "Kit operativo manual para operadores de renta, gestores de propiedades y analistas inmobiliarios que comparan observaciones recurrentes de renta mensual en anuncios de alquiler de Craigslist por ID de anuncio y unidad, marcan cambios del 10% o más en n8n y los revisan en hojas de cálculo o Notion.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-craigslist-real-estate-ops-pack/landing/es.md",
+      "inLanguage": "es",
+      "keywords": "craigslist alquiler, revisión de renta, n8n workflow, n8n template, operaciones renta, cambio de renta, 600 observaciones, csv dataset, notion worksheet, presupuesto csv, alertas de renta, kit manual",
+      "featureList": [
+        "Workflow inactivo de n8n que compara lecturas consecutivas de renta mensual en anuncios de alquiler de Craigslist por ID de anuncio y unidad y marca cambios del 10% o más en cualquier dirección",
+        "CSV con 600 observaciones sintéticas de renta en anuncios de alquiler y un CSV esperado con dos alertas de ejemplo (+20% y -25%)",
+        "Hoja de trabajo para clasificar en hojas de cálculo o Notion",
+        "Calculadora de presupuesto de tiempo con fórmula funcional para horas ahorradas y ahorro neto mensual",
+        "Guía de configuración para importación, mapeo de campos y límites; el archivo original queda en el ZIP como referencia",
+        "El archivo original permanece disponible como referencia; su workflow tiene ajustes vacíos y usas la nueva guía y el nuevo workflow"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/vsdwj?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Configura el workflow",
+      "description": "Kit operativo manual para operadores de renta, gestores de propiedades y analistas inmobiliarios que comparan observaciones recurrentes de renta mensual en anuncios de alquiler de Craigslist por ID de anuncio y unidad, marcan cambios del 10% o más en n8n y los revisan en hojas de cálculo o Notion.",
+      "inLanguage": "es",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Abre el ZIP START-HERE e importa el workflow",
+          "text": "Abre primero el ZIP START-HERE y lee la guía de configuración. Importa el workflow inactivo en n8n y ejecútalo manualmente. Las cuatro observaciones integradas se ejecutan sin credenciales, sin conexión en vivo con Craigslist y sin llamada de red."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Compara las dos alertas integradas",
+          "text": "Ejecuta el workflow y compara los dos elementos de salida con el CSV esperado: +20% y -25% para Maple duplex 1. La lectura estable no genera alerta y el umbral es inclusivo en 10% en cualquier dirección."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Prueba las 600 observaciones sintéticas",
+          "text": "Reemplaza la muestra integrada por un lector de CSV que devuelva un elemento por fila de las 600 observaciones sintéticas. Las 600 observaciones son sintéticas; úsalas para confirmar la importación y el mapeo de campos antes de tus propios datos."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Mapea tu propia exportación de rentas",
+          "text": "Conecta un lector de CSV y mapea tus propios campos exportados: mantén estable el ID de anuncio entre revisiones, usa una unidad por anuncio, valores numéricos positivos de renta y una marca de tiempo ISO con zona horaria. Empareja la misma unidad y plazo de arrendamiento, separa servicios y concesiones de apertura y compara ventanas de tiempo equivalentes. Una sola observación no tiene comparación y lecturas en conflicto en un mismo momento detienen la ejecución."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Clasifica con la hoja de trabajo y el presupuesto de tiempo",
+          "text": "Usa la hoja de trabajo en hojas de cálculo o Notion, agrupa por estado y filtra cambios sin revisar. Registra la revisión de origen, el revisor y la decisión antes de actuar. Importa la calculadora de presupuesto de tiempo con las fórmulas activadas y reemplaza sus entradas con cifras medidas de horas ahorradas y ahorro neto mensual. El workflow no escribe hojas de cálculo."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿El paquete scrapea Craigslist en vivo o descarga anuncios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Es un kit manual de revisión de cambios en n8n para tus propias cifras exportadas de renta mensual de anuncios de alquiler de Craigslist. No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada con Google Sheets. Las cuatro observaciones integradas se ejecutan sin credenciales y la muestra de 600 filas es sintética."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué incluye el kit de 99 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El ZIP START-HERE contiene un workflow inactivo de n8n, 600 observaciones sintéticas de renta en anuncios de alquiler, un CSV esperado con dos alertas de ejemplo (+20% y -25%), una hoja de trabajo para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración. El archivo original permanece disponible como referencia con ajustes de workflow vacíos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo marca el workflow los cambios de renta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compara lecturas consecutivas por ID de anuncio y unidad y marca cambios del 10% o más en cualquier dirección. En el ejemplo integrado, Maple duplex 1 comienza en 1.600 USD, sube a 1.920 (+20%), se mantiene estable y luego baja a 1.440 (-25%). La lectura estable no genera alerta y una sola observación no tiene comparación. Lecturas en conflicto en un mismo momento detienen la ejecución. El límite del 10% es inclusivo en cualquier dirección; ajusta el umbral para tus propias series."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar mi propia exportación de anuncios de alquiler de Craigslist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Conecta un lector de CSV y mapea tus propios campos exportados. Mantén estable el ID de anuncio entre revisiones, usa una unidad por anuncio, valores numéricos positivos de renta y marcas de tiempo ISO con zona horaria. Empareja la misma unidad y plazo de arrendamiento, separa servicios y concesiones de apertura y compara ventanas de tiempo equivalentes. Usa las 600 observaciones sintéticas para confirmar la importación y el mapeo de campos antes de tus propios datos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta el paquete y dónde lo compro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El paquete cuesta 99 USD pago único en USD en Gumroad. Gumroad gestiona el pago y la entrega digital como comerciante registrado. Después de la compra, abre primero el ZIP START-HERE, luego importa el workflow inactivo en n8n y ejecútalo manualmente sin credenciales."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "benthepythondev00.github.io",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Craigslist Real Estate Ops Pack: revisión de anuncios de alquiler en n8n, 600 observaciones y guía de configuración",
+          "item": "https://benthepythondev00.github.io/i18n-craigslist-real-estate-ops-pack/landing/es.md"
+        }
+      ]
+    }
+  ]
+}
