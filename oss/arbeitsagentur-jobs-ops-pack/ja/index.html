@@ -51,7 +51,7 @@
       "inLanguage": "ja",
       "description": "ドイツ連邦雇用庁（Arbeitsagentur）の求人CSV/JSONを依存関係なしで正規化し、重複除外・異常値検知・Googleスプレッドシート用CSV出力・ローカル読み取り専用JSON API・差分監視を行うPython 3.11+ CLI。",
       "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/ja/",
-      "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/arbeitsagentur-jobs-ops-pack",
+      "codeRepository": "https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack",
       "license": "https://opensource.org/license/mit",
       "isAccessibleForFree": true,
       "offers": {
@@ -62,7 +62,7 @@
       },
       "featureList": [
         "列名エイリアス対応でCSV/JSON求人エクスポートを正規化",
-        "Arbeitsagentur Jobs Ops Pack の5列スキーマに直接対応",
+        "5列サンプルスキーマ（id, entity_name, metric_value, currency, captured_at）に対応",
         "重複求人IDを除外して duplicates.csv へ記録",
         "不正な給与・日時・URL・真偽値を停止せずに警告記録",
         "jobs.jsonl / jobs_handoff.json / sheets.csv / duplicates.csv / report.json を出力",
@@ -81,7 +81,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "リポジトリをクローンする",
-          "text": "公開GitHubリポジトリを取得し、oss/arbeitsagentur-jobs-ops-pack へ移動します。Python 3.11以降のみで動作します。"
+          "text": "公開GitHubリポジトリを取得し、job-ops へ移動します。Python 3.11以降のみで動作します。"
         },
         {
           "@type": "HowToStep",
@@ -106,7 +106,7 @@
           "name": "job-ops CLIは本当に無料ですか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい。公開GitHubリポジトリのCLIはMITライセンスで、アカウント登録・APIキー・利用上限・外部通信なしで動作します。別売の Arbeitsagentur Jobs Ops Pack（Gumroad、買い切り$99）には、インポート可能な3ノードn8nワークフロー、500行サンプルCSV、Notion設計テンプレート、ROI計算シート、クイックスタートガイドが含まれます。"
+            "text": "はい。公開GitHubリポジトリのCLIはMITライセンスで、アカウント登録・APIキー・利用上限・外部通信なしで動作します。別売の Arbeitsagentur Jobs Ops Pack（Gumroad、買い切り$99）には、非アクティブな3ノードn8n変更レビューワークフロー、500行の合成観測データ、期待フラグ、表計算ソフトまたはNotion用のレビューシート、時間予算計算ツール、セットアップガイドが含まれます。"
           }
         },
         {
@@ -224,13 +224,14 @@
   .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 6px;flex-wrap:wrap}
   .brand{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink);font:700 18px/1.2 var(--display);letter-spacing:-.01em}
   .brand span{font:400 13.5px/1.2 var(--sans);color:var(--muted)}
-  .bar nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .bar nav{display:flex;margin-left:auto;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
   .bar nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted)}
   .bar nav a:hover{color:var(--ink);text-decoration:underline}
-  .bar nav a.buy{color:var(--accent);font-weight:600}
+  .bar .buy{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}
+  .bar .buy:hover{text-decoration:underline}
   .lang-strip{border-top:1px solid var(--line-soft);background:var(--surface)}
   .lang-switch{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:2px 0;font-size:12.5px}
-  .lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:36px;padding:0 8px;border-radius:3px;text-decoration:none;color:var(--muted);font-weight:500}
+  .lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;border-radius:3px;text-decoration:none;color:var(--muted);font-weight:500}
   .lang-switch a:hover{color:var(--ink);background:var(--surface-alt)}
   .lang-switch a[aria-current="page"]{color:var(--ink);background:var(--surface-alt);font-weight:700}
   main{padding:0}
@@ -270,7 +271,7 @@
   .insp-facts div{border-top:1px solid var(--board-line);padding-top:7px;min-width:0}
   .insp-facts dt{font-size:11px;color:var(--board-muted);margin:0 0 2px}
   .insp-facts dd{margin:0;font:400 11.5px/1.4 var(--mono);color:var(--board-ink);overflow-x:auto;white-space:nowrap}
-  .insp-code{margin:0;background:var(--code-bg);border:1px solid var(--board-line);border-radius:3px;padding:10px 11px;font-size:11.5px;line-height:1.55;color:var(--board-ink);white-space:pre;overflow-x:auto;word-break:normal;overflow-wrap:normal;max-width:100%;scrollbar-width:thin;scrollbar-color:var(--board-line) var(--code-bg)}
+  .insp-code{margin:0;background:var(--code-bg);border:1px solid var(--board-line);border-radius:3px;padding:10px 11px;font-size:11.5px;line-height:1.55;color:var(--board-ink);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;scrollbar-width:thin;scrollbar-color:var(--board-line) var(--code-bg)}
   .insp-foot{margin:0;padding:9px 16px;border-top:1px solid var(--board-line);font-size:11.5px;color:var(--board-muted)}
   section{padding:clamp(30px,4.4vw,52px) 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:0}
@@ -294,6 +295,13 @@
   .steps p{margin:0 0 10px;color:var(--muted)}
   .steps pre{margin:0 0 10px}
   .steps pre:last-child{margin-bottom:0}
+  .command{margin:0 0 12px;background:var(--code-bg);border-radius:var(--radius)}
+  .command-tools:not([hidden]){display:flex;align-items:center;gap:8px;padding-left:16px;border-bottom:1px solid var(--board-line);color:var(--board-muted);font-size:13px}
+  .command-tools:has([role=status]:not(:empty)) .scroll-hint{display:none}
+  .command-tools button{margin-left:auto;min-width:44px;min-height:44px;padding:0 16px;font:600 14px var(--sans);color:var(--board-accent);background:transparent;border:0;cursor:pointer}
+  .command-tools button:hover{background:var(--board-hover)}
+  .command-tools button:focus-visible,.steps pre:focus-visible{outline:2px solid var(--board-accent);outline-offset:-3px}
+  .steps pre{scrollbar-color:var(--board-muted) var(--code-bg)}
   .table-wrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);max-width:100%}
   table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}
   caption{caption-side:top;text-align:left;padding:10px 14px 6px;font-size:13px;color:var(--muted);font-weight:600}
@@ -323,7 +331,14 @@
   footer.site{background:var(--code-bg);color:var(--board-muted);padding:22px 0 34px;font-size:13.5px}
   footer.site .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   footer.site a{color:#dce8f3}
-  @media (max-width:900px){
+  @media (max-width:1040px){
+    .bar{gap:0 8px;padding:4px 0}
+    .bar nav{order:1;width:100%;justify-content:space-between;gap:0 12px;font-size:13px}
+    .bar .buy{font-size:13px}
+    .brand span{display:none}
+    .brand{font-size:16px;min-height:44px}
+    header.site{position:static}
+    section[id]{scroll-margin-top:16px}
     .hero-grid,.two-col,.cta-grid{grid-template-columns:1fr}
     .cta-band .cta-row{justify-content:flex-start}
     .insp-body{grid-template-columns:1fr}
@@ -332,11 +347,12 @@
   }
   @media (max-width:640px){
     body{font-size:16px}
-    header.site{position:static}
-    section[id]{scroll-margin-top:16px}
+    .lang-switch{gap:0;justify-content:space-between}
+    .bar nav{display:grid;grid-template-columns:1fr 1fr}
+    :is(:lang(en),:lang(de),:lang(fr)) .bar nav{display:flex}
+    .bar nav a:nth-child(even){justify-content:flex-end}
+    .bar nav a{overflow-wrap:anywhere}
     .wrap{width:min(100% - 28px,var(--wrap))}
-    .bar{gap:8px;padding:8px 0 4px}
-    .bar nav{gap:12px;font-size:13px}
     .btn{width:100%}
     .insp-facts{grid-template-columns:1fr}
     table.responsive,table.responsive caption,table.responsive tbody,table.responsive tr,table.responsive td{display:block;width:100%}
@@ -348,8 +364,10 @@
     table.responsive td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
     .table-wrap{overflow-x:visible}
     pre{font-size:12.5px;padding:12px 13px}
-    .insp-code{font-size:11px}
-    .steps>li{grid-template-columns:34px minmax(0,1fr)}
+    .insp-code{font-size:12px}
+    .steps>li{grid-template-columns:1fr;position:relative}
+    .steps>li::before{position:absolute;top:0}
+    .steps h3{padding-left:32px;min-height:28px}
     .steps>li::before{font-size:27px}
     .stat-row{grid-template-columns:1fr 1fr}
   }
@@ -367,8 +385,8 @@
       <a href="#sample">サンプル実行</a>
       <a href="#outputs">出力仕様</a>
       <a href="#faq">よくある質問</a>
-      <a class="buy" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=i18n_nav&amp;utm_campaign=factory_bundles&amp;utm_content=ja" data-attrib data-gumroad data-cta="nav">$99 パックを見る</a>
     </nav>
+    <a class="buy" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=i18n_nav&amp;utm_campaign=factory_bundles&amp;utm_content=ja" data-attrib data-gumroad data-cta="nav">$99 パックを見る</a>
   </div>
   <div class="lang-strip">
     <nav class="wrap lang-switch" aria-label="言語切替">
@@ -445,28 +463,31 @@
           <div>
             <h3>公開リポジトリを取得する</h3>
             <p>Python 3.11以降があればすぐに実行できます。追加パッケージのインストールは不要です。</p>
-<pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
-cd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack</code></pre>
+<div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>横にスクロール</span><span role="status"></span><button type="button" data-copied="コピーしました" data-selected="選択したテキストを手動でコピーしてください。">コピー</button></div><pre tabindex="0"><code>git clone https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack.git job-ops
+cd job-ops</code></pre></div>
           </div>
         </li>
         <li>
           <div>
             <h3>エクスポートを正規化する</h3>
             <p>CSV/JSONファイル、または標準入力 <code>-</code> と出力ディレクトリを指定します。</p>
-<pre><code>python3 job_ops.py normalize examples/sample_jobs.csv --out out</code></pre>
+<div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>横にスクロール</span><span role="status"></span><button type="button" data-copied="コピーしました" data-selected="選択したテキストを手動でコピーしてください。">コピー</button></div><pre tabindex="0"><code>python3 job_ops.py normalize examples/sample_jobs.csv --out out</code></pre></div>
             <p>1行のJSONサマリーを表示し、5つの出力ファイルを生成します。</p>
-<pre><code>{&quot;accepted&quot;: 19, &quot;duplicates&quot;: 1, &quot;out&quot;: &quot;out&quot;, &quot;rows_read&quot;: 20, &quot;warnings_count&quot;: 10}</code></pre>
+<pre tabindex="0"><code>{
+  &quot;accepted&quot;: 19,
+  &quot;duplicates&quot;: 1,
+  &quot;out&quot;: &quot;out&quot;,
+  &quot;rows_read&quot;: 20,
+  &quot;warnings_count&quot;: 10
+}</code></pre>
           </div>
         </li>
         <li>
           <div>
             <h3>レポート確認後、差分監視またはローカルAPIを起動する</h3>
             <p><code>out/report.json</code> と <code>out/duplicates.csv</code> で警告と重複を確認します。<code>out/sheets.csv</code> をGoogleスプレッドシートへ取り込むか、n8n通知の前段で <code>monitor</code> を実行して差分だけを抽出できます。<code>serve</code> を使うと読み取り専用のローカルJSON APIも起動可能です。警告や重複があれば終了コード1で止めたい場合は <code>--strict</code> を付けます。</p>
-<pre><code>python3 job_ops.py audit examples/sample_jobs.csv
-python3 job_ops.py monitor examples/sample_jobs.csv \
-  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs
-python3 job_ops.py serve examples/sample_jobs.csv --port 8765
-python3 job_ops.py payback</code></pre>
+<div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>横にスクロール</span><span role="status"></span><button type="button" data-copied="コピーしました" data-selected="選択したテキストを手動でコピーしてください。">コピー</button></div><pre tabindex="0"><code>python3 job_ops.py audit examples/sample_jobs.csv</code></pre></div><div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>横にスクロール</span><span role="status"></span><button type="button" data-copied="コピーしました" data-selected="選択したテキストを手動でコピーしてください。">コピー</button></div><pre tabindex="0"><code>python3 job_ops.py monitor examples/sample_jobs.csv \
+  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs</code></pre></div><div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>横にスクロール</span><span role="status"></span><button type="button" data-copied="コピーしました" data-selected="選択したテキストを手動でコピーしてください。">コピー</button></div><pre tabindex="0"><code>python3 job_ops.py serve examples/sample_jobs.csv --port 8765</code></pre></div><div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>横にスクロール</span><span role="status"></span><button type="button" data-copied="コピーしました" data-selected="選択したテキストを手動でコピーしてください。">コピー</button></div><pre tabindex="0"><code>python3 job_ops.py payback</code></pre></div>
           </div>
         </li>
       </ol>
@@ -499,7 +520,7 @@ python3 job_ops.py payback</code></pre>
           </tbody>
         </table>
       </div>
-      <p>有料パックの5列スキーマ（<code>id, entity_name, metric_value, currency, captured_at</code>）もそのまま対応します（<code>id</code>→<code>job_id</code>、<code>entity_name</code>→<code>employer</code>、<code>metric_value</code>→<code>salary</code>）。<a href="../examples/pack_schema_sample.csv">pack_schema_sample.csv</a> の全5行は警告0件で通過します。</p>
+      <p>5列サンプルスキーマ（<code>id, entity_name, metric_value, currency, captured_at</code>）もエイリアス経由で直接マッピングされます（<code>id</code>→<code>job_id</code>、<code>entity_name</code>→<code>employer</code>、<code>metric_value</code>→<code>salary</code>）。<a href="../examples/pack_schema_sample.csv">pack_schema_sample.csv</a> の全5行は警告0件で通過します。</p>
     </div>
   </section>
 
@@ -548,7 +569,7 @@ python3 job_ops.py payback</code></pre>
         <li>Bundesagentur für Arbeit や他の求人サイトのスクレイピング、メール送信、ATSやスプレッドシートAPIの呼び出しは行いません。</li>
         <li>クラウドへのデータ保存は行いません。ローカルファイルを読み込み、指定した <code>--out</code> と <code>--state</code> のみに書き出します。</li>
         <li>n8nワークフロー自体を置き換えるものではなく、きれいなJSON/CSV生成と反復実行時の差分判定を担います。</li>
-        <li>有料パックに含まれる3ノードn8nワークフロー、500行サンプルCSV、Notionテンプレート、ROI試算シート、運用プレイブックは同梱していません。</li>
+        <li>有料パックに含まれるn8nワークフロー、500行の合成観測データ、期待フラグ、レビューシート、時間予算計算ツール、セットアップガイドは同梱していません。</li>
       </ul>
     </div>
   </section>
@@ -558,7 +579,7 @@ python3 job_ops.py payback</code></pre>
       <h2>よくある質問</h2>
       <details>
         <summary>job-ops CLIは本当に無料ですか？</summary>
-        <p>はい。公開GitHubリポジトリのCLIはMITライセンスで、アカウント登録・APIキー・利用上限・外部通信なしで動作します。別売の Arbeitsagentur Jobs Ops Pack（Gumroad、買い切り$99）には、インポート可能な3ノードn8nワークフロー、500行サンプルCSV、Notion設計テンプレート、ROI計算シート、クイックスタートガイドが含まれます。</p>
+        <p>はい。公開GitHubリポジトリのCLIはMITライセンスで、アカウント登録・APIキー・利用上限・外部通信なしで動作します。別売の Arbeitsagentur Jobs Ops Pack（Gumroad、買い切り$99）には、非アクティブな3ノードn8n変更レビューワークフロー、500行の合成観測データ、期待フラグ、表計算ソフトまたはNotion用のレビューシート、時間予算計算ツール、セットアップガイドが含まれます。</p>
       </details>
       <details>
         <summary>対応している入力形式は何ですか？</summary>
@@ -598,6 +619,7 @@ python3 job_ops.py payback</code></pre>
         <a href="../examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>
         <a href="../attrib.js">attrib.js</a>
         <a href="../sample.js">sample.js</a>
+        <a href="../quickstart.js">quickstart.js</a>
         <a href="../LICENSE">LICENSE</a>
       </p>
     </div>
@@ -607,7 +629,7 @@ python3 job_ops.py payback</code></pre>
     <div class="wrap cta-grid">
       <div>
         <h2>Arbeitsagentur Jobs Ops Pack（買い切り $99）</h2>
-        <p>有料パックでは、インポート可能な3ノードn8nワークフロー、500行サンプルデータセット、Notionワークスペース設計、ROI計算スプレッドシート、クイックスタートガイドを追加提供します。無料CLIはずっと無料で使えます。</p>
+        <p>有料パックでは、非アクティブな3ノードn8n変更レビューワークフロー、500行の合成求人観測データ、期待フラグ、表計算ソフトまたはNotion用のレビューシート、時間予算計算ツール、セットアップガイドを提供します。無料CLIはずっと無料で使えます。</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=i18n_page&amp;utm_campaign=factory_bundles&amp;utm_content=ja" data-attrib data-gumroad data-cta="footer">$99 パックを入手する</a>
@@ -626,5 +648,6 @@ python3 job_ops.py payback</code></pre>
 <script>window.JOB_OPS_I18N={"untitled": "(職種名なし)", "employerMissing": "企業名なし", "notProvided": "未設定", "remoteLabel": "リモート", "yes": "はい", "no": "いいえ", "fields": {"city": "都市", "region": "州・地域", "remote": "リモート可", "fullTime": "フルタイム", "salary": "給与", "published": "公開日時"}, "showing": "採用求人 {total} 件中 {shown} 件を表示", "empty": "条件に一致するサンプル求人がありません。", "unavailableTitle": "サンプルデータを読み込めませんでした", "unavailableSub": "sample_run.json を取得できませんでした。同じ数値は下の表に掲載しています。"};</script>
 <script src="../attrib.js" defer></script>
 <script src="../sample.js" defer></script>
+<script src="../quickstart.js" defer></script>
 </body>
 </html>

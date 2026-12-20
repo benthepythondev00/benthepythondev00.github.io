@@ -1,51 +1,51 @@
-# Arbeitsagentur Jobs Ops Pack: Fluxo n8n, CSV e Notion (pt-BR)
+# Arbeitsagentur Jobs Ops Pack: revisão de mudanças no n8n, 500 observações e guia de configuração (pt-BR)
 
-- **Locale:** `pt-BR` (Português (BR))
-- **Product URL:** https://benthepythondev.gumroad.com/l/zepsx?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR
-- **Price:** $99 USD (one-time)
-- **Localized Docs URL:** https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/pt-br/
-- **Free MIT Starter Repo:** https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
-- **Meta Title:** Arbeitsagentur Jobs Ops Pack (Template n8n, CSV 500 linhas, Notion) | US$ 99
-- **Meta Description:** Kit operacional para equipes de recrutamento com exportações da Arbeitsagentur: fluxo n8n de 3 nós, CSV de 500 linhas, blueprint Notion, calculadora ROI e guia.
+- **Idioma:** `pt-BR` (Português (BR))
+- **URL do produto:** https://benthepythondev.gumroad.com/l/zepsx?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR
+- **Preço:** US$ 99 (pagamento único)
+- **URL da documentação localizada:** https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/pt-br.md
+- **Repositório inicial MIT gratuito:** https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
+- **Título meta:** Arbeitsagentur Jobs Ops Pack (revisão n8n + CSV de 500 linhas) | US$ 99
+- **Descrição meta:** Kit manual de revisão de mudanças no n8n: fluxo inativo de 3 nós, 500 observações sintéticas, sinalizações esperadas, planilha de revisão, calculadora de orçamento de tempo e guia de configuração. US$ 99 pagamento único.
 
-## Subtitle
+## Subtítulo
 
-Kit de revisão e alertas sem duplicatas para vagas na Alemanha (US$ 99 pagamento único)
+Kit manual de revisão de mudanças no n8n para observações de vagas abertas da Arbeitsagentur (US$ 99 pagamento único)
 
-## Store Description
+## Descrição da loja
 
-Kit prático para consultorias de recrutamento internacional, equipes de talento tech e data ops que acompanham vagas da Bundesagentur für Arbeit no n8n e no Notion sem alertas repetidos.
+Kit operacional manual para equipes de recrutamento e dados que comparam contagens recorrentes de vagas abertas da Arbeitsagentur por ID e unidade, sinalizam variações de 10% ou mais no n8n e revisam em planilhas ou Notion.
 
-### Included in the $99 ZIP
+### Incluído no ZIP de US$ 99
 
-- Fluxo n8n importável de 3 nós (JSON) para revisão de mudanças sem duplicatas
-- Dataset CSV sintético de 500 linhas (id, entity_name, metric_value, currency, captured_at) para testes offline
-- Blueprint de workspace no Notion para triagem, mudanças e acompanhamento da equipe
-- Calculadora de ROI em CSV com fórmulas auditáveis para tempo economizado e retorno
-- Playbook rápido (PLAYBOOK.md) com mapeamento de colunas e checklist de operação
-- CLI MIT gratuita complementar (job_ops.py) com API JSON local, OpenAPI 3.1 e coleção Postman
+- Fluxo n8n inativo de 3 nós (JSON) que compara observações consecutivas por ID e unidade e sinaliza variações de 10% ou mais em qualquer direção
+- CSV com 500 observações sintéticas (id, entity_name, open_roles, unit, captured_at) e expected.csv com duas marcas de exemplo verificadas (+20% e -25%)
+- Planilha de revisão (review_queue.csv) para triagem em planilhas ou Notion
+- Calculadora de orçamento de tempo (time_budget.csv) com fórmula funcional para horas economizadas e economia líquida mensal
+- Guia de configuração (START_HERE.md) com importação, mapeamento de campos e escopo; o arquivo original permanece no ZIP como referência
+- CLI MIT gratuita complementar (job_ops.py) com API JSON local, OpenAPI 3.1 e coleção Postman no GitHub
 
-### Limits & Scope
+### Limites e escopo
 
-Não inclui scraping ao vivo nem integração pronta de terceiros no ZIP. O kit roda offline sobre suas próprias exportações ou conectado ao seu coletor de dados.
+Não inclui feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada ao Google Sheets. Use suas próprias exportações autorizadas ou as 500 observações sintéticas. O arquivo original permanece como referência e seu fluxo tem configurações vazias; use o novo guia e o novo fluxo. Criado com auxílio de IA.
 
-## CTA
+## Chamada para ação
 
-[Baixar Arbeitsagentur Jobs Ops Pack (US$ 99 pagamento único)](https://benthepythondev.gumroad.com/l/zepsx?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR)
+[Adquirir o Arbeitsagentur Jobs Ops Pack por US$ 99 pagamento único](https://benthepythondev.gumroad.com/l/zepsx?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR)
 
-## Search Tags
+## Tags de busca
 
-arbeitsagentur n8n template, automacao vagas alemanha, recruiting ops n8n, limpeza csv vagas emprego, notion recrutamento template, alertas vagas sem duplicatas, cli python recrutamento, bundesagentur fur arbeit csv, google sheets vagas, automacao rh n8n
+arbeitsagentur n8n template, automacao vagas alemanha, recruiting ops n8n, limpeza csv vagas emprego, notion planilha revisao, alertas vagas sem duplicatas, cli python recrutamento, n8n revisao mudancas, bundesagentur fur arbeit csv, google sheets vagas
 
-## AEO / Buyer Q&A (pt-BR)
+## AEO / Perguntas e respostas do comprador (pt-BR)
 
 ### A CLI job-ops é realmente gratuita?
 
-Sim. A CLI no repositório público do GitHub tem licença MIT e roda sem conta, chave de API, limite de uso ou chamadas de rede. O Arbeitsagentur Jobs Ops Pack opcional no Gumroad custa US$ 99 em pagamento único e adiciona o fluxo n8n de 3 nós, CSV de 500 linhas, blueprint no Notion, calculadora ROI e playbook.
+Sim. A CLI no repositório público do GitHub tem licença MIT e roda sem conta, chave de API, limite de uso ou chamadas de rede. O Arbeitsagentur Jobs Ops Pack opcional no Gumroad custa US$ 99 em pagamento único e inclui um fluxo n8n inativo de 3 nós para revisão de mudanças, 500 observações sintéticas, sinalizações esperadas, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração.
 
 ### Quais formatos de entrada o job-ops aceita?
 
-Aceita arquivos CSV UTF-8, listas JSON de objetos ou objetos JSON contendo um array rows, jobs, items ou data. Os cabeçalhos ignoram maiúsculas, espaços, hífens e underscores, incluindo o esquema de 5 colunas do pacote (id, entity_name, metric_value, currency, captured_at).
+Aceita arquivos CSV UTF-8, listas JSON de objetos ou objetos JSON contendo um array rows, jobs, items ou data. Os cabeçalhos ignoram maiúsculas, espaços, hífens e underscores, incluindo o esquema de exemplo de 5 colunas (id, entity_name, metric_value, currency, captured_at).
 
 ### Como o job-ops evita enviar alertas de vagas duplicadas?
 

@@ -25,7 +25,7 @@ python3 job_ops.py payback
 
 ## 자주 묻는 질문
 
-- job-ops CLI는 정말 무료인가요?: 네. 공개 GitHub 저장소의 CLI는 MIT 라이선스이며 계정, API 키, 사용량 제한, 네트워크 호출 없이 동작합니다. Gumroad의 선택형 Arbeitsagentur Jobs Ops Pack은 1회 결제 $99 상품으로, 3노드 n8n 워크플로, 500행 샘플 CSV, Notion 워크스페이스 블루프린트, ROI 스프레드시트 계산기, 빠른 시작 플레이북을 추가 제공합니다.
+- job-ops CLI는 정말 무료인가요?: 네. 공개 GitHub 저장소의 CLI는 MIT 라이선스이며 계정, API 키, 사용량 제한, 네트워크 호출 없이 동작합니다. Gumroad의 선택형 Arbeitsagentur Jobs Ops Pack은 1회 결제 $99 상품으로, 비활성 3노드 n8n 변경 검토 워크플로, 500행 합성 관측 데이터, 예상 플래그, 스프레드시트·Notion용 검토 시트, 시간 예산 계산기, 설정 가이드를 포함합니다.
 - 어떤 입력 형식을 지원하나요?: UTF-8 CSV 파일, 객체 배열 JSON, 또는 rows·jobs·items·data 배열을 담은 JSON 객체를 지원합니다. 헤더 이름은 대소문자·공백·하이픈·밑줄을 무시하고 매칭되며 5열 스키마(id, entity_name, metric_value, currency, captured_at)도 별칭으로 처리됩니다.
 - 중복 채용 알림은 어떻게 방지하나요?: monitor 명령이 모니터 ID별 로컬 상태 파일에 공고 ID당 지문 1개를 저장합니다. captured_at은 지문에서 제외되므로 단순 수집 시각 갱신으로는 변경 알림이 울리지 않습니다. 새 공고는 new, 필드가 바뀐 공고는 changed로 출력되고 변경 없는 공고는 건너뜁니다.
 - 잘못된 데이터가 들어 있는 행은 어떻게 처리되나요?: 실행이 중단되지 않습니다. 잘못된 불리언은 false, 잘못된 URL은 빈 값, 숫자가 아닌 급여는 빈 값, 음수 급여는 값 유지 후 경고, 잘못된 날짜·타임스탬프는 빈 값, 잘못된 통화 코드는 값 유지 후 경고로 처리되며 모든 경고가 행 번호와 함께 report.json에 기록됩니다.

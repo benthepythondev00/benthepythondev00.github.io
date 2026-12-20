@@ -1,163 +1,151 @@
-"""Tests for Arbeitsagentur Jobs Ops Pack multi-language localization (de, es, fr, pt-BR, ja, ko)
-and OSS funnel specs (serve local JSON API, OpenAPI 3.1, Postman v2.1, APIs.json, Context7, SKILL.md).
-"""
+"""Checks the Arbeitsagentur jobs ops localization asset and its OSS starter mirror."""
 from __future__ import annotations
 
 import json
-import re
+import subprocess
 import sys
-import threading
 import unittest
-import urllib.error
-import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STARTER = ROOT / "oss" / "arbeitsagentur-jobs-ops-pack"
-sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, str(STARTER))
-import build_arbeitsagentur_jobs_i18n as B  # noqa: E402
-import job_ops  # noqa: E402
+ASSET = ROOT / "oss" / "arbeitsagentur-jobs-ops-pack"
+PRODUCT_URL = "https://benthepythondev.gumroad.com/l/zepsx"
+BASE = "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/"
+STARTER = "https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack"
+LOCALES = ("de", "es", "fr", "pt-BR", "ja", "ko")
+SLUGS = {"de": "de", "es": "es", "fr": "fr", "pt-BR": "pt-br", "ja": "ja", "ko": "ko"}
 
-EXPECTED_I18N_CODES = ("de", "es", "fr", "pt-BR", "ja", "ko")
 
+class ArbeitsagenturI18nBundleTest(unittest.TestCase):
+    def test_starter_unit_tests_pass(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "unittest", "discover", "-s", str(ASSET / "tests")],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-class ArbeitsagenturI18nBuildTest(unittest.TestCase):
-    def test_committed_files_match_builder_and_pass_validation(self):
-        outputs, locales = B.build_all()
-        self.assertEqual(B.validate_outputs(outputs, locales), [])
-        for path, expected in outputs.items():
-            self.assertTrue(path.is_file(), f"missing generated file: {path}")
-            self.assertEqual(path.read_text(encoding="utf-8"), expected, f"stale file: {path}")
+    def test_bundle_contains_cli_docs_schemas_i18n_and_no_new_web_ui(self):
+        for rel in (
+            "README.md",
+            "SKILL.md",
+            "skills/arbeitsagentur-jobs-ops-pack/SKILL.md",
+            "llms.txt",
+            "LICENSE",
+            ".gitignore",
+            "context7.json",
+            "apis.json",
+            "openapi-3.1.json",
+            "postman_collection.json",
+            "job_ops.py",
+            "scripts/build_i18n_docs.py",
+            "tests/test_job_ops.py",
+            "tests/test_i18n.py",
+            ".github/workflows/ci.yml",
+            "i18n/README.md",
+            "i18n/locales.json",
+            "i18n/store-listings.json",
+            "i18n/hreflang.json",
+            "i18n/sitemap-hreflang.xml",
+        ):
+            self.assertTrue((ASSET / rel).is_file(), rel)
+        for locale in LOCALES:
+            self.assertTrue((ASSET / "i18n" / "store-listings" / f"{locale}.md").is_file(), locale)
+            slug = SLUGS[locale]
+            self.assertTrue((ASSET / "i18n" / "landing" / f"{slug}.md").is_file(), slug)
+            self.assertTrue((ASSET / "i18n" / "llms" / f"{slug}.txt").is_file(), slug)
+            self.assertTrue((ASSET / "i18n" / "jsonld" / f"{slug}.json").is_file(), slug)
+        # Localization output stays in data, markdown, text, JSON and XML files only.
+        for suffix in ("*.html", "*.css", "*.woff", "*.woff2"):
+            self.assertEqual(list((ASSET / "i18n").rglob(suffix)), [])
 
-    def test_full_bidirectional_hreflang_mesh_and_canonicals(self):
-        locales = json.loads(B.LOCALES_PATH.read_text(encoding="utf-8"))
-        for code in B.LOCALE_ORDER:
-            loc = locales[code]
-            page_dir = STARTER if not loc["dir"] else STARTER / loc["dir"]
-            html_text = (page_dir / "index.html").read_text(encoding="utf-8")
-            canonical = B.locale_url(loc)
-            self.assertIn(f'<html lang="{loc["hreflang"]}">', html_text)
-            self.assertIn(f'<link rel="canonical" href="{canonical}">', html_text)
-            for alt_code in B.LOCALE_ORDER:
-                alt = locales[alt_code]
-                self.assertIn(
-                    f'<link rel="alternate" hreflang="{alt["hreflang"]}" href="{B.locale_url(alt)}">',
-                    html_text,
-                )
-            self.assertIn(f'<link rel="alternate" hreflang="x-default" href="{B.BASE_URL}">', html_text)
-            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html_text, re.S)
-            self.assertEqual(len(blocks), 1)
-            graph = json.loads(blocks[0])["@graph"]
-            for node in graph:
-                self.assertEqual(node["inLanguage"], loc["hreflang"])
+    def test_builder_regenerates_committed_i18n_docs(self):
+        result = subprocess.run(
+            [sys.executable, str(ASSET / "scripts" / "build_i18n_docs.py"), "--check"],
+            cwd=ASSET,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_hreflang_sitemap_has_all_seven_urls_with_full_alternates(self):
-        sm = ET.fromstring((STARTER / "sitemap-i18n.xml").read_text(encoding="utf-8"))
-        ns = {
-            "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
-            "xhtml": "http://www.w3.org/1999/xhtml",
-        }
-        urls = sm.findall("sm:url", ns)
+    def test_docs_link_live_product_starter_and_localized_assets(self):
+        readme = (ASSET / "README.md").read_text(encoding="utf-8")
+        skill = (ASSET / "SKILL.md").read_text(encoding="utf-8")
+        nested = (ASSET / "skills" / "arbeitsagentur-jobs-ops-pack" / "SKILL.md").read_text(encoding="utf-8")
+        llms = (ASSET / "llms.txt").read_text(encoding="utf-8")
+        self.assertEqual(skill, nested)
+        for text in (readme, skill, llms):
+            self.assertIn(PRODUCT_URL, text)
+            self.assertIn("$99", text)
+            self.assertIn(BASE + "i18n/README.md", text)
+            self.assertNotIn("benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/de/", text)
+            self.assertNotIn("benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/ja/", text)
+        for text in (readme, llms):
+            self.assertIn(STARTER, text)
+        for locale in LOCALES:
+            self.assertIn(f"i18n/landing/{SLUGS[locale]}.md", readme)
+            self.assertIn(f"{BASE}i18n/landing/{SLUGS[locale]}.md", llms)
+            self.assertIn(f"{BASE}i18n/store-listings/{locale}.md", llms)
+        self.assertNotIn("listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template", readme + llms)
+
+    def test_store_listings_parse_and_match_price_and_utm(self):
+        store = json.loads((ASSET / "i18n" / "store-listings.json").read_text(encoding="utf-8"))
+        self.assertEqual(tuple(store), LOCALES)
+        for locale, data in store.items():
+            self.assertEqual(data["price_usd"], 99)
+            self.assertEqual(
+                data["checkout_url"],
+                f"{PRODUCT_URL}?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content={locale}",
+            )
+            self.assertEqual(data["docs_url"], f"{BASE}i18n/landing/{SLUGS[locale]}.md")
+            self.assertEqual(data["llms_url"], f"{BASE}i18n/llms/{SLUGS[locale]}.txt")
+            self.assertEqual(len(data["faqs"]), 5)
+            self.assertGreaterEqual(len(data["tags"]), 10)
+            markdown = (ASSET / "i18n" / "store-listings" / f"{locale}.md").read_text(encoding="utf-8")
+            self.assertIn(data["product_title"], markdown)
+            self.assertIn(data["cta_label"], markdown)
+            self.assertIn(data["checkout_url"], markdown)
+            self.assertIn("500", markdown)
+            self.assertNotIn("PLAYBOOK.md", markdown)
+            self.assertNotIn("metric_value", markdown.split("## ", 1)[0])
+
+    def test_jsonld_and_hreflang_are_valid_and_complete(self):
+        mapping = json.loads((ASSET / "i18n" / "hreflang.json").read_text(encoding="utf-8"))["alternates"]
+        expected = {"en", "x-default", *LOCALES}
+        self.assertEqual(set(mapping), expected)
+        root = ET.fromstring((ASSET / "i18n" / "sitemap-hreflang.xml").read_text(encoding="utf-8"))
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xh": "http://www.w3.org/1999/xhtml"}
+        urls = root.findall("sm:url", ns)
         self.assertEqual(len(urls), 7)
-        for url_el in urls:
-            links = url_el.findall("xhtml:link", ns)
-            langs = {el.attrib["hreflang"] for el in links}
-            self.assertEqual(langs, {"en", "de", "es", "fr", "pt-BR", "ja", "ko", "x-default"})
+        for url in urls:
+            self.assertEqual(len(url.findall("xh:link", ns)), 8)
+        for locale in LOCALES:
+            graph = json.loads((ASSET / "i18n" / "jsonld" / f"{SLUGS[locale]}.json").read_text(encoding="utf-8"))
+            self.assertEqual(graph["@context"], "https://schema.org")
+            types = {node["@type"] for node in graph["@graph"]}
+            self.assertEqual(types, {"WebPage", "SoftwareApplication", "FAQPage", "BreadcrumbList"})
+            for node in graph["@graph"]:
+                if node["@type"] == "FAQPage":
+                    self.assertEqual(node["inLanguage"], locale)
+                    self.assertEqual(len(node["mainEntity"]), 5)
+                if node["@type"] == "SoftwareApplication":
+                    self.assertEqual(node["offers"]["price"], "0")
+                    self.assertEqual(node["license"], "https://opensource.org/license/mit")
 
-    def test_relative_links_and_localized_assets_resolve(self):
-        locales = json.loads(B.LOCALES_PATH.read_text(encoding="utf-8"))
-        for code in EXPECTED_I18N_CODES:
-            loc = locales[code]
-            page_dir = STARTER / loc["dir"]
-            html_text = (page_dir / "index.html").read_text(encoding="utf-8")
-            self.assertIn("GTM-PQG7BMFT", html_text)
-            self.assertIn('src="../attrib.js"', html_text)
-            self.assertIn('src="../sample.js"', html_text)
-            self.assertIn('data-sample-url="../examples/sample_run.json"', html_text)
-            self.assertIn("window.JOB_OPS_I18N=", html_text)
-            self.assertIn("white-space:pre;overflow-x:auto", html_text)
-            for href in re.findall(r'href="([^"#:]+)"', html_text):
-                if href.startswith("/"):
-                    continue
-                self.assertTrue((page_dir / href).exists(), f"{code}: missing {href}")
-            llms_text = (page_dir / "llms.txt").read_text(encoding="utf-8")
-            self.assertIn(B.locale_url(loc), llms_text)
-            self.assertIn(B.PACK_URL, llms_text)
-            self.assertNotIn("\u2014", llms_text)
-            self.assertNotIn("\u2013", llms_text)
-
-    def test_store_listings_bundle_covers_all_six_locales(self):
-        bundle = json.loads((STARTER / "i18n" / "store-listings.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(bundle.keys()), set(EXPECTED_I18N_CODES))
-        for code in EXPECTED_I18N_CODES:
-            entry = bundle[code]
-            self.assertEqual(entry["price_usd"], 99)
-            self.assertIn(B.PACK_URL, entry["checkout_url"])
-            self.assertGreaterEqual(len(entry["whats_inside"]), 5)
-            self.assertGreaterEqual(len(entry["tags"]), 10)
-            self.assertTrue(entry["honest_limits"])
-            md_path = B.STORE_DIR / f"{code}.md"
-            self.assertTrue(md_path.is_file())
-            md_text = md_path.read_text(encoding="utf-8")
-            self.assertIn(entry["product_title"], md_text)
-            self.assertNotIn("\u2014", md_text)
-            self.assertNotIn("\u2013", md_text)
-
-
-class ArbeitsagenturOssFunnelSpecsTest(unittest.TestCase):
-    def test_openapi_postman_apis_context7_and_skill_mirror(self):
-        spec = json.loads((STARTER / "openapi-3.1.json").read_text(encoding="utf-8"))
-        self.assertEqual(spec["openapi"], "3.1.0")
-        self.assertEqual(
-            set(spec["paths"].keys()),
-            {"/health", "/schema", "/summary", "/jobs", "/jobs/{job_id}"},
-        )
-        collection = json.loads((STARTER / "postman_collection.json").read_text(encoding="utf-8"))
-        self.assertEqual(
-            collection["info"]["schema"],
-            "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-        )
-        self.assertIn(B.PACK_URL, collection["info"]["description"])
-
-        apis = json.loads((STARTER / "apis.json").read_text(encoding="utf-8"))
-        self.assertEqual(apis["specificationVersion"], "0.19")
-        props = {p["type"]: p["url"] for p in apis["apis"][0]["properties"]}
-        self.assertEqual(
-            set(props.keys()),
-            {"OpenAPI", "Documentation", "GitHub", "Postman", "AI Skill"},
-        )
-
-        c7 = json.loads((STARTER / "context7.json").read_text(encoding="utf-8"))
-        self.assertEqual(c7["$schema"], "https://context7.com/schema/context7.json")
-        self.assertGreaterEqual(len(c7["rules"]), 5)
-
-        root_skill = (STARTER / "SKILL.md").read_text(encoding="utf-8")
-        mirror_skill = (STARTER / "skills" / "arbeitsagentur-jobs-ops-pack" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertEqual(root_skill, mirror_skill)
-
-    def test_local_json_api_server_endpoints(self):
-        server = job_ops.make_server(str(STARTER / "examples" / "sample_jobs.csv"), host="127.0.0.1", port=0)
-        port = server.server_address[1]
-        thread = threading.Thread(target=server.serve_forever, daemon=True)
-        thread.start()
-        try:
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=5) as r:
-                self.assertEqual(r.status, 200)
-                self.assertEqual(json.loads(r.read().decode())["status"], "ok")
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/jobs?city=Berlin&remote=true", timeout=5) as r:
-                data = json.loads(r.read().decode())
-                self.assertEqual(data["total"], 19)
-                self.assertEqual(data["count"], 4)
-            with self.assertRaises(urllib.error.HTTPError) as ctx:
-                urllib.request.urlopen(f"http://127.0.0.1:{port}/jobs?min_salary=bad", timeout=5)
-            self.assertEqual(ctx.exception.code, 400)
-            ctx.exception.close()
-        finally:
-            server.shutdown()
-            server.server_close()
-            thread.join(timeout=5)
+    def test_no_em_en_dashes_in_bundle(self):
+        for path in sorted(ASSET.rglob("*")):
+            if (
+                not path.is_file()
+                or "__pycache__" in path.parts
+                or path.suffix in (".pyc", ".woff2", ".png", ".jpg", ".gif")
+            ):
+                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertNotIn("\u2014", text)
+                self.assertNotIn("\u2013", text)
 
 
 if __name__ == "__main__":

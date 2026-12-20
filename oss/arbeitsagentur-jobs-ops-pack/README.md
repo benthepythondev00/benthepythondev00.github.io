@@ -1,10 +1,10 @@
 # job-ops: free Arbeitsagentur jobs feed CLI
 
-`job-ops` is a free, MIT-licensed Python command line tool that turns Arbeitsagentur job exports and the 5-column schema shipped in the Arbeitsagentur Jobs Ops Pack into a clean, duplicate-free alert feed. It reads CSV or JSON, maps common column names onto one record shape, drops repeated job references, flags bad salaries, timestamps, URLs and booleans instead of crashing, and writes a Google Sheets-ready CSV plus a JSON handoff.
+`job-ops` is a free, MIT-licensed Python command line tool that turns Arbeitsagentur job exports into a clean, duplicate-free alert feed. It reads CSV or JSON, maps common column names onto one record shape, drops repeated job references, flags bad salaries, timestamps, URLs and booleans instead of crashing, and writes a Google Sheets-ready CSV plus a JSON handoff.
 
 The `monitor` command keeps a local state file per monitor id and emits only new or changed jobs. That mirrors the `onlyChanges` and `monitorId` pattern used when an n8n workflow runs on a schedule.
 
-It is the free open-source starter for the [Arbeitsagentur Jobs Ops Pack](https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&utm_medium=readme&utm_campaign=factory_bundles) ($99 one-time). The paid pack adds the importable 3-node n8n workflow, the 500-row sample dataset, the Notion workspace blueprint, the ROI spreadsheet calculator and the quickstart playbook. This CLI works on its own with no account, no API key and no network call.
+It is the free open-source starter for the [Arbeitsagentur Jobs Ops Pack](https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&utm_medium=readme&utm_campaign=factory_bundles) ($99 one-time). The paid pack adds an inactive 3-node n8n change-review workflow, 500 synthetic open-role observations with expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. This CLI works on its own with no account, no API key and no network call.
 
 ## Quickstart
 
@@ -76,7 +76,7 @@ Header names are matched case-insensitively, with spaces, hyphens and underscore
 | `source` | `source`, `channel`, `board` | Defaults to `import`. |
 | `captured_at` | `captured_at`, `fetched_at`, `captured`, `timestamp`, `date` | ISO 8601 UTC. Not part of the monitor fingerprint. |
 
-The 5-column schema used by the Arbeitsagentur Jobs Ops Pack (`id, entity_name, metric_value, currency, captured_at`) maps directly: `id` to `job_id`, `entity_name` to `employer`, `metric_value` to `salary`. See `examples/pack_schema_sample.csv`.
+The 5-column sample schema (`id, entity_name, metric_value, currency, captured_at`) maps directly through aliases: `id` to `job_id`, `entity_name` to `employer`, `metric_value` to `salary`. See `examples/pack_schema_sample.csv`.
 
 ## Duplicate and monitor handling
 
@@ -116,7 +116,7 @@ These are model inputs you control, not a guarantee of savings. Replace them wit
 - It does not scrape Bundesagentur für Arbeit or any job board, and it does not send email or call an ATS or spreadsheet API.
 - It does not store data in a hosted service. Every command reads local files and writes only to the directory you pass with `--out` and the state file you pass with `--state`.
 - It does not replace an n8n workflow. It prepares clean JSON and CSV payloads for your existing automation step and handles change detection for repeated runs.
-- It does not bundle the paid pack's n8n workflow, 500-row sample dataset, Notion template, ROI spreadsheet or quickstart playbook.
+- It does not bundle the paid pack's n8n workflow, 500 synthetic observations, expected flags, review worksheet, time budget calculator or setup guide.
 
 ## Local JSON API, OpenAPI 3.1 and Postman
 
@@ -128,23 +128,26 @@ python3 job_ops.py serve examples/sample_jobs.csv --port 8765
 
 - OpenAPI 3.1 specification: `openapi-3.1.json`
 - Postman Collection v2.1: `postman_collection.json`
+- Public Postman collection: https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/23f656c3-0a67-4c5e-bcc8-12861c54b7b4
 - APIs.json discovery manifest: `apis.json`
 - Context7 coding-agent index config: `context7.json`
 - Agent skill manifest: `SKILL.md` and `skills/arbeitsagentur-jobs-ops-pack/SKILL.md`
 - Standalone public repository: https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
+- Localized metadata, landing copy and store listing index: `i18n/README.md`
 
 ## Localized documentation and store metadata
 
-Localized landing pages, interactive sample inspector UI, `llms.txt` references and store listing metadata are available in six languages:
+Localized metadata, landing copy strings, landing copy documents, `llms.txt` references and store listing drafts are available in six languages:
 
-- Deutsch (`de`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/de/
-- Espanol (`es`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/es/
-- Francais (`fr`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/fr/
-- Portugues do Brasil (`pt-BR`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/pt-br/
-- Japanese (`ja`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/ja/
-- Korean (`ko`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/ko/
+- Index: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/README.md
+- Deutsch (`de`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/de.md
+- Espanol (`es`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/es.md
+- Francais (`fr`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/fr.md
+- Portugues do Brasil (`pt-BR`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/pt-br.md
+- Japanese (`ja`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/ja.md
+- Korean (`ko`): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/ko.md
 
-Localized store listing drafts and metadata packages live in `i18n/locales.json` and `i18n/store-listings/`.
+Localized store listing drafts and metadata packages live in `i18n/locales.json`, `i18n/store-listings.json` and `i18n/store-listings/`. Regenerate the derived docs with `python3 scripts/build_i18n_docs.py`.
 
 ## Tests
 
@@ -158,14 +161,14 @@ From the starter directory:
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 scripts/build_i18n_docs.py --check
 ```
 
 ## Paid pack
 
-If you want the importable 3-node n8n workflow, the 500-row schema-check CSV, the Notion workspace blueprint, the ROI spreadsheet calculator and the quickstart setup playbook, the one-time $99 pack is on Gumroad:
+If you want the inactive 3-node n8n change-review workflow, 500 synthetic observations, expected flags, review worksheet for spreadsheets or Notion, time budget calculator and setup guide, the one-time $99 pack is on Gumroad:
 
 - [Arbeitsagentur Jobs Ops Pack, $99 one-time](https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&utm_medium=readme&utm_campaign=factory_bundles)
-- Buyer guide with sample previews: https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/
 
 The free CLI is MIT-licensed and stays free whether or not you buy the pack.
 

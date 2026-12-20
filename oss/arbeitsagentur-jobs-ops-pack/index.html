@@ -51,7 +51,7 @@
       "inLanguage": "en",
       "description": "Python 3.11+ command line tool that normalizes Arbeitsagentur job exports (CSV or JSON) into a duplicate-free alert feed, flags bad salaries, timestamps, URLs and booleans, exports a Google Sheets-ready CSV, serves a local read-only JSON API and emits only new or changed jobs per monitor id.",
       "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/",
-      "codeRepository": "https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/arbeitsagentur-jobs-ops-pack",
+      "codeRepository": "https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack",
       "license": "https://opensource.org/license/mit",
       "isAccessibleForFree": true,
       "offers": {
@@ -62,7 +62,7 @@
       },
       "featureList": [
         "Normalize CSV and JSON job exports with header aliases",
-        "Support the 5-column schema from the Arbeitsagentur Jobs Ops Pack",
+        "Support the 5-column sample schema (id, entity_name, metric_value, currency, captured_at)",
         "Drop repeated job references and list them in duplicates.csv",
         "Flag bad salaries, timestamps, dates, URLs and booleans without crashing",
         "Write jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv and report.json",
@@ -81,7 +81,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Clone the repository",
-          "text": "Clone the public GitHub repository and change into the oss/arbeitsagentur-jobs-ops-pack directory. Python 3.11 or newer is required and there are no third-party dependencies."
+          "text": "Clone the public GitHub repository and change into the job-ops directory. Python 3.11 or newer is required and there are no third-party dependencies."
         },
         {
           "@type": "HowToStep",
@@ -106,7 +106,7 @@
           "name": "Is the job-ops CLI really free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download that adds an n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart playbook."
+            "text": "Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download with an inactive 3-node n8n change-review workflow, 500 synthetic observations, expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide."
           }
         },
         {
@@ -224,13 +224,14 @@
   .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 6px;flex-wrap:wrap}
   .brand{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink);font:700 18px/1.2 var(--display);letter-spacing:-.01em}
   .brand span{font:400 13.5px/1.2 var(--sans);color:var(--muted)}
-  .bar nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .bar nav{display:flex;margin-left:auto;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
   .bar nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted)}
   .bar nav a:hover{color:var(--ink);text-decoration:underline}
-  .bar nav a.buy{color:var(--accent);font-weight:600}
+  .bar .buy{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}
+  .bar .buy:hover{text-decoration:underline}
   .lang-strip{border-top:1px solid var(--line-soft);background:var(--surface)}
   .lang-switch{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:2px 0;font-size:12.5px}
-  .lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:36px;padding:0 8px;border-radius:3px;text-decoration:none;color:var(--muted);font-weight:500}
+  .lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;border-radius:3px;text-decoration:none;color:var(--muted);font-weight:500}
   .lang-switch a:hover{color:var(--ink);background:var(--surface-alt)}
   .lang-switch a[aria-current="page"]{color:var(--ink);background:var(--surface-alt);font-weight:700}
   main{padding:0}
@@ -270,7 +271,7 @@
   .insp-facts div{border-top:1px solid var(--board-line);padding-top:7px;min-width:0}
   .insp-facts dt{font-size:11px;color:var(--board-muted);margin:0 0 2px}
   .insp-facts dd{margin:0;font:400 11.5px/1.4 var(--mono);color:var(--board-ink);overflow-x:auto;white-space:nowrap}
-  .insp-code{margin:0;background:var(--code-bg);border:1px solid var(--board-line);border-radius:3px;padding:10px 11px;font-size:11.5px;line-height:1.55;color:var(--board-ink);white-space:pre;overflow-x:auto;word-break:normal;overflow-wrap:normal;max-width:100%;scrollbar-width:thin;scrollbar-color:var(--board-line) var(--code-bg)}
+  .insp-code{margin:0;background:var(--code-bg);border:1px solid var(--board-line);border-radius:3px;padding:10px 11px;font-size:11.5px;line-height:1.55;color:var(--board-ink);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;scrollbar-width:thin;scrollbar-color:var(--board-line) var(--code-bg)}
   .insp-foot{margin:0;padding:9px 16px;border-top:1px solid var(--board-line);font-size:11.5px;color:var(--board-muted)}
   section{padding:clamp(30px,4.4vw,52px) 0;border-bottom:1px solid var(--line)}
   section:last-of-type{border-bottom:0}
@@ -294,6 +295,13 @@
   .steps p{margin:0 0 10px;color:var(--muted)}
   .steps pre{margin:0 0 10px}
   .steps pre:last-child{margin-bottom:0}
+  .command{margin:0 0 12px;background:var(--code-bg);border-radius:var(--radius)}
+  .command-tools:not([hidden]){display:flex;align-items:center;gap:8px;padding-left:16px;border-bottom:1px solid var(--board-line);color:var(--board-muted);font-size:13px}
+  .command-tools:has([role=status]:not(:empty)) .scroll-hint{display:none}
+  .command-tools button{margin-left:auto;min-width:44px;min-height:44px;padding:0 16px;font:600 14px var(--sans);color:var(--board-accent);background:transparent;border:0;cursor:pointer}
+  .command-tools button:hover{background:var(--board-hover)}
+  .command-tools button:focus-visible,.steps pre:focus-visible{outline:2px solid var(--board-accent);outline-offset:-3px}
+  .steps pre{scrollbar-color:var(--board-muted) var(--code-bg)}
   .table-wrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);max-width:100%}
   table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}
   caption{caption-side:top;text-align:left;padding:10px 14px 6px;font-size:13px;color:var(--muted);font-weight:600}
@@ -323,7 +331,14 @@
   footer.site{background:var(--code-bg);color:var(--board-muted);padding:22px 0 34px;font-size:13.5px}
   footer.site .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   footer.site a{color:#dce8f3}
-  @media (max-width:900px){
+  @media (max-width:1040px){
+    .bar{gap:0 8px;padding:4px 0}
+    .bar nav{order:1;width:100%;justify-content:space-between;gap:0 12px;font-size:13px}
+    .bar .buy{font-size:13px}
+    .brand span{display:none}
+    .brand{font-size:16px;min-height:44px}
+    header.site{position:static}
+    section[id]{scroll-margin-top:16px}
     .hero-grid,.two-col,.cta-grid{grid-template-columns:1fr}
     .cta-band .cta-row{justify-content:flex-start}
     .insp-body{grid-template-columns:1fr}
@@ -332,11 +347,12 @@
   }
   @media (max-width:640px){
     body{font-size:16px}
-    header.site{position:static}
-    section[id]{scroll-margin-top:16px}
+    .lang-switch{gap:0;justify-content:space-between}
+    .bar nav{display:grid;grid-template-columns:1fr 1fr}
+    :is(:lang(en),:lang(de),:lang(fr)) .bar nav{display:flex}
+    .bar nav a:nth-child(even){justify-content:flex-end}
+    .bar nav a{overflow-wrap:anywhere}
     .wrap{width:min(100% - 28px,var(--wrap))}
-    .bar{gap:8px;padding:8px 0 4px}
-    .bar nav{gap:12px;font-size:13px}
     .btn{width:100%}
     .insp-facts{grid-template-columns:1fr}
     table.responsive,table.responsive caption,table.responsive tbody,table.responsive tr,table.responsive td{display:block;width:100%}
@@ -348,8 +364,10 @@
     table.responsive td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
     .table-wrap{overflow-x:visible}
     pre{font-size:12.5px;padding:12px 13px}
-    .insp-code{font-size:11px}
-    .steps>li{grid-template-columns:34px minmax(0,1fr)}
+    .insp-code{font-size:12px}
+    .steps>li{grid-template-columns:1fr;position:relative}
+    .steps>li::before{position:absolute;top:0}
+    .steps h3{padding-left:32px;min-height:28px}
     .steps>li::before{font-size:27px}
     .stat-row{grid-template-columns:1fr 1fr}
   }
@@ -367,8 +385,8 @@
       <a href="#sample">Sample run</a>
       <a href="#outputs">Outputs</a>
       <a href="#faq">FAQ</a>
-      <a class="buy" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=nav&amp;utm_campaign=factory_bundles" data-attrib data-gumroad data-cta="nav">Get the $99 pack</a>
     </nav>
+    <a class="buy" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=nav&amp;utm_campaign=factory_bundles" data-attrib data-gumroad data-cta="nav">Get the $99 pack</a>
   </div>
   <div class="lang-strip">
     <nav class="wrap lang-switch" aria-label="Languages">
@@ -445,28 +463,31 @@
           <div>
             <h3>Clone the public repository</h3>
             <p>Python 3.11 or newer. There is nothing to install.</p>
-<pre><code>git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
-cd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack</code></pre>
+<div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>Scroll for more</span><span role="status"></span><button type="button" data-copied="Copied" data-selected="Text selected. Copy it manually.">Copy</button></div><pre tabindex="0"><code>git clone https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack.git job-ops
+cd job-ops</code></pre></div>
           </div>
         </li>
         <li>
           <div>
             <h3>Normalize your export</h3>
             <p>Pass a CSV or JSON file, or <code>-</code> to read stdin. Choose any output directory.</p>
-<pre><code>python3 job_ops.py normalize examples/sample_jobs.csv --out out</code></pre>
+<div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>Scroll for more</span><span role="status"></span><button type="button" data-copied="Copied" data-selected="Text selected. Copy it manually.">Copy</button></div><pre tabindex="0"><code>python3 job_ops.py normalize examples/sample_jobs.csv --out out</code></pre></div>
             <p>The run prints one line of JSON and writes the output files:</p>
-<pre><code>{&quot;accepted&quot;: 19, &quot;duplicates&quot;: 1, &quot;out&quot;: &quot;out&quot;, &quot;rows_read&quot;: 20, &quot;warnings_count&quot;: 10}</code></pre>
+<pre tabindex="0"><code>{
+  &quot;accepted&quot;: 19,
+  &quot;duplicates&quot;: 1,
+  &quot;out&quot;: &quot;out&quot;,
+  &quot;rows_read&quot;: 20,
+  &quot;warnings_count&quot;: 10
+}</code></pre>
           </div>
         </li>
         <li>
           <div>
             <h3>Review the report, then run the monitor or local API</h3>
             <p>Open <code>out/report.json</code> and <code>out/duplicates.csv</code> for warnings and dropped rows. Import <code>out/sheets.csv</code> into Google Sheets, run <code>monitor</code> before an n8n alert step to emit only new or changed jobs, or start the read-only local JSON API with <code>serve</code>. Add <code>--strict</code> to fail when any warning or duplicate exists.</p>
-<pre><code>python3 job_ops.py audit examples/sample_jobs.csv
-python3 job_ops.py monitor examples/sample_jobs.csv \
-  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs
-python3 job_ops.py serve examples/sample_jobs.csv --port 8765
-python3 job_ops.py payback</code></pre>
+<div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>Scroll for more</span><span role="status"></span><button type="button" data-copied="Copied" data-selected="Text selected. Copy it manually.">Copy</button></div><pre tabindex="0"><code>python3 job_ops.py audit examples/sample_jobs.csv</code></pre></div><div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>Scroll for more</span><span role="status"></span><button type="button" data-copied="Copied" data-selected="Text selected. Copy it manually.">Copy</button></div><pre tabindex="0"><code>python3 job_ops.py monitor examples/sample_jobs.csv \
+  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs</code></pre></div><div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>Scroll for more</span><span role="status"></span><button type="button" data-copied="Copied" data-selected="Text selected. Copy it manually.">Copy</button></div><pre tabindex="0"><code>python3 job_ops.py serve examples/sample_jobs.csv --port 8765</code></pre></div><div class="command"><div class="command-tools" hidden><span class="scroll-hint" hidden>Scroll for more</span><span role="status"></span><button type="button" data-copied="Copied" data-selected="Text selected. Copy it manually.">Copy</button></div><pre tabindex="0"><code>python3 job_ops.py payback</code></pre></div>
           </div>
         </li>
       </ol>
@@ -499,7 +520,7 @@ python3 job_ops.py payback</code></pre>
           </tbody>
         </table>
       </div>
-      <p>The 5-column schema used by the paid pack (<code>id, entity_name, metric_value, currency, captured_at</code>) maps directly: <code>id</code> to <code>job_id</code>, <code>entity_name</code> to <code>employer</code>, <code>metric_value</code> to <code>salary</code>. See <a href="examples/pack_schema_sample.csv">pack_schema_sample.csv</a>; all 5 rows pass with 0 warnings.</p>
+      <p>A 5-column sample schema (<code>id, entity_name, metric_value, currency, captured_at</code>) maps directly through aliases: <code>id</code> to <code>job_id</code>, <code>entity_name</code> to <code>employer</code>, <code>metric_value</code> to <code>salary</code>. See <a href="examples/pack_schema_sample.csv">pack_schema_sample.csv</a>; all 5 rows pass with 0 warnings.</p>
     </div>
   </section>
 
@@ -548,7 +569,7 @@ python3 job_ops.py payback</code></pre>
         <li>It does not scrape Bundesagentur für Arbeit or any job board, and it does not send email or call an ATS or spreadsheet API.</li>
         <li>It does not store data in a hosted service. Every command reads local files and writes only to the directory you pass with <code>--out</code> and the state file you pass with <code>--state</code>.</li>
         <li>It does not replace an n8n workflow. It prepares clean JSON and CSV payloads and handles change detection for repeated runs.</li>
-        <li>It does not bundle the paid pack's n8n workflow, 500-row sample dataset, Notion template, ROI spreadsheet or quickstart playbook.</li>
+        <li>It does not bundle the paid pack's n8n workflow, 500 synthetic observations, expected flags, review worksheet, time budget calculator or setup guide.</li>
       </ul>
     </div>
   </section>
@@ -558,7 +579,7 @@ python3 job_ops.py payback</code></pre>
       <h2>Frequently asked questions</h2>
       <details>
         <summary>Is the job-ops CLI really free?</summary>
-        <p>Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download that adds an n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart playbook.</p>
+        <p>Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download with an inactive 3-node n8n change-review workflow, 500 synthetic observations, expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide.</p>
       </details>
       <details>
         <summary>Which input formats does job-ops accept?</summary>
@@ -598,6 +619,7 @@ python3 job_ops.py payback</code></pre>
         <a href="examples/pack_schema_sample.csv">examples/pack_schema_sample.csv</a>
         <a href="attrib.js">attrib.js</a>
         <a href="sample.js">sample.js</a>
+        <a href="quickstart.js">quickstart.js</a>
         <a href="LICENSE">LICENSE</a>
       </p>
     </div>
@@ -607,7 +629,7 @@ python3 job_ops.py payback</code></pre>
     <div class="wrap cta-grid">
       <div>
         <h2>Arbeitsagentur Jobs Ops Pack, $99 one-time</h2>
-        <p>The paid pack adds the importable 3-node n8n workflow, a 500-row sample dataset, the Notion workspace blueprint, the ROI spreadsheet calculator and the quickstart playbook. The free CLI stays free.</p>
+        <p>The paid pack adds an inactive 3-node n8n change-review workflow, 500 synthetic open-role observations, expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. The free CLI stays free.</p>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/zepsx?utm_source=github_oss&amp;utm_medium=docs_page&amp;utm_campaign=factory_bundles" data-attrib data-gumroad data-cta="footer">Get the $99 pack</a>
@@ -625,5 +647,6 @@ python3 job_ops.py payback</code></pre>
 </footer>
 <script src="attrib.js" defer></script>
 <script src="sample.js" defer></script>
+<script src="quickstart.js" defer></script>
 </body>
 </html>

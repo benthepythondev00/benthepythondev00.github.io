@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the English and localized (de, es, fr, pt-BR, ja, ko) starter docs pages,
-localized llms.txt references, hreflang XML sitemap, and localized store listing packages
+localized llms.txt references, and a hreflang XML sitemap
 for the Arbeitsagentur Jobs Ops Pack.
 
 Usage:
@@ -57,6 +57,7 @@ REPO_FILES = (
     "examples/pack_schema_sample.csv",
     "attrib.js",
     "sample.js",
+    "quickstart.js",
     "LICENSE",
 )
 
@@ -106,7 +107,7 @@ def build_jsonld(loc: dict) -> str:
                 "inLanguage": loc["hreflang"],
                 "description": sc["app_desc"],
                 "url": url,
-                "codeRepository": REPO_URL,
+                "codeRepository": STANDALONE_REPO_URL,
                 "license": "https://opensource.org/license/mit",
                 "isAccessibleForFree": True,
                 "offers": {
@@ -181,20 +182,39 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
         for name, desc in loc["what"]["files"]
     )
 
+    controls = loc["quickstart"]["controls"]
+
+    def command_block(command: str) -> str:
+        return (
+            '<div class="command">'
+            '<div class="command-tools" hidden>'
+            f'<span class="scroll-hint" hidden>{esc(controls["scroll"])}</span>'
+            '<span role="status"></span>'
+            f'<button type="button" data-copied="{esc(controls["copied"])}" '
+            f'data-selected="{esc(controls["selected"])}">{esc(controls["copy"])}</button>'
+            '</div>'
+            f'<pre tabindex="0"><code>{esc(command)}</code></pre></div>'
+        )
+
     steps_html_parts = []
     for step in loc["quickstart"]["steps"]:
+        # Keep multiline shell commands together. The local server blocks, so
+        # never copy it and the subsequent payback command in one operation.
+        commands = step["code"].split("\npython3 ")
+        blocks = command_block(commands[0])
+        blocks += "".join(command_block("python3 " + part) for part in commands[1:])
         extra = ""
         if "after_p" in step and "after_code" in step:
             extra = (
                 f"\n            <p>{step['after_p']}</p>\n"
-                f"<pre><code>{esc(step['after_code'])}</code></pre>"
+                f"<pre tabindex=\"0\"><code>{esc(json.dumps(json.loads(step['after_code']), indent=2))}</code></pre>"
             )
         steps_html_parts.append(
             "        <li>\n"
             "          <div>\n"
             f"            <h3>{esc(step['h3'])}</h3>\n"
             f"            <p>{step['p']}</p>\n"
-            f"<pre><code>{esc(step['code'])}</code></pre>{extra}\n"
+            f"{blocks}{extra}\n"
             "          </div>\n"
             "        </li>"
         )
@@ -348,13 +368,14 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
   .bar{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 6px;flex-wrap:wrap}}
   .brand{{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink);font:700 18px/1.2 var(--display);letter-spacing:-.01em}}
   .brand span{{font:400 13.5px/1.2 var(--sans);color:var(--muted)}}
-  .bar nav{{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}}
+  .bar nav{{display:flex;margin-left:auto;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}}
   .bar nav a{{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--muted)}}
   .bar nav a:hover{{color:var(--ink);text-decoration:underline}}
-  .bar nav a.buy{{color:var(--accent);font-weight:600}}
+  .bar .buy{{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}}
+  .bar .buy:hover{{text-decoration:underline}}
   .lang-strip{{border-top:1px solid var(--line-soft);background:var(--surface)}}
   .lang-switch{{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:2px 0;font-size:12.5px}}
-  .lang-switch a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:36px;padding:0 8px;border-radius:3px;text-decoration:none;color:var(--muted);font-weight:500}}
+  .lang-switch a{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 6px;border-radius:3px;text-decoration:none;color:var(--muted);font-weight:500}}
   .lang-switch a:hover{{color:var(--ink);background:var(--surface-alt)}}
   .lang-switch a[aria-current="page"]{{color:var(--ink);background:var(--surface-alt);font-weight:700}}
   main{{padding:0}}
@@ -394,7 +415,7 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
   .insp-facts div{{border-top:1px solid var(--board-line);padding-top:7px;min-width:0}}
   .insp-facts dt{{font-size:11px;color:var(--board-muted);margin:0 0 2px}}
   .insp-facts dd{{margin:0;font:400 11.5px/1.4 var(--mono);color:var(--board-ink);overflow-x:auto;white-space:nowrap}}
-  .insp-code{{margin:0;background:var(--code-bg);border:1px solid var(--board-line);border-radius:3px;padding:10px 11px;font-size:11.5px;line-height:1.55;color:var(--board-ink);white-space:pre;overflow-x:auto;word-break:normal;overflow-wrap:normal;max-width:100%;scrollbar-width:thin;scrollbar-color:var(--board-line) var(--code-bg)}}
+  .insp-code{{margin:0;background:var(--code-bg);border:1px solid var(--board-line);border-radius:3px;padding:10px 11px;font-size:11.5px;line-height:1.55;color:var(--board-ink);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;scrollbar-width:thin;scrollbar-color:var(--board-line) var(--code-bg)}}
   .insp-foot{{margin:0;padding:9px 16px;border-top:1px solid var(--board-line);font-size:11.5px;color:var(--board-muted)}}
   section{{padding:clamp(30px,4.4vw,52px) 0;border-bottom:1px solid var(--line)}}
   section:last-of-type{{border-bottom:0}}
@@ -418,6 +439,13 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
   .steps p{{margin:0 0 10px;color:var(--muted)}}
   .steps pre{{margin:0 0 10px}}
   .steps pre:last-child{{margin-bottom:0}}
+  .command{{margin:0 0 12px;background:var(--code-bg);border-radius:var(--radius)}}
+  .command-tools:not([hidden]){{display:flex;align-items:center;gap:8px;padding-left:16px;border-bottom:1px solid var(--board-line);color:var(--board-muted);font-size:13px}}
+  .command-tools:has([role=status]:not(:empty)) .scroll-hint{{display:none}}
+  .command-tools button{{margin-left:auto;min-width:44px;min-height:44px;padding:0 16px;font:600 14px var(--sans);color:var(--board-accent);background:transparent;border:0;cursor:pointer}}
+  .command-tools button:hover{{background:var(--board-hover)}}
+  .command-tools button:focus-visible,.steps pre:focus-visible{{outline:2px solid var(--board-accent);outline-offset:-3px}}
+  .steps pre{{scrollbar-color:var(--board-muted) var(--code-bg)}}
   .table-wrap{{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);max-width:100%}}
   table{{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface)}}
   caption{{caption-side:top;text-align:left;padding:10px 14px 6px;font-size:13px;color:var(--muted);font-weight:600}}
@@ -447,7 +475,14 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
   footer.site{{background:var(--code-bg);color:var(--board-muted);padding:22px 0 34px;font-size:13.5px}}
   footer.site .wrap{{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}}
   footer.site a{{color:#dce8f3}}
-  @media (max-width:900px){{
+  @media (max-width:1040px){{
+    .bar{{gap:0 8px;padding:4px 0}}
+    .bar nav{{order:1;width:100%;justify-content:space-between;gap:0 12px;font-size:13px}}
+    .bar .buy{{font-size:13px}}
+    .brand span{{display:none}}
+    .brand{{font-size:16px;min-height:44px}}
+    header.site{{position:static}}
+    section[id]{{scroll-margin-top:16px}}
     .hero-grid,.two-col,.cta-grid{{grid-template-columns:1fr}}
     .cta-band .cta-row{{justify-content:flex-start}}
     .insp-body{{grid-template-columns:1fr}}
@@ -456,11 +491,12 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
   }}
   @media (max-width:640px){{
     body{{font-size:16px}}
-    header.site{{position:static}}
-    section[id]{{scroll-margin-top:16px}}
+    .lang-switch{{gap:0;justify-content:space-between}}
+    .bar nav{{display:grid;grid-template-columns:1fr 1fr}}
+    :is(:lang(en),:lang(de),:lang(fr)) .bar nav{{display:flex}}
+    .bar nav a:nth-child(even){{justify-content:flex-end}}
+    .bar nav a{{overflow-wrap:anywhere}}
     .wrap{{width:min(100% - 28px,var(--wrap))}}
-    .bar{{gap:8px;padding:8px 0 4px}}
-    .bar nav{{gap:12px;font-size:13px}}
     .btn{{width:100%}}
     .insp-facts{{grid-template-columns:1fr}}
     table.responsive,table.responsive caption,table.responsive tbody,table.responsive tr,table.responsive td{{display:block;width:100%}}
@@ -472,8 +508,10 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
     table.responsive td::before{{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}}
     .table-wrap{{overflow-x:visible}}
     pre{{font-size:12.5px;padding:12px 13px}}
-    .insp-code{{font-size:11px}}
-    .steps>li{{grid-template-columns:34px minmax(0,1fr)}}
+    .insp-code{{font-size:12px}}
+    .steps>li{{grid-template-columns:1fr;position:relative}}
+    .steps>li::before{{position:absolute;top:0}}
+    .steps h3{{padding-left:32px;min-height:28px}}
     .steps>li::before{{font-size:27px}}
     .stat-row{{grid-template-columns:1fr 1fr}}
   }}
@@ -491,8 +529,8 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
       <a href="#sample">{esc(loc['nav']['sample'])}</a>
       <a href="#outputs">{esc(loc['nav']['outputs'])}</a>
       <a href="#faq">{esc(loc['nav']['faq'])}</a>
-      <a class="buy" href="{nav_buy}" data-attrib data-gumroad data-cta="nav">{esc(loc['nav']['buy'])}</a>
     </nav>
+    <a class="buy" href="{nav_buy}" data-attrib data-gumroad data-cta="nav">{esc(loc['nav']['buy'])}</a>
   </div>
   <div class="lang-strip">
     <nav class="wrap lang-switch" aria-label="{esc(loc['lang_nav_label'])}">
@@ -658,6 +696,7 @@ def render_html(loc: dict, locales: dict[str, dict]) -> str:
 </footer>
 {i18n_script}<script src="{prefix}attrib.js" defer></script>
 <script src="{prefix}sample.js" defer></script>
+<script src="{prefix}quickstart.js" defer></script>
 </body>
 </html>
 """
@@ -715,31 +754,6 @@ def render_sitemap(locales: dict[str, dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render_store_listing_md(loc: dict) -> str:
-    st = loc["store_listing"]
-    buy_url = f"{PACK_URL}?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content={loc['code']}"
-    bullets = "\n".join(f"- {item}" for item in st["whats_inside"])
-    tags = ", ".join(st["tags"])
-    faqs = "\n\n".join(f"### {q}\n\n{a}" for q, a in loc["faq"]["items"])
-    return (
-        f"# {st['product_title']} ({loc['hreflang']})\n\n"
-        f"- **Locale:** `{loc['hreflang']}` ({loc['native_name']})\n"
-        f"- **Product URL:** {buy_url}\n"
-        f"- **Price:** $99 USD (one-time)\n"
-        f"- **Localized Docs URL:** {locale_url(loc)}\n"
-        f"- **Free MIT Starter Repo:** {STANDALONE_REPO_URL}\n"
-        f"- **Meta Title:** {st['meta_title']}\n"
-        f"- **Meta Description:** {st['meta_description']}\n\n"
-        f"## Subtitle\n\n{st['subtitle']}\n\n"
-        f"## Store Description\n\n{st['summary']}\n\n"
-        f"### Included in the $99 ZIP\n\n{bullets}\n\n"
-        f"### Limits & Scope\n\n{st['honest_limits']}\n\n"
-        f"## CTA\n\n[{st['cta_label']}]({buy_url})\n\n"
-        f"## Search Tags\n\n{tags}\n\n"
-        f"## AEO / Buyer Q&A ({loc['hreflang']})\n\n{faqs}\n"
-    )
-
-
 def validate_outputs(outputs: dict[Path, str], locales: dict[str, dict]) -> list[str]:
     issues: list[str] = []
     for path, content in outputs.items():
@@ -764,7 +778,6 @@ def validate_outputs(outputs: dict[Path, str], locales: dict[str, dict]) -> list
 def build_all() -> tuple[dict[Path, str], dict[str, dict]]:
     locales = json.loads(LOCALES_PATH.read_text(encoding="utf-8"))
     outputs: dict[Path, str] = {}
-    store_bundle: dict[str, dict] = {}
 
     for code in LOCALE_ORDER:
         loc = locales[code]
@@ -772,22 +785,8 @@ def build_all() -> tuple[dict[Path, str], dict[str, dict]]:
         outputs[target_dir / "index.html"] = render_html(loc, locales)
         if loc["dir"]:
             outputs[target_dir / "llms.txt"] = render_llms(loc)
-            st = loc["store_listing"]
-            outputs[STORE_DIR / f"{code}.md"] = render_store_listing_md(loc)
-            store_bundle[code] = {
-                "locale": loc["hreflang"],
-                "native_name": loc["native_name"],
-                "docs_url": locale_url(loc),
-                "llms_url": f"{locale_url(loc)}llms.txt",
-                "checkout_url": f"{PACK_URL}?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content={code}",
-                "price_usd": 99,
-                **st,
-            }
 
     outputs[STARTER / "sitemap-i18n.xml"] = render_sitemap(locales)
-    outputs[STARTER / "i18n" / "store-listings.json"] = (
-        json.dumps(store_bundle, indent=2, ensure_ascii=False) + "\n"
-    )
     return outputs, locales
 
 

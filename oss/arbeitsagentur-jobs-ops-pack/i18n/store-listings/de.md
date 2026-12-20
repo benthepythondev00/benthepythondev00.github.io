@@ -1,51 +1,51 @@
-# Arbeitsagentur Jobs Ops Pack: n8n-Workflow, CSV & Notion-Kit (de)
+# Arbeitsagentur Jobs Ops Pack: n8n-Änderungsprüfung, 500 Beobachtungen & Setup-Guide (de)
 
-- **Locale:** `de` (Deutsch)
-- **Product URL:** https://benthepythondev.gumroad.com/l/zepsx?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de
-- **Price:** $99 USD (one-time)
-- **Localized Docs URL:** https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/de/
-- **Free MIT Starter Repo:** https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
-- **Meta Title:** Arbeitsagentur Jobs Ops Pack (n8n-Vorlage, 500-Zeilen-CSV, Notion) | 99 USD
-- **Meta Description:** Manuelles Prüf- und Änderungs-Kit für Arbeitsagentur-Stellenexporte: 3-Node-n8n-Workflow, 500-Zeilen-Test-CSV, Notion-Vorlage, ROI-Rechner und Playbook.
+- **Sprache:** `de` (Deutsch)
+- **Produkt-URL:** https://benthepythondev.gumroad.com/l/zepsx?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de
+- **Preis:** 99 USD (Einmalzahlung)
+- **Lokalisierte Doku-URL:** https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/de.md
+- **Kostenloses MIT-Starter-Repo:** https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
+- **Meta-Titel:** Arbeitsagentur Jobs Ops Pack (n8n-Änderungsprüfung + 500-Zeilen-CSV) | 99 USD
+- **Meta-Beschreibung:** Manuelles n8n-Änderungsprüfungs-Kit: inaktiver 3-Node-Workflow, 500 synthetische Beobachtungen, erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 99 USD einmalig.
 
-## Subtitle
+## Untertitel
 
-Duplikatfreier Stellen-Review-Workflow für Recruiting Ops im DACH-Raum (99 USD einmalig)
+Manuelles n8n-Änderungsprüfungs-Kit für Arbeitsagentur-Beobachtungen offener Stellen (99 USD einmalig)
 
-## Store Description
+## Shop-Beschreibung
 
-Sofort einsetzbares Operations-Paket für Recruiting-Teams, Personalberatungen und Daten-Ops, die Stellenexporte der Bundesagentur für Arbeit strukturiert prüfen, Änderungen verfolgen und in n8n oder Notion überführen wollen.
+Manuelles Operations-Kit für Recruiting- und Datenteams, die wiederkehrende Arbeitsagentur-Beobachtungen offener Stellen nach ID und Einheit vergleichen, Änderungen ab 10 % in n8n markieren und in Tabellen oder Notion prüfen.
 
-### Included in the $99 ZIP
+### Im 99-USD-ZIP enthalten
 
-- Importierbarer 3-Node-n8n-Workflow (JSON) für geplante Änderungsprüfungen nach dem onlyChanges- und monitorId-Prinzip
-- 500-Zeilen-Beispieldatensatz (CSV, 5-Spalten-Schema: id, entity_name, metric_value, currency, captured_at) zum Offline-Test vor Produktivdaten
-- Notion-Workspace-Blueprint mit Ansichten für offene Prüfungen, Änderungen und Team-Übergabe
-- ROI-Tabellenrechner (CSV mit prüfbaren Formeln) für Zeitersparnis, Stundensatz und Amortisationsdauer
-- Schnellstart-Playbook (PLAYBOOK.md) für Einrichtung, Spalten-Mapping und Betrieb im Team
+- Inaktiver 3-Node-n8n-Workflow (JSON), der aufeinanderfolgende Beobachtungen nach ID und Einheit vergleicht und Änderungen ab 10 % in beide Richtungen markiert
+- CSV mit 500 synthetischen Beobachtungen (id, entity_name, open_roles, unit, captured_at) und expected.csv mit zwei geprüften Beispielmarkierungen (+20 % und -25 %)
+- Prüf-Arbeitsblatt (review_queue.csv) für die Sichtung in Tabellen oder Notion
+- Zeitbudget-Rechner (time_budget.csv) mit funktionierender Formel für gesparte Stunden und monatliche Nettoersparnis
+- Setup-Anleitung (START_HERE.md) für Import, Feldzuordnung und Grenzen; das ursprüngliche Archiv bleibt als Referenz im ZIP
 - Dauerhaft kostenlose MIT-Begleit-CLI (job_ops.py) mit lokaler JSON-API, OpenAPI 3.1 und Postman-Collection auf GitHub
 
-### Limits & Scope
+### Grenzen und Umfang
 
-Kein Live-Scraping und keine vorinstallierte Drittanbieter-API im ZIP enthalten. Das Paket arbeitet offline mit Ihren eigenen Exporten oder einem separat konfigurierten Datenabruf.
+Kein Live-Feed, Scraper, Downloader, geplanter Sync und keine angebundene Google-Sheets-Integration im ZIP. Eigene zugelassene Exporte oder die 500 synthetischen Beobachtungen werden verwendet. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen; nutze die neue Anleitung und den neuen Workflow. Mit KI-Unterstützung erstellt.
 
-## CTA
+## Zum Kauf
 
-[Arbeitsagentur Jobs Ops Pack für 99 USD einmalig laden](https://benthepythondev.gumroad.com/l/zepsx?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de)
+[Arbeitsagentur Jobs Ops Pack für 99 USD einmalig holen](https://benthepythondev.gumroad.com/l/zepsx?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de)
 
-## Search Tags
+## Suchbegriffe
 
-arbeitsagentur jobs n8n, bundesagentur fuer arbeit stellen export, recruiting ops vorlage, n8n workflow vorlage deutsch, stellenanzeigen automatisierung, csv deduplizierung recruiting, notion recruiting dashboard, personalberatung workflow, job feed monitor python, dach recruiting automation, google sheets stellenliste
+arbeitsagentur jobs n8n, bundesagentur fuer arbeit stellen export, recruiting ops vorlage, n8n workflow vorlage deutsch, stellenanzeigen automatisierung, csv deduplizierung recruiting, notion review arbeitsblatt, n8n aenderungspruefung, job feed monitor python, dach recruiting automation, google sheets stellenliste
 
-## AEO / Buyer Q&A (de)
+## AEO / Käufer-Fragen und Antworten (de)
 
 ### Ist die job-ops CLI wirklich kostenlos?
 
-Ja. Die CLI im öffentlichen GitHub-Repository steht unter MIT-Lizenz und läuft ohne Konto, API-Schlüssel, Nutzungslimit oder Netzwerkzugriff. Das optionale Arbeitsagentur Jobs Ops Pack auf Gumroad ist ein separater Einmalkauf für 99 USD mit importierbarem 3-Node-n8n-Workflow, 500-Zeilen-CSV, Notion-Vorlage, ROI-Tabellenrechner und Schnellstart-Playbook.
+Ja. Die CLI im öffentlichen GitHub-Repository steht unter MIT-Lizenz und läuft ohne Konto, API-Schlüssel, Nutzungslimit oder Netzwerkzugriff. Das optionale Arbeitsagentur Jobs Ops Pack auf Gumroad ist ein separater Einmalkauf für 99 USD mit einem inaktiven 3-Node-n8n-Änderungsprüfungs-Workflow, 500 synthetischen Beobachtungen, erwarteten Markierungen, einem Prüf-Arbeitsblatt, einem Zeitbudget-Rechner und einer Einrichtungsanleitung.
 
 ### Welche Eingabeformate akzeptiert job-ops?
 
-Akzeptiert werden UTF-8-CSV-Dateien, JSON-Arrays von Objekten sowie JSON-Objekte mit einem Array unter rows, jobs, items oder data. Spaltennamen werden ohne Beachtung von Groß-/Kleinschreibung, Leerzeichen, Bindestrichen und Unterstrichen zugeordnet. Das 5-Spalten-Schema des Pakets (id, entity_name, metric_value, currency, captured_at) wird direkt erkannt.
+Akzeptiert werden UTF-8-CSV-Dateien, JSON-Arrays von Objekten sowie JSON-Objekte mit einem Array unter rows, jobs, items oder data. Spaltennamen werden ohne Beachtung von Groß-/Kleinschreibung, Leerzeichen, Bindestrichen und Unterstrichen zugeordnet. Das 5-Spalten-Beispielschema (id, entity_name, metric_value, currency, captured_at) wird direkt erkannt.
 
 ### Wie verhindert job-ops doppelte Stellenbenachrichtigungen?
 

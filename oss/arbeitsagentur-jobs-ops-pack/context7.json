@@ -1,17 +1,17 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Arbeitsagentur Jobs Ops CLI",
-  "description": "Zero-dependency Python 3.11+ CLI and local JSON API that normalizes Bundesagentur fuer Arbeit (Arbeitsagentur) job exports (CSV, JSON or 5-column pack schema) into a duplicate-free alert feed, flags bad salaries, timestamps, URLs and booleans, writes a Google Sheets-ready CSV and emits only new or changed jobs per monitor id.",
+  "description": "Zero-dependency Python 3.11+ CLI and local JSON API that normalizes Bundesagentur fuer Arbeit (Arbeitsagentur) job exports (CSV, JSON or the 5-column sample schema) into a duplicate-free alert feed, flags bad salaries, timestamps, URLs and booleans, writes a Google Sheets-ready CSV and emits only new or changed jobs per monitor id.",
   "folders": [
     "."
   ],
   "rules": [
     "Run python3 job_ops.py normalize examples/sample_jobs.csv --out out. Python 3.11+ and the standard library only. The sample has 20 rows: 19 accepted, 1 duplicate and 10 warnings.",
-    "The 5-column pack schema (id, entity_name, metric_value, currency, captured_at) maps id to job_id, entity_name to employer, metric_value to salary, currency to currency and captured_at to captured_at.",
+    "The 5-column sample schema (id, entity_name, metric_value, currency, captured_at) maps id to job_id, entity_name to employer, metric_value to salary, currency to currency and captured_at to captured_at.",
     "normalize writes jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv and report.json. audit prints the same report and writes nothing. --strict exits 1 when duplicates or warnings exist.",
     "monitor keeps one fingerprint per job_id in a local state file keyed by monitor id. The fingerprint excludes captured_at so refreshed fetch timestamps do not trigger false alerts.",
-    "serve runs a local read-only JSON API on 127.0.0.1:8765 with GET /health, /schema, /summary, /jobs (filters q, city, region, remote, full_time, currency, min_salary) and /jobs/{job_id}. OpenAPI 3.1: openapi-3.1.json. Postman Collection v2.1: postman_collection.json.",
+    "serve runs a local read-only JSON API on 127.0.0.1:8765 with GET /health, /schema, /summary, /jobs (filters q, city, region, remote, full_time, currency, min_salary) and /jobs/{job_id}. OpenAPI 3.1: openapi-3.1.json. Postman Collection v2.1: postman_collection.json and https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/23f656c3-0a67-4c5e-bcc8-12861c54b7b4.",
     "payback defaults: 4 hours saved per week, $65 per hour, $0 replaced SaaS and $99 pack price, giving $1,126.67 monthly benefit, 2.67 payback days and $13,421.04 first-year net. These are editable model inputs, not a guarantee of savings.",
-    "Localized documentation and store metadata are published in de, es, fr, pt-BR, ja and ko under /oss/arbeitsagentur-jobs-ops-pack/{de,es,fr,pt-br,ja,ko}/ and i18n/."
+    "Localized metadata, landing copy docs, llms references and store listing drafts for de, es, fr, pt-BR, ja and ko live under /oss/arbeitsagentur-jobs-ops-pack/i18n/ (locales.json, store-listings.json, landing/*.md, llms/*.txt, store-listings/*.md). Regenerate derived docs with python3 scripts/build_i18n_docs.py."
   ]
 }

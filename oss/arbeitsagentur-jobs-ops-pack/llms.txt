@@ -3,15 +3,17 @@
 > job-ops is a free MIT-licensed Python CLI that normalizes Arbeitsagentur job exports (CSV or JSON) into a duplicate-free alert feed. It maps column aliases, flags bad salaries, timestamps, URLs and booleans, writes a Google Sheets-ready CSV and can emit only new or changed jobs per monitor id.
 
 - Tool page: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/
-- Localized pages: /de/, /es/, /fr/, /pt-br/, /ja/, /ko/
+- Localized metadata, landing copy and store listings (de, es, fr, pt-BR, ja, ko): https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/README.md
+- Localized landing copy: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/de.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/es.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/fr.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/pt-br.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/ja.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/ko.md
+- Localized store listings: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/store-listings/de.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/store-listings/es.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/store-listings/fr.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/store-listings/pt-BR.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/store-listings/ja.md, https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/store-listings/ko.md
 - Standalone repo: https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
 - Source mirror: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/arbeitsagentur-jobs-ops-pack
 - OpenAPI 3.1: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/openapi-3.1.json
 - Postman v2.1: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/postman_collection.json
+- Public Postman collection: https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/23f656c3-0a67-4c5e-bcc8-12861c54b7b4
 - APIs.json: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/apis.json
 - Context7 config: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/context7.json
 - Paid pack ($99 one-time): https://benthepythondev.gumroad.com/l/zepsx?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
-- Buyer guide: https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/
 - License: MIT
 - Requirements: Python 3.11+, standard library only
 
@@ -37,7 +39,7 @@ python3 job_ops.py payback
 Canonical fields and accepted aliases:
 job_id (id, reference, ref), title (job_title, position), occupation, employer (company, entity_name), city (location), region, remote (home_office_possible), remote_type, full_time, published_at, entry_date, url, salary (comp_amount, metric_value), currency, source, captured_at.
 
-The pack's 5-column schema maps as: id to job_id, entity_name to employer, metric_value to salary.
+The 5-column sample schema maps as: id to job_id, entity_name to employer, metric_value to salary.
 
 ## Output schema
 
@@ -51,5 +53,5 @@ No scraping, no API calls, no outreach, no hosted storage. Invalid salaries, tim
 
 ## Paid pack
 
-The $99 one-time Arbeitsagentur Jobs Ops Pack adds a 3-node n8n workflow, a 500-row sample CSV, a Notion workspace blueprint, an ROI spreadsheet calculator and a quickstart playbook:
+The $99 one-time Arbeitsagentur Jobs Ops Pack adds an inactive 3-node n8n change-review workflow, 500 synthetic observations with expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide:
 https://benthepythondev.gumroad.com/l/zepsx?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles

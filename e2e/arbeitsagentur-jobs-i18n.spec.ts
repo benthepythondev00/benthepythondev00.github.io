@@ -100,12 +100,60 @@ test.describe('Localized Arbeitsagentur jobs ops CLI starter (de, es, fr, pt-BR,
       expect(preCheck!.lineCount).toBe(2)
       expect(preCheck!.height).toBeLessThan(90)
 
-      if (loc.code === 'de' || loc.code === 'ja') {
-        await shot(page, `arbeitsagentur-i18n-${loc.dir}-390`)
-        await page.setViewportSize({ width: 1440, height: 900 })
-        await shot(page, `arbeitsagentur-i18n-${loc.dir}-1440`)
+      for (const width of [375, 430, 768, 1024, 1440, 390]) {
+        await page.setViewportSize({ width, height: width < 500 ? 844 : 900 })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
       }
+      fs.mkdirSync(SHOTS, { recursive: true })
+      await page.goto(route + '#quickstart')
+      await page.evaluate(() => document.fonts.ready)
+      await expect(page.locator('.command button')).toHaveCount(6)
+      const block = page.locator('.command').first()
+      await expect(block.locator('.scroll-hint')).toBeVisible()
+      await expect(block.locator('code')).toHaveText('git clone https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack.git job-ops\ncd job-ops')
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+        await page.locator('#quickstart').evaluate(e => e.scrollIntoView({ behavior: 'instant' }))
+        await page.screenshot({path: path.join(SHOTS, `quickstart-${loc.dir}-${width}.png`)})
+      }
+      await page.setViewportSize({ width: 390, height: 844 })
+      const output = page.locator('#quickstart pre').nth(2)
+      expect(JSON.parse(await output.innerText())).toEqual({
+        accepted: 19, duplicates: 1, out: 'out', rows_read: 20, warnings_count: 10,
+      })
+      expect(await output.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      await shot(page, `arbeitsagentur-i18n-${loc.dir}-390`)
+      await page.setViewportSize({ width: 1440, height: 900 })
+      await shot(page, `arbeitsagentur-i18n-${loc.dir}-1440`)
       expect(errors).toEqual([])
     })
   }
+})
+
+test('Copy an intact monitor command or select it when clipboard access fails', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async (value: string) => {
+        if (document.body.dataset.copied) throw new Error('denied')
+        document.body.dataset.copied = value
+      },
+    } })
+  })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/oss/arbeitsagentur-jobs-ops-pack/de/#quickstart')
+  const block = page.locator('.command').filter({ hasText: 'python3 job_ops.py monitor' })
+  const copy = block.getByRole('button', { name: 'Kopieren' })
+  const command = await block.locator('code').innerText()
+  expect(command).toContain('--monitor-id arbeitsagentur-jobs')
+  expect(command).not.toContain('serve')
+  await copy.click()
+  await expect(block.getByRole('status')).toHaveText('Kopiert')
+  expect(await page.locator('body').getAttribute('data-copied')).toBe(command)
+  await copy.click()
+  await expect(block.getByRole('status')).toHaveText('Text markiert. Bitte manuell kopieren.')
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(command)
+  await block.locator('pre').focus()
+  await page.keyboard.press('End')
+  await expect(block.locator('.scroll-hint')).toBeHidden()
 })
