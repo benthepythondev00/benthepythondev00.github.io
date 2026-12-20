@@ -1,0 +1,60 @@
+# Revisão de comparáveis de aluguel multiportal para n8n (kit manual): 650 observações e alertas de 10%
+
+> Kit manual de n8n para comparáveis de aluguel multiportal: 650 observações sintéticas, alertas de 10%, deduplicação, CSV esperado, planilha de revisão, calculadora de tempo e guia. 99 USD.
+
+- locale: pt-BR (Português (BR))
+- landing: https://benthepythondev00.github.io/i18n-multi-portal-rental-comps-yield-kit/landing/pt-br.md
+- store listing: https://benthepythondev00.github.io/i18n-multi-portal-rental-comps-yield-kit/store-listings/pt-BR.md
+- paid pack ($99 one-time): https://benthepythondev.gumroad.com/l/yphvuz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR
+- free MIT starter CLI: https://github.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit
+- JSON-LD: https://benthepythondev00.github.io/i18n-multi-portal-rental-comps-yield-kit/jsonld/pt-br.json
+- price: 99 USD (pagamento único)
+
+## O que o kit verifica
+
+O workflow compara leituras consecutivas por ID e unidade e marca mudanças de 10% ou mais em qualquer direção. Ele deduplica anúncios sindicados e mantém quartos, área e duração do contrato constantes para não calcular média entre unidades diferentes. As 650 observações sintéticas mostram a regra em uso antes de conectar seus próprios dados.
+
+Riverside two bedrooms 1 começa em 2.200 USD, sobe para 2.640 USD (+20%), fica estável e depois cai para 1.980 USD (-25%). Compare as leituras consecutivas na ordem e confira os dois alertas contra o CSV esperado.
+
+## O que vem no download
+
+- Workflow inativo de n8n com quatro observações integradas que rodam sem credenciais
+- 650 observações sintéticas para comparar leituras consecutivas por ID e unidade
+- CSV esperado com os dois alertas para verificar sua execução
+- Planilha de revisão para planilhas ou Notion
+- Calculadora de tempo
+- Guia de configuração e arquivo START-HERE; o arquivo original continua no download como referência
+
+## Limites e escopo
+
+Para seus próprios dados, você precisa conectar um leitor de CSV e mapear seus campos. Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada ao Google Sheets. O arquivo original continua disponível como referência e seu workflow tem configurações vazias; use o novo guia e o novo workflow. Criado com assistência de IA.
+
+## CLI inicial gratuita com licença MIT
+
+O repositório inicial público traz rental_comps_ops.py, uma CLI em Python 3.9+ com biblioteca padrão e uma API JSON local somente leitura que revisa leituras de aluguel multiportal, deduplica anúncios sindicados, calcula faixas de aluguel por pé quadrado e avalia o rendimento de aluguel de curta duração. Não precisa de conta, chave de API nem chamada de rede: https://github.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit
+
+## FAQ / perguntas de compradores (pt-BR)
+
+### O que vem no kit de 99 USD?
+
+O kit inclui 650 observações sintéticas, um workflow inativo de n8n com quatro observações integradas que rodam sem credenciais, um CSV esperado com dois alertas, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração. Abra primeiro o ZIP START-HERE; o arquivo original continua no download como referência.
+
+### Quais mudanças o workflow marca?
+
+O workflow compara leituras consecutivas por ID e unidade e marca mudanças de 10% ou mais em qualquer direção. No exemplo Riverside two bedrooms 1, o aluguel mediano passa de 2.200 USD para 2.640 USD (+20%), fica estável em 2.640 USD e depois cai para 1.980 USD (-25%).
+
+### O kit faz scraping de portais ou sincroniza dados?
+
+Não. Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada ao Google Sheets. Para seus próprios dados, conecte um leitor de CSV e mapeie seus campos.
+
+### Posso deduplicar anúncios de vários portais?
+
+Sim. O kit deduplica anúncios sindicados e mantém quartos, área e duração do contrato constantes para que unidades diferentes fiquem separadas. A CLI inicial gratuita com licença MIT calcula faixas de aluguel por pé quadrado com essas mesmas linhas.
+
+### Para que serve o arquivo original?
+
+O arquivo original continua disponível como referência no download. Seu workflow tem configurações vazias. Use o novo guia de configuração e o novo workflow do ZIP START-HERE. O kit foi criado com assistência de IA.
+
+## Termos de busca
+
+comparaveis, aluguel, n8n workflow, rendimento, arbitragem, aluguel medio, planilha revisao, csv aluguel, deduplicacao, notion, aluguel bruto, modelo n8n
