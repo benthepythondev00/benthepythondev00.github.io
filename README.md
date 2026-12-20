@@ -41,6 +41,8 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - Local SEO & AEO Agency Audit Pack free starter: https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/ (landing page and `llms.txt` for the MIT `local_audit.py` CLI and local JSON API; source https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack)
 - Free OSS starter CLI for the B2B Recruiting Sourcing & ATS Ops Pack: `oss/b2b-recruiting-sourcing-ops-pack/` (`ats_ops.py`, README, SKILL.md, llms.txt, docs page; MIT)
 - Free OSS starter CLI for the Relocate.me Jobs Ops Pack: `oss/relocate-me-jobs-ops-pack/` (`relocate_ops.py`, README, SKILL.md, llms.txt, docs page; MIT)
+- Free OSS starter CLI for the E-Commerce Returns & Margin Recovery Pack: `oss-ecom-returns-margin-recovery-pack/` (`returnops` local Python CLI, MIT, zero dependencies; Skills.sh: https://www.skills.sh/benthepythondev00/benthepythondev00.github.io/ecom-returns-margin-recovery; paid pack: https://benthepythondev.gumroad.com/l/cphqkz)
+- E-Commerce Returns & Margin Recovery Pack localized metadata, landing copy and store listings (de, es, fr, pt-BR, ja, ko): `i18n-ecom-returns-margin-recovery-pack/`
 - `sitemap.xml` + `robots.txt`
 - CI: hourly GitHub Action + manual dispatch
 
