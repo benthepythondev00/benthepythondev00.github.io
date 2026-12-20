@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Revisão de cobertura de enriquecimento B2B para n8n (kit manual) | 129 USD",
+      "description": "Kit manual de n8n para revisar mudanças em contas completas: 1000 observações sintéticas, alertas de mudança de 10%, CSV esperado, planilha de revisão, calculadora de tempo e guia. 129 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/pt-br.md",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Revisão de cobertura de enriquecimento B2B para n8n (kit manual): 1000 observações e alertas de 10%",
+      "description": "Kit manual de revisão de cobertura de enriquecimento B2B para n8n. Inclui 1000 observações sintéticas, um fluxo de trabalho de revisão de mudanças inativo, um CSV esperado, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração. Traga seus próprios dados.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/pt-br.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/rdpjif"
+      ],
+      "inLanguage": "pt-BR",
+      "keywords": "enriquecimento b2b, enriquecimento, workflow n8n, dados b2b, cobertura de contas, revops, csv de dados, revisão de dados, kit n8n, modelo n8n, pacote b2b ops, limite de contas",
+      "featureList": [
+        "Fluxo de trabalho n8n inativo com quatro observações integradas que rodam sem credenciais",
+        "1000 observações sintéticas para comparar leituras consecutivas por ID e unidade (500 alertas esperados)",
+        "CSV esperado com os dois alertas para conferir sua execução",
+        "Planilha de revisão para planilhas ou Notion",
+        "Calculadora de tempo",
+        "Guia de configuração e arquivo START-HERE; o arquivo original permanece no download como referência"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "129",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que está incluído no kit de 129 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O kit inclui 1000 observações sintéticas, um fluxo de trabalho n8n inativo com quatro observações integradas que rodam sem credenciais, um CSV esperado com dois alertas, uma planilha de revisão para planilhas ou Notion, uma calculadora de tempo e um guia de configuração. Abra primeiro o ZIP START-HERE; o arquivo original permanece no download como referência."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais mudanças o fluxo de trabalho sinaliza?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O fluxo de trabalho compara leituras consecutivas por ID e unidade e sinaliza mudanças de 10% ou mais em qualquer direção. Em Partner list 1, as contas completas sobem de 400 para 480 (+20%), ficam estáveis em 480 e depois caem para 360 (-25%)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que conta como linha de conta completa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada linha completa precisa de domínio e setor, e todas as leituras usam a mesma coorte de contas. Uma única observação não tem comparação, e leituras conflitantes no mesmo momento param a execução."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O kit extrai dados, sincroniza horários ou grava no Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Nenhum feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada com o Google Sheets está incluído. Para seus próprios dados, você precisa conectar um leitor CSV e mapear seus campos. O arquivo original permanece como referência e seu fluxo de trabalho tem configurações vazias."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como testo o fluxo de trabalho com as observações sintéticas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abra primeiro o ZIP START-HERE, importe review_workflow.json no n8n e execute manualmente sem credenciais. As quatro observações integradas geram dois alertas para comparar com expected.csv. Para o teste maior, substitua Sample observations por um leitor CSV sobre observations.csv; todas as 1000 observações são sintéticas e 500 alertas são esperados."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Rode as quatro observações integradas",
+      "inLanguage": "pt-BR",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Abra primeiro o ZIP START-HERE",
+          "text": "Use o novo guia de configuração e o novo fluxo de trabalho. O arquivo original permanece disponível como referência e seu fluxo de trabalho tem configurações vazias."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importe o fluxo de trabalho inativo para o n8n",
+          "text": "Importe review_workflow.json para seu espaço de trabalho do n8n."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Rode as quatro observações integradas sem credenciais",
+          "text": "As quatro observações integradas rodam sem credenciais. Compare os dois alertas com o CSV esperado."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Conecte sua própria exportação CSV",
+          "text": "Para seus próprios dados, conecte um leitor CSV e mapeie seus campos. Mantenha a mesma coorte de contas e exija domínio e setor em cada linha completa."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "B2B enrichment coverage review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/rdpjif"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Português (BR)",
+          "item": "https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/pt-br.md"
+        }
+      ]
+    }
+  ]
+}
