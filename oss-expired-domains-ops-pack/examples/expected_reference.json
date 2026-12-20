@@ -1,0 +1,32 @@
+[
+  {
+    "domain": "alpha.example",
+    "bucket": "upcoming_expiry",
+    "previous_status": "active",
+    "current_status": "active",
+    "expiry_date": "2026-12-25",
+    "days_to_expiry": 6,
+    "available_confirmed": false,
+    "availability_note": "Expiration date alone never establishes registration availability."
+  },
+  {
+    "domain": "beta.example",
+    "bucket": "status_changed",
+    "previous_status": "active",
+    "current_status": "pending_delete",
+    "expiry_date": "2026-12-10",
+    "days_to_expiry": -9,
+    "available_confirmed": false,
+    "availability_note": "Expiration date alone never establishes registration availability."
+  },
+  {
+    "domain": "gamma.example",
+    "bucket": "past_expiry_status_unconfirmed",
+    "previous_status": null,
+    "current_status": "active",
+    "expiry_date": "2026-12-01",
+    "days_to_expiry": -18,
+    "available_confirmed": false,
+    "availability_note": "Expiration date alone never establishes registration availability."
+  }
+]

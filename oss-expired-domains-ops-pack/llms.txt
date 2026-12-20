@@ -1,0 +1,60 @@
+# Expired Domains Ops Pack: free domain expiry and status split CLI
+
+> domainops is a free MIT Python 3.9+ CLI and local read-only JSON API that validates domain registry snapshot CSV or JSON exports, groups snapshots by domain and observed_date, splits domains into upcoming_expiry, status_changed, past_expiry_status_unconfirmed or monitored_unchanged, keeps available_confirmed false on every result and resolves the raw-grid time budget workbook.
+
+- Canonical source: https://github.com/benthepythondev00/oss-expired-domains-ops-pack
+- Documentation: https://github.com/benthepythondev00/oss-expired-domains-ops-pack/blob/main/README.md
+- Paid V2 kit ($59 one-time): https://benthepythondev.gumroad.com/l/yvjml?utm_source=llms_txt&utm_medium=llms_txt&utm_campaign=oss-expired-domains-ops-pack
+- Postman workspace: https://www.postman.com/benthepythondev0/expired-domains-ops-pack-starter/overview
+- Skills.sh listing: https://www.skills.sh/benthepythondev00/oss-expired-domains-ops-pack/expired-domains-ops
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-expired-domains-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-expired-domains-ops-pack/main/postman_collection.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-expired-domains-ops-pack/main/SKILL.md
+- License: MIT
+- Python: 3.9 or newer, standard library only
+- Version: 2.0.0 (verified 2026-12-20)
+
+## What it does
+
+`domain_ops.py` reads a CSV, JSON or JSONL file of domain registry snapshots with required columns `domain`, `observed_date`, `status` and `expiry_date`, validates every row and groups snapshots by normalized domain and observed_date. Dates must be YYYY-MM-DD. Header names are matched case-insensitively with spaces, hyphens and slashes treated as underscores.
+
+## CLI commands
+
+- `python3 domain_ops.py split INPUT --upcoming-days 30 --csv reports/domains.csv --md reports/summary.md --json reports/report.json`
+- `python3 domain_ops.py split INPUT --strict --quiet` exits 1 when at least one domain is outside monitored_unchanged.
+- `python3 domain_ops.py budget examples/time_budget_template.csv --set monthly_records=600 --set minutes_saved_per_record=1 --set monthly_cost_usd=50`
+- `python3 domain_ops.py serve examples/reference_sample.csv --port 8765`
+- `python3 domain_ops.py scaffold DIR --force`
+- `python3 domain_ops.py --version`
+
+## Split rules
+
+1. Order each domain's snapshots by observed_date. The latest snapshot is current and the second latest is previous.
+2. Compute days_to_expiry = expiry_date - observed_date for the latest snapshot.
+3. Bucket precedence: status_changed when the latest two statuses differ; otherwise past_expiry_status_unconfirmed when days_to_expiry is below 0; otherwise upcoming_expiry when days_to_expiry is at or below upcoming-days (default 30); otherwise monitored_unchanged.
+4. Every result keeps available_confirmed false and availability_note "Expiration date alone never establishes registration availability.".
+5. Exact duplicate snapshots for one domain and observed_date are skipped and counted. Conflicting status or expiry_date values at one domain and observed_date stop the run with the line number and exit code 2.
+
+## Reference results
+
+`examples/reference_sample.csv` has 5 rows across 3 domains and produces 3 results:
+
+- alpha.example: upcoming_expiry, previous_status active, current_status active, expiry_date 2026-12-25, days_to_expiry 6, available_confirmed false
+- beta.example: status_changed, previous_status active, current_status pending_delete, expiry_date 2026-12-10, days_to_expiry -9, available_confirmed false
+- gamma.example: past_expiry_status_unconfirmed, previous_status null, current_status active, expiry_date 2026-12-01, days_to_expiry -18, available_confirmed false
+
+## Local JSON API
+
+Server binds to 127.0.0.1 with no authentication. Routes are GET /health, GET /schema, GET /summary, GET /domains (filters bucket, status, q), GET /domains/{domain}, GET /buckets and GET /snapshots. Unknown paths return JSON 404, invalid query values return JSON 400 and non-GET methods return JSON 405.
+
+## Time budget workbook
+
+`examples/time_budget_template.csv` uses the paid calculator layout. `hours_saved_per_month` is `=C2*C4/60` and `net_monthly_savings_usd` is `=C6*C3-C5`. With `--set monthly_records=600 --set minutes_saved_per_record=1 --set monthly_cost_usd=50` the resolved values are hours_saved_per_month 10.0 and net_monthly_savings_usd 600.0. Only numbers, cell references, parentheses and + - * / are accepted.
+
+## Paid V2 kit
+
+The $59 one-time Expired Domains Ops Pack V2 Domain Expiry and Status Split kit adds 400 synthetic rows across 300 unique domains (columns domain, observed_date, status and expiry_date), an inactive 3-node n8n workflow expired-domains-ops-pack_workflow_v2.json, 3 verified reference results, a Notion workspace blueprint with 3 views, a spreadsheet calculator with formulas =C2*C4/60 and =C6*C3-C5, a setup playbook and the V2 ZIP. The 400-row sample yields 100 upcoming_expiry, 99 status_changed and 101 past_expiry_status_unconfirmed domains. No WHOIS/RDAP query tool, registrar purchase integration, live feed, credentials or vendor integration is included.
+
+## Limits
+
+All domains and dates in the samples are synthetic and use the reserved .example suffix. The CLI makes no network calls, performs no WHOIS/RDAP lookups, verifies no live registrar availability, scrapes no listing site, buys no domains and does not connect to n8n. An expiration date alone never establishes registration availability. Verify live registrar availability separately before acting on a domain. The paid n8n workflow and 400-row sample dataset are separate files and are not bundled here. Created with AI assistance and verified in code. Not affiliated with n8n, Gumroad, Notion or any registrar.

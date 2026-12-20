@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify the reference split and time budget outputs
+        run: |
+          python3 domain_ops.py split examples/reference_sample.csv --csv reports/domains.csv --md reports/summary.md --json reports/report.json --quiet
+          diff -u examples/expected_reference.csv reports/domains.csv
+          python3 domain_ops.py budget examples/time_budget_template.csv --set monthly_records=600 --set minutes_saved_per_record=1 --set monthly_cost_usd=50 --json reports/budget.json --quiet

@@ -1,0 +1,122 @@
+{
+  "generated_by": "domainops 2.0.0",
+  "product": "Expired Domains Ops Pack: Domain Expiry and Status Split",
+  "pack": "Expired Domains Ops Pack",
+  "upcoming_days": 30,
+  "summary": {
+    "rows_read": 17,
+    "snapshots": 16,
+    "domains": 9,
+    "duplicates_skipped": 1,
+    "upcoming_days": 30,
+    "buckets": {
+      "upcoming_expiry": 3,
+      "status_changed": 2,
+      "past_expiry_status_unconfirmed": 2,
+      "monitored_unchanged": 2
+    },
+    "needs_review": 7,
+    "available_confirmed_true": 0
+  },
+  "domains": [
+    {
+      "domain": "alder.example",
+      "bucket": "upcoming_expiry",
+      "previous_status": "active",
+      "current_status": "active",
+      "expiry_date": "2027-01-05",
+      "days_to_expiry": 17,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    },
+    {
+      "domain": "aspen.example",
+      "bucket": "status_changed",
+      "previous_status": "active",
+      "current_status": "inactive",
+      "expiry_date": "2027-02-01",
+      "days_to_expiry": 44,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    },
+    {
+      "domain": "birch.example",
+      "bucket": "monitored_unchanged",
+      "previous_status": "active",
+      "current_status": "active",
+      "expiry_date": "2027-01-19",
+      "days_to_expiry": 31,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    },
+    {
+      "domain": "cedar.example",
+      "bucket": "upcoming_expiry",
+      "previous_status": "active",
+      "current_status": "active",
+      "expiry_date": "2027-01-18",
+      "days_to_expiry": 30,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    },
+    {
+      "domain": "linden.example",
+      "bucket": "monitored_unchanged",
+      "previous_status": null,
+      "current_status": "active",
+      "expiry_date": "2027-03-01",
+      "days_to_expiry": 72,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    },
+    {
+      "domain": "maple.example",
+      "bucket": "status_changed",
+      "previous_status": "active",
+      "current_status": "pending_delete",
+      "expiry_date": "2026-12-15",
+      "days_to_expiry": -4,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    },
+    {
+      "domain": "poplar.example",
+      "bucket": "past_expiry_status_unconfirmed",
+      "previous_status": "active",
+      "current_status": "active",
+      "expiry_date": "2026-12-10",
+      "days_to_expiry": -9,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    },
+    {
+      "domain": "spruce.example",
+      "bucket": "upcoming_expiry",
+      "previous_status": null,
+      "current_status": "active",
+      "expiry_date": "2026-12-19",
+      "days_to_expiry": 0,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    },
+    {
+      "domain": "willow.example",
+      "bucket": "past_expiry_status_unconfirmed",
+      "previous_status": null,
+      "current_status": "active",
+      "expiry_date": "2026-12-18",
+      "days_to_expiry": -1,
+      "available_confirmed": false,
+      "availability_note": "Expiration date alone never establishes registration availability."
+    }
+  ],
+  "attribution": {
+    "product": "Expired Domains Ops Pack: Domain Expiry and Status Split",
+    "pack": "Expired Domains Ops Pack",
+    "price_usd": "59.00",
+    "starter_repo": "https://github.com/benthepythondev00/oss-expired-domains-ops-pack",
+    "postman_workspace": "https://www.postman.com/benthepythondev0/expired-domains-ops-pack-starter/overview",
+    "skills_listing": "https://www.skills.sh/benthepythondev00/oss-expired-domains-ops-pack/expired-domains-ops",
+    "paid_pack_url": "https://benthepythondev.gumroad.com/l/yvjml?utm_source=cli_report&utm_medium=oss_starter&utm_campaign=oss-expired-domains-ops-pack"
+  }
+}

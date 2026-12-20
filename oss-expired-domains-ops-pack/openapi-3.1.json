@@ -1,0 +1,553 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Expired Domains Ops Pack: Domain Expiry and Status Split Local API",
+    "version": "2.0.0",
+    "description": "Zero-dependency Python CLI and local read-only JSON API that validates domain registry snapshot exports from CSV or JSON, groups snapshots by domain and observed_date, splits domains into upcoming_expiry, status_changed, past_expiry_status_unconfirmed or monitored_unchanged, keeps available_confirmed false on every result and resolves the raw-grid time budget workbook.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Service health and domain count",
+        "responses": {
+          "200": {
+            "description": "Service is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "summary": "Input schema, aliases, split rules and routes",
+        "responses": {
+          "200": {
+            "description": "Schema payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schema"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "summary": "Split summary and attribution",
+        "responses": {
+          "200": {
+            "description": "Summary report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/domains": {
+      "get": {
+        "operationId": "listDomains",
+        "summary": "List split domains with optional filters",
+        "parameters": [
+          {
+            "name": "bucket",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "upcoming_expiry",
+                "status_changed",
+                "past_expiry_status_unconfirmed",
+                "monitored_unchanged"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered domains",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "domains"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "domains": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/DomainResult"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/domains/{domain}": {
+      "get": {
+        "operationId": "getDomain",
+        "summary": "Get one split domain and its snapshots",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Domain detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Domain not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/buckets": {
+      "get": {
+        "operationId": "getBuckets",
+        "summary": "Bucket counts and domains grouped by bucket",
+        "responses": {
+          "200": {
+            "description": "Buckets payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Buckets"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/snapshots": {
+      "get": {
+        "operationId": "listSnapshots",
+        "summary": "Normalized unique snapshots sorted by domain and observed_date",
+        "responses": {
+          "200": {
+            "description": "Snapshot list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "snapshots"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "snapshots": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Snapshot"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": [
+          "status",
+          "tool",
+          "version",
+          "domains"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "domains": {
+            "type": "integer"
+          }
+        }
+      },
+      "DomainResult": {
+        "type": "object",
+        "required": [
+          "domain",
+          "bucket",
+          "previous_status",
+          "current_status",
+          "expiry_date",
+          "days_to_expiry",
+          "available_confirmed",
+          "availability_note"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "bucket": {
+            "type": "string",
+            "enum": [
+              "upcoming_expiry",
+              "status_changed",
+              "past_expiry_status_unconfirmed",
+              "monitored_unchanged"
+            ]
+          },
+          "previous_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "current_status": {
+            "type": "string"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "days_to_expiry": {
+            "type": "integer"
+          },
+          "available_confirmed": {
+            "type": "boolean"
+          },
+          "availability_note": {
+            "type": "string"
+          }
+        }
+      },
+      "DomainDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DomainResult"
+          },
+          {
+            "type": "object",
+            "required": [
+              "snapshots"
+            ],
+            "properties": {
+              "snapshots": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Snapshot": {
+        "type": "object",
+        "required": [
+          "observed_date",
+          "status",
+          "expiry_date"
+        ],
+        "properties": {
+          "observed_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "required": [
+          "generated_by",
+          "product",
+          "pack",
+          "upcoming_days",
+          "summary",
+          "attribution"
+        ],
+        "properties": {
+          "generated_by": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "pack": {
+            "type": "string"
+          },
+          "upcoming_days": {
+            "type": "integer"
+          },
+          "summary": {
+            "type": "object",
+            "required": [
+              "rows_read",
+              "snapshots",
+              "domains",
+              "duplicates_skipped",
+              "upcoming_days",
+              "buckets",
+              "needs_review",
+              "available_confirmed_true"
+            ],
+            "properties": {
+              "rows_read": {
+                "type": "integer"
+              },
+              "snapshots": {
+                "type": "integer"
+              },
+              "domains": {
+                "type": "integer"
+              },
+              "duplicates_skipped": {
+                "type": "integer"
+              },
+              "upcoming_days": {
+                "type": "integer"
+              },
+              "buckets": {
+                "type": "object",
+                "properties": {
+                  "upcoming_expiry": {
+                    "type": "integer"
+                  },
+                  "status_changed": {
+                    "type": "integer"
+                  },
+                  "past_expiry_status_unconfirmed": {
+                    "type": "integer"
+                  },
+                  "monitored_unchanged": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "needs_review": {
+                "type": "integer"
+              },
+              "available_confirmed_true": {
+                "type": "integer"
+              }
+            }
+          },
+          "attribution": {
+            "type": "object"
+          }
+        }
+      },
+      "Buckets": {
+        "type": "object",
+        "required": [
+          "counts",
+          "buckets"
+        ],
+        "properties": {
+          "counts": {
+            "type": "object"
+          },
+          "buckets": {
+            "type": "object",
+            "properties": {
+              "upcoming_expiry": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/DomainResult"
+                }
+              },
+              "status_changed": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/DomainResult"
+                }
+              },
+              "past_expiry_status_unconfirmed": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/DomainResult"
+                }
+              },
+              "monitored_unchanged": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/DomainResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Schema": {
+        "type": "object",
+        "required": [
+          "tool",
+          "version",
+          "required_columns",
+          "aliases",
+          "output_columns",
+          "buckets",
+          "default_upcoming_days",
+          "availability_note",
+          "rules",
+          "routes"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "required_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aliases": {
+            "type": "object"
+          },
+          "output_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "buckets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "default_upcoming_days": {
+            "type": "integer"
+          },
+          "availability_note": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "info": {
+    "_postman_id": "d0f4b2ff-05ce-495a-9ce5-f417b880bc25",
+    "name": "Expired Domains Ops Pack Domain Expiry and Status Split API",
+    "description": "Local read-only JSON API from the free MIT domain_ops.py starter. Start the server with python3 domain_ops.py serve examples/reference_sample.csv --port 8765. Product and checkout: https://benthepythondev.gumroad.com/l/yvjml",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "description": "Service status, tool version and domain count.",
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Schema",
+      "request": {
+        "method": "GET",
+        "description": "Required columns, aliases, bucket rules and routes.",
+        "url": {
+          "raw": "{{baseUrl}}/schema",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "schema"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "description": "Split counts, upcoming window and attribution.",
+        "url": {
+          "raw": "{{baseUrl}}/summary",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "summary"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List domains",
+      "request": {
+        "method": "GET",
+        "description": "List split domains. Optional query filters: bucket, status, q.",
+        "url": {
+          "raw": "{{baseUrl}}/domains?bucket=upcoming_expiry&status=active&q=alpha",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "domains"
+          ],
+          "query": [
+            {
+              "key": "bucket",
+              "value": "upcoming_expiry",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "active",
+              "disabled": true
+            },
+            {
+              "key": "q",
+              "value": "alpha",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get domain",
+      "request": {
+        "method": "GET",
+        "description": "Get one split domain with its snapshots.",
+        "url": {
+          "raw": "{{baseUrl}}/domains/{{domain}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "domains",
+            "{{domain}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Buckets",
+      "request": {
+        "method": "GET",
+        "description": "Bucket counts and domains grouped by bucket.",
+        "url": {
+          "raw": "{{baseUrl}}/buckets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "buckets"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Snapshots",
+      "request": {
+        "method": "GET",
+        "description": "Normalized unique snapshots sorted by domain and observed_date.",
+        "url": {
+          "raw": "{{baseUrl}}/snapshots",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "snapshots"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765"
+    },
+    {
+      "key": "domain",
+      "value": "alpha.example"
+    }
+  ]
+}
