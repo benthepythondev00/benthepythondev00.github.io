@@ -82,6 +82,19 @@ test.describe('Localized Arbeitsagentur jobs ops CLI starter (de, es, fr, pt-BR,
       await page.setViewportSize({ width: 390, height: 844 })
       const pageOverflow = await page.evaluate(() => document.documentElement.scrollWidth)
       expect(pageOverflow).toBeLessThanOrEqual(390)
+      expect(await page.locator('#sample-search').evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44)
+      if (loc.code === 'ja' || loc.code === 'ko') {
+        const word = loc.code === 'ja' ? '求人' : '하나로'
+        const lines = await page.locator('h1').evaluate((heading, word) => {
+          const node = Array.from(heading.childNodes).find(n => n.textContent?.includes(word))!
+          const start = node.textContent!.indexOf(word)
+          const range = document.createRange()
+          range.setStart(node, start)
+          range.setEnd(node, start + word.length)
+          return range.getClientRects().length
+        }, word)
+        expect(lines).toBe(1)
+      }
       const preCheck = await page.evaluate(() => {
         const pre = document.querySelector('#quickstart pre') as HTMLElement | null
         if (!pre) return null
