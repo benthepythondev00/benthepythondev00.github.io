@@ -1,0 +1,227 @@
+{
+  "info": {
+    "_postman_id": "9f1d6e2a-4c0b-4f3a-9d62-5a5c13b7a1d1",
+    "name": "Instagram Video Insights Review Local API",
+    "description": "Requests for the local read-only API served by reelops.py serve. Run python3 reelops.py serve examples/studio_reel_sample.csv --port 8765 first, then send these requests or fork the collection. OpenAPI spec: https://github.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/blob/main/openapi-3.1.json. Paid Instagram Video Downloader Ops Pack: https://benthepythondev.gumroad.com/l/hngpcu",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765",
+      "type": "string"
+    },
+    {
+      "key": "id",
+      "value": "sample-1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Get health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('tool is reelops', function () { var body = pm.response.json(); pm.expect(body.status).to.eql('ok'); pm.expect(body.tool).to.eql('reelops'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Server status and version."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "item": [
+        {
+          "name": "Get schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('required columns', function () { var body = pm.response.json(); pm.expect(body.required_columns).to.eql(['id', 'entity_name', 'video_plays', 'unit', 'captured_at']); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schema",
+              "host": ["{{baseUrl}}"],
+              "path": ["schema"]
+            },
+            "description": "Accepted columns, aliases, review rules and routes."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "item": [
+        {
+          "name": "Get summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('summary counts', function () { var body = pm.response.json(); pm.expect(body.summary.observations).to.be.above(0); pm.expect(body.attribution.price_usd).to.eql('59.00'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary"]
+            },
+            "description": "Review summary counts, top changes and pack attribution."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Observations",
+      "item": [
+        {
+          "name": "List observations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns counted rows', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(body.observations.length); pm.expect(body.count).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/observations",
+              "host": ["{{baseUrl}}"],
+              "path": ["observations"]
+            },
+            "description": "Every validated observation sorted by id, unit and captured_at."
+          }
+        },
+        {
+          "name": "Get observations by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('matches requested id', function () { var body = pm.response.json(); pm.expect(body.id).to.eql(pm.collectionVariables.get('id')); pm.expect(body.count).to.eql(body.observations.length); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/observations/{{id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["observations", "{{id}}"]
+            },
+            "description": "Observations for one id. Returns JSON 404 when the id is absent."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Series",
+      "item": [
+        {
+          "name": "List series",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns counted series', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(body.series.length); pm.expect(body.count).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/series",
+              "host": ["{{baseUrl}}"],
+              "path": ["series"]
+            },
+            "description": "Per-id and unit series summaries with readings, comparisons, flag counts and first-to-last change percent."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Changes",
+      "item": [
+        {
+          "name": "List material changes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns counted changes', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(body.changes.length); pm.expect(body.threshold_percent).to.eql(10); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/changes",
+              "host": ["{{baseUrl}}"],
+              "path": ["changes"]
+            },
+            "description": "Material percent changes at or above the active threshold, with previous and current values."
+          }
+        }
+      ]
+    }
+  ]
+}

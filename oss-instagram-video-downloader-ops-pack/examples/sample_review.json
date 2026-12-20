@@ -1,0 +1,134 @@
+{
+  "generated_by": "reelops 1.0.0",
+  "product": "Instagram video insights review for n8n (manual kit)",
+  "threshold_percent": 10,
+  "summary": {
+    "observations": 12,
+    "series": 3,
+    "comparisons": 9,
+    "material_changes": 5,
+    "within_threshold": 4,
+    "duplicates_skipped": 0,
+    "increases": 3,
+    "decreases": 2,
+    "top_increase": {
+      "id": "reel-101",
+      "entity_name": "Studio reel 101",
+      "unit": "plays",
+      "captured_at": "2026-01-02T09:00:00Z",
+      "change_percent": 20
+    },
+    "top_decrease": {
+      "id": "reel-101",
+      "entity_name": "Studio reel 101",
+      "unit": "plays",
+      "captured_at": "2026-01-04T09:00:00Z",
+      "change_percent": -25
+    }
+  },
+  "series": [
+    {
+      "id": "post-201",
+      "entity_name": "Carousel post 201",
+      "unit": "plays",
+      "readings": 4,
+      "comparisons": 3,
+      "flag_count": 1,
+      "first_captured_at": "2026-01-01T09:00:00Z",
+      "last_captured_at": "2026-01-04T09:00:00Z",
+      "first_video_plays": 800,
+      "last_video_plays": 720,
+      "change_percent": -10
+    },
+    {
+      "id": "reel-101",
+      "entity_name": "Studio reel 101",
+      "unit": "plays",
+      "readings": 4,
+      "comparisons": 3,
+      "flag_count": 2,
+      "first_captured_at": "2026-01-01T09:00:00Z",
+      "last_captured_at": "2026-01-04T09:00:00Z",
+      "first_video_plays": 5000,
+      "last_video_plays": 4500,
+      "change_percent": -10
+    },
+    {
+      "id": "reel-102",
+      "entity_name": "Studio reel 102",
+      "unit": "plays",
+      "readings": 4,
+      "comparisons": 3,
+      "flag_count": 2,
+      "first_captured_at": "2026-01-01T09:00:00Z",
+      "last_captured_at": "2026-01-04T09:00:00Z",
+      "first_video_plays": 1200,
+      "last_video_plays": 1500,
+      "change_percent": 25
+    }
+  ],
+  "changes": [
+    {
+      "id": "post-201",
+      "entity_name": "Carousel post 201",
+      "video_plays": 720,
+      "unit": "plays",
+      "captured_at": "2026-01-03T09:00:00Z",
+      "previous": 800,
+      "change_percent": -10,
+      "direction": "decrease",
+      "summary": "post-201 -10.00% (2026-01-02T09:00:00Z -> 2026-01-03T09:00:00Z)"
+    },
+    {
+      "id": "reel-101",
+      "entity_name": "Studio reel 101",
+      "video_plays": 6000,
+      "unit": "plays",
+      "captured_at": "2026-01-02T09:00:00Z",
+      "previous": 5000,
+      "change_percent": 20,
+      "direction": "increase",
+      "summary": "reel-101 +20.00% (2026-01-01T09:00:00Z -> 2026-01-02T09:00:00Z)"
+    },
+    {
+      "id": "reel-101",
+      "entity_name": "Studio reel 101",
+      "video_plays": 4500,
+      "unit": "plays",
+      "captured_at": "2026-01-04T09:00:00Z",
+      "previous": 6000,
+      "change_percent": -25,
+      "direction": "decrease",
+      "summary": "reel-101 -25.00% (2026-01-03T09:00:00Z -> 2026-01-04T09:00:00Z)"
+    },
+    {
+      "id": "reel-102",
+      "entity_name": "Studio reel 102",
+      "video_plays": 1320,
+      "unit": "plays",
+      "captured_at": "2026-01-02T09:00:00Z",
+      "previous": 1200,
+      "change_percent": 10,
+      "direction": "increase",
+      "summary": "reel-102 +10.00% (2026-01-01T09:00:00Z -> 2026-01-02T09:00:00Z)"
+    },
+    {
+      "id": "reel-102",
+      "entity_name": "Studio reel 102",
+      "video_plays": 1500,
+      "unit": "plays",
+      "captured_at": "2026-01-04T09:00:00Z",
+      "previous": 1300,
+      "change_percent": 15.38,
+      "direction": "increase",
+      "summary": "reel-102 +15.38% (2026-01-03T09:00:00Z -> 2026-01-04T09:00:00Z)"
+    }
+  ],
+  "attribution": {
+    "product": "Instagram video insights review for n8n (manual kit)",
+    "pack": "Instagram Video Downloader Ops Pack",
+    "price_usd": "59.00",
+    "starter_repo": "https://github.com/benthepythondev00/oss-instagram-video-downloader-ops-pack",
+    "paid_pack_url": "https://benthepythondev.gumroad.com/l/hngpcu?utm_source=cli_report&utm_medium=oss_starter&utm_campaign=instagram-video-downloader-ops-pack"
+  }
+}
