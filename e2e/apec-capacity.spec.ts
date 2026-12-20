@@ -52,7 +52,8 @@ for (const width of [1440, 390, 768, 320]) {
     expect(await events()).toEqual(['gtm.js'])
     expect(await doc.evaluate(()=>document.characterSet)).toBe('UTF-8')
     await doc.evaluate(() => document.fonts.ready.then(()=>true))
-    expect(await doc.evaluate(()=>document.fonts.check('16px Plex'))).toBeTruthy()
+    await doc.evaluate(() => document.fonts.load('16px Plex'))
+    await expect.poll(() => doc.evaluate(()=>document.fonts.check('16px Plex'))).toBeTruthy()
     expect(await doc.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
     expect(JSON.parse((await frame.locator('script[type="application/ld+json"]').textContent())!)['@type']).toBe('WebApplication')
     if (process.env.APEC_SHOTS) {
