@@ -1,0 +1,641 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Google Maps Ops Business Audit API",
+    "version": "1.0.0",
+    "description": "Local read-only HTTP API served by mapsops.py serve. Returns scored Google Maps business rows with profile completeness, category and city review and rating medians, review tiers, opportunity score, next action and data-quality flags. Zero dependencies. Start it with: python3 mapsops.py serve examples/businesses.csv --port 8765",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/boyksz"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local server started by mapsops.py serve"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Businesses",
+      "description": "Scored Google Maps business rows"
+    },
+    {
+      "name": "Summary",
+      "description": "Aggregate snapshot metrics"
+    },
+    {
+      "name": "Schema",
+      "description": "Input and output JSON Schema"
+    },
+    {
+      "name": "Health",
+      "description": "Server status"
+    }
+  ],
+  "paths": {
+    "/businesses": {
+      "get": {
+        "operationId": "listBusinesses",
+        "tags": [
+          "Businesses"
+        ],
+        "summary": "List every scored Google Maps business",
+        "description": "Returns all rows from the CSV with profile score, category and city medians, review tier, opportunity score, next action and flags.",
+        "responses": {
+          "200": {
+            "description": "Scored business rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "businesses"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "businesses": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ScoredBusiness"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "count": 1,
+                  "businesses": [
+                    {
+                      "place_id": "GM-1004",
+                      "name": "Riverside Brew Corner",
+                      "city": "Austin",
+                      "category": "Coffee Shop",
+                      "rating": null,
+                      "review_count": 0,
+                      "state": "TX",
+                      "phone": null,
+                      "website": null,
+                      "address": "300 Riverside Dr",
+                      "has_hours": false,
+                      "latitude": 30.251,
+                      "longitude": -97.738,
+                      "captured_at": "2026-12-01",
+                      "category_city_median_reviews": 41,
+                      "category_city_median_rating": 4.5,
+                      "profile_score": 40,
+                      "reviews_gap": -41,
+                      "rating_gap": null,
+                      "review_tier": "none",
+                      "opportunity_score": 70,
+                      "next_action": "complete_profile",
+                      "flags": [
+                        "missing_phone",
+                        "missing_website",
+                        "missing_hours",
+                        "missing_rating",
+                        "low_reviews",
+                        "no_reviews",
+                        "below_market_reviews"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/businesses/{place_id}": {
+      "get": {
+        "operationId": "getBusiness",
+        "tags": [
+          "Businesses"
+        ],
+        "summary": "Get one scored business by place_id",
+        "parameters": [
+          {
+            "name": "place_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "place_id from the loaded CSV"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One scored business row",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoredBusiness"
+                },
+                "example": {
+                  "place_id": "GM-1004",
+                  "name": "Riverside Brew Corner",
+                  "city": "Austin",
+                  "category": "Coffee Shop",
+                  "rating": null,
+                  "review_count": 0,
+                  "state": "TX",
+                  "phone": null,
+                  "website": null,
+                  "address": "300 Riverside Dr",
+                  "has_hours": false,
+                  "latitude": 30.251,
+                  "longitude": -97.738,
+                  "captured_at": "2026-12-01",
+                  "category_city_median_reviews": 41,
+                  "category_city_median_rating": 4.5,
+                  "profile_score": 40,
+                  "reviews_gap": -41,
+                  "rating_gap": null,
+                  "review_tier": "none",
+                  "opportunity_score": 70,
+                  "next_action": "complete_profile",
+                  "flags": [
+                    "missing_phone",
+                    "missing_website",
+                    "missing_hours",
+                    "missing_rating",
+                    "low_reviews",
+                    "no_reviews",
+                    "below_market_reviews"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "place_id is not in the loaded CSV",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "not_found",
+                  "place_id": "GM-9999"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "tags": [
+          "Summary"
+        ],
+        "summary": "Get aggregate snapshot metrics",
+        "description": "Returns medians, flag counts, category-and-city groups and the top opportunities.",
+        "responses": {
+          "200": {
+            "description": "Snapshot summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                },
+                "example": {
+                  "businesses_scored": 14,
+                  "cities": 4,
+                  "categories": 3,
+                  "average_rating": 4.47,
+                  "total_reviews": 1294,
+                  "median_reviews": 58,
+                  "average_profile_score": 91.1,
+                  "flag_counts": {
+                    "missing_phone": 1,
+                    "missing_website": 1,
+                    "missing_address": 1,
+                    "missing_hours": 2,
+                    "missing_coordinates": 2,
+                    "missing_rating": 2,
+                    "low_reviews": 3,
+                    "no_reviews": 2,
+                    "below_market_reviews": 7,
+                    "rating_risk": 2,
+                    "below_market_rating": 5,
+                    "duplicate_phone": 2,
+                    "duplicate_website": 2
+                  },
+                  "group_summary": [
+                    {
+                      "category": "Auto Repair",
+                      "city": "Denver",
+                      "businesses": 2,
+                      "median_reviews": 54,
+                      "median_rating": 4.2,
+                      "average_profile_score": 100.0
+                    },
+                    {
+                      "category": "Coffee Shop",
+                      "city": "Austin",
+                      "businesses": 4,
+                      "median_reviews": 41,
+                      "median_rating": 4.5,
+                      "average_profile_score": 85.0
+                    }
+                  ],
+                  "top_opportunities": [
+                    {
+                      "place_id": "GM-1004",
+                      "name": "Riverside Brew Corner",
+                      "city": "Austin",
+                      "category": "Coffee Shop",
+                      "opportunity_score": 70,
+                      "next_action": "complete_profile",
+                      "flags": [
+                        "missing_phone",
+                        "missing_website",
+                        "missing_hours",
+                        "missing_rating",
+                        "low_reviews",
+                        "no_reviews",
+                        "below_market_reviews"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "tags": [
+          "Schema"
+        ],
+        "summary": "Get input and output JSON Schema",
+        "description": "Returns JSON Schema for one business input row and one scored output row.",
+        "responses": {
+          "200": {
+            "description": "Input and output schemas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "input_schema",
+                    "output_schema"
+                  ],
+                  "properties": {
+                    "input_schema": {
+                      "type": "object"
+                    },
+                    "output_schema": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health check",
+        "description": "Returns status ok when the local server is running.",
+        "responses": {
+          "200": {
+            "description": "Server status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "service",
+                    "version"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok",
+                  "service": "google-maps-ops",
+                  "version": "1.0.0"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ScoredBusiness": {
+        "type": "object",
+        "required": [
+          "place_id",
+          "name",
+          "city",
+          "category",
+          "rating",
+          "review_count",
+          "profile_score",
+          "opportunity_score",
+          "review_tier",
+          "next_action",
+          "flags"
+        ],
+        "properties": {
+          "place_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "rating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "review_count": {
+            "type": "integer"
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_hours": {
+            "type": "boolean"
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "captured_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category_city_median_reviews": {
+            "type": "number"
+          },
+          "category_city_median_rating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "profile_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "reviews_gap": {
+            "type": "number"
+          },
+          "rating_gap": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "review_tier": {
+            "type": "string",
+            "enum": [
+              "none",
+              "low",
+              "building",
+              "established",
+              "authority"
+            ]
+          },
+          "opportunity_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "next_action": {
+            "type": "string",
+            "enum": [
+              "complete_profile",
+              "reputation_response",
+              "request_first_reviews",
+              "grow_reviews",
+              "monitor"
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "Summary": {
+        "type": "object",
+        "required": [
+          "businesses_scored",
+          "cities",
+          "categories",
+          "average_rating",
+          "total_reviews",
+          "median_reviews",
+          "average_profile_score",
+          "flag_counts",
+          "group_summary",
+          "top_opportunities"
+        ],
+        "properties": {
+          "businesses_scored": {
+            "type": "integer"
+          },
+          "cities": {
+            "type": "integer"
+          },
+          "categories": {
+            "type": "integer"
+          },
+          "average_rating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "total_reviews": {
+            "type": "integer"
+          },
+          "median_reviews": {
+            "type": "number"
+          },
+          "average_profile_score": {
+            "type": "number"
+          },
+          "flag_counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "group_summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "category",
+                "city",
+                "businesses",
+                "median_reviews",
+                "median_rating",
+                "average_profile_score"
+              ],
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "businesses": {
+                  "type": "integer"
+                },
+                "median_reviews": {
+                  "type": "number"
+                },
+                "median_rating": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "average_profile_score": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "top_opportunities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "place_id",
+                "name",
+                "city",
+                "category",
+                "opportunity_score",
+                "next_action",
+                "flags"
+              ],
+              "properties": {
+                "place_id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "opportunity_score": {
+                  "type": "integer"
+                },
+                "next_action": {
+                  "type": "string"
+                },
+                "flags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "place_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

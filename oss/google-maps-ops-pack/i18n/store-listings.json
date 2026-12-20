@@ -1,0 +1,458 @@
+{
+  "de": {
+    "locale": "de",
+    "native_name": "Deutsch",
+    "docs_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/de.md",
+    "llms_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/llms/de.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/boyksz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de",
+    "price_usd": 79,
+    "product_title": "Google Maps Ops Pack: manuelle n8n-Änderungsprüfung für Richtungsanfragen, 450 synthetische Beobachtungen & Setup-Guide",
+    "subtitle": "Manuelles n8n-Prüfungs-Kit für Google-Maps-Richtungsanfragen (79 USD einmalig)",
+    "meta_title": "Google Maps Ops Pack (n8n-Änderungsprüfung + 450-Zeilen-CSV) | 79 USD",
+    "meta_description": "Manuelles n8n-Prüfungs-Kit: inaktiver 3-Node-Workflow, 450 synthetische Beobachtungen, erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 79 USD einmalig.",
+    "summary": "Manuelles Operations-Kit für Local-SEO- und Agenturteams, die aufeinanderfolgende Google-Maps-Richtungsanfragen nach ID und Einheit vergleichen, Änderungen ab 10 % in n8n markieren und in Tabellen oder Notion prüfen.",
+    "whats_inside": [
+      "Inaktiver 3-Node-n8n-Workflow (review_workflow.json), der aufeinanderfolgende Beobachtungen nach ID und Einheit vergleicht und Änderungen ab 10 % in beide Richtungen markiert",
+      "CSV mit 450 synthetischen Beobachtungen (observations.csv; id, entity_name, direction_requests, unit, captured_at) und expected.csv mit zwei geprüften Beispielmarkierungen (+20 % und -25 %)",
+      "Prüf-Arbeitsblatt (review_queue.csv) für die Sichtung in Tabellen oder Notion mit Status, Quellrevision, Prüfer, Entscheidung und Prüfhinweis",
+      "Zeitbudget-Rechner (time_budget.csv) mit funktionierender Formel =B2*B3/60*B4-B5; bei 120 Prüfungen, 5 Minuten Ersparnis, 30 USD pro Stunde und 50 USD Kosten ergibt sich 250 USD",
+      "Setup-Anleitung (START_HERE.md) für Import, Feldzuordnung und Grenzen; das ursprüngliche Archiv bleibt als Referenz im ZIP",
+      "Ursprüngliches Archiv (google-maps-ops-pack.zip) nur als Referenz: sein Workflow hat leere Einstellungen; nutze die neue Anleitung und den neuen Workflow"
+    ],
+    "honest_limits": "Kein Live-Feed, Scraper, Downloader, geplanter Sync und keine angebundene Google-Sheets-Integration im ZIP. Eigene zugelassene Exporte oder die 450 synthetischen Beobachtungen werden verwendet. Das ursprüngliche Archiv bleibt als Referenz erhalten und sein Workflow hat leere Einstellungen; nutze die neue Anleitung und den neuen Workflow. Manuelle Änderungsprüfung, kein automatisches Monitoring. Mit KI-Unterstützung erstellt.",
+    "tags": [
+      "google maps ops pack",
+      "google maps standort export pruefung",
+      "richtungsanfragen n8n",
+      "n8n workflow vorlage deutsch",
+      "n8n aenderungspruefung",
+      "450 synthetische beobachtungen",
+      "google maps csv vorlage",
+      "review arbeitsblatt notion",
+      "zeitbudget rechner csv",
+      "manueller n8n workflow",
+      "local seo ops vorlage",
+      "google maps daten pruefung"
+    ],
+    "cta_label": "Google Maps Ops Pack für 79 USD einmalig holen",
+    "price_display": "79 USD (Einmalzahlung)",
+    "labels": {
+      "locale": "Sprache",
+      "product_url": "Produkt-URL",
+      "price": "Preis",
+      "docs_url": "Lokalisierte Doku-URL",
+      "starter_repo": "Kostenloses MIT-Starter-Repo",
+      "meta_title": "Meta-Titel",
+      "meta_description": "Meta-Beschreibung",
+      "subtitle": "Untertitel",
+      "store_description": "Shop-Beschreibung",
+      "included": "Im 79-USD-ZIP enthalten",
+      "limits": "Grenzen und Umfang",
+      "cta": "Zum Kauf",
+      "search_tags": "Suchbegriffe",
+      "faq": "AEO / Käufer-Fragen und Antworten"
+    },
+    "faqs": [
+      {
+        "q": "Was enthält das 79-USD-Paket?",
+        "a": "Das START-HERE-ZIP enthält START_HERE.md, review_workflow.json (inaktiver 3-Node-n8n-Workflow), observations.csv mit 450 synthetischen Beobachtungen, expected.csv mit zwei geprüften Markierungen (+20 % und -25 %), review_queue.csv als Prüf-Arbeitsblatt für Tabellen oder Notion und time_budget.csv mit der Formel =B2*B3/60*B4-B5. Das ursprüngliche Archiv bleibt als Referenz im ZIP, sein Workflow hat leere Einstellungen."
+      },
+      {
+        "q": "Scrapt das Paket Google Maps oder verbindet es Google Sheets?",
+        "a": "Nein. Das ZIP enthält keinen Live-Feed, Scraper, Downloader, geplanten Sync und keine angebundene Google-Sheets-Integration. Die 450 Beobachtungen sind synthetisch. Für eigene Daten verbindest du einen CSV-Reader und ordnest Felder zu. Der Workflow ist standardmäßig inaktiv und wird manuell gestartet."
+      },
+      {
+        "q": "Wie markiert der n8n-Workflow eine wesentliche Änderung?",
+        "a": "Er vergleicht aufeinanderfolgende Beobachtungen pro id und unit, sortiert nach captured_at, und markiert Änderungen ab 10 % (einschließlich) in beide Richtungen. Ein unveränderter Wert erzeugt keine Markierung. Beispiel: West branch 1 startet bei 200 Anfragen, steigt auf 240 (+20 %), bleibt bei 240 und fällt auf 180 (-25 %). Widersprüchliche Werte zum gleichen Zeitpunkt beenden den Lauf, und eine einzelne Beobachtung hat keinen Vergleich. Die Schwelle minimumPercent lässt sich bearbeiten."
+      },
+      {
+        "q": "Gibt es eine kostenlose CLI für Google-Maps-Unternehmensdaten?",
+        "a": "Ja. mapsops.py ist eine MIT-lizenzierte Python-3.9+-CLI und lokale JSON-API. Sie bewertet einen Google-Maps-Unternehmens-Snapshot als CSV mit Profil-Score, Medianwerten je Kategorie und Stadt, Bewertungsstufen, Flags und next_action und besteht 37 Tests auf GitHub. Das optionale 79-USD-Paket ist davon getrennt."
+      },
+      {
+        "q": "Wie nutze ich meinen eigenen Export?",
+        "a": "Ordne eine stabile id, einen beschreibenden entity_name, eine positive numerische direction_requests, eine einheitliche unit (requests) und captured_at als ISO-Zeitstempel mit Zeitzone zu. Ersetze Sample observations durch einen CSV-Reader. Nutze denselben Unternehmensstandort und dieselbe Zeitraumlänge und prüfe Schließungen sowie Änderungen der Öffnungszeiten. Importiere time_budget.csv mit aktivierten Formeln; 120 Prüfungen, 5 Minuten Ersparnis, 30 USD pro Stunde und 50 USD Kosten ergeben 250 USD."
+      }
+    ]
+  },
+  "es": {
+    "locale": "es",
+    "native_name": "Español",
+    "docs_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/es.md",
+    "llms_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/llms/es.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/boyksz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es",
+    "price_usd": 79,
+    "product_title": "Google Maps Ops Pack: revisión manual de cambios de solicitudes de indicaciones en n8n, 450 observaciones sintéticas y guía de configuración",
+    "subtitle": "Kit manual de revisión de cambios en n8n para solicitudes de indicaciones de Google Maps (79 USD pago único)",
+    "meta_title": "Google Maps Ops Pack (revisión de cambios n8n + CSV de 450 filas) | 79 USD",
+    "meta_description": "Kit manual de revisión de cambios en n8n: flujo inactivo de 3 nodos, 450 observaciones sintéticas, marcas esperadas, hoja de revisión, calculadora de tiempo y guía de configuración. 79 USD pago único.",
+    "summary": "Kit operativo manual para equipos de SEO local y agencias que comparan observaciones consecutivas de solicitudes de indicaciones de Google Maps por id y unidad, marcan cambios del 10 % o más en n8n y los revisan en hojas de cálculo o Notion.",
+    "whats_inside": [
+      "Flujo de trabajo n8n inactivo de 3 nodos (review_workflow.json) que compara observaciones consecutivas por id y unidad y marca cambios del 10 % o más en cualquier dirección",
+      "CSV con 450 observaciones sintéticas (observations.csv; id, entity_name, direction_requests, unit, captured_at) y expected.csv con dos marcas de ejemplo verificadas (+20 % y -25 %)",
+      "Hoja de revisión (review_queue.csv) para hojas de cálculo o Notion con estado, revisión de origen, revisor, decisión y comprobación",
+      "Calculadora de presupuesto de tiempo (time_budget.csv) con fórmula funcional =B2*B3/60*B4-B5; con 120 revisiones, 5 minutos ahorrados, 30 USD por hora y 50 USD de costos da 250 USD",
+      "Guía de configuración (START_HERE.md) para importar, mapear campos y conocer los límites; el archivo original permanece como referencia en el ZIP",
+      "Archivo original (google-maps-ops-pack.zip) solo como referencia: su flujo tiene ajustes vacíos; usa la nueva guía y el nuevo flujo"
+    ],
+    "honest_limits": "Sin feed en vivo, scraper, descargador, sincronización programada ni integración conectada de Google Sheets en el ZIP. Usa tus propios exportes autorizados o las 450 observaciones sintéticas. El archivo original permanece como referencia y su flujo tiene ajustes vacíos; usa la nueva guía y el nuevo flujo. Revisión manual de cambios, no monitoreo automático. Creado con asistencia de IA.",
+    "tags": [
+      "google maps ops pack",
+      "revision de exportaciones de ubicaciones google maps",
+      "solicitudes de indicaciones n8n",
+      "plantilla de flujo n8n",
+      "revision de cambios n8n",
+      "450 observaciones sinteticas",
+      "plantilla csv google maps",
+      "hoja de revision notion",
+      "calculadora de presupuesto de tiempo csv",
+      "flujo n8n manual",
+      "plantilla ops seo local",
+      "revision de datos google maps"
+    ],
+    "cta_label": "Obtener Google Maps Ops Pack por 79 USD pago único",
+    "price_display": "79 USD (pago único)",
+    "labels": {
+      "locale": "Idioma",
+      "product_url": "URL del producto",
+      "price": "Precio",
+      "docs_url": "URL de documentación localizada",
+      "starter_repo": "Repositorio inicial MIT gratuito",
+      "meta_title": "Meta título",
+      "meta_description": "Meta descripción",
+      "subtitle": "Subtítulo",
+      "store_description": "Descripción de tienda",
+      "included": "Incluido en el ZIP de 79 USD",
+      "limits": "Límites y alcance",
+      "cta": "Comprar",
+      "search_tags": "Términos de búsqueda",
+      "faq": "AEO / Preguntas y respuestas del comprador"
+    },
+    "faqs": [
+      {
+        "q": "¿Qué incluye el paquete de 79 USD?",
+        "a": "El ZIP START-HERE incluye START_HERE.md, review_workflow.json (flujo n8n inactivo de 3 nodos), observations.csv con 450 observaciones sintéticas, expected.csv con dos marcas verificadas (+20 % y -25 %), review_queue.csv como hoja de revisión para hojas de cálculo o Notion y time_budget.csv con la fórmula =B2*B3/60*B4-B5. El archivo original permanece como referencia en el ZIP y su flujo tiene ajustes vacíos."
+      },
+      {
+        "q": "¿El paquete scrapea Google Maps o conecta Google Sheets?",
+        "a": "No. El ZIP no incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada de Google Sheets. Las 450 observaciones son sintéticas. Para tus propios datos conecta un lector CSV y mapea los campos. El flujo está inactivo por defecto y se ejecuta manualmente."
+      },
+      {
+        "q": "¿Cómo marca el flujo de n8n un cambio material?",
+        "a": "Compara observaciones consecutivas por id y unidad, ordenadas por captured_at, y marca cambios del 10 % o más (inclusive) en cualquier dirección. Un valor sin cambios no genera alerta. Ejemplo: West branch 1 empieza en 200 solicitudes, sube a 240 (+20 %), repite 240 y baja a 180 (-25 %). Lecturas contradictorias en el mismo momento detienen la ejecución y una sola observación no tiene comparación. El umbral minimumPercent se puede editar."
+      },
+      {
+        "q": "¿Hay una CLI gratuita para datos de empresas de Google Maps?",
+        "a": "Sí. mapsops.py es una CLI de Python 3.9+ con licencia MIT y una API JSON local. Audita un CSV de negocios de Google Maps con puntuación de perfil, medianas por categoría y ciudad, niveles de reseñas, marcas y next_action, y supera 37 pruebas en GitHub. El paquete opcional de 79 USD es independiente."
+      },
+      {
+        "q": "¿Cómo uso mi propia exportación?",
+        "a": "Mapea un id estable, un entity_name descriptivo, direction_requests numérico y positivo, una unidad coherente (requests) y captured_at como marca ISO con zona horaria. Reemplaza Sample observations por un lector CSV. Usa la misma ubicación y duración del periodo y revisa cierres y cambios de horario. Importa time_budget.csv con las fórmulas activadas; 120 revisiones, 5 minutos ahorrados, 30 USD por hora y 50 USD de costos dan 250 USD."
+      }
+    ]
+  },
+  "fr": {
+    "locale": "fr",
+    "native_name": "Français",
+    "docs_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/fr.md",
+    "llms_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/llms/fr.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/boyksz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr",
+    "price_usd": 79,
+    "product_title": "Google Maps Ops Pack : revue manuelle des changements de demandes d'itinéraire dans n8n, 450 observations synthétiques et guide de configuration",
+    "subtitle": "Kit manuel de revue des changements n8n pour les demandes d'itinéraire Google Maps (79 USD paiement unique)",
+    "meta_title": "Google Maps Ops Pack (revue de changements n8n + CSV de 450 lignes) | 79 USD",
+    "meta_description": "Kit manuel de revue des changements n8n : workflow inactif de 3 nœuds, 450 observations synthétiques, alertes attendues, feuille de revue, calculateur de temps et guide de configuration. 79 USD paiement unique.",
+    "summary": "Kit opérationnel manuel pour les équipes SEO local et agences qui comparent des observations consécutives de demandes d'itinéraire Google Maps par id et unité, signalent les changements de 10 % ou plus dans n8n et les examinent dans un tableur ou Notion.",
+    "whats_inside": [
+      "Workflow n8n inactif de 3 nœuds (review_workflow.json) qui compare des observations consécutives par id et unité et signale les changements de 10 % ou plus dans les deux sens",
+      "CSV de 450 observations synthétiques (observations.csv ; id, entity_name, direction_requests, unit, captured_at) et expected.csv avec deux alertes d'exemple vérifiées (+20 % et -25 %)",
+      "Feuille de revue (review_queue.csv) pour tableur ou Notion avec statut, révision source, relecteur, décision et contrôle",
+      "Calculateur de budget temps (time_budget.csv) avec une formule fonctionnelle =B2*B3/60*B4-B5 ; pour 120 revues, 5 minutes économisées, 30 USD par heure et 50 USD de coûts, le résultat est 250 USD",
+      "Guide de configuration (START_HERE.md) pour l'import, le mappage des champs et les limites ; l'archive d'origine reste dans le ZIP pour référence",
+      "Archive d'origine (google-maps-ops-pack.zip) en référence seulement : son workflow a des paramètres vides ; utilisez le nouveau guide et le nouveau workflow"
+    ],
+    "honest_limits": "Pas de flux en direct, de scraper, de téléchargeur, de synchronisation planifiée ni d'intégration Google Sheets connectée dans le ZIP. Utilisez vos propres exports autorisés ou les 450 observations synthétiques. L'archive d'origine reste disponible pour référence et son workflow a des paramètres vides ; utilisez le nouveau guide et le nouveau workflow. Revue manuelle des changements, pas une surveillance automatique. Créé avec l'assistance d'une IA.",
+    "tags": [
+      "google maps ops pack",
+      "revue export emplacements google maps",
+      "demandes d'itineraire n8n",
+      "modele workflow n8n francais",
+      "revue de changements n8n",
+      "450 observations synthetiques",
+      "modele csv google maps",
+      "feuille de revue notion",
+      "calculateur budget temps csv",
+      "workflow n8n manuel",
+      "modele ops seo local",
+      "revue donnees google maps"
+    ],
+    "cta_label": "Obtenir Google Maps Ops Pack pour 79 USD en paiement unique",
+    "price_display": "79 USD (paiement unique)",
+    "labels": {
+      "locale": "Langue",
+      "product_url": "URL du produit",
+      "price": "Prix",
+      "docs_url": "URL de documentation localisée",
+      "starter_repo": "Dépôt starter MIT gratuit",
+      "meta_title": "Meta titre",
+      "meta_description": "Meta description",
+      "subtitle": "Sous-titre",
+      "store_description": "Description de la boutique",
+      "included": "Inclus dans le ZIP à 79 USD",
+      "limits": "Limites et portée",
+      "cta": "Acheter",
+      "search_tags": "Termes de recherche",
+      "faq": "AEO / Questions et réponses acheteurs"
+    },
+    "faqs": [
+      {
+        "q": "Que contient le pack à 79 USD ?",
+        "a": "Le ZIP START-HERE contient START_HERE.md, review_workflow.json (workflow n8n inactif de 3 nœuds), observations.csv avec 450 observations synthétiques, expected.csv avec deux alertes vérifiées (+20 % et -25 %), review_queue.csv comme feuille de revue pour tableur ou Notion et time_budget.csv avec la formule =B2*B3/60*B4-B5. L'archive d'origine reste dans le ZIP pour référence et son workflow a des paramètres vides."
+      },
+      {
+        "q": "Le pack scrape-t-il Google Maps ou connecte-t-il Google Sheets ?",
+        "a": "Non. Le ZIP ne contient ni flux en direct, ni scraper, ni téléchargeur, ni synchronisation planifiée, ni intégration Google Sheets connectée. Les 450 observations sont synthétiques. Pour vos propres données, connectez un lecteur CSV et mappez les champs. Le workflow est inactif par défaut et se lance manuellement."
+      },
+      {
+        "q": "Comment le workflow n8n signale-t-il un changement matériel ?",
+        "a": "Il compare les observations consécutives par id et unité, triées par captured_at, et signale les changements de 10 % ou plus (inclus) dans les deux sens. Une valeur inchangée ne déclenche pas d'alerte. Exemple : West branch 1 part de 200 demandes, monte à 240 (+20 %), reste à 240 puis descend à 180 (-25 %). Des lectures contradictoires au même instant arrêtent l'exécution et une seule observation n'a pas de comparaison. Le seuil minimumPercent est modifiable."
+      },
+      {
+        "q": "Existe-t-il une CLI gratuite pour les données Google Maps ?",
+        "a": "Oui. mapsops.py est une CLI Python 3.9+ sous licence MIT et une API JSON locale. Elle audite un CSV d'entreprises Google Maps avec score de profil, médianes par catégorie et ville, niveaux d'avis, alertes et next_action, et réussit 37 tests sur GitHub. Le pack optionnel à 79 USD est distinct."
+      },
+      {
+        "q": "Comment utiliser ma propre exportation ?",
+        "a": "Mappez un id stable, un entity_name descriptif, un direction_requests numérique positif, une unité cohérente (requests) et captured_at comme horodatage ISO avec fuseau horaire. Remplacez Sample observations par un lecteur CSV. Utilisez le même emplacement et la même durée de période, puis vérifiez fermetures et horaires. Importez time_budget.csv avec les formules activées ; 120 revues, 5 minutes économisées, 30 USD par heure et 50 USD de coûts donnent 250 USD."
+      }
+    ]
+  },
+  "pt-BR": {
+    "locale": "pt-BR",
+    "native_name": "Português (BR)",
+    "docs_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/pt-br.md",
+    "llms_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/llms/pt-br.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/boyksz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR",
+    "price_usd": 79,
+    "product_title": "Google Maps Ops Pack: revisão manual de mudanças em solicitações de rotas no n8n, 450 observações sintéticas e guia de configuração",
+    "subtitle": "Kit manual de revisão de mudanças no n8n para solicitações de rotas do Google Maps (79 USD em pagamento único)",
+    "meta_title": "Google Maps Ops Pack (revisão de mudanças n8n + CSV com 450 linhas) | 79 USD",
+    "meta_description": "Kit manual de revisão de mudanças no n8n: fluxo inativo de 3 nós, 450 observações sintéticas, alertas esperados, planilha de revisão, calculadora de tempo e guia de configuração. 79 USD em pagamento único.",
+    "summary": "Kit operacional manual para equipes de SEO local e agências que comparam observações consecutivas de solicitações de rotas do Google Maps por id e unidade, sinalizam mudanças de 10% ou mais no n8n e revisam tudo em planilhas ou Notion.",
+    "whats_inside": [
+      "Fluxo n8n inativo de 3 nós (review_workflow.json) que compara observações consecutivas por id e unidade e sinaliza mudanças de 10% ou mais nos dois sentidos",
+      "CSV com 450 observações sintéticas (observations.csv; id, entity_name, direction_requests, unit, captured_at) e expected.csv com dois alertas de exemplo verificados (+20% e -25%)",
+      "Planilha de revisão (review_queue.csv) para planilhas ou Notion com status, revisão de origem, revisor, decisão e checagem",
+      "Calculadora de orçamento de tempo (time_budget.csv) com fórmula funcional =B2*B3/60*B4-B5; com 120 revisões, 5 minutos economizados, 30 USD por hora e 50 USD de custos, o resultado é 250 USD",
+      "Guia de configuração (START_HERE.md) para importar, mapear campos e entender os limites; o arquivo original permanece como referência no ZIP",
+      "Arquivo original (google-maps-ops-pack.zip) apenas como referência: seu fluxo tem configurações vazias; use o novo guia e o novo fluxo"
+    ],
+    "honest_limits": "Sem feed ao vivo, scraper, downloader, sincronização agendada ou integração conectada do Google Sheets no ZIP. Use suas próprias exportações autorizadas ou as 450 observações sintéticas. O arquivo original permanece como referência e seu fluxo tem configurações vazias; use o novo guia e o novo fluxo. Revisão manual de mudanças, não monitoramento automático. Criado com auxílio de IA.",
+    "tags": [
+      "google maps ops pack",
+      "revisao de exportacao de locais google maps",
+      "solicitacoes de rotas n8n",
+      "modelo de workflow n8n",
+      "revisao de mudancas n8n",
+      "450 observacoes sinteticas",
+      "modelo csv google maps",
+      "planilha de revisao notion",
+      "calculadora de orcamento de tempo csv",
+      "workflow n8n manual",
+      "modelo ops seo local",
+      "revisao de dados google maps"
+    ],
+    "cta_label": "Obter o Google Maps Ops Pack por 79 USD em pagamento único",
+    "price_display": "79 USD (pagamento único)",
+    "labels": {
+      "locale": "Idioma",
+      "product_url": "URL do produto",
+      "price": "Preço",
+      "docs_url": "URL da documentação localizada",
+      "starter_repo": "Repositório inicial MIT gratuito",
+      "meta_title": "Meta título",
+      "meta_description": "Meta descrição",
+      "subtitle": "Subtítulo",
+      "store_description": "Descrição da loja",
+      "included": "Incluído no ZIP de 79 USD",
+      "limits": "Limites e escopo",
+      "cta": "Comprar",
+      "search_tags": "Termos de busca",
+      "faq": "AEO / Perguntas e respostas do comprador"
+    },
+    "faqs": [
+      {
+        "q": "O que está incluído no pacote de 79 USD?",
+        "a": "O ZIP START-HERE inclui START_HERE.md, review_workflow.json (fluxo n8n inativo de 3 nós), observations.csv com 450 observações sintéticas, expected.csv com dois alertas verificados (+20% e -25%), review_queue.csv como planilha de revisão para planilhas ou Notion e time_budget.csv com a fórmula =B2*B3/60*B4-B5. O arquivo original permanece como referência no ZIP e seu fluxo tem configurações vazias."
+      },
+      {
+        "q": "O pacote raspa o Google Maps ou conecta o Google Sheets?",
+        "a": "Não. O ZIP não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada do Google Sheets. As 450 observações são sintéticas. Para seus próprios dados, conecte um leitor CSV e mapeie os campos. O fluxo fica inativo por padrão e é executado manualmente."
+      },
+      {
+        "q": "Como o fluxo n8n sinaliza uma mudança material?",
+        "a": "Ele compara observações consecutivas por id e unidade, ordenadas por captured_at, e sinaliza mudanças de 10% ou mais (inclusive) nos dois sentidos. Um valor sem alteração não gera alerta. Exemplo: West branch 1 começa em 200 solicitações, sobe para 240 (+20%), repete 240 e cai para 180 (-25%). Leituras conflitantes no mesmo momento interrompem a execução e uma única observação não tem comparação. O limite minimumPercent pode ser editado."
+      },
+      {
+        "q": "Existe uma CLI gratuita para dados de empresas do Google Maps?",
+        "a": "Sim. mapsops.py é uma CLI Python 3.9+ com licença MIT e uma API JSON local. Ela audita um CSV de empresas do Google Maps com pontuação de perfil, medianas por categoria e cidade, níveis de avaliações, sinalizações e next_action, e passa em 37 testes no GitHub. O pacote opcional de 79 USD é separado."
+      },
+      {
+        "q": "Como uso minha própria exportação?",
+        "a": "Mapeie um id estável, um entity_name descritivo, direction_requests numérico e positivo, uma unidade consistente (requests) e captured_at como timestamp ISO com fuso horário. Substitua Sample observations por um leitor CSV. Use o mesmo local e a mesma duração do período e verifique fechamentos e mudanças de horário. Importe time_budget.csv com as fórmulas ativadas; 120 revisões, 5 minutos economizados, 30 USD por hora e 50 USD de custos resultam em 250 USD."
+      }
+    ]
+  },
+  "ja": {
+    "locale": "ja",
+    "native_name": "日本語",
+    "docs_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ja.md",
+    "llms_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/llms/ja.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/boyksz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ja",
+    "price_usd": 79,
+    "product_title": "Google Maps Ops Pack: n8n で経路リクエストの変更を手動レビュー、合成観測 450 件とセットアップガイド",
+    "subtitle": "Google マップ経路リクエスト向け n8n 手動変更レビューキット（79 USD 買い切り）",
+    "meta_title": "Google Maps Ops Pack（n8n 変更レビュー + 450 行 CSV）| 79 USD",
+    "meta_description": "n8n 手動変更レビューキット：非アクティブな 3 ノードワークフロー、合成観測 450 件、期待されるフラグ、レビュー用ワークシート、時間予算計算ツール、セットアップガイド。79 USD 買い切り。",
+    "summary": "Google マップの経路リクエスト観測を id と unit ごとに並べ、10% 以上の変更を n8n でフラグ付けし、スプレッドシートや Notion で確認したいローカル SEO チームや代理店向けの手動運用キット。",
+    "whats_inside": [
+      "非アクティブな 3 ノード n8n ワークフロー（review_workflow.json）。連続する観測を id と unit ごとに比較し、10% 以上の変化を両方向でフラグ付け",
+      "合成観測 450 件の CSV（observations.csv。id、entity_name、direction_requests、unit、captured_at）と、検証済みの例 2 件（+20% と -25%）を載せた expected.csv",
+      "スプレッドシートまたは Notion 用のレビュー用ワークシート（review_queue.csv）。status、source_revision、reviewer、decision、review_check を記録",
+      "動作する数式 =B2*B3/60*B4-B5 を含む時間予算計算ツール（time_budget.csv）。月 120 件、1 件 5 分削減、時給 30 USD、経費 50 USD で 250 USD",
+      "インポート、フィールド対応、制限を説明するセットアップガイド（START_HERE.md）。元のアーカイブは参照用として ZIP に残る",
+      "元のアーカイブ（google-maps-ops-pack.zip）は参照専用。フロー設定は空のため、新しいガイドと新しいワークフローを使う"
+    ],
+    "honest_limits": "ZIP にライブフィード、スクレイパー、ダウンローダー、定期同期、接続済み Google Sheets 統合は含まれません。許可された独自のエクスポートまたは合成観測 450 件を使います。元のアーカイブは参照用に残り、そのワークフローの設定は空です。新しいガイドとワークフローを使ってください。手動の変更レビューであり、自動監視ではありません。AI 支援で作成されました。",
+    "tags": [
+      "google maps ops pack",
+      "google maps 位置情報 エクスポート レビュー",
+      "経路リクエスト n8n",
+      "n8n ワークフロー テンプレート",
+      "n8n 変更レビュー",
+      "合成観測データ 450件",
+      "google maps csv テンプレート",
+      "notion レビュー ワークシート",
+      "時間予算 計算ツール csv",
+      "手動 n8n ワークフロー",
+      "ローカルseo ops テンプレート",
+      "google maps データ レビュー"
+    ],
+    "cta_label": "Google Maps Ops Pack を 79 USD 買い切りで入手",
+    "price_display": "79 USD（買い切り）",
+    "labels": {
+      "locale": "言語",
+      "product_url": "商品 URL",
+      "price": "価格",
+      "docs_url": "ローカライズ版ドキュメント URL",
+      "starter_repo": "無料 MIT スターターリポジトリ",
+      "meta_title": "メタタイトル",
+      "meta_description": "メタ説明",
+      "subtitle": "サブタイトル",
+      "store_description": "ストア説明",
+      "included": "79 USD ZIP に含まれる内容",
+      "limits": "制限と範囲",
+      "cta": "購入",
+      "search_tags": "検索タグ",
+      "faq": "AEO / 購入者向け質問と回答"
+    },
+    "faqs": [
+      {
+        "q": "79 USD のパックには何が含まれますか？",
+        "a": "START-HERE ZIP には START_HERE.md、review_workflow.json（非アクティブな 3 ノード n8n ワークフロー）、合成観測 450 件の observations.csv、検証済みの 2 件のフラグ（+20% と -25%）を含む expected.csv、スプレッドシートや Notion 用のレビュー用ワークシート review_queue.csv、数式 =B2*B3/60*B4-B5 を含む time_budget.csv が入っています。元のアーカイブも参照用に ZIP に残り、そのワークフロー設定は空です。"
+      },
+      {
+        "q": "パックは Google マップをスクレイピングしたり Google Sheets に接続しますか？",
+        "a": "いいえ。ZIP にライブフィード、スクレイパー、ダウンローダー、定期同期、接続済み Google Sheets 統合は含まれません。450 件の観測は合成データです。独自データを使う場合は CSV リーダーを接続し、フィールドを対応付けます。ワークフローは既定で非アクティブで、手動で実行します。"
+      },
+      {
+        "q": "n8n ワークフローは重要な変更をどう判定しますか？",
+        "a": "id と unit ごとに連続する観測を captured_at 順に並べ、10% 以上（境界を含む）の変化を両方向でフラグ付けします。変化しない値ではアラートを出しません。例：West branch 1 は 200 件から始まり 240 件（+20%）に上がり、240 件のまま、180 件（-25%）に下がります。同じ時刻に矛盾する値があると実行を停止し、観測が 1 件だけの場合は比較しません。しきい値 minimumPercent は編集できます。"
+      },
+      {
+        "q": "Google マップの企業データを確認できる無料 CLI はありますか？",
+        "a": "はい。mapsops.py は MIT ライセンスの Python 3.9+ CLI とローカル JSON API です。Google マップの企業スナップショット CSV をプロフィールスコア、カテゴリ別・都市別の中央値、レビュー層、フラグ、next_action で監査し、GitHub 上で 37 件のテストを通過しています。任意の 79 USD パックは別商品です。"
+      },
+      {
+        "q": "自分のエクスポートを使うには？",
+        "a": "安定した id、説明的な entity_name、正の数値 direction_requests、統一した unit（requests）、タイムゾーン付き ISO タイムスタンプの captured_at を対応付けます。Sample observations を CSV リーダーに置き換えます。同じ店舗の場所と期間の長さを使い、休業や営業時間の変更を確認してください。time_budget.csv を数式有効でインポートします。月 120 件、1 件 5 分削減、時給 30 USD、経費 50 USD で 250 USD になります。"
+      }
+    ]
+  },
+  "ko": {
+    "locale": "ko",
+    "native_name": "한국어",
+    "docs_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ko.md",
+    "llms_url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/llms/ko.txt",
+    "checkout_url": "https://benthepythondev.gumroad.com/l/boyksz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ko",
+    "price_usd": 79,
+    "product_title": "Google Maps Ops Pack: n8n 길찾기 요청 변경 수동 검토, 합성 관측 450개 및 설정 가이드",
+    "subtitle": "Google 지도 길찾기 요청용 n8n 수동 변경 검토 키트(79 USD 일회성 결제)",
+    "meta_title": "Google Maps Ops Pack(n8n 변경 검토 + 450행 CSV) | 79 USD",
+    "meta_description": "n8n 수동 변경 검토 키트: 비활성 3노드 워크플로, 합성 관측 450개, 예상 플래그, 검토 워크시트, 시간 예산 계산기, 설정 가이드. 79 USD 일회성 결제.",
+    "summary": "Google 지도 길찾기 요청 관측을 id와 unit별로 비교하고, 10% 이상 변경을 n8n에서 표시하며, 스프레드시트나 Notion에서 검토하려는 로컬 SEO 팀과 대행사를 위한 수동 운영 키트입니다.",
+    "whats_inside": [
+      "비활성 3노드 n8n 워크플로(review_workflow.json): 연속 관측을 id와 unit별로 비교하고 양방향 10% 이상 변화를 표시",
+      "합성 관측 450개 CSV(observations.csv: id, entity_name, direction_requests, unit, captured_at)와 검증된 예시 두 건(+20%, -25%)이 담긴 expected.csv",
+      "스프레드시트 또는 Notion용 검토 워크시트(review_queue.csv): status, source_revision, reviewer, decision, review_check 기록",
+      "작동하는 수식 =B2*B3/60*B4-B5이 포함된 시간 예산 계산기(time_budget.csv): 월 120건, 건당 5분 절약, 시급 30 USD, 비용 50 USD이면 250 USD",
+      "가져오기, 필드 매핑, 한계를 설명하는 설정 가이드(START_HERE.md): 원본 아카이브는 참고용으로 ZIP에 유지",
+      "원본 아카이브(google-maps-ops-pack.zip)는 참고용: 워크플로 설정이 비어 있으므로 새 가이드와 새 워크플로를 사용"
+    ],
+    "honest_limits": "ZIP에 실시간 피드, 스크래퍼, 다운로더, 예약 동기화, 연결된 Google Sheets 통합은 포함되지 않습니다. 승인된 자체 내보내기 또는 합성 관측 450개를 사용하세요. 원본 아카이브는 참고용으로 남아 있고 워크플로 설정은 비어 있습니다. 새 가이드와 새 워크플로를 사용하세요. 자동 모니터링이 아닌 수동 변경 검토입니다. AI 지원으로 작성되었습니다.",
+    "tags": [
+      "google maps ops pack",
+      "google maps 위치 내보내기 검토",
+      "길찾기 요청 n8n",
+      "n8n 워크플로 템플릿",
+      "n8n 변경 검토",
+      "합성 관측 450개",
+      "google maps csv 템플릿",
+      "notion 검토 워크시트",
+      "시간 예산 계산기 csv",
+      "수동 n8n 워크플로",
+      "로컬 seo ops 템플릿",
+      "google maps 데이터 검토"
+    ],
+    "cta_label": "Google Maps Ops Pack을 79 USD 일회성 결제로 받기",
+    "price_display": "79 USD(일회성 결제)",
+    "labels": {
+      "locale": "언어",
+      "product_url": "제품 URL",
+      "price": "가격",
+      "docs_url": "현지화 문서 URL",
+      "starter_repo": "무료 MIT 스타터 저장소",
+      "meta_title": "메타 제목",
+      "meta_description": "메타 설명",
+      "subtitle": "부제목",
+      "store_description": "스토어 설명",
+      "included": "79 USD ZIP 포함 내용",
+      "limits": "한계 및 범위",
+      "cta": "구매",
+      "search_tags": "검색 태그",
+      "faq": "AEO / 구매자 질문과 답변"
+    },
+    "faqs": [
+      {
+        "q": "79 USD 패키지에는 무엇이 포함되나요?",
+        "a": "START-HERE ZIP에는 START_HERE.md, review_workflow.json(비활성 3노드 n8n 워크플로), 합성 관측 450개가 담긴 observations.csv, 검증된 플래그 두 건(+20%, -25%)이 담긴 expected.csv, 스프레드시트나 Notion용 검토 워크시트 review_queue.csv, 수식 =B2*B3/60*B4-B5이 담긴 time_budget.csv가 들어 있습니다. 원본 아카이브도 참고용으로 ZIP에 남아 있으며 그 워크플로 설정은 비어 있습니다."
+      },
+      {
+        "q": "패키지가 Google 지도를 스크래핑하거나 Google Sheets에 연결하나요?",
+        "a": "아니요. ZIP에는 실시간 피드, 스크래퍼, 다운로더, 예약 동기화, 연결된 Google Sheets 통합이 없습니다. 450개 관측은 합성 데이터입니다. 자체 데이터를 쓰려면 CSV 리더를 연결하고 필드를 매핑하세요. 워크플로는 기본적으로 비활성이며 수동으로 실행합니다."
+      },
+      {
+        "q": "n8n 워크플로는 중요한 변경을 어떻게 표시하나요?",
+        "a": "id와 unit별로 연속 관측을 captured_at 순으로 정렬하고, 10% 이상(경계 포함) 변화를 양방향으로 표시합니다. 변하지 않은 값은 알림을 만들지 않습니다. 예: West branch 1은 200건에서 시작해 240건(+20%)으로 오르고, 240건으로 유지되다가 180건(-25%)으로 내려갑니다. 같은 시각에 값이 충돌하면 실행을 멈추고, 관측이 하나뿐이면 비교하지 않습니다. 임계값 minimumPercent를 수정할 수 있습니다."
+      },
+      {
+        "q": "Google 지도 비즈니스 데이터를 검토하는 무료 CLI가 있나요?",
+        "a": "네. mapsops.py는 MIT 라이선스 Python 3.9+ CLI와 로컬 JSON API입니다. Google 지도 비즈니스 스냅샷 CSV를 프로필 점수, 카테고리 및 도시별 중앙값, 리뷰 등급, 플래그, next_action으로 검토하며 GitHub에서 37개 테스트를 통과합니다. 별도의 79 USD 패키지와는 독립적입니다."
+      },
+      {
+        "q": "자체 내보내기는 어떻게 사용하나요?",
+        "a": "안정적인 id, 설명적인 entity_name, 양수 숫자 direction_requests, 일관된 unit(requests), 시간대가 포함된 ISO 타임스탬프 captured_at을 매핑하세요. Sample observations를 CSV 리더로 바꿉니다. 같은 매장 위치와 기간 길이를 사용하고 휴무 및 영업시간 변경을 확인하세요. time_budget.csv를 수식이 활성화된 상태로 가져오세요. 월 120건, 건당 5분 절약, 시급 30 USD, 비용 50 USD이면 250 USD입니다."
+      }
+    ]
+  }
+}

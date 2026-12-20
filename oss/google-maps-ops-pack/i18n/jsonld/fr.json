@@ -1,0 +1,107 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Google Maps Ops Pack (revue de changements n8n + CSV de 450 lignes) | 79 USD",
+      "description": "Kit manuel de revue des changements n8n : workflow inactif de 3 nœuds, 450 observations synthétiques, alertes attendues, feuille de revue, calculateur de temps et guide de configuration. 79 USD paiement unique.",
+      "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/fr.md",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/oss/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Google Maps Ops CLI gratuite",
+      "description": "Outil en ligne de commande Python 3.9+ et API HTTP locale en lecture seule qui valide un CSV d'entreprises Google Maps, calcule les scores de profil et d'opportunité, les médianes par catégorie et ville, les niveaux d'avis, les drapeaux et les actions suivantes, puis écrit CSV enrichi, Markdown et JSON.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/fr.md",
+      "inLanguage": "fr",
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/README.md"
+      },
+      "featureList": [
+        "Auditer un CSV d'entreprises Google Maps avec Python 3.9+ sans dépendance",
+        "Valider place IDs en double, notes, nombres d'avis, téléphones, coordonnées et dates",
+        "Calculer profile_score de 0 à 100 et les médianes d'avis et de notes par catégorie et ville",
+        "Attribuer opportunity_score jusqu'à 100, next_action et 13 drapeaux de qualité de données",
+        "Écrire un CSV enrichi, un résumé Markdown et du JSON noté",
+        "Servir /businesses, /businesses/{place_id}, /summary, /schema et /health en local",
+        "Inclure OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json et llms.txt",
+        "Exécuter 37 tests unitaires, CLI et HTTP sur Python 3.9 à 3.12"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "La CLI mapsops est-elle vraiment gratuite ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. La CLI et l'API JSON locale sont sous licence MIT et fonctionnent sans compte, clé API, quota ni appel réseau. Le Google Maps Ops Pack optionnel sur Gumroad est un achat unique séparé de 79 USD avec un workflow n8n inactif de 3 nœuds pour la revue des changements, 450 observations synthétiques, expected.csv, une feuille de revue, un calculateur de budget temps et un guide de configuration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelles colonnes CSV mapsops demande-t-il ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les colonnes requises sont place_id, name, city, category, rating et review_count. Les colonnes optionnelles sont state, phone, website, address, has_hours, latitude, longitude et captured_at (YYYY-MM-DD). Toute colonne supplémentaire est conservée dans le CSV enrichi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment sont calculés les scores et les drapeaux ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "profile_score additionne catégorie 10, téléphone 15, site web 15, adresse 15, horaires 10, coordonnées 10, région 5, note présente 10 et au moins un avis 10, jusqu'à 100. opportunity_score additionne missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15 et below_market_rating 5, plafonné à 100. Les médianes sont groupées par catégorie et ville."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "mapsops scrape-t-il Google Maps ou téléverse-t-il mes données ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Il lit uniquement le CSV fourni, écrit seulement dans les chemins de sortie choisis et démarre un serveur HTTP local uniquement avec serve. Il n'appelle ni Google, ni Apify, ni un autre service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que contient le Google Maps Ops Pack à 79 USD ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La fiche Gumroad actuelle contient un ZIP START-HERE avec START_HERE.md, review_workflow.json (workflow n8n inactif de 3 nœuds), observations.csv (450 observations synthétiques), expected.csv (deux alertes vérifiées, +20 % et -25 %), review_queue.csv (feuille pour tableur ou Notion) et time_budget.csv (formule =B2*B3/60*B4-B5). L'archive d'origine reste pour référence avec des paramètres de workflow vides. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou Google Sheets connecté n'est inclus. Créé avec l'assistance d'une IA."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Google Maps Ops Pack",
+          "item": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/README.md"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Français",
+          "item": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/fr.md"
+        }
+      ]
+    }
+  ]
+}

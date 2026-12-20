@@ -1,0 +1,107 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Google Maps Ops Pack(n8n 변경 검토 + 450행 CSV) | 79 USD",
+      "description": "n8n 수동 변경 검토 키트: 비활성 3노드 워크플로, 합성 관측 450개, 예상 플래그, 검토 워크시트, 시간 예산 계산기, 설정 가이드. 79 USD 일회성 결제.",
+      "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ko.md",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/oss/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "무료 Google Maps Ops CLI",
+      "description": "Google 지도 비즈니스 스냅샷 CSV를 검증하고 프로필 및 기회 점수, 카테고리와 도시별 중앙값, 리뷰 등급, 플래그, 다음 작업을 계산해 확장 CSV, Markdown, JSON을 작성하는 Python 3.9+ 명령줄 도구와 로컬 읽기 전용 HTTP API.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ko.md",
+      "inLanguage": "ko",
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/README.md"
+      },
+      "featureList": [
+        "Python 3.9+와 추가 의존성 없이 Google 지도 비즈니스 스냅샷 CSV 검토",
+        "중복 place ID, 평점, 리뷰 수, 전화번호 길이, 좌표, 날짜 검증",
+        "profile_score를 0에서 100으로 계산하고 카테고리와 도시별 리뷰 및 평점 중앙값 산출",
+        "opportunity_score를 최대 100으로 설정하고 next_action과 13개 데이터 품질 플래그 부여",
+        "확장 CSV, Markdown 요약, 채점 JSON 작성",
+        "/businesses, /businesses/{place_id}, /summary, /schema, /health를 로컬에서 제공",
+        "OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json, llms.txt 포함",
+        "Python 3.9부터 3.12까지 37개 단위, CLI, HTTP API 테스트 실행"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "mapsops CLI는 정말 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. CLI와 로컬 JSON API는 MIT 라이선스이며 계정, API 키, 할당량, 네트워크 호출 없이 실행됩니다. Gumroad의 선택형 Google Maps Ops Pack은 별도의 79 USD 일회성 구매로, 비활성 3노드 n8n 변경 검토 워크플로, 합성 관측 450개, expected.csv, 검토 워크시트, 시간 예산 계산기, 설정 가이드가 포함됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "mapsops에는 어떤 CSV 열이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "필수 열은 place_id, name, city, category, rating, review_count입니다. 선택 열은 state, phone, website, address, has_hours, latitude, longitude, captured_at(YYYY-MM-DD)입니다. 추가 열은 확장 CSV에 유지됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "점수와 플래그는 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "profile_score는 카테고리 10, 전화 15, 웹사이트 15, 주소 15, 영업시간 10, 좌표 10, 주 5, 평점 있음 10, 리뷰 1개 이상 10을 더하며 최대 100입니다. opportunity_score는 missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15, below_market_rating 5를 더하며 100으로 제한됩니다. 중앙값은 카테고리와 도시로 묶습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "mapsops가 Google 지도를 스크래핑하거나 데이터를 업로드하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 전달한 CSV만 읽고 선택한 출력 경로에만 쓰며 serve를 실행할 때만 루프백 HTTP 서버를 시작합니다. Google, Apify 또는 다른 서비스를 호출하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "79 USD Google Maps Ops Pack에는 무엇이 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현재 Gumroad 리스팅에는 START-HERE ZIP이 포함되며 START_HERE.md, review_workflow.json(비활성 3노드 n8n 워크플로), observations.csv(합성 관측 450개), expected.csv(검증된 플래그 두 건, +20%와 -25%), review_queue.csv(스프레드시트 또는 Notion용 워크시트), time_budget.csv(수식 =B2*B3/60*B4-B5)가 들어 있습니다. 원본 아카이브는 워크플로 설정이 빈 상태로 참고용으로 남습니다. 실시간 피드, 스크래퍼, 다운로더, 예약 동기화, 연결된 Google Sheets 통합은 포함되지 않습니다. AI 지원으로 작성되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Google Maps Ops Pack",
+          "item": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/README.md"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "한국어",
+          "item": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ko.md"
+        }
+      ]
+    }
+  ]
+}

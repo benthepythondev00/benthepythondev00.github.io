@@ -1,0 +1,107 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Google Maps Ops Pack（n8n 変更レビュー + 450 行 CSV）| 79 USD",
+      "description": "n8n 手動変更レビューキット：非アクティブな 3 ノードワークフロー、合成観測 450 件、期待されるフラグ、レビュー用ワークシート、時間予算計算ツール、セットアップガイド。79 USD 買い切り。",
+      "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ja.md",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/oss/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "無料 Google Maps Ops CLI",
+      "description": "Google マップのビジネススナップショット CSV を検証し、プロフィールスコアと機会スコア、カテゴリ別・都市別の中央値、レビュー層、フラグ、次のアクションを計算して、拡張 CSV、Markdown、JSON を書き出す Python 3.9+ のコマンドラインツールとローカル読み取り専用 HTTP API。",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux, macOS, Windows",
+      "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ja.md",
+      "inLanguage": "ja",
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/README.md"
+      },
+      "featureList": [
+        "Python 3.9+ と追加依存なしで Google マップのビジネススナップショット CSV を監査",
+        "重複 place ID、評価、レビュー数、電話番号の長さ、座標、日付を検証",
+        "profile_score を 0 から 100 で計算し、カテゴリ別・都市別のレビューと評価の中央値を算出",
+        "opportunity_score を最大 100 で設定し、next_action と 13 種類のデータ品質フラグを付与",
+        "拡張 CSV、Markdown サマリー、採点済み JSON を書き出す",
+        "/businesses、/businesses/{place_id}、/summary、/schema、/health をローカルで提供",
+        "OpenAPI 3.1、Postman Collection v2.1、SKILL.md、context7.json、llms.txt を同梱",
+        "Python 3.9 から 3.12 で 37 件のユニット、CLI、HTTP API テストを実行"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "mapsops CLI は本当に無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。CLI とローカル JSON API は MIT ライセンスで、アカウント、API キー、割り当て、ネットワーク呼び出しなしで動作します。Gumroad の任意の Google Maps Ops Pack は別の 79 USD 買い切り商品で、非アクティブな 3 ノード n8n 変更レビューワークフロー、合成観測 450 件、expected.csv、レビュー用ワークシート、時間予算計算ツール、セットアップガイドが含まれます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "mapsops に必要な CSV 列は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "必須列は place_id、name、city、category、rating、review_count です。任意列は state、phone、website、address、has_hours、latitude、longitude、captured_at（YYYY-MM-DD）です。追加列は拡張 CSV に保持されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スコアとフラグはどう計算されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "profile_score はカテゴリ 10、電話 15、ウェブサイト 15、住所 15、営業時間 10、座標 10、州 5、評価あり 10、レビュー 1 件以上 10 を加え、最大 100 です。opportunity_score は missing_phone 15、missing_website 15、missing_address 5、missing_hours 5、missing_coordinates 5、no_reviews 15、low_reviews 10、below_market_reviews 10、rating_risk 15、below_market_rating 5 を加え、100 で上限になります。中央値はカテゴリと都市ごとにグループ化します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "mapsops は Google マップをスクレイピングしたりデータをアップロードしたりしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。渡された CSV だけを読み、指定した出力パスにだけ書き、serve を実行したときだけループバック HTTP サーバーを起動します。Google、Apify、その他のサービスは呼び出しません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "79 USD の Google Maps Ops Pack には何が含まれますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "現在の Gumroad リスティングには START-HERE ZIP が含まれ、START_HERE.md、review_workflow.json（非アクティブな 3 ノード n8n ワークフロー）、observations.csv（合成観測 450 件）、expected.csv（検証済みフラグ 2 件、+20% と -25%）、review_queue.csv（スプレッドシートや Notion 用ワークシート）、time_budget.csv（数式 =B2*B3/60*B4-B5）が入ります。元のアーカイブはフロー設定が空の状態で参照用に残ります。ライブフィード、スクレイパー、ダウンローダー、定期同期、接続済み Google Sheets 統合は含まれません。AI 支援で作成されました。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Google Maps Ops Pack",
+          "item": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/README.md"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "日本語",
+          "item": "https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ja.md"
+        }
+      ]
+    }
+  ]
+}
