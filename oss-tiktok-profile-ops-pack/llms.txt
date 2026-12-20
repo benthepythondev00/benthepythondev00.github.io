@@ -1,0 +1,82 @@
+# TikTok Profile Ops Pack: free starter CLI (tiktok-ops)
+
+> tiktok-ops is a free MIT-licensed Python CLI that audits a TikTok profile snapshot CSV or JSON export for likes per video, view and like rates, posting recency and operational flags, reviews metric observations for material percent changes, and serves scored rows from a local read-only JSON API.
+
+## Quick facts
+
+- Repository and source: https://github.com/benthepythondev00/oss-tiktok-profile-ops-pack
+- Paid pack ($59 one-time): https://benthepythondev.gumroad.com/l/zookrm?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=tiktok-profile-ops-pack
+- License: MIT
+- Requirements: Python 3.9+, standard library only
+- Agent skill: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/SKILL.md
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/postman_collection.json
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/apis.json
+
+## Quickstart
+
+```bash
+python3 tiktok_ops.py audit examples/profile_snapshots.csv --as-of 2026-12-15 --csv reports/audit.csv --md reports/summary.md --json reports/report.json
+python3 tiktok_ops.py changes examples/pack_schema_sample.csv --threshold 10 --json reports/changes.json
+python3 tiktok_ops.py serve examples/profile_snapshots.csv --port 8765 --as-of 2026-12-15
+python3 tiktok_ops.py payback
+```
+
+## Commands
+
+- `audit INPUT [--as-of YYYY-MM-DD] [--high-views N] [--min-view-rate PCT] [--stale-days N] [--csv PATH] [--md PATH] [--json PATH] [--quiet]`: scores profile snapshots and writes the enriched CSV, Markdown summary and JSON report.
+- `changes INPUT [--threshold PCT] [--csv PATH] [--md PATH] [--json PATH] [--quiet]`: flags material percent changes between consecutive observations per id and unit.
+- `serve INPUT [--port 8765] [--as-of YYYY-MM-DD]`: local read-only JSON API.
+- `payback`: monthly time savings, net savings, payback days and first-year net for the $59 pack defaults.
+- `scaffold DIR [--force]`: copies the two example CSV files.
+
+## Audit input schema
+
+Required: `profile_id`, `username`, `captured_at`. Optional: `display_name`, `profile_url`, `followers`, `following`, `likes`, `videos`, `avg_views`, `avg_likes`, `verified`, `last_post_date`, `bio`. Aliases are matched case-insensitively, with spaces, hyphens and slashes treated as underscores. Extra columns are preserved in the enriched CSV.
+
+Computed columns: `likes_per_video`, `avg_view_rate_pct`, `avg_like_rate_pct`, `days_since_last_post`, `flags`.
+
+Formulas: `likes_per_video = likes / videos`; `avg_view_rate_pct = avg_views / followers * 100`; `avg_like_rate_pct = avg_likes / avg_views * 100`; `days_since_last_post = as_of - last_post_date`. Each rate is blank when its denominator is missing or 0.
+
+Flags: `future_post_date`, `missing_profile_url`, `invalid_profile_url`, `missing_followers`, `zero_followers`, `missing_videos`, `zero_videos`, `missing_avg_views`, `low_view_rate`, `high_views`, `no_post_date`, `stale_profile`, `inactive_profile`.
+
+## Change review schema
+
+Required: `id`, `entity_name`, `metric_value`, `currency`, `captured_at`. Group by `(id, currency)`, sort by `captured_at`, and compute `change_percent = (value - previous) / previous * 100` rounded half-up to 2 decimals. A change is material when the absolute percent change is at or above `--threshold` (default 10). Duplicate identical observations are ignored and counted. Conflicting values at the same timestamp stop the run with the line number. `metric_value` must be greater than 0. `currency` is a 1 to 12 character unit code such as `USD`, `VIEWS` or `AVG_VIEWS`.
+
+## Outputs
+
+- `audit --csv`: enriched rows with canonical columns, extra columns and computed columns.
+- `audit --md`: Markdown summary with counts, totals, averages, top profile and flag counts.
+- `audit --json`: `generated_by`, `as_of`, `summary`, `profiles`, `attribution`.
+- `changes --csv`: material changes only.
+- `changes --md`: Markdown change review.
+- `changes --json`: `generated_by`, `summary`, `changes`, `attribution`.
+
+## Local API routes
+
+`GET /profiles`, `GET /profiles/{profile_id}`, `GET /summary`, `GET /schema`, `GET /health`.
+
+OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/openapi-3.1.json
+
+Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/postman_collection.json
+
+Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/SKILL.md
+
+APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/apis.json
+
+## Committed examples
+
+- `examples/profile_snapshots.csv` and `examples/sample_report.json`: 12 fictional profiles at 2026-12-15, total followers 244,000, average followers 22,181.82, total likes 5,071,500, total videos 675, average views per video 38,690.91, 2 high-view profiles, top profile TT-1012 (98,000 followers).
+- `examples/pack_schema_sample.csv` and `examples/sample_changes.json`: 10 observations, 3 series, 7 comparisons, 4 material changes at 10% threshold (2 up, 2 down), top increase +20.00% (`maker-profile-1`), top decrease -25.00% (`maker-profile-1`).
+- `payback` defaults: 600 records, $65/hour, 1 minute per record, $50 monthly cost, $59 pack: 10.00 hours saved, $650.00 labor savings, $600.00 net monthly, 2.95 day payback, $7,141.00 first-year net.
+
+## Limits
+
+No scraping, no TikTok or ByteDance API calls, no cookie use, no posting, no messages and no hosted storage. The example rows are fictional. Average view and like rates come from the averages supplied in the input rows. The tool is not affiliated with TikTok or ByteDance. Flag thresholds are operational heuristics. The local API binds 127.0.0.1 only and has no authentication.
+
+## Paid pack
+
+The $59 one-time TikTok Profile Ops Pack adds a 400-row structured sample dataset, an importable 3-node n8n workflow, a Notion workspace blueprint, an ROI spreadsheet calculator and a setup playbook:
+https://benthepythondev.gumroad.com/l/zookrm?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=tiktok-profile-ops-pack

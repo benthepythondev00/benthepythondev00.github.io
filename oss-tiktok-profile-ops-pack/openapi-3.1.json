@@ -1,0 +1,332 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TikTok Profile Ops Local API",
+    "version": "1.0.0",
+    "description": "Local read-only HTTP API served by tiktok_ops.py serve. Returns scored TikTok profile snapshots with likes_per_video, avg_view_rate_pct, avg_like_rate_pct, days_since_last_post and flags, plus summary counts. Zero dependencies. Start it with: python3 tiktok_ops.py serve examples/profile_snapshots.csv --port 8765",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/zookrm"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local server started by tiktok_ops.py serve"
+    }
+  ],
+  "tags": [
+    {"name": "Profiles", "description": "Scored TikTok profile snapshots"},
+    {"name": "Summary", "description": "Aggregate snapshot counts"},
+    {"name": "Schema", "description": "Input CSV schema"},
+    {"name": "Health", "description": "Server status"}
+  ],
+  "paths": {
+    "/profiles": {
+      "get": {
+        "operationId": "listProfiles",
+        "tags": ["Profiles"],
+        "summary": "List every scored profile snapshot",
+        "description": "Returns every snapshot row from the input with computed metrics and flags in input order.",
+        "responses": {
+          "200": {
+            "description": "Scored profile snapshots",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "profiles"],
+                  "properties": {
+                    "count": {"type": "integer"},
+                    "profiles": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/ProfileSnapshot"}
+                    }
+                  }
+                },
+                "example": {
+                  "count": 12,
+                  "profiles": [
+                    {
+                      "profile_id": "TT-1001",
+                      "username": "fictional_maker_1",
+                      "display_name": "Fictional Maker One",
+                      "profile_url": "https://www.tiktok.com/@fictional_maker_1",
+                      "captured_at": "2026-12-15T09:00:00Z",
+                      "followers": 12500,
+                      "following": 180,
+                      "likes": 240000,
+                      "videos": 60,
+                      "avg_views": 18000,
+                      "avg_likes": 1400,
+                      "verified": "yes",
+                      "last_post_date": "2026-12-10",
+                      "likes_per_video": 4000.0,
+                      "avg_view_rate_pct": 144.0,
+                      "avg_like_rate_pct": 7.78,
+                      "days_since_last_post": 5,
+                      "flags": "",
+                      "bio": "Fictional sample profile: cozy desk setups"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profiles/{profile_id}": {
+      "get": {
+        "operationId": "getProfileById",
+        "tags": ["Profiles"],
+        "summary": "Get every scored snapshot for one profile_id",
+        "parameters": [
+          {
+            "name": "profile_id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "The profile_id value from the input.",
+            "example": "TT-1001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scored snapshots for the requested profile_id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["profile_id", "count", "profiles"],
+                  "properties": {
+                    "profile_id": {"type": "string"},
+                    "count": {"type": "integer"},
+                    "profiles": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/ProfileSnapshot"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Profile id not found",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"},
+                "example": {"error": "profile_not_found", "profile_id": "NO-SUCH"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "tags": ["Summary"],
+        "summary": "Get aggregate audit counts",
+        "description": "Totals and averages across the loaded snapshots, the top profile by followers, and counts per flag.",
+        "responses": {
+          "200": {
+            "description": "Audit summary",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ProfileSummary"},
+                "example": {
+                  "as_of": "2026-12-15",
+                  "snapshots_reviewed": 12,
+                  "profiles": 12,
+                  "unique_usernames": 12,
+                  "ignored_duplicates": 0,
+                  "earliest_snapshot": "2026-12-15T09:00:00Z",
+                  "latest_snapshot": "2026-12-15T09:00:00Z",
+                  "total_followers": 244000,
+                  "avg_followers": 22181.82,
+                  "total_likes": 5071500,
+                  "total_videos": 675,
+                  "avg_views_per_video": 38690.91,
+                  "high_views_profiles": 2,
+                  "top_profile": {
+                    "profile_id": "TT-1012",
+                    "username": "fictional_maker_12",
+                    "followers": 98000
+                  },
+                  "flag_counts": {
+                    "future_post_date": 1,
+                    "missing_profile_url": 1,
+                    "invalid_profile_url": 1,
+                    "missing_followers": 1,
+                    "zero_followers": 1,
+                    "zero_videos": 1,
+                    "missing_avg_views": 1,
+                    "low_view_rate": 1,
+                    "high_views": 2,
+                    "no_post_date": 1,
+                    "stale_profile": 1,
+                    "inactive_profile": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "tags": ["Schema"],
+        "summary": "Get the input column schema",
+        "description": "Required columns, optional columns, canonical output columns, computed columns, flags and header aliases.",
+        "responses": {
+          "200": {
+            "description": "Input schema",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/InputSchema"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": ["Health"],
+        "summary": "Check server health",
+        "description": "Server status with the loaded snapshot and profile counts.",
+        "responses": {
+          "200": {
+            "description": "Server is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "snapshots", "profiles"],
+                  "properties": {
+                    "status": {"type": "string"},
+                    "snapshots": {"type": "integer"},
+                    "profiles": {"type": "integer"}
+                  }
+                },
+                "example": {"status": "ok", "snapshots": 12, "profiles": 12}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProfileSnapshot": {
+        "type": "object",
+        "required": [
+          "profile_id",
+          "username",
+          "display_name",
+          "profile_url",
+          "captured_at",
+          "followers",
+          "following",
+          "likes",
+          "videos",
+          "avg_views",
+          "avg_likes",
+          "verified",
+          "last_post_date",
+          "likes_per_video",
+          "avg_view_rate_pct",
+          "avg_like_rate_pct",
+          "days_since_last_post",
+          "flags",
+          "bio"
+        ],
+        "properties": {
+          "profile_id": {"type": "string"},
+          "username": {"type": "string"},
+          "display_name": {"type": "string"},
+          "profile_url": {"type": "string"},
+          "captured_at": {"type": "string", "format": "date-time"},
+          "followers": {"type": ["integer", "null"]},
+          "following": {"type": ["integer", "null"]},
+          "likes": {"type": ["integer", "null"]},
+          "videos": {"type": ["integer", "null"]},
+          "avg_views": {"type": ["integer", "null"]},
+          "avg_likes": {"type": ["integer", "null"]},
+          "verified": {"type": "string", "enum": ["yes", "no"]},
+          "last_post_date": {"type": "string"},
+          "likes_per_video": {"type": ["number", "null"]},
+          "avg_view_rate_pct": {"type": ["number", "null"]},
+          "avg_like_rate_pct": {"type": ["number", "null"]},
+          "days_since_last_post": {"type": ["integer", "null"]},
+          "flags": {"type": "string"},
+          "bio": {"type": "string"}
+        },
+        "additionalProperties": true
+      },
+      "ProfileSummary": {
+        "type": "object",
+        "required": [
+          "as_of",
+          "snapshots_reviewed",
+          "profiles",
+          "unique_usernames",
+          "ignored_duplicates",
+          "total_followers",
+          "total_likes",
+          "total_videos",
+          "high_views_profiles",
+          "top_profile",
+          "flag_counts"
+        ],
+        "properties": {
+          "as_of": {"type": "string", "format": "date"},
+          "snapshots_reviewed": {"type": "integer"},
+          "profiles": {"type": "integer"},
+          "unique_usernames": {"type": "integer"},
+          "ignored_duplicates": {"type": "integer"},
+          "earliest_snapshot": {"type": ["string", "null"]},
+          "latest_snapshot": {"type": ["string", "null"]},
+          "total_followers": {"type": "integer"},
+          "avg_followers": {"type": ["number", "null"]},
+          "total_likes": {"type": "integer"},
+          "total_videos": {"type": "integer"},
+          "avg_views_per_video": {"type": ["number", "null"]},
+          "high_views_profiles": {"type": "integer"},
+          "top_profile": {"type": ["object", "null"]},
+          "flag_counts": {"type": "object", "additionalProperties": {"type": "integer"}}
+        }
+      },
+      "InputSchema": {
+        "type": "object",
+        "required": ["required_columns", "optional_columns", "canonical_columns", "computed_columns", "flags"],
+        "properties": {
+          "required_columns": {"type": "array", "items": {"type": "string"}},
+          "optional_columns": {"type": "array", "items": {"type": "string"}},
+          "canonical_columns": {"type": "array", "items": {"type": "string"}},
+          "count_fields": {"type": "array", "items": {"type": "string"}},
+          "computed_columns": {"type": "array", "items": {"type": "string"}},
+          "flags": {"type": "array", "items": {"type": "string"}},
+          "aliases": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"},
+          "profile_id": {"type": "string"}
+        }
+      }
+    }
+  }
+}
