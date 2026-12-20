@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Expired Domains Ops Pack: Offline-n8n-Trennung von Domain-Ablauf und Status | 59 USD",
+      "description": "Offline-n8n-Triage für Domain-Kandidaten: teilt 400 synthetische Zeilen in upcoming_expiry, status_changed und past_expiry_status_unconfirmed. 3 geprüfte Referenzergebnisse, Notion-Blueprint und Rechner. 59 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-expired-domains-ops-pack/landing/de.md",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-expired-domains-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Expired Domains Ops Pack: Offline-n8n-Trennung von Domain-Ablauf und Statuswechsel",
+      "description": "Offline-n8n-Kit für die Triage von Domain-Kandidaten. Enthält einen 3-Node-Workflow, 400 synthetische Zeilen mit domain, observed_date, status und expiry_date, 3 geprüfte Referenzergebnisse, einen Notion-Blueprint und einen Rechner. Eigene autorisierte Snapshot-Exporte mitbringen.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-expired-domains-ops-pack/landing/de.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/yvjml?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/yvjml"
+      ],
+      "inLanguage": "de",
+      "keywords": "abgelaufene domains, domain ablauf, domain status, n8n workflow, n8n vorlage, domain portfolio, seo ops, csv prüfung, domain drops, datenprüfung, notion blueprint, offline workflow",
+      "featureList": [
+        "Inaktiver 3-Node-n8n-Workflow expired-domains-ops-pack_workflow_v2.json für Domain Expiry and Status Split",
+        "Synthetische 400-Zeilen-Beispiel-CSV expired-domains-ops-pack_sample_400.csv mit den Spalten domain, observed_date, status und expiry_date",
+        "Erwartete Beispielausgabe expired-domains-ops-pack_expected_output.json mit 3 geprüften Referenzergebnissen",
+        "Notion-Workspace-Blueprint in NOTION_TEMPLATE.md mit 3 Prüfansichten",
+        "Tabellenrechner expired-domains-ops-pack_calculator.csv mit Formeln für gesparte Stunden und Nettoersparnis",
+        "Setup-Playbook und V2-ZIP V2-expired-domains-ops-pack.zip; das ursprüngliche Archiv bleibt als Referenz angehängt"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/yvjml?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist im V2-Kit für 59 USD enthalten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das V2-ZIP enthält einen inaktiven 3-Node-n8n-Workflow (expired-domains-ops-pack_workflow_v2.json), 400 synthetische Zeilen mit domain, observed_date, status und expiry_date, eine erwartete Ausgabe-JSON mit 3 geprüften Referenzergebnissen, einen Notion-Blueprint mit 3 Ansichten, einen Tabellenrechner und ein Setup-Playbook. Öffne zuerst das V2-ZIP; das ursprüngliche Archiv bleibt als Referenz angehängt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie entscheidet der Workflow über den Bucket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Er gruppiert Zeilen nach Domain und sortiert Snapshots nach observed_date. Ein Statuswechsel zwischen den letzten beiden Snapshots wird status_changed. Sonst wird ein Ablaufdatum vor dem beobachteten Datum zu past_expiry_status_unconfirmed, ein Ablauf innerhalb von 30 Tagen zu upcoming_expiry und spätere unveränderte Domains bleiben monitored_unchanged. Jeder Eintrag behält available_confirmed: false."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bedeutet ein Ablaufdatum, dass die Domain registrierbar ist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Ein Ablaufdatum allein belegt nie die Registrierungsverfügbarkeit. Jedes Ergebnis setzt available_confirmed auf false und ergänzt diesen Hinweis. Prüfe die Live-Verfügbarkeit beim Registrar separat; ein WHOIS/RDAP-Abfragetool oder eine Registrar-Kauf-Integration ist nicht enthalten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie führe ich die integrierte Stichprobe ohne Zugangsdaten aus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Öffne das V2-ZIP, importiere expired-domains-ops-pack_workflow_v2.json in n8n und lass den Workflow inaktiv. Führe Sample domain registry snapshots und dann Split upcoming expiry vs status changes aus. Vergleiche die 3 Ergebnisse mit expired-domains-ops-pack_expected_output.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Grenzen gelten und sind Live-Daten enthalten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es sind keine Live-Daten enthalten. Alle Domains und Daten in der Stichprobe sind synthetisch; es gibt keine WHOIS/RDAP-Abfrage, keine Registrar-Kauf-Integration, keinen Scraper und keine geplante Synchronisierung. Bringe deinen eigenen autorisierten CSV-Snapshot-Export mit und ordne die Spalten zu. Mit KI-Unterstützung erstellt und im Code geprüft."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Die integrierte Stichprobe ohne Zugangsdaten ausführen",
+      "inLanguage": "de",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Zuerst das V2-ZIP öffnen",
+          "text": "Nutze V2-expired-domains-ops-pack.zip und das zugehörige Setup-Playbook. Das ursprüngliche Archiv bleibt nur als Referenz angehängt."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "expired-domains-ops-pack_workflow_v2.json in n8n importieren",
+          "text": "Lass den Workflow inaktiv. Er nutzt nur integrierte n8n-Nodes und braucht keine Zugangsdaten oder externen API-Schlüssel."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Integrierte Stichprobe ausführen und 3 Ergebnisse prüfen",
+          "text": "Führe Sample domain registry snapshots und dann Split upcoming expiry vs status changes aus. Vergleiche die Ausgabe mit expired-domains-ops-pack_expected_output.json: alpha.example ist upcoming_expiry in 6 Tagen, beta.example ist status_changed bei -9 Tagen und gamma.example ist past_expiry_status_unconfirmed bei -18 Tagen."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Die Stichprobe durch eigenen CSV-Export ersetzen",
+          "text": "Ordne deinem autorisierten Export die Spalten domain, observed_date, status und expiry_date zu und teste zuerst mit der synthetischen 400-Zeilen-CSV. Importiere danach die Rechner-CSV mit aktivierter Formelauswertung und ersetze C2 bis C5 durch deine gemessenen Werte."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Expired Domains Ops Pack: offline n8n domain expiry and status split",
+          "item": "https://benthepythondev.gumroad.com/l/yvjml"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Deutsch",
+          "item": "https://benthepythondev00.github.io/i18n-expired-domains-ops-pack/landing/de.md"
+        }
+      ]
+    }
+  ]
+}

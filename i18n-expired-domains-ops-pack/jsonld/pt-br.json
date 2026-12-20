@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Expired Domains Ops Pack: triagem offline de vencimento e status no n8n | 59 USD",
+      "description": "Triagem offline de candidatos a domínio no n8n: divide 400 linhas sintéticas em upcoming_expiry, status_changed e past_expiry_status_unconfirmed. 3 resultados de referência, blueprint do Notion e calculadora. 59 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-expired-domains-ops-pack/landing/pt-br.md",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-expired-domains-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Expired Domains Ops Pack: triagem offline de vencimento e status de domínios no n8n",
+      "description": "Kit offline de triagem de candidatos a domínio para n8n. Inclui um fluxo de 3 nós, 400 linhas sintéticas com domain, observed_date, status e expiry_date, 3 resultados de referência verificados, um blueprint do Notion e uma calculadora. Traga sua própria exportação autorizada de instantâneos.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-expired-domains-ops-pack/landing/pt-br.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/yvjml?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/yvjml"
+      ],
+      "inLanguage": "pt-BR",
+      "keywords": "domínios expirados, expiração domínio, status de domínio, fluxo n8n, modelo n8n, carteira domínios, seo ops, revisão csv, queda domínios, validação dados, notion blueprint, fluxo offline",
+      "featureList": [
+        "Fluxo n8n inativo de 3 nós expired-domains-ops-pack_workflow_v2.json para Domain Expiry and Status Split",
+        "CSV de amostra sintética com 400 linhas expired-domains-ops-pack_sample_400.csv com as colunas domain, observed_date, status e expiry_date",
+        "Saída esperada expired-domains-ops-pack_expected_output.json com 3 resultados de referência verificados",
+        "Blueprint de espaço de trabalho no Notion em NOTION_TEMPLATE.md com 3 visualizações de revisão",
+        "Calculadora de planilha expired-domains-ops-pack_calculator.csv com fórmulas de horas economizadas e economia líquida",
+        "Playbook de configuração e ZIP V2 V2-expired-domains-ops-pack.zip; o arquivo original fica anexado como referência"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/yvjml?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "pt-BR",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O que está incluído no kit V2 de 59 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O ZIP V2 inclui um fluxo n8n inativo de 3 nós (expired-domains-ops-pack_workflow_v2.json), 400 linhas sintéticas com domain, observed_date, status e expiry_date, uma saída JSON esperada com 3 resultados de referência verificados, um blueprint do Notion com 3 visualizações, uma calculadora de planilha e um playbook de configuração. Abra o ZIP V2 primeiro; o arquivo original fica anexado como referência."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como o fluxo decide cada bucket?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ele agrupa linhas por domínio e ordena os instantâneos por observed_date. Uma mudança de status entre os dois últimos instantâneos vira status_changed. Caso contrário, um vencimento anterior à data observada vira past_expiry_status_unconfirmed, um vencimento em até 30 dias vira upcoming_expiry e domínios posteriores sem mudança permanecem monitored_unchanged. Cada item mantém available_confirmed: false."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Uma data de vencimento significa que o domínio está disponível para registro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Uma data de vencimento sozinha nunca estabelece a disponibilidade de registro. Cada saída define available_confirmed como false e adiciona essa observação. Verifique a disponibilidade ao vivo no registrador separadamente; não há ferramenta WHOIS/RDAP nem integração de compra em registradores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como executo a amostra integrada sem credenciais?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abra o ZIP V2, importe expired-domains-ops-pack_workflow_v2.json no n8n e deixe-o inativo. Execute Sample domain registry snapshots e depois Split upcoming expiry vs status changes. Compare os 3 resultados com expired-domains-ops-pack_expected_output.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais são os limites e há dados ao vivo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não há dados ao vivo incluídos. Todos os domínios e datas da amostra são sintéticos; não há consulta WHOIS/RDAP, integração de compra em registradores, scraper nem sincronização agendada. Traga sua própria exportação CSV autorizada de instantâneos e mapeie as colunas. Criado com auxílio de IA e verificado no código."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Executar a amostra integrada sem credenciais",
+      "inLanguage": "pt-BR",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Abra o ZIP V2 primeiro",
+          "text": "Use V2-expired-domains-ops-pack.zip e seu playbook de configuração. O arquivo original fica anexado apenas como referência."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importe expired-domains-ops-pack_workflow_v2.json para o n8n",
+          "text": "Deixe o fluxo inativo. Ele usa apenas nós nativos do n8n e não precisa de credenciais nem chaves de API externas."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Execute a amostra integrada e confira 3 resultados",
+          "text": "Execute Sample domain registry snapshots e depois Split upcoming expiry vs status changes. Compare a saída com expired-domains-ops-pack_expected_output.json: alpha.example é upcoming_expiry em 6 dias, beta.example é status_changed em -9 dias e gamma.example é past_expiry_status_unconfirmed em -18 dias."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Substitua a amostra pela sua própria exportação CSV",
+          "text": "Mapeie sua exportação autorizada para domain, observed_date, status e expiry_date e teste primeiro no CSV sintético de 400 linhas. Depois importe a calculadora CSV com avaliação de fórmulas ativada e substitua C2 a C5 pelos seus números medidos."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Expired Domains Ops Pack: offline n8n domain expiry and status split",
+          "item": "https://benthepythondev.gumroad.com/l/yvjml"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Português (Brasil)",
+          "item": "https://benthepythondev00.github.io/i18n-expired-domains-ops-pack/landing/pt-br.md"
+        }
+      ]
+    }
+  ]
+}
