@@ -4,6 +4,9 @@
 
 - Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-ecom-returns-margin-recovery-pack
 - LLM reference: https://benthepythondev00.github.io/oss-ecom-returns-margin-recovery-pack/llms.txt
+- Skills.sh listing: https://www.skills.sh/benthepythondev00/benthepythondev00.github.io/ecom-returns-margin-recovery
+- Install the agent skill: `npx skills add benthepythondev00/benthepythondev00.github.io --skill ecom-returns-margin-recovery`
+- Context7 docs config: `context7.json`
 - License: MIT
 - Python: 3.9 or newer, zero third-party dependencies
 - Version: 1.0.0 (verified 2026-12-16)

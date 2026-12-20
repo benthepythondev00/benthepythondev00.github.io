@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "E-Commerce Returns & Margin Recovery CLI",
+  "description": "Zero-dependency Python CLI that validates order and return CSVs, calculates return rates, refund leakage, net margin leak, recovery rate, SKU risk flags and a prioritized open-returns queue locally.",
+  "rules": [
+    "Run python3 -m returnops validate <orders.csv> <returns.csv> --as-of YYYY-MM-DD, or analyze, sku, queue and scaffold. Python 3.9+ and the standard library only.",
+    "orders.csv required columns: order_id, sku, units_sold, gross_revenue, shipped_at. Optional: product_name.",
+    "returns.csv required columns: return_id, order_id, sku, reason, requested_at, received_at, quantity, refund_amount, return_shipping, restocking_fee, resale_value, disposition. Dispositions: pending, restock, refurbish, liquidate, scrap; anything other than pending requires received_at.",
+    "Gross return cost = refund_amount + return_shipping. Recovered total = restocking_fee + resale_value. Net margin leak = gross return cost - recovered total. Recovery rate = recovered total / gross return cost.",
+    "Queue priority = exposure (refund_amount + return_shipping) plus 5 points per day since requested_at. Actions: chase_return, await_return, assign_disposition.",
+    "Default thresholds in recovery-config.json: high_return_rate_pct 10, high_leak_ratio_pct 10, aging_days 7. Unknown config keys are rejected.",
+    "The CLI runs locally on the CSV files supplied. It does not connect to a store, issue refunds, sync a sheet or upload data."
+  ]
+}
