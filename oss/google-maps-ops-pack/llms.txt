@@ -1,0 +1,52 @@
+# Google Maps Ops CLI
+
+> Zero-dependency Python CLI and local JSON API that audits a Google Maps business snapshot CSV: profile completeness score, category and city review and rating medians, review tiers, opportunity score, next action and data-quality flags, with an enriched CSV and Markdown summary.
+
+## Quick facts
+
+- Repository: https://github.com/benthepythondev00/google-maps-ops-pack-starter
+- Docs page: https://benthepythondev00.github.io/oss/google-maps-ops-pack/README.md
+- Source mirror: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/google-maps-ops-pack
+- Localized metadata, landing copy and store listings (de, es, fr, pt-BR, ja, ko): https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/README.md
+- Localized landing copy: https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/de.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/es.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/fr.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/pt-br.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ja.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/landing/ko.md
+- Localized store listings: https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/store-listings/de.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/store-listings/es.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/store-listings/fr.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/store-listings/pt-BR.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/store-listings/ja.md, https://benthepythondev00.github.io/oss/google-maps-ops-pack/i18n/store-listings/ko.md
+- License: MIT
+- Runtime: Python 3.9+, standard library only
+- Paid pack: https://benthepythondev.gumroad.com/l/boyksz?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles ($79 one time)
+- Skill: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/SKILL.md
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/postman_collection.json
+- Postman public collection: https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/e8194de6-cabc-4563-ba1c-b2c7c93a21d3
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/google-maps-ops-pack-starter/main/apis.json
+- Support: benthepythondev0@gmail.com
+
+## Free CLI
+
+- Command: `python3 mapsops.py your-businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json`
+- Local API: `python3 mapsops.py serve examples/businesses.csv --port 8765`
+- Routes: `GET /businesses`, `GET /businesses/{place_id}`, `GET /summary`, `GET /schema`, `GET /health`
+- Required columns: `place_id`, `name`, `city`, `category`, `rating`, `review_count`
+- Optional columns: `state`, `phone`, `website`, `address`, `has_hours`, `latitude`, `longitude`, `captured_at`
+- Formulas: `category_city_median_reviews` is the median `review_count` for the same category and city; `category_city_median_rating` is the median `rating` for the same category and city, ignoring blank ratings; `reviews_gap = review_count - category_city_median_reviews`; `rating_gap = rating - category_city_median_rating`
+- Profile score: category 10, phone 15, website 15, address 15, hours 10, coordinates 10, state 5, rating present 10, at least one review 10
+- Review tiers: `none` (0), `low` (1-9), `building` (10-49), `established` (50-199), `authority` (200+)
+- Flags: `missing_phone`, `missing_website`, `missing_address`, `missing_hours`, `missing_coordinates`, `missing_rating`, `low_reviews`, `no_reviews`, `below_market_reviews`, `rating_risk`, `below_market_rating`, `duplicate_phone`, `duplicate_website`
+- Example data: 14 fictional businesses across four cities and three categories. The sample is not live listing data.
+
+## Paid pack files
+
+- `START_HERE.md`: setup guide for the START-HERE ZIP
+- `review_workflow.json`: inactive 3-node n8n manual review workflow that flags changes of 10% or more in `direction_requests` between consecutive readings by `id` and `unit`
+- `observations.csv`: 450 synthetic observations across `id`, `entity_name`, `direction_requests`, `unit`, `captured_at`; the sample produces 225 flags
+- `expected.csv`: two verified example flags on West branch 1 (+20% and -25%)
+- `review_queue.csv`: review worksheet for spreadsheets or Notion with status, source revision, reviewer, decision and review check
+- `time_budget.csv`: time budget calculator with working formula `=B2*B3/60*B4-B5`; 120 reviews, 5 minutes saved each, $30 per hour and $50 costs give $250
+- `google-maps-ops-pack.zip`: original archive kept for reference only, with empty workflow settings; use the START-HERE guide and workflow
+
+## Limits
+
+- The CLI computes from the CSV you supply. It does not fetch listings, scrape Google Maps or call a data API.
+- The flags and scores are screening heuristics, not rankings, appraisals or a promise of ranking changes. A low review count can reflect a newer business or a small category.
+- Sample rows are fictional.
+- The paid pack is a manual n8n change-review kit for direction requests. It includes no live feed, scraper, downloader, scheduled sync or connected Google Sheets integration. The original archive has empty workflow settings. Created with AI assistance.

@@ -1,0 +1,1234 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "",
+    "label": "EN",
+    "native_name": "English",
+    "lang_nav_label": "Languages",
+    "hero": {
+      "h1": "Audit a Google Maps business snapshot with one Python command",
+      "lede": "A free MIT-licensed CLI that reads a Google Maps business export, validates every row, scores profile completeness from 0 to 100, compares review counts and ratings with category-and-city medians, sets an opportunity score and next action, and writes an enriched CSV, a Markdown summary and JSON. It also serves the same scored rows from a local read-only JSON API for n8n, Postman or a script.",
+      "notes": "MIT licensed. Python 3.9 or newer. Standard library only, no API key and no network calls."
+    },
+    "what": {
+      "h2": "What mapsops does",
+      "answer": "<code>mapsops.py</code> is a zero-dependency Python 3.9+ command line tool that audits a Google Maps business snapshot CSV. It requires <code>place_id</code>, <code>name</code>, <code>city</code>, <code>category</code>, <code>rating</code> and <code>review_count</code>, accepts optional contact, hours, coordinate, state and <code>captured_at</code> columns, rejects duplicate place IDs and invalid numbers with the CSV line number, and keeps any extra columns in the enriched output. Each row gets <code>profile_score</code>, <code>opportunity_score</code>, category and city medians, review and rating gaps, a review tier, flags and one <code>next_action</code>.",
+      "col1_h3": "Built for repeatable local SEO triage",
+      "col1_p1": "The same input produces the same scored files. A partial profile is flagged instead of filled in: a missing phone, website, address, hours, coordinates or rating stays blank. The example <code>examples/businesses.csv</code> has 14 fictional businesses across 4 cities and 3 categories and triggers every flag type in the output.",
+      "col1_p2": "Use the local API with <code>python3 mapsops.py serve examples/businesses.csv --port 8765</code>. Routes are <code>GET /businesses</code>, <code>GET /businesses/{place_id}</code>, <code>GET /summary</code>, <code>GET /schema</code> and <code>GET /health</code>. OpenAPI 3.1, Postman v2.1 and <code>SKILL.md</code> ship in the same repository.",
+      "col2_h3": "Files per run",
+      "files": [
+        [
+          "reports/audit.csv",
+          "enriched rows with every computed column"
+        ],
+        [
+          "reports/summary.md",
+          "medians, flags and top opportunities"
+        ],
+        [
+          "reports/audit.json",
+          "scored rows and summary for scripts"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Quickstart",
+      "steps": [
+        {
+          "h3": "Clone the public repository",
+          "p": "Python 3.9 or newer. There is nothing to install.",
+          "code": "git clone https://github.com/benthepythondev00/google-maps-ops-pack-starter.git\ncd google-maps-ops-pack-starter"
+        },
+        {
+          "h3": "Audit a snapshot CSV",
+          "p": "Pass your export or the committed fictional sample and choose any output paths.",
+          "code": "python3 mapsops.py examples/businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json",
+          "after_p": "The command prints a Markdown summary. On the included sample it reports 14 businesses, 4 cities, average rating 4.47, 1,294 total reviews, median 58 reviews, average profile score 91.1 and every flag type."
+        },
+        {
+          "h3": "Serve the scored rows locally",
+          "p": "Start the read-only JSON API on loopback for n8n, Postman or a script. No API key and no outbound request.",
+          "code": "python3 mapsops.py serve examples/businesses.csv --port 8765\ncurl -sS http://127.0.0.1:8765/summary",
+          "after_p": "Run the test suite with <code>python3 -m unittest discover -s tests -v</code>. The starter ships 37 tests covering formulas, validation, CLI output and HTTP routes."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "What the sample run produces",
+      "p1": "The committed <a href=\"{prefix}examples/businesses.csv\">businesses.csv</a> has 14 fictional businesses. The summary reports 4 cities and 3 categories, average rating 4.47, 1,294 total reviews, median 58 reviews per business and average profile score 91.1.",
+      "stats": [
+        [
+          "14",
+          "businesses scored"
+        ],
+        [
+          "4",
+          "cities covered"
+        ],
+        [
+          "3",
+          "categories covered"
+        ],
+        [
+          "91.1",
+          "average profile score"
+        ],
+        [
+          "13",
+          "flag types triggered"
+        ]
+      ],
+      "caption": "Flags on the 14-row sample",
+      "col_code": "Flag",
+      "col_rows": "Rows",
+      "label_code": "Flag",
+      "label_rows": "Rows",
+      "p2": "The sample triggers missing_phone (1), missing_website (1), missing_address (1), missing_hours (2), missing_coordinates (2), missing_rating (2), low_reviews (3), no_reviews (2), below_market_reviews (7), rating_risk (2), below_market_rating (5), duplicate_phone (2) and duplicate_website (2). The flags are screening heuristics, not rankings or appraisals."
+    },
+    "outputs": {
+      "h2": "Commands and outputs",
+      "col_cmd": "Command",
+      "col_out": "What it writes or returns",
+      "label_cmd": "Command",
+      "label_out": "Output",
+      "rows": [
+        [
+          "<code>python3 mapsops.py INPUT --csv audit.csv --md summary.md --json audit.json</code>",
+          "enriched CSV, Markdown summary and JSON for the scored snapshot"
+        ],
+        [
+          "<code>python3 mapsops.py serve INPUT --port 8765</code>",
+          "local read-only JSON API on 127.0.0.1 with /businesses, /businesses/{place_id}, /summary, /schema and /health"
+        ],
+        [
+          "<code>--low-reviews N</code> (default 10)",
+          "review count below which a row gets <code>low_reviews</code>"
+        ],
+        [
+          "<code>--rating-risk N</code> (default 4.0)",
+          "rating below which a rated row with 5 or more reviews gets <code>rating_risk</code>"
+        ]
+      ],
+      "p": "Invalid numbers stop the run with the CSV line number and exit code 2 before any output file is written. Duplicate <code>place_id</code> values are rejected. OpenAPI 3.1 is in <code>openapi-3.1.json</code> and the Postman Collection v2.1 is in <code>postman_collection.json</code>."
+    },
+    "limits": {
+      "h2": "What the free CLI does not do",
+      "items": [
+        "It does not fetch listings, scrape Google Maps, call a data API or read a database. It only computes from the CSV you supply.",
+        "The flags and scores are screening heuristics, not rankings, appraisals or a promise that a profile change will raise visibility. A low review count can reflect a newer business or a small category.",
+        "The 14 sample rows are fictional. Replace them with your own export before acting on a flag.",
+        "The paid Google Maps Ops Pack is a separate manual n8n change-review kit for direction requests. It includes no live feed, scraper, downloader, scheduled sync or connected Google Sheets integration."
+      ]
+    },
+    "faq": {
+      "h2": "Frequently asked questions",
+      "items": [
+        [
+          "Is the mapsops CLI really free?",
+          "Yes. The CLI and local JSON API are MIT-licensed and run with no account, API key, quota or network call. The optional Google Maps Ops Pack on Gumroad is a separate one-time $79 purchase with an inactive 3-node n8n change-review workflow, 450 synthetic observations, expected.csv, a review worksheet, a time budget calculator and a setup guide."
+        ],
+        [
+          "Which CSV columns does mapsops need?",
+          "Required columns are place_id, name, city, category, rating and review_count. Optional columns are state, phone, website, address, has_hours, latitude, longitude and captured_at (YYYY-MM-DD). Any extra columns are preserved in the enriched CSV."
+        ],
+        [
+          "How are the scores and flags calculated?",
+          "profile_score adds category 10, phone 15, website 15, address 15, hours 10, coordinates 10, state 5, a rating 10 and at least one review 10, up to 100. opportunity_score adds missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15 and below_market_rating 5, capped at 100. Medians are grouped by category and city."
+        ],
+        [
+          "Does mapsops scrape Google Maps or upload my data?",
+          "No. It reads only the CSV you pass, writes only the output paths you choose, and starts a loopback HTTP server only when you run serve. It does not call Google, Apify or any other service."
+        ],
+        [
+          "What is included in the $79 Google Maps Ops Pack?",
+          "The live Gumroad listing includes a START-HERE ZIP with START_HERE.md, review_workflow.json (inactive 3-node n8n workflow), observations.csv (450 synthetic observations), expected.csv (two verified flags, +20% and -25%), review_queue.csv (worksheet for spreadsheets or Notion) and time_budget.csv (formula =B2*B3/60*B4-B5). The original archive is retained for reference with empty workflow settings. No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included. Created with AI assistance."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Repository files"
+    },
+    "cta": {
+      "h2": "Google Maps Ops Pack, $79 one-time",
+      "p": "The paid pack adds an inactive 3-node n8n change-review workflow for direction requests, 450 synthetic observations with expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. The free MIT CLI and local JSON API stay free on GitHub.",
+      "primary": "Get the $79 pack",
+      "secondary": "Read the starter repository"
+    },
+    "footer": {
+      "note": "Published 2026-12-20 by benthepythondev. Free starter for the Google Maps Ops Pack."
+    },
+    "schema": {
+      "webpage_name": "Free Google Maps Ops CLI",
+      "webpage_desc": "Free MIT-licensed Python CLI and local JSON API that audits a Google Maps business snapshot CSV for profile completeness, category and city medians, review tiers, opportunity score, next action and data flags.",
+      "app_desc": "Python 3.9+ command line tool and local read-only HTTP API that validates a Google Maps business snapshot CSV, computes profile and opportunity scores, category and city medians, review tiers, flags and next actions, and writes enriched CSV, Markdown and JSON.",
+      "features": [
+        "Audit a Google Maps business snapshot CSV with Python 3.9+ and no dependencies",
+        "Validate duplicate place IDs, ratings, review counts, phone lengths, coordinates and dates",
+        "Compute profile_score from 0 to 100 and category-and-city median reviews and ratings",
+        "Assign an opportunity_score up to 100, a next_action and 13 data-quality flags",
+        "Write an enriched CSV, a Markdown summary and scored JSON",
+        "Serve /businesses, /businesses/{place_id}, /summary, /schema and /health locally",
+        "Ship OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json and llms.txt",
+        "Run 37 unit, CLI and HTTP API tests on Python 3.9 through 3.12"
+      ]
+    }
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "DE",
+    "native_name": "Deutsch",
+    "lang_nav_label": "Sprachen",
+    "hero": {
+      "h1": "Google-Maps-Unternehmensdaten mit einem Python-Befehl prüfen",
+      "lede": "Eine kostenlose Python-CLI unter MIT-Lizenz: Sie liest einen Google-Maps-Unternehmensexport, prüft jede Zeile, bewertet die Profilvollständigkeit von 0 bis 100, vergleicht Bewertungsanzahl und Sterne mit Medianwerten derselben Kategorie und Stadt, vergibt einen Gelegenheits-Score und eine nächste Aktion und schreibt eine angereicherte CSV, eine Markdown-Zusammenfassung und JSON. Dieselben bewerteten Zeilen stellt sie über eine lokale schreibgeschützte JSON-API für n8n, Postman oder Skripte bereit.",
+      "notes": "MIT-Lizenz. Python 3.9 oder neuer. Nur Standardbibliothek, ohne API-Schlüssel und ohne Netzwerkaufrufe."
+    },
+    "what": {
+      "h2": "Was mapsops leistet",
+      "answer": "<code>mapsops.py</code> ist ein Python-3.9+-Kommandozeilentool ohne Fremdabhängigkeiten, das einen Google-Maps-Unternehmens-Snapshot als CSV prüft. Erforderlich sind <code>place_id</code>, <code>name</code>, <code>city</code>, <code>category</code>, <code>rating</code> und <code>review_count</code>; optionale Spalten sind Kontakt, Öffnungszeiten, Koordinaten, Bundesland und <code>captured_at</code>. Doppelte Place-IDs und ungültige Zahlen werden mit der CSV-Zeilennummer abgelehnt, zusätzliche Spalten bleiben in der angereicherten Ausgabe erhalten. Jede Zeile erhält <code>profile_score</code>, <code>opportunity_score</code>, Medianwerte für Kategorie und Stadt, Abweichungen bei Bewertungen und Sternen, eine Bewertungsstufe, Flags und eine <code>next_action</code>.",
+      "col1_h3": "Für wiederholbare Local-SEO-Triage",
+      "col1_p1": "Gleiche Eingabe, gleiche bewertete Dateien. Ein unvollständiges Profil wird markiert und nicht ergänzt: fehlende Telefonnummer, Website, Adresse, Öffnungszeiten, Koordinaten oder Bewertungen bleiben leer. Die Beispieldatei <code>examples/businesses.csv</code> enthält 14 fiktive Unternehmen aus 4 Städten und 3 Kategorien und löst jeden Flag-Typ in der Ausgabe aus.",
+      "col1_p2": "Die lokale API startet mit <code>python3 mapsops.py serve examples/businesses.csv --port 8765</code>. Routen sind <code>GET /businesses</code>, <code>GET /businesses/{place_id}</code>, <code>GET /summary</code>, <code>GET /schema</code> und <code>GET /health</code>. OpenAPI 3.1, Postman v2.1 und <code>SKILL.md</code> liegen im selben Repository.",
+      "col2_h3": "Dateien pro Lauf",
+      "files": [
+        [
+          "reports/audit.csv",
+          "angereicherte Zeilen mit allen berechneten Spalten"
+        ],
+        [
+          "reports/summary.md",
+          "Medianwerte, Flags und wichtigste Gelegenheiten"
+        ],
+        [
+          "reports/audit.json",
+          "bewertete Zeilen und Zusammenfassung für Skripte"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Schnellstart",
+      "steps": [
+        {
+          "h3": "Öffentliches Repository klonen",
+          "p": "Python 3.9 oder neuer. Es muss nichts installiert werden.",
+          "code": "git clone https://github.com/benthepythondev00/google-maps-ops-pack-starter.git\ncd google-maps-ops-pack-starter"
+        },
+        {
+          "h3": "Snapshot-CSV prüfen",
+          "p": "Übergeben Sie Ihren Export oder die mitgelieferte fiktive Beispieldatei und wählen Sie die Ausgabepfade.",
+          "code": "python3 mapsops.py examples/businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json",
+          "after_p": "Der Befehl gibt eine Markdown-Zusammenfassung aus. Für die Beispieldatei meldet er 14 Unternehmen, 4 Städte, durchschnittlich 4,47 Sterne, 1.294 Bewertungen insgesamt, einen Median von 58 Bewertungen, einen durchschnittlichen Profil-Score von 91,1 und jeden Flag-Typ."
+        },
+        {
+          "h3": "Bewertete Zeilen lokal bereitstellen",
+          "p": "Starten Sie die schreibgeschützte JSON-API auf Loopback für n8n, Postman oder ein Skript. Kein API-Schlüssel und keine ausgehende Anfrage.",
+          "code": "python3 mapsops.py serve examples/businesses.csv --port 8765\ncurl -sS http://127.0.0.1:8765/summary",
+          "after_p": "Tests laufen mit <code>python3 -m unittest discover -s tests -v</code>. Der Starter enthält 37 Tests für Formeln, Validierung, CLI-Ausgabe und HTTP-Routen."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "Ergebnis des Beispiellaufs",
+      "p1": "Die mitgelieferte <a href=\"{prefix}examples/businesses.csv\">businesses.csv</a> enthält 14 fiktive Unternehmen. Die Zusammenfassung meldet 4 Städte und 3 Kategorien, durchschnittlich 4,47 Sterne, 1.294 Bewertungen insgesamt, einen Median von 58 Bewertungen pro Unternehmen und einen durchschnittlichen Profil-Score von 91,1.",
+      "stats": [
+        [
+          "14",
+          "bewertete Unternehmen"
+        ],
+        [
+          "4",
+          "Städte"
+        ],
+        [
+          "3",
+          "Kategorien"
+        ],
+        [
+          "91,1",
+          "durchschnittlicher Profil-Score"
+        ],
+        [
+          "13",
+          "ausgelöste Flag-Typen"
+        ]
+      ],
+      "caption": "Flags in der 14-zeiligen Beispieldatei",
+      "col_code": "Flag",
+      "col_rows": "Zeilen",
+      "label_code": "Flag",
+      "label_rows": "Zeilen",
+      "p2": "Die Beispieldatei löst missing_phone (1), missing_website (1), missing_address (1), missing_hours (2), missing_coordinates (2), missing_rating (2), low_reviews (3), no_reviews (2), below_market_reviews (7), rating_risk (2), below_market_rating (5), duplicate_phone (2) und duplicate_website (2) aus. Die Flags sind Screening-Heuristiken, keine Rankings oder Bewertungen."
+    },
+    "outputs": {
+      "h2": "Befehle und Ausgaben",
+      "col_cmd": "Befehl",
+      "col_out": "Ausgabe bzw. Rückgabewert",
+      "label_cmd": "Befehl",
+      "label_out": "Ausgabe",
+      "rows": [
+        [
+          "<code>python3 mapsops.py INPUT --csv audit.csv --md summary.md --json audit.json</code>",
+          "angereicherte CSV, Markdown-Zusammenfassung und JSON für den geprüften Snapshot"
+        ],
+        [
+          "<code>python3 mapsops.py serve INPUT --port 8765</code>",
+          "lokale schreibgeschützte JSON-API auf 127.0.0.1 mit /businesses, /businesses/{place_id}, /summary, /schema und /health"
+        ],
+        [
+          "<code>--low-reviews N</code> (Standard 10)",
+          "Bewertungsanzahl, unter der eine Zeile <code>low_reviews</code> erhält"
+        ],
+        [
+          "<code>--rating-risk N</code> (Standard 4.0)",
+          "Bewertung, unter der eine bewertete Zeile mit mindestens 5 Bewertungen <code>rating_risk</code> erhält"
+        ]
+      ],
+      "p": "Ungültige Zahlen beenden den Lauf mit der CSV-Zeilennummer und Exit-Code 2, bevor eine Ausgabedatei geschrieben wird. Doppelte <code>place_id</code>-Werte werden abgelehnt. Die OpenAPI-3.1-Spezifikation liegt in <code>openapi-3.1.json</code>, die Postman-Collection v2.1 in <code>postman_collection.json</code>."
+    },
+    "limits": {
+      "h2": "Was die kostenlose CLI nicht tut",
+      "items": [
+        "Sie ruft keine Einträge ab, scrapt Google Maps nicht, ruft keine Daten-API auf und liest keine Datenbank. Sie rechnet nur mit der CSV, die Sie übergeben.",
+        "Die Flags und Scores sind Screening-Heuristiken, keine Rankings, Bewertungen oder ein Versprechen, dass eine Profiländerung die Sichtbarkeit erhöht. Eine niedrige Bewertungsanzahl kann auf ein neueres Unternehmen oder eine kleine Kategorie hinweisen.",
+        "Die 14 Beispielzeilen sind fiktiv. Ersetzen Sie sie durch Ihren eigenen Export, bevor Sie auf ein Flag reagieren.",
+        "Das kostenpflichtige Google Maps Ops Pack ist ein separates manuelles n8n-Änderungsprüfungs-Kit für Richtungsanfragen. Es enthält keinen Live-Feed, Scraper, Downloader, geplanten Sync und keine angebundene Google-Sheets-Integration."
+      ]
+    },
+    "faq": {
+      "h2": "Häufige Fragen",
+      "items": [
+        [
+          "Ist die mapsops CLI wirklich kostenlos?",
+          "Ja. Die CLI und die lokale JSON-API stehen unter MIT-Lizenz und laufen ohne Konto, API-Schlüssel, Kontingent oder Netzwerkaufruf. Das optionale Google Maps Ops Pack auf Gumroad ist ein separater Einmalkauf für 79 USD mit einem inaktiven 3-Node-n8n-Änderungsprüfungs-Workflow, 450 synthetischen Beobachtungen, expected.csv, einem Prüf-Arbeitsblatt, einem Zeitbudget-Rechner und einer Einrichtungsanleitung."
+        ],
+        [
+          "Welche CSV-Spalten braucht mapsops?",
+          "Erforderlich sind place_id, name, city, category, rating und review_count. Optional sind state, phone, website, address, has_hours, latitude, longitude und captured_at (YYYY-MM-DD). Zusätzliche Spalten bleiben in der angereicherten CSV erhalten."
+        ],
+        [
+          "Wie werden Scores und Flags berechnet?",
+          "profile_score addiert Kategorie 10, Telefon 15, Website 15, Adresse 15, Öffnungszeiten 10, Koordinaten 10, Bundesland 5, vorhandene Bewertung 10 und mindestens eine Bewertung 10, maximal 100. opportunity_score addiert missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15 und below_market_rating 5, begrenzt auf 100. Medianwerte werden nach Kategorie und Stadt gruppiert."
+        ],
+        [
+          "Scrapt mapsops Google Maps oder lädt es meine Daten hoch?",
+          "Nein. Es liest nur die übergebene CSV, schreibt nur in die gewählten Ausgabepfade und startet einen Loopback-HTTP-Server nur beim Befehl serve. Es ruft Google, Apify oder einen anderen Dienst nicht auf."
+        ],
+        [
+          "Was enthält das 79-USD Google Maps Ops Pack?",
+          "Das aktuelle Gumroad-Angebot enthält ein START-HERE-ZIP mit START_HERE.md, review_workflow.json (inaktiver 3-Node-n8n-Workflow), observations.csv (450 synthetische Beobachtungen), expected.csv (zwei geprüfte Markierungen, +20 % und -25 %), review_queue.csv (Arbeitsblatt für Tabellen oder Notion) und time_budget.csv (Formel =B2*B3/60*B4-B5). Das ursprüngliche Archiv bleibt als Referenz mit leeren Workflow-Einstellungen erhalten. Kein Live-Feed, Scraper, Downloader, geplanter Sync und keine angebundene Google-Sheets-Integration sind enthalten. Mit KI-Unterstützung erstellt."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Repository-Dateien"
+    },
+    "cta": {
+      "h2": "Google Maps Ops Pack, 79 USD einmalig",
+      "p": "Das kostenpflichtige Paket ergänzt einen inaktiven 3-Node-n8n-Änderungsprüfungs-Workflow für Richtungsanfragen, 450 synthetische Beobachtungen mit erwarteten Markierungen, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und eine Einrichtungsanleitung. Die kostenlose MIT-CLI und lokale JSON-API bleiben auf GitHub kostenlos.",
+      "primary": "79-USD-Paket holen",
+      "secondary": "Starter-Repository lesen"
+    },
+    "footer": {
+      "note": "Veröffentlicht am 2026-12-20 von benthepythondev. Kostenloser Starter für das Google Maps Ops Pack."
+    },
+    "schema": {
+      "webpage_name": "Kostenlose Google Maps Ops CLI",
+      "webpage_desc": "Kostenlose MIT-Python-CLI und lokale JSON-API, die einen Google-Maps-Unternehmens-Snapshot als CSV auf Profilvollständigkeit, Kategorie- und Stadt-Medianwerte, Bewertungsstufen, Gelegenheits-Score, nächste Aktion und Datenflags prüft.",
+      "app_desc": "Python-3.9+-Kommandozeilentool und lokale schreibgeschützte HTTP-API, die einen Google-Maps-Unternehmens-Snapshot als CSV validiert, Profil- und Gelegenheits-Score, Medianwerte je Kategorie und Stadt, Bewertungsstufen, Flags und nächste Aktionen berechnet und angereicherte CSV, Markdown und JSON schreibt.",
+      "features": [
+        "Google-Maps-Unternehmens-Snapshot als CSV mit Python 3.9+ ohne Abhängigkeiten prüfen",
+        "Doppelte Place-IDs, Bewertungen, Bewertungszahlen, Telefonlängen, Koordinaten und Daten validieren",
+        "profile_score von 0 bis 100 sowie Medianwerte für Bewertungen und Sterne je Kategorie und Stadt berechnen",
+        "opportunity_score bis 100, next_action und 13 Datenqualitäts-Flags vergeben",
+        "Angereicherte CSV, Markdown-Zusammenfassung und bewertetes JSON schreiben",
+        "/businesses, /businesses/{place_id}, /summary, /schema und /health lokal bereitstellen",
+        "OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json und llms.txt mitliefern",
+        "37 Unit-, CLI- und HTTP-API-Tests auf Python 3.9 bis 3.12 ausführen"
+      ]
+    }
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "ES",
+    "native_name": "Español",
+    "lang_nav_label": "Idiomas",
+    "hero": {
+      "h1": "Audita un CSV de negocios de Google Maps con un comando de Python",
+      "lede": "Una CLI gratuita con licencia MIT que lee una exportación de negocios de Google Maps, valida cada fila, puntúa la completitud del perfil de 0 a 100, compara la cantidad de reseñas y las estrellas con medianas por categoría y ciudad, asigna una puntuación de oportunidad y una siguiente acción, y escribe un CSV enriquecido, un resumen en Markdown y JSON. También sirve las mismas filas puntuadas desde una API JSON local de solo lectura para n8n, Postman o un script.",
+      "notes": "Licencia MIT. Python 3.9 o superior. Solo biblioteca estándar, sin clave de API y sin llamadas de red."
+    },
+    "what": {
+      "h2": "Qué hace mapsops",
+      "answer": "<code>mapsops.py</code> es una herramienta de línea de comandos en Python 3.9+ sin dependencias que audita un CSV de negocios de Google Maps. Requiere <code>place_id</code>, <code>name</code>, <code>city</code>, <code>category</code>, <code>rating</code> y <code>review_count</code>; acepta columnas opcionales de contacto, horario, coordenadas, estado y <code>captured_at</code>; rechaza place IDs duplicados y números inválidos con el número de línea del CSV, y conserva cualquier columna extra en la salida enriquecida. Cada fila recibe <code>profile_score</code>, <code>opportunity_score</code>, medianas por categoría y ciudad, brechas de reseñas y calificación, un nivel de reseñas, marcas y una <code>next_action</code>.",
+      "col1_h3": "Hecho para triage de SEO local repetible",
+      "col1_p1": "La misma entrada produce los mismos archivos puntuados. Un perfil incompleto se marca en vez de rellenarse: un teléfono, sitio web, dirección, horario, coordenada o calificación faltante queda vacío. El ejemplo <code>examples/businesses.csv</code> tiene 14 negocios ficticios en 4 ciudades y 3 categorías y activa todos los tipos de marca de la salida.",
+      "col1_p2": "Usa la API local con <code>python3 mapsops.py serve examples/businesses.csv --port 8765</code>. Las rutas son <code>GET /businesses</code>, <code>GET /businesses/{place_id}</code>, <code>GET /summary</code>, <code>GET /schema</code> y <code>GET /health</code>. OpenAPI 3.1, Postman v2.1 y <code>SKILL.md</code> vienen en el mismo repositorio.",
+      "col2_h3": "Archivos por ejecución",
+      "files": [
+        [
+          "reports/audit.csv",
+          "filas enriquecidas con todas las columnas calculadas"
+        ],
+        [
+          "reports/summary.md",
+          "medianas, marcas y principales oportunidades"
+        ],
+        [
+          "reports/audit.json",
+          "filas puntuadas y resumen para scripts"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Inicio rápido",
+      "steps": [
+        {
+          "h3": "Clona el repositorio público",
+          "p": "Python 3.9 o superior. No hay nada que instalar.",
+          "code": "git clone https://github.com/benthepythondev00/google-maps-ops-pack-starter.git\ncd google-maps-ops-pack-starter"
+        },
+        {
+          "h3": "Audita un CSV de instantánea",
+          "p": "Pasa tu exportación o la muestra ficticia incluida y elige las rutas de salida.",
+          "code": "python3 mapsops.py examples/businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json",
+          "after_p": "El comando imprime un resumen en Markdown. Sobre la muestra incluida informa 14 negocios, 4 ciudades, calificación promedio 4,47, 1.294 reseñas en total, mediana de 58 reseñas, puntuación de perfil promedio 91,1 y todos los tipos de marca."
+        },
+        {
+          "h3": "Sirve las filas puntuadas en local",
+          "p": "Inicia la API JSON de solo lectura en loopback para n8n, Postman o un script. Sin clave de API y sin solicitudes salientes.",
+          "code": "python3 mapsops.py serve examples/businesses.csv --port 8765\ncurl -sS http://127.0.0.1:8765/summary",
+          "after_p": "Ejecuta las pruebas con <code>python3 -m unittest discover -s tests -v</code>. El starter incluye 37 pruebas de fórmulas, validación, salida CLI y rutas HTTP."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "Qué produce la muestra",
+      "p1": "El archivo <a href=\"{prefix}examples/businesses.csv\">businesses.csv</a> incluido tiene 14 negocios ficticios. El resumen informa 4 ciudades y 3 categorías, calificación promedio 4,47, 1.294 reseñas en total, mediana de 58 reseñas por negocio y puntuación de perfil promedio 91,1.",
+      "stats": [
+        [
+          "14",
+          "negocios puntuados"
+        ],
+        [
+          "4",
+          "ciudades cubiertas"
+        ],
+        [
+          "3",
+          "categorías cubiertas"
+        ],
+        [
+          "91,1",
+          "puntuación de perfil promedio"
+        ],
+        [
+          "13",
+          "tipos de marca activados"
+        ]
+      ],
+      "caption": "Marcas en la muestra de 14 filas",
+      "col_code": "Marca",
+      "col_rows": "Filas",
+      "label_code": "Marca",
+      "label_rows": "Filas",
+      "p2": "La muestra activa missing_phone (1), missing_website (1), missing_address (1), missing_hours (2), missing_coordinates (2), missing_rating (2), low_reviews (3), no_reviews (2), below_market_reviews (7), rating_risk (2), below_market_rating (5), duplicate_phone (2) y duplicate_website (2). Las marcas son heurísticas de screening, no rankings ni valoraciones."
+    },
+    "outputs": {
+      "h2": "Comandos y salidas",
+      "col_cmd": "Comando",
+      "col_out": "Qué escribe o devuelve",
+      "label_cmd": "Comando",
+      "label_out": "Salida",
+      "rows": [
+        [
+          "<code>python3 mapsops.py INPUT --csv audit.csv --md summary.md --json audit.json</code>",
+          "CSV enriquecido, resumen Markdown y JSON de la instantánea puntuada"
+        ],
+        [
+          "<code>python3 mapsops.py serve INPUT --port 8765</code>",
+          "API JSON local de solo lectura en 127.0.0.1 con /businesses, /businesses/{place_id}, /summary, /schema y /health"
+        ],
+        [
+          "<code>--low-reviews N</code> (predeterminado 10)",
+          "cantidad de reseñas por debajo de la cual una fila recibe <code>low_reviews</code>"
+        ],
+        [
+          "<code>--rating-risk N</code> (predeterminado 4.0)",
+          "calificación por debajo de la cual una fila calificada con 5 o más reseñas recibe <code>rating_risk</code>"
+        ]
+      ],
+      "p": "Los números inválidos detienen la ejecución con el número de línea del CSV y el código de salida 2 antes de escribir cualquier archivo. Los valores duplicados de <code>place_id</code> se rechazan. OpenAPI 3.1 está en <code>openapi-3.1.json</code> y la Colección Postman v2.1 en <code>postman_collection.json</code>."
+    },
+    "limits": {
+      "h2": "Qué no hace la CLI gratuita",
+      "items": [
+        "No obtiene listados, no scrapea Google Maps, no llama a una API de datos ni lee una base de datos. Solo calcula sobre el CSV que proporcionas.",
+        "Las marcas y puntuaciones son heurísticas de screening, no rankings, valoraciones ni una promesa de que un cambio de perfil aumente la visibilidad. Una cantidad baja de reseñas puede reflejar un negocio más nuevo o una categoría pequeña.",
+        "Las 14 filas de muestra son ficticias. Sustitúyelas por tu propia exportación antes de actuar sobre una marca.",
+        "El Google Maps Ops Pack de pago es un kit manual de revisión de cambios para n8n sobre solicitudes de indicaciones. No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada de Google Sheets."
+      ]
+    },
+    "faq": {
+      "h2": "Preguntas frecuentes",
+      "items": [
+        [
+          "¿La CLI mapsops es realmente gratuita?",
+          "Sí. La CLI y la API JSON local tienen licencia MIT y se ejecutan sin cuenta, clave de API, cuota ni llamada de red. El Google Maps Ops Pack opcional en Gumroad es una compra única separada de 79 USD con un flujo n8n inactivo de 3 nodos para revisar cambios, 450 observaciones sintéticas, expected.csv, una hoja de revisión, una calculadora de presupuesto de tiempo y una guía de configuración."
+        ],
+        [
+          "¿Qué columnas CSV necesita mapsops?",
+          "Las columnas requeridas son place_id, name, city, category, rating y review_count. Las opcionales son state, phone, website, address, has_hours, latitude, longitude y captured_at (YYYY-MM-DD). Cualquier columna extra se conserva en el CSV enriquecido."
+        ],
+        [
+          "¿Cómo se calculan las puntuaciones y las marcas?",
+          "profile_score suma categoría 10, teléfono 15, sitio web 15, dirección 15, horario 10, coordenadas 10, estado 5, calificación presente 10 y al menos una reseña 10, hasta 100. opportunity_score suma missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15 y below_market_rating 5, con tope en 100. Las medianas se agrupan por categoría y ciudad."
+        ],
+        [
+          "¿mapsops scrapea Google Maps o sube mis datos?",
+          "No. Solo lee el CSV que pasas, escribe solo en las rutas de salida que eliges e inicia un servidor HTTP local solo cuando ejecutas serve. No llama a Google, Apify ni a otro servicio."
+        ],
+        [
+          "¿Qué incluye el Google Maps Ops Pack de 79 USD?",
+          "La ficha actual de Gumroad incluye un ZIP START-HERE con START_HERE.md, review_workflow.json (flujo n8n inactivo de 3 nodos), observations.csv (450 observaciones sintéticas), expected.csv (dos marcas verificadas, +20 % y -25 %), review_queue.csv (hoja para hojas de cálculo o Notion) y time_budget.csv (fórmula =B2*B3/60*B4-B5). El archivo original se conserva como referencia con ajustes de flujo vacíos. No incluye feed en vivo, scraper, descargador, sincronización programada ni integración conectada de Google Sheets. Creado con asistencia de IA."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Archivos del repositorio"
+    },
+    "cta": {
+      "h2": "Google Maps Ops Pack, 79 USD pago único",
+      "p": "El paquete de pago añade un flujo n8n inactivo de 3 nodos para revisar cambios en solicitudes de indicaciones, 450 observaciones sintéticas con marcas esperadas, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración. La CLI MIT gratuita y la API JSON local siguen siendo gratuitas en GitHub.",
+      "primary": "Obtener el paquete de 79 USD",
+      "secondary": "Leer el repositorio inicial"
+    },
+    "footer": {
+      "note": "Publicado el 2026-12-20 por benthepythondev. Starter gratuito para Google Maps Ops Pack."
+    },
+    "schema": {
+      "webpage_name": "Google Maps Ops CLI gratuita",
+      "webpage_desc": "CLI gratuita de Python con licencia MIT y API JSON local que audita un CSV de negocios de Google Maps: completitud del perfil, medianas por categoría y ciudad, niveles de reseñas, puntuación de oportunidad, siguiente acción y marcas de datos.",
+      "app_desc": "Herramienta de línea de comandos Python 3.9+ y API HTTP local de solo lectura que valida un CSV de negocios de Google Maps, calcula puntuaciones de perfil y oportunidad, medianas por categoría y ciudad, niveles de reseñas, marcas y siguientes acciones, y escribe CSV enriquecido, Markdown y JSON.",
+      "features": [
+        "Auditar un CSV de negocios de Google Maps con Python 3.9+ sin dependencias",
+        "Validar place IDs duplicados, calificaciones, recuentos de reseñas, teléfonos, coordenadas y fechas",
+        "Calcular profile_score de 0 a 100 y medianas de reseñas y calificaciones por categoría y ciudad",
+        "Asignar opportunity_score hasta 100, next_action y 13 marcas de calidad de datos",
+        "Escribir un CSV enriquecido, un resumen Markdown y JSON puntuado",
+        "Servir /businesses, /businesses/{place_id}, /summary, /schema y /health en local",
+        "Incluir OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json y llms.txt",
+        "Ejecutar 37 pruebas unitarias, CLI y HTTP en Python 3.9 a 3.12"
+      ]
+    }
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "FR",
+    "native_name": "Français",
+    "lang_nav_label": "Langues",
+    "hero": {
+      "h1": "Auditez un CSV d'entreprises Google Maps avec une commande Python",
+      "lede": "Une CLI gratuite sous licence MIT qui lit une exportation d'entreprises Google Maps, valide chaque ligne, note la complétude du profil de 0 à 100, compare le nombre d'avis et les étoiles aux médianes par catégorie et ville, attribue un score d'opportunité et une action suivante, puis écrit un CSV enrichi, un résumé Markdown et du JSON. Elle expose aussi les mêmes lignes notées via une API JSON locale en lecture seule pour n8n, Postman ou un script.",
+      "notes": "Licence MIT. Python 3.9 ou plus récent. Bibliothèque standard uniquement, sans clé API et sans appel réseau."
+    },
+    "what": {
+      "h2": "Ce que fait mapsops",
+      "answer": "<code>mapsops.py</code> est un outil en ligne de commande Python 3.9+ sans dépendance qui audite un CSV d'entreprises Google Maps. Il exige <code>place_id</code>, <code>name</code>, <code>city</code>, <code>category</code>, <code>rating</code> et <code>review_count</code>, accepte les colonnes optionnelles de contact, horaires, coordonnées, région et <code>captured_at</code>, rejette les place IDs en double et les nombres invalides avec le numéro de ligne du CSV, et conserve toute colonne supplémentaire dans la sortie enrichie. Chaque ligne reçoit <code>profile_score</code>, <code>opportunity_score</code>, les médianes par catégorie et ville, les écarts d'avis et de note, un niveau d'avis, des drapeaux et une <code>next_action</code>.",
+      "col1_h3": "Conçu pour un triage SEO local reproductible",
+      "col1_p1": "La même entrée produit les mêmes fichiers notés. Un profil incomplet est signalé au lieu d'être rempli : un téléphone, site web, adresse, horaire, coordonnée ou note manquant reste vide. L'exemple <code>examples/businesses.csv</code> contient 14 entreprises fictives dans 4 villes et 3 catégories et déclenche chaque type de drapeau dans la sortie.",
+      "col1_p2": "Utilisez l'API locale avec <code>python3 mapsops.py serve examples/businesses.csv --port 8765</code>. Les routes sont <code>GET /businesses</code>, <code>GET /businesses/{place_id}</code>, <code>GET /summary</code>, <code>GET /schema</code> et <code>GET /health</code>. OpenAPI 3.1, Postman v2.1 et <code>SKILL.md</code> accompagnent le dépôt.",
+      "col2_h3": "Fichiers par exécution",
+      "files": [
+        [
+          "reports/audit.csv",
+          "lignes enrichies avec toutes les colonnes calculées"
+        ],
+        [
+          "reports/summary.md",
+          "médianes, drapeaux et meilleures opportunités"
+        ],
+        [
+          "reports/audit.json",
+          "lignes notées et résumé pour les scripts"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Démarrage rapide",
+      "steps": [
+        {
+          "h3": "Cloner le dépôt public",
+          "p": "Python 3.9 ou plus récent. Rien à installer.",
+          "code": "git clone https://github.com/benthepythondev00/google-maps-ops-pack-starter.git\ncd google-maps-ops-pack-starter"
+        },
+        {
+          "h3": "Auditer un CSV d'instantané",
+          "p": "Passez votre exportation ou l'échantillon fictif fourni et choisissez les chemins de sortie.",
+          "code": "python3 mapsops.py examples/businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json",
+          "after_p": "La commande imprime un résumé Markdown. Sur l'échantillon fourni, elle indique 14 entreprises, 4 villes, une note moyenne de 4,47, 1 294 avis au total, une médiane de 58 avis, un score de profil moyen de 91,1 et tous les types de drapeau."
+        },
+        {
+          "h3": "Servir les lignes notées en local",
+          "p": "Lancez l'API JSON en lecture seule sur la boucle locale pour n8n, Postman ou un script. Sans clé API et sans requête sortante.",
+          "code": "python3 mapsops.py serve examples/businesses.csv --port 8765\ncurl -sS http://127.0.0.1:8765/summary",
+          "after_p": "Exécutez les tests avec <code>python3 -m unittest discover -s tests -v</code>. Le starter livré inclut 37 tests couvrant formules, validation, sortie CLI et routes HTTP."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "Ce que produit l'échantillon",
+      "p1": "Le fichier <a href=\"{prefix}examples/businesses.csv\">businesses.csv</a> fourni contient 14 entreprises fictives. Le résumé indique 4 villes et 3 catégories, une note moyenne de 4,47, 1 294 avis au total, une médiane de 58 avis par entreprise et un score de profil moyen de 91,1.",
+      "stats": [
+        [
+          "14",
+          "entreprises notées"
+        ],
+        [
+          "4",
+          "villes couvertes"
+        ],
+        [
+          "3",
+          "catégories couvertes"
+        ],
+        [
+          "91,1",
+          "score de profil moyen"
+        ],
+        [
+          "13",
+          "types de drapeau déclenchés"
+        ]
+      ],
+      "caption": "Drapeaux sur l'échantillon de 14 lignes",
+      "col_code": "Drapeau",
+      "col_rows": "Lignes",
+      "label_code": "Drapeau",
+      "label_rows": "Lignes",
+      "p2": "L'échantillon déclenche missing_phone (1), missing_website (1), missing_address (1), missing_hours (2), missing_coordinates (2), missing_rating (2), low_reviews (3), no_reviews (2), below_market_reviews (7), rating_risk (2), below_market_rating (5), duplicate_phone (2) et duplicate_website (2). Les drapeaux sont des heuristiques de triage, pas des classements ni des évaluations."
+    },
+    "outputs": {
+      "h2": "Commandes et sorties",
+      "col_cmd": "Commande",
+      "col_out": "Ce qu'elle écrit ou renvoie",
+      "label_cmd": "Commande",
+      "label_out": "Sortie",
+      "rows": [
+        [
+          "<code>python3 mapsops.py INPUT --csv audit.csv --md summary.md --json audit.json</code>",
+          "CSV enrichi, résumé Markdown et JSON de l'instantané noté"
+        ],
+        [
+          "<code>python3 mapsops.py serve INPUT --port 8765</code>",
+          "API JSON locale en lecture seule sur 127.0.0.1 avec /businesses, /businesses/{place_id}, /summary, /schema et /health"
+        ],
+        [
+          "<code>--low-reviews N</code> (10 par défaut)",
+          "nombre d'avis en dessous duquel une ligne reçoit <code>low_reviews</code>"
+        ],
+        [
+          "<code>--rating-risk N</code> (4.0 par défaut)",
+          "note en dessous de laquelle une ligne notée avec 5 avis ou plus reçoit <code>rating_risk</code>"
+        ]
+      ],
+      "p": "Les nombres invalides arrêtent l'exécution avec le numéro de ligne du CSV et le code de sortie 2 avant l'écriture de tout fichier. Les valeurs <code>place_id</code> en double sont rejetées. OpenAPI 3.1 se trouve dans <code>openapi-3.1.json</code> et la collection Postman v2.1 dans <code>postman_collection.json</code>."
+    },
+    "limits": {
+      "h2": "Ce que la CLI gratuite ne fait pas",
+      "items": [
+        "Elle ne récupère pas d'annonces, ne scrape pas Google Maps, n'appelle pas d'API de données et ne lit pas de base de données. Elle calcule uniquement à partir du CSV fourni.",
+        "Les drapeaux et scores sont des heuristiques de triage, pas des classements, des évaluations ni une promesse qu'une modification de profil augmentera la visibilité. Un faible nombre d'avis peut refléter une entreprise plus récente ou une petite catégorie.",
+        "Les 14 lignes d'échantillon sont fictives. Remplacez-les par votre propre exportation avant d'agir sur un drapeau.",
+        "Le Google Maps Ops Pack payant est un kit manuel distinct de revue des changements n8n pour les demandes d'itinéraire. Il ne contient pas de flux en direct, de scraper, de téléchargeur, de synchronisation planifiée ni d'intégration Google Sheets connectée."
+      ]
+    },
+    "faq": {
+      "h2": "Questions fréquentes",
+      "items": [
+        [
+          "La CLI mapsops est-elle vraiment gratuite ?",
+          "Oui. La CLI et l'API JSON locale sont sous licence MIT et fonctionnent sans compte, clé API, quota ni appel réseau. Le Google Maps Ops Pack optionnel sur Gumroad est un achat unique séparé de 79 USD avec un workflow n8n inactif de 3 nœuds pour la revue des changements, 450 observations synthétiques, expected.csv, une feuille de revue, un calculateur de budget temps et un guide de configuration."
+        ],
+        [
+          "Quelles colonnes CSV mapsops demande-t-il ?",
+          "Les colonnes requises sont place_id, name, city, category, rating et review_count. Les colonnes optionnelles sont state, phone, website, address, has_hours, latitude, longitude et captured_at (YYYY-MM-DD). Toute colonne supplémentaire est conservée dans le CSV enrichi."
+        ],
+        [
+          "Comment sont calculés les scores et les drapeaux ?",
+          "profile_score additionne catégorie 10, téléphone 15, site web 15, adresse 15, horaires 10, coordonnées 10, région 5, note présente 10 et au moins un avis 10, jusqu'à 100. opportunity_score additionne missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15 et below_market_rating 5, plafonné à 100. Les médianes sont groupées par catégorie et ville."
+        ],
+        [
+          "mapsops scrape-t-il Google Maps ou téléverse-t-il mes données ?",
+          "Non. Il lit uniquement le CSV fourni, écrit seulement dans les chemins de sortie choisis et démarre un serveur HTTP local uniquement avec serve. Il n'appelle ni Google, ni Apify, ni un autre service."
+        ],
+        [
+          "Que contient le Google Maps Ops Pack à 79 USD ?",
+          "La fiche Gumroad actuelle contient un ZIP START-HERE avec START_HERE.md, review_workflow.json (workflow n8n inactif de 3 nœuds), observations.csv (450 observations synthétiques), expected.csv (deux alertes vérifiées, +20 % et -25 %), review_queue.csv (feuille pour tableur ou Notion) et time_budget.csv (formule =B2*B3/60*B4-B5). L'archive d'origine reste pour référence avec des paramètres de workflow vides. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ou Google Sheets connecté n'est inclus. Créé avec l'assistance d'une IA."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Fichiers du dépôt"
+    },
+    "cta": {
+      "h2": "Google Maps Ops Pack, 79 USD en paiement unique",
+      "p": "Le pack payant ajoute un workflow n8n inactif de 3 nœuds pour la revue des changements de demandes d'itinéraire, 450 observations synthétiques avec alertes attendues, une feuille de revue pour tableur ou Notion, un calculateur de budget temps et un guide de configuration. La CLI MIT gratuite et l'API JSON locale restent gratuites sur GitHub.",
+      "primary": "Obtenir le pack à 79 USD",
+      "secondary": "Lire le dépôt starter"
+    },
+    "footer": {
+      "note": "Publié le 2026-12-20 par benthepythondev. Starter gratuit pour Google Maps Ops Pack."
+    },
+    "schema": {
+      "webpage_name": "Google Maps Ops CLI gratuite",
+      "webpage_desc": "CLI Python gratuite sous licence MIT et API JSON locale qui audite un CSV d'entreprises Google Maps : complétude du profil, médianes par catégorie et ville, niveaux d'avis, score d'opportunité, action suivante et drapeaux de données.",
+      "app_desc": "Outil en ligne de commande Python 3.9+ et API HTTP locale en lecture seule qui valide un CSV d'entreprises Google Maps, calcule les scores de profil et d'opportunité, les médianes par catégorie et ville, les niveaux d'avis, les drapeaux et les actions suivantes, puis écrit CSV enrichi, Markdown et JSON.",
+      "features": [
+        "Auditer un CSV d'entreprises Google Maps avec Python 3.9+ sans dépendance",
+        "Valider place IDs en double, notes, nombres d'avis, téléphones, coordonnées et dates",
+        "Calculer profile_score de 0 à 100 et les médianes d'avis et de notes par catégorie et ville",
+        "Attribuer opportunity_score jusqu'à 100, next_action et 13 drapeaux de qualité de données",
+        "Écrire un CSV enrichi, un résumé Markdown et du JSON noté",
+        "Servir /businesses, /businesses/{place_id}, /summary, /schema et /health en local",
+        "Inclure OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json et llms.txt",
+        "Exécuter 37 tests unitaires, CLI et HTTP sur Python 3.9 à 3.12"
+      ]
+    }
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "PT-BR",
+    "native_name": "Português (BR)",
+    "lang_nav_label": "Idiomas",
+    "hero": {
+      "h1": "Audite um CSV de empresas do Google Maps com um comando Python",
+      "lede": "Uma CLI gratuita com licença MIT que lê uma exportação de empresas do Google Maps, valida cada linha, pontua a completude do perfil de 0 a 100, compara o número de avaliações e as estrelas com medianas por categoria e cidade, atribui uma pontuação de oportunidade e uma próxima ação, e escreve um CSV enriquecido, um resumo em Markdown e JSON. Ela também serve as mesmas linhas pontuadas por uma API JSON local somente leitura para n8n, Postman ou um script.",
+      "notes": "Licença MIT. Python 3.9 ou superior. Somente biblioteca padrão, sem chave de API e sem chamadas de rede."
+    },
+    "what": {
+      "h2": "O que o mapsops faz",
+      "answer": "<code>mapsops.py</code> é uma ferramenta de linha de comando Python 3.9+ sem dependências que audita um CSV de empresas do Google Maps. Exige <code>place_id</code>, <code>name</code>, <code>city</code>, <code>category</code>, <code>rating</code> e <code>review_count</code>, aceita colunas opcionais de contato, horário, coordenadas, estado e <code>captured_at</code>, rejeita place IDs duplicados e números inválidos com o número da linha do CSV e mantém qualquer coluna extra na saída enriquecida. Cada linha recebe <code>profile_score</code>, <code>opportunity_score</code>, medianas por categoria e cidade, lacunas de avaliações e nota, um nível de avaliações, sinalizações e uma <code>next_action</code>.",
+      "col1_h3": "Feito para triagem de SEO local repetível",
+      "col1_p1": "A mesma entrada produz os mesmos arquivos pontuados. Um perfil incompleto é sinalizado em vez de preenchido: telefone, site, endereço, horário, coordenada ou nota ausente permanece vazio. O exemplo <code>examples/businesses.csv</code> tem 14 empresas fictícias em 4 cidades e 3 categorias e aciona todos os tipos de sinalização na saída.",
+      "col1_p2": "Use a API local com <code>python3 mapsops.py serve examples/businesses.csv --port 8765</code>. As rotas são <code>GET /businesses</code>, <code>GET /businesses/{place_id}</code>, <code>GET /summary</code>, <code>GET /schema</code> e <code>GET /health</code>. OpenAPI 3.1, Postman v2.1 e <code>SKILL.md</code> vêm no mesmo repositório.",
+      "col2_h3": "Arquivos por execução",
+      "files": [
+        [
+          "reports/audit.csv",
+          "linhas enriquecidas com todas as colunas calculadas"
+        ],
+        [
+          "reports/summary.md",
+          "medianas, sinalizações e principais oportunidades"
+        ],
+        [
+          "reports/audit.json",
+          "linhas pontuadas e resumo para scripts"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Início rápido",
+      "steps": [
+        {
+          "h3": "Clone o repositório público",
+          "p": "Python 3.9 ou superior. Não há nada para instalar.",
+          "code": "git clone https://github.com/benthepythondev00/google-maps-ops-pack-starter.git\ncd google-maps-ops-pack-starter"
+        },
+        {
+          "h3": "Audite um CSV de instantâneo",
+          "p": "Passe sua exportação ou a amostra fictícia incluída e escolha os caminhos de saída.",
+          "code": "python3 mapsops.py examples/businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json",
+          "after_p": "O comando imprime um resumo em Markdown. Na amostra incluída, informa 14 empresas, 4 cidades, nota média 4,47, 1.294 avaliações no total, mediana de 58 avaliações, pontuação média de perfil 91,1 e todos os tipos de sinalização."
+        },
+        {
+          "h3": "Sirva as linhas pontuadas localmente",
+          "p": "Inicie a API JSON somente leitura em loopback para n8n, Postman ou um script. Sem chave de API e sem requisição de saída.",
+          "code": "python3 mapsops.py serve examples/businesses.csv --port 8765\ncurl -sS http://127.0.0.1:8765/summary",
+          "after_p": "Executar os testes com <code>python3 -m unittest discover -s tests -v</code>. O starter inclui 37 testes de fórmulas, validação, saída CLI e rotas HTTP."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "O que a amostra produz",
+      "p1": "O arquivo <a href=\"{prefix}examples/businesses.csv\">businesses.csv</a> incluído tem 14 empresas fictícias. O resumo informa 4 cidades e 3 categorias, nota média 4,47, 1.294 avaliações no total, mediana de 58 avaliações por empresa e pontuação média de perfil 91,1.",
+      "stats": [
+        [
+          "14",
+          "empresas pontuadas"
+        ],
+        [
+          "4",
+          "cidades cobertas"
+        ],
+        [
+          "3",
+          "categorias cobertas"
+        ],
+        [
+          "91,1",
+          "pontuação média de perfil"
+        ],
+        [
+          "13",
+          "tipos de sinalização acionados"
+        ]
+      ],
+      "caption": "Sinalizações na amostra de 14 linhas",
+      "col_code": "Sinalização",
+      "col_rows": "Linhas",
+      "label_code": "Sinalização",
+      "label_rows": "Linhas",
+      "p2": "A amostra aciona missing_phone (1), missing_website (1), missing_address (1), missing_hours (2), missing_coordinates (2), missing_rating (2), low_reviews (3), no_reviews (2), below_market_reviews (7), rating_risk (2), below_market_rating (5), duplicate_phone (2) e duplicate_website (2). As sinalizações são heurísticas de triagem, não rankings nem avaliações."
+    },
+    "outputs": {
+      "h2": "Comandos e saídas",
+      "col_cmd": "Comando",
+      "col_out": "O que escreve ou retorna",
+      "label_cmd": "Comando",
+      "label_out": "Saída",
+      "rows": [
+        [
+          "<code>python3 mapsops.py INPUT --csv audit.csv --md summary.md --json audit.json</code>",
+          "CSV enriquecido, resumo Markdown e JSON do instantâneo pontuado"
+        ],
+        [
+          "<code>python3 mapsops.py serve INPUT --port 8765</code>",
+          "API JSON local somente leitura em 127.0.0.1 com /businesses, /businesses/{place_id}, /summary, /schema e /health"
+        ],
+        [
+          "<code>--low-reviews N</code> (padrão 10)",
+          "número de avaliações abaixo do qual uma linha recebe <code>low_reviews</code>"
+        ],
+        [
+          "<code>--rating-risk N</code> (padrão 4.0)",
+          "nota abaixo da qual uma linha avaliada com 5 ou mais avaliações recebe <code>rating_risk</code>"
+        ]
+      ],
+      "p": "Números inválidos interrompem a execução com o número da linha do CSV e código de saída 2 antes de escrever qualquer arquivo. Valores duplicados de <code>place_id</code> são rejeitados. O OpenAPI 3.1 está em <code>openapi-3.1.json</code> e a Coleção Postman v2.1 em <code>postman_collection.json</code>."
+    },
+    "limits": {
+      "h2": "O que a CLI gratuita não faz",
+      "items": [
+        "Não busca anúncios, não raspa o Google Maps, não chama API de dados e não lê banco de dados. Calcula apenas a partir do CSV fornecido.",
+        "As sinalizações e pontuações são heurísticas de triagem, não rankings, avaliações nem promessa de que uma mudança de perfil aumentará a visibilidade. Um número baixo de avaliações pode refletir uma empresa mais nova ou uma categoria pequena.",
+        "As 14 linhas da amostra são fictícias. Substitua-as pela sua própria exportação antes de agir sobre uma sinalização.",
+        "O Google Maps Ops Pack pago é um kit manual separado de revisão de mudanças no n8n para solicitações de rotas. Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada do Google Sheets."
+      ]
+    },
+    "faq": {
+      "h2": "Perguntas frequentes",
+      "items": [
+        [
+          "A CLI mapsops é realmente gratuita?",
+          "Sim. A CLI e a API JSON local têm licença MIT e funcionam sem conta, chave de API, cota ou chamada de rede. O Google Maps Ops Pack opcional no Gumroad é uma compra única separada de 79 USD com um fluxo n8n inativo de 3 nós para revisar mudanças, 450 observações sintéticas, expected.csv, uma planilha de revisão, uma calculadora de orçamento de tempo e um guia de configuração."
+        ],
+        [
+          "Quais colunas CSV o mapsops precisa?",
+          "As colunas obrigatórias são place_id, name, city, category, rating e review_count. As opcionais são state, phone, website, address, has_hours, latitude, longitude e captured_at (YYYY-MM-DD). Qualquer coluna extra é preservada no CSV enriquecido."
+        ],
+        [
+          "Como as pontuações e sinalizações são calculadas?",
+          "profile_score soma categoria 10, telefone 15, site 15, endereço 15, horário 10, coordenadas 10, estado 5, nota presente 10 e pelo menos uma avaliação 10, até 100. opportunity_score soma missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15 e below_market_rating 5, limitado a 100. As medianas são agrupadas por categoria e cidade."
+        ],
+        [
+          "O mapsops raspa o Google Maps ou envia meus dados?",
+          "Não. Ele lê apenas o CSV informado, grava apenas nos caminhos de saída escolhidos e inicia um servidor HTTP local apenas ao executar serve. Não chama Google, Apify nem outro serviço."
+        ],
+        [
+          "O que inclui o Google Maps Ops Pack de 79 USD?",
+          "A listagem atual do Gumroad inclui um ZIP START-HERE com START_HERE.md, review_workflow.json (fluxo n8n inativo de 3 nós), observations.csv (450 observações sintéticas), expected.csv (duas sinalizações verificadas, +20% e -25%), review_queue.csv (planilha para planilhas ou Notion) e time_budget.csv (fórmula =B2*B3/60*B4-B5). O arquivo original permanece como referência com configurações de fluxo vazias. Não inclui feed ao vivo, scraper, downloader, sincronização agendada nem integração conectada do Google Sheets. Criado com auxílio de IA."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Arquivos do repositório"
+    },
+    "cta": {
+      "h2": "Google Maps Ops Pack, 79 USD em pagamento único",
+      "p": "O pacote pago adiciona um fluxo n8n inativo de 3 nós para revisar mudanças em solicitações de rotas, 450 observações sintéticas com sinalizações esperadas, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. A CLI MIT gratuita e a API JSON local continuam gratuitas no GitHub.",
+      "primary": "Obter o pacote de 79 USD",
+      "secondary": "Ler o repositório inicial"
+    },
+    "footer": {
+      "note": "Publicado em 2026-12-20 por benthepythondev. Starter gratuito para Google Maps Ops Pack."
+    },
+    "schema": {
+      "webpage_name": "Google Maps Ops CLI gratuita",
+      "webpage_desc": "CLI Python gratuita com licença MIT e API JSON local que audita um CSV de empresas do Google Maps: completude do perfil, medianas por categoria e cidade, níveis de avaliações, pontuação de oportunidade, próxima ação e sinalizações de dados.",
+      "app_desc": "Ferramenta de linha de comando Python 3.9+ e API HTTP local somente leitura que valida um CSV de empresas do Google Maps, calcula pontuações de perfil e oportunidade, medianas por categoria e cidade, níveis de avaliações, sinalizações e próximas ações, e escreve CSV enriquecido, Markdown e JSON.",
+      "features": [
+        "Auditar um CSV de empresas do Google Maps com Python 3.9+ sem dependências",
+        "Validar place IDs duplicados, notas, contagens de avaliações, telefones, coordenadas e datas",
+        "Calcular profile_score de 0 a 100 e medianas de avaliações e notas por categoria e cidade",
+        "Atribuir opportunity_score até 100, next_action e 13 sinalizações de qualidade de dados",
+        "Escrever um CSV enriquecido, um resumo Markdown e JSON pontuado",
+        "Servir /businesses, /businesses/{place_id}, /summary, /schema e /health localmente",
+        "Incluir OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json e llms.txt",
+        "Executar 37 testes unitários, CLI e HTTP em Python 3.9 a 3.12"
+      ]
+    }
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "JA",
+    "native_name": "日本語",
+    "lang_nav_label": "言語",
+    "hero": {
+      "h1": "Google マップのビジネススナップショットを Python コマンド 1 つで監査",
+      "lede": "MIT ライセンスの無料 CLI です。Google マップのビジネスエクスポートを読み込み、各行を検証し、プロフィール完全性を 0 から 100 で採点し、カテゴリ別・都市別の中央値とレビュー数・評価を比較し、機会スコアと次のアクションを設定して、拡張 CSV、Markdown サマリー、JSON を書き出します。n8n、Postman、スクリプト向けに、同じ採点済み行をローカルの読み取り専用 JSON API から提供します。",
+      "notes": "MIT ライセンス。Python 3.9 以上。標準ライブラリのみで、API キーもネットワーク呼び出しも不要です。"
+    },
+    "what": {
+      "h2": "mapsops が行うこと",
+      "answer": "<code>mapsops.py</code> は外部依存のない Python 3.9+ のコマンドラインツールで、Google マップのビジネススナップショット CSV を監査します。<code>place_id</code>、<code>name</code>、<code>city</code>、<code>category</code>、<code>rating</code>、<code>review_count</code> が必要で、連絡先、営業時間、座標、州、<code>captured_at</code> の任意列を受け付けます。重複する place ID と不正な数値は CSV の行番号付きで拒否し、追加列は拡張出力に保持します。各行に <code>profile_score</code>、<code>opportunity_score</code>、カテゴリ別・都市別の中央値、レビューと評価の差、レビュー層、フラグ、1 つの <code>next_action</code> を付与します。",
+      "col1_h3": "繰り返し可能なローカル SEO トリアージ向け",
+      "col1_p1": "同じ入力からは同じ採点ファイルが生成されます。不完全なプロフィールは補完されずフラグが付き、電話、ウェブサイト、住所、営業時間、座標、評価が欠けていれば空のままです。サンプル <code>examples/businesses.csv</code> には 4 都市・3 カテゴリの架空の企業 14 社が入り、出力で全種類のフラグが発生します。",
+      "col1_p2": "ローカル API は <code>python3 mapsops.py serve examples/businesses.csv --port 8765</code> で起動します。ルートは <code>GET /businesses</code>、<code>GET /businesses/{place_id}</code>、<code>GET /summary</code>、<code>GET /schema</code>、<code>GET /health</code> です。OpenAPI 3.1、Postman v2.1、<code>SKILL.md</code> も同じリポジトリに含まれます。",
+      "col2_h3": "実行ごとのファイル",
+      "files": [
+        [
+          "reports/audit.csv",
+          "計算済みの全列を持つ拡張行"
+        ],
+        [
+          "reports/summary.md",
+          "中央値、フラグ、上位の機会"
+        ],
+        [
+          "reports/audit.json",
+          "スクリプト向けの採点済み行とサマリー"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "クイックスタート",
+      "steps": [
+        {
+          "h3": "公開リポジトリをクローン",
+          "p": "Python 3.9 以上。インストールするものはありません。",
+          "code": "git clone https://github.com/benthepythondev00/google-maps-ops-pack-starter.git\ncd google-maps-ops-pack-starter"
+        },
+        {
+          "h3": "スナップショット CSV を監査",
+          "p": "自分のエクスポートまたは同梱の架空サンプルを渡し、出力パスを指定します。",
+          "code": "python3 mapsops.py examples/businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json",
+          "after_p": "コマンドは Markdown サマリーを出力します。同梱サンプルでは企業 14 社、都市 4 件、平均評価 4.47、総レビュー 1,294 件、中央値 58 件、平均プロフィールスコア 91.1、すべてのフラグ種別を報告します。"
+        },
+        {
+          "h3": "採点済み行をローカルで提供",
+          "p": "n8n、Postman、スクリプト向けにループバックで読み取り専用 JSON API を起動します。API キーも外部リクエストも不要です。",
+          "code": "python3 mapsops.py serve examples/businesses.csv --port 8765\ncurl -sS http://127.0.0.1:8765/summary",
+          "after_p": "テストは <code>python3 -m unittest discover -s tests -v</code> で実行します。スターターには数式、検証、CLI 出力、HTTP ルートを確認する 37 件のテストが含まれます。"
+        }
+      ]
+    },
+    "sample": {
+      "h2": "サンプル実行の結果",
+      "p1": "同梱の <a href=\"{prefix}examples/businesses.csv\">businesses.csv</a> には架空の企業 14 社が入っています。サマリーは都市 4 件、カテゴリ 3 件、平均評価 4.47、総レビュー 1,294 件、企業あたりのレビュー中央値 58 件、平均プロフィールスコア 91.1 を報告します。",
+      "stats": [
+        [
+          "14",
+          "採点した企業"
+        ],
+        [
+          "4",
+          "対象都市"
+        ],
+        [
+          "3",
+          "対象カテゴリ"
+        ],
+        [
+          "91.1",
+          "平均プロフィールスコア"
+        ],
+        [
+          "13",
+          "発生したフラグ種別"
+        ]
+      ],
+      "caption": "14 行サンプルのフラグ",
+      "col_code": "フラグ",
+      "col_rows": "行数",
+      "label_code": "フラグ",
+      "label_rows": "行数",
+      "p2": "サンプルでは missing_phone (1)、missing_website (1)、missing_address (1)、missing_hours (2)、missing_coordinates (2)、missing_rating (2)、low_reviews (3)、no_reviews (2)、below_market_reviews (7)、rating_risk (2)、below_market_rating (5)、duplicate_phone (2)、duplicate_website (2) が発生します。フラグはスクリーニング用のヒューリスティックで、順位や評価ではありません。"
+    },
+    "outputs": {
+      "h2": "コマンドと出力",
+      "col_cmd": "コマンド",
+      "col_out": "書き出す内容または返す内容",
+      "label_cmd": "コマンド",
+      "label_out": "出力",
+      "rows": [
+        [
+          "<code>python3 mapsops.py INPUT --csv audit.csv --md summary.md --json audit.json</code>",
+          "採点済みスナップショットの拡張 CSV、Markdown サマリー、JSON"
+        ],
+        [
+          "<code>python3 mapsops.py serve INPUT --port 8765</code>",
+          "127.0.0.1 で動くローカル読み取り専用 JSON API（/businesses、/businesses/{place_id}、/summary、/schema、/health）"
+        ],
+        [
+          "<code>--low-reviews N</code>（既定 10）",
+          "このレビュー数を下回る行に <code>low_reviews</code> を付ける"
+        ],
+        [
+          "<code>--rating-risk N</code>（既定 4.0）",
+          "レビュー 5 件以上の行で評価がこれを下回ると <code>rating_risk</code> を付ける"
+        ]
+      ],
+      "p": "不正な数値があると CSV の行番号と終了コード 2 で停止し、出力ファイルは書きません。重複する <code>place_id</code> は拒否されます。OpenAPI 3.1 は <code>openapi-3.1.json</code>、Postman Collection v2.1 は <code>postman_collection.json</code> にあります。"
+    },
+    "limits": {
+      "h2": "無料 CLI が行わないこと",
+      "items": [
+        "リスティングの取得、Google マップのスクレイピング、データ API の呼び出し、データベースの読み込みは行いません。渡された CSV だけを計算します。",
+        "フラグとスコアはスクリーニング用のヒューリスティックで、順位、査定、プロフィール変更による表示向上の約束ではありません。レビュー数が少ないのは新しい店舗や小さいカテゴリの可能性があります。",
+        "サンプルの 14 行は架空です。フラグに基づいて行動する前に自分のエクスポートに置き換えてください。",
+        "有料の Google Maps Ops Pack は、経路リクエスト向けの別商品である手動 n8n 変更レビューキットです。ライブフィード、スクレイパー、ダウンローダー、定期同期、接続済み Google Sheets 統合は含まれません。"
+      ]
+    },
+    "faq": {
+      "h2": "よくある質問",
+      "items": [
+        [
+          "mapsops CLI は本当に無料ですか？",
+          "はい。CLI とローカル JSON API は MIT ライセンスで、アカウント、API キー、割り当て、ネットワーク呼び出しなしで動作します。Gumroad の任意の Google Maps Ops Pack は別の 79 USD 買い切り商品で、非アクティブな 3 ノード n8n 変更レビューワークフロー、合成観測 450 件、expected.csv、レビュー用ワークシート、時間予算計算ツール、セットアップガイドが含まれます。"
+        ],
+        [
+          "mapsops に必要な CSV 列は？",
+          "必須列は place_id、name、city、category、rating、review_count です。任意列は state、phone、website、address、has_hours、latitude、longitude、captured_at（YYYY-MM-DD）です。追加列は拡張 CSV に保持されます。"
+        ],
+        [
+          "スコアとフラグはどう計算されますか？",
+          "profile_score はカテゴリ 10、電話 15、ウェブサイト 15、住所 15、営業時間 10、座標 10、州 5、評価あり 10、レビュー 1 件以上 10 を加え、最大 100 です。opportunity_score は missing_phone 15、missing_website 15、missing_address 5、missing_hours 5、missing_coordinates 5、no_reviews 15、low_reviews 10、below_market_reviews 10、rating_risk 15、below_market_rating 5 を加え、100 で上限になります。中央値はカテゴリと都市ごとにグループ化します。"
+        ],
+        [
+          "mapsops は Google マップをスクレイピングしたりデータをアップロードしたりしますか？",
+          "いいえ。渡された CSV だけを読み、指定した出力パスにだけ書き、serve を実行したときだけループバック HTTP サーバーを起動します。Google、Apify、その他のサービスは呼び出しません。"
+        ],
+        [
+          "79 USD の Google Maps Ops Pack には何が含まれますか？",
+          "現在の Gumroad リスティングには START-HERE ZIP が含まれ、START_HERE.md、review_workflow.json（非アクティブな 3 ノード n8n ワークフロー）、observations.csv（合成観測 450 件）、expected.csv（検証済みフラグ 2 件、+20% と -25%）、review_queue.csv（スプレッドシートや Notion 用ワークシート）、time_budget.csv（数式 =B2*B3/60*B4-B5）が入ります。元のアーカイブはフロー設定が空の状態で参照用に残ります。ライブフィード、スクレイパー、ダウンローダー、定期同期、接続済み Google Sheets 統合は含まれません。AI 支援で作成されました。"
+        ]
+      ]
+    },
+    "files": {
+      "h2": "リポジトリのファイル"
+    },
+    "cta": {
+      "h2": "Google Maps Ops Pack、79 USD 買い切り",
+      "p": "有料パックには、経路リクエスト向けの非アクティブな 3 ノード n8n 変更レビューワークフロー、期待されるフラグ付きの合成観測 450 件、スプレッドシートや Notion 用のレビュー用ワークシート、時間予算計算ツール、セットアップガイドが追加されます。無料の MIT CLI とローカル JSON API は GitHub で無料のままです。",
+      "primary": "79 USD パックを入手",
+      "secondary": "スターターリポジトリを読む"
+    },
+    "footer": {
+      "note": "2026-12-20 に benthepythondev が公開。Google Maps Ops Pack の無料スターター。"
+    },
+    "schema": {
+      "webpage_name": "無料 Google Maps Ops CLI",
+      "webpage_desc": "Google マップのビジネススナップショット CSV を監査する無料の MIT ライセンス Python CLI とローカル JSON API。プロフィール完全性、カテゴリ別・都市別の中央値、レビュー層、機会スコア、次のアクション、データフラグを扱います。",
+      "app_desc": "Google マップのビジネススナップショット CSV を検証し、プロフィールスコアと機会スコア、カテゴリ別・都市別の中央値、レビュー層、フラグ、次のアクションを計算して、拡張 CSV、Markdown、JSON を書き出す Python 3.9+ のコマンドラインツールとローカル読み取り専用 HTTP API。",
+      "features": [
+        "Python 3.9+ と追加依存なしで Google マップのビジネススナップショット CSV を監査",
+        "重複 place ID、評価、レビュー数、電話番号の長さ、座標、日付を検証",
+        "profile_score を 0 から 100 で計算し、カテゴリ別・都市別のレビューと評価の中央値を算出",
+        "opportunity_score を最大 100 で設定し、next_action と 13 種類のデータ品質フラグを付与",
+        "拡張 CSV、Markdown サマリー、採点済み JSON を書き出す",
+        "/businesses、/businesses/{place_id}、/summary、/schema、/health をローカルで提供",
+        "OpenAPI 3.1、Postman Collection v2.1、SKILL.md、context7.json、llms.txt を同梱",
+        "Python 3.9 から 3.12 で 37 件のユニット、CLI、HTTP API テストを実行"
+      ]
+    }
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "KO",
+    "native_name": "한국어",
+    "lang_nav_label": "언어",
+    "hero": {
+      "h1": "Python 명령 하나로 Google 지도 비즈니스 스냅샷 검토",
+      "lede": "MIT 라이선스의 무료 CLI입니다. Google 지도 비즈니스 내보내기를 읽어 모든 행을 검증하고, 프로필 완성도를 0에서 100으로 점수화하며, 리뷰 수와 평점을 카테고리와 도시별 중앙값과 비교하고, 기회 점수와 다음 작업을 정한 뒤 확장 CSV, Markdown 요약, JSON을 작성합니다. n8n, Postman, 스크립트를 위해 같은 채점 행을 로컬 읽기 전용 JSON API로 제공합니다.",
+      "notes": "MIT 라이선스. Python 3.9 이상. 표준 라이브러리만 사용하며 API 키와 네트워크 호출이 없습니다."
+    },
+    "what": {
+      "h2": "mapsops가 하는 일",
+      "answer": "<code>mapsops.py</code>는 외부 의존성이 없는 Python 3.9+ 명령줄 도구로 Google 지도 비즈니스 스냅샷 CSV를 검토합니다. <code>place_id</code>, <code>name</code>, <code>city</code>, <code>category</code>, <code>rating</code>, <code>review_count</code>가 필요하며 연락처, 영업시간, 좌표, 주, <code>captured_at</code> 선택 열을 받습니다. 중복 place ID와 잘못된 숫자는 CSV 줄 번호와 함께 거부하고 추가 열은 확장 출력에 유지합니다. 각 행에는 <code>profile_score</code>, <code>opportunity_score</code>, 카테고리 및 도시별 중앙값, 리뷰와 평점 차이, 리뷰 등급, 플래그, 하나의 <code>next_action</code>이 붙습니다.",
+      "col1_h3": "반복 가능한 로컬 SEO 분류용",
+      "col1_p1": "같은 입력은 같은 채점 파일을 만듭니다. 불완전한 프로필은 채워 넣지 않고 플래그를 표시하며, 전화, 웹사이트, 주소, 영업시간, 좌표, 평점이 없으면 빈 상태로 둡니다. 예제 <code>examples/businesses.csv</code>에는 4개 도시, 3개 카테고리의 가상 기업 14곳이 있으며 출력에서 모든 플래그 유형이 발생합니다.",
+      "col1_p2": "로컬 API는 <code>python3 mapsops.py serve examples/businesses.csv --port 8765</code>로 시작합니다. 경로는 <code>GET /businesses</code>, <code>GET /businesses/{place_id}</code>, <code>GET /summary</code>, <code>GET /schema</code>, <code>GET /health</code>입니다. OpenAPI 3.1, Postman v2.1, <code>SKILL.md</code>도 같은 저장소에 있습니다.",
+      "col2_h3": "실행당 파일",
+      "files": [
+        [
+          "reports/audit.csv",
+          "계산된 모든 열이 있는 확장 행"
+        ],
+        [
+          "reports/summary.md",
+          "중앙값, 플래그, 주요 기회"
+        ],
+        [
+          "reports/audit.json",
+          "스크립트용 채점 행과 요약"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "빠른 시작",
+      "steps": [
+        {
+          "h3": "공개 저장소 복제",
+          "p": "Python 3.9 이상. 설치할 것은 없습니다.",
+          "code": "git clone https://github.com/benthepythondev00/google-maps-ops-pack-starter.git\ncd google-maps-ops-pack-starter"
+        },
+        {
+          "h3": "스냅샷 CSV 검토",
+          "p": "자체 내보내기나 포함된 가상 샘플을 전달하고 출력 경로를 지정하세요.",
+          "code": "python3 mapsops.py examples/businesses.csv --csv reports/audit.csv --md reports/summary.md --json reports/audit.json",
+          "after_p": "명령은 Markdown 요약을 출력합니다. 포함된 샘플에서는 기업 14곳, 도시 4개, 평균 평점 4.47, 총 리뷰 1,294개, 중앙값 58개, 평균 프로필 점수 91.1과 모든 플래그 유형을 보고합니다."
+        },
+        {
+          "h3": "채점 행을 로컬에서 제공",
+          "p": "n8n, Postman, 스크립트용으로 루프백에서 읽기 전용 JSON API를 시작합니다. API 키와 외부 요청이 없습니다.",
+          "code": "python3 mapsops.py serve examples/businesses.csv --port 8765\ncurl -sS http://127.0.0.1:8765/summary",
+          "after_p": "<code>python3 -m unittest discover -s tests -v</code>로 테스트를 실행합니다. 스타터에는 수식, 검증, CLI 출력, HTTP 경로를 다루는 37개 테스트가 있습니다."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "샘플 실행 결과",
+      "p1": "포함된 <a href=\"{prefix}examples/businesses.csv\">businesses.csv</a>에는 가상 기업 14곳이 있습니다. 요약은 도시 4개와 카테고리 3개, 평균 평점 4.47, 총 리뷰 1,294개, 기업당 리뷰 중앙값 58개, 평균 프로필 점수 91.1을 보고합니다.",
+      "stats": [
+        [
+          "14",
+          "채점한 기업"
+        ],
+        [
+          "4",
+          "포함 도시"
+        ],
+        [
+          "3",
+          "포함 카테고리"
+        ],
+        [
+          "91.1",
+          "평균 프로필 점수"
+        ],
+        [
+          "13",
+          "발생한 플래그 유형"
+        ]
+      ],
+      "caption": "14행 샘플의 플래그",
+      "col_code": "플래그",
+      "col_rows": "행 수",
+      "label_code": "플래그",
+      "label_rows": "행 수",
+      "p2": "샘플에서는 missing_phone(1), missing_website(1), missing_address(1), missing_hours(2), missing_coordinates(2), missing_rating(2), low_reviews(3), no_reviews(2), below_market_reviews(7), rating_risk(2), below_market_rating(5), duplicate_phone(2), duplicate_website(2)가 발생합니다. 플래그는 선별용 휴리스틱이며 순위나 평가가 아닙니다."
+    },
+    "outputs": {
+      "h2": "명령과 출력",
+      "col_cmd": "명령",
+      "col_out": "작성하거나 반환하는 내용",
+      "label_cmd": "명령",
+      "label_out": "출력",
+      "rows": [
+        [
+          "<code>python3 mapsops.py INPUT --csv audit.csv --md summary.md --json audit.json</code>",
+          "채점한 스냅샷의 확장 CSV, Markdown 요약, JSON"
+        ],
+        [
+          "<code>python3 mapsops.py serve INPUT --port 8765</code>",
+          "127.0.0.1의 로컬 읽기 전용 JSON API(/businesses, /businesses/{place_id}, /summary, /schema, /health)"
+        ],
+        [
+          "<code>--low-reviews N</code>(기본 10)",
+          "이 값보다 리뷰 수가 적으면 행에 <code>low_reviews</code>를 붙임"
+        ],
+        [
+          "<code>--rating-risk N</code>(기본 4.0)",
+          "리뷰가 5개 이상인 행의 평점이 이 값보다 낮으면 <code>rating_risk</code>를 붙임"
+        ]
+      ],
+      "p": "잘못된 숫자는 CSV 줄 번호와 종료 코드 2로 실행을 멈추고 출력 파일을 쓰지 않습니다. 중복 <code>place_id</code> 값은 거부됩니다. OpenAPI 3.1은 <code>openapi-3.1.json</code>, Postman Collection v2.1은 <code>postman_collection.json</code>에 있습니다."
+    },
+    "limits": {
+      "h2": "무료 CLI가 하지 않는 일",
+      "items": [
+        "리스팅을 가져오거나 Google 지도를 스크래핑하거나 데이터 API를 호출하거나 데이터베이스를 읽지 않습니다. 제공한 CSV만 계산합니다.",
+        "플래그와 점수는 선별용 휴리스틱이며 순위, 평가, 프로필 변경으로 노출이 늘어난다는 약속이 아닙니다. 리뷰 수가 적은 것은 새 비즈니스이거나 작은 카테고리일 수 있습니다.",
+        "샘플 14행은 가상 데이터입니다. 플래그에 따라 조치하기 전에 자체 내보내기로 바꾸세요.",
+        "유료 Google Maps Ops Pack은 길찾기 요청용 별도의 수동 n8n 변경 검토 키트입니다. 실시간 피드, 스크래퍼, 다운로더, 예약 동기화, 연결된 Google Sheets 통합은 포함되지 않습니다."
+      ]
+    },
+    "faq": {
+      "h2": "자주 묻는 질문",
+      "items": [
+        [
+          "mapsops CLI는 정말 무료인가요?",
+          "네. CLI와 로컬 JSON API는 MIT 라이선스이며 계정, API 키, 할당량, 네트워크 호출 없이 실행됩니다. Gumroad의 선택형 Google Maps Ops Pack은 별도의 79 USD 일회성 구매로, 비활성 3노드 n8n 변경 검토 워크플로, 합성 관측 450개, expected.csv, 검토 워크시트, 시간 예산 계산기, 설정 가이드가 포함됩니다."
+        ],
+        [
+          "mapsops에는 어떤 CSV 열이 필요한가요?",
+          "필수 열은 place_id, name, city, category, rating, review_count입니다. 선택 열은 state, phone, website, address, has_hours, latitude, longitude, captured_at(YYYY-MM-DD)입니다. 추가 열은 확장 CSV에 유지됩니다."
+        ],
+        [
+          "점수와 플래그는 어떻게 계산되나요?",
+          "profile_score는 카테고리 10, 전화 15, 웹사이트 15, 주소 15, 영업시간 10, 좌표 10, 주 5, 평점 있음 10, 리뷰 1개 이상 10을 더하며 최대 100입니다. opportunity_score는 missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15, below_market_rating 5를 더하며 100으로 제한됩니다. 중앙값은 카테고리와 도시로 묶습니다."
+        ],
+        [
+          "mapsops가 Google 지도를 스크래핑하거나 데이터를 업로드하나요?",
+          "아니요. 전달한 CSV만 읽고 선택한 출력 경로에만 쓰며 serve를 실행할 때만 루프백 HTTP 서버를 시작합니다. Google, Apify 또는 다른 서비스를 호출하지 않습니다."
+        ],
+        [
+          "79 USD Google Maps Ops Pack에는 무엇이 포함되나요?",
+          "현재 Gumroad 리스팅에는 START-HERE ZIP이 포함되며 START_HERE.md, review_workflow.json(비활성 3노드 n8n 워크플로), observations.csv(합성 관측 450개), expected.csv(검증된 플래그 두 건, +20%와 -25%), review_queue.csv(스프레드시트 또는 Notion용 워크시트), time_budget.csv(수식 =B2*B3/60*B4-B5)가 들어 있습니다. 원본 아카이브는 워크플로 설정이 빈 상태로 참고용으로 남습니다. 실시간 피드, 스크래퍼, 다운로더, 예약 동기화, 연결된 Google Sheets 통합은 포함되지 않습니다. AI 지원으로 작성되었습니다."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "저장소 파일"
+    },
+    "cta": {
+      "h2": "Google Maps Ops Pack, 79 USD 일회성 결제",
+      "p": "유료 패키지는 길찾기 요청을 위한 비활성 3노드 n8n 변경 검토 워크플로, 예상 플래그가 있는 합성 관측 450개, 스프레드시트나 Notion용 검토 워크시트, 시간 예산 계산기, 설정 가이드를 더합니다. 무료 MIT CLI와 로컬 JSON API는 GitHub에서 계속 무료입니다.",
+      "primary": "79 USD 패키지 받기",
+      "secondary": "스타터 저장소 읽기"
+    },
+    "footer": {
+      "note": "2026-12-20 benthepythondev 게시. Google Maps Ops Pack용 무료 스타터."
+    },
+    "schema": {
+      "webpage_name": "무료 Google Maps Ops CLI",
+      "webpage_desc": "Google 지도 비즈니스 스냅샷 CSV를 검토하는 무료 MIT Python CLI와 로컬 JSON API. 프로필 완성도, 카테고리 및 도시별 중앙값, 리뷰 등급, 기회 점수, 다음 작업, 데이터 플래그를 다룹니다.",
+      "app_desc": "Google 지도 비즈니스 스냅샷 CSV를 검증하고 프로필 및 기회 점수, 카테고리와 도시별 중앙값, 리뷰 등급, 플래그, 다음 작업을 계산해 확장 CSV, Markdown, JSON을 작성하는 Python 3.9+ 명령줄 도구와 로컬 읽기 전용 HTTP API.",
+      "features": [
+        "Python 3.9+와 추가 의존성 없이 Google 지도 비즈니스 스냅샷 CSV 검토",
+        "중복 place ID, 평점, 리뷰 수, 전화번호 길이, 좌표, 날짜 검증",
+        "profile_score를 0에서 100으로 계산하고 카테고리와 도시별 리뷰 및 평점 중앙값 산출",
+        "opportunity_score를 최대 100으로 설정하고 next_action과 13개 데이터 품질 플래그 부여",
+        "확장 CSV, Markdown 요약, 채점 JSON 작성",
+        "/businesses, /businesses/{place_id}, /summary, /schema, /health를 로컬에서 제공",
+        "OpenAPI 3.1, Postman Collection v2.1, SKILL.md, context7.json, llms.txt 포함",
+        "Python 3.9부터 3.12까지 37개 단위, CLI, HTTP API 테스트 실행"
+      ]
+    }
+  }
+}

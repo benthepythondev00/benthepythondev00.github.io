@@ -1,0 +1,33 @@
+name: Google Maps business audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      csv_path:
+        description: Path in this repository to the business snapshot CSV
+        required: false
+        default: examples/businesses.csv
+  schedule:
+    - cron: "20 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit the business snapshot
+        run: |
+          SNAPSHOT="${{ github.event.inputs.csv_path || 'examples/businesses.csv' }}"
+          python3 mapsops.py "$SNAPSHOT" --csv reports/audit.csv --md reports/summary.md --json reports/audit.json
+      - name: Upload audit artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-maps-ops-audit
+          path: reports/
+          if-no-files-found: error

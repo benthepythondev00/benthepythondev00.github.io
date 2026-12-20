@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "Google Maps Ops Business Audit API",
+    "description": "Requests for the local read-only API served by mapsops.py serve. Run python3 mapsops.py serve examples/businesses.csv --port 8765 first, then send these requests or fork the collection. OpenAPI spec: https://github.com/benthepythondev00/google-maps-ops-pack-starter/blob/main/openapi-3.1.json. Paid Google Maps Ops Pack: https://benthepythondev.gumroad.com/l/boyksz",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765",
+      "type": "string"
+    },
+    {
+      "key": "placeId",
+      "value": "GM-1004",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Businesses",
+      "item": [
+        {
+          "name": "List scored businesses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/businesses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "businesses"
+              ]
+            },
+            "description": "Returns count and every scored business row from the loaded CSV."
+          }
+        },
+        {
+          "name": "Get one business",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/businesses/{{placeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "businesses",
+                "{{placeId}}"
+              ]
+            },
+            "description": "Returns one scored business by place_id, or a 404 JSON error when it is missing."
+          }
+        },
+        {
+          "name": "Businesses summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "summary"
+              ]
+            },
+            "description": "Returns medians, flag counts, category-and-city groups and top opportunities."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "item": [
+        {
+          "name": "Get input and output schema",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "schema"
+              ]
+            },
+            "description": "Returns JSON Schema for one business input row and one scored output row."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Returns status ok when the local server is running."
+          }
+        }
+      ]
+    }
+  ]
+}

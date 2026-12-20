@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Google Maps Ops CLI",
+  "description": "Zero-dependency Python CLI and local JSON API that audits a Google Maps business snapshot CSV for profile completeness, category and city review and rating medians, review tiers, opportunity score, next action and data-quality flags.",
+  "folders": [
+    "."
+  ],
+  "rules": [
+    "Run python3 mapsops.py <businesses.csv> --csv reports/audit.csv --md reports/summary.md --json reports/audit.json. Python 3.9+ and the standard library only.",
+    "Required input columns are place_id, name, city, category, rating and review_count. Optional columns are state, phone, website, address, has_hours, latitude, longitude and captured_at (YYYY-MM-DD).",
+    "category_city_median_reviews is the median review_count for the same category and city. category_city_median_rating is the median rating for the same category and city, ignoring blank ratings. reviews_gap = review_count - category_city_median_reviews. rating_gap = rating - category_city_median_rating.",
+    "profile_score adds category 10, phone 15, website 15, address 15, hours 10, coordinates 10, state 5, rating present 10 and at least one review 10. opportunity_score adds missing_phone 15, missing_website 15, missing_address 5, missing_hours 5, missing_coordinates 5, no_reviews 15, low_reviews 10, below_market_reviews 10, rating_risk 15 and below_market_rating 5, capped at 100.",
+    "A blank phone, website, address, hours, coordinates or rating stays blank and adds its missing flag. Invalid numbers stop the run with the CSV line number and exit code 2 before any output file is written. Duplicate place_id values are rejected.",
+    "Serve scored rows locally with python3 mapsops.py serve <businesses.csv> --port 8765. Routes are GET /businesses, GET /businesses/{place_id}, GET /summary, GET /schema and GET /health. The OpenAPI 3.1 spec is openapi-3.1.json, the Postman Collection v2.1 is postman_collection.json and the public Postman collection is https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/e8194de6-cabc-4563-ba1c-b2c7c93a21d3.",
+    "The paid Google Maps Ops Pack ($79 one-time on Gumroad) is a separate manual n8n change-review kit for direction requests: inactive 3-node review_workflow.json, 450 synthetic observations, expected.csv (+20% and -25%), review_queue.csv, time_budget.csv (=B2*B3/60*B4-B5) and START_HERE.md. It includes no live feed, scraper, downloader, scheduled sync or connected Google Sheets integration; the original archive has empty workflow settings.",
+    "Localized metadata, landing copy docs, llms references and store listing drafts for de, es, fr, pt-BR, ja and ko live under /oss/google-maps-ops-pack/i18n/ (locales.json, store-listings.json, landing/*.md, llms/*.txt, store-listings/*.md). Regenerate derived docs with python3 scripts/build_i18n_docs.py."
+  ]
+}
