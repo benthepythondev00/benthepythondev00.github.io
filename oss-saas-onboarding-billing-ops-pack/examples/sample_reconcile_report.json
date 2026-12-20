@@ -1,0 +1,89 @@
+{
+  "generated_by": "billingops 1.0.0",
+  "summary": {
+    "records": 5,
+    "invoice_check_count": 2,
+    "provisioning_count": 1,
+    "reconciled_count": 2,
+    "expected_mismatches": 0,
+    "review_totals_by_currency": {
+      "EUR": "1180",
+      "USD": "4200"
+    },
+    "provisioning_totals_by_currency": {
+      "USD": "2850"
+    },
+    "reconciled_totals_by_currency": {
+      "GBP": "940",
+      "USD": "1490"
+    },
+    "flags": {
+      "invoice_check": 2,
+      "provisioning_open": 1
+    }
+  },
+  "records": [
+    {
+      "id": "OB-1041",
+      "account": "Northstar Cloud Analytics",
+      "amount": "1490",
+      "currency": "USD",
+      "stage": "Reconciled",
+      "review_amount": "0",
+      "needs_review": false,
+      "expected_review": "0",
+      "flags": ""
+    },
+    {
+      "id": "OB-1042",
+      "account": "Kestrel Logistics Software",
+      "amount": "2850",
+      "currency": "USD",
+      "stage": "Provisioning",
+      "review_amount": "0",
+      "needs_review": false,
+      "expected_review": "0",
+      "flags": "provisioning_open"
+    },
+    {
+      "id": "OB-1043",
+      "account": "Rheinwerk Data GmbH",
+      "amount": "1180",
+      "currency": "EUR",
+      "stage": "Invoice Check",
+      "review_amount": "1180",
+      "needs_review": true,
+      "expected_review": "1180",
+      "flags": "invoice_check"
+    },
+    {
+      "id": "OB-1044",
+      "account": "Bramwell FinOps Ltd",
+      "amount": "940",
+      "currency": "GBP",
+      "stage": "Reconciled",
+      "review_amount": "0",
+      "needs_review": false,
+      "expected_review": "0",
+      "flags": ""
+    },
+    {
+      "id": "OB-1047",
+      "account": "Cinder Robotics Corp",
+      "amount": "4200",
+      "currency": "USD",
+      "stage": "Invoice Check",
+      "review_amount": "4200",
+      "needs_review": true,
+      "expected_review": "4200",
+      "flags": "invoice_check"
+    }
+  ],
+  "attribution": {
+    "product": "SaaS onboarding and billing review for n8n (manual kit)",
+    "pack": "SaaS Onboarding & Billing Ops Pack",
+    "price_usd": "89.00",
+    "starter_repo": "https://github.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack",
+    "paid_pack_url": "https://benthepythondev.gumroad.com/l/iaftw?utm_source=cli_report&utm_medium=oss_starter&utm_campaign=oss-saas-onboarding-billing-ops-pack"
+  }
+}

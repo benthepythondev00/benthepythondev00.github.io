@@ -1,0 +1,394 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SaaS Onboarding & Billing Review Local API",
+    "version": "1.0.0",
+    "summary": "Local read-only HTTP JSON API served by billingops.py for SaaS onboarding and first-invoice change reviews.",
+    "description": "Serves validated SaaS onboarding and billing observations, per-series summaries and consecutive percent change flags from a local CSV or JSON file on 127.0.0.1. Open-source MIT starter for the SaaS Onboarding & Billing Ops Pack ($89 one-time).",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT",
+      "url": "https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/LICENSE"
+    },
+    "contact": {
+      "name": "benthepythondev00",
+      "url": "https://github.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local read-only server started with python3 billingops.py serve <input.csv> --port 8765"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Check local server health and loaded row counts",
+        "responses": {
+          "200": {
+            "description": "Server status and dataset summary counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "tool", "version", "observations", "material_changes"],
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "tool": { "type": "string", "example": "billingops" },
+                    "version": { "type": "string", "example": "1.0.0" },
+                    "observations": { "type": "integer", "example": 4 },
+                    "material_changes": { "type": "integer", "example": 2 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "summary": "Return required columns, header aliases, stages and route list",
+        "responses": {
+          "200": {
+            "description": "Input schema and route metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tool": { "type": "string" },
+                    "version": { "type": "string" },
+                    "review_required_columns": { "type": "array", "items": { "type": "string" } },
+                    "review_aliases": { "type": "object" },
+                    "reconcile_required_columns": { "type": "array", "items": { "type": "string" } },
+                    "reconcile_stages": { "type": "array", "items": { "type": "string" } },
+                    "flag_columns": { "type": "array", "items": { "type": "string" } },
+                    "routes": { "type": "array", "items": { "type": "string" } },
+                    "attribution": { "$ref": "#/components/schemas/Attribution" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "summary": "Return aggregate change-review counts and top movers",
+        "responses": {
+          "200": {
+            "description": "Change review summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["generated_by", "summary", "attribution"],
+                  "properties": {
+                    "generated_by": { "type": "string", "example": "billingops 1.0.0" },
+                    "summary": { "$ref": "#/components/schemas/ReviewSummary" },
+                    "attribution": { "$ref": "#/components/schemas/Attribution" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations": {
+      "get": {
+        "operationId": "listObservations",
+        "summary": "List validated observations sorted by id, unit and captured_at",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Filter by exact series id"
+          },
+          {
+            "name": "unit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" },
+            "description": "Filter by unit or currency code (case-insensitive)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 0 },
+            "description": "Maximum number of observations to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching observations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "observations"],
+                  "properties": {
+                    "count": { "type": "integer" },
+                    "observations": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Observation" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameter",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations/{id}": {
+      "get": {
+        "operationId": "getObservationSeries",
+        "summary": "Get all observations and consecutive comparisons for one series id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "self-serve-signups-1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Series observations and comparisons",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "count", "observations", "comparisons"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "count": { "type": "integer" },
+                    "observations": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Observation" }
+                    },
+                    "comparisons": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Comparison" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Series id not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/series": {
+      "get": {
+        "operationId": "listSeries",
+        "summary": "List grouped (id, unit) series with first/latest values and flag counts",
+        "responses": {
+          "200": {
+            "description": "Grouped series list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "series"],
+                  "properties": {
+                    "count": { "type": "integer" },
+                    "series": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/SeriesSummary" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes": {
+      "get": {
+        "operationId": "listChanges",
+        "summary": "List consecutive period comparisons, optionally filtered to material flags",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "unit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "enum": ["increase", "decrease", "flat"] }
+          },
+          {
+            "name": "material",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "boolean" },
+            "description": "Set true to return only changes at or above threshold"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consecutive comparisons",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "changes"],
+                  "properties": {
+                    "count": { "type": "integer" },
+                    "changes": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Comparison" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Attribution": {
+        "type": "object",
+        "required": ["product", "pack", "price_usd", "starter_repo", "paid_pack_url"],
+        "properties": {
+          "product": { "type": "string" },
+          "pack": { "type": "string" },
+          "price_usd": { "type": "string", "example": "89.00" },
+          "starter_repo": { "type": "string", "format": "uri" },
+          "paid_pack_url": { "type": "string", "format": "uri" }
+        }
+      },
+      "Observation": {
+        "type": "object",
+        "required": ["id", "entity_name", "metric_value", "unit", "captured_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "entity_name": { "type": "string" },
+          "metric_value": { "type": "string" },
+          "unit": { "type": "string" },
+          "captured_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Comparison": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_name",
+          "metric_value",
+          "unit",
+          "captured_at",
+          "previous",
+          "previous_captured_at",
+          "change_percent",
+          "change_percent_num",
+          "direction",
+          "material"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "entity_name": { "type": "string" },
+          "metric_value": { "type": "string" },
+          "unit": { "type": "string" },
+          "captured_at": { "type": "string", "format": "date-time" },
+          "previous": { "type": "string" },
+          "previous_captured_at": { "type": "string", "format": "date-time" },
+          "change_percent": { "type": "string" },
+          "change_percent_num": { "type": "number" },
+          "direction": { "type": "string", "enum": ["increase", "decrease", "flat"] },
+          "material": { "type": "boolean" }
+        }
+      },
+      "SeriesSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_name",
+          "unit",
+          "observations",
+          "comparisons",
+          "material_changes",
+          "first_captured_at",
+          "latest_captured_at",
+          "first_value",
+          "latest_value"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "entity_name": { "type": "string" },
+          "unit": { "type": "string" },
+          "observations": { "type": "integer" },
+          "comparisons": { "type": "integer" },
+          "material_changes": { "type": "integer" },
+          "first_captured_at": { "type": "string", "format": "date-time" },
+          "latest_captured_at": { "type": "string", "format": "date-time" },
+          "first_value": { "type": "string" },
+          "latest_value": { "type": "string" }
+        }
+      },
+      "ReviewSummary": {
+        "type": "object",
+        "properties": {
+          "threshold_percent": { "type": "string" },
+          "observations": { "type": "integer" },
+          "series": { "type": "integer" },
+          "comparisons": { "type": "integer" },
+          "material_changes": { "type": "integer" },
+          "within_threshold": { "type": "integer" },
+          "duplicates_skipped": { "type": "integer" },
+          "increases": { "type": "integer" },
+          "decreases": { "type": "integer" },
+          "top_increase": { "type": ["string", "null"] },
+          "top_decrease": { "type": ["string", "null"] }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": { "type": "string" }
+        }
+      }
+    }
+  }
+}

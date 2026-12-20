@@ -1,0 +1,33 @@
+name: SaaS onboarding and billing review
+
+on:
+  push:
+    paths:
+      - "examples/sample_observations.csv"
+      - "examples/onboarding_worksheet.csv"
+      - "billingops.py"
+  schedule:
+    - cron: "20 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Review sample observations and reconcile onboarding worksheet
+        run: |
+          python3 billingops.py review examples/sample_observations.csv --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/review.json --quiet
+          python3 billingops.py reconcile examples/onboarding_worksheet.csv --csv reports/reconciled.csv --md reports/reconciled.md --json reports/reconciled.json --quiet
+          python3 billingops.py budget examples/time_budget_template.csv --set minutes_saved=5 --set monthly_expenses_usd=50 --json reports/budget.json --quiet
+      - name: Publish summary
+        run: |
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+          cat reports/reconciled.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: saas-onboarding-billing-review
+          path: reports/
