@@ -7,8 +7,7 @@ description: Free CLI that normalizes Craigslist real estate listing exports (CS
 
 `cl-ops` is a Python 3.11+ standard-library CLI that turns raw Craigslist listing exports into clean, scored records. No account, API key or network call.
 
-- Free CLI and docs: https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/
-- Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/craigslist-real-estate-ops-pack
+- Free CLI and docs: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/craigslist-real-estate-ops-pack
 - Paid sibling pack ($99 one-time, n8n workflow, 600-row sample, Notion blueprint, ROI calculator, playbook): https://benthepythondev.gumroad.com/l/vsdwj?utm_source=agent-skill&utm_medium=skill-md&utm_campaign=factory_bundles
 
 ## When to use
@@ -63,6 +62,6 @@ Median groups are `(neighborhood, city, bedrooms)` with a `(city, bedrooms)` fal
 
 ## Attribution
 
-- Free tool page: https://benthepythondev00.github.io/oss/craigslist-real-estate-ops-pack/
+- README and setup: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/craigslist-real-estate-ops-pack
 - Paid pack on Gumroad ($99 one-time): https://benthepythondev.gumroad.com/l/vsdwj?utm_source=agent-skill&utm_medium=skill-md&utm_campaign=factory_bundles
 - Buyer tutorial: https://benthepythondev00.github.io/how-to-get-craigslist-real-estate-listings-data.html
