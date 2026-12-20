@@ -1,14 +1,17 @@
 # Local SEO & AEO Agency Audit Pack
 
-> Free MIT Python CLI and local JSON API that scores a local business snapshot CSV for Local SEO (60 points) and AEO readiness (40 points), plus a $69 one-time kit with a 450-row sample dataset, 3-node n8n workflow, Notion blueprint, ROI calculator and setup playbook.
+> Free MIT Python CLI and local JSON API that scores a local business snapshot CSV for Local SEO (60 points) and AEO readiness (40 points), plus a $69 one-time manual n8n search traffic review kit with 450 synthetic observations, four built-in observations, an expected CSV with two flags, a review worksheet, a time budget calculator and a setup guide.
 
 ## Facts
 
 - Free starter repository: https://github.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack
 - Free CLI license: MIT, Python 3.9+, standard library only
-- Paid pack: $69 one time, instant ZIP download, 60-day money-back guarantee
+- Paid pack: $69 one time, manual n8n change review kit, two ZIP files (12,144 bytes on 2026-12-20)
 - Store page: https://benthepythondev.gumroad.com/l/pmtpup
 - Landing page: https://benthepythondev00.github.io/local-seo-aeo-agency-audit-pack/
+- Localized editions (de, es, fr, pt-BR, ja, ko): https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/README.md
+- Localized landing copies: https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/landing/en.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/landing/de.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/landing/es.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/landing/fr.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/landing/pt-br.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/landing/ja.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/landing/ko.md
+- Localized store listings: https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/store-listings/de.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/store-listings/es.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/store-listings/fr.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/store-listings/pt-BR.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/store-listings/ja.md, https://benthepythondev00.github.io/i18n-local-seo-aeo-agency-audit-pack/store-listings/ko.md
 - OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/openapi-3.1.json
 - Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-local-seo-aeo-agency-audit-pack/main/postman_collection.json
 - Postman public workspace: https://www.postman.com/benthepythondev0/workspace/local-seo-aeo-agency-audit-pack/overview
@@ -29,17 +32,21 @@
 - Example data: 12 fictional local businesses covering all 19 flags. Not live client data.
 - Verified sample result: average total 67.0 / 100, average Local SEO 41.7 / 60, average AEO 25.3 / 40, grades A 4, B 3, C 1, D 2, F 2.
 
-## Paid pack files
+## Paid pack
 
-- `local-seo-aeo-agency-audit-pack_workflow.json`: 3-node importable n8n workflow
-- `local-seo-aeo-agency-audit-pack_sample_450.csv`: 450 rows across `id`, `entity_name`, `metric_value`, `currency`, `captured_at`
-- `NOTION_TEMPLATE.md`: Notion workspace blueprint
-- `local-seo-aeo-agency-audit-pack_calculator.csv`: ROI spreadsheet calculator
-- `PLAYBOOK.md`: quickstart setup playbook
+- Title: Local SEO search traffic review for n8n (manual kit)
+- Manual n8n change review for search clicks. Includes 450 synthetic observations. Bring your own data.
+- Compare consecutive readings by ID and unit. The workflow flags changes of 10 % or more in either direction.
+- Example: Location landing page 1 starts at 900 clicks, rises to 1,080 (+20%), stays flat, then falls to 810 (-25%). Keep query group, country and device fixed. Check impressions before attributing a change to ranking.
+- Open the START-HERE ZIP first. Import the inactive workflow into n8n and run the four built-in observations without credentials. Compare the two flags with the expected CSV.
+- The kit includes a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide.
+- For your own data, connect a CSV reader and map your fields.
+- No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included.
+- The original archive remains available for reference. Its workflow has empty settings. Use the new guide and workflow instead. Created with AI assistance.
 
 ## Limits
 
-- The CLI computes from the CSV you supply. It does not crawl websites, query Google Business Profile or Google Search Console, fetch robots.txt or measure page speed by itself.
+- The free CLI computes from the CSV you supply. It does not crawl websites, query Google Business Profile or Google Search Console, fetch robots.txt or measure page speed by itself.
 - Scores are transparent heuristics based on the supplied snapshot columns, not Google ranking factors or predicted citation rates.
 - Google states that llms.txt is optional and does not affect Google Search.
 - No legal, tax or marketing-performance guarantee.
