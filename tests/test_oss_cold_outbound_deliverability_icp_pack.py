@@ -68,9 +68,21 @@ class ColdOutboundDeliverabilityStarterTest(unittest.TestCase):
             "*.astro",
             "*.woff",
             "*.woff2",
+            "*.ttf",
+            "*.otf",
+            "*.eot",
             "*.png",
         ):
             self.assertEqual(list(ASSET.rglob(pattern)), [], pattern)
+        tracked = subprocess.run(
+            ["git", "ls-files", str(ASSET.relative_to(ROOT))],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.splitlines()
+        banned = (".html", ".htm", ".css", ".scss", ".woff", ".woff2", ".ttf", ".otf", ".eot")
+        self.assertFalse([p for p in tracked if p.lower().endswith(banned)])
 
     def test_docs_link_live_product_starter_and_public_postman_workspace(self):
         readme = (ASSET / "README.md").read_text(encoding="utf-8")
