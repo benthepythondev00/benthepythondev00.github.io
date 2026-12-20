@@ -1,0 +1,142 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Instagram Video Downloader Ops Pack（n8n動画インサイトレビュー + 400行CSV）| 59 USD",
+      "description": "手動n8n変更レビューキット：非アクティブ3ノードワークフロー、Instagram動画再生数の合成観測データ400件、期待フラグ2件、レビューシート、時間予算計算ツール、セットアップガイド。買い切り59 USD。",
+      "url": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/ja.md",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Instagram Video Downloader Ops Pack：n8nで動画再生数の変化をレビュー、400件の観測データとセットアップガイド",
+      "description": "手動n8n変更レビューキット：非アクティブ3ノードワークフロー、Instagram動画再生数の合成観測データ400件、期待フラグ2件、レビューシート、時間予算計算ツール、セットアップガイド。買い切り59 USD。",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/ja.md",
+      "inLanguage": "ja",
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/hngpcu?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ja"
+      },
+      "featureList": [
+        "非アクティブな3ノードn8nワークフロー（review_workflow.json）。IDと単位ごとに連続観測を比較し、10%以上の増減を両方向でフラグ",
+        "合成観測データ400件のCSV（observations.csv; id, entity_name, video_plays, unit, captured_at）と、検証済みの例示フラグ2件（+20%と-25%）を示すexpected.csv",
+        "表計算ソフトまたはNotionでトリアージするためのレビューシート（review_queue.csv）",
+        "削減時間と月間純節約額の計算式入り時間予算計算シート（time_budget.csv）",
+        "インポート、フィールドマッピング、制限をまとめたセットアップガイド（START_HERE.md）。元のアーカイブは参照用にZIPへ同梱",
+        "元のアーカイブは参照用に残ります。そのワークフローの設定は空で、代わりに新しいガイドとワークフローを使います"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "ワークフローをセットアップ",
+      "description": "SNS・分析チーム向けの手動運用キット。定期的なInstagram動画再生数の観測をIDと単位ごとに比較し、10%以上の変化をn8nでフラグして、表計算ソフトやNotionで確認します。",
+      "inLanguage": "ja",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "START-HERE ZIPを開いてワークフローをインポート",
+          "text": "まずSTART_HERE.mdを開きます。review_workflow.jsonをn8nにインポートし、非アクティブなワークフローを手動で実行します。内蔵の4件の観測は、認証情報、Instagramログイン、ネットワーク呼び出しなしで実行できます。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "内蔵の2つのフラグを比較",
+          "text": "ワークフローを実行し、Flag material changesノードを開きます。2つの出力項目をexpected.csvと比較します。Studio reel 1は+20%と-25%です。横ばいの観測ではアラートは出ず、しきい値は両方向とも10%を含みます。変更するにはCodeノードのminimumPercentを編集します。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "400件の合成観測をすべてテスト",
+          "text": "Sample observationsを、observations.csvの各行を1アイテムとして返すCSVリーダーに置き換えます。400件の観測はすべて合成データです。100シリーズが各4件で、各シリーズ2件ずつ、合計200フラグが期待されます。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "自分のエクスポートをマッピング",
+          "text": "CSVリーダーを接続し、フィールドをマッピングします。idは改訂間で安定、entity_nameは説明的、video_playsは正の数値、unitは一貫（plays）、captured_atはタイムゾーン付きISOタイムスタンプにします。先に値を同じ単位へ換算してください。単一の観測には比較対象がなく、同じ時刻に矛盾する観測があると実行が停止します。等しい期間で比較し、プロモーション再生は分けてください。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "シートと時間予算でトリアージ",
+          "text": "review_queue.csvを表計算ソフトやNotionで使い、statusでグループ化してunreviewed changesを絞り込みます。対応前に元の改訂、レビュアー、判断を記録します。time_budget.csvを数式有効でインポートし、B2からB5を実測値に置き換えます。120件のレビュー、1件あたり5分短縮、時給30 USD、コスト50 USDなら250 USDになります。ワークフローはスプレッドシートに書き込みません。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "このパックはInstagram動画をダウンロードしたり、ライブデータを収集したりしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。自分でエクスポートしたInstagram動画の再生数インサイトをレビューする手動n8nキットです。ライブフィード、スクレイパー、ダウンローダー、定期同期、接続済みのGoogleスプレッドシート連携は含まれません。内蔵の4件の観測は認証情報なしで実行でき、400行のサンプルは合成データです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "59 USDのキットには何が入っていますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "START-HERE ZIPには、非アクティブな3ノードn8nワークフロー（review_workflow.json）、合成観測データ400件（observations.csv）、例示フラグ2件（+20%と-25%）入りのexpected.csv、レビューシート（review_queue.csv）、時間予算計算ツール（time_budget.csv）、セットアップガイド（START_HERE.md）が入っています。元のアーカイブは空のワークフロー設定のまま参照用に残ります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ワークフローはどのように変化をフラグしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IDと単位ごとに連続する観測を比較し、どちらの方向でも10%以上の変化をフラグします。内蔵例では、Studio reel 1は5,000再生から始まり6,000再生（+20%）に上がり、横ばいの後に4,500再生（-25%）へ下がります。横ばいの観測ではアラートは出ず、単一の観測には比較対象がありません。同じ時刻の矛盾する観測は実行を停止します。しきい値を変えるにはFlag material changesノードのminimumPercentを編集します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "自分のInstagram動画インサイトのエクスポートを使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。CSVリーダーを接続し、フィールドをid、entity_name、video_plays、unit、captured_atへマッピングします。idは改訂間で安定、entity_nameは説明的、video_playsは正の数値、unitは一貫（plays）、captured_atはタイムゾーン付きISOタイムスタンプにします。等しい期間で比較し、プロモーション再生は分けてください。400行の合成テスト全体では200フラグが期待されます。時間予算計算ツールは120件のレビュー、0分短縮、時給30 USD、経費0 USDで始まり、式は=B2*B3/60*B4-B5です。5分短縮と50 USDのコストでは250 USDになります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "パックの価格はいくらで、どこで買えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gumroadで買い切り59 USDです。決済とデジタル配信はGumroadがマーチャント・オブ・レコードとして処理します。購入後はまずSTART-HERE ZIPを開き、review_workflow.jsonをn8nにインポートして認証情報なしで手動実行してください。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "benthepythondev00.github.io",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Instagram Video Downloader Ops Pack：n8nで動画再生数の変化をレビュー、400件の観測データとセットアップガイド",
+          "item": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/ja.md"
+        }
+      ]
+    }
+  ]
+}

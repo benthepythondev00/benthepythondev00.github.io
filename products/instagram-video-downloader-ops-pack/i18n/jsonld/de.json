@@ -1,0 +1,142 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Instagram Video Downloader Ops Pack (n8n-Video-Insights-Prüfung + CSV mit 400 Zeilen) | 59 USD",
+      "description": "Manuelles n8n-Kit zur Änderungsprüfung: inaktiver 3-Node-Workflow, 400 synthetische Instagram-Video-Play-Beobachtungen, zwei erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 59 USD einmalig.",
+      "url": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/de.md",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Instagram Video Downloader Ops Pack: n8n-Video-Insights-Prüfung, 400 Beobachtungen & Setup-Guide",
+      "description": "Manuelles n8n-Kit zur Änderungsprüfung: inaktiver 3-Node-Workflow, 400 synthetische Instagram-Video-Play-Beobachtungen, zwei erwartete Markierungen, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Setup-Guide. 59 USD einmalig.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/de.md",
+      "inLanguage": "de",
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/hngpcu?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de"
+      },
+      "featureList": [
+        "Inaktiver 3-Node-n8n-Workflow (review_workflow.json), der aufeinanderfolgende Werte nach ID und Einheit vergleicht und Änderungen ab 10% in beide Richtungen markiert",
+        "CSV mit 400 synthetischen Beobachtungen (observations.csv; id, entity_name, video_plays, unit, captured_at) und expected.csv mit zwei geprüften Beispielmarkierungen (+20% und -25%)",
+        "Prüf-Arbeitsblatt (review_queue.csv) für die Sichtung in Tabellen oder Notion",
+        "Zeitbudget-Rechner (time_budget.csv) mit funktionierender Formel für gesparte Stunden und monatliche Nettoersparnis",
+        "Setup-Guide (START_HERE.md) für Import, Feldzuordnung und Grenzen; das ursprüngliche Archiv bleibt als Referenz im ZIP",
+        "Ursprüngliches Archiv bleibt als Referenz erhalten; sein Workflow hat leere Einstellungen, und du nutzt stattdessen den neuen Guide und den neuen Workflow"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Workflow einrichten",
+      "description": "Manuelles Operations-Kit für Social-Media- und Analyse-Teams, die wiederkehrende Instagram-Video-Play-Beobachtungen nach ID und Einheit vergleichen, Änderungen ab 10% in n8n markieren und in Tabellen oder Notion prüfen.",
+      "inLanguage": "de",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "START-HERE-ZIP öffnen und Workflow importieren",
+          "text": "Öffne zuerst START_HERE.md. Importiere review_workflow.json in n8n und starte den inaktiven Workflow manuell. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten, ohne Instagram-Login und ohne Netzwerkaufruf."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Die zwei eingebauten Markierungen vergleichen",
+          "text": "Starte den Workflow und öffne den Node Flag material changes. Vergleiche die zwei Ausgaben mit expected.csv: +20% und -25% für Studio reel 1. Der flache Wert löst keinen Alarm aus, und der Schwellenwert liegt einschließlich bei 10% in beide Richtungen. Ändere minimumPercent im Code-Node, um ihn anzupassen."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Alle 400 synthetischen Beobachtungen testen",
+          "text": "Ersetze Sample observations durch einen CSV-Reader, der pro Zeile aus observations.csv ein Item liefert. Alle 400 Beobachtungen sind synthetisch. Erwarte 200 Markierungen: zwei pro Reihe bei 100 Reihen mit je vier Werten."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Eigenen Export zuordnen",
+          "text": "Verbinde einen CSV-Reader und ordne deine Felder zu: id über Revisionen stabil, entity_name beschreibend, video_plays positiv und numerisch, unit einheitlich (plays) und captured_at als ISO-Zeitstempel mit Zeitzone. Rechne Werte zuerst auf dieselbe Einheit um. Eine einzelne Beobachtung hat keinen Vergleich, und widersprüchliche Werte zur selben Zeit stoppen den Lauf. Vergleiche gleiche Zeitfenster und trenne bezahlte Plays ab."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Mit Arbeitsblatt und Zeitbudget prüfen",
+          "text": "Nutze review_queue.csv in Tabellen oder Notion, gruppiere nach status und filtere unreviewed changes. Halte Quellrevision, Prüfer und Entscheidung vor einer Aktion fest. Importiere time_budget.csv mit aktivierten Formeln und ersetze B2 bis B5 durch gemessene Werte: 120 Prüfungen, 5 gesparte Minuten pro Prüfung, 30 USD pro Stunde und 50 USD Kosten ergeben 250 USD. Der Workflow schreibt keine Tabellen."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Lädt das Pack Instagram-Videos herunter oder scrapt es Live-Daten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Es ist ein manuelles n8n-Kit zur Änderungsprüfung eigener exportierter Instagram-Video-Play-Insights. Kein Live-Feed, Scraper, Downloader, geplanter Sync und keine angebundene Google-Sheets-Integration enthalten. Die vier eingebauten Beobachtungen laufen ohne Zugangsdaten, und die Stichprobe mit 400 Zeilen ist synthetisch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was enthält das Kit für 59 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das START-HERE-ZIP enthält einen inaktiven 3-Node-n8n-Workflow (review_workflow.json), 400 synthetische Beobachtungen (observations.csv), expected.csv mit zwei Beispielmarkierungen (+20% und -25%), ein Prüf-Arbeitsblatt (review_queue.csv), einen Zeitbudget-Rechner (time_budget.csv) und einen Setup-Guide (START_HERE.md). Das ursprüngliche Archiv bleibt als Referenz mit leeren Workflow-Einstellungen erhalten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie markiert der Workflow Änderungen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Er vergleicht aufeinanderfolgende Werte nach ID und Einheit und markiert Änderungen ab 10% in beide Richtungen. Im eingebauten Beispiel startet Studio reel 1 bei 5.000 Plays, steigt auf 6.000 (+20%), bleibt flach und fällt dann auf 4.500 (-25%). Der flache Wert löst keinen Alarm aus, und eine einzelne Beobachtung hat keinen Vergleich. Widersprüchliche Werte zur selben Zeit stoppen den Lauf. Ändere minimumPercent im Node Flag material changes, um den einschließenden Schwellenwert anzupassen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich meinen eigenen Instagram-Video-Insights-Export nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Verbinde einen CSV-Reader und ordne deine Felder id, entity_name, video_plays, unit und captured_at zu. Halte id über Revisionen stabil, entity_name beschreibend, video_plays positiv und numerisch, unit einheitlich (plays) und captured_at als ISO-Zeitstempel mit Zeitzone. Vergleiche gleiche Zeitfenster und trenne bezahlte Plays ab. Für den vollständigen synthetischen Test mit 400 Zeilen sind 200 Markierungen zu erwarten. Der Zeitbudget-Rechner startet mit 120 Prüfungen, 0 gesparten Minuten, 30 USD pro Stunde und 0 USD Kosten mit der Formel =B2*B3/60*B4-B5; mit 5 gesparten Minuten und 50 USD Kosten ergibt sich 250 USD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet das Pack und wo kaufe ich es?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das Pack kostet 59 USD einmalig auf Gumroad. Gumroad übernimmt Zahlung und digitale Lieferung als Merchant of Record. Öffne nach dem Kauf zuerst das START-HERE-ZIP, importiere dann review_workflow.json in n8n und starte es manuell ohne Zugangsdaten."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "benthepythondev00.github.io",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Instagram Video Downloader Ops Pack: n8n-Video-Insights-Prüfung, 400 Beobachtungen & Setup-Guide",
+          "item": "https://benthepythondev00.github.io/products/instagram-video-downloader-ops-pack/i18n/landing/de.md"
+        }
+      ]
+    }
+  ]
+}
