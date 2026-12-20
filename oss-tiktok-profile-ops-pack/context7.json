@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "TikTok Profile Ops CLI",
+  "description": "Zero-dependency Python CLI and local JSON API that audits TikTok profile snapshots for follower and like totals, average views per video, view and like rates, posting recency and operational flags, and flags material percent changes in 5-column metric observations.",
+  "rules": [
+    "Run python3 tiktok_ops.py audit <snapshots.csv> --as-of YYYY-MM-DD --csv reports/audit.csv --md reports/summary.md. Python 3.9+ and the standard library only.",
+    "Audit required columns are profile_id, username and captured_at. Optional columns are display_name, profile_url, followers, following, likes, videos, avg_views, avg_likes, verified, last_post_date and bio. Header aliases are matched case-insensitively.",
+    "likes_per_video = likes / videos, blank when videos is 0 or missing. avg_view_rate_pct = avg_views / followers * 100, blank when followers is 0 or missing. avg_like_rate_pct = avg_likes / avg_views * 100, blank when avg_views is 0 or missing.",
+    "days_since_last_post = as_of - last_post_date. Flags: future_post_date, missing_profile_url, invalid_profile_url, missing_followers, zero_followers, missing_videos, zero_videos, missing_avg_views, low_view_rate, high_views, no_post_date, stale_profile, inactive_profile. Thresholds are --high-views (default 100000), --min-view-rate (default 20.0) and --stale-days (default 30).",
+    "Invalid numbers, dates or yes/no values, and conflicting snapshots for one profile_id at one captured_at, stop the run with the CSV line number and exit code 2 before any output file is written. Exact duplicate snapshots are ignored and counted.",
+    "Run python3 tiktok_ops.py changes <observations.csv> --threshold 10 --json reports/changes.json for the 5-column schema id, entity_name, metric_value, currency, captured_at. Material changes are at or above the threshold; conflicting values at the same timestamp stop the run.",
+    "Serve scored snapshots locally with python3 tiktok_ops.py serve <snapshots.csv> --port 8765. Routes are GET /profiles, GET /profiles/{profile_id}, GET /summary, GET /schema and GET /health. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The CLI does not scrape TikTok, call TikTok APIs or use cookies. Sample rows are fictional. The tool is not affiliated with TikTok or ByteDance."
+  ]
+}

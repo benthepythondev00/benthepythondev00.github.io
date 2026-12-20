@@ -1,0 +1,27 @@
+name: TikTok profile snapshot audit
+
+on:
+  push:
+    paths:
+      - "profile_snapshots.csv"
+      - "tiktok_ops.py"
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit the profile snapshots CSV
+        run: python3 tiktok_ops.py audit examples/profile_snapshots.csv --as-of 2026-12-15 --csv reports/audit.csv --md reports/summary.md --json reports/report.json
+      - name: Publish the summary
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-profile-audit
+          path: reports/

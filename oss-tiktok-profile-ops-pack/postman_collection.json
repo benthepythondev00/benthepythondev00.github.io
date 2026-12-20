@@ -1,0 +1,188 @@
+{
+  "info": {
+    "_postman_id": "fd6920e0-4d9a-4fb4-8d1b-870cac87573d",
+    "name": "TikTok Profile Ops Local API",
+    "description": "Requests for the local read-only API served by tiktok_ops.py serve. Run python3 tiktok_ops.py serve examples/profile_snapshots.csv --port 8765 first, then send these requests or fork the collection. OpenAPI spec: https://github.com/benthepythondev00/oss-tiktok-profile-ops-pack/blob/main/openapi-3.1.json. Paid TikTok Profile Ops Pack: https://benthepythondev.gumroad.com/l/zookrm",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765",
+      "type": "string"
+    },
+    {
+      "key": "profileId",
+      "value": "TT-1001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Profiles",
+      "item": [
+        {
+          "name": "List scored profile snapshots",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns counted rows', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(body.profiles.length); pm.expect(body.count).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/profiles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "profiles"
+              ]
+            },
+            "description": "Every scored snapshot row with computed metrics and flags."
+          }
+        },
+        {
+          "name": "Get snapshots for one profile id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('matches requested profile id', function () { var body = pm.response.json(); pm.expect(body.profile_id).to.eql(pm.collectionVariables.get('profileId')); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/profiles/{{profileId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "profiles",
+                "{{profileId}}"
+              ]
+            },
+            "description": "All scored snapshots for one profile_id. Returns JSON 404 profile_not_found when the id is missing."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "item": [
+        {
+          "name": "Get audit summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('has counts and flags', function () { var body = pm.response.json(); pm.expect(body).to.have.property('snapshots_reviewed'); pm.expect(body).to.have.property('flag_counts'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "summary"
+              ]
+            },
+            "description": "Totals and averages across the loaded snapshots, the top profile by followers, and counts per flag."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "item": [
+        {
+          "name": "Get input schema",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('lists required columns', function () { var body = pm.response.json(); pm.expect(body.required_columns).to.include('profile_id'); pm.expect(body.required_columns).to.include('captured_at'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "schema"
+              ]
+            },
+            "description": "Required columns, optional columns, computed columns, flags and header aliases."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Check health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('reports ok', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Server status, snapshot count and profile count."
+          }
+        }
+      ]
+    }
+  ]
+}

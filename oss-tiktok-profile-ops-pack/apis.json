@@ -1,0 +1,54 @@
+{
+  "aid": "benthepythondev:tiktok-profile-ops-pack",
+  "name": "TikTok Profile Ops Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that audits TikTok profile snapshots from CSV or JSON for follower and like totals, average views per video, view and like rates, posting recency and operational flags, and flags material percent changes in 5-column metric observations. The open-source starter for the TikTok Profile Ops Pack.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/apis.json",
+  "created": "2026-12-20",
+  "modified": "2026-12-20",
+  "specificationVersion": "0.19",
+  "tags": [
+    "TikTok",
+    "Social Media Analytics",
+    "Creator Analytics",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:tiktok-profile-ops-pack",
+      "name": "TikTok Profile Snapshot Audit API",
+      "description": "Serves scored TikTok profile snapshots from a local CSV or JSON file: likes_per_video, avg_view_rate_pct, avg_like_rate_pct, days_since_last_post and flags. Routes: /profiles, /profiles/{profile_id}, /summary, /schema, /health.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/zookrm",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "TikTok",
+        "Profile Analytics",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-tiktok-profile-ops-pack"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-tiktok-profile-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-tiktok-profile-ops-pack/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}
