@@ -160,6 +160,16 @@ class OssSaasOnboardingBillingStarterTest(unittest.TestCase):
         self.assertEqual(reconcile["summary"]["invoice_check_count"], 2)
         self.assertEqual(reconcile["summary"]["review_totals_by_currency"], {"EUR": "1180", "USD": "4200"})
 
+    def test_pinterest_catalog_e2e_pairs_1440_and_390_screenshots(self):
+        spec = (ROOT / "e2e" / "saas-onboarding-pinterest-catalog.spec.ts").read_text(encoding="utf-8")
+        for base in ("pw-product", "pw-guide"):
+            self.assertIn(f"{base}-1440.png", spec)
+            self.assertIn(f"{base}-390.png", spec)
+        self.assertNotIn("pw-product-desktop-1440.png", spec)
+        self.assertNotIn("pw-product-mobile-390.png", spec)
+        self.assertNotIn("pw-guide-desktop-1440.png", spec)
+        self.assertNotIn("pw-guide-mobile-390.png", spec)
+
 
 if __name__ == "__main__":
     unittest.main()

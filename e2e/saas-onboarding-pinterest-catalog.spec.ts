@@ -52,7 +52,7 @@ test.describe('SaaS Onboarding & Billing Ops Pack — Pinterest Rich Pins & Cata
     await page.evaluate(() => window.scrollTo(0, 0))
     if (SHOTS_DIR) {
       fs.mkdirSync(SHOTS_DIR, { recursive: true })
-      await page.screenshot({ path: path.join(SHOTS_DIR, 'pw-product-desktop-1440.png'), fullPage: false })
+      await page.screenshot({ path: path.join(SHOTS_DIR, 'pw-product-1440.png'), fullPage: false })
     }
 
     // Interactive ROI Calculator recalculates live
@@ -93,7 +93,7 @@ test.describe('SaaS Onboarding & Billing Ops Pack — Pinterest Rich Pins & Cata
 
     if (SHOTS_DIR) {
       fs.mkdirSync(SHOTS_DIR, { recursive: true })
-      await page.screenshot({ path: path.join(SHOTS_DIR, 'pw-product-mobile-390.png'), fullPage: false })
+      await page.screenshot({ path: path.join(SHOTS_DIR, 'pw-product-390.png'), fullPage: false })
     }
 
     // Article Rich Pin guide at mobile 390px
@@ -103,9 +103,9 @@ test.describe('SaaS Onboarding & Billing Ops Pack — Pinterest Rich Pins & Cata
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article')
 
     if (SHOTS_DIR) {
-      await page.screenshot({ path: path.join(SHOTS_DIR, 'pw-guide-mobile-390.png'), fullPage: false })
+      await page.screenshot({ path: path.join(SHOTS_DIR, 'pw-guide-390.png'), fullPage: false })
       await page.setViewportSize({ width: 1440, height: 900 })
-      await page.screenshot({ path: path.join(SHOTS_DIR, 'pw-guide-desktop-1440.png'), fullPage: false })
+      await page.screenshot({ path: path.join(SHOTS_DIR, 'pw-guide-1440.png'), fullPage: false })
     }
 
     expect(errors).toEqual([])
