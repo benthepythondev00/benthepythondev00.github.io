@@ -32,7 +32,9 @@ import sys
 import tempfile
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 
 VERSION = "1.0.0"
 PACK_PRICE_USD = Decimal("99")
@@ -105,6 +107,44 @@ EMPTY_TOKENS = {"", "null", "none", "nan"}
 TRUE_TOKENS = {"true", "1", "yes", "y", "ja", "wahr"}
 FALSE_TOKENS = {"false", "0", "no", "n", "nein", "falsch"}
 CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
+
+WARNING_CODES = (
+    "invalid_currency",
+    "invalid_date",
+    "invalid_full_time",
+    "invalid_remote",
+    "invalid_salary",
+    "invalid_timestamp",
+    "invalid_url",
+    "missing_job_id",
+    "negative_salary",
+)
+
+CANONICAL_FIELDS = (
+    "job_id",
+    "title",
+    "occupation",
+    "employer",
+    "city",
+    "region",
+    "remote",
+    "remote_type",
+    "full_time",
+    "published_at",
+    "entry_date",
+    "url",
+    "salary",
+    "currency",
+    "source",
+    "captured_at",
+)
+
+SCHEMA_DOC = {
+    "fields": list(CANONICAL_FIELDS),
+    "aliases": {key: list(names) for key, names in ALIASES.items()},
+    "warning_codes": list(WARNING_CODES),
+    "input_formats": ["UTF-8 CSV", "JSON array or object (rows/jobs/items/data)", "5-column pack schema CSV"],
+}
 
 
 def _norm_key(text: str) -> str:
@@ -536,6 +576,166 @@ def compute_payback(
     }
 
 
+def build_dataset(rows: list[dict]) -> dict:
+    jobs, duplicates, warnings = normalize_rows(rows)
+    return {
+        "jobs": jobs,
+        "duplicates": duplicates,
+        "warnings": warnings,
+        "report": build_report(rows, jobs, duplicates, warnings),
+    }
+
+
+def _filter_jobs(jobs: list[dict], query: dict[str, list[str]]) -> list[dict]:
+    def first(name: str) -> str:
+        values = query.get(name) or []
+        return values[0].strip() if values else ""
+
+    needle = first("q").lower()
+    city = first("city").lower()
+    region = first("region").lower()
+    currency = first("currency").upper()
+    remote_raw = first("remote")
+    full_time_raw = first("full_time")
+    min_salary_raw = first("min_salary")
+
+    remote_filter = None
+    if remote_raw:
+        remote_filter, ok = _parse_bool(remote_raw)
+        if not ok:
+            raise ValueError("remote must be a boolean (true/false)")
+
+    full_time_filter = None
+    if full_time_raw:
+        full_time_filter, ok = _parse_bool(full_time_raw)
+        if not ok:
+            raise ValueError("full_time must be a boolean (true/false)")
+
+    min_salary = None
+    if min_salary_raw:
+        try:
+            min_salary = Decimal(min_salary_raw.replace(",", "."))
+        except InvalidOperation as exc:
+            raise ValueError("min_salary must be a number") from exc
+        if not min_salary.is_finite():
+            raise ValueError("min_salary must be a finite number")
+
+    out: list[dict] = []
+    for job in jobs:
+        if city and job["city"].lower() != city:
+            continue
+        if region and job["region"].lower() != region:
+            continue
+        if currency and job["currency"].upper() != currency:
+            continue
+        if remote_filter is not None and bool(job["remote"]) != remote_filter:
+            continue
+        if full_time_filter is not None and bool(job["full_time"]) != full_time_filter:
+            continue
+        if min_salary is not None:
+            if not job["salary"]:
+                continue
+            if Decimal(job["salary"]) < min_salary:
+                continue
+        if needle:
+            haystack = " ".join([
+                job["job_id"],
+                job["title"],
+                job["occupation"],
+                job["employer"],
+                job["city"],
+                job["region"],
+            ]).lower()
+            if needle not in haystack:
+                continue
+        out.append(job)
+    return out
+
+
+class JobOpsApiHandler(BaseHTTPRequestHandler):
+    dataset: dict = {}
+    tool_version: str = VERSION
+
+    def log_message(self, format, *args):  # noqa: A002
+        return
+
+    def _send_json(self, status: int, payload: dict) -> None:
+        body = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self) -> None:  # noqa: N802
+        parsed = urlparse(self.path)
+        path = parsed.path.rstrip("/") or "/"
+        query = parse_qs(parsed.query)
+        jobs = self.dataset.get("jobs", [])
+        if path == "/health":
+            self._send_json(200, {"status": "ok", "tool": "job-ops", "version": self.tool_version})
+            return
+        if path == "/schema":
+            self._send_json(200, {**SCHEMA_DOC, "tool": "job-ops", "version": self.tool_version})
+            return
+        if path == "/summary":
+            self._send_json(200, self.dataset.get("report", {}))
+            return
+        if path == "/jobs":
+            try:
+                filtered = _filter_jobs(jobs, query)
+            except ValueError as exc:
+                self._send_json(400, {"error": str(exc)})
+                return
+            self._send_json(200, {"total": len(jobs), "count": len(filtered), "jobs": filtered})
+            return
+        if path.startswith("/jobs/"):
+            job_id = unquote(path[len("/jobs/"):])
+            match = next((job for job in jobs if job["job_id"] == job_id), None)
+            if match is None:
+                self._send_json(404, {"error": "job not found", "job_id": job_id})
+                return
+            self._send_json(200, match)
+            return
+        self._send_json(404, {"error": "not found", "path": path})
+
+    def _method_not_allowed(self) -> None:
+        self._send_json(405, {"error": "method not allowed"})
+
+    do_POST = _method_not_allowed
+    do_PUT = _method_not_allowed
+    do_PATCH = _method_not_allowed
+    do_DELETE = _method_not_allowed
+
+
+def make_server(input_path: str, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+    rows = load_rows(input_path)
+    dataset = build_dataset(rows)
+
+    class Handler(JobOpsApiHandler):
+        pass
+
+    Handler.dataset = dataset
+    return ThreadingHTTPServer((host, port), Handler)
+
+
+def cmd_serve(args) -> int:
+    server = make_server(args.input, args.host, args.port)
+    print(json.dumps({
+        "tool": "job-ops",
+        "version": VERSION,
+        "listening": f"http://{server.server_address[0]}:{server.server_address[1]}",
+        "routes": ["/health", "/schema", "/summary", "/jobs", "/jobs/{job_id}"],
+    }, sort_keys=True), flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
 def _print_json(obj) -> None:
     print(json.dumps(obj, sort_keys=True, ensure_ascii=False))
 
@@ -645,6 +845,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_pay.add_argument("--saas-monthly", default=str(PACK_DEFAULTS["replaced_saas_monthly_usd"]))
     p_pay.add_argument("--pack-price", default=str(PACK_PRICE_USD))
     p_pay.set_defaults(func=cmd_payback)
+
+    p_serve = sub.add_parser("serve", help="Serve normalized jobs over a local read-only JSON API.")
+    p_serve.add_argument("input", help="CSV or JSON file, or - for stdin")
+    p_serve.add_argument("--host", default="127.0.0.1", help="Bind address (default 127.0.0.1)")
+    p_serve.add_argument("--port", type=int, default=8765, help="Port (default 8765, 0 picks a free port)")
+    p_serve.set_defaults(func=cmd_serve)
     return parser
 
 

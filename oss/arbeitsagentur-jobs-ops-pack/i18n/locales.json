@@ -1,0 +1,1948 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "",
+    "label": "EN",
+    "native_name": "English",
+    "cjk_font": "",
+    "title": "Free Arbeitsagentur Jobs Ops CLI (Python) | Jobs Ops Starter",
+    "og_title": "Free Arbeitsagentur Jobs Ops CLI",
+    "description": "Free MIT-licensed Python CLI that normalizes Arbeitsagentur job CSV or JSON exports into a duplicate-free alert feed, Google Sheets-ready CSV and JSON audit report. No dependencies.",
+    "og_description": "Normalize job exports, drop duplicate references, flag bad data and emit only new or changed jobs with one Python command.",
+    "twitter_description": "Python CLI for recruiting ops: clean Arbeitsagentur job exports, dedupe, monitor changes, export Sheets-ready CSV and JSON.",
+    "skip_link": "Skip to content",
+    "brand_sub": "job-ops starter",
+    "nav_label": "Primary",
+    "lang_nav_label": "Languages",
+    "nav": {
+      "quickstart": "Quickstart",
+      "sample": "Sample run",
+      "outputs": "Outputs",
+      "faq": "FAQ",
+      "buy": "Get the $99 pack"
+    },
+    "hero": {
+      "h1": "Arbeitsagentur jobs ops, from one Python command",
+      "lede": "A free CLI that takes an Arbeitsagentur job export, maps mixed headers onto one record shape, drops repeated references, flags bad salaries, dates, URLs and booleans, and writes a Google Sheets-ready CSV plus JSON for n8n or a webhook. The monitor command emits only new or changed jobs.",
+      "cta_primary": "Run the free CLI",
+      "cta_secondary": "Get the $99 ops pack",
+      "notes": "MIT licensed. Python 3.11 or newer. Standard library only, with no API key and no network calls."
+    },
+    "inspector": {
+      "aria_label": "Interactive sample run inspector",
+      "head_title": "Sample run",
+      "head_summary": "20 rows read, 19 accepted, 10 warnings",
+      "filter_label": "Filter sample jobs",
+      "filter_placeholder": "Title, employer or city",
+      "list_aria": "Accepted sample jobs",
+      "loading_title": "Loading sample jobs",
+      "loading_sub": "The inspector needs JavaScript to render the committed sample run. The same numbers and rows are in the tables below.",
+      "foot": "Computed from examples/sample_jobs.csv by job-ops 1.0.0. Select a job to inspect its normalized output.",
+      "js": {
+        "untitled": "(untitled job)",
+        "employerMissing": "employer not provided",
+        "notProvided": "not provided",
+        "remoteLabel": "remote",
+        "yes": "yes",
+        "no": "no",
+        "fields": {
+          "city": "City",
+          "region": "Region",
+          "remote": "Remote",
+          "fullTime": "Full time",
+          "salary": "Salary",
+          "published": "Published"
+        },
+        "showing": "Showing {shown} of {total} accepted jobs",
+        "empty": "No sample jobs match this filter.",
+        "unavailableTitle": "Sample run unavailable",
+        "unavailableSub": "The committed sample_run.json could not load. The tables below carry the same numbers."
+      }
+    },
+    "what": {
+      "h2": "What job-ops does",
+      "answer": "job-ops is a free, MIT-licensed Python command line tool that turns Arbeitsagentur job exports into clean, duplicate-free records. It reads CSV or JSON, maps common header aliases onto canonical fields, removes repeated job references, flags bad salaries, timestamps, dates, URLs and booleans, and writes five output files. The <code>monitor</code> command keeps one fingerprint per job id in a local state file and emits only new or changed rows, mirroring the <code>onlyChanges</code> plus <code>monitorId</code> pattern used in an n8n run.",
+      "col1_h3": "Built for a repeatable alert workflow",
+      "col1_p1": "The same input always produces byte-identical files, so a daily export can be diffed and loaded into n8n, Google Sheets or a webhook without manual cleanup. First row wins for a repeated job id, and later rows are listed in <code>duplicates.csv</code>.",
+      "col1_p2": "The monitor fingerprint leaves out <code>captured_at</code>, so a fresh fetch timestamp does not trigger a false change. New jobs are emitted as <code>new</code> and changed jobs as <code>changed</code>. The state file is written atomically after the output files.",
+      "col2_h3": "Files per run",
+      "files": [
+        [
+          "jobs.jsonl",
+          "normalized records"
+        ],
+        [
+          "jobs_handoff.json",
+          "webhook or n8n payload"
+        ],
+        [
+          "sheets.csv",
+          "Google Sheets ready"
+        ],
+        [
+          "duplicates.csv",
+          "dropped rows and reason"
+        ],
+        [
+          "report.json",
+          "counts and warnings"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Quickstart",
+      "steps": [
+        {
+          "h3": "Clone the public repository",
+          "p": "Python 3.11 or newer. There is nothing to install.",
+          "code": "git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git\ncd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack"
+        },
+        {
+          "h3": "Normalize your export",
+          "p": "Pass a CSV or JSON file, or <code>-</code> to read stdin. Choose any output directory.",
+          "code": "python3 job_ops.py normalize examples/sample_jobs.csv --out out",
+          "after_p": "The run prints one line of JSON and writes the output files:",
+          "after_code": "{\"accepted\": 19, \"duplicates\": 1, \"out\": \"out\", \"rows_read\": 20, \"warnings_count\": 10}"
+        },
+        {
+          "h3": "Review the report, then run the monitor or local API",
+          "p": "Open <code>out/report.json</code> and <code>out/duplicates.csv</code> for warnings and dropped rows. Import <code>out/sheets.csv</code> into Google Sheets, run <code>monitor</code> before an n8n alert step to emit only new or changed jobs, or start the read-only local JSON API with <code>serve</code>. Add <code>--strict</code> to fail when any warning or duplicate exists.",
+          "code": "python3 job_ops.py audit examples/sample_jobs.csv\npython3 job_ops.py monitor examples/sample_jobs.csv \\\n  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs\npython3 job_ops.py serve examples/sample_jobs.csv --port 8765\npython3 job_ops.py payback"
+        }
+      ],
+      "howto_name": "How to normalize an Arbeitsagentur job export into an alert feed",
+      "howto_steps": [
+        {
+          "name": "Clone the repository",
+          "text": "Clone the public GitHub repository and change into the oss/arbeitsagentur-jobs-ops-pack directory. Python 3.11 or newer is required and there are no third-party dependencies."
+        },
+        {
+          "name": "Run normalize on your export",
+          "text": "Run python3 job_ops.py normalize your_export.csv --out out. The command accepts CSV or JSON and prints a one-line JSON summary."
+        },
+        {
+          "name": "Review the report and import the handoff",
+          "text": "Open out/report.json and out/duplicates.csv to review flagged rows, then import out/sheets.csv into Google Sheets, or run the monitor command before an n8n alert step to emit only new or changed jobs."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "What the sample run produces",
+      "p1": "The committed example <a href=\"{prefix}examples/sample_jobs.csv\">sample_jobs.csv</a> has 20 rows. It covers UTC offset conversion, a date-only timestamp, a repeated job id, an invalid boolean, a non-numeric salary, a negative salary, a bad URL, a bad timestamp, a bad entry date, a bad currency code, a missing reference and a missing title. The CLI accepts 19 of 20 rows, drops 1 duplicate and records 10 warnings.",
+      "stats": [
+        [
+          "20",
+          "rows read"
+        ],
+        [
+          "19",
+          "accepted jobs"
+        ],
+        [
+          "1",
+          "duplicate"
+        ],
+        [
+          "10",
+          "warnings"
+        ]
+      ],
+      "caption": "Sample warning counts by code",
+      "col_code": "Warning code",
+      "col_rows": "Rows",
+      "label_code": "Code",
+      "label_rows": "Rows",
+      "p2": "A 5-column sample schema (<code>id, entity_name, metric_value, currency, captured_at</code>) maps directly through aliases: <code>id</code> to <code>job_id</code>, <code>entity_name</code> to <code>employer</code>, <code>metric_value</code> to <code>salary</code>. See <a href=\"{prefix}examples/pack_schema_sample.csv\">pack_schema_sample.csv</a>; all 5 rows pass with 0 warnings."
+    },
+    "outputs": {
+      "h2": "Commands and outputs",
+      "col_cmd": "Command",
+      "col_out": "What it writes or returns",
+      "label_cmd": "Command",
+      "label_out": "Output",
+      "rows": [
+        [
+          "<code>normalize INPUT --out DIR</code>",
+          "<code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>"
+        ],
+        [
+          "<code>audit INPUT</code>",
+          "Same report as JSON, no files written"
+        ],
+        [
+          "<code>monitor INPUT --state FILE --out DIR</code>",
+          "<code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>, and an atomic state update"
+        ],
+        [
+          "<code>serve INPUT --port 8765</code>",
+          "Local read-only JSON API on 127.0.0.1: <code>/health</code>, <code>/schema</code>, <code>/summary</code>, <code>/jobs</code>, <code>/jobs/{job_id}</code>"
+        ],
+        [
+          "<code>payback</code>",
+          "Monthly time value, monthly benefit, payback days and first-year net"
+        ]
+      ],
+      "p": "The <code>sheets.csv</code> headers are <code>Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL</code>. Monitor output appends a <code>Change Type</code> column."
+    },
+    "payback": {
+      "h2": "Payback model",
+      "p1": "<code>python3 job_ops.py payback</code> uses 4 hours saved per week, $65 per hour, $0 per month replaced SaaS and the $99 one-time pack price, with 52 weeks per year. These are editable model inputs, not a guarantee of savings.",
+      "col_metric": "Metric",
+      "col_val": "Default output",
+      "label_metric": "Metric",
+      "label_val": "Default output",
+      "rows": [
+        [
+          "Monthly time value",
+          "$1,126.67"
+        ],
+        [
+          "Monthly benefit",
+          "$1,126.67"
+        ],
+        [
+          "Payback",
+          "2.67 days"
+        ],
+        [
+          "First-year net after pack price",
+          "$13,421.04"
+        ]
+      ],
+      "p2": "Override with <code>--hours-saved-weekly</code>, <code>--hourly-rate</code>, <code>--saas-monthly</code> and <code>--pack-price</code>."
+    },
+    "limits": {
+      "h2": "What the free CLI does not do",
+      "items": [
+        "It does not scrape Bundesagentur für Arbeit or any job board, and it does not send email or call an ATS or spreadsheet API.",
+        "It does not store data in a hosted service. Every command reads local files and writes only to the directory you pass with <code>--out</code> and the state file you pass with <code>--state</code>.",
+        "It does not replace an n8n workflow. It prepares clean JSON and CSV payloads and handles change detection for repeated runs.",
+        "It does not bundle the paid pack's n8n workflow, 500 synthetic observations, expected flags, review worksheet, time budget calculator or setup guide."
+      ]
+    },
+    "faq": {
+      "h2": "Frequently asked questions",
+      "items": [
+        [
+          "Is the job-ops CLI really free?",
+          "Yes. The CLI in the public GitHub repository is MIT-licensed and has no account, API key, usage cap or network call. The optional Arbeitsagentur Jobs Ops Pack on Gumroad is a separate one-time $99 download with an inactive 3-node n8n change-review workflow, 500 synthetic observations, expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide."
+        ],
+        [
+          "Which input formats does job-ops accept?",
+          "It accepts UTF-8 CSV files, JSON arrays of objects, or JSON objects containing a rows, jobs, items or data array. Header names are matched case-insensitively with spaces, hyphens and underscores ignored. The 5-column schema from the Arbeitsagentur Jobs Ops Pack (id, entity_name, metric_value, currency, captured_at) is supported through aliases."
+        ],
+        [
+          "How does job-ops avoid sending duplicate job alerts?",
+          "The monitor command stores one fingerprint per job id in a local state file keyed by monitor id. The fingerprint covers the job fields but not captured_at, so a fresh fetch timestamp does not trigger a false change. A job not in the state file is emitted as new, a known job whose fingerprint changed is emitted as changed, and unchanged jobs are skipped."
+        ],
+        [
+          "What happens to rows with invalid data?",
+          "The run does not crash. Invalid remote or full-time booleans become false, an invalid URL is cleared, a non-numeric salary is written as empty, a negative salary is kept and flagged, an invalid timestamp or date becomes empty, and a bad currency code is kept but flagged. Every warning appears in report.json with its row number."
+        ],
+        [
+          "Does the free CLI scrape job boards or send data anywhere?",
+          "No. It reads local CSV or JSON files and writes only to the directory you pass with --out and the state file you pass with --state. It does not call an API, send email, or store data in a hosted service."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Repository files"
+    },
+    "cta": {
+      "h2": "Arbeitsagentur Jobs Ops Pack, $99 one-time",
+      "p": "The paid pack adds an inactive 3-node n8n change-review workflow, 500 synthetic open-role observations, expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator and a setup guide. The free CLI stays free.",
+      "primary": "Get the $99 pack",
+      "secondary": "Read the buyer guide"
+    },
+    "footer": {
+      "note": "Published 2026-12-15, localized 2026-12-20 by benthepythondev. Free starter for the Arbeitsagentur Jobs Ops Pack.",
+      "llms_local": "Starter llms.txt",
+      "llms_site": "site llms.txt"
+    },
+    "schema": {
+      "webpage_name": "Free Arbeitsagentur Jobs Ops CLI",
+      "webpage_desc": "Free MIT-licensed Python CLI that normalizes Arbeitsagentur job exports into a duplicate-free alert feed.",
+      "app_alt": "Arbeitsagentur Jobs Ops Pack free starter CLI",
+      "app_desc": "Python 3.11+ command line tool that normalizes Arbeitsagentur job exports (CSV or JSON) into a duplicate-free alert feed, flags bad salaries, timestamps, URLs and booleans, exports a Google Sheets-ready CSV, serves a local read-only JSON API and emits only new or changed jobs per monitor id.",
+      "features": [
+        "Normalize CSV and JSON job exports with header aliases",
+        "Support the 5-column sample schema (id, entity_name, metric_value, currency, captured_at)",
+        "Drop repeated job references and list them in duplicates.csv",
+        "Flag bad salaries, timestamps, dates, URLs and booleans without crashing",
+        "Write jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv and report.json",
+        "Emit only new or changed jobs with a per-monitor state file",
+        "Serve normalized rows via a local read-only JSON API with OpenAPI 3.1 and Postman specs",
+        "Compute payback from hours saved, hourly rate and replaced SaaS cost"
+      ]
+    }
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "DE",
+    "native_name": "Deutsch",
+    "cjk_font": "",
+    "title": "Kostenlose Arbeitsagentur Jobs Ops CLI (Python) | Starter",
+    "og_title": "Kostenlose Arbeitsagentur Jobs Ops CLI",
+    "description": "Kostenlose MIT-Python-CLI, die Arbeitsagentur-Stellenexporte (CSV oder JSON) bereinigt, Duplikate filtert, Fehler markiert und einen Google-Sheets- und n8n-Feed erstellt.",
+    "og_description": "Stellenexporte der Bundesagentur für Arbeit mit einem Python-Befehl bereinigen, deduplizieren und nur neue oder geänderte Stellen melden.",
+    "twitter_description": "Python-CLI für Recruiting Ops: Arbeitsagentur-Exporte normalisieren, Duplikate entfernen, Änderungen überwachen und als CSV/JSON ausgeben.",
+    "skip_link": "Zum Inhalt springen",
+    "brand_sub": "job-ops Starter",
+    "nav_label": "Hauptnavigation",
+    "lang_nav_label": "Sprachen",
+    "nav": {
+      "quickstart": "Schnellstart",
+      "sample": "Beispiellauf",
+      "outputs": "Ausgaben",
+      "faq": "FAQ",
+      "buy": "99-USD-Paket holen"
+    },
+    "hero": {
+      "h1": "Arbeitsagentur-Stellenexporte mit einem Python-Befehl bereinigen",
+      "lede": "Eine kostenlose CLI für Recruiting-Teams im DACH-Raum: Sie ordnet unterschiedliche Spaltennamen einem festen Datenschema zu, entfernt doppelte Referenznummern, markiert fehlerhafte Gehälter, Daten, URLs und Wahrheitswerte und schreibt eine Google-Sheets-CSV sowie JSON für n8n oder Webhooks. Der Befehl monitor meldet nur neue oder geänderte Stellen.",
+      "cta_primary": "Kostenlose CLI starten",
+      "cta_secondary": "99-USD-Ops-Paket ansehen",
+      "notes": "MIT-Lizenz. Python 3.11 oder neuer. Nur Standardbibliothek, ohne API-Schlüssel und ohne Netzwerkaufrufe."
+    },
+    "inspector": {
+      "aria_label": "Interaktiver Beispiellauf-Inspektor",
+      "head_title": "Beispiellauf",
+      "head_summary": "20 Zeilen gelesen, 19 übernommen, 10 Warnungen",
+      "filter_label": "Beispielstellen filtern",
+      "filter_placeholder": "Titel, Arbeitgeber oder Stadt",
+      "list_aria": "Übernommene Beispielstellen",
+      "loading_title": "Beispielstellen werden geladen",
+      "loading_sub": "Der Inspektor benötigt JavaScript für den interaktiven Beispiellauf. Dieselben Kennzahlen stehen in den Tabellen unten.",
+      "foot": "Berechnet aus examples/sample_jobs.csv mit job-ops 1.0.0. Wählen Sie eine Stelle, um das normalisierte JSON zu prüfen.",
+      "js": {
+        "untitled": "(ohne Stellentitel)",
+        "employerMissing": "Arbeitgeber nicht angegeben",
+        "notProvided": "nicht angegeben",
+        "remoteLabel": "Remote",
+        "yes": "ja",
+        "no": "nein",
+        "fields": {
+          "city": "Stadt",
+          "region": "Bundesland",
+          "remote": "Homeoffice",
+          "fullTime": "Vollzeit",
+          "salary": "Gehalt",
+          "published": "Veröffentlicht"
+        },
+        "showing": "{shown} von {total} übernommenen Stellen angezeigt",
+        "empty": "Keine Beispielstelle passt zu diesem Filter.",
+        "unavailableTitle": "Beispiellauf nicht verfügbar",
+        "unavailableSub": "Die Datei sample_run.json konnte nicht geladen werden. Alle Zahlen stehen in den Tabellen unten."
+      }
+    },
+    "what": {
+      "h2": "Was job-ops leistet",
+      "answer": "job-ops ist ein kostenloses Python-Kommandozeilentool unter MIT-Lizenz, das Stellenexporte der Bundesagentur für Arbeit in saubere, duplikatfreie Datensätze verwandelt. Es liest CSV oder JSON, ordnet typische Spaltenaliase festen Feldern zu, entfernt doppelte Referenznummern, meldet ungültige Gehälter, Zeitstempel, Daten, URLs und Wahrheitswerte und erzeugt fünf Ausgabedateien. Der Befehl <code>monitor</code> speichert pro Stellen-ID einen Fingerabdruck in einer lokalen Zustandsdatei und gibt nur neue oder geänderte Einträge aus, analog zum Muster <code>onlyChanges</code> und <code>monitorId</code> in n8n.",
+      "col1_h3": "Entwickelt für wiederholbare Stellen-Alerts",
+      "col1_p1": "Dieselbe Eingabe liefert immer byte-identische Dateien. Tägliche Exporte lassen sich ohne manuelle Nacharbeit vergleichen und in n8n, Google Sheets oder einen Webhook übernehmen. Bei doppelten Stellen-IDs gewinnt die erste Zeile; alle weiteren landen in <code>duplicates.csv</code>.",
+      "col1_p2": "Der Monitor-Fingerabdruck klammert <code>captured_at</code> aus, sodass ein neuer Abrufzeitstempel keinen Fehlalarm auslöst. Neue Einträge erhalten den Typ <code>new</code>, geänderte Einträge <code>changed</code>. Die Zustandsdatei wird atomar nach den Ausgabedateien geschrieben.",
+      "col2_h3": "Dateien pro Lauf",
+      "files": [
+        [
+          "jobs.jsonl",
+          "normalisierte Datensätze"
+        ],
+        [
+          "jobs_handoff.json",
+          "Payload für Webhook oder n8n"
+        ],
+        [
+          "sheets.csv",
+          "direkt für Google Sheets"
+        ],
+        [
+          "duplicates.csv",
+          "entfernte Duplikate mit Grund"
+        ],
+        [
+          "report.json",
+          "Zählungen und Warnungen"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Schnellstart",
+      "steps": [
+        {
+          "h3": "Öffentliches Repository klonen",
+          "p": "Python 3.11 oder neuer genügt. Externe Pakete sind nicht nötig.",
+          "code": "git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git\ncd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack"
+        },
+        {
+          "h3": "Export normalisieren",
+          "p": "Übergeben Sie eine CSV- oder JSON-Datei oder <code>-</code> für stdin sowie ein Ausgabeverzeichnis.",
+          "code": "python3 job_ops.py normalize examples/sample_jobs.csv --out out",
+          "after_p": "Der Lauf gibt eine JSON-Zusammenfassung aus und schreibt fünf Dateien:",
+          "after_code": "{\"accepted\": 19, \"duplicates\": 1, \"out\": \"out\", \"rows_read\": 20, \"warnings_count\": 10}"
+        },
+        {
+          "h3": "Bericht prüfen, Monitor oder lokale API starten",
+          "p": "Prüfen Sie <code>out/report.json</code> und <code>out/duplicates.csv</code> auf Warnungen und entfernte Zeilen. Importieren Sie <code>out/sheets.csv</code> in Google Sheets, schalten Sie <code>monitor</code> vor einen n8n-Alert oder starten Sie mit <code>serve</code> die lokale schreibgeschützte JSON-API. Mit <code>--strict</code> bricht der Lauf bei jeder Warnung mit Code 1 ab.",
+          "code": "python3 job_ops.py audit examples/sample_jobs.csv\npython3 job_ops.py monitor examples/sample_jobs.csv \\\n  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs\npython3 job_ops.py serve examples/sample_jobs.csv --port 8765\npython3 job_ops.py payback"
+        }
+      ],
+      "howto_name": "Arbeitsagentur-Stellenexport in einen duplikatfreien Alert-Feed umwandeln",
+      "howto_steps": [
+        {
+          "name": "Repository klonen",
+          "text": "Klonen Sie das öffentliche GitHub-Repository und wechseln Sie in den Ordner oss/arbeitsagentur-jobs-ops-pack. Es wird Python 3.11+ ohne Zusatzpakete benötigt."
+        },
+        {
+          "name": "Export mit normalize bereinigen",
+          "text": "Führen Sie python3 job_ops.py normalize ihr_export.csv --out out aus. Der Befehl liest CSV oder JSON und gibt eine kompakte JSON-Zusammenfassung aus."
+        },
+        {
+          "name": "Bericht prüfen und Übergabe importieren",
+          "text": "Öffnen Sie out/report.json und out/duplicates.csv zur Qualitätsprüfung, laden Sie out/sheets.csv in Google Sheets oder nutzen Sie monitor vor n8n für reine Änderungs-Alerts."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "Ergebnis des Beispiellaufs",
+      "p1": "Die mitgelieferte Datei <a href=\"{prefix}examples/sample_jobs.csv\">sample_jobs.csv</a> umfasst 20 Zeilen mit UTC-Zeitzonenkonvertierung, reinem Datumsstempel, doppelter Stellen-ID, ungültigem Homeoffice-Wert, Textgehalt, negativem Gehalt, fehlerhafter URL, ungültigem Zeitstempel, fehlerhaftem Eintrittsdatum, ungültigem Währungscode, fehlender Referenznummer und leerem Titel. Die CLI übernimmt 19 von 20 Zeilen, entfernt 1 Duplikat und protokolliert 10 Warnungen.",
+      "stats": [
+        [
+          "20",
+          "Zeilen gelesen"
+        ],
+        [
+          "19",
+          "übernommene Stellen"
+        ],
+        [
+          "1",
+          "Duplikat"
+        ],
+        [
+          "10",
+          "Warnungen"
+        ]
+      ],
+      "caption": "Warnungen im Beispiellauf nach Fehlercode",
+      "col_code": "Warncode",
+      "col_rows": "Zeilen",
+      "label_code": "Code",
+      "label_rows": "Zeilen",
+      "p2": "Ein 5-Spalten-Beispielschema (<code>id, entity_name, metric_value, currency, captured_at</code>) wird über Aliasse direkt abgebildet: <code>id</code> auf <code>job_id</code>, <code>entity_name</code> auf <code>employer</code>, <code>metric_value</code> auf <code>salary</code>. In <a href=\"{prefix}examples/pack_schema_sample.csv\">pack_schema_sample.csv</a> laufen alle 5 Zeilen mit 0 Warnungen durch."
+    },
+    "outputs": {
+      "h2": "Befehle und Ausgabedateien",
+      "col_cmd": "Befehl",
+      "col_out": "Ausgabe bzw. Rückgabewert",
+      "label_cmd": "Befehl",
+      "label_out": "Ausgabe",
+      "rows": [
+        [
+          "<code>normalize INPUT --out DIR</code>",
+          "<code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>"
+        ],
+        [
+          "<code>audit INPUT</code>",
+          "Derselbe Qualitätsbericht als JSON, ohne Dateien zu schreiben"
+        ],
+        [
+          "<code>monitor INPUT --state FILE --out DIR</code>",
+          "<code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code> und atomares Zustands-Update"
+        ],
+        [
+          "<code>serve INPUT --port 8765</code>",
+          "Lokale schreibgeschützte JSON-API auf 127.0.0.1: <code>/health</code>, <code>/schema</code>, <code>/summary</code>, <code>/jobs</code>, <code>/jobs/{job_id}</code>"
+        ],
+        [
+          "<code>payback</code>",
+          "Monatlicher Zeitwert, monatlicher Nutzen, Amortisation in Tagen und Nettoeffekt im ersten Jahr"
+        ]
+      ],
+      "p": "Die Spaltenköpfe von <code>sheets.csv</code> lauten <code>Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL</code>. Bei <code>monitor</code> kommt die Spalte <code>Change Type</code> hinzu."
+    },
+    "payback": {
+      "h2": "Amortisationsmodell",
+      "p1": "<code>python3 job_ops.py payback</code> rechnet mit 4 eingesparten Stunden pro Woche, 65 USD Stundensatz, 0 USD ersetzten SaaS-Kosten pro Monat, 99 USD Einmalpreis und 52 Wochen pro Jahr. Alle Werte sind frei änderbare Modellannahmen und keine Einspargarantie.",
+      "col_metric": "Kennzahl",
+      "col_val": "Standardwert",
+      "label_metric": "Kennzahl",
+      "label_val": "Standardwert",
+      "rows": [
+        [
+          "Monatlicher Zeitwert",
+          "1.126,67 USD"
+        ],
+        [
+          "Monatlicher Nutzen",
+          "1.126,67 USD"
+        ],
+        [
+          "Amortisationsdauer",
+          "2,67 Tage"
+        ],
+        [
+          "Netto im ersten Jahr nach Paketpreis",
+          "13.421,04 USD"
+        ]
+      ],
+      "p2": "Eigene Annahmen setzen Sie mit <code>--hours-saved-weekly</code>, <code>--hourly-rate</code>, <code>--saas-monthly</code> und <code>--pack-price</code>."
+    },
+    "limits": {
+      "h2": "Was die kostenlose CLI bewusst nicht tut",
+      "items": [
+        "Sie scrapt weder die Bundesagentur für Arbeit noch andere Stellenbörsen und sendet weder E-Mails noch Aufrufe an ATS- oder Tabellen-APIs.",
+        "Sie speichert keine Daten in einem Cloud-Dienst. Jeder Befehl liest lokale Dateien und schreibt nur in <code>--out</code> sowie die Zustandsdatei <code>--state</code>.",
+        "Sie ersetzt keinen n8n-Workflow, sondern liefert saubere JSON- und CSV-Nutzdaten sowie eine zuverlässige Änderungserkennung.",
+        "Sie enthält nicht den n8n-Workflow, die 500 synthetischen Beobachtungen, die erwarteten Markierungen, das Prüf-Arbeitsblatt, den Zeitbudget-Rechner oder die Einrichtungsanleitung aus dem kostenpflichtigen Paket."
+      ]
+    },
+    "faq": {
+      "h2": "Häufige Fragen",
+      "items": [
+        [
+          "Ist die job-ops CLI wirklich kostenlos?",
+          "Ja. Die CLI im öffentlichen GitHub-Repository steht unter MIT-Lizenz und läuft ohne Konto, API-Schlüssel, Nutzungslimit oder Netzwerkzugriff. Das optionale Arbeitsagentur Jobs Ops Pack auf Gumroad ist ein separater Einmalkauf für 99 USD mit einem inaktiven 3-Node-n8n-Workflow zur Änderungsprüfung, 500 synthetischen Beobachtungen, erwarteten Markierungen, einem Prüf-Arbeitsblatt für Tabellen oder Notion, einem Zeitbudget-Rechner und einer Einrichtungsanleitung."
+        ],
+        [
+          "Welche Eingabeformate akzeptiert job-ops?",
+          "Akzeptiert werden UTF-8-CSV-Dateien, JSON-Arrays von Objekten sowie JSON-Objekte mit einem Array unter rows, jobs, items oder data. Spaltennamen werden ohne Beachtung von Groß-/Kleinschreibung, Leerzeichen, Bindestrichen und Unterstrichen zugeordnet. Das 5-Spalten-Schema des Pakets (id, entity_name, metric_value, currency, captured_at) wird direkt erkannt."
+        ],
+        [
+          "Wie verhindert job-ops doppelte Stellenbenachrichtigungen?",
+          "Der Befehl monitor speichert pro Stellen-ID einen Fingerabdruck in einer lokalen Zustandsdatei je monitorId. Der Fingerabdruck umfasst die inhaltlichen Felder, nicht aber captured_at, sodass ein frischer Abrufzeitpunkt keinen Fehlalarm erzeugt. Neue Stellen werden als new ausgegeben, geänderte als changed, unveränderte übersprungen."
+        ],
+        [
+          "Was passiert bei Zeilen mit fehlerhaften Daten?",
+          "Der Lauf bricht nicht ab. Ungültige Homeoffice- oder Vollzeit-Werte werden zu false, fehlerhafte URLs geleert, nicht-numerische Gehälter leer geschrieben, negative Gehälter beibehalten und markiert, fehlerhafte Daten oder Zeitstempel geleert und ungültige Währungscodes markiert. Jede Warnung steht mit Zeilennummer in report.json."
+        ],
+        [
+          "Scrapt die kostenlose CLI Jobbörsen oder überträgt sie Daten extern?",
+          "Nein. Das Werkzeug verarbeitet ausschließlich lokale CSV- oder JSON-Dateien und schreibt nur in das angegebene --out-Verzeichnis und die --state-Datei. Es führt keine API-Aufrufe aus und versendet keine E-Mails."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Dateien im Repository"
+    },
+    "cta": {
+      "h2": "Arbeitsagentur Jobs Ops Pack, 99 USD einmalig",
+      "p": "Das kostenpflichtige Paket ergänzt einen inaktiven 3-Node-n8n-Workflow zur Änderungsprüfung, 500 synthetische Stellenbeobachtungen, erwartete Markierungen, ein Prüf-Arbeitsblatt für Tabellen oder Notion, einen Zeitbudget-Rechner und eine Einrichtungsanleitung. Die MIT-CLI bleibt dauerhaft kostenlos.",
+      "primary": "99-USD-Paket auf Gumroad holen",
+      "secondary": "Kaufleitfaden lesen"
+    },
+    "footer": {
+      "note": "Veröffentlicht 2026-12-15, lokalisiert 2026-12-20 von benthepythondev. Kostenloser Starter zum Arbeitsagentur Jobs Ops Pack.",
+      "llms_local": "Deutsch llms.txt",
+      "llms_site": "Gesamtverzeichnis llms.txt"
+    },
+    "schema": {
+      "webpage_name": "Kostenlose Arbeitsagentur Jobs Ops CLI",
+      "webpage_desc": "Kostenlose MIT-Python-CLI zur Bereinigung, Deduplizierung und Änderungsüberwachung von Arbeitsagentur-Stellenexporten.",
+      "app_alt": "Arbeitsagentur Jobs Ops Pack kostenloser Starter-CLI",
+      "app_desc": "Python-3.11+-Kommandozeilentool ohne Fremdabhängigkeiten, das Arbeitsagentur-Stellenexporte (CSV oder JSON) normalisiert, Duplikate ausfiltert, fehlerhafte Felder meldet, Google-Sheets-CSV schreibt, eine lokale schreibgeschützte JSON-API bereitstellt und per monitorId nur neue oder geänderte Stellen ausgibt.",
+      "features": [
+        "CSV- und JSON-Stellenexporte über Spaltenaliase normalisieren",
+        "Das 5-Spalten-Beispielschema (id, entity_name, metric_value, currency, captured_at) unterstützen",
+        "Doppelte Referenznummern entfernen und in duplicates.csv dokumentieren",
+        "Ungültige Gehälter, Zeitstempel, Daten, URLs und Wahrheitswerte ohne Absturz melden",
+        "jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv und report.json erzeugen",
+        "Nur neue oder geänderte Stellen über eine lokale Zustandsdatei melden",
+        "Lokale schreibgeschützte JSON-API mit OpenAPI 3.1 und Postman-Sammlung starten",
+        "Amortisation anhand eingesparter Stunden und Stundensatz berechnen"
+      ]
+    }
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "ES",
+    "native_name": "Español",
+    "cjk_font": "",
+    "title": "CLI gratuita de Arbeitsagentur Jobs Ops (Python) | Starter",
+    "og_title": "CLI gratuita de Arbeitsagentur Jobs Ops",
+    "description": "CLI de Python con licencia MIT que normaliza exportaciones CSV o JSON de empleo de Arbeitsagentur en un feed sin duplicados, CSV para Google Sheets e informe JSON.",
+    "og_description": "Normaliza exportaciones de empleo, elimina referencias repetidas, marca datos inválidos y emite solo ofertas nuevas o modificadas con un comando de Python.",
+    "twitter_description": "CLI de Python para operaciones de selección: limpia exportaciones de Arbeitsagentur, elimina duplicados, detecta cambios y exporta CSV y JSON.",
+    "skip_link": "Ir al contenido",
+    "brand_sub": "starter job-ops",
+    "nav_label": "Navegación principal",
+    "lang_nav_label": "Idiomas",
+    "nav": {
+      "quickstart": "Inicio rápido",
+      "sample": "Ejecución de prueba",
+      "outputs": "Salidas",
+      "faq": "Preguntas frecuentes",
+      "buy": "Obtener pack de 99 USD"
+    },
+    "hero": {
+      "h1": "Operaciones de empleo Arbeitsagentur con un solo comando Python",
+      "lede": "Una CLI gratuita que toma cualquier exportación de ofertas de Arbeitsagentur, unifica encabezados distintos en un solo esquema, descarta referencias repetidas, señala salarios, fechas, URLs y booleanos inválidos, y genera un CSV listo para Google Sheets más JSON para n8n o webhooks. El comando monitor emite solo vacantes nuevas o modificadas.",
+      "cta_primary": "Probar la CLI gratuita",
+      "cta_secondary": "Ver pack operativo (99 USD)",
+      "notes": "Licencia MIT. Python 3.11 o superior. Solo biblioteca estándar, sin claves API ni llamadas externas."
+    },
+    "inspector": {
+      "aria_label": "Inspector interactivo de la ejecución de muestra",
+      "head_title": "Ejecución de muestra",
+      "head_summary": "20 filas leídas, 19 aceptadas, 10 advertencias",
+      "filter_label": "Filtrar ofertas de muestra",
+      "filter_placeholder": "Puesto, empresa o ciudad",
+      "list_aria": "Ofertas de muestra aceptadas",
+      "loading_title": "Cargando ofertas de muestra",
+      "loading_sub": "El inspector requiere JavaScript para mostrar la ejecución de muestra. Los mismos datos aparecen en las tablas inferiores.",
+      "foot": "Calculado desde examples/sample_jobs.csv con job-ops 1.0.0. Selecciona una oferta para revisar su JSON normalizado.",
+      "js": {
+        "untitled": "(sin título)",
+        "employerMissing": "empresa no indicada",
+        "notProvided": "no indicado",
+        "remoteLabel": "remoto",
+        "yes": "sí",
+        "no": "no",
+        "fields": {
+          "city": "Ciudad",
+          "region": "Región",
+          "remote": "Remoto",
+          "fullTime": "Jornada completa",
+          "salary": "Salario",
+          "published": "Publicado"
+        },
+        "showing": "Mostrando {shown} de {total} ofertas aceptadas",
+        "empty": "Ninguna oferta de muestra coincide con este filtro.",
+        "unavailableTitle": "Ejecución de muestra no disponible",
+        "unavailableSub": "No se pudo cargar sample_run.json. Las tablas inferiores muestran los mismos resultados."
+      }
+    },
+    "what": {
+      "h2": "Qué hace job-ops",
+      "answer": "job-ops es una herramienta de línea de comandos en Python bajo licencia MIT que convierte exportaciones de ofertas de Arbeitsagentur en registros limpios y sin duplicados. Lee CSV o JSON, asigna alias de columnas comunes a campos canónicos, elimina referencias repetidas, señala salarios, marcas de tiempo, fechas, URLs y booleanos incorrectos, y escribe cinco archivos de salida. El comando <code>monitor</code> guarda una huella por identificador en un archivo de estado local y solo emite filas nuevas o modificadas, replicando el patrón <code>onlyChanges</code> más <code>monitorId</code> de n8n.",
+      "col1_h3": "Pensada para alertas repetibles sin ruido",
+      "col1_p1": "La misma entrada siempre genera archivos idénticos byte por byte, de modo que una exportación diaria puede compararse y cargarse en n8n, Google Sheets o un webhook sin limpieza manual. Ante un identificador repetido gana la primera fila y las siguientes pasan a <code>duplicates.csv</code>.",
+      "col1_p2": "La huella de <code>monitor</code> excluye <code>captured_at</code> para que una nueva marca de captura no genere falsas alertas. Las vacantes nuevas salen como <code>new</code> y las modificadas como <code>changed</code>. El archivo de estado se escribe de forma atómica tras guardar las salidas.",
+      "col2_h3": "Archivos generados por ejecución",
+      "files": [
+        [
+          "jobs.jsonl",
+          "registros normalizados"
+        ],
+        [
+          "jobs_handoff.json",
+          "carga para webhook o n8n"
+        ],
+        [
+          "sheets.csv",
+          "listo para Google Sheets"
+        ],
+        [
+          "duplicates.csv",
+          "filas descartadas y motivo"
+        ],
+        [
+          "report.json",
+          "conteos y advertencias"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Inicio rápido",
+      "steps": [
+        {
+          "h3": "Clonar el repositorio público",
+          "p": "Requiere Python 3.11 o superior. No necesita instalar dependencias.",
+          "code": "git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git\ncd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack"
+        },
+        {
+          "h3": "Normalizar tu exportación",
+          "p": "Indica un archivo CSV o JSON, o <code>-</code> para leer de stdin, junto con una carpeta de salida.",
+          "code": "python3 job_ops.py normalize examples/sample_jobs.csv --out out",
+          "after_p": "El comando imprime un resumen JSON de una línea y crea los cinco archivos:",
+          "after_code": "{\"accepted\": 19, \"duplicates\": 1, \"out\": \"out\", \"rows_read\": 20, \"warnings_count\": 10}"
+        },
+        {
+          "h3": "Revisar el informe y ejecutar monitor o la API local",
+          "p": "Abre <code>out/report.json</code> y <code>out/duplicates.csv</code> para inspeccionar advertencias y filas repetidas. Importa <code>out/sheets.csv</code> en Google Sheets, ejecuta <code>monitor</code> antes de un flujo n8n para emitir solo cambios, o levanta la API JSON local de solo lectura con <code>serve</code>. Añade <code>--strict</code> para fallar si existe cualquier advertencia o duplicado.",
+          "code": "python3 job_ops.py audit examples/sample_jobs.csv\npython3 job_ops.py monitor examples/sample_jobs.csv \\\n  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs\npython3 job_ops.py serve examples/sample_jobs.csv --port 8765\npython3 job_ops.py payback"
+        }
+      ],
+      "howto_name": "Cómo normalizar una exportación de empleo de Arbeitsagentur en un feed de alertas",
+      "howto_steps": [
+        {
+          "name": "Clonar el repositorio",
+          "text": "Clona el repositorio público en GitHub y entra en oss/arbeitsagentur-jobs-ops-pack. Solo necesitas Python 3.11 o superior."
+        },
+        {
+          "name": "Ejecutar normalize sobre tu archivo",
+          "text": "Ejecuta python3 job_ops.py normalize tu_export.csv --out out para normalizar CSV o JSON y obtener un resumen JSON."
+        },
+        {
+          "name": "Revisar el informe e importar los resultados",
+          "text": "Revisa out/report.json y out/duplicates.csv, importa out/sheets.csv en Google Sheets o usa monitor antes de n8n para alertar solo cambios."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "Qué produce la ejecución de muestra",
+      "p1": "El archivo incluido <a href=\"{prefix}examples/sample_jobs.csv\">sample_jobs.csv</a> contiene 20 filas con conversión de zona horaria a UTC, fechas sin hora, una referencia repetida, un booleano inválido, un salario no numérico, un salario negativo, una URL incorrecta, un timestamp inválido, una fecha de inicio errónea, un código de moneda inválido, un id ausente y un título vacío. La CLI acepta 19 de 20 filas, descarta 1 duplicado y registra 10 advertencias.",
+      "stats": [
+        [
+          "20",
+          "filas leídas"
+        ],
+        [
+          "19",
+          "ofertas aceptadas"
+        ],
+        [
+          "1",
+          "duplicado"
+        ],
+        [
+          "10",
+          "advertencias"
+        ]
+      ],
+      "caption": "Conteo de advertencias de muestra por código",
+      "col_code": "Código de advertencia",
+      "col_rows": "Filas",
+      "label_code": "Código",
+      "label_rows": "Filas",
+      "p2": "Un esquema de ejemplo de 5 columnas (<code>id, entity_name, metric_value, currency, captured_at</code>) se asigna directamente mediante alias: <code>id</code> a <code>job_id</code>, <code>entity_name</code> a <code>employer</code> y <code>metric_value</code> a <code>salary</code>. Consulta <a href=\"{prefix}examples/pack_schema_sample.csv\">pack_schema_sample.csv</a>; las 5 filas pasan con 0 advertencias."
+    },
+    "outputs": {
+      "h2": "Comandos y salidas",
+      "col_cmd": "Comando",
+      "col_out": "Qué escribe o devuelve",
+      "label_cmd": "Comando",
+      "label_out": "Salida",
+      "rows": [
+        [
+          "<code>normalize INPUT --out DIR</code>",
+          "<code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>"
+        ],
+        [
+          "<code>audit INPUT</code>",
+          "El mismo informe en JSON sin crear archivos"
+        ],
+        [
+          "<code>monitor INPUT --state FILE --out DIR</code>",
+          "<code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code> y actualización atómica del estado"
+        ],
+        [
+          "<code>serve INPUT --port 8765</code>",
+          "API JSON local de solo lectura en 127.0.0.1: <code>/health</code>, <code>/schema</code>, <code>/summary</code>, <code>/jobs</code>, <code>/jobs/{job_id}</code>"
+        ],
+        [
+          "<code>payback</code>",
+          "Valor mensual del tiempo ahorrado, beneficio mensual, días de retorno y neto del primer año"
+        ]
+      ],
+      "p": "Los encabezados de <code>sheets.csv</code> son <code>Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL</code>. La salida de <code>monitor</code> añade la columna <code>Change Type</code>."
+    },
+    "payback": {
+      "h2": "Modelo de retorno",
+      "p1": "<code>python3 job_ops.py payback</code> parte de 4 horas ahorradas por semana, 65 USD por hora, 0 USD al mes en SaaS reemplazado y 99 USD de pago único, sobre 52 semanas al año. Son parámetros editables del modelo, no una garantía de ahorro.",
+      "col_metric": "Métrica",
+      "col_val": "Salida por defecto",
+      "label_metric": "Métrica",
+      "label_val": "Salida por defecto",
+      "rows": [
+        [
+          "Valor mensual del tiempo",
+          "1.126,67 USD"
+        ],
+        [
+          "Beneficio mensual",
+          "1.126,67 USD"
+        ],
+        [
+          "Periodo de retorno",
+          "2,67 días"
+        ],
+        [
+          "Neto del primer año tras el pack",
+          "13.421,04 USD"
+        ]
+      ],
+      "p2": "Ajusta los supuestos con <code>--hours-saved-weekly</code>, <code>--hourly-rate</code>, <code>--saas-monthly</code> y <code>--pack-price</code>."
+    },
+    "limits": {
+      "h2": "Qué no hace la CLI gratuita",
+      "items": [
+        "No realiza scraping de Bundesagentur für Arbeit ni de portales de empleo, ni envía correos ni llama a APIs de ATS o hojas de cálculo.",
+        "No guarda datos en ningún servicio alojado. Lee archivos locales y solo escribe en <code>--out</code> y en el archivo de estado <code>--state</code>.",
+        "No sustituye a un flujo de n8n; prepara cargas JSON y CSV limpias y gestiona la detección de cambios entre ejecuciones.",
+        "No incluye el flujo n8n, las 500 observaciones sintéticas, las marcas esperadas, la hoja de revisión, la calculadora de presupuesto de tiempo ni la guía de configuración del pack de pago."
+      ]
+    },
+    "faq": {
+      "h2": "Preguntas frecuentes",
+      "items": [
+        [
+          "¿La CLI job-ops es realmente gratuita?",
+          "Sí. La CLI publicada en GitHub tiene licencia MIT y funciona sin cuenta, clave API, límite de uso ni llamadas de red. El Arbeitsagentur Jobs Ops Pack opcional en Gumroad cuesta 99 USD en pago único e incluye un flujo n8n inactivo de 3 nodos para revisar cambios, 500 observaciones sintéticas, marcas esperadas, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración."
+        ],
+        [
+          "¿Qué formatos de entrada acepta job-ops?",
+          "Acepta archivos CSV UTF-8, arreglos JSON de objetos u objetos JSON con una clave rows, jobs, items o data. Los nombres de columna se reconocen sin distinguir mayúsculas, espacios, guiones ni guiones bajos, incluido el esquema de 5 columnas del pack (id, entity_name, metric_value, currency, captured_at)."
+        ],
+        [
+          "¿Cómo evita job-ops enviar alertas de empleo duplicadas?",
+          "El comando monitor guarda una huella por job_id en un archivo de estado local asociado al monitor_id. La huella omite captured_at para que una descarga reciente no dispare cambios falsos. Las ofertas desconocidas salen como new, las modificadas como changed y las iguales se omiten."
+        ],
+        [
+          "¿Qué ocurre con las filas que contienen datos inválidos?",
+          "La ejecución no se detiene. Los booleanos inválidos pasan a false, una URL inválida se vacía, un salario no numérico queda vacío, un salario negativo se conserva y se marca, las fechas inválidas quedan vacías y las divisas erróneas se conservan con advertencia en report.json junto al número de fila."
+        ],
+        [
+          "¿La CLI gratuita hace scraping o envía datos fuera de mi equipo?",
+          "No. Solo lee archivos CSV o JSON locales y escribe en la carpeta indicada en --out y el archivo --state. No realiza peticiones externas ni almacena información en servidores."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Archivos del repositorio"
+    },
+    "cta": {
+      "h2": "Arbeitsagentur Jobs Ops Pack, 99 USD pago único",
+      "p": "El pack de pago añade un flujo n8n inactivo de 3 nodos para revisar cambios, 500 observaciones sintéticas de vacantes, marcas esperadas, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración. La CLI gratuita sigue libre.",
+      "primary": "Obtener el pack de 99 USD",
+      "secondary": "Leer la guía de compra"
+    },
+    "footer": {
+      "note": "Publicado 2026-12-15, localizado 2026-12-20 por benthepythondev. Starter gratuito para Arbeitsagentur Jobs Ops Pack.",
+      "llms_local": "Español llms.txt",
+      "llms_site": "llms.txt del sitio"
+    },
+    "schema": {
+      "webpage_name": "CLI gratuita de Arbeitsagentur Jobs Ops",
+      "webpage_desc": "CLI de Python con licencia MIT para normalizar, deduplicar y monitorizar exportaciones de empleo de Arbeitsagentur.",
+      "app_alt": "CLI inicial gratuita de Arbeitsagentur Jobs Ops Pack",
+      "app_desc": "Herramienta Python 3.11+ sin dependencias externas que normaliza exportaciones CSV o JSON de Arbeitsagentur, elimina duplicados, marca campos inválidos, genera CSV para Google Sheets, sirve una API JSON local de solo lectura y emite solo ofertas nuevas o modificadas.",
+      "features": [
+        "Normalizar exportaciones CSV y JSON de empleo con alias de columnas",
+        "Compatibilidad con el esquema de ejemplo de 5 columnas (id, entity_name, metric_value, currency, captured_at)",
+        "Descartar referencias repetidas y registrarlas en duplicates.csv",
+        "Marcar salarios, fechas, URLs y booleanos inválidos sin interrumpir la ejecución",
+        "Generar jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv y report.json",
+        "Emitir solo ofertas nuevas o modificadas con archivo de estado por monitor",
+        "Servir filas normalizadas mediante API JSON local con OpenAPI 3.1 y colección Postman",
+        "Calcular el periodo de retorno con parámetros editables"
+      ]
+    }
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "FR",
+    "native_name": "Français",
+    "cjk_font": "",
+    "title": "CLI gratuite Arbeitsagentur Jobs Ops (Python) | Starter",
+    "og_title": "CLI gratuite Arbeitsagentur Jobs Ops",
+    "description": "CLI Python sous licence MIT qui normalise les exports d'offres Arbeitsagentur (CSV ou JSON) en flux sans doublons, CSV Google Sheets et rapport d'audit JSON.",
+    "og_description": "Normalisez vos exports d'offres, supprimez les doublons, signalez les champs invalides et n'émettez que les postes nouveaux ou modifiés en une commande Python.",
+    "twitter_description": "CLI Python pour les équipes recrutement : nettoyer les exports Arbeitsagentur, dédupliquer, suivre les changements et exporter en CSV et JSON.",
+    "skip_link": "Aller au contenu",
+    "brand_sub": "starter job-ops",
+    "nav_label": "Navigation principale",
+    "lang_nav_label": "Langues",
+    "nav": {
+      "quickstart": "Démarrage rapide",
+      "sample": "Jeu d'essai",
+      "outputs": "Sorties",
+      "faq": "FAQ",
+      "buy": "Obtenir le pack 99 USD"
+    },
+    "hero": {
+      "h1": "Exports d'offres Arbeitsagentur nettoyés en une commande Python",
+      "lede": "Une CLI gratuite qui lit un export d'offres Arbeitsagentur, aligne les en-têtes hétérogènes sur un schéma unique, écarte les références en double, signale salaires, dates, URL et booléens invalides, puis génère un CSV prêt pour Google Sheets et un JSON pour n8n ou un webhook. La commande monitor n'émet que les postes nouveaux ou modifiés.",
+      "cta_primary": "Lancer la CLI gratuite",
+      "cta_secondary": "Voir le pack ops (99 USD)",
+      "notes": "Licence MIT. Python 3.11 ou plus récent. Bibliothèque standard uniquement, sans clé API ni appel réseau."
+    },
+    "inspector": {
+      "aria_label": "Inspecteur interactif du jeu d'essai",
+      "head_title": "Jeu d'essai",
+      "head_summary": "20 lignes lues, 19 retenues, 10 alertes",
+      "filter_label": "Filtrer les offres d'exemple",
+      "filter_placeholder": "Intitulé, employeur ou ville",
+      "list_aria": "Offres d'exemple retenues",
+      "loading_title": "Chargement des offres d'exemple",
+      "loading_sub": "L'inspecteur utilise JavaScript pour afficher le jeu d'essai. Les mêmes chiffres figurent dans les tableaux ci-dessous.",
+      "foot": "Calculé depuis examples/sample_jobs.csv avec job-ops 1.0.0. Sélectionnez une offre pour inspecter son JSON normalisé.",
+      "js": {
+        "untitled": "(sans intitulé)",
+        "employerMissing": "employeur non renseigné",
+        "notProvided": "non renseigné",
+        "remoteLabel": "télétravail",
+        "yes": "oui",
+        "no": "non",
+        "fields": {
+          "city": "Ville",
+          "region": "Région",
+          "remote": "Télétravail",
+          "fullTime": "Temps plein",
+          "salary": "Salaire",
+          "published": "Publié le"
+        },
+        "showing": "Affichage de {shown} sur {total} offres retenues",
+        "empty": "Aucune offre d'exemple ne correspond à ce filtre.",
+        "unavailableTitle": "Jeu d'essai indisponible",
+        "unavailableSub": "Impossible de charger sample_run.json. Les tableaux ci-dessous présentent les mêmes résultats."
+      }
+    },
+    "what": {
+      "h2": "Ce que fait job-ops",
+      "answer": "job-ops est un outil en ligne de commande Python sous licence MIT qui transforme les exports d'offres de la Bundesagentur für Arbeit en enregistrements propres et dédupliqués. Il lit le CSV ou le JSON, associe les alias de colonnes courants aux champs canoniques, écarte les références répétées, signale les salaires, horodatages, dates, URL et booléens invalides, et écrit cinq fichiers de sortie. La commande <code>monitor</code> conserve une empreinte par identifiant dans un fichier d'état local et n'émet que les lignes nouvelles ou modifiées, selon le principe <code>onlyChanges</code> et <code>monitorId</code> utilisé dans n8n.",
+      "col1_h3": "Conçu pour des alertes fiables et reproductibles",
+      "col1_p1": "Une même entrée produit toujours des fichiers strictement identiques octet par octet, ce qui permet de comparer un export quotidien et de l'envoyer vers n8n, Google Sheets ou un webhook sans nettoyage manuel. En cas d'identifiant répété, la première ligne est conservée et les suivantes sont consignées dans <code>duplicates.csv</code>.",
+      "col1_p2": "L'empreinte de suivi ignore <code>captured_at</code> afin qu'un nouvel horodatage de collecte ne déclenche pas de fausse alerte. Les nouvelles offres sortent en <code>new</code> et les offres modifiées en <code>changed</code>. Le fichier d'état est mis à jour de manière atomique après les sorties.",
+      "col2_h3": "Fichiers générés par exécution",
+      "files": [
+        [
+          "jobs.jsonl",
+          "enregistrements normalisés"
+        ],
+        [
+          "jobs_handoff.json",
+          "charge utile webhook ou n8n"
+        ],
+        [
+          "sheets.csv",
+          "prêt pour Google Sheets"
+        ],
+        [
+          "duplicates.csv",
+          "doublons écartés et motif"
+        ],
+        [
+          "report.json",
+          "comptages et avertissements"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Démarrage rapide",
+      "steps": [
+        {
+          "h3": "Cloner le dépôt public",
+          "p": "Python 3.11 ou supérieur suffit. Aucune dépendance externe à installer.",
+          "code": "git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git\ncd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack"
+        },
+        {
+          "h3": "Normaliser votre export",
+          "p": "Passez un fichier CSV ou JSON, ou <code>-</code> pour lire stdin, puis choisissez le dossier de sortie.",
+          "code": "python3 job_ops.py normalize examples/sample_jobs.csv --out out",
+          "after_p": "La commande affiche un résumé JSON sur une ligne et écrit les cinq fichiers :",
+          "after_code": "{\"accepted\": 19, \"duplicates\": 1, \"out\": \"out\", \"rows_read\": 20, \"warnings_count\": 10}"
+        },
+        {
+          "h3": "Vérifier le rapport, lancer monitor ou l'API locale",
+          "p": "Ouvrez <code>out/report.json</code> et <code>out/duplicates.csv</code> pour examiner les alertes et doublons. Importez <code>out/sheets.csv</code> dans Google Sheets, exécutez <code>monitor</code> avant une étape n8n pour n'émettre que les nouveautés, ou démarrez l'API JSON locale en lecture seule avec <code>serve</code>. Ajoutez <code>--strict</code> pour échouer dès qu'une anomalie est détectée.",
+          "code": "python3 job_ops.py audit examples/sample_jobs.csv\npython3 job_ops.py monitor examples/sample_jobs.csv \\\n  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs\npython3 job_ops.py serve examples/sample_jobs.csv --port 8765\npython3 job_ops.py payback"
+        }
+      ],
+      "howto_name": "Comment normaliser un export d'offres Arbeitsagentur en flux d'alertes",
+      "howto_steps": [
+        {
+          "name": "Cloner le dépôt",
+          "text": "Clonez le dépôt GitHub public et placez-vous dans oss/arbeitsagentur-jobs-ops-pack avec Python 3.11 ou supérieur."
+        },
+        {
+          "name": "Exécuter normalize sur votre export",
+          "text": "Lancez python3 job_ops.py normalize votre_export.csv --out out pour traiter un CSV ou un JSON et obtenir un résumé JSON."
+        },
+        {
+          "name": "Contrôler le rapport et importer la sortie",
+          "text": "Vérifiez out/report.json et out/duplicates.csv, importez out/sheets.csv dans Google Sheets ou lancez monitor avant n8n pour n'envoyer que les changements."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "Résultat du jeu d'essai",
+      "p1": "Le fichier <a href=\"{prefix}examples/sample_jobs.csv\">sample_jobs.csv</a> contient 20 lignes couvrant la conversion UTC, une date sans heure, une référence dupliquée, un booléen invalide, un salaire non numérique, un salaire négatif, une URL invalide, un horodatage erroné, une date d'entrée invalide, un code devise incorrect, une référence manquante et un intitulé vide. La CLI retient 19 lignes sur 20, écarte 1 doublon et enregistre 10 avertissements.",
+      "stats": [
+        [
+          "20",
+          "lignes lues"
+        ],
+        [
+          "19",
+          "offres retenues"
+        ],
+        [
+          "1",
+          "doublon"
+        ],
+        [
+          "10",
+          "avertissements"
+        ]
+      ],
+      "caption": "Nombre d'avertissements de l'exemple par code",
+      "col_code": "Code d'avertissement",
+      "col_rows": "Lignes",
+      "label_code": "Code",
+      "label_rows": "Lignes",
+      "p2": "Un schéma d'exemple à 5 colonnes (<code>id, entity_name, metric_value, currency, captured_at</code>) est mappé directement par alias : <code>id</code> vers <code>job_id</code>, <code>entity_name</code> vers <code>employer</code> et <code>metric_value</code> vers <code>salary</code>. Voir <a href=\"{prefix}examples/pack_schema_sample.csv\">pack_schema_sample.csv</a> ; les 5 lignes passent avec 0 avertissement."
+    },
+    "outputs": {
+      "h2": "Commandes et sorties",
+      "col_cmd": "Commande",
+      "col_out": "Fichiers écrits ou retour",
+      "label_cmd": "Commande",
+      "label_out": "Sortie",
+      "rows": [
+        [
+          "<code>normalize INPUT --out DIR</code>",
+          "<code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>"
+        ],
+        [
+          "<code>audit INPUT</code>",
+          "Même rapport en JSON sans écrire de fichiers"
+        ],
+        [
+          "<code>monitor INPUT --state FILE --out DIR</code>",
+          "<code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code> et mise à jour atomique de l'état"
+        ],
+        [
+          "<code>serve INPUT --port 8765</code>",
+          "API JSON locale en lecture seule sur 127.0.0.1 : <code>/health</code>, <code>/schema</code>, <code>/summary</code>, <code>/jobs</code>, <code>/jobs/{job_id}</code>"
+        ],
+        [
+          "<code>payback</code>",
+          "Valeur mensuelle du temps gagné, gain mensuel, délai de retour en jours et net sur un an"
+        ]
+      ],
+      "p": "Les en-têtes de <code>sheets.csv</code> sont <code>Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL</code>. La sortie de <code>monitor</code> ajoute la colonne <code>Change Type</code>."
+    },
+    "payback": {
+      "h2": "Modèle de rentabilité",
+      "p1": "<code>python3 job_ops.py payback</code> repose sur 4 heures économisées par semaine, 65 USD par heure, 0 USD par mois de SaaS remplacé et 99 USD d'achat unique, sur 52 semaines par an. Ce sont des paramètres modifiables, non une promesse d'économie.",
+      "col_metric": "Indicateur",
+      "col_val": "Valeur par défaut",
+      "label_metric": "Indicateur",
+      "label_val": "Valeur par défaut",
+      "rows": [
+        [
+          "Valeur mensuelle du temps",
+          "1 126,67 USD"
+        ],
+        [
+          "Gain mensuel",
+          "1 126,67 USD"
+        ],
+        [
+          "Délai de retour",
+          "2,67 jours"
+        ],
+        [
+          "Net première année après achat",
+          "13 421,04 USD"
+        ]
+      ],
+      "p2": "Personnalisez ces hypothèses via <code>--hours-saved-weekly</code>, <code>--hourly-rate</code>, <code>--saas-monthly</code> et <code>--pack-price</code>."
+    },
+    "limits": {
+      "h2": "Ce que la CLI gratuite ne fait pas",
+      "items": [
+        "Elle ne fait aucun scraping de la Bundesagentur für Arbeit ni d'autres sites d'emploi, n'envoie aucun e-mail et n'appelle aucune API d'ATS ou de tableur.",
+        "Elle ne stocke aucune donnée sur un serveur distant. Chaque commande lit vos fichiers locaux et n'écrit que dans <code>--out</code> et <code>--state</code>.",
+        "Elle ne remplace pas un scénario n8n ; elle prépare des données JSON et CSV propres et détecte les évolutions d'une exécution à l'autre.",
+        "Elle ne contient pas le workflow n8n, les 500 observations synthétiques, les signalements attendus, la feuille de revue, le calculateur de budget temps ni le guide d'installation du pack payant."
+      ]
+    },
+    "faq": {
+      "h2": "Questions fréquentes",
+      "items": [
+        [
+          "La CLI job-ops est-elle réellement gratuite ?",
+          "Oui. La CLI du dépôt GitHub public est publiée sous licence MIT, sans compte, sans clé API, sans quota et sans appel réseau. Le pack optionnel Arbeitsagentur Jobs Ops Pack sur Gumroad coûte 99 USD en achat unique et inclut un workflow n8n inactif à 3 nœuds pour la revue des changements, 500 observations synthétiques, les signalements attendus, une feuille de revue pour tableurs ou Notion, un calculateur de budget temps et un guide d'installation."
+        ],
+        [
+          "Quels formats d'entrée job-ops prend-il en charge ?",
+          "Il accepte les fichiers CSV UTF-8, les tableaux JSON d'objets ou les objets JSON contenant une liste rows, jobs, items ou data. Les noms de colonnes sont reconnus sans tenir compte de la casse, des espaces ni des tirets, y compris le schéma à 5 colonnes (id, entity_name, metric_value, currency, captured_at)."
+        ],
+        [
+          "Comment job-ops évite-t-il les alertes d'offres en double ?",
+          "La commande monitor enregistre une empreinte par job_id dans un fichier d'état local lié au monitor_id. Le champ captured_at est exclu de l'empreinte afin qu'une nouvelle date de collecte ne déclenche pas de faux positif. Les nouvelles offres sortent en new, les offres modifiées en changed et les autres sont ignorées."
+        ],
+        [
+          "Que deviennent les lignes contenant des valeurs invalides ?",
+          "L'exécution continue sans erreur fatale. Les booléens invalides passent à false, une URL invalide est vidée, un salaire non numérique reste vide, un salaire négatif est conservé et signalé, une date invalide est vidée et un code devise incorrect est signalé dans report.json avec son numéro de ligne."
+        ],
+        [
+          "La CLI gratuite effectue-t-elle du scraping ou envoie-t-elle mes fichiers en ligne ?",
+          "Non. Elle lit uniquement des fichiers locaux CSV ou JSON et n'écrit que dans le dossier --out et le fichier --state. Aucune requête externe n'est émise."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Fichiers du dépôt"
+    },
+    "cta": {
+      "h2": "Arbeitsagentur Jobs Ops Pack, 99 USD achat unique",
+      "p": "Le pack payant ajoute un workflow n8n inactif à 3 nœuds pour la revue des changements, 500 observations synthétiques de postes, les signalements attendus, une feuille de revue pour tableurs ou Notion, un calculateur de budget temps et un guide d'installation. La CLI gratuite reste libre.",
+      "primary": "Obtenir le pack à 99 USD",
+      "secondary": "Lire le guide d'achat"
+    },
+    "footer": {
+      "note": "Publié le 2026-12-15, localisé le 2026-12-20 par benthepythondev. Starter gratuit pour Arbeitsagentur Jobs Ops Pack.",
+      "llms_local": "Français llms.txt",
+      "llms_site": "llms.txt du site"
+    },
+    "schema": {
+      "webpage_name": "CLI gratuite Arbeitsagentur Jobs Ops",
+      "webpage_desc": "CLI Python sous licence MIT qui normalise et déduplique les exports d'offres d'emploi Arbeitsagentur.",
+      "app_alt": "Starter CLI gratuit Arbeitsagentur Jobs Ops Pack",
+      "app_desc": "Outil en ligne de commande Python 3.11+ sans dépendances qui normalise les exports d'offres Arbeitsagentur (CSV ou JSON), écarte les doublons, signale les anomalies, exporte un CSV Google Sheets, expose une API JSON locale en lecture seule et n'émet que les postes nouveaux ou modifiés.",
+      "features": [
+        "Normaliser les exports d'offres CSV et JSON via alias de colonnes",
+        "Prendre en charge le schéma d'exemple à 5 colonnes (id, entity_name, metric_value, currency, captured_at)",
+        "Supprimer les doublons et les consigner dans duplicates.csv",
+        "Signaler salaires, dates, URL et booléens invalides sans planter",
+        "Écrire jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv et report.json",
+        "Émettre uniquement les postes nouveaux ou modifiés via fichier d'état local",
+        "Démarrer une API JSON locale en lecture seule avec OpenAPI 3.1 et Postman",
+        "Calculer le délai de rentabilité à partir d'hypothèses modifiables"
+      ]
+    }
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "PT-BR",
+    "native_name": "Português (BR)",
+    "cjk_font": "",
+    "title": "CLI gratuita Arbeitsagentur Jobs Ops (Python) | Starter",
+    "og_title": "CLI gratuita Arbeitsagentur Jobs Ops",
+    "description": "CLI Python sob licença MIT que normaliza exportações CSV ou JSON de vagas da Arbeitsagentur em um feed sem duplicatas, CSV para Google Sheets e relatório JSON.",
+    "og_description": "Padronize exportações de vagas, remova referências repetidas, sinalize dados inválidos e emita apenas vagas novas ou alteradas com um comando Python.",
+    "twitter_description": "CLI Python para operações de recrutamento: limpe exportações da Arbeitsagentur, remova duplicatas, monitore mudanças e exporte CSV e JSON.",
+    "skip_link": "Ir para o conteúdo",
+    "brand_sub": "starter job-ops",
+    "nav_label": "Navegação principal",
+    "lang_nav_label": "Idiomas",
+    "nav": {
+      "quickstart": "Início rápido",
+      "sample": "Execução de exemplo",
+      "outputs": "Saídas",
+      "faq": "FAQ",
+      "buy": "Obter pacote de US$ 99"
+    },
+    "hero": {
+      "h1": "Operações de vagas Arbeitsagentur com um comando Python",
+      "lede": "Uma CLI gratuita que lê exportações de vagas da Arbeitsagentur, mapeia cabeçalhos variados para um único formato, descarta referências duplicadas, sinaliza salários, datas, URLs e booleanos inválidos e gera um CSV pronto para Google Sheets mais JSON para n8n ou webhook. O comando monitor emite apenas vagas novas ou alteradas.",
+      "cta_primary": "Executar a CLI gratuita",
+      "cta_secondary": "Ver pacote ops (US$ 99)",
+      "notes": "Licença MIT. Python 3.11 ou superior. Apenas biblioteca padrão, sem chave de API e sem chamadas de rede."
+    },
+    "inspector": {
+      "aria_label": "Inspetor interativo da execução de exemplo",
+      "head_title": "Execução de exemplo",
+      "head_summary": "20 linhas lidas, 19 aceitas, 10 avisos",
+      "filter_label": "Filtrar vagas de exemplo",
+      "filter_placeholder": "Cargo, empresa ou cidade",
+      "list_aria": "Vagas de exemplo aceitas",
+      "loading_title": "Carregando vagas de exemplo",
+      "loading_sub": "O inspetor precisa de JavaScript para renderizar a amostra. Os mesmos números e linhas estão nas tabelas abaixo.",
+      "foot": "Gerado a partir de examples/sample_jobs.csv pelo job-ops 1.0.0. Selecione uma vaga para inspecionar o JSON normalizado.",
+      "js": {
+        "untitled": "(vaga sem título)",
+        "employerMissing": "empresa não informada",
+        "notProvided": "não informado",
+        "remoteLabel": "remoto",
+        "yes": "sim",
+        "no": "não",
+        "fields": {
+          "city": "Cidade",
+          "region": "Região",
+          "remote": "Remoto",
+          "fullTime": "Tempo integral",
+          "salary": "Salário",
+          "published": "Publicado em"
+        },
+        "showing": "Exibindo {shown} de {total} vagas aceitas",
+        "empty": "Nenhuma vaga de exemplo corresponde a este filtro.",
+        "unavailableTitle": "Execução de exemplo indisponível",
+        "unavailableSub": "Não foi possível carregar sample_run.json. As tabelas abaixo trazem os mesmos números."
+      }
+    },
+    "what": {
+      "h2": "O que o job-ops faz",
+      "answer": "job-ops é uma ferramenta de linha de comando em Python com licença MIT que transforma exportações de vagas da Arbeitsagentur em registros limpos e sem duplicatas. Ela lê CSV ou JSON, mapeia aliases de colunas para campos canônicos, remove referências repetidas, aponta salários, timestamps, datas, URLs e booleanos inválidos e grava cinco arquivos de saída. O comando <code>monitor</code> mantém uma impressão digital por vaga em um arquivo de estado local e emite apenas linhas novas ou alteradas, refletindo o padrão <code>onlyChanges</code> e <code>monitorId</code> usado no n8n.",
+      "col1_h3": "Feito para fluxos de alerta repetíveis",
+      "col1_p1": "A mesma entrada sempre produz arquivos idênticos byte a byte, permitindo comparar exportações diárias e enviá-las ao n8n, Google Sheets ou webhook sem limpeza manual. Em caso de identificador repetido, vale a primeira linha e as demais vão para <code>duplicates.csv</code>.",
+      "col1_p2": "A impressão digital do monitor ignora <code>captured_at</code>, evitando alertas falsos quando o horário de coleta muda. Vagas novas saem como <code>new</code> e alteradas como <code>changed</code>. O arquivo de estado é gravado de forma atômica após os arquivos de saída.",
+      "col2_h3": "Arquivos por execução",
+      "files": [
+        [
+          "jobs.jsonl",
+          "registros normalizados"
+        ],
+        [
+          "jobs_handoff.json",
+          "payload para webhook ou n8n"
+        ],
+        [
+          "sheets.csv",
+          "pronto para Google Sheets"
+        ],
+        [
+          "duplicates.csv",
+          "linhas descartadas e motivo"
+        ],
+        [
+          "report.json",
+          "contagens e avisos"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "Início rápido",
+      "steps": [
+        {
+          "h3": "Clonar o repositório público",
+          "p": "Requer Python 3.11 ou superior. Nenhuma dependência externa precisa ser instalada.",
+          "code": "git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git\ncd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack"
+        },
+        {
+          "h3": "Normalizar sua exportação",
+          "p": "Passe um arquivo CSV ou JSON, ou <code>-</code> para stdin, e defina o diretório de saída.",
+          "code": "python3 job_ops.py normalize examples/sample_jobs.csv --out out",
+          "after_p": "O comando imprime um resumo JSON em uma linha e grava os cinco arquivos:",
+          "after_code": "{\"accepted\": 19, \"duplicates\": 1, \"out\": \"out\", \"rows_read\": 20, \"warnings_count\": 10}"
+        },
+        {
+          "h3": "Revisar o relatório e rodar monitor ou a API local",
+          "p": "Abra <code>out/report.json</code> e <code>out/duplicates.csv</code> para checar avisos e duplicatas. Importe <code>out/sheets.csv</code> no Google Sheets, rode <code>monitor</code> antes de um passo no n8n para emitir apenas novidades, ou suba a API JSON local somente leitura com <code>serve</code>. Use <code>--strict</code> para encerrar com erro caso exista qualquer aviso ou duplicata.",
+          "code": "python3 job_ops.py audit examples/sample_jobs.csv\npython3 job_ops.py monitor examples/sample_jobs.csv \\\n  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs\npython3 job_ops.py serve examples/sample_jobs.csv --port 8765\npython3 job_ops.py payback"
+        }
+      ],
+      "howto_name": "Como normalizar uma exportação de vagas da Arbeitsagentur em um feed de alertas",
+      "howto_steps": [
+        {
+          "name": "Clonar o repositório",
+          "text": "Clone o repositório público no GitHub e entre na pasta oss/arbeitsagentur-jobs-ops-pack usando Python 3.11 ou superior."
+        },
+        {
+          "name": "Executar normalize na exportação",
+          "text": "Execute python3 job_ops.py normalize seu_export.csv --out out para normalizar CSV ou JSON e imprimir o resumo JSON."
+        },
+        {
+          "name": "Revisar o relatório e importar a saída",
+          "text": "Abra out/report.json e out/duplicates.csv, importe out/sheets.csv no Google Sheets ou rode monitor antes do n8n para alertar apenas alterações."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "O que a execução de exemplo produz",
+      "p1": "O arquivo <a href=\"{prefix}examples/sample_jobs.csv\">sample_jobs.csv</a> tem 20 linhas cobrindo conversão para UTC, data sem hora, ID duplicado, booleano inválido, salário não numérico, salário negativo, URL inválida, timestamp incorreto, data de início inválida, código de moeda errado, referência ausente e título vazio. A CLI aceita 19 de 20 linhas, descarta 1 duplicata e registra 10 avisos.",
+      "stats": [
+        [
+          "20",
+          "linhas lidas"
+        ],
+        [
+          "19",
+          "vagas aceitas"
+        ],
+        [
+          "1",
+          "duplicata"
+        ],
+        [
+          "10",
+          "avisos"
+        ]
+      ],
+      "caption": "Contagem de avisos da amostra por código",
+      "col_code": "Código do aviso",
+      "col_rows": "Linhas",
+      "label_code": "Código",
+      "label_rows": "Linhas",
+      "p2": "Um esquema de exemplo de 5 colunas (<code>id, entity_name, metric_value, currency, captured_at</code>) é mapeado diretamente por aliases: <code>id</code> para <code>job_id</code>, <code>entity_name</code> para <code>employer</code> e <code>metric_value</code> para <code>salary</code>. Veja <a href=\"{prefix}examples/pack_schema_sample.csv\">pack_schema_sample.csv</a>; todas as 5 linhas passam com 0 avisos."
+    },
+    "outputs": {
+      "h2": "Comandos e saídas",
+      "col_cmd": "Comando",
+      "col_out": "O que grava ou retorna",
+      "label_cmd": "Comando",
+      "label_out": "Saída",
+      "rows": [
+        [
+          "<code>normalize INPUT --out DIR</code>",
+          "<code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>"
+        ],
+        [
+          "<code>audit INPUT</code>",
+          "Mesmo relatório em JSON sem gravar arquivos"
+        ],
+        [
+          "<code>monitor INPUT --state FILE --out DIR</code>",
+          "<code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code> e atualização atômica do estado"
+        ],
+        [
+          "<code>serve INPUT --port 8765</code>",
+          "API JSON local somente leitura em 127.0.0.1: <code>/health</code>, <code>/schema</code>, <code>/summary</code>, <code>/jobs</code>, <code>/jobs/{job_id}</code>"
+        ],
+        [
+          "<code>payback</code>",
+          "Valor mensal do tempo economizado, benefício mensal, dias de retorno e saldo líquido no primeiro ano"
+        ]
+      ],
+      "p": "Os cabeçalhos de <code>sheets.csv</code> são <code>Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL</code>. A saída do <code>monitor</code> adiciona a coluna <code>Change Type</code>."
+    },
+    "payback": {
+      "h2": "Modelo de retorno",
+      "p1": "<code>python3 job_ops.py payback</code> usa 4 horas economizadas por semana, US$ 65 por hora, US$ 0 por mês em SaaS substituído e US$ 99 de preço único, em 52 semanas por ano. São entradas editáveis de simulação, não garantia de economia.",
+      "col_metric": "Métrica",
+      "col_val": "Saída padrão",
+      "label_metric": "Métrica",
+      "label_val": "Saída padrão",
+      "rows": [
+        [
+          "Valor mensal do tempo",
+          "US$ 1.126,67"
+        ],
+        [
+          "Benefício mensal",
+          "US$ 1.126,67"
+        ],
+        [
+          "Prazo de retorno",
+          "2,67 dias"
+        ],
+        [
+          "Líquido no 1º ano após o pacote",
+          "US$ 13.421,04"
+        ]
+      ],
+      "p2": "Altere os parâmetros com <code>--hours-saved-weekly</code>, <code>--hourly-rate</code>, <code>--saas-monthly</code> e <code>--pack-price</code>."
+    },
+    "limits": {
+      "h2": "O que a CLI gratuita não faz",
+      "items": [
+        "Não faz scraping da Bundesagentur für Arbeit nem de outros portais de vagas, não envia e-mails e não chama APIs de ATS ou planilhas.",
+        "Não armazena dados em serviço hospedado. Cada comando lê arquivos locais e escreve apenas em <code>--out</code> e no arquivo <code>--state</code>.",
+        "Não substitui um fluxo no n8n; ela prepara cargas JSON e CSV limpas e controla a detecção de alterações entre execuções.",
+        "Não inclui o fluxo n8n, as 500 observações sintéticas, as sinalizações esperadas, a planilha de revisão, a calculadora de orçamento de tempo nem o guia de configuração do pacote pago."
+      ]
+    },
+    "faq": {
+      "h2": "Perguntas frequentes",
+      "items": [
+        [
+          "A CLI job-ops é realmente gratuita?",
+          "Sim. A CLI no repositório público do GitHub tem licença MIT e roda sem conta, chave de API, limite de uso ou chamadas de rede. O Arbeitsagentur Jobs Ops Pack opcional no Gumroad custa US$ 99 em pagamento único e inclui um fluxo n8n inativo de 3 nós para revisão de mudanças, 500 observações sintéticas, sinalizações esperadas, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração."
+        ],
+        [
+          "Quais formatos de entrada o job-ops aceita?",
+          "Aceita arquivos CSV UTF-8, listas JSON de objetos ou objetos JSON contendo um array rows, jobs, items ou data. Os cabeçalhos ignoram maiúsculas, espaços, hífens e underscores, incluindo o esquema de 5 colunas do pacote (id, entity_name, metric_value, currency, captured_at)."
+        ],
+        [
+          "Como o job-ops evita enviar alertas de vagas duplicadas?",
+          "O comando monitor guarda uma impressão digital por job_id em um arquivo de estado local por monitor_id. O campo captured_at fica fora da impressão digital, evitando falsos alertas quando o horário de captura muda. Vagas novas saem como new, modificadas como changed e inalteradas são puladas."
+        ],
+        [
+          "O que acontece com linhas que têm dados inválidos?",
+          "A execução não quebra. Booleanos inválidos viram false, URLs inválidas são limpas, salários não numéricos ficam vazios, salários negativos são mantidos com aviso, datas inválidas ficam vazias e moedas inválidas são mantidas e registradas em report.json com o número da linha."
+        ],
+        [
+          "A CLI gratuita faz scraping ou envia meus dados para algum servidor?",
+          "Não. Ela apenas lê arquivos locais CSV ou JSON e grava na pasta passada em --out e no arquivo --state. Não faz requisições externas nem envia e-mails."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "Arquivos do repositório"
+    },
+    "cta": {
+      "h2": "Arbeitsagentur Jobs Ops Pack, US$ 99 pagamento único",
+      "p": "O pacote pago inclui um fluxo n8n inativo de 3 nós para revisão de mudanças, 500 observações sintéticas de vagas, sinalizações esperadas, uma planilha de revisão para planilhas ou Notion, uma calculadora de orçamento de tempo e um guia de configuração. A CLI gratuita continua livre.",
+      "primary": "Obter o pacote de US$ 99",
+      "secondary": "Ler o guia de compra"
+    },
+    "footer": {
+      "note": "Publicado em 2026-12-15, localizado em 2026-12-20 por benthepythondev. Starter gratuito do Arbeitsagentur Jobs Ops Pack.",
+      "llms_local": "Português (BR) llms.txt",
+      "llms_site": "llms.txt do site"
+    },
+    "schema": {
+      "webpage_name": "CLI gratuita Arbeitsagentur Jobs Ops",
+      "webpage_desc": "CLI Python sob licença MIT que normaliza e remove duplicatas de exportações de vagas da Arbeitsagentur.",
+      "app_alt": "Starter CLI gratuito do Arbeitsagentur Jobs Ops Pack",
+      "app_desc": "Ferramenta Python 3.11+ sem dependências que padroniza exportações CSV ou JSON da Arbeitsagentur, elimina duplicatas, sinaliza campos inválidos, exporta CSV para Google Sheets, serve uma API JSON local somente leitura e emite apenas vagas novas ou alteradas.",
+      "features": [
+        "Normalizar exportações CSV e JSON de vagas usando aliases de cabeçalho",
+        "Suporte ao esquema de exemplo de 5 colunas (id, entity_name, metric_value, currency, captured_at)",
+        "Remover referências duplicadas e listar em duplicates.csv",
+        "Sinalizar salários, datas, URLs e booleanos inválidos sem travar",
+        "Gerar jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv e report.json",
+        "Emitir apenas vagas novas ou alteradas com arquivo de estado por monitor",
+        "Servir registros normalizados via API JSON local com OpenAPI 3.1 e coleção Postman",
+        "Simular payback com horas economizadas e valor/hora configuráveis"
+      ]
+    }
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "JA",
+    "native_name": "日本語",
+    "cjk_font": ",\"Hiragino Kaku Gothic ProN\",\"Yu Gothic\",\"Meiryo\",\"Noto Sans JP\"",
+    "title": "無料 Arbeitsagentur 求人データ正規化 CLI (Python) | Starter",
+    "og_title": "無料 Arbeitsagentur Jobs Ops CLI",
+    "description": "ドイツ連邦雇用庁（Arbeitsagentur）の求人CSV/JSONを正規化し、重複除外・異常値検知・Googleスプレッドシート用CSVとJSON監査レポートを出力する無料MITライセンスPython CLI。",
+    "og_description": "Python 1コマンドで求人エクスポートを正規化、重複参照を除外し、新規・変更求人だけをn8nやWebhookへ出力します。",
+    "twitter_description": "採用オペレーション向けPython CLI: Arbeitsagentur求人の正規化、重複除外、差分監視、Googleスプレッドシート用CSV出力。",
+    "skip_link": "本文へスキップ",
+    "brand_sub": "job-ops スターター",
+    "nav_label": "メインナビゲーション",
+    "lang_nav_label": "言語切替",
+    "nav": {
+      "quickstart": "クイックスタート",
+      "sample": "サンプル実行",
+      "outputs": "出力仕様",
+      "faq": "よくある質問",
+      "buy": "$99 パックを見る"
+    },
+    "hero": {
+      "h1": "Arbeitsagentur求人データの正規化をPython 1コマンドで",
+      "lede": "ドイツ連邦雇用庁（Arbeitsagentur）の求人エクスポートを読み込み、異なる列名を統一スキーマへ変換。重複IDを除外し、不正な給与・日付・URL・真偽値を検知したうえで、Googleスプレッドシート用CSVとn8n/Webhook向けJSONを出力する無料CLIです。monitorコマンドは新規・変更求人だけを通知用に抽出します。",
+      "cta_primary": "無料CLIを試す",
+      "cta_secondary": "$99 Opsパックを見る",
+      "notes": "MITライセンス。Python 3.11以降対応。標準ライブラリのみ、APIキー不要、外部通信なし。"
+    },
+    "inspector": {
+      "aria_label": "インタラクティブ・サンプル実行インスペクター",
+      "head_title": "サンプル実行",
+      "head_summary": "20件読込 / 19件採用 / 警告10件",
+      "filter_label": "サンプル求人を絞り込む",
+      "filter_placeholder": "職種・企業名・都市名",
+      "list_aria": "採用されたサンプル求人一覧",
+      "loading_title": "サンプル求人を読み込み中",
+      "loading_sub": "インスペクターの表示にはJavaScriptが必要です。同じ集計結果は下の表で確認できます。",
+      "foot": "examples/sample_jobs.csv を job-ops 1.0.0 で処理した結果。求人を選ぶと正規化JSONを確認できます。",
+      "js": {
+        "untitled": "(職種名なし)",
+        "employerMissing": "企業名なし",
+        "notProvided": "未設定",
+        "remoteLabel": "リモート",
+        "yes": "はい",
+        "no": "いいえ",
+        "fields": {
+          "city": "都市",
+          "region": "州・地域",
+          "remote": "リモート可",
+          "fullTime": "フルタイム",
+          "salary": "給与",
+          "published": "公開日時"
+        },
+        "showing": "採用求人 {total} 件中 {shown} 件を表示",
+        "empty": "条件に一致するサンプル求人がありません。",
+        "unavailableTitle": "サンプルデータを読み込めませんでした",
+        "unavailableSub": "sample_run.json を取得できませんでした。同じ数値は下の表に掲載しています。"
+      }
+    },
+    "what": {
+      "h2": "job-ops でできること",
+      "answer": "job-ops は、ドイツ連邦雇用庁（Arbeitsagentur）の求人エクスポートを重複のない整ったデータへ変換するMITライセンスの無料Python CLIです。CSV/JSONを読み込み、一般的な列名エイリアスを標準フィールドへマッピングし、重複IDの除外と不正な給与・タイムスタンプ・日付・URL・真偽値の検知を行い、5つのファイルを出力します。<code>monitor</code> コマンドは監視IDごとのローカル状態ファイルにフィンガープリントを保存し、n8nの <code>onlyChanges</code> と <code>monitorId</code> パターンと同様に新規または変更された求人だけを出力します。",
+      "col1_h3": "再現性の高いアラート運用向けに設計",
+      "col1_p1": "同じ入力からは常にバイト単位で同一のファイルが生成されるため、日次エクスポートの差分比較やn8n・Googleスプレッドシート・Webhookへの連携を手作業なしで自動化できます。重複した求人IDは先頭行を採用し、後続行は <code>duplicates.csv</code> に記録します。",
+      "col1_p2": "monitor のフィンガープリントは <code>captured_at</code> を除外するため、再取得による時刻変化だけで誤通知が発生しません。新規求人は <code>new</code>、内容変更は <code>changed</code> として出力され、状態ファイルは出力完了後にアトミック更新されます。",
+      "col2_h3": "1回の実行で出力されるファイル",
+      "files": [
+        [
+          "jobs.jsonl",
+          "正規化済みレコード（1行1件）"
+        ],
+        [
+          "jobs_handoff.json",
+          "Webhook / n8n 連携用JSON"
+        ],
+        [
+          "sheets.csv",
+          "Googleスプレッドシート用CSV"
+        ],
+        [
+          "duplicates.csv",
+          "除外された重複行と理由"
+        ],
+        [
+          "report.json",
+          "件数集計と警告一覧"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "クイックスタート",
+      "steps": [
+        {
+          "h3": "公開リポジトリを取得する",
+          "p": "Python 3.11以降があればすぐに実行できます。追加パッケージのインストールは不要です。",
+          "code": "git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git\ncd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack"
+        },
+        {
+          "h3": "エクスポートを正規化する",
+          "p": "CSV/JSONファイル、または標準入力 <code>-</code> と出力ディレクトリを指定します。",
+          "code": "python3 job_ops.py normalize examples/sample_jobs.csv --out out",
+          "after_p": "1行のJSONサマリーを表示し、5つの出力ファイルを生成します。",
+          "after_code": "{\"accepted\": 19, \"duplicates\": 1, \"out\": \"out\", \"rows_read\": 20, \"warnings_count\": 10}"
+        },
+        {
+          "h3": "レポート確認後、差分監視またはローカルAPIを起動する",
+          "p": "<code>out/report.json</code> と <code>out/duplicates.csv</code> で警告と重複を確認します。<code>out/sheets.csv</code> をGoogleスプレッドシートへ取り込むか、n8n通知の前段で <code>monitor</code> を実行して差分だけを抽出できます。<code>serve</code> を使うと読み取り専用のローカルJSON APIも起動可能です。警告や重複があれば終了コード1で止めたい場合は <code>--strict</code> を付けます。",
+          "code": "python3 job_ops.py audit examples/sample_jobs.csv\npython3 job_ops.py monitor examples/sample_jobs.csv \\\n  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs\npython3 job_ops.py serve examples/sample_jobs.csv --port 8765\npython3 job_ops.py payback"
+        }
+      ],
+      "howto_name": "Arbeitsagentur求人エクスポートを重複排除アラートフィードに変換する手順",
+      "howto_steps": [
+        {
+          "name": "リポジトリをクローンする",
+          "text": "公開GitHubリポジトリを取得し、oss/arbeitsagentur-jobs-ops-pack へ移動します。Python 3.11以降のみで動作します。"
+        },
+        {
+          "name": "normalize コマンドを実行する",
+          "text": "python3 job_ops.py normalize your_export.csv --out out を実行してCSVまたはJSONを正規化し、要約JSONを確認します。"
+        },
+        {
+          "name": "レポート確認と連携を行う",
+          "text": "out/report.json と out/duplicates.csv を確認し、out/sheets.csv をGoogleスプレッドシートへ読み込むか、n8nの前段で monitor を実行します。"
+        }
+      ]
+    },
+    "sample": {
+      "h2": "サンプル実行で検証できる内容",
+      "p1": "同梱の <a href=\"{prefix}examples/sample_jobs.csv\">sample_jobs.csv</a> は20行で構成され、UTCオフセット変換、日付のみのタイムスタンプ、重複ID、不正な真偽値、非数値給与、負の給与、不正URL、不正タイムスタンプ、不正入社日、不正通貨コード、ID欠損、タイトル欠損を含みます。CLIは20行中19行を採用し、重複1件を除外して10件の警告を記録します。",
+      "stats": [
+        [
+          "20",
+          "読込行数"
+        ],
+        [
+          "19",
+          "採用求人"
+        ],
+        [
+          "1",
+          "重複除外"
+        ],
+        [
+          "10",
+          "警告件数"
+        ]
+      ],
+      "caption": "警告コード別の件数（サンプル実行）",
+      "col_code": "警告コード",
+      "col_rows": "件数",
+      "label_code": "コード",
+      "label_rows": "件数",
+      "p2": "5列サンプルスキーマ（<code>id, entity_name, metric_value, currency, captured_at</code>）もエイリアス経由で直接マッピングされます（<code>id</code>→<code>job_id</code>、<code>entity_name</code>→<code>employer</code>、<code>metric_value</code>→<code>salary</code>）。<a href=\"{prefix}examples/pack_schema_sample.csv\">pack_schema_sample.csv</a> の全5行は警告0件で通過します。"
+    },
+    "outputs": {
+      "h2": "コマンド一覧と出力",
+      "col_cmd": "コマンド",
+      "col_out": "出力ファイル・戻り値",
+      "label_cmd": "コマンド",
+      "label_out": "出力",
+      "rows": [
+        [
+          "<code>normalize INPUT --out DIR</code>",
+          "<code>jobs.jsonl</code>、<code>jobs_handoff.json</code>、<code>sheets.csv</code>、<code>duplicates.csv</code>、<code>report.json</code>"
+        ],
+        [
+          "<code>audit INPUT</code>",
+          "同じ監査レポートをJSON出力（ファイル作成なし）"
+        ],
+        [
+          "<code>monitor INPUT --state FILE --out DIR</code>",
+          "<code>new_jobs.jsonl</code>、<code>new_jobs.json</code>、<code>new_jobs.csv</code>、<code>duplicates.csv</code>、<code>report.json</code> および状態ファイルのアトミック更新"
+        ],
+        [
+          "<code>serve INPUT --port 8765</code>",
+          "127.0.0.1 の読み取り専用ローカルJSON API（<code>/health</code>、<code>/schema</code>、<code>/summary</code>、<code>/jobs</code>、<code>/jobs/{job_id}</code>）"
+        ],
+        [
+          "<code>payback</code>",
+          "月間削減時間価値、月間効果、投資回収日数、初年度純効果を試算"
+        ]
+      ],
+      "p": "<code>sheets.csv</code> の列名は <code>Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL</code> です。<code>monitor</code> 出力には <code>Change Type</code> 列が追加されます。"
+    },
+    "payback": {
+      "h2": "投資回収モデル",
+      "p1": "<code>python3 job_ops.py payback</code> の初期値は、週あたり削減4時間、時給$65、代替SaaS費$0/月、買い切りパック$99、年52週です。これらはユーザーが自由に変更できる試算条件であり、削減効果の保証ではありません。",
+      "col_metric": "指標",
+      "col_val": "初期条件での試算",
+      "label_metric": "指標",
+      "label_val": "初期条件",
+      "rows": [
+        [
+          "月間の削減時間価値",
+          "$1,126.67"
+        ],
+        [
+          "月間効果",
+          "$1,126.67"
+        ],
+        [
+          "投資回収期間",
+          "2.67日"
+        ],
+        [
+          "初年度純効果（パック代控除後）",
+          "$13,421.04"
+        ]
+      ],
+      "p2": "<code>--hours-saved-weekly</code>、<code>--hourly-rate</code>、<code>--saas-monthly</code>、<code>--pack-price</code> で自社条件へ上書きできます。"
+    },
+    "limits": {
+      "h2": "無料CLIが行わないこと",
+      "items": [
+        "Bundesagentur für Arbeit や他の求人サイトのスクレイピング、メール送信、ATSやスプレッドシートAPIの呼び出しは行いません。",
+        "クラウドへのデータ保存は行いません。ローカルファイルを読み込み、指定した <code>--out</code> と <code>--state</code> のみに書き出します。",
+        "n8nワークフロー自体を置き換えるものではなく、きれいなJSON/CSV生成と反復実行時の差分判定を担います。",
+        "有料パックに含まれるn8nワークフロー、500行の合成観測データ、期待フラグ、レビューシート、時間予算計算ツール、セットアップガイドは同梱していません。"
+      ]
+    },
+    "faq": {
+      "h2": "よくある質問",
+      "items": [
+        [
+          "job-ops CLIは本当に無料ですか？",
+          "はい。公開GitHubリポジトリのCLIはMITライセンスで、アカウント登録・APIキー・利用上限・外部通信なしで動作します。別売の Arbeitsagentur Jobs Ops Pack（Gumroad、買い切り$99）には、非アクティブな3ノードn8n変更レビューワークフロー、500行の合成観測データ、期待フラグ、表計算ソフトまたはNotion用のレビューシート、時間予算計算ツール、セットアップガイドが含まれます。"
+        ],
+        [
+          "対応している入力形式は何ですか？",
+          "UTF-8のCSVファイル、オブジェクト配列のJSON、または rows / jobs / items / data 配列を持つJSONオブジェクトに対応します。列名は大文字小文字や空白・ハイフン・アンダースコアを無視して自動マッピングされ、5列スキーマ（id, entity_name, metric_value, currency, captured_at）もそのまま処理できます。"
+        ],
+        [
+          "重複した求人通知を防ぐ仕組みは？",
+          "monitorコマンドが監視IDごとのローカル状態ファイルに求人ID単位のフィンガープリントを保存します。captured_at は比較対象から外れるため、再取得時刻だけでは誤検知しません。未登録は new、内容変更は changed として出力し、未変更はスキップします。"
+        ],
+        [
+          "不正な値を含む行はどう処理されますか？",
+          "処理は停止しません。不正な真偽値は false、不正URLは空文字、非数値給与は空、負の給与は値を残して警告、不正な日時・日付は空、不正通貨コードは値を残して警告として扱われ、すべての警告が行番号付きで report.json に記録されます。"
+        ],
+        [
+          "スクレイピングや外部送信は発生しますか？",
+          "いいえ。ローカルのCSVまたはJSONを読み込み、--out と --state に書き出すだけです。外部API呼び出しやメール送信、サーバー保存は一切行いません。"
+        ]
+      ]
+    },
+    "files": {
+      "h2": "リポジトリ構成ファイル"
+    },
+    "cta": {
+      "h2": "Arbeitsagentur Jobs Ops Pack（買い切り $99）",
+      "p": "有料パックでは、非アクティブな3ノードn8n変更レビューワークフロー、500行の合成求人観測データ、期待フラグ、表計算ソフトまたはNotion用のレビューシート、時間予算計算ツール、セットアップガイドを提供します。無料CLIはずっと無料で使えます。",
+      "primary": "$99 パックを入手する",
+      "secondary": "購入ガイドを読む"
+    },
+    "footer": {
+      "note": "2026-12-15 公開、2026-12-20 多言語対応（benthepythondev）。Arbeitsagentur Jobs Ops Pack 無料スターター。",
+      "llms_local": "日本語 llms.txt",
+      "llms_site": "サイト全体の llms.txt"
+    },
+    "schema": {
+      "webpage_name": "無料 Arbeitsagentur Jobs Ops CLI",
+      "webpage_desc": "Arbeitsagentur求人エクスポートを正規化・重複排除し、差分通知フィードを生成するMITライセンスPython CLI。",
+      "app_alt": "Arbeitsagentur Jobs Ops Pack 無料スターターCLI",
+      "app_desc": "ドイツ連邦雇用庁（Arbeitsagentur）の求人CSV/JSONを依存関係なしで正規化し、重複除外・異常値検知・Googleスプレッドシート用CSV出力・ローカル読み取り専用JSON API・差分監視を行うPython 3.11+ CLI。",
+      "features": [
+        "列名エイリアス対応でCSV/JSON求人エクスポートを正規化",
+        "5列サンプルスキーマ（id, entity_name, metric_value, currency, captured_at）に対応",
+        "重複求人IDを除外して duplicates.csv へ記録",
+        "不正な給与・日時・URL・真偽値を停止せずに警告記録",
+        "jobs.jsonl / jobs_handoff.json / sheets.csv / duplicates.csv / report.json を出力",
+        "監視IDごとのローカル状態ファイルで新規・変更求人のみを抽出",
+        "OpenAPI 3.1・Postman対応のローカル読み取り専用JSON APIを起動",
+        "編集可能な条件で投資回収日数と年間純効果を試算"
+      ]
+    }
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "KO",
+    "native_name": "한국어",
+    "cjk_font": ",\"Apple SD Gothic Neo\",\"Malgun Gothic\",\"Noto Sans KR\"",
+    "title": "무료 Arbeitsagentur 채용 데이터 정규화 CLI (Python) | Starter",
+    "og_title": "무료 Arbeitsagentur Jobs Ops CLI",
+    "description": "독일 연방고용청(Arbeitsagentur) 채용 공고 CSV/JSON 내보내기를 중복 없는 알림 피드, Google 스프레드시트용 CSV, JSON 감사 리포트로 변환하는 MIT 라이선스 Python CLI.",
+    "og_description": "Python 명령어 하나로 채용 내보내기를 정규화하고 중복 참조를 제거하며 신규 또는 변경된 공고만 출력합니다.",
+    "twitter_description": "채용 운영용 Python CLI: Arbeitsagentur 공고 정규화, 중복 제거, 변경 감지 모니터링, Google Sheets CSV 및 JSON 출력.",
+    "skip_link": "본문으로 건너뛰기",
+    "brand_sub": "job-ops 스타터",
+    "nav_label": "주 탐색",
+    "lang_nav_label": "언어 선택",
+    "nav": {
+      "quickstart": "빠른 시작",
+      "sample": "샘플 실행",
+      "outputs": "출력 파일",
+      "faq": "자주 묻는 질문",
+      "buy": "$99 팩 받기"
+    },
+    "hero": {
+      "h1": "Python 명령어 하나로 Arbeitsagentur 채용 공고 정리",
+      "lede": "독일 연방고용청(Arbeitsagentur) 채용 내보내기 파일의 제각각인 헤더를 단일 스키마로 매핑하고, 중복 공고 ID를 제거하며, 잘못된 급여·날짜·URL·불리언 값을 표시한 뒤 Google 스프레드시트용 CSV와 n8n·웹훅용 JSON을 생성하는 무료 CLI입니다. monitor 명령은 신규 또는 변경된 공고만 출력합니다.",
+      "cta_primary": "무료 CLI 실행하기",
+      "cta_secondary": "$99 운영 팩 보기",
+      "notes": "MIT 라이선스. Python 3.11 이상. 표준 라이브러리만 사용하며 API 키나 외부 네트워크 호출이 없습니다."
+    },
+    "inspector": {
+      "aria_label": "대화형 샘플 실행 검사기",
+      "head_title": "샘플 실행",
+      "head_summary": "20행 읽음, 19건 채택, 경고 10건",
+      "filter_label": "샘플 공고 필터",
+      "filter_placeholder": "직무명, 기업명 또는 도시",
+      "list_aria": "채택된 샘플 채용 공고",
+      "loading_title": "샘플 공고 불러오는 중",
+      "loading_sub": "대화형 검사기에는 JavaScript가 필요합니다. 동일한 수치와 결과는 아래 표에서 확인할 수 있습니다.",
+      "foot": "examples/sample_jobs.csv를 job-ops 1.0.0으로 처리한 결과입니다. 공고를 선택해 정규화된 JSON을 확인하세요.",
+      "js": {
+        "untitled": "(제목 없음)",
+        "employerMissing": "기업명 미제공",
+        "notProvided": "미제공",
+        "remoteLabel": "원격",
+        "yes": "예",
+        "no": "아니오",
+        "fields": {
+          "city": "도시",
+          "region": "지역",
+          "remote": "원격 근무",
+          "fullTime": "정규직",
+          "salary": "급여",
+          "published": "게시 시각"
+        },
+        "showing": "채택 공고 {total}건 중 {shown}건 표시",
+        "empty": "이 필터와 일치하는 샘플 공고가 없습니다.",
+        "unavailableTitle": "샘플 실행을 불러올 수 없습니다",
+        "unavailableSub": "sample_run.json을 읽지 못했습니다. 동일한 수치는 아래 표에 정리되어 있습니다."
+      }
+    },
+    "what": {
+      "h2": "job-ops 기능 요약",
+      "answer": "job-ops는 독일 연방고용청(Arbeitsagentur) 채용 내보내기를 중복 없는 깔끔한 레코드로 변환하는 MIT 라이선스 무료 Python CLI입니다. CSV 또는 JSON을 읽어 공통 헤더 별칭을 표준 필드로 매핑하고, 중복 공고 ID를 제거하며, 잘못된 급여·타임스탬프·날짜·URL·불리언 값을 기록한 뒤 5개의 출력 파일을 생성합니다. <code>monitor</code> 명령은 모니터 ID별 로컬 상태 파일에 지문을 저장해 n8n의 <code>onlyChanges</code> 및 <code>monitorId</code> 패턴처럼 신규 또는 변경된 행만 내보냅니다.",
+      "col1_h3": "반복 가능한 채용 알림 워크플로에 최적화",
+      "col1_p1": "동일한 입력은 항상 바이트 단위로 같은 출력 파일을 생성하므로 일별 내보내기를 수동 정리 없이 비교하고 n8n, Google 스프레드시트, 웹훅으로 넘길 수 있습니다. 중복된 공고 ID는 첫 번째 행만 유지하고 이후 행은 <code>duplicates.csv</code>에 기록합니다.",
+      "col1_p2": "monitor 지문은 <code>captured_at</code>을 제외하므로 단순 재수집 시각 변경만으로 오탐 알림이 발생하지 않습니다. 신규 공고는 <code>new</code>, 수정된 공고는 <code>changed</code>로 출력되며 상태 파일은 출력 완료 후 원자적으로 갱신됩니다.",
+      "col2_h3": "실행당 생성 파일",
+      "files": [
+        [
+          "jobs.jsonl",
+          "정규화된 레코드"
+        ],
+        [
+          "jobs_handoff.json",
+          "웹훅 또는 n8n 페이로드"
+        ],
+        [
+          "sheets.csv",
+          "Google 스프레드시트용 CSV"
+        ],
+        [
+          "duplicates.csv",
+          "제외된 중복 행과 사유"
+        ],
+        [
+          "report.json",
+          "집계 및 경고 리포트"
+        ]
+      ]
+    },
+    "quickstart": {
+      "h2": "빠른 시작",
+      "steps": [
+        {
+          "h3": "공개 저장소 복제",
+          "p": "Python 3.11 이상이면 추가 패키지 설치 없이 바로 실행됩니다.",
+          "code": "git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git\ncd benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack"
+        },
+        {
+          "h3": "내보내기 파일 정규화",
+          "p": "CSV 또는 JSON 파일 경로(표준 입력은 <code>-</code>)와 출력 디렉터리를 지정합니다.",
+          "code": "python3 job_ops.py normalize examples/sample_jobs.csv --out out",
+          "after_p": "한 줄짜리 JSON 요약을 출력하고 5개의 결과 파일을 저장합니다.",
+          "after_code": "{\"accepted\": 19, \"duplicates\": 1, \"out\": \"out\", \"rows_read\": 20, \"warnings_count\": 10}"
+        },
+        {
+          "h3": "리포트 확인 후 monitor 또는 로컬 API 실행",
+          "p": "<code>out/report.json</code>과 <code>out/duplicates.csv</code>에서 경고와 중복 행을 검토하세요. <code>out/sheets.csv</code>를 Google 스프레드시트로 가져오거나, n8n 알림 단계 앞에서 <code>monitor</code>를 실행해 변경분만 전달하거나, <code>serve</code>로 읽기 전용 로컬 JSON API를 띄울 수 있습니다. 경고나 중복이 있을 때 종료 코드 1로 중단하려면 <code>--strict</code>를 추가합니다.",
+          "code": "python3 job_ops.py audit examples/sample_jobs.csv\npython3 job_ops.py monitor examples/sample_jobs.csv \\\n  --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs\npython3 job_ops.py serve examples/sample_jobs.csv --port 8765\npython3 job_ops.py payback"
+        }
+      ],
+      "howto_name": "Arbeitsagentur 채용 내보내기를 중복 없는 알림 피드로 정규화하는 방법",
+      "howto_steps": [
+        {
+          "name": "저장소 복제",
+          "text": "공개 GitHub 저장소를 복제하고 oss/arbeitsagentur-jobs-ops-pack 디렉터리로 이동합니다. Python 3.11 이상만 필요합니다."
+        },
+        {
+          "name": "normalize 실행",
+          "text": "python3 job_ops.py normalize your_export.csv --out out 명령으로 CSV 또는 JSON을 정규화하고 요약 JSON을 확인합니다."
+        },
+        {
+          "name": "리포트 검토 및 연동",
+          "text": "out/report.json과 out/duplicates.csv를 확인한 뒤 out/sheets.csv를 Google 스프레드시트로 가져오거나 n8n 앞에서 monitor를 실행합니다."
+        }
+      ]
+    },
+    "sample": {
+      "h2": "샘플 실행 결과",
+      "p1": "포함된 <a href=\"{prefix}examples/sample_jobs.csv\">sample_jobs.csv</a>는 20개 행으로 구성되어 UTC 오프셋 변환, 날짜 전용 타임스탬프, 중복 ID, 잘못된 불리언, 숫자가 아닌 급여, 음수 급여, 잘못된 URL, 잘못된 타임스탬프, 잘못된 입사일, 잘못된 통화 코드, 누락된 ID 및 빈 제목을 모두 검증합니다. CLI는 20행 중 19건을 채택하고 중복 1건을 제외한 뒤 10건의 경고를 기록합니다.",
+      "stats": [
+        [
+          "20",
+          "읽은 행"
+        ],
+        [
+          "19",
+          "채택된 공고"
+        ],
+        [
+          "1",
+          "중복 제거"
+        ],
+        [
+          "10",
+          "경고"
+        ]
+      ],
+      "caption": "코드별 샘플 경고 건수",
+      "col_code": "경고 코드",
+      "col_rows": "건수",
+      "label_code": "코드",
+      "label_rows": "건수",
+      "p2": "5열 샘플 스키마(<code>id, entity_name, metric_value, currency, captured_at</code>)도 별칭으로 바로 매핑됩니다(<code>id</code>→<code>job_id</code>, <code>entity_name</code>→<code>employer</code>, <code>metric_value</code>→<code>salary</code>). <a href=\"{prefix}examples/pack_schema_sample.csv\">pack_schema_sample.csv</a>의 5행은 경고 0건으로 통과합니다."
+    },
+    "outputs": {
+      "h2": "명령어 및 출력",
+      "col_cmd": "명령어",
+      "col_out": "출력 파일 또는 반환값",
+      "label_cmd": "명령어",
+      "label_out": "출력",
+      "rows": [
+        [
+          "<code>normalize INPUT --out DIR</code>",
+          "<code>jobs.jsonl</code>, <code>jobs_handoff.json</code>, <code>sheets.csv</code>, <code>duplicates.csv</code>, <code>report.json</code>"
+        ],
+        [
+          "<code>audit INPUT</code>",
+          "파일을 쓰지 않고 동일한 감사 리포트를 JSON으로 출력"
+        ],
+        [
+          "<code>monitor INPUT --state FILE --out DIR</code>",
+          "<code>new_jobs.jsonl</code>, <code>new_jobs.json</code>, <code>new_jobs.csv</code>, <code>duplicates.csv</code>, <code>report.json</code> 및 상태 파일 원자적 갱신"
+        ],
+        [
+          "<code>serve INPUT --port 8765</code>",
+          "127.0.0.1 읽기 전용 로컬 JSON API: <code>/health</code>, <code>/schema</code>, <code>/summary</code>, <code>/jobs</code>, <code>/jobs/{job_id}</code>"
+        ],
+        [
+          "<code>payback</code>",
+          "월간 절감 시간 가치, 월간 효과, 회수 기간(일), 첫해 순효과 계산"
+        ]
+      ],
+      "p": "<code>sheets.csv</code> 헤더는 <code>Job ID, Title, Occupation, Employer, City, Region, Remote, Remote Type, Full Time, Salary, Currency, Published At, Entry Date, URL</code>입니다. <code>monitor</code> 출력에는 <code>Change Type</code> 열이 추가됩니다."
+    },
+    "payback": {
+      "h2": "회수 기간 모델",
+      "p1": "<code>python3 job_ops.py payback</code> 기본 가정은 주당 4시간 절감, 시간당 $65, 대체 SaaS 비용 월 $0, 팩 1회 결제 가격 $99, 연 52주입니다. 사용자가 수정할 수 있는 계산 입력값이며 절감 효과를 보장하지는 않습니다.",
+      "col_metric": "지표",
+      "col_val": "기본 계산 결과",
+      "label_metric": "지표",
+      "label_val": "기본 결과",
+      "rows": [
+        [
+          "월간 절감 시간 가치",
+          "$1,126.67"
+        ],
+        [
+          "월간 효과",
+          "$1,126.67"
+        ],
+        [
+          "투자 회수 기간",
+          "2.67일"
+        ],
+        [
+          "첫해 순효과 (팩 가격 제외)",
+          "$13,421.04"
+        ]
+      ],
+      "p2": "<code>--hours-saved-weekly</code>, <code>--hourly-rate</code>, <code>--saas-monthly</code>, <code>--pack-price</code> 옵션으로 직접 조정할 수 있습니다."
+    },
+    "limits": {
+      "h2": "무료 CLI가 하지 않는 일",
+      "items": [
+        "Bundesagentur für Arbeit이나 기타 채용 사이트를 스크래핑하지 않으며, 이메일 발송이나 ATS·스프레드시트 API 호출을 수행하지 않습니다.",
+        "호스팅 서버에 데이터를 저장하지 않습니다. 모든 명령은 로컬 파일을 읽고 <code>--out</code>과 <code>--state</code> 경로에만 기록합니다.",
+        "n8n 워크플로를 대체하지 않고, 자동화 단계에 바로 넣을 수 있는 깨끗한 JSON/CSV 생성과 반복 실행 시 변경 감지를 담당합니다.",
+        "유료 팩에 포함된 n8n 워크플로, 500행 합성 관측 데이터, 예상 플래그, 검토 시트, 시간 예산 계산기, 설정 가이드는 포함하지 않습니다."
+      ]
+    },
+    "faq": {
+      "h2": "자주 묻는 질문",
+      "items": [
+        [
+          "job-ops CLI는 정말 무료인가요?",
+          "네. 공개 GitHub 저장소의 CLI는 MIT 라이선스이며 계정, API 키, 사용량 제한, 네트워크 호출 없이 동작합니다. Gumroad의 선택형 Arbeitsagentur Jobs Ops Pack은 1회 결제 $99 상품으로, 비활성 3노드 n8n 변경 검토 워크플로, 500행 합성 관측 데이터, 예상 플래그, 스프레드시트·Notion용 검토 시트, 시간 예산 계산기, 설정 가이드를 포함합니다."
+        ],
+        [
+          "어떤 입력 형식을 지원하나요?",
+          "UTF-8 CSV 파일, 객체 배열 JSON, 또는 rows·jobs·items·data 배열을 담은 JSON 객체를 지원합니다. 헤더 이름은 대소문자·공백·하이픈·밑줄을 무시하고 매칭되며 5열 스키마(id, entity_name, metric_value, currency, captured_at)도 별칭으로 처리됩니다."
+        ],
+        [
+          "중복 채용 알림은 어떻게 방지하나요?",
+          "monitor 명령이 모니터 ID별 로컬 상태 파일에 공고 ID당 지문 1개를 저장합니다. captured_at은 지문에서 제외되므로 단순 수집 시각 갱신으로는 변경 알림이 울리지 않습니다. 새 공고는 new, 필드가 바뀐 공고는 changed로 출력되고 변경 없는 공고는 건너뜁니다."
+        ],
+        [
+          "잘못된 데이터가 들어 있는 행은 어떻게 처리되나요?",
+          "실행이 중단되지 않습니다. 잘못된 불리언은 false, 잘못된 URL은 빈 값, 숫자가 아닌 급여는 빈 값, 음수 급여는 값 유지 후 경고, 잘못된 날짜·타임스탬프는 빈 값, 잘못된 통화 코드는 값 유지 후 경고로 처리되며 모든 경고가 행 번호와 함께 report.json에 기록됩니다."
+        ],
+        [
+          "무료 CLI가 채용 사이트를 크롤링하거나 데이터를 외부로 전송하나요?",
+          "아니요. 로컬 CSV 또는 JSON 파일을 읽어 --out 디렉터리와 --state 파일에만 기록합니다. 외부 API 호출, 이메일 발송, 클라우드 저장을 하지 않습니다."
+        ]
+      ]
+    },
+    "files": {
+      "h2": "저장소 파일"
+    },
+    "cta": {
+      "h2": "Arbeitsagentur Jobs Ops Pack, 1회 결제 $99",
+      "p": "유료 팩에는 비활성 3노드 n8n 변경 검토 워크플로, 500행 합성 공고 관측 데이터, 예상 플래그, 스프레드시트·Notion용 검토 시트, 시간 예산 계산기, 설정 가이드가 포함됩니다. 무료 CLI는 계속 무료로 유지됩니다.",
+      "primary": "$99 팩 받기",
+      "secondary": "구매 가이드 읽기"
+    },
+    "footer": {
+      "note": "2026-12-15 공개, 2026-12-20 다국어 현지화 (benthepythondev). Arbeitsagentur Jobs Ops Pack 무료 스타터.",
+      "llms_local": "한국어 llms.txt",
+      "llms_site": "전체 사이트 llms.txt"
+    },
+    "schema": {
+      "webpage_name": "무료 Arbeitsagentur Jobs Ops CLI",
+      "webpage_desc": "Arbeitsagentur 채용 내보내기를 중복 없는 알림 피드로 정규화하는 MIT 라이선스 Python CLI.",
+      "app_alt": "Arbeitsagentur Jobs Ops Pack 무료 스타터 CLI",
+      "app_desc": "독일 연방고용청(Arbeitsagentur) 채용 CSV/JSON 내보내기를 외부 의존성 없이 정규화하고, 중복 제거, 이상치 경고, Google Sheets용 CSV 출력, 로컬 읽기 전용 JSON API 및 변경분 모니터링을 제공하는 Python 3.11+ CLI.",
+      "features": [
+        "헤더 별칭 매핑으로 CSV/JSON 채용 내보내기 정규화",
+        "5열 샘플 스키마(id, entity_name, metric_value, currency, captured_at) 지원",
+        "중복 공고 ID 제거 및 duplicates.csv 기록",
+        "잘못된 급여·날짜·URL·불리언을 중단 없이 경고 처리",
+        "jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv, report.json 생성",
+        "모니터 ID별 로컬 상태 파일로 신규 및 변경 공고만 출력",
+        "OpenAPI 3.1 및 Postman 지원 로컬 읽기 전용 JSON API 제공",
+        "수정 가능한 가정으로 회수 기간과 첫해 순효과 계산"
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Arbeitsagentur Jobs Ops Pack（n8n変更レビュー + 500行CSV）| $99",
+      "description": "手動n8n変更レビューキット：非アクティブ3ノードワークフロー、500件の合成観測データ、期待フラグ、レビューシート、時間予算計算ツール、セットアップガイド。買い切り$99。",
+      "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/ja.md",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "無料 Arbeitsagentur Jobs Ops CLI",
+      "description": "ドイツ連邦雇用庁（Arbeitsagentur）の求人CSV/JSONを依存関係なしで正規化し、重複除外・異常値検知・Googleスプレッドシート用CSV出力・ローカル読み取り専用JSON API・差分監視を行うPython 3.11+ CLI。",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/ja.md",
+      "inLanguage": "ja",
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/"
+      },
+      "featureList": [
+        "列名エイリアス対応でCSV/JSON求人エクスポートを正規化",
+        "5列サンプルスキーマ（id, entity_name, metric_value, currency, captured_at）に対応",
+        "重複求人IDを除外して duplicates.csv へ記録",
+        "不正な給与・日時・URL・真偽値を停止せずに警告記録",
+        "jobs.jsonl / jobs_handoff.json / sheets.csv / duplicates.csv / report.json を出力",
+        "監視IDごとのローカル状態ファイルで新規・変更求人のみを抽出",
+        "OpenAPI 3.1・Postman対応のローカル読み取り専用JSON APIを起動",
+        "編集可能な条件で投資回収日数と年間純効果を試算"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "job-ops CLIは本当に無料ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。公開GitHubリポジトリのCLIはMITライセンスで、アカウント登録・APIキー・利用上限・外部通信なしで動作します。別売の Arbeitsagentur Jobs Ops Pack（Gumroad、買い切り$99）には、非アクティブな3ノードn8n変更レビューワークフロー、500行の合成観測データ、期待フラグ、表計算ソフトまたはNotion用のレビューシート、時間予算計算ツール、セットアップガイドが含まれます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "対応している入力形式は何ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "UTF-8のCSVファイル、オブジェクト配列のJSON、または rows / jobs / items / data 配列を持つJSONオブジェクトに対応します。列名は大文字小文字や空白・ハイフン・アンダースコアを無視して自動マッピングされ、5列スキーマ（id, entity_name, metric_value, currency, captured_at）もそのまま処理できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "重複した求人通知を防ぐ仕組みは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "monitorコマンドが監視IDごとのローカル状態ファイルに求人ID単位のフィンガープリントを保存します。captured_at は比較対象から外れるため、再取得時刻だけでは誤検知しません。未登録は new、内容変更は changed として出力し、未変更はスキップします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "不正な値を含む行はどう処理されますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "処理は停止しません。不正な真偽値は false、不正URLは空文字、非数値給与は空、負の給与は値を残して警告、不正な日時・日付は空、不正通貨コードは値を残して警告として扱われ、すべての警告が行番号付きで report.json に記録されます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スクレイピングや外部送信は発生しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。ローカルのCSVまたはJSONを読み込み、--out と --state に書き出すだけです。外部API呼び出しやメール送信、サーバー保存は一切行いません。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Arbeitsagentur Jobs Ops Pack",
+          "item": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "日本語",
+          "item": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/ja.md"
+        }
+      ]
+    }
+  ]
+}

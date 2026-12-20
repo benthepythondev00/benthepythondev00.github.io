@@ -1,0 +1,292 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Arbeitsagentur Jobs Ops Local API",
+    "version": "1.0.0",
+    "summary": "Local read-only JSON API for normalized Arbeitsagentur job exports.",
+    "description": "Served by `python3 job_ops.py serve INPUT --port 8765` from the free MIT starter for the Arbeitsagentur Jobs Ops Pack. It exposes normalized job rows, the audit report and the schema on 127.0.0.1. The API is read-only, makes no outbound network calls and stores nothing.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local job-ops server started with the serve command."
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Check that the local server is running.",
+        "responses": {
+          "200": {
+            "description": "Server is healthy.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Health"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "summary": "Read canonical fields, header aliases and warning codes.",
+        "responses": {
+          "200": {
+            "description": "Schema documentation.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/SchemaDoc"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "summary": "Read the audit report: counts by city, currency, remote status and warnings.",
+        "responses": {
+          "200": {
+            "description": "Audit report for the loaded export.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Report"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs": {
+      "get": {
+        "operationId": "listJobs",
+        "summary": "List normalized jobs with optional filters.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Case-insensitive substring match over job_id, title, occupation, employer, city and region.",
+            "schema": {"type": "string"},
+            "example": "Backend"
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "description": "Case-insensitive exact city filter.",
+            "schema": {"type": "string"},
+            "example": "Berlin"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "description": "Case-insensitive exact region or Bundesland filter.",
+            "schema": {"type": "string"},
+            "example": "Bayern"
+          },
+          {
+            "name": "remote",
+            "in": "query",
+            "description": "Boolean remote filter (true/false, 1/0, yes/no, ja/nein). Invalid values return 400.",
+            "schema": {"type": "boolean"},
+            "example": true
+          },
+          {
+            "name": "full_time",
+            "in": "query",
+            "description": "Boolean full-time filter (true/false, 1/0, yes/no, ja/nein). Invalid values return 400.",
+            "schema": {"type": "boolean"},
+            "example": true
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "description": "Case-insensitive 3-letter currency code filter, for example EUR.",
+            "schema": {"type": "string"},
+            "example": "EUR"
+          },
+          {
+            "name": "min_salary",
+            "in": "query",
+            "description": "Minimum numeric salary. Non-numeric values return 400.",
+            "schema": {"type": "number"},
+            "example": 60000
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered jobs in input order.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/JobsResponse"}
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter, for example a non-numeric min_salary or invalid boolean.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{job_id}": {
+      "get": {
+        "operationId": "getJob",
+        "summary": "Read one normalized job by job_id.",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "description": "Canonical job id, for example A-1001.",
+            "schema": {"type": "string"},
+            "example": "A-1001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Normalized job record.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Job"}
+              }
+            }
+          },
+          "404": {
+            "description": "No accepted job has this job_id.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": ["status", "tool", "version"],
+        "properties": {
+          "status": {"type": "string", "const": "ok"},
+          "tool": {"type": "string", "const": "job-ops"},
+          "version": {"type": "string", "example": "1.0.0"}
+        }
+      },
+      "SchemaDoc": {
+        "type": "object",
+        "required": ["tool", "version", "fields", "aliases", "warning_codes", "input_formats"],
+        "properties": {
+          "tool": {"type": "string"},
+          "version": {"type": "string"},
+          "fields": {"type": "array", "items": {"type": "string"}},
+          "aliases": {
+            "type": "object",
+            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+          },
+          "warning_codes": {"type": "array", "items": {"type": "string"}},
+          "input_formats": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "Warning": {
+        "type": "object",
+        "required": ["row", "code", "field"],
+        "properties": {
+          "row": {"type": "integer", "minimum": 1},
+          "code": {"type": "string"},
+          "field": {"type": "string"}
+        }
+      },
+      "Report": {
+        "type": "object",
+        "required": [
+          "rows_read", "accepted", "duplicates", "warnings_count", "warning_counts",
+          "city_counts", "currency_counts", "remote_counts", "warnings", "attribution"
+        ],
+        "properties": {
+          "rows_read": {"type": "integer"},
+          "accepted": {"type": "integer"},
+          "duplicates": {"type": "integer"},
+          "warnings_count": {"type": "integer"},
+          "warning_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "city_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "currency_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+          "remote_counts": {
+            "type": "object",
+            "required": ["remote", "onsite"],
+            "properties": {
+              "remote": {"type": "integer"},
+              "onsite": {"type": "integer"}
+            }
+          },
+          "warnings": {"type": "array", "items": {"$ref": "#/components/schemas/Warning"}},
+          "attribution": {
+            "type": "object",
+            "properties": {
+              "tool": {"type": "string"},
+              "version": {"type": "string"},
+              "license": {"type": "string"},
+              "pack_url": {"type": "string"},
+              "pack_price_usd": {"type": "string"}
+            }
+          }
+        }
+      },
+      "Job": {
+        "type": "object",
+        "required": [
+          "job_id", "title", "occupation", "employer", "city", "region", "remote",
+          "remote_type", "full_time", "published_at", "entry_date", "url", "salary",
+          "currency", "source", "captured_at"
+        ],
+        "properties": {
+          "job_id": {"type": "string", "example": "A-1001"},
+          "title": {"type": "string", "example": "Senior Backend Engineer"},
+          "occupation": {"type": "string", "example": "Softwareentwicklung"},
+          "employer": {"type": "string", "example": "Nordwind Software GmbH"},
+          "city": {"type": "string", "example": "Berlin"},
+          "region": {"type": "string", "example": "Berlin"},
+          "remote": {"type": "boolean"},
+          "remote_type": {"type": "string", "example": "Vollzeit remote"},
+          "full_time": {"type": "boolean"},
+          "published_at": {"type": ["string", "null"], "format": "date-time"},
+          "entry_date": {"type": ["string", "null"], "format": "date"},
+          "url": {"type": "string", "example": "https://example.com/jobs/a-1001"},
+          "salary": {"type": ["string", "null"], "example": "72000.00"},
+          "currency": {"type": "string", "example": "EUR"},
+          "source": {"type": "string", "example": "import"},
+          "captured_at": {"type": ["string", "null"], "format": "date-time"}
+        }
+      },
+      "JobsResponse": {
+        "type": "object",
+        "required": ["total", "count", "jobs"],
+        "properties": {
+          "total": {"type": "integer"},
+          "count": {"type": "integer"},
+          "jobs": {"type": "array", "items": {"$ref": "#/components/schemas/Job"}}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"}
+        }
+      }
+    }
+  }
+}

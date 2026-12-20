@@ -8,12 +8,15 @@ description: Free CLI that normalizes Arbeitsagentur job exports (CSV or JSON) i
 `job-ops` is a Python 3.11+ standard-library CLI that turns raw Arbeitsagentur job exports into a clean, duplicate-free feed. No account, API key or network call.
 
 - Free CLI and docs: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/
-- Source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/arbeitsagentur-jobs-ops-pack
-- Paid sibling pack ($99 one-time, 3-node n8n workflow, 500-row sample, Notion blueprint, ROI sheet, playbook): https://benthepythondev.gumroad.com/l/zepsx?utm_source=agent-skill&utm_medium=skill-md&utm_campaign=factory_bundles
+- Standalone repo: https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
+- Monorepo mirror: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss/arbeitsagentur-jobs-ops-pack
+- OpenAPI 3.1: `openapi-3.1.json` | Postman v2.1: `postman_collection.json` | APIs.json: `apis.json` | Context7: `context7.json`
+- Localized metadata, landing copy docs and store listing drafts (de, es, fr, pt-BR, ja, ko): `i18n/README.md` and https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/README.md
+- Paid sibling pack ($99 one-time, inactive 3-node n8n change-review workflow, 500 synthetic observations, expected flags, review worksheet, time budget calculator, setup guide): https://benthepythondev.gumroad.com/l/zepsx?utm_source=agent-skill&utm_medium=skill-md&utm_campaign=factory_bundles
 
 ## When to use
 
-Use this skill when the user has an Arbeitsagentur or job-board export with mixed headers and needs one normalized file to import into n8n, Google Sheets, a webhook or an alert job. It supports job exports and the 5-column schema from the Arbeitsagentur Jobs Ops Pack (`id, entity_name, metric_value, currency, captured_at`).
+Use this skill when the user has an Arbeitsagentur or job-board export with mixed headers and needs one normalized file to import into n8n, Google Sheets, a webhook or an alert job. It supports job exports and the 5-column sample schema (`id, entity_name, metric_value, currency, captured_at`).
 
 Not for: scraping job boards, sending outreach, calling an ATS API, storing job data in a hosted database, or replacing an n8n workflow.
 
@@ -45,6 +48,12 @@ Model payback for the pack assumptions (4 hours saved per week, $65 per hour, $0
 python3 job_ops.py payback
 ```
 
+Serve normalized rows over a local read-only JSON HTTP API (`/health`, `/schema`, `/summary`, `/jobs`, `/jobs/{job_id}`):
+
+```bash
+python3 job_ops.py serve path/to/export.csv --port 8765
+```
+
 Add `--strict` to `normalize`, `audit` or `monitor` to exit 1 when there are duplicates or warnings.
 
 ## Input fields
@@ -71,4 +80,4 @@ Booleans accept true/false, 1/0, yes/no and ja/nein. Invalid values become false
 
 - Free tool page: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/
 - Paid pack on Gumroad ($99 one-time): https://benthepythondev.gumroad.com/l/zepsx?utm_source=agent-skill&utm_medium=skill-md&utm_campaign=factory_bundles
-- Buyer guide: https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/
+- Localized metadata and store listings: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/README.md
