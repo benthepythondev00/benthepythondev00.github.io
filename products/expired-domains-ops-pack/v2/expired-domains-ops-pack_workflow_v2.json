@@ -1,0 +1,75 @@
+{
+  "name": "Expired Domains Ops Pack • Domain Expiry & Status Split",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample domain registry snapshots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"domain\": \"alpha.example\", \"observed_date\": \"2026-12-18\", \"status\": \"active\", \"expiry_date\": \"2026-12-25\"}, {\"domain\": \"alpha.example\", \"observed_date\": \"2026-12-19\", \"status\": \"active\", \"expiry_date\": \"2026-12-25\"}, {\"domain\": \"beta.example\", \"observed_date\": \"2026-12-18\", \"status\": \"active\", \"expiry_date\": \"2026-12-10\"}, {\"domain\": \"beta.example\", \"observed_date\": \"2026-12-19\", \"status\": \"pending_delete\", \"expiry_date\": \"2026-12-10\"}, {\"domain\": \"gamma.example\", \"observed_date\": \"2026-12-19\", \"status\": \"active\", \"expiry_date\": \"2026-12-01\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Split upcoming expiry vs status changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const UPCOMING_DAYS = 30;\nconst NOTE = 'Expiration date alone never establishes registration availability.';\nconst byDomain = new Map();\nfor (const {json: row} of $input.all()) {\n  const domain = String(row.domain || '').trim().toLowerCase();\n  const obs = String(row.observed_date || '').trim();\n  const exp = String(row.expiry_date || '').trim();\n  const status = String(row.status || '').trim().toLowerCase();\n  if (!domain || !status || !/^\\d{4}-\\d{2}-\\d{2}$/.test(obs) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(exp)) {\n    throw new Error('Require domain, status and YYYY-MM-DD observed_date/expiry_date');\n  }\n  if (!byDomain.has(domain)) byDomain.set(domain, new Map());\n  byDomain.get(domain).set(obs, {observed_date: obs, status, expiry_date: exp});\n}\nconst out = [];\nfor (const [domain, snaps] of [...byDomain.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {\n  const ordered = [...snaps.values()].sort((a, b) => a.observed_date.localeCompare(b.observed_date));\n  const curr = ordered[ordered.length - 1];\n  const prev = ordered.length >= 2 ? ordered[ordered.length - 2] : null;\n  const days = Math.round((Date.parse(curr.expiry_date + 'T00:00:00Z') - Date.parse(curr.observed_date + 'T00:00:00Z')) / 86400000);\n  let bucket = 'monitored_unchanged';\n  if (prev && prev.status !== curr.status) bucket = 'status_changed';\n  else if (days < 0) bucket = 'past_expiry_status_unconfirmed';\n  else if (days <= UPCOMING_DAYS) bucket = 'upcoming_expiry';\n  out.push({json: {\n    domain, bucket,\n    previous_status: prev ? prev.status : null,\n    current_status: curr.status,\n    expiry_date: curr.expiry_date,\n    days_to_expiry: days,\n    available_confirmed: false,\n    availability_note: NOTE,\n  }});\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample domain registry snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample domain registry snapshots": {
+      "main": [
+        [
+          {
+            "node": "Split upcoming expiry vs status changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-expired-domains-ops-pack"
+  }
+}
