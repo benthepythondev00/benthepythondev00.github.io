@@ -1,0 +1,32 @@
+name: Rental comps reading review
+
+on:
+  push:
+    paths:
+      - "rental_readings.csv"
+      - "rental_comps.csv"
+      - "yield_inputs.csv"
+      - "rental_comps_ops.py"
+  schedule:
+    - cron: "40 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Review readings, comps and yield
+        run: |
+          python3 rental_comps_ops.py review examples/rental_readings.csv --min-percent 10 --csv reports/review.csv --md reports/summary.md --json reports/review.json
+          python3 rental_comps_ops.py comps examples/rental_comps.csv --subject-sqft 850 --bedrooms 2 --lease-months 12 --md reports/comps.md --json reports/comps.json --quiet
+          python3 rental_comps_ops.py yield examples/yield_inputs.csv --csv reports/yield.csv --md reports/yield.md --json reports/yield.json --quiet
+      - name: Publish the summary
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rental-comps-review
+          path: reports/

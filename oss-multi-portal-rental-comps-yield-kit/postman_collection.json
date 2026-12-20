@@ -1,0 +1,324 @@
+{
+  "info": {
+    "name": "Multi-Portal Rental Comps & Yield API",
+    "description": "Local read-only API for the free Multi-Portal Rental Comps & Yield Kit starter CLI. Start it with: python3 rental_comps_ops.py serve examples/rental_readings.csv --comps examples/rental_comps.csv --yield examples/yield_inputs.csv --port 8765. OpenAPI 3.1 spec: https://raw.githubusercontent.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit/main/openapi-3.1.json. Paid kit: https://benthepythondev.gumroad.com/l/yphvuz",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "b7a1f4c8-2e6d-4e9a-9c3a-5f0d1b8c7a44"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8765", "type": "string"},
+    {"key": "readingId", "value": "r-001", "type": "string"},
+    {"key": "compId", "value": "comp-001", "type": "string"},
+    {"key": "propertyId", "value": "prop-001", "type": "string"}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"]},
+        "description": "Confirm the local server is ready and see which files are loaded."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('ok status', () => pm.expect(body.status).to.eql('ok'));",
+              "pm.test('has observation count', () => pm.expect(body.observations).to.be.a('number'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/schema", "host": ["{{baseUrl}}"], "path": ["schema"]},
+        "description": "JSON Schema for one rental reading row."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('requires metric_value', () => pm.expect(body.required).to.include('metric_value'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/summary", "host": ["{{baseUrl}}"], "path": ["summary"]},
+        "description": "Reading review totals, threshold, currencies, date range and largest increase and decrease."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has observations', () => pm.expect(body.observations).to.be.above(0));",
+              "pm.test('has material changes', () => pm.expect(body.material_changes).to.be.a('number'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List observations",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/observations", "host": ["{{baseUrl}}"], "path": ["observations"]},
+        "description": "All reviewed readings in input order."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has observations array', () => pm.expect(body.observations).to.be.an('array'));",
+              "pm.test('count matches array', () => pm.expect(body.count).to.eql(body.observations.length));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get observations for id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/observations/{{readingId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["observations", "{{readingId}}"]
+        },
+        "description": "All reviewed readings for one id."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200 or 404', () => pm.expect([200, 404]).to.include(pm.response.code));",
+              "const body = pm.response.json();",
+              "if (pm.response.code === 200) { pm.test('id matches', () => pm.expect(body.id).to.eql(pm.collectionVariables.get('readingId'))); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List material changes",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/changes", "host": ["{{baseUrl}}"], "path": ["changes"]},
+        "description": "Material rent changes only, sorted by absolute change descending."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has changes array', () => pm.expect(body.changes).to.be.an('array'));",
+              "pm.test('every change is material', () => body.changes.forEach(c => pm.expect(c.material_change).to.eql('yes')));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List series",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/series", "host": ["{{baseUrl}}"], "path": ["series"]},
+        "description": "Per-series counts, date bounds and latest value."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has series array', () => pm.expect(body.series).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List comps",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/comps", "host": ["{{baseUrl}}"], "path": ["comps"]},
+        "description": "Deduplicated rent-per-square-foot comps and summary. Requires the server to be started with --comps."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200 when comps file loaded', () => pm.expect([200, 404]).to.include(pm.response.code));",
+              "const body = pm.response.json();",
+              "if (pm.response.code === 200) {",
+              "  pm.test('has comps summary', () => pm.expect(body.summary.average_rent_per_sqft).to.be.a('number'));",
+              "  pm.test('duplicates tracked', () => pm.expect(body.summary.duplicates_dropped).to.be.a('number'));",
+              "} else {",
+              "  pm.test('comps not loaded code', () => pm.expect(body.error).to.eql('comps_not_loaded'));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List comps filtered",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/comps?bedrooms=2&lease_months=12&subject_sqft=850",
+          "host": ["{{baseUrl}}"],
+          "path": ["comps"],
+          "query": [
+            {"key": "bedrooms", "value": "2"},
+            {"key": "lease_months", "value": "12"},
+            {"key": "subject_sqft", "value": "850"}
+          ]
+        },
+        "description": "Comps filtered by bedrooms and lease length with target rent for a subject area."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200 or 404', () => pm.expect([200, 404]).to.include(pm.response.code));",
+              "const body = pm.response.json();",
+              "if (pm.response.code === 200) { pm.test('has target rent', () => pm.expect(body.summary.target_rent_at_average).to.be.a('number')); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get comp by id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/comps/{{compId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["comps", "{{compId}}"]
+        },
+        "description": "One deduplicated comp row."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200 or 404', () => pm.expect([200, 404]).to.include(pm.response.code));",
+              "const body = pm.response.json();",
+              "if (pm.response.code === 200) { pm.test('has rent_per_sqft', () => pm.expect(body.rent_per_sqft).to.be.a('number')); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List syndicated duplicates",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/duplicates", "host": ["{{baseUrl}}"], "path": ["duplicates"]},
+        "description": "Syndicated duplicate comp rows dropped from the comps set."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200 or 404', () => pm.expect([200, 404]).to.include(pm.response.code));",
+              "const body = pm.response.json();",
+              "if (pm.response.code === 200) { pm.test('has duplicates array', () => pm.expect(body.duplicates).to.be.an('array')); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Yield underwriting",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{baseUrl}}/yield", "host": ["{{baseUrl}}"], "path": ["yield"]},
+        "description": "Short-term rental yield underwriting summary and properties. Requires the server to be started with --yield."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200 or 404', () => pm.expect([200, 404]).to.include(pm.response.code));",
+              "const body = pm.response.json();",
+              "if (pm.response.code === 200) {",
+              "  pm.test('has verdict counts', () => pm.expect(body.summary.verdict_counts).to.have.keys('healthy', 'thin', 'loss'));",
+              "  pm.test('has properties', () => pm.expect(body.properties.length).to.be.above(0));",
+              "} else {",
+              "  pm.test('yield not loaded code', () => pm.expect(body.error).to.eql('yield_not_loaded'));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get yield property by id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/yield/{{propertyId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["yield", "{{propertyId}}"]
+        },
+        "description": "One yield underwriting row."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200 or 404', () => pm.expect([200, 404]).to.include(pm.response.code));",
+              "const body = pm.response.json();",
+              "if (pm.response.code === 200) { pm.test('has verdict', () => pm.expect(['healthy', 'thin', 'loss']).to.include(body.verdict)); }"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
