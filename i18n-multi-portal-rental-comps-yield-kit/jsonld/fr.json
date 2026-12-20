@@ -1,0 +1,137 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Revue des comparables locatifs pour n8n (kit manuel) | 99 USD",
+      "description": "Kit n8n manuel pour comparables locatifs multi-portail : 650 observations synthétiques, alertes de variation à 10 %, déduplication, CSV attendu, feuille de revue, calculateur de temps et guide. 99 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-multi-portal-rental-comps-yield-kit/landing/fr.md",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-multi-portal-rental-comps-yield-kit/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Revue des comparables locatifs multi-portail pour n8n (kit manuel) : 650 observations et alertes à 10 %",
+      "description": "Kit manuel de comparables locatifs multi-portail pour n8n. Inclut 650 observations synthétiques, un workflow inactif de revue des variations, un CSV attendu, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation. Apportez vos propres données.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-multi-portal-rental-comps-yield-kit/landing/fr.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/yphvuz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/yphvuz",
+        "https://github.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit"
+      ],
+      "inLanguage": "fr",
+      "keywords": "comparables, location, n8n workflow, rendement, arbitrage, loyer median, feuille revue, csv location, deduplication, notion, loyer brut, modele n8n",
+      "featureList": [
+        "Workflow n8n inactif avec quatre observations intégrées qui s'exécutent sans identifiants",
+        "650 observations synthétiques pour comparer des relevés consécutifs par ID et par logement",
+        "CSV attendu avec les deux alertes pour vérifier votre exécution",
+        "Feuille de revue pour tableurs ou Notion",
+        "Calculateur de temps",
+        "Guide d'installation et archive START-HERE ; l'archive d'origine reste dans le téléchargement comme référence"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/yphvuz?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que contient le kit à 99 USD ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le kit contient 650 observations synthétiques, un workflow n8n inactif avec quatre observations intégrées qui s'exécutent sans identifiants, un CSV attendu avec deux alertes, une feuille de revue pour tableurs ou Notion, un calculateur de temps et un guide d'installation. Ouvrez d'abord le ZIP START-HERE ; l'archive d'origine reste dans le téléchargement comme référence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelles variations le workflow signale-t-il ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le workflow compare des relevés consécutifs par ID et par logement et signale les variations d'au moins 10 % dans les deux sens. Dans l'exemple Riverside two bedrooms 1, le loyer médian passe de 2 200 USD à 2 640 USD (+20 %), reste stable à 2 640 USD puis descend à 1 980 USD (-25 %)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le kit scrape-t-il des portails ou synchronise-t-il des données ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Aucun flux en direct, scraper, téléchargeur, synchronisation planifiée ni intégration connectée à Google Sheets n'est inclus. Pour vos propres données, connectez un lecteur CSV et mappez vos champs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je dédupliquer des annonces issues de plusieurs portails ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le kit déduplique les annonces syndiquées et garde constants les chambres, la surface et la durée du bail pour que des logements différents restent séparés. La CLI de démarrage gratuite sous licence MIT calcule des fourchettes de loyer au pied carré à partir des mêmes lignes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "À quoi sert l'archive d'origine ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'archive d'origine reste disponible comme référence dans le téléchargement. Son workflow a des paramètres vides. Utilisez plutôt le nouveau guide d'installation et le nouveau workflow du ZIP START-HERE. Le kit a été créé avec l'aide d'une IA."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Exécuter les quatre observations intégrées",
+      "inLanguage": "fr",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Ouvrez d'abord le ZIP START-HERE",
+          "text": "Utilisez le nouveau guide d'installation et le nouveau workflow. L'archive d'origine reste disponible comme référence et son workflow a des paramètres vides."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importez le workflow inactif dans n8n",
+          "text": "Importez le JSON du workflow dans votre espace n8n."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Exécutez les quatre observations intégrées sans identifiants",
+          "text": "Les quatre observations intégrées s'exécutent sans identifiants. Comparez les deux alertes avec le CSV attendu."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Connectez votre propre export CSV",
+          "text": "Pour vos propres données, connectez un lecteur CSV et mappez vos champs. Gardez constants les chambres, la surface et la durée du bail dans un même logement."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Multi-portal rental comps review for n8n (manual kit)",
+          "item": "https://benthepythondev.gumroad.com/l/yphvuz"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Français",
+          "item": "https://benthepythondev00.github.io/i18n-multi-portal-rental-comps-yield-kit/landing/fr.md"
+        }
+      ]
+    }
+  ]
+}
