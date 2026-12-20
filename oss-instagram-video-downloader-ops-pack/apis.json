@@ -1,0 +1,59 @@
+{
+  "aid": "benthepythondev:instagram-video-downloader-ops-pack",
+  "name": "Instagram Video Insights Review Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that validates Instagram video-play observations from CSV or JSON, compares consecutive readings by id and unit, flags changes at or above a threshold in either direction, and resolves the raw-grid time budget workbook formula. The open-source starter for the Instagram Video Downloader Ops Pack (manual n8n video insights review kit).",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/apis.json",
+  "created": "2026-12-20",
+  "modified": "2026-12-20",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Instagram",
+    "Social Media Analytics",
+    "Video Insights",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:instagram-video-downloader-ops-pack",
+      "name": "Instagram Video Insights Review API",
+      "description": "Serves validated video-play observations, per-series summaries and material percent-change flags from a local CSV or JSON export. Routes: /health, /schema, /summary, /observations, /observations/{id}, /series, /changes.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/hngpcu",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Instagram",
+        "Video Insights",
+        "Change Review",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-instagram-video-downloader-ops-pack"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-instagram-video-downloader-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/instagram-video-downloader-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

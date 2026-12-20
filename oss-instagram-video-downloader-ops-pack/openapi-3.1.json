@@ -1,0 +1,326 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Instagram Video Insights Review Local API",
+    "version": "1.0.0",
+    "description": "Local read-only HTTP API served by reelops.py serve. Exposes validated Instagram video-play observations, per-series summaries and material percent-change flags at or above a threshold. Zero dependencies. Start it with: python3 reelops.py serve examples/studio_reel_sample.csv --port 8765",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/hngpcu"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local server started by reelops.py serve"
+    }
+  ],
+  "tags": [
+    {"name": "Observations", "description": "Validated video-play observations"},
+    {"name": "Series", "description": "Series summaries grouped by id and unit"},
+    {"name": "Changes", "description": "Material percent-change flags"},
+    {"name": "Summary", "description": "Review summary and attribution"},
+    {"name": "Schema", "description": "Input schema and aliases"},
+    {"name": "Health", "description": "Server status"}
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": ["Health"],
+        "summary": "Check that the local server is running",
+        "responses": {
+          "200": {
+            "description": "Server status",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Health"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "tags": ["Schema"],
+        "summary": "Read the accepted columns, aliases, rules and routes",
+        "responses": {
+          "200": {
+            "description": "CLI schema",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Schema"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "tags": ["Summary"],
+        "summary": "Read the review summary and attribution",
+        "responses": {
+          "200": {
+            "description": "Review summary",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/SummaryResponse"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations": {
+      "get": {
+        "operationId": "listObservations",
+        "tags": ["Observations"],
+        "summary": "List validated observations",
+        "description": "Returns every accepted observation, sorted by id, unit and captured_at. Exact duplicates are skipped during loading.",
+        "responses": {
+          "200": {
+            "description": "Observation rows",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ObservationList"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations/{id}": {
+      "get": {
+        "operationId": "getObservationsById",
+        "tags": ["Observations"],
+        "summary": "Read observations for one series id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string", "minLength": 1},
+            "example": "sample-1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Observation rows for the id",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ObservationDetail"}
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown id",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/series": {
+      "get": {
+        "operationId": "listSeries",
+        "tags": ["Series"],
+        "summary": "List series summaries grouped by id and unit",
+        "responses": {
+          "200": {
+            "description": "Series summaries",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/SeriesList"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes": {
+      "get": {
+        "operationId": "listChanges",
+        "tags": ["Changes"],
+        "summary": "List material percent changes at or above the threshold",
+        "responses": {
+          "200": {
+            "description": "Material changes",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ChangeList"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": ["status", "tool", "version"],
+        "properties": {
+          "status": {"type": "string", "const": "ok"},
+          "tool": {"type": "string"},
+          "version": {"type": "string"}
+        }
+      },
+      "Schema": {
+        "type": "object",
+        "required": ["tool", "version", "required_columns", "aliases", "flag_columns", "default_threshold_percent", "rules", "routes"],
+        "properties": {
+          "tool": {"type": "string"},
+          "version": {"type": "string"},
+          "required_columns": {"type": "array", "items": {"type": "string"}},
+          "aliases": {
+            "type": "object",
+            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+          },
+          "flag_columns": {"type": "array", "items": {"type": "string"}},
+          "default_threshold_percent": {"type": "number"},
+          "rules": {"type": "array", "items": {"type": "string"}},
+          "routes": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "Attribution": {
+        "type": "object",
+        "required": ["product", "pack", "price_usd", "starter_repo", "paid_pack_url"],
+        "properties": {
+          "product": {"type": "string"},
+          "pack": {"type": "string"},
+          "price_usd": {"type": "string"},
+          "starter_repo": {"type": "string"},
+          "paid_pack_url": {"type": "string"}
+        }
+      },
+      "Observation": {
+        "type": "object",
+        "required": ["row", "id", "entity_name", "video_plays", "unit", "captured_at"],
+        "properties": {
+          "row": {"type": "integer"},
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "video_plays": {"type": "number"},
+          "unit": {"type": "string"},
+          "captured_at": {"type": "string"}
+        }
+      },
+      "ObservationList": {
+        "type": "object",
+        "required": ["count", "observations"],
+        "properties": {
+          "count": {"type": "integer"},
+          "observations": {"type": "array", "items": {"$ref": "#/components/schemas/Observation"}}
+        }
+      },
+      "ObservationDetail": {
+        "type": "object",
+        "required": ["id", "count", "observations"],
+        "properties": {
+          "id": {"type": "string"},
+          "count": {"type": "integer"},
+          "observations": {"type": "array", "items": {"$ref": "#/components/schemas/Observation"}}
+        }
+      },
+      "Change": {
+        "type": "object",
+        "required": ["id", "entity_name", "video_plays", "unit", "captured_at", "previous", "change_percent", "direction", "summary"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "video_plays": {"type": "number"},
+          "unit": {"type": "string"},
+          "captured_at": {"type": "string"},
+          "previous": {"type": "number"},
+          "change_percent": {"type": "number"},
+          "direction": {"type": "string", "enum": ["increase", "decrease", "flat"]},
+          "summary": {"type": "string"}
+        }
+      },
+      "ChangeList": {
+        "type": "object",
+        "required": ["threshold_percent", "count", "changes"],
+        "properties": {
+          "threshold_percent": {"type": "number"},
+          "count": {"type": "integer"},
+          "changes": {"type": "array", "items": {"$ref": "#/components/schemas/Change"}}
+        }
+      },
+      "Series": {
+        "type": "object",
+        "required": ["id", "entity_name", "unit", "readings", "comparisons", "flag_count", "first_captured_at", "last_captured_at", "first_video_plays", "last_video_plays", "change_percent"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "unit": {"type": "string"},
+          "readings": {"type": "integer"},
+          "comparisons": {"type": "integer"},
+          "flag_count": {"type": "integer"},
+          "first_captured_at": {"type": "string"},
+          "last_captured_at": {"type": "string"},
+          "first_video_plays": {"type": "number"},
+          "last_video_plays": {"type": "number"},
+          "change_percent": {"type": "number"}
+        }
+      },
+      "SeriesList": {
+        "type": "object",
+        "required": ["count", "series"],
+        "properties": {
+          "count": {"type": "integer"},
+          "series": {"type": "array", "items": {"$ref": "#/components/schemas/Series"}}
+        }
+      },
+      "ReviewSummary": {
+        "type": "object",
+        "required": ["observations", "series", "comparisons", "material_changes", "within_threshold", "duplicates_skipped", "increases", "decreases", "top_increase", "top_decrease"],
+        "properties": {
+          "observations": {"type": "integer"},
+          "series": {"type": "integer"},
+          "comparisons": {"type": "integer"},
+          "material_changes": {"type": "integer"},
+          "within_threshold": {"type": "integer"},
+          "duplicates_skipped": {"type": "integer"},
+          "increases": {"type": "integer"},
+          "decreases": {"type": "integer"},
+          "top_increase": {
+            "oneOf": [{"type": "null"}, {"type": "object"}]
+          },
+          "top_decrease": {
+            "oneOf": [{"type": "null"}, {"type": "object"}]
+          }
+        }
+      },
+      "SummaryResponse": {
+        "type": "object",
+        "required": ["generated_by", "threshold_percent", "summary", "attribution"],
+        "properties": {
+          "generated_by": {"type": "string"},
+          "threshold_percent": {"type": "number"},
+          "summary": {"$ref": "#/components/schemas/ReviewSummary"},
+          "attribution": {"$ref": "#/components/schemas/Attribution"}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"},
+          "allowed": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

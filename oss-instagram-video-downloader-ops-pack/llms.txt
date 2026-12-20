@@ -1,0 +1,85 @@
+# Instagram Video Downloader Ops Pack: free starter CLI (reelops)
+
+> reelops is a free MIT-licensed Python CLI and local read-only JSON API that validates Instagram video-play observations from CSV or JSON, compares consecutive readings by id and unit, flags changes at or above a threshold in either direction, resolves the raw-grid time budget workbook formula and writes deterministic review files. No network calls, no Instagram login, no API key.
+
+## Quick facts
+
+- Repository and source: https://github.com/benthepythondev00/oss-instagram-video-downloader-ops-pack
+- Paid pack ($59 one-time, 60-day money-back guarantee): https://benthepythondev.gumroad.com/l/hngpcu?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=instagram-video-downloader-ops-pack
+- Postman workspace: https://www.postman.com/benthepythondev0/instagram-video-downloader-ops-pack-starter/overview
+- License: MIT
+- Requirements: Python 3.9+, standard library only
+- Agent skill: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/SKILL.md
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/postman_collection.json
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/context7.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/apis.json
+
+## Quickstart
+
+```bash
+git clone https://github.com/benthepythondev00/oss-instagram-video-downloader-ops-pack.git
+cd oss-instagram-video-downloader-ops-pack
+python3 reelops.py review examples/studio_reel_sample.csv --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/report.json
+python3 reelops.py review examples/sample_observations.csv --threshold 10 --quiet --strict
+python3 reelops.py budget examples/time_budget_template.csv --set minutes_saved=5 --set monthly_expenses_usd=50
+python3 reelops.py serve examples/studio_reel_sample.csv --port 8765
+```
+
+## Commands
+
+- `review INPUT [--threshold PCT] [--csv PATH] [--md PATH] [--json PATH] [--quiet] [--strict]`: validates observations, compares consecutive readings per id and unit, and flags material changes. `--strict` exits 1 when at least one material change is flagged.
+- `budget INPUT [--set LABEL=VALUE ...] [--json PATH] [--quiet]`: resolves a raw-grid CSV workbook with cell references and `+ - * /`.
+- `serve INPUT [--port 8765] [--threshold PCT]`: local read-only JSON API.
+- `scaffold DIR [--force]`: copies the example CSV files.
+- `--version`: prints `reelops 1.0.0`.
+
+`INPUT` is `.csv`, `.json` or `.jsonl`, or `-` for stdin. JSON may be a list or an object with a `rows`, `observations`, `data` or `items` array.
+
+## Input schema
+
+Required columns: `id`, `entity_name`, `video_plays`, `unit`, `captured_at`. Header aliases are matched case-insensitively, with spaces, hyphens and slashes treated as underscores. Accepted aliases include `series_id`, `video_id`, `post_id`, `title`, `name`, `plays`, `views`, `metric_value`, `timestamp`, `snapshot_date` and `date`.
+
+Rules:
+
+- `video_plays` must be a finite number greater than 0.
+- `captured_at` must be an ISO 8601 timestamp with a time zone, for example `2026-01-02T09:00:00Z`.
+- Group by `(id, unit)` and order by UTC instant. Each consecutive pair is one comparison.
+- `change_percent = (video_plays - previous) / previous * 100`, rounded half-up to 2 decimals.
+- A change is material when its absolute percent change is at or above the threshold (default 10) in either direction. The threshold is inclusive.
+- Exact duplicate rows at one timestamp are skipped and counted. Conflicting values at the same id, unit and timestamp stop the run with the line number and exit code 2 before any output file is written.
+- Bad numbers, missing fields and naive timestamps stop the run with the line number and exit code 2.
+
+## Outputs
+
+- `review --csv`: material changes with columns `id,entity_name,video_plays,unit,captured_at,previous,change_percent`.
+- `review --md`: Markdown summary with counts, top increase, top decrease and a table of material changes.
+- `review --json`: `generated_by`, `product`, `threshold_percent`, `summary`, `series`, `changes`, `attribution`.
+- `budget --json`: `generated_by`, `workbook`, `formula`, resolved `values`, `attribution`.
+
+## Local API routes
+
+`GET /health`, `GET /schema`, `GET /summary`, `GET /observations`, `GET /observations/{id}`, `GET /series`, `GET /changes`. Unknown paths return JSON 404 and non-GET methods return JSON 405 with `allowed: ["GET"]`.
+
+OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/openapi-3.1.json
+
+Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/postman_collection.json
+
+Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/SKILL.md
+
+APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-instagram-video-downloader-ops-pack/main/apis.json
+
+## Committed examples
+
+- `examples/studio_reel_sample.csv`: 4 rows, 1 series, 3 comparisons, 2 material changes. Output matches `examples/expected_flags.csv` byte for byte: sample-1 +20% and sample-1 -25%.
+- `examples/sample_observations.csv`, `examples/sample_review.json`, `examples/sample_flags.csv`, `examples/sample_summary.md`: 12 fictional observations, 3 series, 9 comparisons, 5 material changes (3 increases, 2 decreases), 4 within threshold, 0 duplicates skipped. Top increase reel-101 +20.00%; top decrease reel-101 -25.00%. Includes +10.00% and -10.00% threshold cases.
+- `examples/time_budget_template.csv`: raw grid formula `=B2*B3/60*B4-B5`. Default inputs resolve to `net_usd: 0.0`; `monthly_reviews=120`, `minutes_saved=5`, `hourly_cost_usd=30` and `monthly_expenses_usd=50` resolve to `net_usd: 250.0`.
+
+## Limits
+
+The starter does not download Instagram videos, scrape Instagram, call external services or use cookies. Sample rows are fictional. The time budget workbook resolver accepts only cell references, numbers, parentheses and `+ - * /`; it is not a full spreadsheet engine. The local API binds 127.0.0.1 only and has no authentication. Not affiliated with Instagram or Meta.
+
+## Paid pack
+
+The $59 one-time Instagram Video Downloader Ops Pack is a manual n8n video insights review kit: an inactive 3-node n8n workflow that compares consecutive readings by id and unit and flags changes of 10% or more, 400 synthetic observations, expected flags, a review worksheet for spreadsheets or Notion, a time budget calculator, and a setup guide. It reviews exported video-play counts and does not download Instagram videos, scrape live data, run a scheduled sync or connect to Google Sheets:
+https://benthepythondev.gumroad.com/l/hngpcu?utm_source=llms_txt&utm_medium=agent_discovery_footer&utm_campaign=instagram-video-downloader-ops-pack

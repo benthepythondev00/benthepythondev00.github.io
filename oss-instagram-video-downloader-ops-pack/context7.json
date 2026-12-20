@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Instagram Video Insights Review CLI",
+  "description": "Zero-dependency Python CLI and local read-only JSON API that validates Instagram video-play observations from CSV or JSON, compares consecutive readings by id and unit, flags changes at or above a threshold in either direction, and resolves the raw-grid time budget workbook formula.",
+  "rules": [
+    "Run python3 reelops.py review <observations.csv> --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/report.json. Python 3.9+ and the standard library only.",
+    "Required columns are id, entity_name, video_plays, unit and captured_at. Header aliases are matched case-insensitively. video_plays must be a finite number greater than 0 and captured_at must be an ISO 8601 timestamp with a time zone.",
+    "Group readings by id and unit, order them by captured_at in UTC, and compare each reading with the previous one. change_percent = (video_plays - previous) / previous * 100 rounded half-up to 2 decimals. Flag a change when its absolute percent change is at or above the threshold in either direction.",
+    "Identical duplicate readings at one timestamp are skipped and counted. Conflicting video_plays at one id, unit and timestamp stop the run with the line number and exit code 2 before any output file is written.",
+    "The flags CSV has columns id, entity_name, video_plays, unit, captured_at, previous and change_percent. It matches the built-in expected flags file for examples/studio_reel_sample.csv.",
+    "Run python3 reelops.py budget <workbook.csv> --set minutes_saved=5 --set monthly_expenses_usd=50 for the raw-grid time budget formula =B2*B3/60*B4-B5. Only + - * / and parentheses are accepted.",
+    "Serve results locally with python3 reelops.py serve <observations.csv> --port 8765. Routes are GET /health, /schema, /summary, /observations, /observations/{id}, /series and /changes. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The starter does not download Instagram videos, scrape Instagram, call external services or use cookies. The paid pack reviews exported video-play counts and does not include a live feed, scraper, downloader, scheduled sync or connected Google Sheets integration. Sample rows are fictional."
+  ]
+}
