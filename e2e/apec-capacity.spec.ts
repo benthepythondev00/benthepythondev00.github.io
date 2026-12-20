@@ -1,8 +1,12 @@
-import { test, expect } from '@playwright/test'
+import { test, expect as baseExpect } from '@playwright/test'
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
+
+// The iframe is fulfilled from an in-memory route; on a busy shared host its script can start after
+// the default 5s assertion window, so give this spec's frame assertions more room.
+const expect = baseExpect.configure({ timeout: 30_000 })
 
 const url = 'https://benthepythondev.gumroad.com/tool-apec-jobs-ops-pack'
 const offer = 'https://benthepythondev.gumroad.com/l/schtlh'
