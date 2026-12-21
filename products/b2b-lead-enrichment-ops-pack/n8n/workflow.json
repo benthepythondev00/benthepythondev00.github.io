@@ -1,0 +1,189 @@
+{
+  "name": "Review B2B account enrichment coverage changes in CSV snapshots",
+  "active": false,
+  "nodes": [
+    {
+      "id": "note-overview",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -460,
+        -140
+      ],
+      "parameters": {
+        "content": "### How it works\nThis workflow reviews recurring B2B account enrichment coverage snapshots exported as CSV. It validates each row, groups complete-account counts by cohort id and unit, orders each series by timestamp, and flags consecutive moves that meet or exceed your percentage threshold. Conflicting counts at the same timestamp stop the run so silent data errors never slip through.\n\n### Setup\nNo credentials or third-party accounts are needed. Open **Coverage settings** to inspect the built-in synthetic CSV covering three account cohorts, then click **Test workflow**. The default sample returns three flags (+20%, -25% and +150%) and skips flat or sub-threshold moves. Replace `csvText` with your own authorized CSV using the same cohort definition where every complete account has both a domain and an industry.\n\n### Customization\nAdjust `minimumPercent` (default 10), `changeFilter` (`any`, `increase` or `decrease`), `cohortKeyword` (substring filter on `entity_name` or `id`), `minCompleteAccounts` (floor on current count) and `maxAbsChangePercent` (outlier cap, 0 disables). Replace **Coverage settings** with a file or spreadsheet node to feed live exports.",
+        "height": 520,
+        "width": 380,
+        "color": 7
+      }
+    },
+    {
+      "id": "note-inputs",
+      "name": "Input section",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        40
+      ],
+      "parameters": {
+        "content": "## 1. Trigger and coverage settings\nManual trigger plus one Edit Fields node holding threshold, filter options and the input CSV.",
+        "height": 120,
+        "width": 500,
+        "color": 4
+      }
+    },
+    {
+      "id": "note-logic",
+      "name": "Validation and flagging section",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        560,
+        40
+      ],
+      "parameters": {
+        "content": "## 2. Validate snapshots and flag changes\nParse RFC-4180 CSV rows, verify timestamps and positive counts, then flag material shifts per cohort.",
+        "height": 120,
+        "width": 520,
+        "color": 5
+      }
+    },
+    {
+      "id": "node-trigger",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        40,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-settings",
+      "name": "Coverage settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        300,
+        240
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-min-percent",
+              "name": "minimumPercent",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "set-max-abs",
+              "name": "maxAbsChangePercent",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "set-min-complete",
+              "name": "minCompleteAccounts",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "set-change-filter",
+              "name": "changeFilter",
+              "value": "any",
+              "type": "string"
+            },
+            {
+              "id": "set-cohort-keyword",
+              "name": "cohortKeyword",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "set-csv-text",
+              "name": "csvText",
+              "value": "id,entity_name,complete_accounts,unit,captured_at\npartner-list-1,Partner list 1,400,accounts,2026-01-01T09:00:00Z\npartner-list-1,Partner list 1,480,accounts,2026-01-02T09:00:00Z\npartner-list-1,Partner list 1,480,accounts,2026-01-03T09:00:00Z\npartner-list-1,Partner list 1,360,accounts,2026-01-04T09:00:00Z\nenterprise-list-2,Enterprise ABM cohort,200,accounts,2026-01-01T09:00:00Z\nenterprise-list-2,Enterprise ABM cohort,210,accounts,2026-01-02T09:00:00Z\npartner-list-3,Agency partner list,100,accounts,2026-01-01T09:00:00Z\npartner-list-3,Agency partner list,250,accounts,2026-01-02T09:00:00Z",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-parse",
+      "name": "Parse and validate snapshots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        580,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = String(($input.all()[0]?.json?.csvText ?? '')).replace(/^\\uFEFF/, '');\nif (!raw.trim()) {\n  throw new Error('csvText is empty');\n}\n\nfunction parseCsv(text) {\n  const rows = [];\n  let row = [];\n  let field = '';\n  let inQuotes = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (inQuotes) {\n      if (ch === '\"') {\n        if (text[i + 1] === '\"') {\n          field += '\"';\n          i++;\n        } else {\n          inQuotes = false;\n        }\n      } else {\n        field += ch;\n      }\n    } else if (ch === '\"') {\n      inQuotes = true;\n    } else if (ch === ',') {\n      row.push(field);\n      field = '';\n    } else if (ch === '\\n') {\n      row.push(field);\n      if (row.some((cell) => cell.trim() !== '')) rows.push(row);\n      row = [];\n      field = '';\n    } else if (ch === '\\r') {\n      continue;\n    } else {\n      field += ch;\n    }\n  }\n  if (inQuotes) {\n    throw new Error('CSV contains an unclosed quote');\n  }\n  if (field.length > 0 || row.length > 0) {\n    row.push(field);\n    if (row.some((cell) => cell.trim() !== '')) rows.push(row);\n  }\n  return rows;\n}\n\nconst table = parseCsv(raw);\nif (table.length < 2) {\n  throw new Error('csvText needs a header row and at least one data row');\n}\n\nconst headers = table[0].map((h) => h.trim().toLowerCase());\nconst required = ['id', 'complete_accounts', 'unit', 'captured_at'];\nfor (const col of required) {\n  if (!headers.includes(col)) {\n    throw new Error(`CSV is missing required column: ${col}`);\n  }\n}\n\nconst idx = Object.fromEntries(headers.map((h, i) => [h, i]));\nconst isoWithZone = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/;\nconst out = [];\n\nfor (let r = 1; r < table.length; r++) {\n  const cells = table[r];\n  if (cells.length !== headers.length) {\n    throw new Error(`Row ${r + 1} has ${cells.length} values; expected ${headers.length}`);\n  }\n  const id = cells[idx.id].trim();\n  if (!id) throw new Error(`Row ${r + 1}: id is required`);\n  const entityName = idx.entity_name !== undefined && cells[idx.entity_name].trim() ? cells[idx.entity_name].trim() : id;\n  const completeAccounts = Number(cells[idx.complete_accounts].trim());\n  if (!Number.isFinite(completeAccounts) || completeAccounts <= 0) {\n    throw new Error(`Row ${r + 1}: complete_accounts must be a positive number`);\n  }\n  const unit = cells[idx.unit].trim();\n  if (!unit) throw new Error(`Row ${r + 1}: unit is required`);\n  const capturedRaw = cells[idx.captured_at].trim();\n  const ts = Date.parse(capturedRaw);\n  if (!isoWithZone.test(capturedRaw) || !Number.isFinite(ts)) {\n    throw new Error(`Row ${r + 1}: captured_at must be an ISO 8601 timestamp with time zone`);\n  }\n  out.push({\n    json: {\n      id,\n      entity_name: entityName,\n      complete_accounts: completeAccounts,\n      unit,\n      captured_at: new Date(ts).toISOString(),\n    },\n  });\n}\n\nreturn out;\n"
+      }
+    },
+    {
+      "id": "node-flag",
+      "name": "Flag coverage changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        860,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const cfg = $('Coverage settings').first().json;\nconst minimumPercent = Number(cfg.minimumPercent ?? 10);\nif (!Number.isFinite(minimumPercent) || minimumPercent < 0) {\n  throw new Error('minimumPercent must be a number of 0 or more');\n}\nconst maxAbsChangePercent = Number(cfg.maxAbsChangePercent ?? 0);\nif (!Number.isFinite(maxAbsChangePercent) || maxAbsChangePercent < 0) {\n  throw new Error('maxAbsChangePercent must be a number of 0 or more');\n}\nconst minCompleteAccounts = Number(cfg.minCompleteAccounts ?? 0);\nif (!Number.isFinite(minCompleteAccounts) || minCompleteAccounts < 0) {\n  throw new Error('minCompleteAccounts must be a number of 0 or more');\n}\nconst changeFilter = String(cfg.changeFilter ?? 'any').trim().toLowerCase();\nif (!['any', 'increase', 'decrease'].includes(changeFilter)) {\n  throw new Error('changeFilter must be any, increase or decrease');\n}\nif (cfg.cohortKeyword !== undefined && typeof cfg.cohortKeyword !== 'string') {\n  throw new Error('cohortKeyword must be a string');\n}\nconst cohortKeyword = String(cfg.cohortKeyword ?? '').trim().toLowerCase();\n\nconst series = new Map();\nfor (const { json: row } of $input.all()) {\n  const value = Number(row.complete_accounts);\n  const time = Date.parse(row.captured_at);\n  if (!String(row.id || '').trim() || !String(row.unit || '').trim() || !Number.isFinite(time) || !Number.isFinite(value) || value <= 0) {\n    throw new Error('Check id, unit, captured_at and positive complete_accounts');\n  }\n  const key = JSON.stringify([row.id, row.unit]);\n  if (!series.has(key)) series.set(key, new Map());\n  const points = series.get(key);\n  if (points.has(time) && points.get(time).value !== value) {\n    throw new Error('Conflicting observations at one time');\n  }\n  points.set(time, { value, row });\n}\n\nconst results = [];\nfor (const points of series.values()) {\n  const sorted = [...points].sort((a, b) => a[0] - b[0]);\n  for (let i = 1; i < sorted.length; i++) {\n    const previous = sorted[i - 1][1].value;\n    const { value, row } = sorted[i][1];\n    const change = (100 * (value - previous)) / previous;\n    const absChange = Math.abs(change);\n    if (absChange < minimumPercent) continue;\n    if (maxAbsChangePercent > 0 && absChange > maxAbsChangePercent) continue;\n    if (value < minCompleteAccounts) continue;\n    const direction = change > 0 ? 'up' : 'down';\n    if (changeFilter === 'increase' && direction !== 'up') continue;\n    if (changeFilter === 'decrease' && direction !== 'down') continue;\n    if (cohortKeyword) {\n      const haystack = `${row.entity_name || ''} ${row.id || ''}`.toLowerCase();\n      if (!haystack.includes(cohortKeyword)) continue;\n    }\n    results.push({\n      json: {\n        ...row,\n        previous,\n        current: value,\n        change_percent: +change.toFixed(2),\n        direction,\n      },\n    });\n  }\n}\n\nreturn results;\n"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Coverage settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coverage settings": {
+      "main": [
+        [
+          {
+            "node": "Parse and validate snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and validate snapshots": {
+      "main": [
+        [
+          {
+            "node": "Flag coverage changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "n8n-template-b2b-lead-enrichment-ops-pack"
+  }
+}
