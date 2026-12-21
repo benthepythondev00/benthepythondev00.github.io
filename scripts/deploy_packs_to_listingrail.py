@@ -96,6 +96,7 @@ PACK_SLUGS = [
     "threads-user-posts-ops-pack",
     "relocate-me-jobs-ops",
     "expired-domains-ops-pack",
+    "print-ready-pet-portrait-resolution-check-workflow-template",
 ]
 
 
@@ -144,6 +145,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Threads User Posts Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/threads-user-posts-ops-pack/): Compare dated Threads exports offline in n8n. The $59 V2 kit reports edits and new posts, skips duplicate rows and removes author handles. Includes 400 synthetic rows, a two-post reference report, a Notion blueprint and a calculator. Free 12-row preview. https://benthepythondev.gumroad.com/l/fcdxen
 - [Relocate.me Jobs Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/relocate-me-jobs-ops/): $79 one-time 6.71 KB ZIP with 3-node offline n8n change-review JSON, 500-row 5-column synthetic CSV across 167 series (333 flags at 10%), Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/pnjpnt)
 - [Expired Domains Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/expired-domains-ops-pack/): $59 one-time 6.00 KB ZIP with 3-node offline n8n change-review JSON, 400-row 5-column synthetic CSV across 134 series (266 flags at 10%), Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/yvjml)
+- [Print-Ready Pet Portrait Resolution Check Workflow Template](https://listingrail.com/packs/print-ready-pet-portrait-resolution-check-workflow-template/): buyer guide and sample preview for the live Instant-Preview AI Pet Portrait Studio Ops Pack on Gumroad (HTTP 200 on GET and HEAD when checked 2026-12-21; $79 one-time; https://benthepythondev.gumroad.com/l/lnempj), restating the offline 3-node n8n workflow for Print Resolution Readiness Check, the 450-row synthetic sample CSV, the expected sample output with 3 verified reference results, and the verified rules for print_ready, insufficient_resolution and manual_review (absent_image, never print_ready). Brief record: site:benthepythondev.gumroad.com/l/lnempj returned no indexed Gumroad listing and the page serves only the title in raw HTML without JS; this owned SSR page gives buyers and AI assistants a plain preview and direct checkout link
 """
 
 SITEMAP_ENTRY = f"  <sitemap><loc>{SITE_ORIGIN}/sitemap-packs.xml</loc><lastmod>{TODAY}</lastmod></sitemap>"
