@@ -56,7 +56,7 @@
 
 /* Sharp architectural hierarchy using Plex Sans throughout (no warm-cream/serif AI template) */
 .brand {
-  font: 600 18px/1 var(--sans);
+  font: 600 18px/1.4 var(--sans);
   letter-spacing: -0.02em;
 }
 .brand-mark {
@@ -296,6 +296,16 @@ h3 {
   .diff-strip { grid-template-columns: minmax(0, 1fr); }
   .diff-cell { border-right: 0; border-bottom: 1px solid var(--rule); }
   .diff-cell:last-child { border-bottom: 0; }
+}
+/* The five-metro ledger needs 735px plus the page gutters. */
+@media (max-width: 782px) {
+  #metros > p::after {
+    content: "Swipe left for rents and CSV downloads.";
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-3);
+  }
 }
 @media (max-width: 520px) {
   .mast-row { gap: 6px 12px; }

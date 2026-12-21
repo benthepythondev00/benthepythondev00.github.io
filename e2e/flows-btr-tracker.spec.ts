@@ -83,6 +83,26 @@ test('@live BTR hub renders all 5 metros with real snapshot counts, sortable tab
   await snap(page, 'hub', [1440, 390], true)
 })
 
+test('@live BTR ledger signals hidden columns and scrolls to the CSV links on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/btr-tracker/')
+  const ledger = page.getByRole('region', { name: 'Five metro BTR comparison table' })
+  const cue = () => page.locator('#metros > p').evaluate(p => getComputedStyle(p, '::after').content)
+  await ledger.scrollIntoViewIfNeeded()
+  await expect(ledger).toHaveCSS('overflow-x', 'auto')
+  expect(await cue()).toMatch(/swipe left.*CSV/i)
+  const csv = ledger.getByRole('link', { name: '25-row CSV' }).first()
+  await expect(csv).not.toBeInViewport()
+  await ledger.hover()
+  await page.mouse.wheel(900, 0)
+  await expect(csv).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+
+  await page.setViewportSize({ width: 1440, height: 900 })
+  expect(await cue()).toBe('none')
+  expect(await ledger.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
+
 test('@live all 5 BTR metro pages match latest.json, have 25-row zero-login CSVs, and no PII', async ({ page }) => {
   const data = await snapshot(page)
   for (const m of data.metros) {
