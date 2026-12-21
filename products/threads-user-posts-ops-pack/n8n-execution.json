@@ -1,0 +1,151 @@
+{
+  "data": {
+    "resultData": {
+      "runData": {
+        "Run example": [
+          {
+            "startTime": 1797813495338,
+            "executionIndex": 0,
+            "source": [],
+            "hints": [],
+            "executionTime": 2,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {},
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Sample post snapshots": [
+          {
+            "startTime": 1797813495341,
+            "executionIndex": 1,
+            "source": [
+              {
+                "previousNode": "Run example",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 3028,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "post_id": "POST-101",
+                      "author_handle": "@alice_demo",
+                      "edit_timestamp": "2026-12-18T08:00:00Z",
+                      "text_version": "v1",
+                      "snapshot_date": "2026-12-18"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "post_id": "POST-101",
+                      "author_handle": "@alice_demo",
+                      "edit_timestamp": "2026-12-19T07:30:00Z",
+                      "text_version": "v2",
+                      "snapshot_date": "2026-12-19"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "post_id": "POST-101",
+                      "author_handle": "@alice_demo",
+                      "edit_timestamp": "2026-12-19T07:30:00Z",
+                      "text_version": "v2",
+                      "snapshot_date": "2026-12-19"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "post_id": "POST-102",
+                      "author_handle": "@bob_demo",
+                      "edit_timestamp": "2026-12-19T09:00:00Z",
+                      "text_version": "v1",
+                      "snapshot_date": "2026-12-19"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Diff posts, suppress duplicates & redact authors": [
+          {
+            "startTime": 1797813498369,
+            "executionIndex": 2,
+            "source": [
+              {
+                "previousNode": "Sample post snapshots",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 59,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "post_id": "POST-101",
+                      "event_type": "edited_post",
+                      "previous_version": "v1",
+                      "current_version": "v2",
+                      "edit_timestamp": "2026-12-19T07:30:00Z",
+                      "author_redacted": true,
+                      "duplicates_suppressed": 1
+                    }
+                  },
+                  {
+                    "json": {
+                      "post_id": "POST-102",
+                      "event_type": "new_post",
+                      "previous_version": null,
+                      "current_version": "v1",
+                      "edit_timestamp": "2026-12-19T09:00:00Z",
+                      "author_redacted": true,
+                      "duplicates_suppressed": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "lastNodeExecuted": "Diff posts, suppress duplicates & redact authors"
+    }
+  },
+  "mode": "cli",
+  "startedAt": "2026-12-21T00:38:15.333Z",
+  "stoppedAt": "2026-12-21T00:38:18.429Z",
+  "storedAt": "db",
+  "status": "success",
+  "finished": true
+}

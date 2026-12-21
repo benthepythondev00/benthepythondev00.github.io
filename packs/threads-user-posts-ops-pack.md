@@ -1,39 +1,33 @@
-# Threads User Posts Ops Pack ($59 One-Time)
+# Threads User Posts Ops Pack
 
-> Owned-domain Pinterest Product & Article Rich Pin landing page, 2:3 visual search catalog, ungated 12-row sample CSV, and live 3-node n8n change-review simulator for the **Threads User Posts Ops Pack** ($59 one-time ZIP on Gumroad).
+Compare two Threads exports offline in n8n. Find new and edited posts, skip duplicate snapshots and remove author handles from the report.
 
-- Canonical Product Rich Pin URL: https://listingrail.com/packs/threads-user-posts-ops-pack/
-- Canonical Setup Guide (Article Rich Pin): https://listingrail.com/packs/threads-user-posts-ops-pack/guide/
-- Ungated 12-row Sample CSV: https://listingrail.com/packs/threads-user-posts-ops-pack/sample_observations.csv
-- Gumroad Checkout ($59 one-time, EU VAT handled by Gumroad MoR): https://benthepythondev.gumroad.com/l/fcdxen
-- Free MIT CLI Companion: https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter
-- Public Postman Collection v2.1: https://www.postman.com/benthepythondev0/threads-user-posts-ops-pack-starter/overview
-- Related Live Apify Collector (separate product): https://apify.com/benthepythondev/threads-user-posts-scraper
-- Pinterest Catalog Feeds:
-  - CSV: https://listingrail.com/packs/threads-user-posts-ops-pack/pinterest-catalog.csv
-  - RSS/XML: https://listingrail.com/packs/threads-user-posts-ops-pack/catalog.xml
-  - JSON Manifest: https://listingrail.com/packs/threads-user-posts-ops-pack/pinterest-catalog.json
+[Product and simulator](https://listingrail.com/packs/threads-user-posts-ops-pack/) | [n8n guide](https://listingrail.com/packs/threads-user-posts-ops-pack/guide/) | [12-row CSV](https://listingrail.com/packs/threads-user-posts-ops-pack/sample_observations.csv)
+[Gumroad, $59 once](https://benthepythondev.gumroad.com/l/fcdxen)
 
-## Verified ZIP Contents (5.91 KB, 5 Files)
+Open `V2-threads-user-posts-ops-pack.zip` (5,195 bytes, six files). Keep the original ZIP for reference.
 
-1. `threads-user-posts-ops-pack_workflow.json`: 3 connected n8n nodes (`Run example` -> `Sample observations` -> `Flag material changes`) with offline JavaScript validation, `minimumPercent = 10`, and same-timestamp conflict error guard.
-2. `threads-user-posts-ops-pack_sample_400.csv`: 400 synthetic observations across 5 columns (`id, entity_name, metric_value, currency, captured_at`) for immediate schema checks.
-3. `NOTION_TEMPLATE.md`: Pre-structured Master Dashboard outline with `Table`, `Pipeline`, and `Alerts` views.
-4. `threads-user-posts-ops-pack_calculator.csv`: Editable capacity and monthly savings spreadsheet (`C6 = C2*C4/60`, `C7 = C6*C3-C5`; 600 records/mo, $65/hr, 1 min/row, $50/mo cost -> 10.0 hrs/mo, $600 net/mo, 2.95-day payback, $7,141 Year-1 net).
-5. `PLAYBOOK.md`: Manual test steps with expected +10.00% and -25.45% sample output and rollout instructions for your own data.
+# Threads User Posts Ops Pack — Version 2 Domain Workflow Refresh
 
-## Explicit Limits
+Start with this V2 archive. The original archive remains attached for reference.
 
-- All 400 sample rows are synthetic schema test records, not real Threads posts.
-- No live Threads scraping, Meta API tokens, cookies, or third-party data licenses are included in the ZIP.
-- Independent third-party workflow pack created with AI tools and verified in code; not affiliated with Meta Platforms, Inc. or Threads.
+# Threads User Posts Ops Pack — Setup Playbook
 
-## Verified Dec 18, 2026 Year-1 Cost Comparison
+- Vertical: `dev_data`
+- Bundle format: `domain_workflow_v2` (`threads_posts_change_redacted` v2.0)
+- Included workflow: `threads-user-posts-ops-pack_workflow_v2.json` (inactive n8n workflow — run manually without credentials)
+- Included dataset: `threads-user-posts-ops-pack_sample_400.csv` (400 synthetic rows; columns: `post_id, author_handle, edit_timestamp, text_version, snapshot_date`)
+- Expected sample output: `threads-user-posts-ops-pack_expected_output.json` (2 verified output items)
+- Included Notion blueprint: `NOTION_TEMPLATE.md`
+- Included spreadsheet calculator: `threads-user-posts-ops-pack_calculator.csv`
 
-| Option | Billing | Year-1 Spend |
-| --- | --- | --- |
-| Threads User Posts Ops Pack | $59 one-time ZIP | $59 |
-| Brand24 Individual (3 keywords) | $199/mo billed annually | $2,388 |
-| Sprout Social Standard (1 seat, 5 profiles) | $199/seat/mo billed annually | $2,388 |
-| Sprout Social Professional (1 seat) | $299/seat/mo billed annually | $3,588 |
-| Brand24 Pro / Sprout Social Advanced | $399/mo billed annually | $4,788 |
+## Domain Rules & Edge-Case Handling
+- Deduplicates identical `(post_id, edit_timestamp, text_version)` snapshots and rejects conflicting same-day versions.
+- Redacts `author_handle` from every emitted item (`author_redacted: true`).
+
+## Quickstart
+1. Open n8n and import `threads-user-posts-ops-pack_workflow_v2.json`. Leave the workflow inactive.
+2. Run `Sample post snapshots` -> `Diff posts, suppress duplicates & redact authors` manually without credentials and compare output with `threads-user-posts-ops-pack_expected_output.json`.
+3. Replace `Sample post snapshots` with a CSV reader using `threads-user-posts-ops-pack_sample_400.csv` or your own authorized export mapped to columns: `post_id, author_handle, edit_timestamp, text_version, snapshot_date`.
+4. Import the calculator CSV with formula evaluation enabled and replace C2 to C5 with your own measured numbers.
+5. All posts and handles are synthetic. No Threads API credentials or live scraping automation is included. No live feed, credentials, or vendor integration is included.

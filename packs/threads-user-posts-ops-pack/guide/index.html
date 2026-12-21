@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3-Node Offline n8n Setup Guide: Threads User Posts Ops Pack</title>
-  <meta name="description" content="Import threads-user-posts-ops-pack_workflow.json into n8n, verify +10.00% and -25.45% flags offline, configure Notion views, and pair threads_ops.py CLI.">
+  <title>How to compare Threads post snapshots in n8n</title>
+  <meta name="description" content="Compare two Threads exports offline in n8n. Find new and edited posts, skip duplicate snapshots and remove author handles from the report.">
   <link rel="canonical" href="https://listingrail.com/packs/threads-user-posts-ops-pack/guide/">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="pinterest-rich-pin" content="true">
@@ -12,25 +12,25 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Listingrail">
   <meta property="og:url" content="https://listingrail.com/packs/threads-user-posts-ops-pack/guide/">
-  <meta property="og:title" content="3-Node Offline n8n Setup Guide for Threads User Posts Ops Pack">
-  <meta property="og:description" content="Step-by-step rollout guide covering offline n8n dry-run validation, CSV reader swap, timestamp conflict guards, Notion views, and the free MIT threads_ops.py CLI.">
+  <meta property="og:title" content="How to compare Threads post snapshots in n8n">
+  <meta property="og:description" content="Compare two Threads exports offline in n8n. Find new and edited posts, skip duplicate snapshots and remove author handles from the report.">
   <meta property="og:image" content="https://listingrail.com/packs/threads-user-posts-ops-pack/pin-threads-n8n-flow-2x3.png">
   <meta property="og:image:secure_url" content="https://listingrail.com/packs/threads-user-posts-ops-pack/pin-threads-n8n-flow-2x3.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1400">
   <meta property="og:image:height" content="2100">
-  <meta property="og:image:alt" content="Vertical 2:3 dark architectural schematic of the 3-node offline n8n pipeline from Run example through Sample observations to Flag material changes with conflict guard and MIT CLI tools">
+  <meta property="og:image:alt" content="Three n8n nodes run the sample, load four snapshots and produce two results without author handles.">
   <meta property="article:author" content="Ben (benthepythondev)">
   <meta property="article:section" content="Social &amp; Dev-Data Ops">
   <meta property="article:published_time" content="2026-12-18T00:00:00Z">
-  <meta property="article:modified_time" content="2026-12-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-21">
   <meta property="article:tag" content="n8n workflow">
   <meta property="article:tag" content="Threads post analytics">
   <meta property="article:tag" content="CSV change detection">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="3-Node Offline n8n Setup Guide for Threads User Posts Ops Pack">
-  <meta name="twitter:description" content="Run offline change detection in n8n, enforce timestamp conflict guards, and map flagged Threads post metrics into Notion.">
+  <meta name="twitter:title" content="How to compare Threads post snapshots in n8n">
+  <meta name="twitter:description" content="Compare two Threads exports offline in n8n. Find new and edited posts, skip duplicate snapshots and remove author handles from the report.">
   <meta name="twitter:image" content="https://listingrail.com/packs/threads-user-posts-ops-pack/pin-threads-n8n-flow-2x3.png">
 
   <link rel="icon" href="/favicon.ico">
@@ -45,8 +45,8 @@
     {
       "@type": "Article",
       "@id": "https://listingrail.com/packs/threads-user-posts-ops-pack/guide/#article",
-      "headline": "3-Node Offline n8n Setup Guide for Threads User Posts Ops Pack",
-      "description": "Step-by-step rollout manual for importing threads-user-posts-ops-pack_workflow.json into n8n, verifying +10.00% and -25.45% flags offline, handling conflict errors, configuring Notion views, and pairing the free MIT threads_ops.py CLI.",
+      "headline": "How to compare Threads post snapshots in n8n",
+      "description": "Run the offline sample and check the new and edited posts against the included JSON. No API credentials required.",
       "author": {
         "@type": "Person",
         "name": "Ben (benthepythondev)",
@@ -57,23 +57,23 @@
         "name": "Listingrail",
         "url": "https://listingrail.com"
       },
-      "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "datePublished": "2026-12-18T00:00:00Z",
+      "dateModified": "2026-12-21",
       "mainEntityOfPage": "https://listingrail.com/packs/threads-user-posts-ops-pack/guide/",
       "image": "https://listingrail.com/packs/threads-user-posts-ops-pack/pin-threads-n8n-flow-2x3.png"
     },
     {
       "@type": "TechArticle",
       "@id": "https://listingrail.com/packs/threads-user-posts-ops-pack/guide/#tech",
-      "headline": "Threads User Posts Ops Pack n8n JSON Import, Conflict Guard & CLI Integration",
+      "headline": "Threads post comparison and author redaction in n8n",
       "proficiencyLevel": "Intermediate",
       "dependencies": "n8n (self-hosted or cloud), optional Python 3.9+ for threads_ops.py CLI",
       "author": {
         "@type": "Person",
         "name": "Ben (benthepythondev)"
       },
-      "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "datePublished": "2026-12-18T00:00:00Z",
+      "dateModified": "2026-12-21",
       "mainEntityOfPage": "https://listingrail.com/packs/threads-user-posts-ops-pack/guide/"
     },
     {
@@ -109,8 +109,8 @@
     {
       "@type": "ImageObject",
       "@id": "https://listingrail.com/packs/threads-user-posts-ops-pack/guide/#pin",
-      "name": "3-Node Offline n8n Threads Post Metric Pipeline & threads_ops.py CLI Guide",
-      "description": "Vertical 2:3 dark architectural schematic of the 3-node offline n8n pipeline from Run example through Sample observations to Flag material changes with conflict guard and MIT CLI tools",
+      "name": "How to compare Threads post snapshots in n8n",
+      "description": "Three n8n nodes run the sample, load four snapshots and produce two results without author handles.",
       "contentUrl": "https://listingrail.com/packs/threads-user-posts-ops-pack/pin-threads-n8n-flow-2x3.png",
       "url": "https://listingrail.com/packs/threads-user-posts-ops-pack/guide/?utm_source=pinterest&utm_medium=visual_pin&utm_campaign=threads-user-posts-ops-pack&utm_content=pin_threads_n8n_flow",
       "width": 1400,
@@ -183,7 +183,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) 320px;
       gap: 48px;
-      padding: 52px 0 72px;
+      padding-block: 52px 72px;
       align-items: start;
     }
     .article-grid > * { min-width: 0; }
@@ -249,7 +249,7 @@
     }
     .btn-outline {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 42px; padding: 0 16px;
+      min-height: 44px; padding: 0 16px;
       border: 1px solid var(--ink); color: var(--ink);
       font-weight: 700; font-size: 14px; text-decoration: none;
     }
@@ -264,6 +264,12 @@
     @media (max-width: 860px) {
       .article-grid { grid-template-columns: minmax(0, 1fr); }
       .aside-card { position: static; }
+      .wrap { padding-inline: 18px; }
+      .article-grid { padding-block: 32px 48px; }
+      .nav-right { gap: 6px 14px; }
+      .nav-right a { display: inline-flex; align-items: center; min-height: 44px; }
+      .nav-right .btn-primary { padding-inline: 12px; }
+      .top-nav-inner { gap: 6px; }
     }
   </style>
 </head>
@@ -275,7 +281,7 @@
       <a class="brand" href="../">Threads User Posts Ops Pack</a>
       <div class="nav-right">
         <a href="../#simulator">Simulator</a>
-        <a href="../#visual-catalog">Visual pins</a>
+        <a href="../#visual-catalog">Posters</a>
         <a href="../sample_observations.csv" download="sample_observations.csv">Free CSV</a>
         <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/fcdxen" data-gumroad-checkout data-pack-slug="threads-user-posts-ops-pack" data-pack-price="59">Get pack $59</a>
       </div>
@@ -284,78 +290,65 @@
 
   <main class="wrap article-grid">
     <article>
-      <h1>3-node offline n8n setup guide for Threads post metrics</h1>
-      <div class="meta-line">By Ben (benthepythondev) | Updated 2026-12-18 | Offline n8n + MIT Python CLI</div>
+      <h1>How to compare Threads post snapshots in n8n</h1>
+      <div class="meta-line">By Ben | Updated <time datetime="2026-12-21">21 Dec 2026</time></div>
+      <p>Run the V2 workflow manually to find new and edited posts. Start with the four built-in rows.
+        You can verify the report without API keys or a live Threads account.</p>
 
-      <p>
-        This guide walks through importing <code>threads-user-posts-ops-pack_workflow.json</code> into your n8n
-        workspace, running the built-in offline verification without API credentials, connecting your own Threads
-        CSV exports, and wiring flagged rows into Notion and the free MIT <code>threads_ops.py</code> CLI.
-      </p>
-
-      <h2>1. Import and verify the 3-node workflow offline</h2>
-      <ol>
-        <li>Download and unzip the 5.91 KB Gumroad archive (<code>threads-user-posts-ops-pack.zip</code>).</li>
-        <li>In n8n, open <strong>Workflows -&gt; Import from File</strong> and select <code>threads-user-posts-ops-pack_workflow.json</code>.</li>
-        <li>Click <strong>Test workflow</strong> on <strong>Run example</strong>. Zero credentials or external network calls are used.</li>
-        <li>Inspect Node 3 (<strong>Flag material changes</strong>): confirm exactly two output items appear for <code>threads-demo-1</code>, showing <code>+10.00%</code> (100 to 110) and <code>-25.45%</code> (110 to 82).</li>
-      </ol>
-
-      <h2>2. Understand the 5-column schema and conflict guard</h2>
-      <p>
-        Every incoming row must provide <code>id</code>, <code>entity_name</code>, <code>metric_value</code> (strictly greater than zero),
-        <code>currency</code>, and an ISO-8601 UTC <code>captured_at</code> timestamp. Node 3 groups records by
-        <code>[id, currency]</code> and sorts chronologically before computing consecutive percent changes.
-      </p>
-      <p>
-        If an upstream export sends two different values for the same <code>[id, currency]</code> at the exact same
-        timestamp, Node 3 halts with <code>Conflicting observations at one time</code>. That prevents silent overwrites
-        from corrupting downstream Notion alert ratios.
-      </p>
-
-      <h2>3. Pair with the free MIT threads_ops.py starter CLI</h2>
-      <p>
-        When starting from raw post exports (<code>likes</code>, <code>replies</code>, <code>reposts</code>,
-        <code>quotes</code>, <code>shares</code>, <code>views</code>), run the free MIT companion CLI first to audit
-        post engagement rates and check payback numbers:
-      </p>
-      <pre>git clone https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter.git
-cd threads-user-posts-ops-pack-starter
-python3 threads_ops.py audit examples/threads_posts.csv --as-of 2026-12-15 --csv reports/audit.csv --md reports/summary.md
-python3 threads_ops.py changes examples/pack_schema_sample.csv --threshold 10 --json reports/changes.json
-python3 threads_ops.py payback</pre>
-
-      <h2>4. Wire Notion views and production inputs</h2>
+      <h2>1. Open the V2 archive</h2>
+      <p>Unzip <code>V2-threads-user-posts-ops-pack.zip</code> (5,195 bytes, six files). Keep the original ZIP for reference.
+        In n8n, use <strong>Import from File</strong> to open <code>threads-user-posts-ops-pack_workflow_v2.json</code>.
+        Leave the workflow inactive.</p>
+      <h2>2. Check both results</h2>
+      <p>Start <strong>Run example</strong>. The <strong>Sample post snapshots</strong> node passes four rows
+        to <strong>Diff posts, suppress duplicates &amp; redact authors</strong>.</p>
       <ul>
-        <li>Create the Master Dashboard database from <code>NOTION_TEMPLATE.md</code> with three views: <strong>Table</strong>, <strong>Pipeline</strong>, and <strong>Alerts</strong>.</li>
-        <li>Replace Node 1 (Manual Trigger) with a Schedule Trigger and replace Node 2 (Sample observations) with your own CSV Read Binary File node, Google Sheets node, or local <code>threads_ops.py serve</code> HTTP endpoint.</li>
-        <li>Keep <code>minimumPercent = 10</code> during week one, then tune to 15% or 25% if high-velocity accounts create too many routine alerts.</li>
+        <li><strong>POST-101</strong> changed from v1 to v2. One duplicate was suppressed.</li>
+        <li><strong>POST-102</strong> is new at v1. No duplicates were suppressed.</li>
       </ul>
+      <p>Compare the output with <code>threads-user-posts-ops-pack_expected_output.json</code>. Both results should have
+        <code>author_redacted: true</code> and omit <code>author_handle</code>.
+        <a href="../#simulator">Try the same example in your browser</a>.</p>
 
-      <h2>Explicit boundaries</h2>
-      <p>
-        Neither the $59 ZIP nor the MIT CLI scrapes Threads or stores Meta cookies. For optional live public post collection,
-        pair your workflow separately with your own approved export or the standalone
-        <a href="https://apify.com/benthepythondev/threads-user-posts-scraper" target="_blank" rel="noopener">Apify Threads User Posts Scraper</a>.
-      </p>
+      <h2>3. Compare two dates</h2>
+      <p>Replace the sample node with a CSV reader that sends one item per row.
+        Start with the <a href="../sample_observations.csv" download="sample_observations.csv">12-row excerpt</a>
+        or the full 400-row synthetic CSV, then use an authorized export.</p>
+      <ul>
+        <li><code>post_id</code> identifies the same post across dates.</li>
+        <li><code>author_handle</code> stays in your input. Protect the original CSV.</li>
+        <li><code>edit_timestamp</code> records the edit time in ISO 8601 format.</li>
+        <li><code>text_version</code> identifies the revision, such as v2.</li>
+        <li><code>snapshot_date</code> is the observation day in YYYY-MM-DD format.</li>
+      </ul>
+      <p>The workflow compares the two latest snapshot dates. A change to either the version or edit
+        time counts as an edit. Identical rows on one day count once. Resolve different versions or edit
+        times for the same post on the same day before retrying. Unchanged and missing posts are omitted.</p>
+      <h2>4. Review the report</h2>
+      <p>Use the Notion blueprint to set up New Posts, Edited Posts and Duplicate Suppression.
+        Import the calculator CSV with formulas enabled. Replace cells C2 through C5 with your own
+        volumes, rates, time savings and costs. No live feed or automatic Notion sync is included.</p>
+      <p>The separate <a href="https://github.com/benthepythondev00/threads-user-posts-ops-pack-starter">MIT starter</a> and
+        <a href="https://www.postman.com/benthepythondev0/threads-user-posts-ops-pack-starter/overview">Postman collection</a> analyze engagement.
+        Their input format differs from the V2 workflow.</p>
     </article>
 
     <aside class="aside-card">
       <picture>
         <source srcset="../pin-threads-n8n-flow-2x3.webp" type="image/webp">
-        <img src="../pin-threads-n8n-flow-2x3.png" alt="Vertical 2:3 dark architectural schematic of the 3-node offline n8n pipeline from Run example through Sample observations to Flag material changes with conflict guard and MIT CLI tools" width="1000" height="1500" fetchpriority="high">
+        <img src="../pin-threads-n8n-flow-2x3.png" alt="Three n8n nodes run the sample, load four snapshots and produce two results without author handles." width="1000" height="1500" fetchpriority="high">
       </picture>
       <div class="aside-actions">
         <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/fcdxen" data-gumroad-checkout data-pack-slug="threads-user-posts-ops-pack" data-pack-price="59">Get Threads Ops Pack ($59)</a>
-        <a class="btn-outline" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fthreads-user-posts-ops-pack%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Dvisual_pin%26utm_campaign%3Dthreads-user-posts-ops-pack%26utm_content%3Dpin_threads_n8n_flow&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fthreads-user-posts-ops-pack%2Fpin-threads-n8n-flow-2x3.png&amp;description=3-Node+Offline+n8n+Threads+Pipeline+%26+threads_ops.py+CLI+Guide+%7C+Step-by-step+setup+guide%3A+import+the+3-node+n8n+workflow%2C+verify+%2B10.00%25+and+-25.45%25+change+flags+offline+with+zero+API+keys%2C+enforce+same-timestamp+conflict+guards%2C+wire+Notion+Table%2FPipeline%2FAlerts+views%2C+and+pair+with+the+free+MIT+threads_ops.py+CLI+and+Postman+collection." target="_blank" rel="noopener">Save blueprint on Pinterest</a>
-        <a class="btn-outline" href="../">Back to Product Rich Pin</a>
+        <a class="btn-outline" href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Flistingrail.com%2Fpacks%2Fthreads-user-posts-ops-pack%2Fguide%2F%3Futm_source%3Dpinterest%26utm_medium%3Dvisual_pin%26utm_campaign%3Dthreads-user-posts-ops-pack%26utm_content%3Dpin_threads_n8n_flow&amp;media=https%3A%2F%2Flistingrail.com%2Fpacks%2Fthreads-user-posts-ops-pack%2Fpin-threads-n8n-flow-2x3.png&amp;description=How+to+compare+Threads+post+snapshots+in+n8n+%7C+Run+the+offline+sample+and+check+the+new+and+edited+posts+against+the+included+JSON.+No+API+credentials+required." target="_blank" rel="noopener">Save blueprint on Pinterest</a>
+        <a class="btn-outline" href="../">Back to the pack</a>
       </div>
     </aside>
   </main>
 
   <footer>
     <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-      <span>Threads User Posts Ops Pack Setup Guide | Listingrail (2026-12-18)</span>
+      <span>Threads User Posts Ops Pack Setup Guide | Listingrail (2026-12-21)</span>
       <span><a href="../">Product page</a> | <a href="../sample_observations.csv" download="sample_observations.csv">Sample CSV</a> | <a href="/packs/">All packs</a></span>
     </div>
   </footer>

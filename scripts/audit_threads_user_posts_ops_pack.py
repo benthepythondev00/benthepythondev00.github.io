@@ -76,7 +76,7 @@ def token() -> str:
 
 
 def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 120, method: str = "GET"):
-    h = {"User-Agent": "Mozilla/5.0 (compatible; ie-audit/1.0)"}
+    h = {"User-Agent": "Mozilla/5.0 (compatible; ie-audit/1.0)", "X-IE-Probe": "1"}
     if headers:
         h.update(headers)
     req = urllib.request.Request(url, headers=h, method=method)

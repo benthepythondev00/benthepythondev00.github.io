@@ -98,6 +98,27 @@ class BuildTest(unittest.TestCase):
 
 
 class AuditTest(unittest.TestCase):
+    def test_isolated_execution_matches_reviewed_nodes(self):
+        execution = json.loads((A.PACK / "n8n-execution.json").read_text())
+        self.assertEqual(execution["status"], "success")
+        self.assertTrue(execution["finished"])
+        self.assertEqual(set(execution["data"]), {"resultData"})
+        result = execution["data"]["resultData"]
+        self.assertEqual(result["lastNodeExecuted"], CFG["processNodeName"])
+        sample = list(csv.DictReader((A.PACK / f"{CFG['slug']}_sample_400.csv").read_text().splitlines()))
+        expected = {
+            "Run example": [{}],
+            CFG["sampleNodeName"]: sample[:4],
+            CFG["processNodeName"]: CFG["sampleExpectedOutput"],
+        }
+        self.assertEqual(result["runData"].keys(), expected.keys())
+        for node, rows in expected.items():
+            run, = result["runData"][node]
+            self.assertEqual(run["executionStatus"], "success")
+            items, = run["data"]["main"]
+            self.assertEqual([item["json"] for item in items], rows)
+
+
     def test_refreshed_bundle_passes_every_check(self):
         p = product()
         public = public_page_data(p)
