@@ -1,0 +1,75 @@
+{
+  "name": "Instant-Preview AI Pet Portrait Studio Ops Pack • Print Resolution Readiness Check",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample print orders",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"order_id\": \"ORD-1001\", \"image_present\": true, \"image_width_px\": 2400, \"image_height_px\": 3000, \"print_width_in\": 8, \"print_height_in\": 10, \"min_ppi\": 300}, {\"order_id\": \"ORD-1002\", \"image_present\": true, \"image_width_px\": 800, \"image_height_px\": 1000, \"print_width_in\": 8, \"print_height_in\": 10, \"min_ppi\": 300}, {\"order_id\": \"ORD-1003\", \"image_present\": false, \"image_width_px\": null, \"image_height_px\": null, \"print_width_in\": 8, \"print_height_in\": 10, \"min_ppi\": 300}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Check pixel dimensions & print PPI",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const NOTE = 'Pixel dimensions only; no visual or print quality inferred.';\nconst out = [];\nfor (const {json: row} of $input.all()) {\n  const orderId = String(row.order_id || '').trim();\n  const pw = Number(row.print_width_in);\n  const ph = Number(row.print_height_in);\n  const minPpi = Number(row.min_ppi);\n  if (!orderId || !Number.isFinite(pw) || pw <= 0 || !Number.isFinite(ph) || ph <= 0 || !Number.isFinite(minPpi) || minPpi <= 0) {\n    throw new Error('Require order_id and positive print_width_in, print_height_in, min_ppi');\n  }\n  const presentFlag = row.image_present;\n  const absentFlag = presentFlag === false || String(presentFlag).trim().toLowerCase() === 'false' || String(presentFlag).trim() === '0';\n  const rawW = row.image_width_px;\n  const rawH = row.image_height_px;\n  const w = rawW === '' || rawW === null || rawW === undefined ? NaN : Number(rawW);\n  const h = rawH === '' || rawH === null || rawH === undefined ? NaN : Number(rawH);\n  if (absentFlag || !Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) {\n    out.push({json: {\n      order_id: orderId, print_status: 'manual_review', reason: 'absent_image',\n      effective_ppi: null, required_min_ppi: minPpi, quality_note: NOTE,\n    }});\n    continue;\n  }\n  const directPpi = Math.min(w / pw, h / ph);\n  const rotatedPpi = Math.min(w / ph, h / pw);\n  const effectivePpi = +Math.max(directPpi, rotatedPpi).toFixed(2);\n  const ready = effectivePpi >= minPpi;\n  out.push({json: {\n    order_id: orderId,\n    print_status: ready ? 'print_ready' : 'insufficient_resolution',\n    reason: ready ? 'meets_dimension_threshold' : 'below_minimum_ppi',\n    effective_ppi: effectivePpi,\n    required_min_ppi: minPpi,\n    quality_note: NOTE,\n  }});\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample print orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample print orders": {
+      "main": [
+        [
+          {
+            "node": "Check pixel dimensions & print PPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-instant-preview-ai-pet-portrait-studio-ops-pack"
+  }
+}

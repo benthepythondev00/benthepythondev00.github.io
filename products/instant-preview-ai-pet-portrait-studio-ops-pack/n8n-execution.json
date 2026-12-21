@@ -1,0 +1,162 @@
+{
+  "data": {
+    "resultData": {
+      "runData": {
+        "Run example": [
+          {
+            "startTime": 1797826546986,
+            "executionIndex": 0,
+            "source": [],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {},
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Sample print orders": [
+          {
+            "startTime": 1797826546987,
+            "executionIndex": 1,
+            "source": [
+              {
+                "previousNode": "Run example",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "order_id": "ORD-1001",
+                      "image_present": true,
+                      "image_width_px": 2400,
+                      "image_height_px": 3000,
+                      "print_width_in": 8,
+                      "print_height_in": 10,
+                      "min_ppi": 300
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "order_id": "ORD-1002",
+                      "image_present": true,
+                      "image_width_px": 800,
+                      "image_height_px": 1000,
+                      "print_width_in": 8,
+                      "print_height_in": 10,
+                      "min_ppi": 300
+                    },
+                    "pairedItem": {
+                      "item": 1
+                    }
+                  },
+                  {
+                    "json": {
+                      "order_id": "ORD-1003",
+                      "image_present": false,
+                      "image_width_px": null,
+                      "image_height_px": null,
+                      "print_width_in": 8,
+                      "print_height_in": 10,
+                      "min_ppi": 300
+                    },
+                    "pairedItem": {
+                      "item": 2
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Check pixel dimensions & print PPI": [
+          {
+            "startTime": 1797826546988,
+            "executionIndex": 2,
+            "source": [
+              {
+                "previousNode": "Sample print orders",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "order_id": "ORD-1001",
+                      "print_status": "print_ready",
+                      "reason": "meets_dimension_threshold",
+                      "effective_ppi": 300,
+                      "required_min_ppi": 300,
+                      "quality_note": "Pixel dimensions only; no visual or print quality inferred."
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "order_id": "ORD-1002",
+                      "print_status": "insufficient_resolution",
+                      "reason": "below_minimum_ppi",
+                      "effective_ppi": 100,
+                      "required_min_ppi": 300,
+                      "quality_note": "Pixel dimensions only; no visual or print quality inferred."
+                    },
+                    "pairedItem": {
+                      "item": 1
+                    }
+                  },
+                  {
+                    "json": {
+                      "order_id": "ORD-1003",
+                      "print_status": "manual_review",
+                      "reason": "absent_image",
+                      "effective_ppi": null,
+                      "required_min_ppi": 300,
+                      "quality_note": "Pixel dimensions only; no visual or print quality inferred."
+                    },
+                    "pairedItem": {
+                      "item": 2
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "lastNodeExecuted": "Check pixel dimensions & print PPI"
+    }
+  },
+  "mode": "cli",
+  "startedAt": "2026-12-21T04:15:46.986Z",
+  "stoppedAt": "2026-12-21T04:15:46.986Z",
+  "storedAt": "db",
+  "status": "success",
+  "finished": true
+}
