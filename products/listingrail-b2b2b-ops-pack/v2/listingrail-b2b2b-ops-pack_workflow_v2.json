@@ -1,0 +1,75 @@
+{
+  "name": "Listingrail B2B2B Ops Pack • Multi-Portal Unit Dedupe & Rent per m²",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample multi-portal unit rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"portal\": \"portal_alpha\", \"property_key\": \"ADDR-100\", \"unit_key\": \"UNIT-U\", \"rent_amount\": 1000, \"rent_period\": \"monthly\", \"currency\": \"EUR\", \"area_value\": 50, \"area_unit\": \"sqm\"}, {\"portal\": \"portal_beta\", \"property_key\": \"ADDR-100\", \"unit_key\": \"UNIT-U\", \"rent_amount\": 12000, \"rent_period\": \"annual\", \"currency\": \"EUR\", \"area_value\": 50, \"area_unit\": \"sqm\"}, {\"portal\": \"portal_alpha\", \"property_key\": \"ADDR-100\", \"unit_key\": \"UNIT-V\", \"rent_amount\": 1500, \"rent_period\": \"monthly\", \"currency\": \"EUR\", \"area_value\": 538.1955, \"area_unit\": \"sqft\"}, {\"portal\": \"portal_gamma\", \"property_key\": \"ADDR-100\", \"unit_key\": \"UNIT-W\", \"rent_amount\": 900, \"rent_period\": \"monthly\", \"currency\": \"EUR\", \"area_value\": null, \"area_unit\": \"sqm\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Merge unit records & normalize area/rent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const RENT_TO_MONTHLY = {monthly: 1, month: 1, annual: 1 / 12, yearly: 1 / 12, year: 1 / 12, quarterly: 1 / 3, weekly: 52 / 12};\nconst AREA_TO_SQM = {sqm: 1, m2: 1, 'm²': 1, sqft: 0.09290304, sq_ft: 0.09290304, ft2: 0.09290304};\nconst amount = value => typeof value === 'string' || typeof value === 'number' ? Number(value) : NaN;\nconst groups = new Map();\nfor (const {json: row} of $input.all()) {\n  const portal = String(row.portal || '').trim();\n  const propKey = String(row.property_key || '').trim();\n  const unitKey = String(row.unit_key || '').trim();\n  const ccy = String(row.currency || '').trim().toUpperCase();\n  if (!portal || !propKey || !unitKey || !ccy) {\n    throw new Error('Require portal, property_key, unit_key and currency');\n  }\n  const key = JSON.stringify([propKey, unitKey, ccy]);\n  if (!groups.has(key)) {\n    groups.set(key, {property_key: propKey, unit_key: unitKey, currency: ccy, portals: new Set(), rents: [], areas: [], issues: new Set(), sources: 0});\n  }\n  const g = groups.get(key);\n  g.sources += 1;\n  g.portals.add(portal);\n  const period = String(row.rent_period || '').trim().toLowerCase();\n  const rentVal = amount(row.rent_amount);\n  if (!Object.prototype.hasOwnProperty.call(RENT_TO_MONTHLY, period) || !Number.isFinite(rentVal) || rentVal <= 0) {\n    g.issues.add('unsupported_or_missing_rent');\n  } else {\n    g.rents.push(+(rentVal * RENT_TO_MONTHLY[period]).toFixed(2));\n  }\n  const areaVal = amount(row.area_value);\n  const areaUnit = String(row.area_unit || '').trim().toLowerCase();\n  if (!Number.isFinite(areaVal) || areaVal <= 0) {\n    g.issues.add('missing_area');\n  } else if (!Object.prototype.hasOwnProperty.call(AREA_TO_SQM, areaUnit)) {\n    g.issues.add('unsupported_area_unit');\n  } else {\n    g.areas.push(+(areaVal * AREA_TO_SQM[areaUnit]).toFixed(2));\n  }\n}\nconst out = [];\nfor (const [key, g] of [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {\n  // Keep every source in the group. Never derive a range or mean from just the usable subset.\n  const completeRents = g.rents.length === g.sources;\n  const minRent = completeRents ? Math.min(...g.rents) : null;\n  const maxRent = completeRents ? Math.max(...g.rents) : null;\n  const likeForLike = completeRents && !g.issues.has('unsupported_area_unit') && Math.abs(maxRent - minRent) <= 0.01;\n  const areaSqm = g.areas.length === g.sources ? +(g.areas.reduce((a, b) => a + b, 0) / g.sources).toFixed(2) : null;\n  const rentPerSqm = (minRent !== null && areaSqm !== null && areaSqm > 0) ? +(minRent / areaSqm).toFixed(2) : null;\n  out.push({json: {\n    property_key: g.property_key,\n    unit_key: g.unit_key,\n    currency: g.currency,\n    source_count: g.sources,\n    portals: [...g.portals].sort(),\n    monthly_rent_min: minRent,\n    monthly_rent_max: maxRent,\n    like_for_like_match: likeForLike,\n    area_sqm: areaSqm,\n    monthly_rent_per_sqm: rentPerSqm,\n    issues: [...g.issues].sort(),\n  }});\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample multi-portal unit rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample multi-portal unit rows": {
+      "main": [
+        [
+          {
+            "node": "Merge unit records & normalize area/rent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-listingrail-b2b2b-ops-pack"
+  }
+}
