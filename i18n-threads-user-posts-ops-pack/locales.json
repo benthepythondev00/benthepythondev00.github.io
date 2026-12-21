@@ -1,0 +1,975 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "en",
+    "label": "English",
+    "native_name": "English",
+    "title": "Threads User Posts Ops Pack: Offline n8n Post Change Report with Author Redaction",
+    "meta_title": "Threads User Posts Ops Pack: Offline n8n Post Change Report | 59 USD",
+    "meta_description": "Offline n8n workflow for Threads post snapshots: flags new and edited posts, suppresses duplicate rows and redacts author handles from every output. 400 synthetic rows, 2 verified reference results, Notion blueprint and calculator. 59 USD.",
+    "product_title": "Threads User Posts Ops Pack: offline n8n redacted post change report",
+    "subtitle": "Offline n8n post change report with a 3-node workflow, 400 synthetic rows, 2 verified reference results, a Notion blueprint and a spreadsheet calculator.",
+    "summary": "Offline n8n kit for comparing dated Threads post snapshots. Includes an inactive 3-node workflow, 400 synthetic rows with post_id, author_handle, edit_timestamp, text_version and snapshot_date, 2 verified reference results, a Notion blueprint and a calculator. Bring your own authorized export.",
+    "hero_lede": "An offline n8n kit that reports new and edited Threads posts between two dated snapshots, suppresses duplicate rows and removes author handles from every emitted item. Includes a 3-node workflow, 400 synthetic rows, 2 verified reference results, a Notion blueprint and a spreadsheet calculator for 59 USD one-time.",
+    "hero_notes": "Every output sets author_redacted: true. No Threads API credentials, scraper, live feed or vendor integration is included. Created with AI assistance and verified in code.",
+    "what": {
+      "h2": "What the V2 workflow compares",
+      "p1": "The 3-node workflow validates every row, groups snapshots by snapshot_date and deduplicates identical (post_id, edit_timestamp, text_version) rows within a day while rejecting conflicting same-day versions. It compares the two latest snapshot dates: a post that appears only in the latest date becomes new_post, a post whose text_version or edit_timestamp changed becomes edited_post, and unchanged posts stay out of the report. Every emitted item drops author_handle and sets author_redacted: true.",
+      "p2": "The 400-row synthetic sample covers 299 posts and 22 handles across 2026-12-18 and 2026-12-19, with 1 duplicate row suppressed, and produces 299 output items: 100 edited_post and 199 new_post events."
+    },
+    "inside_h2": "What is in the 59 USD V2 ZIP",
+    "whats_inside": [
+      "Inactive 3-node n8n workflow threads-user-posts-ops-pack_workflow_v2.json for Redacted Post Change Report",
+      "Synthetic 400-row sample CSV threads-user-posts-ops-pack_sample_400.csv with columns post_id, author_handle, edit_timestamp, text_version and snapshot_date",
+      "Expected sample output threads-user-posts-ops-pack_expected_output.json with 2 verified reference results",
+      "Notion workspace blueprint in NOTION_TEMPLATE.md with 3 review views: New Posts, Edited Posts and Duplicate Suppression",
+      "Spreadsheet calculator threads-user-posts-ops-pack_calculator.csv with formulas for hours saved and net monthly savings",
+      "Setup playbook and V2 ZIP V2-threads-user-posts-ops-pack.zip; the original archive remains attached for reference"
+    ],
+    "steps": {
+      "h2": "Run the built-in sample without credentials",
+      "items": [
+        {
+          "h3": "Open the V2 ZIP first",
+          "p": "Use V2-threads-user-posts-ops-pack.zip and its setup playbook. The original archive stays attached for reference only."
+        },
+        {
+          "h3": "Import threads-user-posts-ops-pack_workflow_v2.json into n8n",
+          "p": "Leave the workflow inactive. It uses only built-in n8n nodes and needs no credentials or external API keys."
+        },
+        {
+          "h3": "Run the built-in sample and check 2 results",
+          "p": "Run Sample post snapshots and then Diff posts, suppress duplicates & redact authors. Compare the output with threads-user-posts-ops-pack_expected_output.json: POST-101 is edited_post from v1 to v2 with duplicates_suppressed 1, and POST-102 is new_post with previous_version null and duplicates_suppressed 0. Every item keeps author_redacted true."
+        },
+        {
+          "h3": "Replace the sample with your own CSV export",
+          "p": "Map your authorized export to post_id, author_handle, edit_timestamp, text_version and snapshot_date and test on the synthetic 400-row CSV first. Then import the calculator CSV with formula evaluation enabled and replace C2 to C5 with your measured numbers."
+        }
+      ]
+    },
+    "example": {
+      "h2": "The 2 verified reference results",
+      "p": "The built-in sample has 4 rows across 2 posts and 2 snapshot dates and produces these 2 output items. Every item sets author_redacted to true and contains no author_handle field.",
+      "table_head": [
+        "Post ID",
+        "Event",
+        "Previous version",
+        "Current version",
+        "Edit timestamp",
+        "Duplicates suppressed"
+      ],
+      "rows": [
+        [
+          "POST-101",
+          "edited_post",
+          "v1",
+          "v2",
+          "2026-12-19T07:30:00Z",
+          "1"
+        ],
+        [
+          "POST-102",
+          "new_post",
+          "null",
+          "v1",
+          "2026-12-19T09:00:00Z",
+          "0"
+        ]
+      ],
+      "note": "All posts and handles are synthetic. The workflow requires at least two dated snapshots and stops with an error when the same post has conflicting versions on one snapshot date."
+    },
+    "limits_h2": "Limits and scope",
+    "honest_limits": "All posts and handles are synthetic. No Threads API credentials, live scraping automation, live feed or vendor integration is included. The original archive remains attached for reference; use the V2 ZIP and the V2 workflow. Created with AI assistance and verified in code.",
+    "labels": {
+      "meta_title": "Meta title",
+      "meta_description": "Meta description",
+      "languages": "Languages",
+      "price": "Price",
+      "product_url": "Product URL",
+      "store_listing": "Store listing",
+      "llm_reference": "LLM reference",
+      "included": "Included in the 59 USD download",
+      "limits": "Limits and scope",
+      "cta": "Get the kit",
+      "search_tags": "Search tags",
+      "faq": "AEO / Buyer FAQ",
+      "subtitle": "Subtitle",
+      "store_description": "Store listing description",
+      "locale": "Locale",
+      "docs_url": "Localized docs URL"
+    },
+    "cta_label": "Get the 59 USD Threads User Posts Ops Pack",
+    "price_display": "59 USD one-time",
+    "tags": [
+      "threads posts",
+      "n8n workflow",
+      "n8n template",
+      "post change report",
+      "author redaction",
+      "csv review",
+      "duplicate check",
+      "social ops",
+      "notion blueprint",
+      "offline workflow",
+      "data validation",
+      "dev data"
+    ],
+    "faqs": [
+      {
+        "q": "What is included in the 59 USD V2 kit?",
+        "a": "The V2 ZIP includes an inactive 3-node n8n workflow (threads-user-posts-ops-pack_workflow_v2.json), 400 synthetic rows with post_id, author_handle, edit_timestamp, text_version and snapshot_date, an expected output JSON with 2 verified reference results, a Notion blueprint with 3 views, a spreadsheet calculator and a setup playbook. Open the V2 ZIP first; the original archive stays attached for reference."
+      },
+      {
+        "q": "How does the workflow decide between new_post and edited_post?",
+        "a": "It validates every row, groups snapshots by snapshot_date and deduplicates identical (post_id, edit_timestamp, text_version) rows within a day while rejecting conflicting same-day versions. It compares the two latest snapshot dates: a post present only on the latest date becomes new_post, a post whose text_version or edit_timestamp changed becomes edited_post and unchanged posts stay out of the report."
+      },
+      {
+        "q": "Does the workflow keep author handles in the output?",
+        "a": "No. Every emitted item drops the author_handle field and sets author_redacted: true. The input sample and your export include author_handle for validation and deduplication, but no handle appears in the output JSON."
+      },
+      {
+        "q": "How do I run the built-in sample without credentials?",
+        "a": "Open the V2 ZIP, import threads-user-posts-ops-pack_workflow_v2.json into n8n and leave it inactive. Run Sample post snapshots then Diff posts, suppress duplicates & redact authors. Compare the 2 results with threads-user-posts-ops-pack_expected_output.json."
+      },
+      {
+        "q": "What are the limits and is any live Threads data included?",
+        "a": "No live Threads data is included. All posts and handles in the sample are synthetic, and there is no Threads API credential, scraper, scheduled sync, live feed or vendor integration. Bring your own authorized CSV snapshot export and map its columns. Created with AI assistance and verified in code."
+      }
+    ]
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "Deutsch",
+    "native_name": "Deutsch",
+    "title": "Threads User Posts Ops Pack: Offline-n8n-Bericht zu neuen und bearbeiteten Posts mit Autoren-Redaktion",
+    "meta_title": "Threads User Posts Ops Pack: Offline-n8n-Postbericht mit Autoren-Redaktion | 59 USD",
+    "meta_description": "Offline-n8n-Workflow für Threads-Post-Snapshots: meldet neue und bearbeitete Posts, unterdrückt doppelte Zeilen und entfernt Autoren-Handles aus jeder Ausgabe. 400 synthetische Zeilen, 2 geprüfte Referenzergebnisse, Notion-Blueprint und Rechner. 59 USD.",
+    "product_title": "Threads User Posts Ops Pack: Offline-n8n-Bericht zu Post-Änderungen mit Autoren-Redaktion",
+    "subtitle": "Offline-n8n-Poständerungsbericht mit einem 3-Node-Workflow, 400 synthetischen Zeilen, 2 geprüften Referenzergebnissen, einem Notion-Blueprint und einem Tabellenrechner.",
+    "summary": "Offline-n8n-Kit zum Vergleich datierter Threads-Post-Snapshots. Enthält einen inaktiven 3-Node-Workflow, 400 synthetische Zeilen mit post_id, author_handle, edit_timestamp, text_version und snapshot_date, 2 geprüfte Referenzergebnisse, einen Notion-Blueprint und einen Rechner. Eigene autorisierte Exporte mitbringen.",
+    "hero_lede": "Ein Offline-n8n-Kit, das neue und bearbeitete Threads-Posts zwischen zwei datierten Snapshots meldet, doppelte Zeilen unterdrückt und Autoren-Handles aus jedem ausgegebenen Eintrag entfernt. Enthält einen 3-Node-Workflow, 400 synthetische Zeilen, 2 geprüfte Referenzergebnisse, einen Notion-Blueprint und einen Tabellenrechner für einmalig 59 USD.",
+    "hero_notes": "Jede Ausgabe setzt author_redacted: true. Keine Threads-API-Zugangsdaten, kein Scraper, keine Live-Datenquelle und keine Anbieter-Integration enthalten. Mit KI-Unterstützung erstellt und im Code geprüft.",
+    "what": {
+      "h2": "Was der V2-Workflow vergleicht",
+      "p1": "Der 3-Node-Workflow validiert jede Zeile, gruppiert Snapshots nach snapshot_date und dedupliziert identische Zeilen aus (post_id, edit_timestamp, text_version) innerhalb eines Tages, während widersprüchliche Versionen am selben Tag abgelehnt werden. Er vergleicht die beiden neuesten Snapshot-Daten: Ein Post nur im neuesten Datum wird new_post, ein Post mit geänderter text_version oder edit_timestamp wird edited_post, unveränderte Posts fehlen im Bericht. Jeder ausgegebene Eintrag entfernt author_handle und setzt author_redacted: true.",
+      "p2": "Die synthetische Stichprobe mit 400 Zeilen umfasst 299 Posts und 22 Handles an 2026-12-18 und 2026-12-19, unterdrückt 1 doppelte Zeile und erzeugt 299 Ausgaben: 100 edited_post und 199 new_post."
+    },
+    "inside_h2": "Was im V2-ZIP für 59 USD enthalten ist",
+    "whats_inside": [
+      "Inaktiver 3-Node-n8n-Workflow threads-user-posts-ops-pack_workflow_v2.json für Redacted Post Change Report",
+      "Synthetische 400-Zeilen-Beispiel-CSV threads-user-posts-ops-pack_sample_400.csv mit den Spalten post_id, author_handle, edit_timestamp, text_version und snapshot_date",
+      "Erwartete Beispielausgabe threads-user-posts-ops-pack_expected_output.json mit 2 geprüften Referenzergebnissen",
+      "Notion-Workspace-Blueprint in NOTION_TEMPLATE.md mit 3 Prüfansichten: New Posts, Edited Posts und Duplicate Suppression",
+      "Tabellenrechner threads-user-posts-ops-pack_calculator.csv mit Formeln für gesparte Stunden und Nettoersparnis pro Monat",
+      "Setup-Playbook und V2-ZIP V2-threads-user-posts-ops-pack.zip; das ursprüngliche Archiv bleibt als Referenz angehängt"
+    ],
+    "steps": {
+      "h2": "Die integrierte Stichprobe ohne Zugangsdaten ausführen",
+      "items": [
+        {
+          "h3": "Zuerst das V2-ZIP öffnen",
+          "p": "Nutze V2-threads-user-posts-ops-pack.zip und das zugehörige Setup-Playbook. Das ursprüngliche Archiv bleibt nur als Referenz angehängt."
+        },
+        {
+          "h3": "threads-user-posts-ops-pack_workflow_v2.json in n8n importieren",
+          "p": "Lass den Workflow inaktiv. Er nutzt nur integrierte n8n-Nodes und braucht keine Zugangsdaten oder externen API-Schlüssel."
+        },
+        {
+          "h3": "Integrierte Stichprobe ausführen und 2 Ergebnisse prüfen",
+          "p": "Führe Sample post snapshots und dann Diff posts, suppress duplicates & redact authors aus. Vergleiche die Ausgabe mit threads-user-posts-ops-pack_expected_output.json: POST-101 ist edited_post von v1 zu v2 mit duplicates_suppressed 1, POST-102 ist new_post mit previous_version null und duplicates_suppressed 0. Jeder Eintrag behält author_redacted true."
+        },
+        {
+          "h3": "Die Stichprobe durch eigenen CSV-Export ersetzen",
+          "p": "Ordne deinem autorisierten Export die Spalten post_id, author_handle, edit_timestamp, text_version und snapshot_date zu und teste zuerst mit der synthetischen 400-Zeilen-CSV. Importiere danach die Rechner-CSV mit aktivierter Formelauswertung und ersetze C2 bis C5 durch deine gemessenen Werte."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Die 2 geprüften Referenzergebnisse",
+      "p": "Die integrierte Stichprobe hat 4 Zeilen zu 2 Posts und 2 Snapshot-Daten und erzeugt diese 2 Ausgaben. Jeder Eintrag setzt author_redacted auf true und enthält kein Feld author_handle.",
+      "table_head": [
+        "Post-ID",
+        "Ereignis",
+        "Vorherige Version",
+        "Aktuelle Version",
+        "Bearbeitungszeit",
+        "Unterdrückte Duplikate"
+      ],
+      "rows": [
+        [
+          "POST-101",
+          "edited_post",
+          "v1",
+          "v2",
+          "2026-12-19T07:30:00Z",
+          "1"
+        ],
+        [
+          "POST-102",
+          "new_post",
+          "null",
+          "v1",
+          "2026-12-19T09:00:00Z",
+          "0"
+        ]
+      ],
+      "note": "Alle Posts und Handles sind synthetisch. Der Workflow braucht mindestens zwei datierte Snapshots und bricht mit Fehler ab, wenn derselbe Post an einem Snapshot-Datum widersprüchliche Versionen hat."
+    },
+    "limits_h2": "Grenzen und Umfang",
+    "honest_limits": "Alle Posts und Handles sind synthetisch. Keine Threads-API-Zugangsdaten, keine Live-Scraping-Automatisierung, keine Live-Datenquelle und keine Anbieter-Integration enthalten. Das ursprüngliche Archiv bleibt als Referenz angehängt; nutze das V2-ZIP und den V2-Workflow. Mit KI-Unterstützung erstellt und im Code geprüft.",
+    "labels": {
+      "meta_title": "Meta-Titel",
+      "meta_description": "Meta-Beschreibung",
+      "languages": "Sprachen",
+      "price": "Preis",
+      "product_url": "Produkt-URL",
+      "store_listing": "Store-Listing",
+      "llm_reference": "LLM-Referenz",
+      "included": "Im 59-USD-Download enthalten",
+      "limits": "Grenzen und Umfang",
+      "cta": "Kit holen",
+      "search_tags": "Suchbegriffe",
+      "faq": "AEO / Käufer-FAQ",
+      "subtitle": "Untertitel",
+      "store_description": "Store-Verkaufsbeschreibung",
+      "locale": "Gebietsschema",
+      "docs_url": "Lokalisierte Doku-URL"
+    },
+    "cta_label": "Threads User Posts Ops Pack für 59 USD holen",
+    "price_display": "59 USD (Einmalzahlung)",
+    "tags": [
+      "threads posts",
+      "n8n workflow",
+      "n8n vorlage",
+      "poständerungen",
+      "autoren redaktion",
+      "csv prüfung",
+      "duplikate",
+      "social ops",
+      "notion blueprint",
+      "offline workflow",
+      "datenprüfung",
+      "dev data"
+    ],
+    "faqs": [
+      {
+        "q": "Was ist im V2-Kit für 59 USD enthalten?",
+        "a": "Das V2-ZIP enthält einen inaktiven 3-Node-n8n-Workflow (threads-user-posts-ops-pack_workflow_v2.json), 400 synthetische Zeilen mit post_id, author_handle, edit_timestamp, text_version und snapshot_date, eine erwartete Ausgabe-JSON mit 2 geprüften Referenzergebnissen, einen Notion-Blueprint mit 3 Ansichten, einen Tabellenrechner und ein Setup-Playbook. Öffne zuerst das V2-ZIP; das ursprüngliche Archiv bleibt als Referenz angehängt."
+      },
+      {
+        "q": "Wie entscheidet der Workflow zwischen new_post und edited_post?",
+        "a": "Er validiert jede Zeile, gruppiert Snapshots nach snapshot_date und dedupliziert identische Zeilen aus (post_id, edit_timestamp, text_version) innerhalb eines Tages, während widersprüchliche Versionen am selben Tag abgelehnt werden. Er vergleicht die beiden neuesten Snapshot-Daten: Ein Post nur im neuesten Datum wird new_post, ein Post mit geänderter text_version oder edit_timestamp wird edited_post, unveränderte Posts fehlen im Bericht."
+      },
+      {
+        "q": "Behält der Workflow Autoren-Handles in der Ausgabe?",
+        "a": "Nein. Jeder ausgegebene Eintrag entfernt das Feld author_handle und setzt author_redacted: true. Die Eingabestichprobe und dein Export enthalten author_handle zur Validierung und Deduplizierung, aber in der Ausgabe-JSON erscheint kein Handle."
+      },
+      {
+        "q": "Wie führe ich die integrierte Stichprobe ohne Zugangsdaten aus?",
+        "a": "Öffne das V2-ZIP, importiere threads-user-posts-ops-pack_workflow_v2.json in n8n und lass den Workflow inaktiv. Führe Sample post snapshots und dann Diff posts, suppress duplicates & redact authors aus. Vergleiche die 2 Ergebnisse mit threads-user-posts-ops-pack_expected_output.json."
+      },
+      {
+        "q": "Welche Grenzen gelten und sind Live-Threads-Daten enthalten?",
+        "a": "Es sind keine Live-Threads-Daten enthalten. Alle Posts und Handles in der Stichprobe sind synthetisch; es gibt keine Threads-API-Zugangsdaten, keinen Scraper, keine geplante Synchronisierung, keine Live-Datenquelle und keine Anbieter-Integration. Bringe deinen eigenen autorisierten CSV-Snapshot-Export mit und ordne die Spalten zu. Mit KI-Unterstützung erstellt und im Code geprüft."
+      }
+    ]
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "Español",
+    "native_name": "Español",
+    "title": "Threads User Posts Ops Pack: informe offline en n8n de cambios de posts con redacción de autores",
+    "meta_title": "Threads User Posts Ops Pack: informe offline de cambios de posts en n8n | 59 USD",
+    "meta_description": "Flujo offline de n8n para instantáneas de posts de Threads: detecta posts nuevos y editados, suprime filas duplicadas y elimina los handles de autor de cada salida. 400 filas sintéticas, 2 resultados de referencia verificados, blueprint de Notion y calculadora. 59 USD.",
+    "product_title": "Threads User Posts Ops Pack: informe offline en n8n de cambios de posts con redacción de autores",
+    "subtitle": "Informe offline de cambios de posts en n8n con un flujo de 3 nodos, 400 filas sintéticas, 2 resultados de referencia verificados, un blueprint de Notion y una calculadora de hoja de cálculo.",
+    "summary": "Kit offline para n8n que compara instantáneas fechadas de posts de Threads. Incluye un flujo inactivo de 3 nodos, 400 filas sintéticas con post_id, author_handle, edit_timestamp, text_version y snapshot_date, 2 resultados de referencia verificados, un blueprint de Notion y una calculadora. Aporta tu propia exportación autorizada.",
+    "hero_lede": "Un kit offline para n8n que informa de posts nuevos y editados de Threads entre dos instantáneas fechadas, suprime filas duplicadas y elimina los handles de autor de cada elemento emitido. Incluye un flujo de 3 nodos, 400 filas sintéticas, 2 resultados de referencia verificados, un blueprint de Notion y una calculadora de hoja de cálculo por 59 USD una sola vez.",
+    "hero_notes": "Cada salida establece author_redacted: true. No se incluyen credenciales de la API de Threads, scraper, fuente en vivo ni integración con proveedores. Creado con ayuda de IA y verificado en código.",
+    "what": {
+      "h2": "Qué compara el flujo V2",
+      "p1": "El flujo de 3 nodos valida cada fila, agrupa las instantáneas por snapshot_date y elimina filas idénticas de (post_id, edit_timestamp, text_version) dentro de un día mientras rechaza versiones conflictivas en el mismo día. Compara las dos fechas de instantánea más recientes: un post que solo aparece en la fecha más nueva se convierte en new_post, un post cuyo text_version o edit_timestamp cambió se convierte en edited_post y los posts sin cambios no aparecen en el informe. Cada elemento emitido elimina author_handle y establece author_redacted: true.",
+      "p2": "La muestra sintética de 400 filas cubre 299 posts y 22 handles en 2026-12-18 y 2026-12-19, suprime 1 fila duplicada y genera 299 elementos: 100 edited_post y 199 new_post."
+    },
+    "inside_h2": "Qué incluye el ZIP V2 de 59 USD",
+    "whats_inside": [
+      "Flujo n8n inactivo de 3 nodos threads-user-posts-ops-pack_workflow_v2.json para Redacted Post Change Report",
+      "CSV de muestra sintética de 400 filas threads-user-posts-ops-pack_sample_400.csv con columnas post_id, author_handle, edit_timestamp, text_version y snapshot_date",
+      "Salida esperada threads-user-posts-ops-pack_expected_output.json con 2 resultados de referencia verificados",
+      "Blueprint de espacio de trabajo de Notion en NOTION_TEMPLATE.md con 3 vistas de revisión: New Posts, Edited Posts y Duplicate Suppression",
+      "Calculadora de hoja de cálculo threads-user-posts-ops-pack_calculator.csv con fórmulas de horas ahorradas y ahorro neto mensual",
+      "Playbook de configuración y ZIP V2 V2-threads-user-posts-ops-pack.zip; el archivo original queda adjunto como referencia"
+    ],
+    "steps": {
+      "h2": "Ejecutar la muestra integrada sin credenciales",
+      "items": [
+        {
+          "h3": "Abre primero el ZIP V2",
+          "p": "Usa V2-threads-user-posts-ops-pack.zip y su playbook de configuración. El archivo original queda adjunto solo como referencia."
+        },
+        {
+          "h3": "Importa threads-user-posts-ops-pack_workflow_v2.json en n8n",
+          "p": "Deja el flujo inactivo. Usa solo nodos integrados de n8n y no necesita credenciales ni claves de API externas."
+        },
+        {
+          "h3": "Ejecuta la muestra integrada y revisa 2 resultados",
+          "p": "Ejecuta Sample post snapshots y luego Diff posts, suppress duplicates & redact authors. Compara la salida con threads-user-posts-ops-pack_expected_output.json: POST-101 es edited_post de v1 a v2 con duplicates_suppressed 1 y POST-102 es new_post con previous_version null y duplicates_suppressed 0. Cada elemento mantiene author_redacted en true."
+        },
+        {
+          "h3": "Sustituye la muestra por tu propia exportación CSV",
+          "p": "Asigna a tu exportación autorizada las columnas post_id, author_handle, edit_timestamp, text_version y snapshot_date y prueba primero con el CSV sintético de 400 filas. Después importa la calculadora CSV con evaluación de fórmulas activada y reemplaza C2 a C5 por tus cifras medidas."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Los 2 resultados de referencia verificados",
+      "p": "La muestra integrada tiene 4 filas de 2 posts y 2 fechas de instantánea y genera estos 2 elementos de salida. Cada elemento establece author_redacted en true y no contiene el campo author_handle.",
+      "table_head": [
+        "ID de post",
+        "Evento",
+        "Versión anterior",
+        "Versión actual",
+        "Marca de edición",
+        "Duplicados suprimidos"
+      ],
+      "rows": [
+        [
+          "POST-101",
+          "edited_post",
+          "v1",
+          "v2",
+          "2026-12-19T07:30:00Z",
+          "1"
+        ],
+        [
+          "POST-102",
+          "new_post",
+          "null",
+          "v1",
+          "2026-12-19T09:00:00Z",
+          "0"
+        ]
+      ],
+      "note": "Todos los posts y handles son sintéticos. El flujo necesita al menos dos instantáneas fechadas y se detiene con error cuando el mismo post tiene versiones conflictivas en una fecha de instantánea."
+    },
+    "limits_h2": "Límites y alcance",
+    "honest_limits": "Todos los posts y handles son sintéticos. No se incluyen credenciales de la API de Threads, automatización de scraping en vivo, fuente en vivo ni integración con proveedores. El archivo original queda adjunto como referencia; usa el ZIP V2 y el flujo V2. Creado con ayuda de IA y verificado en código.",
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descripción meta",
+      "languages": "Idiomas",
+      "price": "Precio",
+      "product_url": "URL del producto",
+      "store_listing": "Ficha de tienda",
+      "llm_reference": "Referencia LLM",
+      "included": "Incluido en la descarga de 59 USD",
+      "limits": "Límites y alcance",
+      "cta": "Obtener el kit",
+      "search_tags": "Términos de búsqueda",
+      "faq": "Preguntas frecuentes para compradores y AEO",
+      "subtitle": "Subtítulo",
+      "store_description": "Descripción de la ficha de tienda",
+      "locale": "Configuración regional",
+      "docs_url": "URL de documentación localizada"
+    },
+    "cta_label": "Obtener Threads User Posts Ops Pack por 59 USD",
+    "price_display": "59 USD (pago único)",
+    "tags": [
+      "posts de threads",
+      "flujo n8n",
+      "plantilla n8n",
+      "cambios de posts",
+      "redacción autor",
+      "revisión csv",
+      "duplicados",
+      "social ops",
+      "notion blueprint",
+      "flujo offline",
+      "validación datos",
+      "dev data"
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué incluye el kit V2 de 59 USD?",
+        "a": "El ZIP V2 incluye un flujo de n8n inactivo de 3 nodos (threads-user-posts-ops-pack_workflow_v2.json), 400 filas sintéticas con post_id, author_handle, edit_timestamp, text_version y snapshot_date, una salida JSON esperada con 2 resultados de referencia verificados, un blueprint de Notion con 3 vistas, una calculadora de hoja de cálculo y un playbook de configuración. Abre primero el ZIP V2; el archivo original queda adjunto como referencia."
+      },
+      {
+        "q": "¿Cómo decide el flujo entre new_post y edited_post?",
+        "a": "Valida cada fila, agrupa las instantáneas por snapshot_date y elimina filas idénticas de (post_id, edit_timestamp, text_version) dentro de un día mientras rechaza versiones conflictivas en el mismo día. Compara las dos fechas de instantánea más recientes: un post presente solo en la fecha más nueva se convierte en new_post, un post cuyo text_version o edit_timestamp cambió se convierte en edited_post y los posts sin cambios no aparecen en el informe."
+      },
+      {
+        "q": "¿El flujo conserva los handles de autor en la salida?",
+        "a": "No. Cada elemento emitido elimina el campo author_handle y establece author_redacted: true. La muestra de entrada y tu exportación incluyen author_handle para validación y deduplicación, pero no aparece ningún handle en la salida JSON."
+      },
+      {
+        "q": "¿Cómo ejecuto la muestra integrada sin credenciales?",
+        "a": "Abre el ZIP V2, importa threads-user-posts-ops-pack_workflow_v2.json en n8n y déjalo inactivo. Ejecuta Sample post snapshots y luego Diff posts, suppress duplicates & redact authors. Compara los 2 resultados con threads-user-posts-ops-pack_expected_output.json."
+      },
+      {
+        "q": "¿Cuáles son los límites y hay datos en vivo de Threads?",
+        "a": "No se incluyen datos en vivo de Threads. Todos los posts y handles de la muestra son sintéticos; no hay credenciales de la API de Threads, scraper, sincronización programada, fuente en vivo ni integración con proveedores. Aporta tu propia exportación autorizada de instantáneas CSV y asigna sus columnas. Creado con ayuda de IA y verificado en código."
+      }
+    ]
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "Français",
+    "native_name": "Français",
+    "title": "Threads User Posts Ops Pack : rapport hors ligne n8n des modifications de posts avec anonymisation des auteurs",
+    "meta_title": "Threads User Posts Ops Pack : rapport hors ligne des modifications de posts dans n8n | 59 USD",
+    "meta_description": "Workflow n8n hors ligne pour instantanés de posts Threads : signale les posts nouveaux et modifiés, supprime les lignes en double et retire les identifiants d'auteur de chaque sortie. 400 lignes synthétiques, 2 résultats de référence vérifiés, plan Notion et calculatrice. 59 USD.",
+    "product_title": "Threads User Posts Ops Pack : rapport hors ligne n8n des modifications de posts avec anonymisation des auteurs",
+    "subtitle": "Rapport hors ligne des modifications de posts dans n8n avec un workflow à 3 nœuds, 400 lignes synthétiques, 2 résultats de référence vérifiés, un plan Notion et une calculatrice de tableur.",
+    "summary": "Kit hors ligne pour n8n qui compare des instantanés datés de posts Threads. Inclut un workflow inactif à 3 nœuds, 400 lignes synthétiques avec post_id, author_handle, edit_timestamp, text_version et snapshot_date, 2 résultats de référence vérifiés, un plan Notion et une calculatrice. Apportez votre propre export autorisé.",
+    "hero_lede": "Un kit hors ligne pour n8n qui signale les posts Threads nouveaux et modifiés entre deux instantanés datés, supprime les lignes en double et retire les identifiants d'auteur de chaque élément émis. Inclut un workflow à 3 nœuds, 400 lignes synthétiques, 2 résultats de référence vérifiés, un plan Notion et une calculatrice de tableur pour 59 USD en paiement unique.",
+    "hero_notes": "Chaque sortie définit author_redacted: true. Aucun identifiant de l'API Threads, scraper, flux en direct ou intégration fournisseur n'est inclus. Créé avec l'aide d'une IA et vérifié dans le code.",
+    "what": {
+      "h2": "Ce que compare le workflow V2",
+      "p1": "Le workflow à 3 nœuds valide chaque ligne, regroupe les instantanés par snapshot_date et dédoublonne les lignes identiques de (post_id, edit_timestamp, text_version) sur une même journée tout en rejetant les versions contradictoires le même jour. Il compare les deux dates d'instantané les plus récentes : un post présent uniquement à la date la plus récente devient new_post, un post dont text_version ou edit_timestamp a changé devient edited_post, et les posts inchangés n'apparaissent pas dans le rapport. Chaque élément émis retire author_handle et définit author_redacted: true.",
+      "p2": "L'échantillon synthétique de 400 lignes couvre 299 posts et 22 identifiants aux dates 2026-12-18 et 2026-12-19, supprime 1 ligne en double et produit 299 éléments : 100 edited_post et 199 new_post."
+    },
+    "inside_h2": "Ce que contient le ZIP V2 à 59 USD",
+    "whats_inside": [
+      "Workflow n8n inactif à 3 nœuds threads-user-posts-ops-pack_workflow_v2.json pour Redacted Post Change Report",
+      "CSV d'échantillon synthétique de 400 lignes threads-user-posts-ops-pack_sample_400.csv avec les colonnes post_id, author_handle, edit_timestamp, text_version et snapshot_date",
+      "Sortie attendue threads-user-posts-ops-pack_expected_output.json avec 2 résultats de référence vérifiés",
+      "Plan d'espace de travail Notion dans NOTION_TEMPLATE.md avec 3 vues de revue : New Posts, Edited Posts et Duplicate Suppression",
+      "Calculatrice de tableur threads-user-posts-ops-pack_calculator.csv avec formules d'heures économisées et d'économie nette mensuelle",
+      "Playbook de configuration et ZIP V2 V2-threads-user-posts-ops-pack.zip ; l'archive d'origine reste jointe pour référence"
+    ],
+    "steps": {
+      "h2": "Exécuter l'échantillon intégré sans identifiants",
+      "items": [
+        {
+          "h3": "Ouvrez d'abord le ZIP V2",
+          "p": "Utilisez V2-threads-user-posts-ops-pack.zip et son playbook de configuration. L'archive d'origine reste jointe uniquement pour référence."
+        },
+        {
+          "h3": "Importez threads-user-posts-ops-pack_workflow_v2.json dans n8n",
+          "p": "Laissez le workflow inactif. Il n'utilise que des nœuds n8n intégrés et ne demande aucun identifiant ni clé d'API externe."
+        },
+        {
+          "h3": "Exécutez l'échantillon intégré et vérifiez 2 résultats",
+          "p": "Exécutez Sample post snapshots puis Diff posts, suppress duplicates & redact authors. Comparez la sortie à threads-user-posts-ops-pack_expected_output.json : POST-101 est edited_post de v1 à v2 avec duplicates_suppressed 1, et POST-102 est new_post avec previous_version null et duplicates_suppressed 0. Chaque élément conserve author_redacted à true."
+        },
+        {
+          "h3": "Remplacez l'échantillon par votre propre export CSV",
+          "p": "Mappez votre export autorisé vers post_id, author_handle, edit_timestamp, text_version et snapshot_date et testez d'abord sur le CSV synthétique de 400 lignes. Importez ensuite la calculatrice CSV avec l'évaluation des formules activée et remplacez C2 à C5 par vos chiffres mesurés."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Les 2 résultats de référence vérifiés",
+      "p": "L'échantillon intégré comporte 4 lignes pour 2 posts et 2 dates d'instantané et produit ces 2 éléments. Chaque élément définit author_redacted à true et ne contient pas le champ author_handle.",
+      "table_head": [
+        "ID de post",
+        "Événement",
+        "Version précédente",
+        "Version actuelle",
+        "Horodatage de modification",
+        "Doublons supprimés"
+      ],
+      "rows": [
+        [
+          "POST-101",
+          "edited_post",
+          "v1",
+          "v2",
+          "2026-12-19T07:30:00Z",
+          "1"
+        ],
+        [
+          "POST-102",
+          "new_post",
+          "null",
+          "v1",
+          "2026-12-19T09:00:00Z",
+          "0"
+        ]
+      ],
+      "note": "Tous les posts et identifiants sont synthétiques. Le workflow exige au moins deux instantanés datés et s'arrête sur erreur si le même post a des versions contradictoires à une date d'instantané."
+    },
+    "limits_h2": "Limites et portée",
+    "honest_limits": "Tous les posts et identifiants sont synthétiques. Aucun identifiant de l'API Threads, aucune automatisation de scraping en direct, aucun flux en direct ni intégration fournisseur n'est inclus. L'archive d'origine reste jointe pour référence ; utilisez le ZIP V2 et le workflow V2. Créé avec l'aide d'une IA et vérifié dans le code.",
+    "labels": {
+      "meta_title": "Titre méta",
+      "meta_description": "Description méta",
+      "languages": "Langues",
+      "price": "Prix",
+      "product_url": "URL du produit",
+      "store_listing": "Fiche de boutique",
+      "llm_reference": "Référence LLM",
+      "included": "Inclus dans le téléchargement à 59 USD",
+      "limits": "Limites et portée",
+      "cta": "Obtenir le kit",
+      "search_tags": "Termes de recherche",
+      "faq": "FAQ acheteurs et AEO",
+      "subtitle": "Sous-titre",
+      "store_description": "Description de la fiche de boutique",
+      "locale": "Paramètres régionaux",
+      "docs_url": "URL de documentation localisée"
+    },
+    "cta_label": "Obtenir le Threads User Posts Ops Pack pour 59 USD",
+    "price_display": "59 USD (paiement unique)",
+    "tags": [
+      "posts threads",
+      "workflow n8n",
+      "modèle n8n",
+      "changements posts",
+      "anonymisation",
+      "revue csv",
+      "doublons",
+      "social ops",
+      "plan notion",
+      "workflow hors ligne",
+      "validation données",
+      "dev data"
+    ],
+    "faqs": [
+      {
+        "q": "Que contient le kit V2 à 59 USD ?",
+        "a": "Le ZIP V2 contient un workflow n8n inactif à 3 nœuds (threads-user-posts-ops-pack_workflow_v2.json), 400 lignes synthétiques avec post_id, author_handle, edit_timestamp, text_version et snapshot_date, une sortie JSON attendue avec 2 résultats de référence vérifiés, un plan Notion avec 3 vues, une calculatrice de tableur et un playbook de configuration. Ouvrez d'abord le ZIP V2 ; l'archive d'origine reste jointe pour référence."
+      },
+      {
+        "q": "Comment le workflow choisit-il entre new_post et edited_post ?",
+        "a": "Il valide chaque ligne, regroupe les instantanés par snapshot_date et dédoublonne les lignes identiques de (post_id, edit_timestamp, text_version) sur une même journée tout en rejetant les versions contradictoires le même jour. Il compare les deux dates d'instantané les plus récentes : un post présent uniquement à la date la plus récente devient new_post, un post dont text_version ou edit_timestamp a changé devient edited_post et les posts inchangés n'apparaissent pas dans le rapport."
+      },
+      {
+        "q": "Le workflow conserve-t-il les identifiants d'auteur dans la sortie ?",
+        "a": "Non. Chaque élément émis retire le champ author_handle et définit author_redacted: true. L'échantillon d'entrée et votre export incluent author_handle pour la validation et le dédoublonnage, mais aucun identifiant n'apparaît dans la sortie JSON."
+      },
+      {
+        "q": "Comment exécuter l'échantillon intégré sans identifiants ?",
+        "a": "Ouvrez le ZIP V2, importez threads-user-posts-ops-pack_workflow_v2.json dans n8n et laissez-le inactif. Exécutez Sample post snapshots puis Diff posts, suppress duplicates & redact authors. Comparez les 2 résultats avec threads-user-posts-ops-pack_expected_output.json."
+      },
+      {
+        "q": "Quelles sont les limites et y a-t-il des données Threads en direct ?",
+        "a": "Aucune donnée Threads en direct n'est incluse. Tous les posts et identifiants de l'échantillon sont synthétiques ; il n'y a ni identifiant de l'API Threads, ni scraper, ni synchronisation planifiée, ni flux en direct, ni intégration fournisseur. Apportez votre propre export CSV autorisé d'instantanés et mappez ses colonnes. Créé avec l'aide d'une IA et vérifié dans le code."
+      }
+    ]
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "Português (Brasil)",
+    "native_name": "Português (Brasil)",
+    "title": "Threads User Posts Ops Pack: relatório offline no n8n de mudanças em posts com redação de autores",
+    "meta_title": "Threads User Posts Ops Pack: relatório offline de mudanças em posts no n8n | 59 USD",
+    "meta_description": "Fluxo offline do n8n para instantâneos de posts do Threads: sinaliza posts novos e editados, suprime linhas duplicadas e remove os identificadores de autor de cada saída. 400 linhas sintéticas, 2 resultados de referência verificados, blueprint do Notion e calculadora. 59 USD.",
+    "product_title": "Threads User Posts Ops Pack: relatório offline no n8n de mudanças em posts com redação de autores",
+    "subtitle": "Relatório offline de mudanças em posts no n8n com um fluxo de 3 nós, 400 linhas sintéticas, 2 resultados de referência verificados, um blueprint do Notion e uma calculadora de planilha.",
+    "summary": "Kit offline para n8n que compara instantâneos datados de posts do Threads. Inclui um fluxo inativo de 3 nós, 400 linhas sintéticas com post_id, author_handle, edit_timestamp, text_version e snapshot_date, 2 resultados de referência verificados, um blueprint do Notion e uma calculadora. Traga sua própria exportação autorizada.",
+    "hero_lede": "Um kit offline para n8n que relata posts novos e editados do Threads entre dois instantâneos datados, suprime linhas duplicadas e remove os identificadores de autor de cada item emitido. Inclui um fluxo de 3 nós, 400 linhas sintéticas, 2 resultados de referência verificados, um blueprint do Notion e uma calculadora de planilha por 59 USD uma única vez.",
+    "hero_notes": "Cada saída define author_redacted: true. Não há credenciais da API do Threads, scraper, feed ao vivo nem integração com fornecedores incluída. Criado com auxílio de IA e verificado no código.",
+    "what": {
+      "h2": "O que o fluxo V2 compara",
+      "p1": "O fluxo de 3 nós valida cada linha, agrupa os instantâneos por snapshot_date e remove linhas idênticas de (post_id, edit_timestamp, text_version) dentro de um dia enquanto rejeita versões conflitantes no mesmo dia. Ele compara as duas datas de instantâneo mais recentes: um post que aparece apenas na data mais nova vira new_post, um post cujo text_version ou edit_timestamp mudou vira edited_post, e posts sem mudança ficam fora do relatório. Cada item emitido remove author_handle e define author_redacted: true.",
+      "p2": "A amostra sintética de 400 linhas cobre 299 posts e 22 identificadores em 2026-12-18 e 2026-12-19, suprime 1 linha duplicada e gera 299 itens: 100 edited_post e 199 new_post."
+    },
+    "inside_h2": "O que está no ZIP V2 de 59 USD",
+    "whats_inside": [
+      "Fluxo n8n inativo de 3 nós threads-user-posts-ops-pack_workflow_v2.json para Redacted Post Change Report",
+      "CSV de amostra sintética com 400 linhas threads-user-posts-ops-pack_sample_400.csv com as colunas post_id, author_handle, edit_timestamp, text_version e snapshot_date",
+      "Saída esperada threads-user-posts-ops-pack_expected_output.json com 2 resultados de referência verificados",
+      "Blueprint de espaço de trabalho no Notion em NOTION_TEMPLATE.md com 3 visualizações de revisão: New Posts, Edited Posts e Duplicate Suppression",
+      "Calculadora de planilha threads-user-posts-ops-pack_calculator.csv com fórmulas de horas economizadas e economia líquida mensal",
+      "Playbook de configuração e ZIP V2 V2-threads-user-posts-ops-pack.zip; o arquivo original fica anexado como referência"
+    ],
+    "steps": {
+      "h2": "Executar a amostra integrada sem credenciais",
+      "items": [
+        {
+          "h3": "Abra o ZIP V2 primeiro",
+          "p": "Use V2-threads-user-posts-ops-pack.zip e seu playbook de configuração. O arquivo original fica anexado apenas como referência."
+        },
+        {
+          "h3": "Importe threads-user-posts-ops-pack_workflow_v2.json para o n8n",
+          "p": "Deixe o fluxo inativo. Ele usa apenas nós nativos do n8n e não precisa de credenciais nem chaves de API externas."
+        },
+        {
+          "h3": "Execute a amostra integrada e confira 2 resultados",
+          "p": "Execute Sample post snapshots e depois Diff posts, suppress duplicates & redact authors. Compare a saída com threads-user-posts-ops-pack_expected_output.json: POST-101 é edited_post de v1 para v2 com duplicates_suppressed 1, e POST-102 é new_post com previous_version null e duplicates_suppressed 0. Cada item mantém author_redacted como true."
+        },
+        {
+          "h3": "Substitua a amostra pela sua própria exportação CSV",
+          "p": "Mapeie sua exportação autorizada para post_id, author_handle, edit_timestamp, text_version e snapshot_date e teste primeiro no CSV sintético de 400 linhas. Depois importe a calculadora CSV com avaliação de fórmulas ativada e substitua C2 a C5 pelos seus números medidos."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Os 2 resultados de referência verificados",
+      "p": "A amostra integrada tem 4 linhas em 2 posts e 2 datas de instantâneo e gera estes 2 itens de saída. Cada item define author_redacted como true e não contém o campo author_handle.",
+      "table_head": [
+        "ID do post",
+        "Evento",
+        "Versão anterior",
+        "Versão atual",
+        "Marca de edição",
+        "Duplicados suprimidos"
+      ],
+      "rows": [
+        [
+          "POST-101",
+          "edited_post",
+          "v1",
+          "v2",
+          "2026-12-19T07:30:00Z",
+          "1"
+        ],
+        [
+          "POST-102",
+          "new_post",
+          "null",
+          "v1",
+          "2026-12-19T09:00:00Z",
+          "0"
+        ]
+      ],
+      "note": "Todos os posts e identificadores são sintéticos. O fluxo exige pelo menos dois instantâneos datados e para com erro quando o mesmo post tem versões conflitantes em uma data de instantâneo."
+    },
+    "limits_h2": "Limites e escopo",
+    "honest_limits": "Todos os posts e identificadores são sintéticos. Não há credenciais da API do Threads, automação de scraping ao vivo, feed ao vivo nem integração com fornecedores. O arquivo original fica anexado como referência; use o ZIP V2 e o fluxo V2. Criado com auxílio de IA e verificado no código.",
+    "labels": {
+      "meta_title": "Meta título",
+      "meta_description": "Meta descrição",
+      "languages": "Idiomas",
+      "price": "Preço",
+      "product_url": "URL do produto",
+      "store_listing": "Anúncio na loja",
+      "llm_reference": "Referência LLM",
+      "included": "Incluído no download de 59 USD",
+      "limits": "Limites e escopo",
+      "cta": "Obter o kit",
+      "search_tags": "Termos de busca",
+      "faq": "FAQ do comprador e AEO",
+      "subtitle": "Subtítulo",
+      "store_description": "Descrição do anúncio na loja",
+      "locale": "Idioma",
+      "docs_url": "URL da documentação localizada"
+    },
+    "cta_label": "Obter o Threads User Posts Ops Pack por 59 USD",
+    "price_display": "59 USD (pagamento único)",
+    "tags": [
+      "posts threads",
+      "fluxo n8n",
+      "modelo n8n",
+      "mudanças posts",
+      "redação autores",
+      "revisão csv",
+      "duplicados",
+      "social ops",
+      "notion blueprint",
+      "fluxo offline",
+      "validação dados",
+      "dev data"
+    ],
+    "faqs": [
+      {
+        "q": "O que está incluído no kit V2 de 59 USD?",
+        "a": "O ZIP V2 inclui um fluxo n8n inativo de 3 nós (threads-user-posts-ops-pack_workflow_v2.json), 400 linhas sintéticas com post_id, author_handle, edit_timestamp, text_version e snapshot_date, uma saída JSON esperada com 2 resultados de referência verificados, um blueprint do Notion com 3 visualizações, uma calculadora de planilha e um playbook de configuração. Abra o ZIP V2 primeiro; o arquivo original fica anexado como referência."
+      },
+      {
+        "q": "Como o fluxo decide entre new_post e edited_post?",
+        "a": "Ele valida cada linha, agrupa os instantâneos por snapshot_date e remove linhas idênticas de (post_id, edit_timestamp, text_version) dentro de um dia enquanto rejeita versões conflitantes no mesmo dia. Compara as duas datas de instantâneo mais recentes: um post presente apenas na data mais nova vira new_post, um post cujo text_version ou edit_timestamp mudou vira edited_post e posts sem mudança ficam fora do relatório."
+      },
+      {
+        "q": "O fluxo mantém os identificadores de autor na saída?",
+        "a": "Não. Cada item emitido remove o campo author_handle e define author_redacted: true. A amostra de entrada e sua exportação incluem author_handle para validação e deduplicação, mas nenhum identificador aparece na saída JSON."
+      },
+      {
+        "q": "Como executo a amostra integrada sem credenciais?",
+        "a": "Abra o ZIP V2, importe threads-user-posts-ops-pack_workflow_v2.json no n8n e deixe-o inativo. Execute Sample post snapshots e depois Diff posts, suppress duplicates & redact authors. Compare os 2 resultados com threads-user-posts-ops-pack_expected_output.json."
+      },
+      {
+        "q": "Quais são os limites e há dados ao vivo do Threads?",
+        "a": "Não há dados ao vivo do Threads incluídos. Todos os posts e identificadores da amostra são sintéticos; não há credenciais da API do Threads, scraper, sincronização agendada, feed ao vivo nem integração com fornecedores. Traga sua própria exportação CSV autorizada de instantâneos e mapeie as colunas. Criado com auxílio de IA e verificado no código."
+      }
+    ]
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "日本語",
+    "native_name": "日本語",
+    "title": "Threads User Posts Ops Pack: n8n でオフライン投稿変更レポートと投稿者匿名化",
+    "meta_title": "Threads User Posts Ops Pack: n8n オフライン投稿変更レポート、投稿者匿名化 | 59 USD",
+    "meta_description": "Threads の投稿スナップショット向けオフライン n8n ワークフロー。新規投稿と編集投稿を検出し、重複行を抑制し、すべての出力から投稿者ハンドルを削除します。合成データ 400 行、検証済み参照結果 2 件、Notion 設計、計算シート付き。59 USD。",
+    "product_title": "Threads User Posts Ops Pack: n8n でオフライン投稿変更レポートと投稿者匿名化",
+    "subtitle": "3 ノードのワークフロー、合成データ 400 行、検証済み参照結果 2 件、Notion 設計、表計算シートの計算機を備えた、n8n 向けオフライン投稿変更レポート。",
+    "summary": "日付付きの Threads 投稿スナップショットを比較するオフライン n8n キット。非アクティブな 3 ノードのワークフロー、post_id、author_handle、edit_timestamp、text_version、snapshot_date 列を持つ合成データ 400 行、検証済み参照結果 2 件、Notion 設計、計算機を含みます。認可済みのエクスポートをご用意ください。",
+    "hero_lede": "2 つの日付付きスナップショット間で Threads の新規投稿と編集投稿をレポートし、重複行を抑制し、出力されるすべての項目から投稿者ハンドルを削除するオフライン n8n キットです。3 ノードのワークフロー、合成データ 400 行、検証済み参照結果 2 件、Notion 設計、表計算シートの計算機を含み、買い切り 59 USD です。",
+    "hero_notes": "すべての出力で author_redacted: true を設定します。Threads API の認証情報、スクレイパー、ライブデータソース、ベンダー連携は含まれません。AI の支援を受けて作成し、コードで検証しています。",
+    "what": {
+      "h2": "V2 ワークフローが比較するもの",
+      "p1": "3 ノードのワークフローは各行を検証し、snapshot_date ごとにスナップショットをまとめ、同じ日付内の (post_id, edit_timestamp, text_version) が同一の行を重複排除し、同じ日付の競合するバージョンはエラーにします。最新の 2 つのスナップショット日を比較し、最新日だけに存在する投稿は new_post、text_version または edit_timestamp が変わった投稿は edited_post になり、変更のない投稿はレポートに含まれません。出力する各項目は author_handle を削除し、author_redacted: true を設定します。",
+      "p2": "合成データ 400 行のサンプルは 2026-12-18 と 2026-12-19 に 299 投稿と 22 ハンドルを含み、重複行 1 件を抑制して、edited_post 100 件と new_post 199 件、合計 299 件を出力します。"
+    },
+    "inside_h2": "59 USD の V2 ZIP に含まれるもの",
+    "whats_inside": [
+      "Redacted Post Change Report 用の非アクティブな 3 ノード n8n ワークフロー threads-user-posts-ops-pack_workflow_v2.json",
+      "post_id、author_handle、edit_timestamp、text_version、snapshot_date 列を持つ合成データ 400 行のサンプル CSV threads-user-posts-ops-pack_sample_400.csv",
+      "検証済みの参照結果 2 件を含む期待出力 threads-user-posts-ops-pack_expected_output.json",
+      "レビュー用 3 ビュー（New Posts、Edited Posts、Duplicate Suppression）を持つ Notion ワークスペース設計 NOTION_TEMPLATE.md",
+      "節約時間と月間純節約額の数式を含む表計算シートの計算機 threads-user-posts-ops-pack_calculator.csv",
+      "セットアップ用プレイブックと V2 ZIP V2-threads-user-posts-ops-pack.zip。元のアーカイブは参照用として同梱されます"
+    ],
+    "steps": {
+      "h2": "認証情報なしで組み込みサンプルを実行する",
+      "items": [
+        {
+          "h3": "先に V2 ZIP を開く",
+          "p": "V2-threads-user-posts-ops-pack.zip と付属のセットアッププレイブックを使います。元のアーカイブは参照用としてのみ同梱されています。"
+        },
+        {
+          "h3": "threads-user-posts-ops-pack_workflow_v2.json を n8n にインポートする",
+          "p": "ワークフローは非アクティブのままにします。n8n の組み込みノードだけを使い、認証情報も外部 API キーも不要です。"
+        },
+        {
+          "h3": "組み込みサンプルを実行して 2 件の結果を確認する",
+          "p": "Sample post snapshots の後に Diff posts, suppress duplicates & redact authors を実行します。出力を threads-user-posts-ops-pack_expected_output.json と比べます。POST-101 は v1 から v2 への edited_post で duplicates_suppressed 1、POST-102 は previous_version null の new_post で duplicates_suppressed 0 です。各項目は author_redacted true のままです。"
+        },
+        {
+          "h3": "サンプルを自分の CSV 出力に置き換える",
+          "p": "認可済みの出力を post_id、author_handle、edit_timestamp、text_version、snapshot_date にマッピングし、まず合成データ 400 行の CSV でテストします。次に計算機 CSV を数式評価を有効にしてインポートし、C2 から C5 を実測値に置き換えます。"
+        }
+      ]
+    },
+    "example": {
+      "h2": "検証済みの参照結果 2 件",
+      "p": "組み込みサンプルは 2 投稿、2 スナップショット日の 4 行で、次の 2 件の出力を生成します。各項目は author_redacted を true にし、author_handle フィールドを含みません。",
+      "table_head": [
+        "投稿 ID",
+        "イベント",
+        "前のバージョン",
+        "現在のバージョン",
+        "編集時刻",
+        "抑制した重複"
+      ],
+      "rows": [
+        [
+          "POST-101",
+          "edited_post",
+          "v1",
+          "v2",
+          "2026-12-19T07:30:00Z",
+          "1"
+        ],
+        [
+          "POST-102",
+          "new_post",
+          "null",
+          "v1",
+          "2026-12-19T09:00:00Z",
+          "0"
+        ]
+      ],
+      "note": "投稿とハンドルはすべて合成データです。ワークフローは 2 つ以上の日付付きスナップショットが必要で、同じ投稿が同じスナップショット日に競合するバージョンを持つ場合はエラーで停止します。"
+    },
+    "limits_h2": "制限と範囲",
+    "honest_limits": "投稿とハンドルはすべて合成データです。Threads API の認証情報、ライブスクレイピング自動化、ライブフィード、ベンダー連携は含まれません。元のアーカイブは参照用として同梱されています。V2 ZIP と V2 ワークフローを使ってください。AI の支援を受けて作成し、コードで検証しています。",
+    "labels": {
+      "meta_title": "メタタイトル",
+      "meta_description": "メタ説明",
+      "languages": "言語",
+      "price": "価格",
+      "product_url": "商品 URL",
+      "store_listing": "ストア掲載文",
+      "llm_reference": "LLM リファレンス",
+      "included": "59 USD のダウンロードに含まれるもの",
+      "limits": "制限と範囲",
+      "cta": "キットを入手",
+      "search_tags": "検索タグ",
+      "faq": "購入者向け FAQ と AEO",
+      "subtitle": "サブタイトル",
+      "store_description": "ストア掲載説明",
+      "locale": "ロケール",
+      "docs_url": "ローカライズ済みドキュメント URL"
+    },
+    "cta_label": "59 USD の Threads User Posts Ops Pack を入手",
+    "price_display": "59 USD（買い切り）",
+    "tags": [
+      "threads投稿",
+      "n8nワークフロー",
+      "n8nテンプレート",
+      "投稿変更",
+      "投稿者匿名化",
+      "csv確認",
+      "重複抑制",
+      "ソーシャル運用",
+      "notion設計",
+      "オフライン処理",
+      "データ検証",
+      "dev data"
+    ],
+    "faqs": [
+      {
+        "q": "59 USD の V2 キットには何が含まれますか？",
+        "a": "V2 ZIP には、非アクティブな 3 ノード n8n ワークフロー（threads-user-posts-ops-pack_workflow_v2.json）、post_id、author_handle、edit_timestamp、text_version、snapshot_date 列を持つ合成データ 400 行、検証済みの参照結果 2 件を含む期待出力 JSON、3 ビューの Notion 設計、表計算シートの計算機、セットアップ用プレイブックが含まれます。先に V2 ZIP を開いてください。元のアーカイブは参照用として同梱されています。"
+      },
+      {
+        "q": "ワークフローは new_post と edited_post をどう分けますか？",
+        "a": "各行を検証し、snapshot_date ごとにスナップショットをまとめ、同じ日付内の (post_id, edit_timestamp, text_version) が同一の行を重複排除し、同じ日付の競合するバージョンはエラーにします。最新の 2 つのスナップショット日を比較し、最新日だけに存在する投稿は new_post、text_version または edit_timestamp が変わった投稿は edited_post になり、変更のない投稿はレポートに含まれません。"
+      },
+      {
+        "q": "ワークフローは出力に投稿者ハンドルを残しますか？",
+        "a": "いいえ。出力する各項目は author_handle フィールドを削除し、author_redacted: true を設定します。入力サンプルとエクスポートには検証と重複排除のために author_handle が含まれますが、出力 JSON にハンドルは含まれません。"
+      },
+      {
+        "q": "認証情報なしで組み込みサンプルを実行するには？",
+        "a": "V2 ZIP を開き、threads-user-posts-ops-pack_workflow_v2.json を n8n にインポートして非アクティブのままにします。Sample post snapshots の後に Diff posts, suppress duplicates & redact authors を実行し、2 件の結果を threads-user-posts-ops-pack_expected_output.json と比べます。"
+      },
+      {
+        "q": "制限と、ライブの Threads データの有無を教えてください。",
+        "a": "ライブの Threads データは含まれません。サンプルの投稿とハンドルはすべて合成データで、Threads API の認証情報、スクレイパー、定期同期、ライブフィード、ベンダー連携はありません。認可済みの CSV スナップショット出力をご用意いただき、列をマッピングしてください。AI の支援を受けて作成し、コードで検証しています。"
+      }
+    ]
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "한국어",
+    "native_name": "한국어",
+    "title": "Threads User Posts Ops Pack: n8n 오프라인 게시물 변경 보고서와 작성자 익명화",
+    "meta_title": "Threads User Posts Ops Pack: n8n 오프라인 게시물 변경 보고서, 작성자 익명화 | 59 USD",
+    "meta_description": "Threads 게시물 스냅샷용 오프라인 n8n 워크플로. 새 글과 수정된 글을 찾고, 중복 행을 억제하며, 모든 출력에서 작성자 핸들을 제거합니다. 합성 400행, 검증된 참조 결과 2개, Notion 설계, 계산기 포함. 59 USD.",
+    "product_title": "Threads User Posts Ops Pack: n8n 오프라인 게시물 변경 보고서와 작성자 익명화",
+    "subtitle": "3노드 워크플로, 합성 400행, 검증된 참조 결과 2개, Notion 설계, 스프레드시트 계산기를 갖춘 n8n 오프라인 게시물 변경 보고서.",
+    "summary": "날짜가 있는 Threads 게시물 스냅샷을 비교하는 오프라인 n8n 키트입니다. 비활성 3노드 워크플로, post_id, author_handle, edit_timestamp, text_version, snapshot_date 열이 있는 합성 400행, 검증된 참조 결과 2개, Notion 설계, 계산기를 포함합니다. 승인된 자체 내보내기를 준비하세요.",
+    "hero_lede": "두 개의 날짜별 스냅샷 사이에서 Threads 새 글과 수정된 글을 보고하고, 중복 행을 억제하며, 내보내는 모든 항목에서 작성자 핸들을 제거하는 오프라인 n8n 키트입니다. 3노드 워크플로, 합성 400행, 검증된 참조 결과 2개, Notion 설계, 스프레드시트 계산기를 포함하며 1회 결제 59 USD입니다.",
+    "hero_notes": "모든 출력에 author_redacted: true를 설정합니다. Threads API 자격 증명, 스크레이퍼, 실시간 데이터 소스, 공급업체 연동은 포함되지 않습니다. AI 도움으로 제작하고 코드로 검증했습니다.",
+    "what": {
+      "h2": "V2 워크플로가 비교하는 항목",
+      "p1": "3노드 워크플로는 각 행을 검증하고 snapshot_date별로 스냅샷을 묶으며, 같은 날짜 안에서 (post_id, edit_timestamp, text_version)이 같은 행을 중복 제거하고 같은 날짜의 충돌 버전은 오류로 처리합니다. 최신 두 스냅샷 날짜를 비교해 최신 날짜에만 있는 글은 new_post, text_version 또는 edit_timestamp가 바뀐 글은 edited_post가 되고, 바뀌지 않은 글은 보고서에서 제외됩니다. 출력 항목마다 author_handle을 제거하고 author_redacted: true를 설정합니다.",
+      "p2": "합성 400행 샘플은 2026-12-18과 2026-12-19에 걸쳐 게시물 299개와 핸들 22개를 포함하고, 중복 행 1개를 억제해 edited_post 100개와 new_post 199개, 총 299개 항목을 출력합니다."
+    },
+    "inside_h2": "59 USD V2 ZIP 구성",
+    "whats_inside": [
+      "Redacted Post Change Report용 비활성 3노드 n8n 워크플로 threads-user-posts-ops-pack_workflow_v2.json",
+      "post_id, author_handle, edit_timestamp, text_version, snapshot_date 열이 있는 합성 400행 샘플 CSV threads-user-posts-ops-pack_sample_400.csv",
+      "검증된 참조 결과 2개가 담긴 예상 출력 threads-user-posts-ops-pack_expected_output.json",
+      "검토용 보기 3개(New Posts, Edited Posts, Duplicate Suppression)가 있는 Notion 워크스페이스 설계 NOTION_TEMPLATE.md",
+      "절감 시간과 월간 순 절감액 수식이 있는 스프레드시트 계산기 threads-user-posts-ops-pack_calculator.csv",
+      "설정 플레이북과 V2 ZIP V2-threads-user-posts-ops-pack.zip. 원본 아카이브는 참고용으로 함께 첨부됩니다"
+    ],
+    "steps": {
+      "h2": "자격 증명 없이 내장 샘플 실행하기",
+      "items": [
+        {
+          "h3": "V2 ZIP을 먼저 여세요",
+          "p": "V2-threads-user-posts-ops-pack.zip과 설정 플레이북을 사용하세요. 원본 아카이브는 참고용으로만 함께 첨부됩니다."
+        },
+        {
+          "h3": "threads-user-posts-ops-pack_workflow_v2.json을 n8n에 가져오기",
+          "p": "워크플로는 비활성 상태로 두세요. n8n 내장 노드만 사용하며 자격 증명이나 외부 API 키가 필요 없습니다."
+        },
+        {
+          "h3": "내장 샘플을 실행하고 결과 2개 확인하기",
+          "p": "Sample post snapshots를 실행한 다음 Diff posts, suppress duplicates & redact authors를 실행하세요. 출력을 threads-user-posts-ops-pack_expected_output.json과 비교하세요. POST-101은 v1에서 v2로 edited_post이며 duplicates_suppressed 1, POST-102는 previous_version null인 new_post이며 duplicates_suppressed 0입니다. 모든 항목은 author_redacted true로 유지됩니다."
+        },
+        {
+          "h3": "샘플을 자신의 CSV 내보내기로 교체하기",
+          "p": "승인된 내보내기를 post_id, author_handle, edit_timestamp, text_version, snapshot_date로 매핑하고 먼저 합성 400행 CSV로 테스트하세요. 그다음 계산기 CSV를 수식 계산을 켠 상태로 가져오고 C2부터 C5까지 측정값으로 바꾸세요."
+        }
+      ]
+    },
+    "example": {
+      "h2": "검증된 참조 결과 2개",
+      "p": "내장 샘플은 게시물 2개와 스냅샷 날짜 2개의 행 4개로 구성되며 다음 출력 항목 2개를 만듭니다. 모든 항목은 author_redacted를 true로 두고 author_handle 필드를 포함하지 않습니다.",
+      "table_head": [
+        "게시물 ID",
+        "이벤트",
+        "이전 버전",
+        "현재 버전",
+        "수정 시각",
+        "억제된 중복"
+      ],
+      "rows": [
+        [
+          "POST-101",
+          "edited_post",
+          "v1",
+          "v2",
+          "2026-12-19T07:30:00Z",
+          "1"
+        ],
+        [
+          "POST-102",
+          "new_post",
+          "null",
+          "v1",
+          "2026-12-19T09:00:00Z",
+          "0"
+        ]
+      ],
+      "note": "모든 게시물과 핸들은 합성 데이터입니다. 워크플로는 날짜가 있는 스냅샷이 두 개 이상 필요하며, 같은 게시물이 같은 스냅샷 날짜에 충돌 버전을 가지면 오류로 중지됩니다."
+    },
+    "limits_h2": "한계와 범위",
+    "honest_limits": "모든 게시물과 핸들은 합성 데이터입니다. Threads API 자격 증명, 실시간 스크레이핑 자동화, 실시간 피드, 공급업체 연동은 포함되지 않습니다. 원본 아카이브는 참고용으로 함께 첨부됩니다. V2 ZIP과 V2 워크플로를 사용하세요. AI 도움으로 제작하고 코드로 검증했습니다.",
+    "labels": {
+      "meta_title": "메타 제목",
+      "meta_description": "메타 설명",
+      "languages": "언어",
+      "price": "가격",
+      "product_url": "제품 URL",
+      "store_listing": "스토어 등록 정보",
+      "llm_reference": "LLM 참조",
+      "included": "59 USD 다운로드에 포함된 항목",
+      "limits": "한계와 범위",
+      "cta": "키트 받기",
+      "search_tags": "검색 태그",
+      "faq": "구매자 FAQ와 AEO",
+      "subtitle": "부제목",
+      "store_description": "스토어 등록 설명",
+      "locale": "로케일",
+      "docs_url": "현지화 문서 URL"
+    },
+    "cta_label": "59 USD Threads User Posts Ops Pack 받기",
+    "price_display": "59 USD (1회 결제)",
+    "tags": [
+      "threads 게시물",
+      "n8n 워크플로",
+      "n8n 템플릿",
+      "게시물 변경",
+      "작성자 익명화",
+      "csv 검토",
+      "중복 억제",
+      "소셜 운영",
+      "notion 설계",
+      "오프라인 흐름",
+      "데이터 검증",
+      "dev data"
+    ],
+    "faqs": [
+      {
+        "q": "59 USD V2 키트에는 무엇이 포함되나요?",
+        "a": "V2 ZIP에는 비활성 3노드 n8n 워크플로(threads-user-posts-ops-pack_workflow_v2.json), post_id, author_handle, edit_timestamp, text_version, snapshot_date 열이 있는 합성 400행, 검증된 참조 결과 2개가 담긴 예상 출력 JSON, 보기 3개가 있는 Notion 설계, 스프레드시트 계산기, 설정 플레이북이 포함됩니다. V2 ZIP을 먼저 여세요. 원본 아카이브는 참고용으로 함께 첨부됩니다."
+      },
+      {
+        "q": "워크플로는 new_post와 edited_post를 어떻게 구분하나요?",
+        "a": "각 행을 검증하고 snapshot_date별로 스냅샷을 묶으며, 같은 날짜 안에서 (post_id, edit_timestamp, text_version)이 같은 행을 중복 제거하고 같은 날짜의 충돌 버전은 오류로 처리합니다. 최신 두 스냅샷 날짜를 비교해 최신 날짜에만 있는 글은 new_post, text_version 또는 edit_timestamp가 바뀐 글은 edited_post가 되고, 바뀌지 않은 글은 보고서에서 제외됩니다."
+      },
+      {
+        "q": "워크플로는 출력에 작성자 핸들을 남기나요?",
+        "a": "아니요. 출력 항목마다 author_handle 필드를 제거하고 author_redacted: true를 설정합니다. 입력 샘플과 내보내기에는 검증과 중복 제거를 위해 author_handle이 포함되지만 출력 JSON에는 어떤 핸들도 나타나지 않습니다."
+      },
+      {
+        "q": "자격 증명 없이 내장 샘플을 어떻게 실행하나요?",
+        "a": "V2 ZIP을 열고 threads-user-posts-ops-pack_workflow_v2.json을 n8n에 가져와 비활성 상태로 두세요. Sample post snapshots를 실행한 다음 Diff posts, suppress duplicates & redact authors를 실행합니다. 결과 2개를 threads-user-posts-ops-pack_expected_output.json과 비교하세요."
+      },
+      {
+        "q": "한계와 실시간 Threads 데이터 포함 여부를 알려주세요.",
+        "a": "실시간 Threads 데이터는 포함되지 않습니다. 샘플의 모든 게시물과 핸들은 합성 데이터이며 Threads API 자격 증명, 스크레이퍼, 예약 동기화, 실시간 피드, 공급업체 연동은 없습니다. 승인된 자체 CSV 스냅샷 내보내기를 준비하고 열을 매핑하세요. AI 도움으로 제작하고 코드로 검증했습니다."
+      }
+    ]
+  }
+}
