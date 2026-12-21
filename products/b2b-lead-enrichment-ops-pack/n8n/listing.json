@@ -1,0 +1,82 @@
+{
+  "destination": "n8n.io workflow library",
+  "creatorPortal": "https://creators.n8n.io/dashboard",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "b2b-lead-enrichment-ops-pack",
+    "name": "B2B enrichment coverage review for n8n (manual kit)",
+    "priceUsd": 129,
+    "sourceListingId": "factory_bundles:b2b-lead-enrichment-ops-pack"
+  },
+  "submission": {
+    "type": "free",
+    "title": "Review B2B account enrichment coverage changes in CSV snapshots",
+    "workflowFile": "workflow.json",
+    "descriptionFile": "description.md",
+    "category": "Sales",
+    "tags": [
+      "b2b",
+      "lead enrichment",
+      "revops",
+      "data ops",
+      "csv",
+      "change detection",
+      "data validation"
+    ],
+    "priceUsd": 0,
+    "purchaseUrl": null
+  },
+  "paidRoute": {
+    "availableNow": false,
+    "requirement": "A new creator submits one free template at a time; after 3 approved templates the account becomes a verified creator and can offer paid templates. Payment, delivery and support stay with the creator.",
+    "buyButtonPlacement": "After verification, set price and purchaseUrl in the Creator portal paid-template flow only; never put a checkout URL or promotion in workflow.json, sticky notes or description.md.",
+    "sourceCheckout": "Gumroad listing for factory_bundles:b2b-lead-enrichment-ops-pack ($129 one-time)"
+  },
+  "tested": {
+    "exactZip": {
+      "path": "products/b2b-lead-enrichment-ops-pack/files/START-HERE-b2b-lead-enrichment-ops-pack.zip",
+      "sha256": "be2c1c9603137a94fd28f1ba799eca0b032e34f9ad6636dc1e0a136d1cd52b3a",
+      "bytes": 8655,
+      "legacyZipBytes": 11075,
+      "legacyZipSha256": "cea9053a02be47442da871b4ddfcd4be0130a463780465aac88b9289e398872e",
+      "builtInObservations": 4,
+      "builtInFlags": 2,
+      "workflowFixtureRows": 1000,
+      "workflowFixtureCohorts": 250,
+      "workflowFixtureFlags": 500,
+      "workflowFixtureFlagPercents": [-25, 20],
+      "workflowFixtureDrops": 250,
+      "workflowFixtureRises": 250,
+      "calculatorDefaultNetUsd": 0.0,
+      "calculatorExampleNetUsd": 250.0
+    },
+    "stagedWorkflow": {
+      "harness": "scripts/run_n8n_code_node.mjs",
+      "runtime": "Node v22.23.4",
+      "sampleFlags": 3,
+      "fullFixtureFlags": 500,
+      "cohortKeywordAgencyFlags": 1,
+      "decreaseOnlyFlags": 1,
+      "maxAbsChangePercent50Flags": 2,
+      "minCompleteAccounts300Flags": 2
+    },
+    "liveN8nImport": false,
+    "liveN8nImportNote": "No live n8n instance or creator login was used in this job. The exact JSON must be imported into a fresh n8n workflow and run with the sample fixture before submitting to the Creator portal."
+  },
+  "compliance": {
+    "originalWork": true,
+    "aiAssisted": true,
+    "reviewedAndTested": true,
+    "noSecretsOrCredentials": true,
+    "noExternalPromotionInTemplate": true,
+    "duplicateCheck": "GET https://api.n8n.io/api/templates/search on 2026-12-21: search='b2b lead enrichment' returned 3 workflows (8448 Automated B2B lead generation: Google Places, Scrape.do & AI enrichment 3,178 views free, 8851 Agentic B2B Lead Enrichment 0 views free, 8617 End-to-End B2B Real Estate Lead Enrichment $49); search='lead enrichment' returned 26 (top by views: 4589 AI-powered lead enrichment with Bright Data MCP and Google Sheets 5,906 views free, 3616 Automated Lead Generation & Contact Enrichment with Hunter.io and Perplexity AI 2,526 views $39, 4618 Website Lead Capture with Apollo.io Enrichment 2,123 views free); search='enrichment coverage' returned 54 (top: 4685 Lead Generation Automate on LinkedIn 20,931 views free); search='data enrichment' returned 14; search='b2b data ops' returned 13; search='account enrichment' returned 1; search='csv change detection' returned 1 unrelated (20935); search='benthepythondev' returned 0. No existing template reviews exported CSV B2B complete-account enrichment coverage snapshots without credentials or external APIs. Submit one template at a time, not as a batch.",
+    "rulesChecked": [
+      "https://docs.n8n.io/contribute/create-templates/",
+      "https://docs.n8n.io/contribute/create-templates/submission-guidelines/",
+      "https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines/",
+      "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+      "https://n8n.io/legal/self-serve-terms/"
+    ],
+    "creatorAccount": "No n8n creator credential is listed in ~/.secrets. No signup, upload, post or outreach was performed in this job."
+  }
+}

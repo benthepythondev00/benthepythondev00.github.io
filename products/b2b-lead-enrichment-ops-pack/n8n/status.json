@@ -1,0 +1,111 @@
+{
+  "product": "b2b-lead-enrichment-ops-pack",
+  "source": "factory_bundles",
+  "sourceListingId": "factory_bundles:b2b-lead-enrichment-ops-pack",
+  "destination": "n8n.io workflow library",
+  "updatedAt": "2026-12-21",
+  "lifecycle": {
+    "staged": {
+      "status": true,
+      "path": "products/b2b-lead-enrichment-ops-pack/n8n/",
+      "verifiedBy": "tests/test_b2b_lead_enrichment_n8n_crosslist.py"
+    },
+    "submitted": {
+      "status": false,
+      "submittedAt": null,
+      "destinationTemplateId": null,
+      "note": "No upload, post, spend, signup or outreach was performed. Submission needs a signed-in n8n creator account at https://creators.n8n.io/dashboard and a fresh n8n import run first."
+    },
+    "verified_public": {
+      "status": false,
+      "verifiedAt": null,
+      "publicBuyerUrl": null,
+      "note": "Only a public HTTP 200 n8n.io/workflows page for this exact template counts as live; a paid buyer URL cannot exist until verified-creator status is reached."
+    }
+  },
+  "outcomes": {
+    "referral": {
+      "count": 0,
+      "sourceParam": "utm_source=n8n_template"
+    },
+    "first_use": {
+      "count": 0,
+      "definition": "Copies/imports of the free n8n template; n8n.io does not expose a public clipboard-count API, so record page views and any creator-reported uses separately."
+    },
+    "paid": {
+      "count": 0,
+      "currency": "USD",
+      "grossRevenue": 0
+    }
+  },
+  "eligibility": {
+    "fit": true,
+    "fitReason": "The exact START-HERE ZIP (8,655 bytes) contains a tested 3-node n8n coverage-review workflow, a 1,000-row synthetic 5-column CSV fixture (250 cohorts, 500 flags), expected.csv parity and a time_budget.csv calculator with resolving formulas ($250 net on the START_HERE example). The free n8n.io template fills a clear library gap: live n8n template search on 2026-12-21 shows every top B2B lead enrichment workflow requires paid third-party APIs or scrapers (Apollo, Bright Data, Scrape.do, Hunter, Perplexity, HubSpot), with zero credential-free CSV coverage-change review templates.",
+    "indexedDiscovery": [
+      {
+        "surface": "n8n.io/workflows free template via Creator Hub",
+        "url": "https://n8n.io/workflows/",
+        "stateBefore": "HTTP 200; live template search on 2026-12-21 has no credential-free CSV complete-account coverage review workflow",
+        "stateAfter": "staged workflow ready, submitted=false; new creators submit one template at a time"
+      },
+      {
+        "surface": "Public GitHub repository and OSS starter",
+        "url": "https://github.com/benthepythondev00/benthepythondev00.github.io",
+        "stateBefore": "public repo carrying oss-b2b-lead-enrichment-ops-pack (MIT CLI + local JSON API + OpenAPI 3.1 + Postman) and localized drafts",
+        "stateAfter": "adds products/b2b-lead-enrichment-ops-pack/ (exact START-HERE ZIP + staged n8n package), docs and tests"
+      },
+      {
+        "surface": "Listingrail server-rendered buyer guide",
+        "url": "https://listingrail.com/packs/b2b-data-ops-enrichment/",
+        "stateBefore": "indexed SSR buyer guide on listingrail.com/packs/ (note: older copy still references legacy 4-node/10.8 KB pack; tracked separately)",
+        "stateAfter": "not edited in this job"
+      },
+      {
+        "surface": "Public Postman workspace and Skills.sh agent skill",
+        "url": "https://www.postman.com/benthepythondev0/b2b-lead-enrichment-ops-pack-starter/overview",
+        "stateBefore": "existing free organic entry points for oss-b2b-lead-enrichment-ops-pack",
+        "stateAfter": "reused as-is; no duplicate listing created"
+      },
+      {
+        "surface": "n8n Community forum",
+        "url": "https://community.n8n.io/",
+        "stateBefore": "searchable forum, no automated posting allowed",
+        "stateAfter": "draft post for Ben only in docs/b2b-lead-enrichment-ops-pack/n8n-launch-plan.md"
+      }
+    ],
+    "checkoutOnlyLinks": [
+      {
+        "surface": "Gumroad listing",
+        "url": "https://benthepythondev.gumroad.com/l/rdpjif",
+        "state": "Live checkout page at $129 one-time; raw HTTP GET renders client-side React and site:benthepythondev.gumroad.com has 0 indexed pages, so treat it as checkout-only, not indexed discovery."
+      },
+      {
+        "surface": "Future n8n paid-template Buy button",
+        "url": null,
+        "state": "Only available after verified-creator status (3 approved templates); configured in the Creator portal, never in workflow.json or sticky notes."
+      }
+    ],
+    "rejectedDestinations": [
+      {
+        "destination": "Notion template gallery",
+        "reason": "Rejected for this exact pack: START-HERE ZIP ships review_queue.csv (516 bytes, 2 sample rows) as a plain CSV worksheet and the legacy archive's NOTION_TEMPLATE.md is 188 bytes and 6 lines with only a heading and three view names (Table, Pipeline, Alerts). Neither is a duplicable Notion template with database properties, relations or a public duplicate link."
+      },
+      {
+        "destination": "Paid n8n.io template now",
+        "reason": "Rejected for immediate action: n8n Creator Hub rules allow paid templates only after 3 approved free templates grant verified-creator status. Stage one free template first."
+      },
+      {
+        "destination": "Etsy digital marketplace",
+        "reason": "Rejected for this job: Etsy charges a $0.20 listing fee per item (plus 6.5% transaction fee and payment processing), violating the no-new-spend rule, and B2B n8n RevOps buyers search n8n.io and GitHub rather than Etsy."
+      },
+      {
+        "destination": "Make.com and Zapier template libraries",
+        "reason": "Rejected: the delivered workflow is native n8n JSON (n8n-nodes-base.*), not a Make scenario blueprint or Zapier Zap."
+      },
+      {
+        "destination": "Apify Store, RapidAPI, MCPize, Chrome Web Store, Roblox",
+        "reason": "Not applicable: the product is a manual n8n workflow and CSV kit, not an Apify actor, hosted API, MCP server, browser extension or game."
+      }
+    ]
+  }
+}
