@@ -1,0 +1,144 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Tech Stack Detector Ops Pack | kit n8n deux analyses | 99 USD",
+      "description": "Kit n8n hors ligne qui confirme les dépendances de la stack après deux analyses complètes et ignore les analyses échouées. 600 lignes synthétiques, 99 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/landing/fr.md",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tech Stack Detector Ops Pack : confirmation sur deux analyses pour n8n, 600 lignes synthétiques et calculateur ROI",
+      "description": "Vérificateur hors ligne des changements de stack technique pour n8n. Ignore les analyses échouées et les détections sous 0,7 de confiance, et marque une dépendance confirmed_added seulement après deux analyses complètes consécutives après la référence. Comprend 600 lignes synthétiques, la sortie attendue, un plan Notion et un calculateur ROI. Utilisez vos propres données.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/landing/fr.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/ntqopa?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/ntqopa"
+      ],
+      "inLanguage": "fr",
+      "keywords": "tech stack, workflow n8n, changements, jeu csv, deux analyses, audit stack, ops saas, modèle n8n, filtre scans, données synthétiques, pack ops, dépendances",
+      "featureList": [
+        "Workflow n8n inactif à 3 nœuds (tech-stack-detector-ops-pack_workflow_v2.json) qui fonctionne sans identifiants",
+        "600 lignes synthétiques dans tech-stack-detector-ops-pack_sample_600.csv avec les colonnes domain, technology, timestamp, confidence et scan_status",
+        "Sortie attendue (tech-stack-detector-ops-pack_expected_output.json) avec 2 résultats vérifiés : confirmed_added, unconfirmed_change et failed_scans_ignored 1",
+        "Plan Notion avec les vues du tableau de bord Master : Confirmed Additions, Unconfirmed Changes et Failed Scans",
+        "Calculateur ROI tableur avec C6 = C2*C4/60 et C7 = C6*C3-C5",
+        "Playbook d'installation et archive V2 ; l'archive d'origine reste jointe pour référence"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/ntqopa?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=fr"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Que comprend Tech Stack Detector Ops Pack à 99 USD ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'archive V2 comprend un workflow n8n inactif à 3 nœuds, un CSV synthétique de 600 lignes avec les colonnes domain, technology, timestamp, confidence et scan_status, une sortie attendue JSON de 2 lignes, un plan Notion, un calculateur ROI et un playbook d'installation. L'archive d'origine reste jointe pour référence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le pack scanne-t-il des sites web ou envoie-t-il des requêtes HTTP ou DNS ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Il examine les observations d'analyse CSV que vous fournissez et n'envoie aucune requête HTTP ou DNS. Pour une détection en direct, utilisez un scanner ou un crawler séparé et exportez les observations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment fonctionne la confirmation sur deux analyses ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les analyses échouées et les détections sous 0,7 de confiance sont ignorées. La première analyse complète de chaque domaine sert de référence. Une dépendance devient confirmed_added seulement lorsqu'elle apparaît dans deux analyses complètes consécutives après la référence ; les ajouts vus une seule fois restent unconfirmed_change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelles colonnes faut-il dans le CSV et que contient l'échantillon ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chaque ligne a besoin de domain, technology, timestamp, confidence et scan_status. L'échantillon compte 600 lignes synthétiques et tous les domaines et enregistrements d'analyse sont synthétiques. L'exemple intégré utilise example.test avec React, Stripe, Hotjar et une analyse échouée."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que calcule le calculateur ROI ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La cellule C6 multiplie les enregistrements mensuels par les minutes économisées par enregistrement puis divise par 60 ; C7 multiplie ces heures par le tarif horaire et soustrait le coût mensuel. Avec 600 enregistrements, une minute économisée par enregistrement, 65 USD par heure et 50 USD de coût mensuel, il renvoie 10 heures et 600 USD d'économie nette mensuelle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le CSV de 600 lignes contient-il de vraies données d'entreprise et l'archive d'origine est-elle incluse ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Tous les domaines et enregistrements d'analyse sont synthétiques. L'archive V2 est la version actuelle ; l'archive d'origine reste jointe uniquement pour référence et son workflow utilise l'ancienne logique de changement de métriques CSV."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Exécuter l'exemple intégré",
+      "inLanguage": "fr",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Ouvrir d'abord l'archive ZIP V2",
+          "text": "Utilisez le workflow, l'échantillon, la sortie attendue et le playbook V2. L'archive d'origine reste jointe uniquement pour référence."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importer le workflow inactif dans n8n",
+          "text": "Importez tech-stack-detector-ops-pack_workflow_v2.json dans votre espace n8n et laissez-le inactif."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Exécuter l'échantillon sans identifiants",
+          "text": "Exécutez Sample domain tech scans puis Confirm added dependencies across 2 scans. Comparez les deux résultats avec tech-stack-detector-ops-pack_expected_output.json : Stripe confirmed_added et Hotjar unconfirmed_change, avec 1 analyse échouée ignorée."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Brancher votre propre export",
+          "text": "Remplacez Sample domain tech scans par un lecteur CSV qui émet un élément par ligne avec domain, technology, timestamp, confidence et scan_status. Utilisez des données synthétiques ou exportées autorisées et conservez le seuil de confiance de 0,7."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tech Stack Detector Ops Pack",
+          "item": "https://benthepythondev.gumroad.com/l/ntqopa"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Français",
+          "item": "https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/landing/fr.md"
+        }
+      ]
+    }
+  ]
+}

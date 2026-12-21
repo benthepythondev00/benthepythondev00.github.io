@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "SaaS Onboarding & Billing Review Local API",
+    "description": "Postman Collection v2.1 for the local read-only HTTP API served by billingops.py (free MIT starter for the SaaS Onboarding & Billing Ops Pack, $89 one-time on Gumroad: https://benthepythondev.gumroad.com/l/iaftw).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765"
+    },
+    {
+      "key": "id",
+      "value": "self-serve-signups-1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Schema metadata",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/schema",
+          "host": ["{{baseUrl}}"],
+          "path": ["schema"]
+        }
+      }
+    },
+    {
+      "name": "Review summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/summary",
+          "host": ["{{baseUrl}}"],
+          "path": ["summary"]
+        }
+      }
+    },
+    {
+      "name": "List observations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/observations?limit=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["observations"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get series by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/observations/{{id}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["observations", "{{id}}"]
+        }
+      }
+    },
+    {
+      "name": "List grouped series",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/series",
+          "host": ["{{baseUrl}}"],
+          "path": ["series"]
+        }
+      }
+    },
+    {
+      "name": "List material changes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/changes?material=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["changes"],
+          "query": [
+            {
+              "key": "material",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

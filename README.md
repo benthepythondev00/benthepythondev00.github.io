@@ -43,6 +43,7 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - Free OSS starter CLI for the Relocate.me Jobs Ops Pack: `oss/relocate-me-jobs-ops-pack/` (`relocate_ops.py`, README, SKILL.md, llms.txt, docs page; MIT)
 - Free OSS starter CLI for the E-Commerce Returns & Margin Recovery Pack: `oss-ecom-returns-margin-recovery-pack/` (`returnops` local Python CLI, MIT, zero dependencies; Skills.sh: https://www.skills.sh/benthepythondev00/benthepythondev00.github.io/ecom-returns-margin-recovery; paid pack: https://benthepythondev.gumroad.com/l/cphqkz)
 - E-Commerce Returns & Margin Recovery Pack localized metadata, landing copy and store listings (de, es, fr, pt-BR, ja, ko): `i18n-ecom-returns-margin-recovery-pack/`
+- Tech Stack Detector Ops Pack localized metadata, landing copy and store listings (de, es, fr, pt-BR, ja, ko): `i18n-tech-stack-detector-ops-pack/`
 - `sitemap.xml` + `robots.txt`
 - CI: hourly GitHub Action + manual dispatch
 

@@ -93,6 +93,24 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(built, REFRESH)
         self.assertEqual(B.main(["--check"]), 0)
 
+    def test_committed_refresh_identity_and_workflow_fingerprints(self):
+        self.assertEqual(len(REFRESH), 4702)
+        self.assertEqual(
+            A.hashlib.sha256(REFRESH).hexdigest(),
+            "5606c2d57c01a502ded4d9c8ca269d32040a287fa4f3a4dd1229a6be16a7b380",
+        )
+        with zipfile.ZipFile(io.BytesIO(REFRESH)) as zf:
+            workflow = json.loads(zf.read(CFG["workflowFilename"]))
+        self.assertEqual(A.workflow_logic_fingerprint(workflow), CFG["workflowFingerprint"])
+        self.assertEqual(
+            A.process_code_fingerprint(workflow["nodes"][2]["parameters"]["jsCode"]),
+            CFG["processFingerprint"],
+        )
+        self.assertEqual(CFG["workflowFingerprint"], "7387f4b0b0ac87d1")
+        self.assertEqual(CFG["processFingerprint"], "32b99a591d554796")
+        self.assertNotIn(CFG["workflowFingerprint"], A.LEGACY_GENERIC_FINGERPRINTS)
+        self.assertNotIn(CFG["workflowFingerprint"], A.KNOWN_DEFECT_FINGERPRINTS)
+
 
 class AuditTest(unittest.TestCase):
     def test_refreshed_bundle_passes_every_check(self):
@@ -124,6 +142,8 @@ class AuditTest(unittest.TestCase):
         workflow["nodes"][2]["parameters"]["jsCode"] = code.replace("'new_story'", "'invented_event'")
         findings = A.audit_refresh_archive(CFG, rewrite({workflow_name: json.dumps(workflow).encode()}))
         self.assertTrue(any("process node output disagrees" in finding for finding in findings))
+        self.assertTrue(any("V2 workflow fingerprint is" in finding for finding in findings))
+        self.assertTrue(any("process code fingerprint" in finding for finding in findings))
 
         expected_name = f"{CFG['slug']}_expected_output.json"
         expected = json.loads(zipfile.ZipFile(io.BytesIO(REFRESH)).read(expected_name))
@@ -168,11 +188,16 @@ class AuditTest(unittest.TestCase):
         csv_name = f"{CFG['slug']}_sample_{CFG['datasetRows']}.csv"
         body = list(csv.DictReader(io.StringIO(zf.read(csv_name).decode())))
         self.assertEqual(A.reference_outcomes(body[:3]), CFG["sampleExpectedOutput"])
+        self.assertEqual(len(body), CFG["datasetRows"])
         workflow = json.loads(zf.read(CFG["workflowFilename"]))
         runtime_rows = A.run_code_node(workflow, CFG["sampleNodeName"], [])
         runtime_output = A.run_code_node(workflow, CFG["processNodeName"], runtime_rows)
         self.assertEqual(runtime_rows, body[:3])
         self.assertEqual(runtime_output, CFG["sampleExpectedOutput"])
+        full_output = A.run_code_node(workflow, CFG["processNodeName"], body)
+        full_reference = A.reference_outcomes(body)
+        self.assertEqual(len(full_output), 399)
+        self.assertEqual(full_output, full_reference)
 
         failed_latest = [
             {"story_id": "ST-01", "timestamp": "2026-12-18T10:00:00Z", "visibility": "public", "expiry": "2026-12-19T08:00:00Z", "read_status": "ok"},
@@ -221,6 +246,36 @@ class AuditTest(unittest.TestCase):
         self.assertIn("public page has no cover image", joined)
         self.assertIn("public page reports 1 files", joined)
         self.assertIn("public page total file size differs", joined)
+
+    def test_cover_ocr_flags_stale_v1_claims_and_ignores_current_copy(self):
+        stale = (
+            "SNAPCHAT_WORKFLOW.JSON AUTOMATION PIPELINE 3 CONNECTED NODES "
+            "Scheduled cron trigger Live HTTP data pull Auto-synced table rows "
+            "Sample observations Flag material changes n8n Social Sync Research ROI Sheet "
+            "400 VERIFIED CSV ROWS 60-DAY GUARANTEE"
+        )
+        findings = A.cover_claim_findings(stale)
+        joined = " ".join(findings)
+        self.assertIn("Scheduled cron trigger", joined)
+        self.assertIn("Live HTTP data pull", joined)
+        self.assertIn("Auto-synced table rows", joined)
+        self.assertIn("automation pipeline", joined)
+        self.assertIn("verified CSV rows", joined)
+        self.assertIn("60-day guarantee", joined)
+        self.assertIn("legacy non-pack workflow filename", joined)
+        self.assertIn("Flag material changes", joined)
+        self.assertIn("Sample observations", joined)
+        self.assertEqual(A.cover_claim_findings("Sample story reads Separate new vs expired stories safely 400 synthetic rows"), [])
+
+        def get(url, headers=None, timeout=120, method="GET"):
+            return 200, {"Content-Type": "image/png"}, b"png"
+
+        with mock.patch.object(A, "ocr_image", return_value="Scheduled cron trigger 60-Day Guarantee"), mock.patch.object(
+            A, "http_get", get
+        ):
+            bad = A.fetch_cover_claims(CFG, public_page_data(), get=get)
+        self.assertTrue(any("cron trigger" in finding for finding in bad))
+        self.assertTrue(any("60-day guarantee" in finding for finding in bad))
 
     def test_seller_download_tries_bearer_then_falls_back(self):
         calls = []

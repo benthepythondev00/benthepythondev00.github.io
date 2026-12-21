@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SaaS Onboarding & Billing Ops CLI (billingops)",
+  "description": "Zero-dependency Python 3.9+ CLI and local JSON API that reviews first-invoices-paid observations for material percent changes, reconciles onboarding invoices by stage and currency, and evaluates time-budget workbooks.",
+  "rules": [
+    "Run python3 billingops.py review <observations.csv> --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/review.json. Python 3.9+ standard library only.",
+    "Review required columns are id, metric_value, captured_at, plus unit or currency. Header aliases are matched case-insensitively. Both unit-based manual-kit files and 5-column currency pack files load directly.",
+    "Observations are grouped by (id, unit) and sorted by UTC captured_at. change_percent = (value - previous) / previous * 100 rounded half-up to 2 decimals. Material changes are at or above --threshold (inclusive, default 10).",
+    "Exact duplicate observations at the same (id, unit, captured_at) are skipped and counted. Conflicting values at the same timestamp, naive timestamps, non-positive values or missing columns stop the run with the line number and exit code 2.",
+    "Run python3 billingops.py reconcile <worksheet.csv> --csv reports/reconciled.csv --md reports/reconciled.md --json reports/reconciled.json to apply the Invoice Check rule (=IF(stage=\"Invoice Check\", amount, 0)) and separate open invoice totals by currency.",
+    "Valid reconcile stages are Invoice Check, Provisioning and Reconciled. Duplicate ids, unknown stages, invalid 3-letter currency codes or non-positive amounts stop the run with exit code 2.",
+    "Run python3 billingops.py budget examples/time_budget_template.csv --set minutes_saved=5 --set monthly_expenses_usd=50 to evaluate the 2-column workbook safely and compute payback against the $89 one-time paid pack.",
+    "Serve reviewed rows locally with python3 billingops.py serve <observations.csv> --port 8765. Routes are GET /health, /schema, /summary, /observations, /observations/{id}, /series and /changes. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The CLI makes no network calls, connects to no billing provider or Stripe account and uses fictional sample rows."
+  ]
+}

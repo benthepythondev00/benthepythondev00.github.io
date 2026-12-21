@@ -10,6 +10,7 @@ against config/snapchat-stories-ops-pack.json and products/snapchat-stories-ops-
   python3 scripts/audit_snapchat_stories_ops_pack.py --product saved.json --page saved.html \
       --original-zip original.zip --v2-zip V2-snapchat-stories-ops-pack.zip
   python3 scripts/audit_snapchat_stories_ops_pack.py --skip-assets
+  python3 scripts/audit_snapchat_stories_ops_pack.py --ocr-cover  # also check stale cover claims
 
 Exit code 0 only when every check passes. The token is read from GUMROAD_TOKEN or
 ~/.secrets/gumroad-token.txt and never printed.
@@ -26,6 +27,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import urllib.error
@@ -41,14 +43,30 @@ NODE_HARNESS = ROOT / "scripts" / "run_n8n_code_node.mjs"
 TOKEN_FILE = Path.home() / ".secrets" / "gumroad-token.txt"
 API = "https://api.gumroad.com/v2"
 
+LEGACY_GENERIC_FINGERPRINTS = {"548ca2c083cc8de2", "331c42c4efcb13b6"}
+KNOWN_DEFECT_FINGERPRINTS = {"804b900c58d4c780", "69c96f9591589bd7"}
 OVERCLAIMS = (
     "ready-to-deploy",
     "scheduled cron trigger",
+    "daily sync pipeline",
+    "automation pipeline",
     "live http data pull",
     "auto-synced table rows",
     "verified csv rows",
     "60-day guarantee",
-    "daily sync pipeline",
+)
+STALE_COVER_PATTERNS = (
+    (re.compile(r"automation\s+pipeline", re.I), "cover claims an automation pipeline"),
+    (re.compile(r"6[0o@][\s-]*day\s+guarantee", re.I), "cover promises a 60-day guarantee the offline kit does not provide"),
+    (re.compile(r"cron\s+trigger", re.I), "cover claims a Scheduled cron trigger"),
+    (re.compile(r"live\s+http\s+data\s+pull?", re.I), "cover claims a Live HTTP data pull"),
+    (re.compile(r"synced\s+table\s+rows", re.I), "cover claims Auto-synced table rows"),
+    (re.compile(r"verified\s+csv\s+rows", re.I), "cover claims verified CSV rows"),
+    (re.compile(r"flag\s+material\s+changes", re.I), "cover shows the legacy Flag material changes node"),
+    (re.compile(r"sample\s+observations", re.I), "cover shows the legacy Sample observations node"),
+    (re.compile(r"snapchat[-_\s]*workflow[.\s]*json", re.I), "cover names the legacy non-pack workflow filename"),
+    (re.compile(r"n8n\s+social\s+sync", re.I), "cover shows the legacy V1 n8n Social Sync label"),
+    (re.compile(r"research\s+roi\s+sheet", re.I), "cover shows the legacy V1 Research ROI Sheet label"),
 )
 
 
@@ -111,6 +129,45 @@ def parse_public_product(page_html: str) -> dict:
     if not isinstance(public, dict):
         raise ValueError("public page product data is invalid")
     return public
+
+
+def workflow_logic_fingerprint(workflow: dict) -> str:
+    raw_nodes = workflow.get("nodes") or []
+    norm_nodes = []
+    name_to_idx: dict[str, int] = {}
+    for idx, node in enumerate(raw_nodes):
+        name_to_idx[str(node.get("name") or f"node-{idx}")] = idx
+        params = dict(node.get("parameters") or {})
+        if "jsCode" in params:
+            params["jsCode"] = "\n".join(line.rstrip() for line in str(params["jsCode"]).strip().splitlines())
+        norm_nodes.append(
+            {
+                "type": str(node.get("type") or ""),
+                "typeVersion": int(node.get("typeVersion") or 1),
+                "parameters": params,
+            }
+        )
+    raw_conns = workflow.get("connections") or {}
+    norm_edges = []
+    for src, payload in sorted(raw_conns.items()):
+        for branches in (payload or {}).values():
+            for branch in branches or []:
+                for target in branch or []:
+                    norm_edges.append(
+                        (
+                            name_to_idx.get(src, src),
+                            name_to_idx.get(str(target.get("node") or ""), str(target.get("node") or "")),
+                            str(target.get("type") or "main"),
+                            int(target.get("index") or 0),
+                        )
+                    )
+    blob = json.dumps({"nodes": norm_nodes, "edges": norm_edges}, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def process_code_fingerprint(js_code: str) -> str:
+    normalized = "\n".join(line.rstrip() for line in str(js_code or "").strip().splitlines())
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:16]
 
 
 def _epoch_ms(value: str) -> float | None:
@@ -361,6 +418,7 @@ def audit_refresh_archive(cfg: dict, blob: bytes) -> list[str]:
             bad.append(f"V2 workflow file {workflow_name} is missing")
 
         sample_rows: list[dict] | None = None
+        all_rows: list[dict] | None = None
         csv_name = f"{cfg['slug']}_sample_{cfg['datasetRows']}.csv"
         if csv_name in names:
             try:
@@ -381,7 +439,8 @@ def audit_refresh_archive(cfg: dict, blob: bytes) -> list[str]:
                     if any(len(row) != len(cfg["datasetColumns"]) for row in body):
                         bad.append("V2 sample has rows with the wrong column count")
                     if body:
-                        sample_rows = [dict(zip(cfg["datasetColumns"], row)) for row in body[:3]]
+                        all_rows = [dict(zip(cfg["datasetColumns"], row)) for row in body]
+                        sample_rows = all_rows[:3]
                         if len(sample_rows) != 3:
                             bad.append("V2 sample does not hold the three workflow example rows")
         else:
@@ -431,6 +490,18 @@ def audit_refresh_archive(cfg: dict, blob: bytes) -> list[str]:
             elif not str((nodes[2].get("parameters") or {}).get("jsCode") or "").strip():
                 bad.append("V2 workflow process Code node has no code")
             else:
+                fingerprint = workflow_logic_fingerprint(workflow)
+                if fingerprint in LEGACY_GENERIC_FINGERPRINTS:
+                    bad.append("V2 workflow reuses the legacy generic percentage-change template")
+                if fingerprint in KNOWN_DEFECT_FINGERPRINTS:
+                    bad.append(f"V2 workflow fingerprint {fingerprint} is on the known-defect list")
+                if fingerprint != cfg["workflowFingerprint"]:
+                    bad.append(f"V2 workflow fingerprint is {fingerprint}, expected {cfg['workflowFingerprint']}")
+                proc_fp = process_code_fingerprint(str((nodes[2].get("parameters") or {}).get("jsCode") or ""))
+                if cfg.get("processFingerprint") and proc_fp != cfg["processFingerprint"]:
+                    bad.append(f"V2 workflow process code fingerprint is {proc_fp}, expected {cfg['processFingerprint']}")
+                if workflow.get("meta", {}).get("instanceId") != f"factory-core-{cfg['slug']}":
+                    bad.append("V2 workflow instanceId does not match the product")
                 connections = workflow.get("connections") or {}
                 for source, target in zip(
                     ["Run example", cfg["sampleNodeName"]],
@@ -460,6 +531,20 @@ def audit_refresh_archive(cfg: dict, blob: bytes) -> list[str]:
                             bad.append("V2 workflow process node output disagrees with the expected output JSON")
                         if runtime_output != cfg["sampleExpectedOutput"]:
                             bad.append("V2 workflow process node output disagrees with the reviewed sample output")
+                    if all_rows is not None:
+                        try:
+                            full_runtime = run_code_node(workflow, cfg["processNodeName"], all_rows)
+                            full_reference = reference_outcomes(all_rows)
+                        except ValueError as exc:
+                            bad.append(f"V2 workflow fails on the full sample CSV: {exc}")
+                        else:
+                            if len(full_runtime) != len(full_reference):
+                                bad.append(
+                                    f"V2 workflow process node returned {len(full_runtime)} rows for "
+                                    f"{cfg['datasetRows']} CSV rows, expected {len(full_reference)}"
+                                )
+                            if full_runtime != full_reference:
+                                bad.append("V2 workflow process node output disagrees with the independent rules on the full sample CSV")
 
         notion_name = "NOTION_TEMPLATE.md"
         if notion_name in names:
@@ -639,6 +724,56 @@ def audit_listing(cfg: dict, seller: dict, public: dict, *, get=http_get, check_
     return bad
 
 
+def cover_claim_findings(ocr_text: str) -> list[str]:
+    """Flag stale V1 claims found in cover/preview OCR text."""
+    bad: list[str] = []
+    normalized = re.sub(r"\s+", " ", ocr_text or "")
+    for pattern, label in STALE_COVER_PATTERNS:
+        if pattern.search(normalized):
+            bad.append(label)
+    return bad
+
+
+def ocr_image(blob: bytes) -> str:
+    if not shutil.which("tesseract"):
+        raise ValueError("tesseract is not installed for cover OCR")
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "cover.png"
+        path.write_bytes(blob)
+        proc = subprocess.run(["tesseract", str(path), "stdout"], capture_output=True, text=True, timeout=120)
+    if proc.returncode != 0:
+        raise ValueError(f"tesseract failed: {proc.stderr.strip()[:200]}")
+    return proc.stdout
+
+
+def fetch_cover_claims(cfg: dict, public: dict, get=http_get) -> list[str]:
+    """OCR the live cover, hero and preview assets and report stale V1 claims."""
+    urls = list(cfg.get("coverAssetUrls") or [])
+    urls.extend(
+        str(cover.get("url"))
+        for cover in (public.get("covers") or [])
+        if isinstance(cover, dict) and str(cover.get("url") or "").startswith("https://")
+    )
+    bad: list[str] = []
+    seen: set[str] = set()
+    for url in urls:
+        if url in seen:
+            continue
+        seen.add(url)
+        status, _headers, body = get(url)
+        if status != 200 or not body:
+            bad.append(f"cannot OCR cover asset {url}: HTTP {status}")
+            continue
+        try:
+            text = ocr_image(body)
+        except ValueError as exc:
+            bad.append(str(exc))
+            continue
+        for finding in cover_claim_findings(text):
+            bad.append(f"{url}: {finding}")
+    return bad
+
+
 def audit_bundle(
     cfg: dict,
     seller: dict,
@@ -670,8 +805,12 @@ def run_audit(
     *,
     get=http_get,
     check_assets: bool = True,
+    check_cover_claims: bool = False,
 ) -> list[str]:
-    return audit_bundle(cfg, seller, public, seller_files, get=get, check_assets=check_assets)
+    bad = audit_bundle(cfg, seller, public, seller_files, get=get, check_assets=check_assets)
+    if check_cover_claims:
+        bad.extend(fetch_cover_claims(cfg, public, get=get))
+    return bad
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -682,6 +821,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--original-zip", type=Path, help="saved original seller ZIP")
     parser.add_argument("--v2-zip", type=Path, help="saved V2 refresh ZIP")
     parser.add_argument("--skip-assets", action="store_true", help="skip live cover image probes")
+    parser.add_argument("--ocr-cover", action="store_true", help="also OCR cover assets for stale claims")
     args = parser.parse_args(argv)
     cfg = load_config()
     if args.product:
@@ -715,7 +855,14 @@ def main(argv: list[str] | None = None) -> int:
                     files[name] = download_seller_file(meta)
                 except ValueError as exc:
                     download_errors.append(f"{name}: {exc}")
-    findings = run_audit(cfg, seller, public, files, check_assets=not args.skip_assets)
+    findings = run_audit(
+        cfg,
+        seller,
+        public,
+        files,
+        check_assets=not args.skip_assets,
+        check_cover_claims=args.ocr_cover,
+    )
     findings = [*download_errors, *findings]
     report = {
         "ok": not findings,
