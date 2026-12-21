@@ -1,0 +1,92 @@
+{
+  "slug": "instant-preview-ai-pet-portrait-studio-ops-pack",
+  "productId": "prd_c1e85d2447db4d21",
+  "name": "Instant-Preview AI Pet Portrait Studio Ops Pack",
+  "priceUsd": 79,
+  "priceCents": 7900,
+  "currency": "USD",
+  "checkoutUrl": "https://benthepythondev.gumroad.com/l/lnempj",
+  "gumroadProductId": "if8eYdLQLsGjc35wwH68dQ==",
+  "bundleFormat": "domain_workflow_v2",
+  "workflowKind": "pet_portrait_print_readiness",
+  "workflowVersion": "2.0",
+  "workflowFingerprint": "dd853e1096fa915b",
+  "workflowFilename": "instant-preview-ai-pet-portrait-studio-ops-pack_workflow_v2.json",
+  "sampleNodeName": "Sample print orders",
+  "processNodeName": "Check pixel dimensions & print PPI",
+  "datasetRows": 450,
+  "datasetColumns": [
+    "order_id",
+    "image_present",
+    "image_width_px",
+    "image_height_px",
+    "print_width_in",
+    "print_height_in",
+    "min_ppi"
+  ],
+  "notionViews": [
+    "Print-Ready Queue",
+    "Undersized Orders",
+    "Manual Review"
+  ],
+  "originalArchive": {
+    "name": "instant-preview-ai-pet-portrait-studio-ops-pack.zip",
+    "bytes": 6602,
+    "sha256": "a50e7bf509621a829a1001c10e340ada9dfef0f94432884014a22bb01806c41a",
+    "files": [
+      "instant-preview-ai-pet-portrait-studio-ops-pack_workflow.json",
+      "instant-preview-ai-pet-portrait-studio-ops-pack_sample_450.csv",
+      "NOTION_TEMPLATE.md",
+      "instant-preview-ai-pet-portrait-studio-ops-pack_calculator.csv",
+      "PLAYBOOK.md"
+    ]
+  },
+  "refreshArchive": {
+    "name": "V2-instant-preview-ai-pet-portrait-studio-ops-pack.zip",
+    "bytes": 5255,
+    "sha256": "51964923b4ae11b9290839de4628a3211db3c67ed8b966633f40b5f9e03a304c",
+    "files": [
+      "PLAYBOOK.md",
+      "instant-preview-ai-pet-portrait-studio-ops-pack_workflow_v2.json",
+      "instant-preview-ai-pet-portrait-studio-ops-pack_sample_450.csv",
+      "instant-preview-ai-pet-portrait-studio-ops-pack_expected_output.json",
+      "NOTION_TEMPLATE.md",
+      "instant-preview-ai-pet-portrait-studio-ops-pack_calculator.csv"
+    ]
+  },
+  "listingCopy": {
+    "name": "Instant-Preview AI Pet Portrait Studio Ops Pack",
+    "description": "<p><strong>Instant-Preview AI Pet Portrait Studio Ops Pack</strong></p>\n<p>Offline n8n print-readiness triage: classifies orders into print_ready, insufficient_resolution, or manual_review using explicit pixel dimensions and target PPI. One-time digital kit ($79).</p>\n<h3>What's Included (V2 Domain Release)</h3>\n<ul>\n<li><strong>Importable n8n Workflow (<code>instant-preview-ai-pet-portrait-studio-ops-pack_workflow_v2.json</code>):</strong> Offline 3-node workflow for Print Resolution Readiness Check.</li>\n<li><strong>Synthetic Sample Dataset (<code>instant-preview-ai-pet-portrait-studio-ops-pack_sample_450.csv</code>):</strong> 450 rows with columns (order_id, image_present, image_width_px, image_height_px, print_width_in, print_height_in, min_ppi).</li>\n<li><strong>Expected Sample Output (<code>instant-preview-ai-pet-portrait-studio-ops-pack_expected_output.json</code>):</strong> 3 verified reference results.</li>\n<li><strong>Notion Blueprint &amp; ROI Calculator:</strong> Structured review views and editable time/cost sheet.</li>\n</ul>\n<h3>Verified Rules</h3>\n<ul>\n<li>Under the example 300 PPI at 8x10 in specification, 2400x3000 px returns `print_ready` and 800x1000 px returns `insufficient_resolution`.</li>\n<li>Any order with an absent image or missing pixel dimensions routes to `manual_review` (`absent_image`) and is never marked print-ready.</li>\n<li>Evaluates pixel dimensions against print size only; never infers blur, lighting, color profile, or aesthetic quality.</li>\n</ul>\n<p><strong>Disclosure:</strong> Open the V2 ZIP first; the original archive remains attached for reference. All orders are synthetic. No AI image generator, print-fulfillment API, or visual quality inspection model is included. No live data or vendor integration is included. Created with AI assistance and verified in code.</p>",
+    "custom_summary": "Offline n8n print-readiness triage: classifies orders into print_ready, insufficient_resolution, or manual_review using explicit pixel dimensions and target PPI. Includes 450 synthetic rows. Bring your own data."
+  },
+  "sampleExpectedOutput": [
+    {
+      "order_id": "ORD-1001",
+      "print_status": "print_ready",
+      "reason": "meets_dimension_threshold",
+      "effective_ppi": 300,
+      "required_min_ppi": 300,
+      "quality_note": "Pixel dimensions only; no visual or print quality inferred."
+    },
+    {
+      "order_id": "ORD-1002",
+      "print_status": "insufficient_resolution",
+      "reason": "below_minimum_ppi",
+      "effective_ppi": 100,
+      "required_min_ppi": 300,
+      "quality_note": "Pixel dimensions only; no visual or print quality inferred."
+    },
+    {
+      "order_id": "ORD-1003",
+      "print_status": "manual_review",
+      "reason": "absent_image",
+      "effective_ppi": null,
+      "required_min_ppi": 300,
+      "quality_note": "Pixel dimensions only; no visual or print quality inferred."
+    }
+  ],
+  "coverAssetUrls": [
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-instant-preview-ai-pet-portrait-studio-ops-pack-hero.png",
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-instant-preview-ai-pet-portrait-studio-ops-pack-preview.png"
+  ]
+}
