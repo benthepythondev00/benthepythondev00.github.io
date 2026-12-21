@@ -1,0 +1,84 @@
+{
+  "slug": "threads-user-posts-ops-pack",
+  "productId": "prd_c68a9547b9f44642",
+  "name": "Threads User Posts Ops Pack",
+  "priceUsd": 59,
+  "priceCents": 5900,
+  "currency": "USD",
+  "checkoutUrl": "https://benthepythondev.gumroad.com/l/fcdxen",
+  "gumroadProductId": "l7UoC33-MCYKWfKdO8eq_A==",
+  "bundleFormat": "domain_workflow_v2",
+  "workflowKind": "threads_posts_change_redacted",
+  "workflowVersion": "2.0",
+  "workflowFingerprint": "57013447e22b20b4",
+  "workflowFilename": "threads-user-posts-ops-pack_workflow_v2.json",
+  "sampleNodeName": "Sample post snapshots",
+  "processNodeName": "Diff posts, suppress duplicates & redact authors",
+  "datasetRows": 400,
+  "datasetColumns": [
+    "post_id",
+    "author_handle",
+    "edit_timestamp",
+    "text_version",
+    "snapshot_date"
+  ],
+  "notionViews": [
+    "New Posts",
+    "Edited Posts",
+    "Duplicate Suppression"
+  ],
+  "originalArchive": {
+    "name": "threads-user-posts-ops-pack.zip",
+    "bytes": 6053,
+    "sha256": "03af405dc4c77ef383e4da612a552e04288d0202ed4d1822150ab62bc209e3ac",
+    "files": [
+      "threads-user-posts-ops-pack_workflow.json",
+      "threads-user-posts-ops-pack_sample_400.csv",
+      "NOTION_TEMPLATE.md",
+      "threads-user-posts-ops-pack_calculator.csv",
+      "PLAYBOOK.md"
+    ]
+  },
+  "refreshArchive": {
+    "name": "V2-threads-user-posts-ops-pack.zip",
+    "bytes": 5195,
+    "sha256": "783d6dd831b103500d7ce19eefc5cba45a134273690d978b08bc06deade9ecb0",
+    "files": [
+      "PLAYBOOK.md",
+      "threads-user-posts-ops-pack_workflow_v2.json",
+      "threads-user-posts-ops-pack_sample_400.csv",
+      "threads-user-posts-ops-pack_expected_output.json",
+      "NOTION_TEMPLATE.md",
+      "threads-user-posts-ops-pack_calculator.csv"
+    ]
+  },
+  "listingCopy": {
+    "name": "Threads User Posts Ops Pack",
+    "description": "<p><strong>Threads User Posts Ops Pack</strong></p>\n<p>Offline n8n post change report: identifies new and edited posts, suppresses duplicate snapshots, and strips author identifiers from all outputs. One-time digital kit ($59).</p>\n<h3>What's Included (V2 Domain Release)</h3>\n<ul>\n<li><strong>Importable n8n Workflow (<code>threads-user-posts-ops-pack_workflow_v2.json</code>):</strong> Offline 3-node workflow for Redacted Post Change Report.</li>\n<li><strong>Synthetic Sample Dataset (<code>threads-user-posts-ops-pack_sample_400.csv</code>):</strong> 400 rows with columns (post_id, author_handle, edit_timestamp, text_version, snapshot_date).</li>\n<li><strong>Expected Sample Output (<code>threads-user-posts-ops-pack_expected_output.json</code>):</strong> 2 verified reference results.</li>\n<li><strong>Notion Blueprint &amp; ROI Calculator:</strong> Structured review views and editable time/cost sheet.</li>\n</ul>\n<h3>Verified Rules</h3>\n<ul>\n<li>Deduplicates identical `(post_id, edit_timestamp, text_version)` snapshots and rejects conflicting same-day versions.</li>\n<li>Redacts `author_handle` from every emitted item (`author_redacted: true`).</li>\n</ul>\n<p><strong>Disclosure:</strong> Open the V2 ZIP first; the original archive remains attached for reference. All posts and handles are synthetic. No Threads API credentials or live scraping automation is included. No live data or vendor integration is included. Created with AI assistance and verified in code.</p>",
+    "custom_summary": "Offline n8n post change report: identifies new and edited posts, suppresses duplicate snapshots, and strips author identifiers from all outputs. Includes 400 synthetic rows. Bring your own data."
+  },
+  "sampleExpectedOutput": [
+    {
+      "post_id": "POST-101",
+      "event_type": "edited_post",
+      "previous_version": "v1",
+      "current_version": "v2",
+      "edit_timestamp": "2026-12-19T07:30:00Z",
+      "author_redacted": true,
+      "duplicates_suppressed": 1
+    },
+    {
+      "post_id": "POST-102",
+      "event_type": "new_post",
+      "previous_version": null,
+      "current_version": "v1",
+      "edit_timestamp": "2026-12-19T09:00:00Z",
+      "author_redacted": true,
+      "duplicates_suppressed": 0
+    }
+  ],
+  "coverAssetUrls": [
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-threads-user-posts-ops-pack-hero.png",
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-threads-user-posts-ops-pack-preview.png"
+  ]
+}

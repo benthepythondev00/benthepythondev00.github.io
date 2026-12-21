@@ -5,6 +5,8 @@ and quota-safe Zernio syndication script.
 from __future__ import annotations
 
 import csv
+import html
+import json
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -30,7 +32,14 @@ from scripts.build_threads_user_posts_pinterest_assets import (
     WEBP_SIZE,
     build_sample_csv_text,
     compute_playbook_roi,
-    compute_sample_flags,
+    CONFIG,
+    _cover_html,
+    CSV_TEXT,
+    PROCESS_CODE,
+    SAMPLE_CODE,
+    build_product_html,
+    build_guide_html,
+    build_markdown_twin,
     dhash,
     hamming,
     verify_artifacts,
@@ -55,15 +64,42 @@ def test_verify_artifacts_passes():
     assert verify_artifacts(OUT_DIR) == []
 
 
-def test_sample_flags_and_roi_math_match_exact_pack():
-    flags = compute_sample_flags(10.0)
-    assert len(flags) == 8
-    assert {f["change_percent"] for f in flags} == {10.0, -25.45}
-    flags_20 = compute_sample_flags(20.0)
-    assert len(flags_20) == 4
-    assert {f["change_percent"] for f in flags_20} == {-25.45}
+def test_owned_pages_match_the_reviewed_v2_release():
+    product = build_product_html()
+    guide = build_guide_html()
+    assert product == (OUT_DIR / "index.html").read_text()
+    assert guide == (OUT_DIR / "guide/index.html").read_text()
+    assert build_markdown_twin() == MD_TWIN.read_text()
+    assert SAMPLE_CODE in product and PROCESS_CODE in product
+    report = product.split('<pre id="code-output">')[1].split('</pre>')[0]
+    assert json.loads(html.unescape(report)) == CONFIG["sampleExpectedOutput"]
+    for page in [product, guide, MD_TWIN.read_text()]:
+        assert CONFIG["workflowFilename"] in page
+        assert CONFIG["refreshArchive"]["name"] in page
+        assert "5,195 bytes" in page and "original" in page
+        assert all(field in page for field in CONFIG["datasetColumns"])
+    for page in [product, guide, MD_TWIN.read_text(), *(p.read_text() for p in OUT_DIR.glob("*catalog*"))]:
+        for old in ("5.91 KB", "60-day", "25.45%", "Flag material changes", "metric_value", "threads-demo-1"):
+            assert old not in page
 
-    roi = compute_playbook_roi()
+
+def test_release_covers_use_redacted_examples_and_verified_terms():
+    hero, preview = _cover_html(False), _cover_html(True)
+    for result in CONFIG["sampleExpectedOutput"]:
+        assert result["post_id"] in hero
+    for markup in (hero, preview):
+        assert f"${PRICE_USD} once" in markup
+        for stale in ("60-day", "PST-8921", "@alice_demo", "@bob_demo", "Flag material changes", "metric_value"):
+            assert stale not in markup
+    assert CONFIG["sampleNodeName"] in preview
+    assert "2 results" in preview
+
+
+def test_roi_starts_with_no_assumed_savings():
+    defaults = compute_playbook_roi()
+    assert defaults["net_monthly_savings_usd"] == 0
+    assert defaults["year1_net_after_pack_usd"] == -PRICE_USD
+    roi = compute_playbook_roi(monthly_records=600, minutes_saved=1, monthly_cost=50)
     assert roi["hours_saved_per_month"] == 10.0
     assert roi["net_monthly_savings_usd"] == 600.0
     assert roi["payback_days"] == 2.95
@@ -101,8 +137,10 @@ def test_sample_csv_mirror_matches_exact_schema():
     with mirrored.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     assert len(rows) == 12
-    assert rows[0]["id"] == "threads-user-posts-ops-pack-0001"
-    assert rows[0]["metric_value"] == "100.00"
+    assert rows == list(csv.DictReader(CSV_TEXT.splitlines()))[:12]
+    assert list(rows[0]) == CONFIG["datasetColumns"]
+    assert rows[0]["post_id"] == "POST-101"
+    assert rows[1] == rows[2]
 
 
 def test_three_pins_are_2x3_crisp_fast_webp_and_visually_distinct():

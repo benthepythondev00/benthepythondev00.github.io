@@ -2,8 +2,9 @@
 """Build Pinterest Rich Pin landing pages (Product + Article), 2:3 visual search
 catalog mockups, ungated 12-row sample CSV mirror, Markdown twin, and Pinterest
 Catalog feeds (CSV, RSS/XML, JSON) for Threads User Posts Ops Pack
-($59 one-time, Gumroad /l/fcdxen).
+(Gumroad /l/fcdxen).
 
+Also stages cover_hero.png and workflow_preview.png in products/threads-user-posts-ops-pack/.
 Generates under packs/threads-user-posts-ops-pack/:
   - index.html                                    (Owned-domain Product Rich Pin landing page)
   - guide/index.html                              (Owned-domain Article Rich Pin setup guide)
@@ -35,6 +36,7 @@ import sys
 import tempfile
 import urllib.parse
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -56,21 +58,19 @@ STARTER_REPO_URL = "https://github.com/benthepythondev00/threads-user-posts-ops-
 POSTMAN_WORKSPACE_URL = "https://www.postman.com/benthepythondev0/threads-user-posts-ops-pack-starter/overview"
 APIFY_ACTOR_URL = "https://apify.com/benthepythondev/threads-user-posts-scraper"
 GUMROAD_STOREFRONT = "https://benthepythondev.gumroad.com/"
-GUMROAD_URL = "https://benthepythondev.gumroad.com/l/fcdxen"
+CONFIG = json.loads((ROOT / "config" / f"{SLUG}.json").read_text())
+GUMROAD_URL = CONFIG["checkoutUrl"]
 GTM_ID = "GTM-PQG7BMFT"
-TODAY = "2026-12-18"
+TODAY = "2026-12-21"
 PUBLISHED_ISO = "2026-12-18T00:00:00Z"
 
 BRAND = "benthepythondev"
-PRODUCT_NAME = "Threads User Posts Ops Pack"
-PRICE_USD = 59
-PRICE_STR = "59.00"
-ZIP_SIZE = "5.91 KB"
-CSV_ROWS = 400
-CSV_COLS = 5
-CSV_SERIES = 134
-CSV_FLAGS_AT_10 = 266
-WORKFLOW_NODES = 3
+PRODUCT_NAME = CONFIG["name"]
+PRICE_USD = CONFIG["priceUsd"]
+PRICE_STR = f"{PRICE_USD:.2f}"
+ARCHIVE = CONFIG["refreshArchive"]
+ZIP_SIZE = f"{ARCHIVE['bytes']:,} bytes"
+CSV_ROWS = CONFIG["datasetRows"]
 
 PNG_SIZE = (1400, 2100)
 WEBP_SIZE = (1000, 1500)
@@ -112,137 +112,48 @@ EXISTING_COVER_DHASHES: dict[str, str] = {
     "yahoo-finance-pin-03": "59194c78796565cc",
 }
 
-SAMPLE_CSV_HEADERS = ["id", "entity_name", "metric_value", "currency", "captured_at"]
+# Render the reviewed files, including the actual n8n code, without a second
+# implementation of the comparison rules or a hand-written sample dataset.
+archive_path = ROOT / "products" / SLUG / "files" / ARCHIVE["name"]
+if hashlib.sha256(archive_path.read_bytes()).hexdigest() != ARCHIVE["sha256"]:
+    raise ValueError("V2 archive differs from the reviewed release")
+with zipfile.ZipFile(archive_path) as bundle:
+    FILES = {name: bundle.read(name).decode() for name in ARCHIVE["files"]}
 
-# 12-row synthetic 4-series schema mirror matching threads-user-posts-ops-pack_sample_400.csv
-SAMPLE_CSV_ROWS: list[dict[str, str]] = [
-    {"id": "threads-user-posts-ops-pack-0001", "entity_name": "Synthetic Threads Post Series 1", "metric_value": "100.00", "currency": "USD", "captured_at": "2026-12-01T09:15:00Z"},
-    {"id": "threads-user-posts-ops-pack-0001", "entity_name": "Synthetic Threads Post Series 1", "metric_value": "110.00", "currency": "USD", "captured_at": "2026-12-01T09:30:00Z"},
-    {"id": "threads-user-posts-ops-pack-0001", "entity_name": "Synthetic Threads Post Series 1", "metric_value": "82.00", "currency": "USD", "captured_at": "2026-12-01T09:45:00Z"},
-    {"id": "threads-user-posts-ops-pack-0002", "entity_name": "Synthetic Threads Post Series 2", "metric_value": "200.00", "currency": "USD", "captured_at": "2026-12-01T10:00:00Z"},
-    {"id": "threads-user-posts-ops-pack-0002", "entity_name": "Synthetic Threads Post Series 2", "metric_value": "220.00", "currency": "USD", "captured_at": "2026-12-01T10:15:00Z"},
-    {"id": "threads-user-posts-ops-pack-0002", "entity_name": "Synthetic Threads Post Series 2", "metric_value": "164.00", "currency": "USD", "captured_at": "2026-12-01T10:30:00Z"},
-    {"id": "threads-user-posts-ops-pack-0003", "entity_name": "Synthetic Threads Post Series 3", "metric_value": "300.00", "currency": "USD", "captured_at": "2026-12-01T10:45:00Z"},
-    {"id": "threads-user-posts-ops-pack-0003", "entity_name": "Synthetic Threads Post Series 3", "metric_value": "330.00", "currency": "USD", "captured_at": "2026-12-01T11:00:00Z"},
-    {"id": "threads-user-posts-ops-pack-0003", "entity_name": "Synthetic Threads Post Series 3", "metric_value": "246.00", "currency": "USD", "captured_at": "2026-12-01T11:15:00Z"},
-    {"id": "threads-user-posts-ops-pack-0004", "entity_name": "Synthetic Threads Post Series 4", "metric_value": "400.00", "currency": "USD", "captured_at": "2026-12-01T11:30:00Z"},
-    {"id": "threads-user-posts-ops-pack-0004", "entity_name": "Synthetic Threads Post Series 4", "metric_value": "440.00", "currency": "USD", "captured_at": "2026-12-01T11:45:00Z"},
-    {"id": "threads-user-posts-ops-pack-0004", "entity_name": "Synthetic Threads Post Series 4", "metric_value": "328.00", "currency": "USD", "captured_at": "2026-12-01T12:00:00Z"},
-]
-
-# Formula rows matching threads-user-posts-ops-pack_calculator.csv
-CALCULATOR_CSV_ROWS: list[tuple[str, str, str, str]] = [
-    ("Inputs", "monthly_records", "600", "Expected post metric rows reviewed per month"),
-    ("Inputs", "hourly_analyst_rate_usd", "65.00", "Blended Dev & Data ops hourly cost"),
-    ("Inputs", "minutes_saved_per_record", "1", "Measured minutes saved per reviewed observation"),
-    ("Inputs", "monthly_cost_usd", "50", "Ongoing hosting, runner, or review tool spend"),
-    ("Model", "hours_saved_per_month", "=C2*C4/60", "Records times minutes divided by 60"),
-    ("Summary", "net_monthly_savings_usd", "=C6*C3-C5", "Labor savings less ongoing monthly cost"),
-]
-
-# 3-node offline n8n workflow JSON structure matching threads-user-posts-ops-pack_workflow.json
-WORKFLOW_JSON_TEXT = json.dumps(
-    {
-        "name": "Threads User Posts Ops Pack - Review changes",
-        "active": False,
-        "nodes": [
-            {
-                "id": "node-1",
-                "name": "Run example",
-                "type": "n8n-nodes-base.manualTrigger",
-                "typeVersion": 1,
-                "position": [240, 300],
-                "parameters": {},
-            },
-            {
-                "id": "node-2",
-                "name": "Sample observations",
-                "type": "n8n-nodes-base.code",
-                "typeVersion": 2,
-                "position": [500, 300],
-                "parameters": {
-                    "mode": "runOnceForAllItems",
-                    "jsCode": (
-                        "return [100, 110, 82].map((metric_value, i) => ({json: {"
-                        "id: 'threads-demo-1', entity_name: 'Synthetic Threads post 1', "
-                        "currency: 'USD', metric_value, "
-                        "captured_at: '2026-12-0' + (i+1) + 'T09:00:00Z'}}));"
-                    ),
-                },
-            },
-            {
-                "id": "node-3",
-                "name": "Flag material changes",
-                "type": "n8n-nodes-base.code",
-                "typeVersion": 2,
-                "position": [760, 300],
-                "parameters": {
-                    "mode": "runOnceForAllItems",
-                    "jsCode": (
-                        "const minimumPercent = 10;\n"
-                        "const series = new Map();\n"
-                        "for (const {json: row} of $input.all()) {\n"
-                        "  const value = Number(row.metric_value);\n"
-                        "  const time = Date.parse(row.captured_at);\n"
-                        "  if (!String(row.id || '').trim() || !row.currency || !Number.isFinite(time) ||\n"
-                        "      !Number.isFinite(value) || value <= 0) throw new Error('Check id, currency, captured_at and positive metric_value');\n"
-                        "  const key = JSON.stringify([row.id, row.currency]);\n"
-                        "  if (!series.has(key)) series.set(key, new Map());\n"
-                        "  const points = series.get(key);\n"
-                        "  if (points.has(time) && points.get(time).value !== value) throw new Error('Conflicting observations at one time');\n"
-                        "  points.set(time, {value, row});\n"
-                        "}\n"
-                        "const results = [];\n"
-                        "for (const points of series.values()) {\n"
-                        "  const sorted = [...points].sort((a,b) => a[0] - b[0]);\n"
-                        "  for (let i=1; i<sorted.length; i++) {\n"
-                        "    const previous = sorted[i-1][1].value;\n"
-                        "    const {value, row} = sorted[i][1];\n"
-                        "    const change = 100 * (value - previous) / previous;\n"
-                        "    if (Math.abs(change) >= minimumPercent) results.push({json: {...row, previous, change_percent: +change.toFixed(2)}});\n"
-                        "  }\n"
-                        "}\n"
-                        "return results;"
-                    ),
-                },
-            },
-        ],
-        "connections": {
-            "Run example": {"main": [[{"node": "Sample observations", "type": "main", "index": 0}]]},
-            "Sample observations": {"main": [[{"node": "Flag material changes", "type": "main", "index": 0}]]},
-        },
-        "settings": {"executionOrder": "v1"},
-        "meta": {"instanceId": "factory-core-threads-user-posts-ops-pack"},
-    },
-    indent=2,
+WORKFLOW_JSON_TEXT = FILES[CONFIG["workflowFilename"]]
+NODES = {node["name"]: node for node in json.loads(WORKFLOW_JSON_TEXT)["nodes"]}
+PROCESS_CODE = NODES[CONFIG["processNodeName"]]["parameters"]["jsCode"]
+SAMPLE_CODE = NODES[CONFIG["sampleNodeName"]]["parameters"]["jsCode"]
+CSV_TEXT = FILES[f"{SLUG}_sample_{CSV_ROWS}.csv"]
+SAMPLE_CSV_ROWS = list(csv.DictReader(CSV_TEXT.splitlines()))[:12]
+OUTPUT_TEXT = FILES[f"{SLUG}_expected_output.json"]
+CALCULATOR_TEXT = FILES[f"{SLUG}_calculator.csv"]
+NOTION_BLUEPRINT_TEXT = FILES["NOTION_TEMPLATE.md"]
+PLAYBOOK_TEXT = FILES["PLAYBOOK.md"]
+DESCRIPTION = (
+    "Compare two Threads exports offline in n8n. Find new and edited posts, "
+    "skip duplicate snapshots and remove author handles from the report."
 )
-
-NOTION_BLUEPRINT_TEXT = """# Threads User Posts Ops Pack - Notion Workspace Blueprint
-
-## Threads User Posts Ops Pack - Master Dashboard
-- View: Table (all imported 5-column observations sorted by captured_at)
-- View: Pipeline (triage status: New -> Reviewing -> Confirmed -> Archived)
-- View: Alerts (filtered where abs(change_percent) >= 10%)"""
-
-PLAYBOOK_TEXT = """# Threads User Posts Ops Pack - Setup Playbook
-
-1. Unzip the 5.91 KB Gumroad archive locally.
-2. Open your n8n workspace and import threads-user-posts-ops-pack_workflow.json.
-3. Click Test workflow on Run example (no API keys or Meta credentials required).
-   Confirm Node 3 outputs two material flags: +10.00% (100 -> 110) and -25.45% (110 -> 82).
-4. Load threads-user-posts-ops-pack_sample_400.csv (400 synthetic observations) to validate
-   CSV parsing, chronological sorting, and same-timestamp conflict guards.
-5. Open threads-user-posts-ops-pack_calculator.csv in Excel or Google Sheets and replace
-   monthly_records, hourly_analyst_rate_usd, minutes_saved_per_record, and monthly_cost_usd
-   with your own team figures.
-6. Swap Node 2 for your own Threads CSV export or scheduled feed when moving to production."""
+GUIDE_TITLE = "How to compare Threads post snapshots in n8n"
+FAQ = [
+    ("Does this workflow collect posts from Threads?",
+     "No. Run the synthetic example offline, then supply two dated exports you have permission to use."),
+    ("What if a post appears twice on one day?",
+     "The workflow counts exact repeats once. If the version or edit time differs for the same post and date, "
+     "it stops so you can resolve the conflict."),
+    ("Where do author handles go?",
+     "The source CSV still contains handles. The report omits them and keeps the post IDs, versions and edit times. "
+     "Review those fields before sharing the report."),
+    ("Which ZIP should I open?",
+     f"Start with {ARCHIVE['name']} ({ZIP_SIZE}). The original archive is kept separately for reference."),
+]
 
 # Verified Dec 18, 2026 live pricing from sproutsocial.com/pricing/ and brand24.com/pricing/
 COMPETITORS: list[dict[str, str]] = [
     {
         "tool": "Threads User Posts Ops Pack",
-        "billing": "$59 one-time ZIP",
-        "year1": "$59",
+        "billing": f"${PRICE_USD} one-time ZIP",
+        "year1": f"${PRICE_USD}",
         "limits": "Offline 3-node n8n JSON, 400-row 5-col CSV, Notion views, ROI sheet; bring your own export or collector",
     },
     {
@@ -276,18 +187,10 @@ PIN_SPECS: list[dict[str, Any]] = [
         "id": "threads-posts-ops-pin-01-change-spine",
         "stem": "pin-threads-change-spine-2x3",
         "rich_pin_type": "product",
-        "title": "Threads User Posts Ops Pack ($59 Once): n8n Change Spine & 400-Row CSV",
-        "pinTitle": "Threads User Posts Ops Pack ($59): n8n JSON & 400-Row CSV",
-        "description": (
-            "Offline manual change-review kit for Dev and Data teams tracking Threads post metrics: "
-            "importable 3-node n8n JSON workflow (flags +10% and -25.45% with zero credentials), "
-            "400-row 5-column synthetic CSV, Notion 3-view blueprint, ROI calculator CSV, and setup playbook. "
-            "$59 one-time ZIP on Gumroad."
-        ),
-        "alt": (
-            "Vertical 2:3 editorial spec poster for the Threads User Posts Ops Pack displaying the "
-            "vertical post metric change spine (+10.00% and -25.45% flags), 5 ZIP files, and $59 price"
-        ),
+        "title": "Review Threads post edits without sharing handles",
+        "pinTitle": "Review Threads post edits without sharing handles",
+        "description": f"Compare two dated snapshots in n8n. The ${PRICE_USD} V2 pack includes 400 synthetic rows and a two-post reference report.",
+        "alt": "POST-101 changes from v1 to v2 and POST-102 appears for the first time. One duplicate is suppressed.",
         "link": f"{CANONICAL}?utm_source=pinterest&utm_medium=visual_pin&utm_campaign={SLUG}&utm_content=pin_threads_change_spine",
         "custom_label_0": "threads_posts_ops",
         "custom_label_1": "product_rich_pin",
@@ -296,17 +199,10 @@ PIN_SPECS: list[dict[str, Any]] = [
         "id": "threads-posts-ops-pin-02-n8n-flow",
         "stem": "pin-threads-n8n-flow-2x3",
         "rich_pin_type": "article",
-        "title": "3-Node Offline n8n Threads Post Metric Pipeline & threads_ops.py CLI Guide",
-        "pinTitle": "3-Node Offline n8n Threads Pipeline & threads_ops.py CLI Guide",
-        "description": (
-            "Step-by-step setup guide: import the 3-node n8n workflow, verify +10.00% and -25.45% "
-            "change flags offline with zero API keys, enforce same-timestamp conflict guards, wire Notion "
-            "Table/Pipeline/Alerts views, and pair with the free MIT threads_ops.py CLI and Postman collection."
-        ),
-        "alt": (
-            "Vertical 2:3 dark architectural schematic of the 3-node offline n8n pipeline from Run example "
-            "through Sample observations to Flag material changes with conflict guard and MIT CLI tools"
-        ),
+        "title": "How to compare Threads post snapshots in n8n",
+        "pinTitle": "How to compare Threads post snapshots in n8n",
+        "description": "Run the offline sample and check the new and edited posts against the included JSON. No API credentials required.",
+        "alt": "Three n8n nodes run the sample, load four snapshots and produce two results without author handles.",
         "link": f"{GUIDE_CANONICAL}?utm_source=pinterest&utm_medium=visual_pin&utm_campaign={SLUG}&utm_content=pin_threads_n8n_flow",
         "custom_label_0": "n8n_setup_guide",
         "custom_label_1": "article_rich_pin",
@@ -315,17 +211,10 @@ PIN_SPECS: list[dict[str, Any]] = [
         "id": "threads-posts-ops-pin-03-year1-cost",
         "stem": "pin-threads-year1-cost-2x3",
         "rich_pin_type": "product",
-        "title": "Threads Monitoring Spend: $59 One-Time Kit vs $2,388-$4,788/Yr SaaS",
-        "pinTitle": "Threads Ops Cost: $59 Once vs $2,388-$4,788/Yr Social Suites",
-        "description": (
-            "Verified Dec 18, 2026 Year-1 software spend comparison: $59 one-time Threads User Posts Ops Pack "
-            "versus annual social monitoring suites (Brand24 Individual $2,388/yr, Sprout Social Standard $2,388/yr, "
-            "Sprout Professional $3,588/yr, Brand24 Pro / Sprout Advanced $4,788/yr) with 2.95-day payback math."
-        ),
-        "alt": (
-            "Vertical 2:3 Year-1 cost benchmark chart comparing the $59 one-time Threads User Posts Ops Pack "
-            "against Brand24 and Sprout Social annual subscription plans with ROI formula breakdown"
-        ),
+        "title": "What does offline Threads review cost?",
+        "pinTitle": "What does offline Threads review cost?",
+        "description": f"Compare the one-time ${PRICE_USD} pack with hosted monitoring. Use measured time savings to estimate costs.",
+        "alt": "First-year cost comparison and a worked example using 600 rows and one minute saved per row.",
         "link": f"{CANONICAL}?utm_source=pinterest&utm_medium=visual_pin&utm_campaign={SLUG}&utm_content=pin_threads_year1_cost#compare",
         "custom_label_0": "year1_cost_benchmark",
         "custom_label_1": "product_rich_pin",
@@ -354,49 +243,14 @@ def sha256_file(path: Path) -> str:
 
 
 def build_sample_csv_text() -> str:
-    lines = [",".join(SAMPLE_CSV_HEADERS)]
-    for row in SAMPLE_CSV_ROWS:
-        lines.append(",".join(row[h] for h in SAMPLE_CSV_HEADERS))
-    return "\n".join(lines) + "\n"
-
-
-def compute_sample_flags(minimum_percent: float = 10.0) -> list[dict[str, Any]]:
-    """Mirror Node 3 (Flag material changes) deterministic math on SAMPLE_CSV_ROWS."""
-    series: dict[tuple[str, str], dict[str, dict[str, Any]]] = {}
-    for row in SAMPLE_CSV_ROWS:
-        val = float(row["metric_value"])
-        if not row["id"].strip() or not row["currency"].strip() or val <= 0:
-            raise ValueError("Check id, currency, captured_at and positive metric_value")
-        key = (row["id"], row["currency"])
-        pts = series.setdefault(key, {})
-        ts = row["captured_at"]
-        if ts in pts and pts[ts]["value"] != val:
-            raise ValueError("Conflicting observations at one time")
-        pts[ts] = {"value": val, "row": row}
-
-    out: list[dict[str, Any]] = []
-    for pts in series.values():
-        ordered = sorted(pts.items(), key=lambda kv: kv[0])
-        for i in range(1, len(ordered)):
-            prev_val = ordered[i - 1][1]["value"]
-            cur = ordered[i][1]
-            pct = 100.0 * (cur["value"] - prev_val) / prev_val
-            if abs(pct) >= minimum_percent:
-                out.append(
-                    {
-                        **cur["row"],
-                        "previous": prev_val,
-                        "change_percent": round(pct, 2),
-                    }
-                )
-    return out
+    return "\n".join(CSV_TEXT.splitlines()[:13]) + "\n"
 
 
 def compute_playbook_roi(
-    monthly_records: float = 600.0,
+    monthly_records: float = 400.0,
     hourly_rate: float = 65.0,
-    minutes_saved: float = 1.0,
-    monthly_cost: float = 50.0,
+    minutes_saved: float = 0.0,
+    monthly_cost: float = 0.0,
     pack_price: float = float(PRICE_USD),
 ) -> dict[str, float]:
     """Mirror threads-user-posts-ops-pack_calculator.csv and threads_ops.py payback."""
@@ -509,7 +363,7 @@ def _pin_1_html() -> str:
       background: #FFFFFF; border: 5px solid #11161F; z-index: 2;
     }}
     .event-row.is-up::before {{ background: #0B6E4F; border-color: #0B6E4F; }}
-    .event-row.is-down::before {{ background: #B42318; border-color: #B42318; }}
+    .event-row.is-new::before {{ background: #174BE6; border-color: #174BE6; }}
     .mono {{ font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }}
     .ts {{ color: #3E4858; font-size: 20px; }}
     .val {{ font-weight: 700; font-size: 32px; text-align: right; color: #11161F; }}
@@ -557,71 +411,71 @@ def _pin_1_html() -> str:
 <body>
   <div class="top-bar">
     <div class="brand">Listingrail Packs / Threads User Posts Ops Pack</div>
-    <div class="price-pill">$59 ONCE</div>
+    <div class="price-pill">${PRICE_USD} ONCE</div>
   </div>
   <div class="canvas">
     <div>
-      <h1>Threads post metric swings, reviewed offline.</h1>
+      <h1>What changed in your Threads posts?</h1>
       <p class="lead">
-        Import one 3-node n8n workflow, test 400 synthetic observations with zero API credentials,
-        and map material changes into Notion for a one-time $59 ZIP download.
+        Compare two exports in n8n. Find edits and new posts, count duplicates
+        and leave author handles out of the report.
       </p>
 
       <div class="thread-log">
         <div class="log-title">
-          Verified Threads metric spine (threads-demo-1)
-          <span>minimumPercent &gt;= 10%</span>
+          Post history
+          <span>One duplicate skipped</span>
         </div>
         <div class="spine-rows">
           <div class="event-row">
-            <div class="mono ts">2026-12-01 09:00Z</div>
-            <div>Baseline observation captured</div>
-            <div class="mono val">100.00</div>
-            <div class="mono delta base">BASELINE</div>
+            <div class="mono ts">Dec 18, 08:00 UTC</div>
+            <div>First snapshot</div>
+            <div class="mono val">POST-101</div>
+            <div class="mono delta base">v1</div>
           </div>
           <div class="event-row is-up">
-            <div class="mono ts">2026-12-02 09:00Z</div>
-            <div>Material upward swing flagged</div>
-            <div class="mono val">110.00</div>
-            <div class="mono delta up">+10.00%</div>
+            <div class="mono ts">Dec 19, 07:30 UTC</div>
+            <div>One repeat skipped</div>
+            <div class="mono val">POST-101</div>
+            <div class="mono delta up">v2 edit</div>
           </div>
-          <div class="event-row is-down">
-            <div class="mono ts">2026-12-03 09:00Z</div>
-            <div>Material drop flagged to Alerts</div>
-            <div class="mono val">82.00</div>
-            <div class="mono delta down">-25.45%</div>
+          <div class="event-row is-new">
+            <div class="mono ts">Dec 19, 09:00 UTC</div>
+            <div>First appearance</div>
+            <div class="mono val">POST-102</div>
+            <div class="mono delta up">v1 new</div>
           </div>
         </div>
       </div>
 
       <div class="manifest">
         <div class="file-block">
-          <div class="file-name">_workflow.json (3 nodes)</div>
-          <div class="file-desc">Offline n8n change detector with strict timestamp conflict guard.</div>
+          <div class="file-name">V2 n8n workflow</div>
+          <div class="file-desc">Run manually and compare both results with the reference JSON.</div>
         </div>
         <div class="file-block light">
-          <div class="file-name">_sample_400.csv (5 cols)</div>
-          <div class="file-desc">400 synthetic rows across id, entity_name, metric_value, currency, captured_at.</div>
+          <div class="file-name">400 synthetic rows</div>
+          <div class="file-desc">Practice with post IDs, handles, edit times, versions and dates.</div>
         </div>
         <div class="file-block light">
-          <div class="file-name">NOTION_TEMPLATE.md</div>
-          <div class="file-desc">Table, Pipeline, and Alerts views ready for manual triage.</div>
+          <div class="file-name">Notion blueprint</div>
+          <div class="file-desc">Review new posts, edits and suppressed duplicates separately.</div>
         </div>
         <div class="file-block">
-          <div class="file-name">_calculator.csv + PLAYBOOK</div>
-          <div class="file-desc">Live C6/C7 savings sheet (5.91 KB ZIP, 60-day guarantee).</div>
+          <div class="file-name">Calculator and playbook</div>
+          <div class="file-desc">Estimate costs with your own measured time per row.</div>
         </div>
       </div>
     </div>
 
     <div class="trust-strip">
-      <div>Zero Meta API credentials required | Instant Gumroad ZIP</div>
-      <span>60-DAY GUARANTEE</span>
+      <div>No Meta credentials required</div>
+      <span>6 files in the V2 ZIP</span>
     </div>
   </div>
   <div class="footer">
     <div class="foot-url">listingrail.com/packs/threads-user-posts-ops-pack/</div>
-    <div class="foot-note">Free 12-row CSV + MIT CLI included</div>
+    <div class="foot-note">Free 12-row CSV online</div>
   </div>
 </body>
 </html>
@@ -728,9 +582,9 @@ def _pin_2_html() -> str:
     <div class="head-right">Zero API Keys Needed</div>
   </div>
 
-  <h1>3-node Threads post change-review pipeline.</h1>
+  <h1>Compare Threads posts in n8n.</h1>
   <p class="sub">
-    Deterministic JavaScript change detection inside n8n plus the free MIT Python CLI companion.
+    Run four snapshots through the workflow. Verify two results with no author handles.
   </p>
 
   <div class="pipeline">
@@ -738,49 +592,49 @@ def _pin_2_html() -> str:
       <div class="node-num">N1</div>
       <div>
         <h2>Run example (Manual Trigger)</h2>
-        <p>Triggers the local test run on demand before swapping to a Schedule Trigger for daily or weekly exports.</p>
+        <p>Leave the workflow inactive. Start the example manually without credentials.</p>
       </div>
     </div>
     <div class="connector"></div>
     <div class="node">
       <div class="node-num">N2</div>
       <div>
-        <h2>Sample observations (5-Col Schema)</h2>
-        <p>Emits id, entity_name, metric_value, currency, and ISO-8601 captured_at rows (100, 110, 82) offline.</p>
-        <div class="code-strip">threads-demo-1 | USD | 100.00 -&gt; 110.00 -&gt; 82.00</div>
+        <h2>Sample post snapshots</h2>
+        <p>Two dates, two post IDs and one repeated row.</p>
+        <div class="code-strip">POST-101 v1, POST-101 v2 (twice), POST-102 v1</div>
       </div>
     </div>
     <div class="connector"></div>
     <div class="node focus">
       <div class="node-num">N3</div>
       <div>
-        <h2>Flag material changes (&gt;= 10% + Conflict Guard)</h2>
-        <p>Groups by [id, currency], sorts by timestamp, throws on conflicting values at one timestamp, and outputs +10.00% and -25.45% flags.</p>
+        <h2>Diff posts, suppress duplicates &amp; redact authors</h2>
+        <p>POST-101 changed from v1 to v2. POST-102 is new. Neither result contains an author handle.</p>
       </div>
     </div>
   </div>
 
   <div class="bottom-grid">
     <div class="comp-box">
-      <h3>Notion 3-View Triage</h3>
-      <p>Map flagged rows straight into Table, Pipeline, and Alerts views defined in NOTION_TEMPLATE.md.</p>
-      <code>Table / Pipeline / Alerts</code>
+      <h3>Notion views</h3>
+      <p>Use the blueprint to build New Posts, Edited Posts and Duplicate Suppression.</p>
+      <code>Manual review</code>
     </div>
     <div class="comp-box">
-      <h3>Free MIT CLI Companion</h3>
-      <p>Audit raw post exports, compute engagement rate, and serve a local read-only JSON API.</p>
-      <code>python3 threads_ops.py audit</code>
+      <h3>Reference output</h3>
+      <p>Compare the two results with the expected output JSON in the V2 ZIP.</p>
+      <code>author_redacted: true</code>
     </div>
   </div>
 
   <div class="verify-bar">
-    <div>Import JSON -&gt; Click Test workflow -&gt; Verify +10.00% &amp; -25.45%</div>
+    <div>4 snapshots in, 2 changes out</div>
     <span>OFFLINE DRY RUN</span>
   </div>
 
   <div class="foot">
     <span>listingrail.com/packs/threads-user-posts-ops-pack/guide/</span>
-    <span>$59 one-time ZIP</span>
+    <span>${PRICE_USD} one-time ZIP</span>
   </div>
 </body>
 </html>
@@ -872,9 +726,9 @@ def _pin_3_html() -> str:
 <body>
   <div class="hero-slab">
     <div class="slab-meta">Verified Dec 18, 2026 Annual Software Spend Benchmark</div>
-    <h1>$59 once vs $2,388 to $4,788/yr social suites.</h1>
+    <h1>${PRICE_USD} once vs $2,388 to $4,788/yr social suites.</h1>
     <div class="big-compare">
-      <div class="ours-num">$59</div>
+      <div class="ours-num">${PRICE_USD}</div>
       <div class="vs-text">One-time Threads User Posts Ops Pack ZIP on Gumroad. No per-seat renewal.</div>
     </div>
   </div>
@@ -886,7 +740,7 @@ def _pin_3_html() -> str:
         <div class="bar-item">
           <div class="bar-top">
             <span>Threads User Posts Ops Pack <span class="bar-sub">(one-time ZIP, self-owned n8n + CSV)</span></span>
-            <span class="bar-price" style="color:#174BE6;">$59</span>
+            <span class="bar-price" style="color:#174BE6;">${PRICE_USD}</span>
           </div>
           <div class="track"><div class="fill ours" style="width: 2.4%;"></div></div>
         </div>
@@ -928,7 +782,7 @@ def _pin_3_html() -> str:
     <div class="roi-band">
       <div class="roi-metric">
         <strong>10.0 hrs</strong>
-        <span>Monthly hours saved at 600 rows x 1 min/row (C6 = C2*C4/60)</span>
+        <span>Example only. 600 rows at 1 minute saved per row</span>
       </div>
       <div class="roi-metric">
         <strong>2.95 days</strong>
@@ -936,26 +790,75 @@ def _pin_3_html() -> str:
       </div>
       <div class="roi-metric">
         <strong>$7,141</strong>
-        <span>Modeled Year-1 net savings after the $59 one-time ZIP</span>
+        <span>Modeled Year-1 net savings after the ${PRICE_USD} one-time ZIP</span>
       </div>
     </div>
   </div>
 
   <div class="foot">
     <span>listingrail.com/packs/threads-user-posts-ops-pack/#compare</span>
-    <span>60-day money-back guarantee</span>
+    <span>Enter your own time and costs</span>
   </div>
 </body>
 </html>
 """
 
 
+def _cover_html(preview: bool) -> str:
+    """Square Gumroad artwork for release review. Rendering never updates a listing."""
+    if preview:
+        heading = "From four snapshots<br>to two changes"
+        note = "Compare the two latest dates. Resolve conflicting versions before you continue."
+        rows = [
+            ("01", "Run example", "Manual trigger"),
+            ("02", "Sample post snapshots", "4 rows"),
+            ("03", "Compare posts and redact authors", "2 results"),
+        ]
+        foot = "New Posts, Edited Posts and Duplicate Suppression"
+        caption = "Notion review views"
+    else:
+        heading = "Threads User Posts<br>Ops Pack"
+        note = "Compare two exports offline in n8n. Review new and edited posts without sharing author handles."
+        rows = [
+            (r["post_id"], "Edited post" if r["event_type"] == "edited_post" else "New post",
+             f'{r["previous_version"]} → {r["current_version"]}' if r["previous_version"] else r["current_version"])
+            for r in json.loads(OUTPUT_TEXT)
+        ]
+        foot = f"{CSV_ROWS} synthetic rows, workflow, reference report, Notion blueprint, calculator and guide"
+        caption = "Inside the V2 ZIP"
+    report = "".join(f"<tr><th>{key}</th><td>{label}</td><td>{value}</td></tr>" for key, label, value in rows)
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+{_font_links()}
+<style>
+  * {{ box-sizing:border-box }}
+  body {{ margin:0; background:#0b211c; color:white; padding:118px; height:2000px;
+         display:flex; flex-direction:column; justify-content:space-between;
+         font: 68px/1.28 'Source Sans 3', sans-serif }}
+  header {{ display:flex; justify-content:space-between; color:#7decc0; font-weight:600; font-size:54px }}
+  h1 {{ font:800 158px/1.04 Archivo, sans-serif; letter-spacing:-5px; margin:0 0 48px }}
+  p {{ margin:0; max-width:42ch }}
+  table {{ width:100%; border-collapse:collapse; font-size:58px; background:#f4faf7; color:#0b211c }}
+  td,th {{ text-align:left; padding:46px; border-bottom:3px solid #0b211c }}
+  th {{ background:#38d39c; font:600 52px 'IBM Plex Mono', monospace }}
+  td:last-child {{ text-align:right; white-space:nowrap; font-weight:700 }}
+  footer {{ font-size:58px }}
+  strong {{ display:block; font-size:48px; color:#7decc0; margin-bottom:14px }}
+</style></head>
+<body><header><span>{'Threads User Posts Ops Pack' if preview else 'Offline n8n workflow'}</span>
+<span>${PRICE_USD} once</span></header>
+<main><h1>{heading}</h1><p>{note}</p></main>
+<table>{report}</table>
+<footer><strong>{caption}</strong>{foot}</footer></body></html>"""
+
+
 def _render_pins(out_dir: Path) -> dict[str, dict[str, Any]]:
-    """Render all three 1400x2100 PNGs via headless Chromium and encode 1000x1500 WebPs."""
+    """Render the three pins and two square covers in one browser session."""
     posters = {
         PIN_SPECS[0]["stem"]: _pin_1_html(),
         PIN_SPECS[1]["stem"]: _pin_2_html(),
         PIN_SPECS[2]["stem"]: _pin_3_html(),
+        "cover_hero": _cover_html(False),
+        "workflow_preview": _cover_html(True),
     }
     render_script = """
 const fs = require('fs');
@@ -967,14 +870,17 @@ for (const p of ['playwright', '/home/paseo/.pw/node_modules/playwright', '/home
 if (!pw) { console.error('Playwright not found'); process.exit(1); }
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 (async () => {
-  const browser = await pw.chromium.launch({ headless: true, args: ['--disable-dev-shm-usage'] });
+  const browser = await pw.chromium.launch({ headless: true, executablePath: process.env.PW_CHROME, args: ['--disable-dev-shm-usage'] });
   try {
     const ctx = await browser.newContext({ viewport: { width: 1400, height: 2100 }, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
     for (const job of jobs) {
+      await page.setViewportSize(job.viewport);
       await page.goto('file://' + job.htmlPath, { waitUntil: 'networkidle', timeout: 30000 });
       await page.evaluate(() => document.fonts ? document.fonts.ready : Promise.resolve());
-      await page.waitForTimeout(300);
+      if (job.square && await page.evaluate(() => document.body.scrollHeight > innerHeight || document.body.scrollWidth > innerWidth)) {
+        throw new Error('Artwork exceeds square canvas: ' + job.stem);
+      }
       await page.screenshot({ path: job.pngPath, fullPage: false });
     }
     await ctx.close();
@@ -989,7 +895,12 @@ const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
         for stem, markup in posters.items():
             html_path = tmp / f"{stem}.html"
             html_path.write_text(markup, encoding="utf-8")
-            jobs.append({"stem": stem, "htmlPath": str(html_path), "pngPath": str(out_dir / f"{stem}.png")})
+            square = stem in ("cover_hero", "workflow_preview")
+            destination = archive_path.parent.parent if square else out_dir
+            width, height = (2000, 2000) if square else PNG_SIZE
+            jobs.append({"stem": stem, "htmlPath": str(html_path), "square": square,
+                         "viewport": {"width": width, "height": height},
+                         "pngPath": str(destination / f"{stem}.png")})
         manifest_path = tmp / "jobs.json"
         manifest_path.write_text(json.dumps(jobs), encoding="utf-8")
         script_path = tmp / "render.js"
@@ -1032,11 +943,7 @@ def _product_jsonld() -> str:
                 "@id": f"{CANONICAL}#product",
                 "name": PRODUCT_NAME,
                 "sku": SLUG,
-                "description": (
-                    "Offline manual change-review kit for Dev and Data teams tracking Threads user post metrics: "
-                    "importable 3-node n8n workflow JSON, 400-row 5-column synthetic CSV dataset, Notion 3-view "
-                    "Master Dashboard blueprint, editable ROI spreadsheet calculator, and setup playbook."
-                ),
+                "description": DESCRIPTION,
                 "brand": {"@type": "Brand", "name": BRAND},
                 "category": "Software > Business & Productivity Software",
                 "image": [f"{CANONICAL}{p['stem']}.png" for p in PIN_SPECS],
@@ -1054,7 +961,7 @@ def _product_jsonld() -> str:
             {
                 "@type": "SoftwareApplication",
                 "@id": f"{CANONICAL}#software",
-                "name": f"{PRODUCT_NAME} (n8n JSON + MIT threads_ops.py CLI)",
+                "name": f"{PRODUCT_NAME} (V2 n8n workflow)",
                 "applicationCategory": "DeveloperApplication",
                 "operatingSystem": "Cross-platform (n8n, Python 3.9+, Excel, Google Sheets, Notion)",
                 "url": CANONICAL,
@@ -1072,11 +979,11 @@ def _product_jsonld() -> str:
                 "headline": "Threads User Posts Ops Pack: Offline 3-Node n8n Change-Review Kit and 400-Row CSV Schema",
                 "description": (
                     "Technical reference, live 3-node n8n change simulator, ungated 12-row CSV mirror, and "
-                    "verified Year-1 cost comparison for the $59 Threads User Posts Ops Pack."
+                    f"verified Year-1 cost comparison for the ${PRICE_USD} Threads User Posts Ops Pack."
                 ),
                 "author": {"@type": "Person", "name": "Ben (benthepythondev)", "url": GUMROAD_STOREFRONT},
                 "publisher": {"@type": "Organization", "name": "Listingrail", "url": SITE_ORIGIN},
-                "datePublished": TODAY,
+                "datePublished": PUBLISHED_ISO,
                 "dateModified": TODAY,
                 "mainEntityOfPage": CANONICAL,
                 "image": f"{CANONICAL}{PIN_SPECS[0]['stem']}.png",
@@ -1094,59 +1001,9 @@ def _product_jsonld() -> str:
                 "@type": "FAQPage",
                 "@id": f"{CANONICAL}#faq",
                 "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": "Does the Threads User Posts Ops Pack scrape live Threads accounts or require Meta credentials?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": (
-                                "No. The $59 ZIP is an offline manual change-review kit for Dev and Data teams. "
-                                "Its 3-node n8n workflow and 400-row synthetic CSV run offline with zero API keys or "
-                                "Meta logins. Bring your own Threads export CSV or pair it separately with the free "
-                                "MIT threads_ops.py CLI or the standalone Apify threads-user-posts-scraper actor."
-                            ),
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How does Node 3 detect material changes and prevent duplicate timestamp errors?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": (
-                                "Node 3 (Flag material changes) validates non-empty id, currency, parseable ISO-8601 "
-                                "captured_at, and strictly positive metric_value. It groups observations by [id, currency], "
-                                "sorts chronologically, throws 'Conflicting observations at one time' if two rows share "
-                                "a timestamp with different values, and flags consecutive swings at or above minimumPercent "
-                                "(default 10%, catching +10.00% and -25.45% on the built-in example)."
-                            ),
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "What is free versus what is inside the $59 one-time Gumroad ZIP?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": (
-                                "The 12-row sample_observations.csv mirror, interactive n8n simulator on this page, "
-                                "and the MIT threads_ops.py Python CLI (with local JSON API, OpenAPI 3.1, and public "
-                                "Postman collection) are completely free. The $59 one-time Gumroad ZIP (5.91 KB) delivers "
-                                "the importable 3-node n8n workflow JSON, 400-row structured sample CSV, Notion 3-view "
-                                "workspace blueprint, editable ROI spreadsheet CSV, and setup playbook with a 60-day guarantee."
-                            ),
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How are EU VAT, sales tax invoices, and refunds handled?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": (
-                                "Gumroad acts as Merchant of Record, calculates EU VAT and sales tax automatically at "
-                                "checkout, and issues compliant receipts immediately. Every purchase includes instant ZIP "
-                                "delivery and a 60-day money-back guarantee via benthepythondev0@gmail.com."
-                            ),
-                        },
-                    },
+                    {"@type": "Question", "name": question,
+                     "acceptedAnswer": {"@type": "Answer", "text": answer}}
+                    for question, answer in FAQ
                 ],
             },
             *[
@@ -1177,15 +1034,11 @@ def _guide_jsonld() -> str:
             {
                 "@type": "Article",
                 "@id": f"{GUIDE_CANONICAL}#article",
-                "headline": "3-Node Offline n8n Setup Guide for Threads User Posts Ops Pack",
-                "description": (
-                    "Step-by-step rollout manual for importing threads-user-posts-ops-pack_workflow.json into n8n, "
-                    "verifying +10.00% and -25.45% flags offline, handling conflict errors, configuring Notion views, "
-                    "and pairing the free MIT threads_ops.py CLI."
-                ),
+                "headline": GUIDE_TITLE,
+                "description": PIN_SPECS[1]["description"],
                 "author": {"@type": "Person", "name": "Ben (benthepythondev)", "url": GUMROAD_STOREFRONT},
                 "publisher": {"@type": "Organization", "name": "Listingrail", "url": SITE_ORIGIN},
-                "datePublished": TODAY,
+                "datePublished": PUBLISHED_ISO,
                 "dateModified": TODAY,
                 "mainEntityOfPage": GUIDE_CANONICAL,
                 "image": f"{CANONICAL}{pin2['stem']}.png",
@@ -1193,11 +1046,11 @@ def _guide_jsonld() -> str:
             {
                 "@type": "TechArticle",
                 "@id": f"{GUIDE_CANONICAL}#tech",
-                "headline": "Threads User Posts Ops Pack n8n JSON Import, Conflict Guard & CLI Integration",
+                "headline": "Threads post comparison and author redaction in n8n",
                 "proficiencyLevel": "Intermediate",
                 "dependencies": "n8n (self-hosted or cloud), optional Python 3.9+ for threads_ops.py CLI",
                 "author": {"@type": "Person", "name": "Ben (benthepythondev)"},
-                "datePublished": TODAY,
+                "datePublished": PUBLISHED_ISO,
                 "dateModified": TODAY,
                 "mainEntityOfPage": GUIDE_CANONICAL,
             },
@@ -1232,13 +1085,13 @@ def build_product_html() -> str:
     pin1 = PIN_SPECS[0]
     sample_csv_escaped = html.escape(build_sample_csv_text())
     workflow_escaped = html.escape(WORKFLOW_JSON_TEXT)
-    notion_escaped = html.escape(NOTION_BLUEPRINT_TEXT)
-    playbook_escaped = html.escape(PLAYBOOK_TEXT)
-
-    calc_csv_lines = ["section,metric,value,notes"] + [
-        f"{sec},{key},{val},{note}" for sec, key, val, note in CALCULATOR_CSV_ROWS
-    ]
-    calc_csv_escaped = html.escape("\n".join(calc_csv_lines))
+    notion_escaped = html.escape(NOTION_BLUEPRINT_TEXT).replace("—", "&mdash;")
+    playbook_escaped = html.escape(PLAYBOOK_TEXT).replace("—", "&mdash;")
+    calc_csv_escaped = html.escape(CALCULATOR_TEXT.replace("\r\n", "\n"))
+    answers = "".join(
+        f'<div class="faq-item"><h3>{html.escape(q)}</h3><p>{html.escape(a)}</p></div>'
+        for q, a in FAQ
+    )
 
     pin_cards_html: list[str] = []
     for idx, pin in enumerate(PIN_SPECS):
@@ -1287,8 +1140,8 @@ def build_product_html() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Threads User Posts Ops Pack ($59): n8n Flow &amp; 400-Row CSV</title>
-  <meta name="description" content="Review Threads post metric swings offline in n8n with zero API keys. Includes 3-node workflow JSON, 400-row 5-col CSV, Notion blueprint, and ROI workbook.">
+  <title>Threads User Posts Ops Pack (${PRICE_USD}): n8n Flow &amp; 400-Row CSV</title>
+  <meta name="description" content="{DESCRIPTION}">
   <link rel="canonical" href="{CANONICAL}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="pinterest-rich-pin" content="true">
@@ -1296,8 +1149,8 @@ def build_product_html() -> str:
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="Listingrail">
   <meta property="og:url" content="{CANONICAL}">
-  <meta property="og:title" content="Threads User Posts Ops Pack ($59 Once): 3-Node n8n Workflow &amp; 400-Row CSV">
-  <meta property="og:description" content="Offline change-review kit for Dev and Data teams: importable 3-node n8n JSON, 400-row synthetic CSV, Notion 3-view blueprint, ROI calculator, and playbook for $59 once.">
+  <meta property="og:title" content="Threads User Posts Ops Pack (${PRICE_USD} once): 3-Node n8n Workflow &amp; 400-Row CSV">
+  <meta property="og:description" content="{DESCRIPTION}">
   <meta property="og:image" content="{CANONICAL}{pin1['stem']}.png">
   <meta property="og:image:secure_url" content="{CANONICAL}{pin1['stem']}.png">
   <meta property="og:image:type" content="image/png">
@@ -1313,8 +1166,8 @@ def build_product_html() -> str:
   <meta property="product:retailer_item_id" content="{SLUG}">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Threads User Posts Ops Pack ($59 Once): n8n Workflow &amp; 400-Row CSV">
-  <meta name="twitter:description" content="Run offline change detection in n8n with zero credentials, test 400 synthetic CSV rows, and map alerts to Notion for $59 one-time.">
+  <meta name="twitter:title" content="Threads User Posts Ops Pack (${PRICE_USD} once): n8n Workflow &amp; 400-Row CSV">
+  <meta name="twitter:description" content="{DESCRIPTION}">
   <meta name="twitter:image" content="{CANONICAL}{pin1['stem']}.png">
 
   <link rel="icon" href="/favicon.ico">
@@ -1452,7 +1305,7 @@ def build_product_html() -> str:
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
+      min-height: 44px;
       padding: 0 16px;
       background: var(--ground);
       color: var(--ink);
@@ -1544,8 +1397,9 @@ def build_product_html() -> str:
       display: inline-flex;
       gap: 6px;
     }}
+    .spine-btn:hover {{ border-color: var(--accent); }}
     .spine-btn {{
-      min-height: 36px;
+      min-height: 44px;
       padding: 0 12px;
       border: 1px solid var(--line);
       background: var(--ground);
@@ -1560,6 +1414,7 @@ def build_product_html() -> str:
       color: #FFFFFF;
       border-color: var(--ink);
     }}
+    .spine-node[hidden] {{ display: none; }}
     .spine-track {{
       position: relative;
       padding-left: 34px;
@@ -1596,13 +1451,13 @@ def build_product_html() -> str:
       background: var(--ground);
       border: 3px solid var(--ink);
     }}
-    .spine-node[data-state="flagged-up"]::before {{
+    .spine-node[data-state="edited"]::before {{
       background: var(--pos);
       border-color: var(--pos);
     }}
-    .spine-node[data-state="flagged-down"]::before {{
-      background: var(--neg);
-      border-color: var(--neg);
+    .spine-node[data-state="new"]::before {{
+      background: var(--accent);
+      border-color: var(--accent);
     }}
     .spine-node-ts {{
       font-family: var(--font-mono);
@@ -1628,7 +1483,6 @@ def build_product_html() -> str:
       text-align: right;
     }}
     .spine-status.up {{ background: #E3F5EE; color: var(--pos); }}
-    .spine-status.down {{ background: #FCE8E6; color: var(--neg); }}
     .spine-status.quiet {{ background: #EAEFF6; color: var(--ink-muted); }}
     .spine-foot {{
       margin-top: 18px;
@@ -1748,13 +1602,6 @@ def build_product_html() -> str:
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }}
-    .mono-cell {{
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
-    }}
-    .delta-pos {{ color: var(--pos); font-weight: 700; }}
-    .delta-neg {{ color: var(--neg); font-weight: 700; }}
 
     /* Visual Pin Catalog */
     .pin-grid {{
@@ -1868,7 +1715,7 @@ def build_product_html() -> str:
       color: #9DB8FF;
     }}
     .copy-btn {{
-      min-height: 36px;
+      min-height: 44px;
       padding: 0 14px;
       background: #243044;
       color: #FFFFFF;
@@ -1998,7 +1845,30 @@ def build_product_html() -> str:
     @media (max-width: 600px) {{
       .wrap, .nav-inner {{ padding-left: 18px; padding-right: 18px; }}
       section {{ padding: 52px 0; }}
-      .hero {{ padding: 38px 0 48px; }}
+      .nav-inner {{ gap: 8px; padding-block: 12px; }}
+      .nav-links {{ width: 100%; justify-content: space-between; gap: 8px; }}
+      .nav-links a {{ display: inline-flex; align-items: center; min-height: 44px; }}
+      .nav-links .btn-primary {{ padding-inline: 14px; }}
+      .hero {{ padding: 32px 0 48px; }}
+      .hero-actions > a {{ width: 100%; text-align: center; }}
+      .hero-actions .text-link {{ line-height: 44px; }}
+      .spine-box, .sim-controls, .sim-output {{ padding: 16px; }}
+      .spine-node {{ padding: 12px; }}
+      .sim-output thead {{ position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }}
+      .sim-output :is(table:not([hidden]), tbody) {{ display: block; }}
+      .sim-output tr {{
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 4px 12px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }}
+      .sim-output td {{ padding: 0; border: 0; }}
+      .sim-output td:first-child {{ font-weight: 700; }}
+      .sim-output td:nth-child(4) {{ grid-column: span 2; }}
+      .sim-output td:nth-child(4)::before {{ content: "Duplicates skipped: "; }}
+      .sim-output td:last-child::before {{ content: "Author: "; }}
+      .sim-output td:nth-last-child(-n+2) {{ font-size: 14px; color: var(--ink-muted); }}
       .hero-specs {{ grid-template-columns: 1fr; gap: 12px; }}
       .roi-inputs {{ grid-template-columns: 1fr; }}
     }}
@@ -2017,10 +1887,10 @@ def build_product_html() -> str:
       <a class="wordmark" href="/packs/">Listingrail Packs</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#simulator">Simulator</a>
-        <a href="#visual-catalog">Visual pins</a>
-        <a href="#compare">Cost compare</a>
-        <a href="guide/">Setup guide</a>
-        <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get pack $59</a>
+        <a href="#visual-catalog">Posters</a>
+        <a href="#compare">Costs</a>
+        <a href="guide/">Guide</a>
+        <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get pack ${PRICE_USD}</a>
       </nav>
     </div>
   </header>
@@ -2029,77 +1899,59 @@ def build_product_html() -> str:
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>Review Threads post metric swings offline in n8n.</h1>
+          <h1>See what changed in your Threads posts.</h1>
           <p class="hero-lead">
-            The Threads User Posts Ops Pack is a $59 one-time ZIP ({ZIP_SIZE}, 5 files) for Dev and Data teams:
-            an importable 3-node n8n workflow, a 400-row 5-column synthetic CSV, a 3-view Notion blueprint,
-            a formula ROI calculator, and a quickstart playbook. No Meta credentials or SaaS subscriptions required.
+            Compare two dated exports offline in n8n. The Threads User Posts Ops Pack
+            finds new posts and edits, skips duplicate rows and removes author handles
+            from the report. Try the sample without a Meta account.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get Threads Ops Pack ($59 once)</a>
+            <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get Threads Ops Pack (${PRICE_USD} once)</a>
             <a class="btn-secondary" href="{SAMPLE_FILENAME}" download="{SAMPLE_FILENAME}">Download free 12-row CSV</a>
-            <a class="text-link" href="guide/">Read 3-node n8n guide</a>
+            <a class="text-link" href="guide/">Read the n8n setup guide</a>
           </div>
           <div class="hero-specs">
             <div>
-              <span class="spec-val">$59 once</span>
-              <span class="spec-label">60-day money-back guarantee</span>
+              <span class="spec-val">${PRICE_USD} once</span>
+              <span class="spec-label">V2 ZIP and original archive</span>
             </div>
             <div>
-              <span class="spec-val">400 rows / 5 cols</span>
-              <span class="spec-label">Synthetic schema verification CSV</span>
+              <span class="spec-val">400 rows</span>
+              <span class="spec-label">Synthetic post snapshots</span>
             </div>
             <div>
               <span class="spec-val">3 n8n nodes</span>
-              <span class="spec-label">Runs offline, strict conflict guard</span>
+              <span class="spec-label">Manual run, no API keys</span>
             </div>
           </div>
         </div>
 
-        <aside class="spine-box" data-ui aria-label="Live Threads metric change spine preview">
+        <aside class="spine-box" data-ui aria-label="Sample post history">
           <div class="spine-head">
-            <div class="spine-title">Thread metric spine (threads-demo-1)</div>
-            <div class="spine-toggles" role="group" aria-label="Material change threshold">
-              <button type="button" class="spine-btn" data-hero-thresh="10" aria-pressed="true">10%</button>
-              <button type="button" class="spine-btn" data-hero-thresh="15" aria-pressed="false">15%</button>
-              <button type="button" class="spine-btn" data-hero-thresh="25" aria-pressed="false">25%</button>
+            <div class="spine-title">Post history</div>
+            <div class="spine-toggles" role="group" aria-label="Preview mode">
+              <button class="spine-btn" data-mode="input" aria-pressed="true">Snapshots</button>
+              <button class="spine-btn" data-mode="output" aria-pressed="false">Report</button>
             </div>
           </div>
-          <div class="spine-track" id="hero-spine">
-            <div class="spine-node" data-state="base">
-              <div>
-                <div class="spine-node-ts">2026-12-01T09:00:00Z</div>
-                <div class="spine-node-note">Initial snapshot recorded</div>
-              </div>
-              <div>
-                <div class="spine-node-val">100.00</div>
-                <div class="spine-status quiet">BASELINE</div>
-              </div>
+          <div id="hero-spine" class="spine-track">
+            <div class="spine-node" id="baseline">
+              <div><div class="spine-node-ts">18 Dec, 08:00 UTC</div>POST-101</div>
+              <div><div class="spine-node-val">v1</div><div class="spine-status quiet">Original</div></div>
             </div>
-            <div class="spine-node" id="hero-node-2" data-state="flagged-up">
-              <div>
-                <div class="spine-node-ts">2026-12-02T09:00:00Z</div>
-                <div class="spine-node-note" id="hero-note-2">Flagged to Notion Alerts</div>
-              </div>
-              <div>
-                <div class="spine-node-val">110.00</div>
-                <div class="spine-status up" id="hero-badge-2">+10.00% FLAG</div>
-              </div>
+            <div class="spine-node" data-state="edited">
+              <div><div class="spine-node-ts">19 Dec, 07:30 UTC</div>POST-101
+                <div class="spine-node-note">1 duplicate skipped</div></div>
+              <div><div class="spine-node-val">v1 → v2</div><div class="spine-status up">Edited</div></div>
             </div>
-            <div class="spine-node" id="hero-node-3" data-state="flagged-down">
-              <div>
-                <div class="spine-node-ts">2026-12-03T09:00:00Z</div>
-                <div class="spine-node-note" id="hero-note-3">Flagged to Notion Alerts</div>
-              </div>
-              <div>
-                <div class="spine-node-val">82.00</div>
-                <div class="spine-status down" id="hero-badge-3">-25.45% FLAG</div>
-              </div>
+            <div class="spine-node" data-state="new">
+              <div><div class="spine-node-ts">19 Dec, 09:00 UTC</div>POST-102</div>
+              <div><div class="spine-node-val">v1</div><div class="spine-status quiet">New</div></div>
             </div>
           </div>
           <div class="spine-foot">
-            <span id="hero-spine-summary">2 of 2 moves flagged at 10% threshold</span>
-            <a href="#simulator">Open full simulator</a>
+            <span id="hero-spine-summary" aria-live="polite">4 rows across 2 dates</span>
+            <a href="#simulator">Try the sample</a>
           </div>
         </aside>
       </div>
@@ -2107,50 +1959,37 @@ def build_product_html() -> str:
 
     <section id="simulator" class="band-surface">
       <div class="wrap">
-        <h2>Test the exact 3-node n8n change logic in your browser</h2>
+        <h2>Check the redacted post report</h2>
         <p class="section-intro">
-          Switch between the 12-row 4-series sample mirror, the 3-row playbook demo, and edge-case error payloads.
-          This runs the exact JavaScript validation and conflict guard shipped in <code>threads-user-posts-ops-pack_workflow.json</code>.
+          This demo runs the V2 comparison code in your browser. Try a conflicting
+          edit to see when the workflow stops, or compare the first 12 rows of the sample CSV.
         </p>
         <div class="sim-layout">
           <div class="sim-controls">
             <div class="field">
-              <label for="sim-preset">Input observation preset</label>
+              <label for="sim-preset">Post snapshots</label>
               <select id="sim-preset">
-                <option value="sample12" selected>12-row 4-series mirror (sample_observations.csv)</option>
-                <option value="demo3">3-row built-in n8n example (100 -&gt; 110 -&gt; 82)</option>
-                <option value="single">Single observation (0 consecutive comparisons)</option>
-                <option value="conflict">Same-timestamp conflict (halt guard test)</option>
-                <option value="invalid">Zero metric_value (validation guard test)</option>
+                <option value="demo">Built-in example (4 rows)</option>
+                <option value="sample12">Free CSV (12 rows)</option>
+                <option value="unchanged">No changes</option>
+                <option value="single">Only one date</option>
+                <option value="conflict">Conflicting versions</option>
+                <option value="invalid">Invalid edit time</option>
               </select>
             </div>
-            <div class="field">
-              <label for="sim-threshold">minimumPercent threshold (%)</label>
-              <input id="sim-threshold" type="number" min="0" max="100" step="1" value="10">
-            </div>
-            <p style="font-size:14px; color:var(--ink-muted); margin:16px 0 0;">
-              Grouping key: <code>[id, currency]</code> sorted by ISO-8601 <code>captured_at</code>.
-              Zero silent overwrites on duplicate timestamps.
-            </p>
+            <p>Each post can have one version per date. Identical repeats count once.</p>
           </div>
-
-          <div class="sim-output">
+          <div class="sim-output" aria-live="polite">
             <div class="sim-bar">
-              <div class="sim-summary" id="sim-summary">8 material changes across 4 series at 10%</div>
-              <a class="text-link" href="{SAMPLE_FILENAME}" download="{SAMPLE_FILENAME}">Download sample_observations.csv</a>
+              <div class="sim-summary" id="sim-summary"></div>
+              <a class="text-link" href="{SAMPLE_FILENAME}" download="{SAMPLE_FILENAME}">Download 12 rows</a>
             </div>
             <div class="sim-error" id="sim-error" hidden></div>
             <div class="table-wrap">
               <table>
-                <thead>
-                  <tr>
-                    <th>Series ID</th>
-                    <th>Captured At (UTC)</th>
-                    <th class="num">Previous</th>
-                    <th class="num">Current</th>
-                    <th class="num">Change %</th>
-                  </tr>
-                </thead>
+                <thead><tr>
+                  <th>Post ID</th><th>Change</th><th>Version</th><th>Duplicates skipped</th><th>Author</th>
+                </tr></thead>
                 <tbody id="sim-rows"></tbody>
               </table>
             </div>
@@ -2161,11 +2000,8 @@ def build_product_html() -> str:
 
     <section id="visual-catalog">
       <div class="wrap">
-        <h2>Pinterest Rich Pin 2:3 visual catalog</h2>
-        <p class="section-intro">
-          Three bespoke 2:3 vertical reference posters (1400x2100 HiDPI PNG plus fast 1000x1500 WebP) backed by
-          Product and Article Rich Pin metadata and machine-readable catalog feeds.
-        </p>
+        <h2>Workflow reference sheets</h2>
+        <p class="section-intro">Save the sample report, setup steps or cost comparison for later.</p>
         <div class="pin-grid">
 {chr(10).join(pin_cards_html)}
         </div>
@@ -2181,15 +2017,16 @@ def build_product_html() -> str:
 
     <section id="artifacts" class="band-deep">
       <div class="wrap">
-        <h2>Inspect every file inside the 5.91 KB ZIP</h2>
+        <h2>Inside the V2 ZIP</h2>
         <p class="section-intro">
-          Verify the exact workflow JSON, 5-column CSV schema, Notion 3-view blueprint, formula ROI grid, and setup steps
-          before buying. Instant digital ZIP delivery via Gumroad Merchant of Record.
+          Open the V2 archive first ({ZIP_SIZE}, six files). Keep the original ZIP for reference.
+          Preview the workflow, a 12-row excerpt and the two expected results below.
         </p>
         <div data-inspector>
           <div class="inspector-tabs" role="tablist" aria-label="ZIP artifacts">
             <button id="tab-workflow" role="tab" aria-selected="true" aria-controls="panel-workflow">3-Node n8n JSON</button>
-            <button id="tab-csv" role="tab" aria-selected="false" aria-controls="panel-csv">5-Col Sample CSV</button>
+            <button id="tab-csv" role="tab" aria-selected="false" aria-controls="panel-csv">Sample CSV</button>
+            <button id="tab-output" role="tab" aria-selected="false" aria-controls="panel-output">Expected report</button>
             <button id="tab-notion" role="tab" aria-selected="false" aria-controls="panel-notion">Notion Blueprint</button>
             <button id="tab-roi" role="tab" aria-selected="false" aria-controls="panel-roi">ROI CSV Formulas</button>
             <button id="tab-playbook" role="tab" aria-selected="false" aria-controls="panel-playbook">Setup Playbook</button>
@@ -2197,7 +2034,7 @@ def build_product_html() -> str:
 
           <div id="panel-workflow" role="tabpanel" class="inspector-panel">
             <div class="panel-bar">
-              <span>threads-user-posts-ops-pack_workflow.json (3 nodes, runs offline)</span>
+              <span>Offline n8n workflow ({CONFIG["workflowKind"]} v{CONFIG["workflowVersion"]})</span>
               <button type="button" class="copy-btn" data-copy-target="code-workflow">Copy JSON</button>
             </div>
             <pre id="code-workflow">{workflow_escaped}</pre>
@@ -2210,10 +2047,17 @@ def build_product_html() -> str:
             </div>
             <pre id="code-csv">{sample_csv_escaped}</pre>
           </div>
+          <div id="panel-output" role="tabpanel" class="inspector-panel" hidden>
+            <div class="panel-bar">
+              <span>Two redacted results from the built-in example</span>
+              <button type="button" class="copy-btn" data-copy-target="code-output">Copy JSON</button>
+            </div>
+            <pre id="code-output">{html.escape(OUTPUT_TEXT)}</pre>
+          </div>
 
           <div id="panel-notion" role="tabpanel" class="inspector-panel" hidden>
             <div class="panel-bar">
-              <span>NOTION_TEMPLATE.md (Master Dashboard: Table, Pipeline, Alerts)</span>
+              <span>New Posts, Edited Posts and Duplicate Suppression</span>
               <button type="button" class="copy-btn" data-copy-target="code-notion">Copy Markdown</button>
             </div>
             <pre id="code-notion">{notion_escaped}</pre>
@@ -2229,7 +2073,7 @@ def build_product_html() -> str:
 
           <div id="panel-playbook" role="tabpanel" class="inspector-panel" hidden>
             <div class="panel-bar">
-              <span>PLAYBOOK.md (6-step offline dry run and rollout)</span>
+              <span>Five steps to run the example and use your own exports</span>
               <button type="button" class="copy-btn" data-copy-target="code-playbook">Copy Playbook</button>
             </div>
             <pre id="code-playbook">{playbook_escaped}</pre>
@@ -2240,47 +2084,47 @@ def build_product_html() -> str:
 
     <section id="compare">
       <div class="wrap">
-        <h2>Raw-grid ROI model and verified Year-1 cost comparison</h2>
+        <h2>Estimate your review costs</h2>
         <p class="section-intro">
-          Model your team's monthly review savings using the same C6 and C7 formulas as the paid spreadsheet and the free
-          <code>threads_ops.py payback</code> command, then compare Year-1 software spend against live Dec 18, 2026 annual plans.
+          The spreadsheet assumes no time savings until you enter them. Use your measured
+          minutes per row and monthly costs to estimate payback and first-year savings.
         </p>
         <div class="compare-grid">
           <div class="roi-box">
             <h3 style="margin:0 0 16px; font-family:var(--font-display); font-size:20px;">Spreadsheet formula workbench</h3>
             <div class="roi-inputs">
               <div class="field">
-                <label for="roi-c2">C2: monthly_records</label>
-                <input id="roi-c2" type="number" min="1" step="50" value="600">
+                <label for="roi-c2">Monthly rows</label>
+                <input id="roi-c2" type="number" min="0" step="any" value="400">
               </div>
               <div class="field">
-                <label for="roi-c3">C3: hourly_rate ($)</label>
-                <input id="roi-c3" type="number" min="10" step="5" value="65">
+                <label for="roi-c3">Hourly rate ($)</label>
+                <input id="roi-c3" type="number" min="0" step="any" value="65">
               </div>
               <div class="field">
-                <label for="roi-c4">C4: min_saved/row</label>
-                <input id="roi-c4" type="number" min="0.1" step="0.5" value="1">
+                <label for="roi-c4">Minutes saved per row</label>
+                <input id="roi-c4" type="number" min="0" step="any" value="0">
               </div>
               <div class="field">
-                <label for="roi-c5">C5: monthly_cost ($)</label>
-                <input id="roi-c5" type="number" min="0" step="10" value="50">
+                <label for="roi-c5">Monthly cost ($)</label>
+                <input id="roi-c5" type="number" min="0" step="any" value="0">
               </div>
             </div>
             <div class="roi-results">
               <div class="roi-kpi">
-                <strong id="roi-out-hours">10.0</strong>
+                <strong id="roi-out-hours">0.0</strong>
                 <span>Hours saved / month (C6)</span>
               </div>
               <div class="roi-kpi">
-                <strong id="roi-out-net">$600</strong>
+                <strong id="roi-out-net">$0</strong>
                 <span>Net monthly savings (C7)</span>
               </div>
               <div class="roi-kpi">
-                <strong id="roi-out-payback">2.95 days</strong>
-                <span>Payback on $59 ZIP</span>
+                <strong id="roi-out-payback">N/A</strong>
+                <span>Payback on ${PRICE_USD} ZIP</span>
               </div>
               <div class="roi-kpi">
-                <strong id="roi-out-yr1">$7,141</strong>
+                <strong id="roi-out-yr1">-${PRICE_USD}</strong>
                 <span>Modeled Year-1 net</span>
               </div>
             </div>
@@ -2302,7 +2146,7 @@ def build_product_html() -> str:
             </table>
             <p style="margin-top:16px; font-size:14px; color:var(--ink-muted);">
               Competitor prices verified directly on December 18, 2026 from live pricing pages (brand24.com/pricing/ and sproutsocial.com/pricing/).
-              Hosted SaaS plans include live social data collection and web UIs; this $59 ZIP is a self-owned offline workflow kit where you supply your own CSV exports or collector.
+              Hosted SaaS plans include live social data collection and web UIs; this ${PRICE_USD} ZIP is a self-owned offline workflow kit where you supply your own CSV exports or collector.
             </p>
           </div>
         </div>
@@ -2314,8 +2158,8 @@ def build_product_html() -> str:
         <div>
           <h2>Free MIT companion CLI and API kit</h2>
           <p>
-            Need to score raw Threads post exports (likes, replies, reposts, quotes, shares, views) before feeding the
-            5-column n8n change-review pipeline? Pair the paid pack with our free, zero-dependency Python 3.9+ starter CLI.
+            The free Python starter analyzes engagement in raw exports. It uses a different schema.
+            Map your data to the five V2 fields before running the n8n workflow.
           </p>
           <ul class="scope-list">
             <li>Source repo: <a href="{STARTER_REPO_URL}" target="_blank" rel="noopener">threads-user-posts-ops-pack-starter (MIT)</a></li>
@@ -2324,12 +2168,12 @@ def build_product_html() -> str:
           </ul>
         </div>
         <div>
-          <h2>Honest scope and limits</h2>
+          <h2>Data and access</h2>
           <ul class="scope-list">
-            <li>All 400 rows in <code>threads-user-posts-ops-pack_sample_400.csv</code> are synthetic schema test records, not real Threads posts.</li>
+            <li>All 400 sample rows use synthetic posts and handles.</li>
             <li>No live Threads scraping, Meta API tokens, cookies, or third-party data licenses are included in the ZIP.</li>
-            <li>Independent third-party ops kit created with AI tools and verified in code; not affiliated with Meta Platforms, Inc. or Threads.</li>
-            <li>Instant digital ZIP download. Gumroad acts as Merchant of Record for EU VAT and sales tax invoices. 60-day money-back guarantee.</li>
+            <li>Created independently with AI assistance and verified in code. No affiliation with Meta or Threads.</li>
+            <li>Gumroad shows the current purchase terms at checkout.</li>
           </ul>
         </div>
       </div>
@@ -2337,40 +2181,10 @@ def build_product_html() -> str:
 
     <section id="faq">
       <div class="wrap">
-        <h2>Buyer questions answered plainly</h2>
-        <div class="faq-grid">
-          <div class="faq-item">
-            <h3>Does this pack scrape live Threads accounts?</h3>
-            <p>
-              No. The $59 ZIP runs 100% offline inside your n8n workspace on synthetic sample data so you can verify change
-              thresholds and conflict guards before plugging in your own CSV export or separate collector.
-            </p>
-          </div>
-          <div class="faq-item">
-            <h3>What happens if two rows share the same timestamp?</h3>
-            <p>
-              If the values match, the workflow keeps a single clean point. If the values conflict at the exact same
-              <code>captured_at</code> timestamp for the same <code>[id, currency]</code> series, Node 3 stops with
-              <code>Conflicting observations at one time</code> instead of emitting corrupted percentages.
-            </p>
-          </div>
-          <div class="faq-item">
-            <h3>Can I test the exact schema before paying $59?</h3>
-            <p>
-              Yes. Download the ungated <a href="{SAMPLE_FILENAME}" download="{SAMPLE_FILENAME}">12-row sample CSV</a>,
-              run the interactive simulator above, or clone the free MIT <code>threads_ops.py</code> CLI from GitHub.
-            </p>
-          </div>
-          <div class="faq-item">
-            <h3>How do VAT invoices and the 60-day guarantee work?</h3>
-            <p>
-              Gumroad handles checkout as Merchant of Record, calculates EU VAT and sales tax automatically, and emails
-              an invoice with instant ZIP access. Need a refund within 60 days? Email <code>benthepythondev0@gmail.com</code>.
-            </p>
-          </div>
-        </div>
+        <h2>Before you buy</h2>
+        <div class="faq-grid">{answers}</div>
         <div style="margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get Threads User Posts Ops Pack ($59 once)</a>
+          <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get Threads User Posts Ops Pack (${PRICE_USD} once)</a>
           <a class="btn-secondary" href="guide/">Open 3-node n8n setup guide</a>
         </div>
       </div>
@@ -2387,7 +2201,7 @@ def build_product_html() -> str:
       </div>
       <div class="foot-links">
         <a href="/packs/">All ops packs</a>
-        <a href="guide/">Setup guide</a>
+        <a href="guide/">Guide</a>
         <a href="../{SLUG}.md">Markdown twin</a>
         <a href="pinterest-catalog.csv">Catalog CSV</a>
         <a href="catalog.xml">Catalog XML</a>
@@ -2401,126 +2215,60 @@ def build_product_html() -> str:
   <script>
     (function () {{
       'use strict';
-      var SAMPLE_12 = {sample_json};
-      var PRESETS = {{
-        sample12: SAMPLE_12,
-        demo3: [
-          {{ id: 'threads-demo-1', entity_name: 'Synthetic Threads post 1', metric_value: '100.00', currency: 'USD', captured_at: '2026-12-01T09:00:00Z' }},
-          {{ id: 'threads-demo-1', entity_name: 'Synthetic Threads post 1', metric_value: '110.00', currency: 'USD', captured_at: '2026-12-02T09:00:00Z' }},
-          {{ id: 'threads-demo-1', entity_name: 'Synthetic Threads post 1', metric_value: '82.00', currency: 'USD', captured_at: '2026-12-03T09:00:00Z' }}
-        ],
-        single: [
-          {{ id: 'threads-user-posts-ops-pack-0134', entity_name: 'Synthetic Threads Post Series 134', metric_value: '200.00', currency: 'USD', captured_at: '2026-12-05T13:00:00Z' }}
-        ],
-        conflict: [
-          {{ id: 'threads-demo-1', entity_name: 'Synthetic Threads post 1', metric_value: '100.00', currency: 'USD', captured_at: '2026-12-01T09:00:00Z' }},
-          {{ id: 'threads-demo-1', entity_name: 'Synthetic Threads post 1', metric_value: '125.00', currency: 'USD', captured_at: '2026-12-01T09:00:00Z' }}
-        ],
-        invalid: [
-          {{ id: 'threads-demo-1', entity_name: 'Synthetic Threads post 1', metric_value: '0', currency: 'USD', captured_at: '2026-12-01T09:00:00Z' }}
-        ]
+      const buttons = document.querySelectorAll('[data-mode]');
+      buttons.forEach(button => button.addEventListener('click', () => {{
+        const report = button.dataset.mode === 'output';
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        document.getElementById('baseline').hidden = report;
+        document.getElementById('hero-spine-summary').textContent = report
+          ? '2 changes, author handles removed' : '4 rows across 2 dates';
+      }}));
+
+      // Embed only the reviewed ZIP's code. No evaluation of user-provided scripts.
+      function sample() {{
+        {SAMPLE_CODE}
+      }}
+      function compare($input) {{
+        {PROCESS_CODE}
+      }}
+      const demo = sample().map(item => item.json);
+      const presets = {{
+        demo, sample12: {sample_json},
+        unchanged: [demo[0], {{...demo[0], snapshot_date: demo[1].snapshot_date}}],
+        single: demo.slice(0, 1),
+        conflict: [...demo, {{...demo[1], text_version: 'v3'}}],
+        invalid: [{{...demo[0], edit_timestamp: 'unknown'}}, demo[1]]
       }};
-
-      // Hero Thread-Spine interactive threshold switcher
-      var heroBtns = document.querySelectorAll('[data-hero-thresh]');
-      function updateHeroSpine(thresh) {{
-        var n2 = document.getElementById('hero-node-2');
-        var n3 = document.getElementById('hero-node-3');
-        var b2 = document.getElementById('hero-badge-2');
-        var b3 = document.getElementById('hero-badge-3');
-        var note2 = document.getElementById('hero-note-2');
-        var note3 = document.getElementById('hero-note-3');
-        var sum = document.getElementById('hero-spine-summary');
-        var f2 = 10.0 >= thresh;
-        var f3 = 25.45 >= thresh;
-        n2.setAttribute('data-state', f2 ? 'flagged-up' : 'quiet');
-        b2.className = 'spine-status ' + (f2 ? 'up' : 'quiet');
-        b2.textContent = f2 ? '+10.00% FLAG' : '+10.00% SKIP';
-        note2.textContent = f2 ? 'Flagged to Notion Alerts' : 'Below ' + thresh + '% threshold';
-        n3.setAttribute('data-state', f3 ? 'flagged-down' : 'quiet');
-        b3.className = 'spine-status ' + (f3 ? 'down' : 'quiet');
-        b3.textContent = f3 ? '-25.45% FLAG' : '-25.45% SKIP';
-        note3.textContent = f3 ? 'Flagged to Notion Alerts' : 'Below ' + thresh + '% threshold';
-        var count = (f2 ? 1 : 0) + (f3 ? 1 : 0);
-        sum.textContent = count + ' of 2 moves flagged at ' + thresh + '% threshold';
-      }}
-      heroBtns.forEach(function (btn) {{
-        btn.addEventListener('click', function () {{
-          var t = Number(btn.getAttribute('data-hero-thresh'));
-          heroBtns.forEach(function (b) {{ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }});
-          updateHeroSpine(t);
-        }});
-      }});
-
-      // Full 3-node n8n simulator
-      var presetEl = document.getElementById('sim-preset');
-      var threshEl = document.getElementById('sim-threshold');
-      var summaryEl = document.getElementById('sim-summary');
-      var errEl = document.getElementById('sim-error');
-      var rowsEl = document.getElementById('sim-rows');
-
+      const preset = document.getElementById('sim-preset');
+      const rows = document.getElementById('sim-rows');
+      const summary = document.getElementById('sim-summary');
+      const error = document.getElementById('sim-error');
       function runSim() {{
-        var rows = PRESETS[presetEl.value] || PRESETS.sample12;
-        var minPct = Math.max(0, Number(threshEl.value) || 0);
-        errEl.hidden = true;
-        errEl.textContent = '';
-        rowsEl.innerHTML = '';
+        rows.replaceChildren();
+        error.hidden = true;
         try {{
-          var series = new Map();
-          for (var i = 0; i < rows.length; i++) {{
-            var r = rows[i];
-            var value = Number(r.metric_value);
-            var time = Date.parse(r.captured_at);
-            if (!String(r.id || '').trim() || !r.currency || !Number.isFinite(time) || !Number.isFinite(value) || value <= 0) {{
-              throw new Error('Check id, currency, captured_at and positive metric_value');
+          const input = presets[preset.value];
+          const report = compare({{all: () => input.map(json => ({{json}}))}});
+          summary.textContent = report.length
+            ? report.length + ' changes from ' + input.length + ' rows'
+            : 'No new or edited posts';
+          for (const {{json: item}} of report) {{
+            const tr = rows.insertRow();
+            const versions = item.previous_version
+              ? item.previous_version + ' → ' + item.current_version : item.current_version;
+            for (const value of [item.post_id, item.event_type === 'edited_post' ? 'Edited' : 'New',
+                                 versions, item.duplicates_suppressed, item.author_redacted ? 'Redacted' : 'Visible']) {{
+              tr.insertCell().textContent = value;
             }}
-            var key = JSON.stringify([r.id, r.currency]);
-            if (!series.has(key)) series.set(key, new Map());
-            var pts = series.get(key);
-            if (pts.has(time) && pts.get(time).value !== value) {{
-              throw new Error('Conflicting observations at one time');
-            }}
-            pts.set(time, {{ value: value, row: r }});
           }}
-          var results = [];
-          series.forEach(function (pts) {{
-            var sorted = Array.from(pts.entries()).sort(function (a, b) {{ return a[0] - b[0]; }});
-            for (var j = 1; j < sorted.length; j++) {{
-              var prev = sorted[j - 1][1].value;
-              var cur = sorted[j][1];
-              var change = 100 * (cur.value - prev) / prev;
-              if (Math.abs(change) >= minPct) {{
-                results.push({{
-                  id: cur.row.id,
-                  captured_at: cur.row.captured_at,
-                  previous: prev,
-                  current: cur.value,
-                  change_percent: Number(change.toFixed(2))
-                }});
-              }}
-            }}
-          }});
-          summaryEl.textContent = results.length + ' material changes across ' + series.size + ' series at ' + minPct + '%';
-          results.forEach(function (item) {{
-            var tr = document.createElement('tr');
-            var sign = item.change_percent >= 0 ? '+' : '';
-            var cls = item.change_percent >= 0 ? 'delta-pos' : 'delta-neg';
-            tr.innerHTML =
-              '<td class="mono-cell">' + item.id + '</td>' +
-              '<td class="mono-cell">' + item.captured_at + '</td>' +
-              '<td class="num">' + item.previous.toFixed(2) + '</td>' +
-              '<td class="num">' + item.current.toFixed(2) + '</td>' +
-              '<td class="num ' + cls + '">' + sign + item.change_percent.toFixed(2) + '%</td>';
-            rowsEl.appendChild(tr);
-          }});
         }} catch (e) {{
-          summaryEl.textContent = 'Workflow halted by Node 3 guard';
-          errEl.textContent = 'Node 3 Error: ' + e.message;
-          errEl.hidden = false;
+          summary.textContent = 'Check the input';
+          error.textContent = e.message;
+          error.hidden = false;
         }}
+        rows.closest('table').hidden = !rows.children.length;
       }}
-      presetEl.addEventListener('change', runSim);
-      threshEl.addEventListener('input', runSim);
+      preset.addEventListener('change', runSim);
       runSim();
 
       // Raw-grid ROI formula workbench (C6 = C2*C4/60, C7 = C6*C3-C5)
@@ -2564,8 +2312,8 @@ def build_guide_html() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3-Node Offline n8n Setup Guide: Threads User Posts Ops Pack</title>
-  <meta name="description" content="Import threads-user-posts-ops-pack_workflow.json into n8n, verify +10.00% and -25.45% flags offline, configure Notion views, and pair threads_ops.py CLI.">
+  <title>{GUIDE_TITLE}</title>
+  <meta name="description" content="{DESCRIPTION}">
   <link rel="canonical" href="{GUIDE_CANONICAL}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="pinterest-rich-pin" content="true">
@@ -2573,8 +2321,8 @@ def build_guide_html() -> str:
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Listingrail">
   <meta property="og:url" content="{GUIDE_CANONICAL}">
-  <meta property="og:title" content="3-Node Offline n8n Setup Guide for Threads User Posts Ops Pack">
-  <meta property="og:description" content="Step-by-step rollout guide covering offline n8n dry-run validation, CSV reader swap, timestamp conflict guards, Notion views, and the free MIT threads_ops.py CLI.">
+  <meta property="og:title" content="{GUIDE_TITLE}">
+  <meta property="og:description" content="{DESCRIPTION}">
   <meta property="og:image" content="{CANONICAL}{pin2['stem']}.png">
   <meta property="og:image:secure_url" content="{CANONICAL}{pin2['stem']}.png">
   <meta property="og:image:type" content="image/png">
@@ -2584,14 +2332,14 @@ def build_guide_html() -> str:
   <meta property="article:author" content="Ben (benthepythondev)">
   <meta property="article:section" content="Social &amp; Dev-Data Ops">
   <meta property="article:published_time" content="{PUBLISHED_ISO}">
-  <meta property="article:modified_time" content="{PUBLISHED_ISO}">
+  <meta property="article:modified_time" content="{TODAY}">
   <meta property="article:tag" content="n8n workflow">
   <meta property="article:tag" content="Threads post analytics">
   <meta property="article:tag" content="CSV change detection">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="3-Node Offline n8n Setup Guide for Threads User Posts Ops Pack">
-  <meta name="twitter:description" content="Run offline change detection in n8n, enforce timestamp conflict guards, and map flagged Threads post metrics into Notion.">
+  <meta name="twitter:title" content="{GUIDE_TITLE}">
+  <meta name="twitter:description" content="{DESCRIPTION}">
   <meta name="twitter:image" content="{CANONICAL}{pin2['stem']}.png">
 
   <link rel="icon" href="/favicon.ico">
@@ -2663,7 +2411,7 @@ def build_guide_html() -> str:
       display: grid;
       grid-template-columns: minmax(0, 1fr) 320px;
       gap: 48px;
-      padding: 52px 0 72px;
+      padding-block: 52px 72px;
       align-items: start;
     }}
     .article-grid > * {{ min-width: 0; }}
@@ -2729,7 +2477,7 @@ def build_guide_html() -> str:
     }}
     .btn-outline {{
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 42px; padding: 0 16px;
+      min-height: 44px; padding: 0 16px;
       border: 1px solid var(--ink); color: var(--ink);
       font-weight: 700; font-size: 14px; text-decoration: none;
     }}
@@ -2744,6 +2492,12 @@ def build_guide_html() -> str:
     @media (max-width: 860px) {{
       .article-grid {{ grid-template-columns: minmax(0, 1fr); }}
       .aside-card {{ position: static; }}
+      .wrap {{ padding-inline: 18px; }}
+      .article-grid {{ padding-block: 32px 48px; }}
+      .nav-right {{ gap: 6px 14px; }}
+      .nav-right a {{ display: inline-flex; align-items: center; min-height: 44px; }}
+      .nav-right .btn-primary {{ padding-inline: 12px; }}
+      .top-nav-inner {{ gap: 6px; }}
     }}
   </style>
 </head>
@@ -2755,69 +2509,56 @@ def build_guide_html() -> str:
       <a class="brand" href="../">Threads User Posts Ops Pack</a>
       <div class="nav-right">
         <a href="../#simulator">Simulator</a>
-        <a href="../#visual-catalog">Visual pins</a>
+        <a href="../#visual-catalog">Posters</a>
         <a href="../{SAMPLE_FILENAME}" download="{SAMPLE_FILENAME}">Free CSV</a>
-        <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get pack $59</a>
+        <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get pack ${PRICE_USD}</a>
       </div>
     </div>
   </header>
 
   <main class="wrap article-grid">
     <article>
-      <h1>3-node offline n8n setup guide for Threads post metrics</h1>
-      <div class="meta-line">By Ben (benthepythondev) | Updated {TODAY} | Offline n8n + MIT Python CLI</div>
+      <h1>{GUIDE_TITLE}</h1>
+      <div class="meta-line">By Ben | Updated <time datetime="{TODAY}">21 Dec 2026</time></div>
+      <p>Run the V2 workflow manually to find new and edited posts. Start with the four built-in rows.
+        You can verify the report without API keys or a live Threads account.</p>
 
-      <p>
-        This guide walks through importing <code>threads-user-posts-ops-pack_workflow.json</code> into your n8n
-        workspace, running the built-in offline verification without API credentials, connecting your own Threads
-        CSV exports, and wiring flagged rows into Notion and the free MIT <code>threads_ops.py</code> CLI.
-      </p>
-
-      <h2>1. Import and verify the 3-node workflow offline</h2>
-      <ol>
-        <li>Download and unzip the 5.91 KB Gumroad archive (<code>threads-user-posts-ops-pack.zip</code>).</li>
-        <li>In n8n, open <strong>Workflows -&gt; Import from File</strong> and select <code>threads-user-posts-ops-pack_workflow.json</code>.</li>
-        <li>Click <strong>Test workflow</strong> on <strong>Run example</strong>. Zero credentials or external network calls are used.</li>
-        <li>Inspect Node 3 (<strong>Flag material changes</strong>): confirm exactly two output items appear for <code>threads-demo-1</code>, showing <code>+10.00%</code> (100 to 110) and <code>-25.45%</code> (110 to 82).</li>
-      </ol>
-
-      <h2>2. Understand the 5-column schema and conflict guard</h2>
-      <p>
-        Every incoming row must provide <code>id</code>, <code>entity_name</code>, <code>metric_value</code> (strictly greater than zero),
-        <code>currency</code>, and an ISO-8601 UTC <code>captured_at</code> timestamp. Node 3 groups records by
-        <code>[id, currency]</code> and sorts chronologically before computing consecutive percent changes.
-      </p>
-      <p>
-        If an upstream export sends two different values for the same <code>[id, currency]</code> at the exact same
-        timestamp, Node 3 halts with <code>Conflicting observations at one time</code>. That prevents silent overwrites
-        from corrupting downstream Notion alert ratios.
-      </p>
-
-      <h2>3. Pair with the free MIT threads_ops.py starter CLI</h2>
-      <p>
-        When starting from raw post exports (<code>likes</code>, <code>replies</code>, <code>reposts</code>,
-        <code>quotes</code>, <code>shares</code>, <code>views</code>), run the free MIT companion CLI first to audit
-        post engagement rates and check payback numbers:
-      </p>
-      <pre>git clone {STARTER_REPO_URL}.git
-cd threads-user-posts-ops-pack-starter
-python3 threads_ops.py audit examples/threads_posts.csv --as-of 2026-12-15 --csv reports/audit.csv --md reports/summary.md
-python3 threads_ops.py changes examples/pack_schema_sample.csv --threshold 10 --json reports/changes.json
-python3 threads_ops.py payback</pre>
-
-      <h2>4. Wire Notion views and production inputs</h2>
+      <h2>1. Open the V2 archive</h2>
+      <p>Unzip <code>{ARCHIVE["name"]}</code> ({ZIP_SIZE}, six files). Keep the original ZIP for reference.
+        In n8n, use <strong>Import from File</strong> to open <code>{CONFIG["workflowFilename"]}</code>.
+        Leave the workflow inactive.</p>
+      <h2>2. Check both results</h2>
+      <p>Start <strong>Run example</strong>. The <strong>{CONFIG["sampleNodeName"]}</strong> node passes four rows
+        to <strong>{html.escape(CONFIG["processNodeName"])}</strong>.</p>
       <ul>
-        <li>Create the Master Dashboard database from <code>NOTION_TEMPLATE.md</code> with three views: <strong>Table</strong>, <strong>Pipeline</strong>, and <strong>Alerts</strong>.</li>
-        <li>Replace Node 1 (Manual Trigger) with a Schedule Trigger and replace Node 2 (Sample observations) with your own CSV Read Binary File node, Google Sheets node, or local <code>threads_ops.py serve</code> HTTP endpoint.</li>
-        <li>Keep <code>minimumPercent = 10</code> during week one, then tune to 15% or 25% if high-velocity accounts create too many routine alerts.</li>
+        <li><strong>POST-101</strong> changed from v1 to v2. One duplicate was suppressed.</li>
+        <li><strong>POST-102</strong> is new at v1. No duplicates were suppressed.</li>
       </ul>
+      <p>Compare the output with <code>{SLUG}_expected_output.json</code>. Both results should have
+        <code>author_redacted: true</code> and omit <code>author_handle</code>.
+        <a href="../#simulator">Try the same example in your browser</a>.</p>
 
-      <h2>Explicit boundaries</h2>
-      <p>
-        Neither the $59 ZIP nor the MIT CLI scrapes Threads or stores Meta cookies. For optional live public post collection,
-        pair your workflow separately with your own approved export or the standalone
-        <a href="{APIFY_ACTOR_URL}" target="_blank" rel="noopener">Apify Threads User Posts Scraper</a>.
-      </p>
+      <h2>3. Compare two dates</h2>
+      <p>Replace the sample node with a CSV reader that sends one item per row.
+        Start with the <a href="../{SAMPLE_FILENAME}" download="{SAMPLE_FILENAME}">12-row excerpt</a>
+        or the full 400-row synthetic CSV, then use an authorized export.</p>
+      <ul>
+        <li><code>post_id</code> identifies the same post across dates.</li>
+        <li><code>author_handle</code> stays in your input. Protect the original CSV.</li>
+        <li><code>edit_timestamp</code> records the edit time in ISO 8601 format.</li>
+        <li><code>text_version</code> identifies the revision, such as v2.</li>
+        <li><code>snapshot_date</code> is the observation day in YYYY-MM-DD format.</li>
+      </ul>
+      <p>The workflow compares the two latest snapshot dates. A change to either the version or edit
+        time counts as an edit. Identical rows on one day count once. Resolve different versions or edit
+        times for the same post on the same day before retrying. Unchanged and missing posts are omitted.</p>
+      <h2>4. Review the report</h2>
+      <p>Use the Notion blueprint to set up New Posts, Edited Posts and Duplicate Suppression.
+        Import the calculator CSV with formulas enabled. Replace cells C2 through C5 with your own
+        volumes, rates, time savings and costs. No live feed or automatic Notion sync is included.</p>
+      <p>The separate <a href="{STARTER_REPO_URL}">MIT starter</a> and
+        <a href="{POSTMAN_WORKSPACE_URL}">Postman collection</a> analyze engagement.
+        Their input format differs from the V2 workflow.</p>
     </article>
 
     <aside class="aside-card">
@@ -2826,9 +2567,9 @@ python3 threads_ops.py payback</pre>
         <img src="../{pin2['stem']}.png" alt="{html.escape(pin2['alt'])}" width="1000" height="1500" fetchpriority="high">
       </picture>
       <div class="aside-actions">
-        <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get Threads Ops Pack ($59)</a>
+        <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get Threads Ops Pack (${PRICE_USD})</a>
         <a class="btn-outline" href="{save_url}" target="_blank" rel="noopener">Save blueprint on Pinterest</a>
-        <a class="btn-outline" href="../">Back to Product Rich Pin</a>
+        <a class="btn-outline" href="../">Back to the pack</a>
       </div>
     </aside>
   </main>
@@ -2847,46 +2588,18 @@ python3 threads_ops.py payback</pre>
 
 
 def build_markdown_twin() -> str:
-    return f"""# {PRODUCT_NAME} ($59 One-Time)
+    return f"""# {PRODUCT_NAME}
 
-> Owned-domain Pinterest Product & Article Rich Pin landing page, 2:3 visual search catalog, ungated 12-row sample CSV, and live 3-node n8n change-review simulator for the **{PRODUCT_NAME}** ($59 one-time ZIP on Gumroad).
+{DESCRIPTION}
 
-- Canonical Product Rich Pin URL: {CANONICAL}
-- Canonical Setup Guide (Article Rich Pin): {GUIDE_CANONICAL}
-- Ungated 12-row Sample CSV: {SAMPLE_URL}
-- Gumroad Checkout ($59 one-time, EU VAT handled by Gumroad MoR): {GUMROAD_URL}
-- Free MIT CLI Companion: {STARTER_REPO_URL}
-- Public Postman Collection v2.1: {POSTMAN_WORKSPACE_URL}
-- Related Live Apify Collector (separate product): {APIFY_ACTOR_URL}
-- Pinterest Catalog Feeds:
-  - CSV: {CANONICAL}pinterest-catalog.csv
-  - RSS/XML: {CANONICAL}catalog.xml
-  - JSON Manifest: {CANONICAL}pinterest-catalog.json
+[Product and simulator]({CANONICAL}) | [n8n guide]({GUIDE_CANONICAL}) | [12-row CSV]({SAMPLE_URL})
+[Gumroad, ${PRICE_USD} once]({GUMROAD_URL})
 
-## Verified ZIP Contents ({ZIP_SIZE}, 5 Files)
+Open `{ARCHIVE["name"]}` ({ZIP_SIZE}, six files). Keep the original ZIP for reference.
 
-1. `threads-user-posts-ops-pack_workflow.json`: 3 connected n8n nodes (`Run example` -> `Sample observations` -> `Flag material changes`) with offline JavaScript validation, `minimumPercent = 10`, and same-timestamp conflict error guard.
-2. `threads-user-posts-ops-pack_sample_400.csv`: 400 synthetic observations across 5 columns (`id, entity_name, metric_value, currency, captured_at`) for immediate schema checks.
-3. `NOTION_TEMPLATE.md`: Pre-structured Master Dashboard outline with `Table`, `Pipeline`, and `Alerts` views.
-4. `threads-user-posts-ops-pack_calculator.csv`: Editable capacity and monthly savings spreadsheet (`C6 = C2*C4/60`, `C7 = C6*C3-C5`; 600 records/mo, $65/hr, 1 min/row, $50/mo cost -> 10.0 hrs/mo, $600 net/mo, 2.95-day payback, $7,141 Year-1 net).
-5. `PLAYBOOK.md`: Manual test steps with expected +10.00% and -25.45% sample output and rollout instructions for your own data.
-
-## Explicit Limits
-
-- All 400 sample rows are synthetic schema test records, not real Threads posts.
-- No live Threads scraping, Meta API tokens, cookies, or third-party data licenses are included in the ZIP.
-- Independent third-party workflow pack created with AI tools and verified in code; not affiliated with Meta Platforms, Inc. or Threads.
-
-## Verified Dec 18, 2026 Year-1 Cost Comparison
-
-| Option | Billing | Year-1 Spend |
-| --- | --- | --- |
-| {PRODUCT_NAME} | $59 one-time ZIP | $59 |
-| Brand24 Individual (3 keywords) | $199/mo billed annually | $2,388 |
-| Sprout Social Standard (1 seat, 5 profiles) | $199/seat/mo billed annually | $2,388 |
-| Sprout Social Professional (1 seat) | $299/seat/mo billed annually | $3,588 |
-| Brand24 Pro / Sprout Social Advanced | $399/mo billed annually | $4,788 |
+{PLAYBOOK_TEXT.rstrip()}
 """
+
 
 
 def build_catalog_files(out_dir: Path, pin_meta: dict[str, dict[str, Any]]) -> None:
@@ -2908,7 +2621,7 @@ def build_catalog_files(out_dir: Path, pin_meta: dict[str, dict[str, Any]]) -> N
         "custom_label_1",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         for pin in PIN_SPECS:
             writer.writerow(
@@ -2936,7 +2649,7 @@ def build_catalog_files(out_dir: Path, pin_meta: dict[str, dict[str, Any]]) -> N
     ET.SubElement(channel, "title").text = f"{PRODUCT_NAME} - Pinterest Visual Catalog"
     ET.SubElement(channel, "link").text = CANONICAL
     ET.SubElement(channel, "description").text = (
-        f"Owned-domain Pinterest Product and Article Rich Pin catalog for {PRODUCT_NAME} ($59 once)."
+        f"Owned-domain Pinterest Product and Article Rich Pin catalog for {PRODUCT_NAME} (${PRICE_USD} once)."
     )
     for pin in PIN_SPECS:
         item = ET.SubElement(channel, "item")
@@ -3011,6 +2724,15 @@ def verify_artifacts(out_dir: Path) -> list[str]:
     if errors:
         return errors
 
+    for stem in ("cover_hero", "workflow_preview"):
+        artwork = archive_path.parent.parent / f"{stem}.png"
+        if not artwork.is_file():
+            errors.append(f"Missing cover: {artwork}")
+        else:
+            with Image.open(artwork) as image:
+                if image.size != (2000, 2000):
+                    errors.append(f"Wrong cover size: {artwork}")
+
     hashes: list[tuple[str, str]] = []
     for spec in PIN_SPECS:
         png = out_dir / f"{spec['stem']}.png"
@@ -3065,14 +2787,14 @@ def main() -> None:
         parser.error("Pass --dry-run, --write, or --verify")
 
     if args.dry_run:
-        flags10 = compute_sample_flags(10.0)
+        example = json.loads(OUTPUT_TEXT)
         roi = compute_playbook_roi()
         print(f"[DRY-RUN] Target pack: {PRODUCT_NAME} (${PRICE_USD}, {GUMROAD_URL})")
         print(f"[DRY-RUN] Output dir: {OUT_DIR}")
         print(f"[DRY-RUN] Canonical: {CANONICAL}")
         print(f"[DRY-RUN] Guide: {GUIDE_CANONICAL}")
         print(f"[DRY-RUN] Markdown twin: {MD_TWIN}")
-        print(f"[DRY-RUN] Sample 12-row flags at 10%: {len(flags10)} (400-row ZIP total: {CSV_FLAGS_AT_10} across {CSV_SERIES} series)")
+        print(f"[DRY-RUN] Expected sample output: {len(example)} redacted changes")
         print(f"[DRY-RUN] Playbook ROI example: {json.dumps(roi)}")
         print(f"[DRY-RUN] 2:3 Pins to render (1400x2100 PNG + 1000x1500 WebP): {[p['stem'] for p in PIN_SPECS]}")
         return
