@@ -1,9 +1,11 @@
 {
   "slug": "apec-jobs-ops-pack",
+  "productId": "prd_4e784e3e303e452a",
   "name": "APEC Jobs Ops Pack",
   "listingTitle": "APEC Jobs Ops Pack",
   "shortName": "APEC Jobs Ops",
   "priceUsd": 79,
+  "priceCents": 7900,
   "currency": "USD",
   "checkoutUrl": "https://benthepythondev.gumroad.com/l/schtlh",
   "gumroadProductId": "TNp9P724ru9pRmvt1uPGWA==",
@@ -12,6 +14,146 @@
   "datasetRows": 500,
   "workflowNodes": 3,
   "datasetNote": "The 500-row CSV is a synthetic schema-check sample with columns id, entity_name, metric_value, currency and captured_at. It is not live APEC job data; the listing states no live data or vendor integration is included.",
+  "bundleFormat": "domain_workflow_v2",
+  "workflowKind": "apec_french_executive_jobs",
+  "workflowVersion": "2.0",
+  "workflowFingerprint": "195b12cf73afe0e5",
+  "processFingerprint": "ee78f51195c72071",
+  "workflowFilename": "apec-jobs-ops-pack_workflow_v2.json",
+  "sampleNodeName": "Sample vacancy snapshots",
+  "processNodeName": "Filter French cadre roles & detect reposts",
+  "vertical": "recruiting_ops",
+  "datasetColumns": [
+    "job_id",
+    "region",
+    "contract",
+    "executive_level",
+    "status",
+    "posted_date",
+    "snapshot_date"
+  ],
+  "notionViews": [
+    "New French Executive Roles",
+    "Closed Roles",
+    "Reposted Vacancies"
+  ],
+  "refreshSourceDir": "v2",
+  "originalArchive": {
+    "name": "apec-jobs-ops-pack.zip",
+    "bytes": 6651,
+    "sha256": "477b9891e97b054cd4927bd2dc5640ce1d88efa6c644ae42c41e93b6a8be230f",
+    "files": [
+      "apec-jobs-ops-pack_workflow.json",
+      "apec-jobs-ops-pack_sample_500.csv",
+      "NOTION_TEMPLATE.md",
+      "apec-jobs-ops-pack_calculator.csv",
+      "PLAYBOOK.md"
+    ]
+  },
+  "refreshArchive": {
+    "name": "V2-apec-jobs-ops-pack.zip",
+    "bytes": 5572,
+    "sha256": "75596c78def6ea1912203eb1317d3178a57ae7fe7a4b3e501586861d08b04419",
+    "files": [
+      "PLAYBOOK.md",
+      "apec-jobs-ops-pack_workflow_v2.json",
+      "apec-jobs-ops-pack_sample_500.csv",
+      "apec-jobs-ops-pack_expected_output.json",
+      "NOTION_TEMPLATE.md",
+      "apec-jobs-ops-pack_calculator.csv"
+    ]
+  },
+  "listingCopy": {
+    "name": "APEC Jobs Ops Pack",
+    "description": "<p><strong>APEC Jobs Ops Pack</strong></p>\n<p>Offline n8n APEC vacancy tracker: filters French executive (`cadre`) roles, flags new and closed roles, and identifies reposts sharing an unchanged `job_id`. One-time digital kit ($79).</p>\n<h3>What's Included (V2 Domain Release)</h3>\n<ul>\n<li><strong>Importable n8n Workflow (<code>apec-jobs-ops-pack_workflow_v2.json</code>):</strong> Offline 3-node workflow for APEC French Executive Vacancy Diff.</li>\n<li><strong>Synthetic Sample Dataset (<code>apec-jobs-ops-pack_sample_500.csv</code>):</strong> 500 rows with columns (job_id, region, contract, executive_level, status, posted_date, snapshot_date).</li>\n<li><strong>Expected Sample Output (<code>apec-jobs-ops-pack_expected_output.json</code>):</strong> 3 verified reference results.</li>\n<li><strong>Notion Blueprint &amp; ROI Calculator:</strong> Structured review views and editable time/cost sheet.</li>\n</ul>\n<h3>Verified Rules</h3>\n<ul>\n<li>Filters rows to French regions (`FR-*` / `France`) and executive levels (`cadre`, `executive`, `directeur`, `manager`).</li>\n<li>Identifies unchanged `job_id` with an updated `posted_date` as `repost` rather than a new vacancy.</li>\n</ul>\n<p><strong>Disclosure:</strong> Open the V2 ZIP first; the original archive remains attached for reference. All job IDs and postings are synthetic. No live APEC scraper or job-board connector is included. No live data or vendor integration is included. Created with AI assistance and verified in code.</p>",
+    "custom_summary": "Offline n8n APEC vacancy tracker: filters French executive (`cadre`) roles, flags new and closed roles, and identifies reposts sharing an unchanged `job_id`. Includes 500 synthetic rows. Bring your own data."
+  },
+  "sampleRows": [
+    {
+      "job_id": "APEC-101",
+      "region": "FR-Ile-de-France",
+      "contract": "CDI",
+      "executive_level": "cadre",
+      "status": "open",
+      "posted_date": "2026-12-10",
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "job_id": "APEC-102",
+      "region": "FR-Auvergne-Rhone-Alpes",
+      "contract": "CDI",
+      "executive_level": "cadre",
+      "status": "open",
+      "posted_date": "2026-12-11",
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "job_id": "APEC-999",
+      "region": "DE-Bavaria",
+      "contract": "CDI",
+      "executive_level": "cadre",
+      "status": "open",
+      "posted_date": "2026-12-10",
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "job_id": "APEC-998",
+      "region": "FR-Occitanie",
+      "contract": "CDD",
+      "executive_level": "non_cadre",
+      "status": "open",
+      "posted_date": "2026-12-10",
+      "snapshot_date": "2026-12-18"
+    },
+    {
+      "job_id": "APEC-101",
+      "region": "FR-Ile-de-France",
+      "contract": "CDI",
+      "executive_level": "cadre",
+      "status": "open",
+      "posted_date": "2026-12-19",
+      "snapshot_date": "2026-12-19"
+    },
+    {
+      "job_id": "APEC-103",
+      "region": "FR-Nouvelle-Aquitaine",
+      "contract": "CDI",
+      "executive_level": "cadre",
+      "status": "open",
+      "posted_date": "2026-12-19",
+      "snapshot_date": "2026-12-19"
+    }
+  ],
+  "sampleExpectedOutput": [
+    {
+      "event_type": "repost",
+      "job_id": "APEC-101",
+      "region": "FR-Ile-de-France",
+      "contract": "CDI",
+      "previous_posted_date": "2026-12-10",
+      "current_posted_date": "2026-12-19"
+    },
+    {
+      "event_type": "closed_role",
+      "job_id": "APEC-102",
+      "region": "FR-Auvergne-Rhone-Alpes",
+      "contract": "CDI",
+      "previous_posted_date": "2026-12-11",
+      "current_posted_date": null
+    },
+    {
+      "event_type": "new_role",
+      "job_id": "APEC-103",
+      "region": "FR-Nouvelle-Aquitaine",
+      "contract": "CDI",
+      "previous_posted_date": null,
+      "current_posted_date": "2026-12-19"
+    }
+  ],
+  "coverAssetUrls": [
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-apec-jobs-ops-pack-hero.png",
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-apec-jobs-ops-pack-preview.png"
+  ],
   "keywords": [
     "best apec jobs ops n8n workflow template",
     "apec jobs ops pack",

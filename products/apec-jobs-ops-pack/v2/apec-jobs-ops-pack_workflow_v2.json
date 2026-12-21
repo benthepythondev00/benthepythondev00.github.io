@@ -1,0 +1,75 @@
+{
+  "name": "APEC Jobs Ops Pack • APEC French Executive Vacancy Diff",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample vacancy snapshots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"job_id\": \"APEC-101\", \"region\": \"FR-Ile-de-France\", \"contract\": \"CDI\", \"executive_level\": \"cadre\", \"status\": \"open\", \"posted_date\": \"2026-12-10\", \"snapshot_date\": \"2026-12-18\"}, {\"job_id\": \"APEC-102\", \"region\": \"FR-Auvergne-Rhone-Alpes\", \"contract\": \"CDI\", \"executive_level\": \"cadre\", \"status\": \"open\", \"posted_date\": \"2026-12-11\", \"snapshot_date\": \"2026-12-18\"}, {\"job_id\": \"APEC-999\", \"region\": \"DE-Bavaria\", \"contract\": \"CDI\", \"executive_level\": \"cadre\", \"status\": \"open\", \"posted_date\": \"2026-12-10\", \"snapshot_date\": \"2026-12-18\"}, {\"job_id\": \"APEC-998\", \"region\": \"FR-Occitanie\", \"contract\": \"CDD\", \"executive_level\": \"non_cadre\", \"status\": \"open\", \"posted_date\": \"2026-12-10\", \"snapshot_date\": \"2026-12-18\"}, {\"job_id\": \"APEC-101\", \"region\": \"FR-Ile-de-France\", \"contract\": \"CDI\", \"executive_level\": \"cadre\", \"status\": \"open\", \"posted_date\": \"2026-12-19\", \"snapshot_date\": \"2026-12-19\"}, {\"job_id\": \"APEC-103\", \"region\": \"FR-Nouvelle-Aquitaine\", \"contract\": \"CDI\", \"executive_level\": \"cadre\", \"status\": \"open\", \"posted_date\": \"2026-12-19\", \"snapshot_date\": \"2026-12-19\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Filter French cadre roles & detect reposts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const EXEC_LEVELS = new Set(['cadre', 'executive', 'directeur', 'manager']);\nconst bySnap = new Map();\nfor (const {json: row} of $input.all()) {\n  const jobId = String(row.job_id || '').trim();\n  const region = String(row.region || '').trim();\n  const contract = String(row.contract || '').trim();\n  const execLevel = String(row.executive_level || '').trim().toLowerCase();\n  const status = String(row.status || '').trim().toLowerCase();\n  const postedDate = String(row.posted_date || '').trim();\n  const snapDate = String(row.snapshot_date || '').trim();\n  if (!jobId || !region || !status || !/^\\d{4}-\\d{2}-\\d{2}$/.test(postedDate) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(snapDate)) {\n    throw new Error('Require job_id, region, status and YYYY-MM-DD posted_date/snapshot_date');\n  }\n  if (!bySnap.has(snapDate)) bySnap.set(snapDate, new Map());\n  const isFrench = /^FR(?:-|$)/i.test(region) || /^france\\b/i.test(region);\n  if (!isFrench || !EXEC_LEVELS.has(execLevel)) continue;\n  bySnap.get(snapDate).set(jobId, {job_id: jobId, region, contract, status, posted_date: postedDate});\n}\nconst dates = [...bySnap.keys()].sort();\nif (dates.length < 2) throw new Error('Need at least two dated APEC job snapshots');\nconst prior = bySnap.get(dates[dates.length - 2]);\nconst current = bySnap.get(dates[dates.length - 1]);\nconst allIds = [...new Set([...prior.keys(), ...current.keys()])].sort();\nconst out = [];\nfor (const jobId of allIds) {\n  const p = prior.get(jobId);\n  const c = current.get(jobId);\n  if (!p && c && c.status === 'open') {\n    out.push({json: {event_type: 'new_role', job_id: jobId, region: c.region, contract: c.contract, previous_posted_date: null, current_posted_date: c.posted_date}});\n  } else if (p && p.status === 'open' && (!c || c.status === 'closed')) {\n    out.push({json: {event_type: 'closed_role', job_id: jobId, region: p.region, contract: p.contract, previous_posted_date: p.posted_date, current_posted_date: null}});\n  } else if (p && c && c.status === 'open' && c.posted_date !== p.posted_date) {\n    out.push({json: {event_type: 'repost', job_id: jobId, region: c.region, contract: c.contract, previous_posted_date: p.posted_date, current_posted_date: c.posted_date}});\n  }\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample vacancy snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample vacancy snapshots": {
+      "main": [
+        [
+          {
+            "node": "Filter French cadre roles & detect reposts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-apec-jobs-ops-pack"
+  }
+}
