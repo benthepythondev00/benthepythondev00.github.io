@@ -58,6 +58,10 @@ class TestUsMunicipalBuildingPermitsPseoOpsPackStats(unittest.TestCase):
         self.assertEqual(self.stats["priceUsd"], 119)
         self.assertEqual(self.stats["currency"], "USD")
         self.assertEqual(self.stats["checkoutUrl"], GUMROAD_URL)
+        self.assertEqual(
+            self.stats["buyerGuideUrl"],
+            "https://listingrail.com/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/",
+        )
         self.assertEqual(self.stats["gumroadProductId"], "FjQ8dHdx8k108ziOHd6ZUQ==")
         self.assertEqual(self.stats["gumroadCode"], "gqese")
         self.assertEqual(self.stats["gumroadPermalink"], "gqese")
@@ -101,6 +105,10 @@ class TestUsMunicipalBuildingPermitsPseoOpsPackStats(unittest.TestCase):
         self.assertEqual(audit["checkedOn"], CHECKED_ON)
         self.assertEqual(audit["status"], "live_200")
         self.assertEqual(audit["gumroad_url"], GUMROAD_URL)
+        self.assertEqual(audit["buyer_guide_url"], self.stats["buyerGuideUrl"])
+        self.assertEqual(audit["buyer_guide_status"], 200)
+        self.assertEqual(audit["buyer_guide_title_chars"], 58)
+        self.assertEqual(audit["buyer_guide_meta_description_chars"], 143)
         self.assertEqual(audit["gumroad_status"], 200)
         for ua in ("Googlebot", "OAI-SearchBot", "PerplexityBot"):
             self.assertEqual(audit["crawler_ua_status"][ua], 200)
@@ -156,31 +164,41 @@ class TestUsMunicipalBuildingPermitsPseoOpsPackStats(unittest.TestCase):
 
     def test_defects_editorial_sources_and_gap(self):
         defects = self.audit["defects"]
-        self.assertEqual(len(defects), 3)
+        self.assertEqual(len(defects), 2)
         self.assertIn("pSEO Directory", defects[0])
-        self.assertIn("No owned buyer-answer page", defects[1])
-        self.assertIn("/l/ylhotf", defects[2])
+        self.assertIn("/l/ylhotf", defects[1])
+        self.assertNotIn("No owned buyer-answer page", self.raw)
         self.assertTrue(self.audit["buyer_question_data_only"])
         self.assertEqual(
             self.audit["buyer_question"],
             "best us municipal building permits pseo directory ops n8n workflow template",
         )
-        self.assertIn("No public copy change", self.audit["fix"])
+        self.assertIn("No Gumroad copy change", self.audit["fix"])
         self.assertIn("duplicate-listing overlap", self.audit["fix"])
+        self.assertIn("merge 125929d", self.audit["fix"])
+        self.assertIn("Owned buyer-answer page gap closed", self.audit["earned_link_gaps"])
         self.assertIn("gqese", self.audit["earned_link_gaps"])
+        self.assertIn("third-party editorial", self.audit["earned_link_gaps"])
         self.assertIn("AEO only", self.audit["earned_link_gaps"])
         sources = self.audit["editorial_sources"]
-        self.assertEqual(len(sources), 4)
+        self.assertEqual(len(sources), 5)
         for source in sources:
             self.assertEqual(source["status"], 200)
             self.assertTrue(source["url"].startswith("https://"))
         urls = {source["url"] for source in sources}
         self.assertIn(
+            "https://listingrail.com/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/",
+            urls,
+        )
+        self.assertIn(
             "https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/",
             urls,
         )
-        self.assertIn("otfdxn", sources[0]["note"])
-        self.assertIn("gqese", sources[0]["note"])
+        self.assertIn("PR #281", sources[0]["note"])
+        self.assertIn("40 gqese mentions", sources[0]["note"])
+        old_guide = next(s for s in sources if "permit-ops-n8n-workflow-template" in s["url"])
+        self.assertIn("otfdxn", old_guide["note"])
+        self.assertIn("gqese", old_guide["note"])
 
     def test_no_em_or_en_dashes_in_record(self):
         self.assertNotIn("\u2014", self.raw)

@@ -7,6 +7,7 @@
   "priceUsd": 119,
   "currency": "USD",
   "checkoutUrl": "https://benthepythondev.gumroad.com/l/gqese",
+  "buyerGuideUrl": "https://listingrail.com/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/",
   "gumroadProductId": "FjQ8dHdx8k108ziOHd6ZUQ==",
   "gumroadCode": "gqese",
   "gumroadPermalink": "gqese",
@@ -68,6 +69,10 @@
     "checkedOn": "2026-12-21",
     "status": "live_200",
     "gumroad_url": "https://benthepythondev.gumroad.com/l/gqese",
+    "buyer_guide_url": "https://listingrail.com/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/",
+    "buyer_guide_status": 200,
+    "buyer_guide_title_chars": 58,
+    "buyer_guide_meta_description_chars": 143,
     "gumroad_status": 200,
     "crawler_ua_status": {
       "Googlebot": 200,
@@ -93,7 +98,6 @@
     "discover_note": "Gumroad Discover queries for the 14 tracked buyer terms returned 0 to 7 products on 2026-12-21; none returned the gqese listing. Totals are in keywordsEvidence.discoverQueryTotals. The listing has 0 sales; this is a visibility observation, not an indexability defect, and no rank is claimed.",
     "defects": [
       "Listing title includes pSEO Directory but the description, delivered ZIP files and buyer copy describe only an offline municipal permit issuance vs corrections diff; no pSEO directory workflow, directory fields or directory data is included",
-      "No owned buyer-answer page exists for gqese; the existing Listingrail municipal permit guide covers the separate /l/otfdxn Enriched Ops Pack (48 otfdxn mentions, 0 gqese) and candidate gqese Listingrail and GitHub Pages URLs return 404",
       "The delivered 3-node workflow, 600-row permit CSV schema and 2 expected outputs are the same template as the separate /l/ylhotf listing; gqese differs by title and us-municipal-building-permits-pseo-ops-pack file prefix"
     ],
     "buyer_question": "best us municipal building permits pseo directory ops n8n workflow template",
@@ -121,12 +125,20 @@
     },
     "editorial_sources": [
       {
+        "url": "https://listingrail.com/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/",
+        "status": 200,
+        "robots": "index,follow",
+        "title_chars": 58,
+        "meta_description_chars": 143,
+        "note": "Owned buyer-answer and tested-sample page for gqese published in PR #281 (merged 2026-12-21T22:28:38Z, merge commit 125929d); HTTP 200 GET and HEAD, canonical to Listingrail, 40 gqese mentions, one /l/gqese checkout link, GTM-PQG7BMFT, SoftwareApplication/FAQPage/BreadcrumbList JSON-LD; GitHub Pages mirror https://benthepythondev00.github.io/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/ also returns 200 with canonical to Listingrail; listed in packs/llms.txt and packs/sitemap-packs.xml. The Listingrail /packs/ hub HTML does not link the page yet."
+      },
+      {
         "url": "https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/",
         "status": 200,
         "robots": "index,follow",
         "title_chars": 57,
         "meta_description_chars": 156,
-        "note": "Existing owned buyer-answer page covers the separate Enriched Ops Pack at /l/otfdxn (48 mentions of otfdxn, 0 of gqese and 0 of ylhotf); reviewed and reported as an AEO gap, not rewritten here."
+        "note": "Existing owned buyer-answer page covers the separate Enriched Ops Pack at /l/otfdxn (48 mentions of otfdxn, 0 of gqese and 1 of ylhotf); separate from the new gqese buyer-answer page, not rewritten here."
       },
       {
         "url": "https://benthepythondev.gumroad.com/",
@@ -136,7 +148,7 @@
       {
         "url": "https://listingrail.com/packs/",
         "status": 200,
-        "note": "Packs hub, llms.txt and sitemap-packs.xml are reachable; no gqese-specific owned page was found and candidate gqese guide URLs returned 404."
+        "note": "Packs hub, llms.txt and sitemap-packs.xml are reachable (200); llms.txt and sitemap-packs.xml list the gqese page, while the hub HTML does not link the gqese page yet."
       },
       {
         "url": "https://benthepythondev00.github.io/sitemap.xml",
@@ -146,8 +158,8 @@
     ],
     "title_note": "The live Gumroad title is US Municipal Building Permits & pSEO Directory Ops Pack (55 chars), but the delivered pack and description cover only municipal permit issuance vs corrections; no pSEO directory workflow is included. The title was not edited in this tracking-only job.",
     "duplicate_check": "gqese uses the same 3-node workflow logic, 600-row permit CSV schema and 2 expected outputs as the separate /l/ylhotf listing; /l/otfdxn is the earlier Enriched Ops Pack with generic CSV columns. No delete, rename or unpublish was performed.",
-    "fix": "No public copy change: tracking-only job. The live listing is indexable, self-canonical, allows crawling (/purchases/ disallowed), returns HTTP 200 for Googlebot, OAI-SearchBot and PerplexityBot, renders server-side copy and Product JSON-LD with price 119.0 USD, is linked from the Gumroad seller profile, and its description and 6 tags answer the municipal permit diff part of the buyer question (offline 3-node n8n permit diff, new permits vs corrections, 600 synthetic rows, 2 expected items, Notion blueprint, calculator, PLAYBOOK.md, no live data or vendor integration). Recorded keywords and audit facts only; the unsupported pSEO Directory title wording, duplicate-listing overlap and missing gqese owned buyer-answer page are reported as defects and AEO gaps rather than edited or published here.",
-    "earned_link_gaps": "No existing AEO editorial-source result for the gqese URL was present in the checked repository, engine memory search (empty result) and checked public surfaces on 2026-12-21. No third-party editorial source for the Gumroad listing was found; existing links are own-property only (Gumroad listing and seller profile). The existing Listingrail municipal permit buyer-answer page and GitHub Pages copy target the separate /l/otfdxn Enriched Ops Pack and contain 0 gqese mentions; candidate gqese buyer-answer URLs on Listingrail and GitHub Pages return 404. Reported to AEO only; no outreach, purchases, account changes or submissions made.",
+    "fix": "No Gumroad copy change: tracking-only follow-up. The live listing is indexable, self-canonical, allows crawling (/purchases/ disallowed), returns HTTP 200 for Googlebot, OAI-SearchBot and PerplexityBot, renders server-side copy and Product JSON-LD with price 119.0 USD, is linked from the Gumroad seller profile, and its description and 6 tags answer the municipal permit diff part of the buyer question (offline 3-node n8n permit diff, new permits vs corrections, 600 synthetic rows, 2 expected items, Notion blueprint, calculator, PLAYBOOK.md, no live data or vendor integration). The gqese-specific owned buyer-answer page is live at https://listingrail.com/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/ (PR #281, merge 125929d; 200 GET and HEAD on Listingrail and the GitHub Pages mirror). The unsupported pSEO Directory title wording and duplicate-listing overlap remain reported defects; no Gumroad copy was edited.",
+    "earned_link_gaps": "Owned buyer-answer page gap closed on 2026-12-21: the gqese-specific Listingrail page https://listingrail.com/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/ is live (HTTP 200 GET and HEAD, canonical and robots index,follow, 40 gqese mentions, one /l/gqese checkout link, GTM-PQG7BMFT, SoftwareApplication/FAQPage/BreadcrumbList JSON-LD), its GitHub Pages mirror https://benthepythondev00.github.io/packs/best-us-municipal-building-permits-pseo-directory-ops-pack/ also returns 200 with canonical to Listingrail, and the page is listed in https://listingrail.com/packs/llms.txt and https://listingrail.com/packs/sitemap-packs.xml (read back 2026-12-21). No third-party editorial or earned source for the gqese listing was found on 2026-12-21; existing links are own-property only (Gumroad listing and seller profile, Listingrail buyer-answer page, packs llms.txt and sitemap-packs.xml, and GitHub Pages mirror), and the Listingrail /packs/ hub HTML does not link the page yet. Remaining gap: third-party editorial earned links only. Reported to AEO only; no outreach, purchases, account changes or submissions made.",
     "signals": [
       "best us municipal building permits pseo directory ops n8n workflow template",
       "US Municipal Building Permits & pSEO Directory Ops Pack",
