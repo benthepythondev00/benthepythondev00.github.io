@@ -1,0 +1,269 @@
+{
+  "audit_date": "2026-12-21",
+  "job_id": "job_085309a045d346c7",
+  "scope": "research_only",
+  "product": {
+    "slug": "proptech-deal-ops-pack",
+    "source": "factory_bundles",
+    "title": "PropTech Rental Deal & Comps Ops Pack",
+    "gumroad_product_id": "1RdSuUWPNCkAMQO-Q6BhcA==",
+    "gumroad_url": "https://benthepythondev.gumroad.com/l/pulrzq",
+    "price_usd": 79.0,
+    "gumroad_sales_count": 0,
+    "canonical_zip_path": "products/proptech-deal-ops-pack/files/proptech-deal-ops-pack.zip",
+    "canonical_zip_bytes": 32457,
+    "canonical_zip_sha256": "e62ca257d21cd98278a09c7790093d26477a3883e0c556a45b182d30ceeaa5a4",
+    "stale_cache_zip_path": "/home/paseo/.cache/income-engine/factories/high_aov_bundle/proptech-deal-ops-pack/files/proptech-deal-ops-pack.zip",
+    "stale_cache_zip_bytes": 6625,
+    "stale_cache_zip_sha256": "f0f318b0b791f6a5ccf9761acaaa391f99c681c33d2a86e8d41d6917ae1c7b99",
+    "do_not_package_cache_zip": true,
+    "zip_entries": [
+      "NOTION_TEMPLATE.md",
+      "PLAYBOOK.md",
+      "proptech-deal-ops-pack_calculator.csv",
+      "proptech-deal-ops-pack_sample_500.csv",
+      "proptech-deal-ops-pack_workflow.json"
+    ],
+    "sample_rows": 500,
+    "markets": [
+      "Charlotte, NC",
+      "Nashville, TN",
+      "Orlando, FL",
+      "Raleigh, NC",
+      "Tampa, FL"
+    ],
+    "zip_codes": 52,
+    "snapshot_date": "2026-12-06",
+    "missing_manifest_fields": [
+      "storeIds",
+      "testCommand",
+      "deployCommand"
+    ]
+  },
+  "rights_and_quality": {
+    "live_gumroad_audit_passed": true,
+    "unit_tests_passed": 29,
+    "standalone_license_file_in_zip": false,
+    "playbook_license_clause_present": true,
+    "ai_assisted_disclosed_in_metadata": true,
+    "third_party_data_source": "Apartments.com public advertised listings (2026-12-06 snapshot)",
+    "apartments_com_tos_fetch_status": 403,
+    "notion_template_is_live_duplicable_url": false
+  },
+  "existing_placements": [
+    {
+      "surface": "Gumroad product",
+      "url": "https://benthepythondev.gumroad.com/l/pulrzq",
+      "http_status": 200,
+      "discovery_type": "checkout_only",
+      "live": true
+    },
+    {
+      "surface": "GitHub Pages rent-drops source",
+      "url": "https://benthepythondev00.github.io/rent-drops/",
+      "http_status": 200,
+      "discovery_type": "owned_noindex",
+      "live": true
+    },
+    {
+      "surface": "Listingrail packs SSR hub",
+      "url": "https://listingrail.com/packs/proptech-deal-ops-pack/",
+      "http_status": 404,
+      "discovery_type": "owned_indexed_ssr",
+      "live": false
+    }
+  ],
+  "lifecycle": {
+    "staged": false,
+    "submitted": false,
+    "verified_public": false,
+    "new_spend_usd": 0.0,
+    "public_buyer_url": null
+  },
+  "destinations": [
+    {
+      "id": "n8n_workflows",
+      "name": "n8n.io Workflow Library",
+      "status": "eligible_first_free",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 listing fee; $0 commission on free templates",
+      "eligibility": "Free creator account; 1 submission at a time until 3 approved templates unlock verified creator badge and paid templates; requires synthetic sample data, sticky notes, and fresh n8n import test.",
+      "blockers": [
+        "Current workflow fetches a live Apartments.com CSV URL rather than synthetic sample data",
+        "Requires fresh n8n instance import-and-execute verification before submission"
+      ],
+      "next_safe_action": "Queue a follow-up staging job to create a synthetic-sample companion workflow JSON with required sticky notes, import-test it, and submit 1 free template via Creator Hub.",
+      "sources": [
+        "https://docs.n8n.io/contribute/create-templates/submission-guidelines/",
+        "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+        "https://n8n.io/legal/self-serve-terms/"
+      ]
+    },
+    {
+      "id": "whop",
+      "name": "Whop Marketplace",
+      "status": "eligible_second_paid",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 listing fee; 2.7% + $0.30 domestic card (+1.5% international, +1% FX); optional +2% Whop tax remittance",
+      "eligibility": "Verified active account biz_9yjg9N1XyXntvc (required_actions: [], 11 existing products, 0 PropTech duplicates). Non-exclusive; no data-scraping tools, no lifetime-access claims, no off-platform checkout links.",
+      "blockers": [
+        "Separate packaging job required to upload canonical 32,457-byte ZIP, add explicit buyer license terms, and verify Whop API write scope"
+      ],
+      "next_safe_action": "Queue a follow-up Whop packaging and publish job at $79 one-time using the canonical repo ZIP and cover.",
+      "sources": [
+        "https://docs.whop.com/fees",
+        "https://whop.com/pricing/",
+        "https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md"
+      ]
+    },
+    {
+      "id": "listingrail_packs",
+      "name": "Listingrail /packs/ SSR Hub",
+      "status": "eligible_owned_after_pr196",
+      "discovery_type": "owned_indexed_ssr",
+      "fees": "$0",
+      "eligibility": "Owned SSR hub indexed by Google and cited by Gemini; currently 404 for proptech-deal-ops-pack.",
+      "blockers": [
+        "packs/ hub builder files are owned by open PR #196"
+      ],
+      "next_safe_action": "Queue a follow-up SSR buyer guide job after PR #196 merges.",
+      "sources": [
+        "https://listingrail.com/packs/proptech-deal-ops-pack/"
+      ]
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy Digital Downloads",
+      "status": "blocked_account_and_spend",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0.20 USD listing fee + 6.5% transaction + 4% + EUR 0.30 processing (Bulgaria) + variable shop setup fee",
+      "eligibility": "Seller-designed digital downloads up to 5 files / 20 MB each (.zip supported); Bulgaria eligible; AI disclosure required; AI-generated functional instructions prohibited.",
+      "blockers": [
+        "No Etsy OAuth credentials in ~/.secrets (etsy-token.json, etsy-keystring.txt, etsy-shared-secret.txt missing)",
+        "$0.20 listing fee and shop setup fee are new spend",
+        "Verify IP safety of bundled Apartments.com rows vs synthetic rows before listing"
+      ],
+      "next_safe_action": "Defer until Ben connects Etsy OAuth and approves $0.20 listing spend.",
+      "sources": [
+        "https://help.etsy.com/hc/en-us/articles/360024112614-What-Can-I-Sell-on-Etsy",
+        "https://help.etsy.com/hc/en-us/articles/115015628347-How-to-Manage-Your-Digital-Listings",
+        "https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics"
+      ]
+    },
+    {
+      "id": "notion_marketplace",
+      "name": "Notion Marketplace",
+      "status": "blocked_asset_gap",
+      "discovery_type": "indexed_marketplace",
+      "fees": "8% + $0.40 (+1% FX non-US) for paid native checkout; $0 for free templates",
+      "eligibility": "Requires a live duplicable Notion workspace template, creator profile, and paid-template waitlist approval + Stripe onboarding.",
+      "blockers": [
+        "NOTION_TEMPLATE.md is a Markdown blueprint, not a live duplicable Notion page URL"
+      ],
+      "next_safe_action": "Do not submit until a live duplicable Notion template is built and tested.",
+      "sources": [
+        "https://www.notion.com/marketplace"
+      ]
+    },
+    {
+      "id": "payhip",
+      "name": "Payhip",
+      "status": "blocked_signup_and_sales_gate",
+      "discovery_type": "checkout_only_until_50usd",
+      "fees": "$0/mo + 5% + processor fees on Free Forever plan",
+      "eligibility": "Payhip Marketplace discovery requires >= $50 USD in real sales and accounts team review; public API has no product creation endpoint.",
+      "blockers": [
+        "No Payhip account",
+        "Manual dashboard setup required",
+        "No marketplace discovery at $0 sales"
+      ],
+      "next_safe_action": "Defer behind n8n.io and Whop.",
+      "sources": [
+        "https://help.payhip.com/article/307-marketplace"
+      ]
+    },
+    {
+      "id": "lemonsqueezy",
+      "name": "Lemon Squeezy",
+      "status": "rejected",
+      "discovery_type": "checkout_only",
+      "fees": "5% + $0.50 (sunsetting)",
+      "eligibility": "Stopped accepting new signups 2026-11-16; shutting down 2027-03-31.",
+      "blockers": [
+        "Platform winding down on 2027-03-31"
+      ],
+      "next_safe_action": "Reject; do not list.",
+      "sources": [
+        "https://docs.lemonsqueezy.com/migration"
+      ]
+    },
+    {
+      "id": "creative_fabrica",
+      "name": "Creative Fabrica",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "Subscription download pool only",
+      "eligibility": "Subscription-only marketplace since 2026-06-01; no one-time $79 checkout.",
+      "blockers": [
+        "Business model mismatch for $79 one-time bundle"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://help.creativefabrica.com/hc/en-us/articles/360030052131-How-do-I-pay-with-store-credit"
+      ]
+    },
+    {
+      "id": "creative_market",
+      "name": "Creative Market",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "50% default commission + buyer platform fee",
+      "eligibility": "Design-asset marketplace requiring portfolio review.",
+      "blockers": [
+        "Category mismatch for n8n/CSV ops bundle and 50% commission"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://support.creativemarket.com/hc/en-us/articles/201193714-All-About-Shop-Sales-Analytics"
+      ]
+    },
+    {
+      "id": "amazon_kdp",
+      "name": "Amazon KDP",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "N/A",
+      "eligibility": "eBooks and print books only; cannot deliver .zip, .json, or .csv files.",
+      "blockers": [
+        "Incompatible file format"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://kdp.amazon.com/en_US/help/topic/G200634390"
+      ]
+    }
+  ],
+  "competitors": [
+    {
+      "name": "DealCheck",
+      "url": "https://dealcheck.io/pricing/",
+      "price": "$0 Starter (5 comps) / $10/mo Plus / $20/mo Pro",
+      "users": "350,000+ investors and agents",
+      "rating": "4.8/5 (1.8K App Store ratings)"
+    },
+    {
+      "name": "RentCast",
+      "url": "https://www.rentcast.io/pricing",
+      "price": "$0 Free (5 comps) / $12/mo annual ($19/mo monthly); API $0-$449/mo",
+      "users": "150M+ property records claimed",
+      "rating": "No aggregate rating on pricing page"
+    },
+    {
+      "name": "HelloData",
+      "url": "https://www.hellodata.ai/pricing",
+      "price": "$300/mo per user (Standard)",
+      "users": "38,000+ multifamily professionals",
+      "rating": "No aggregate rating on pricing page"
+    }
+  ]
+}
