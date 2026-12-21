@@ -1,0 +1,57 @@
+{
+  "aid": "benthepythondev:arbeitsagentur-jobs-ops-pack",
+  "name": "Arbeitsagentur Jobs Ops Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that normalizes Arbeitsagentur job exports (CSV, JSON or the 5-column sample schema) into canonical records, flags bad salaries, dates, URLs and booleans, drops repeated job references and monitors new or changed vacancies.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack/main/apis.json",
+  "created": "2026-12-20",
+  "modified": "2026-12-20",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Arbeitsagentur",
+    "Bundesagentur fuer Arbeit",
+    "German Jobs",
+    "Recruiting Ops",
+    "Data Normalization",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:arbeitsagentur-jobs-ops-pack",
+      "name": "Arbeitsagentur Jobs Ops Local API",
+      "description": "Serves normalized Arbeitsagentur job rows from a local CSV or JSON export: job_id, title, occupation, employer, city, region, remote, full_time, salary, currency, published_at, entry_date, url and audit warnings. Routes: /jobs (filters q, city, region, remote, full_time, currency, min_salary), /jobs/{job_id}, /summary, /schema, /health.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/zepsx",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Arbeitsagentur",
+        "Recruiting Ops",
+        "Jobs Feed",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://www.postman.com/benthepythondev0/local-seo-aeo-agency-audit-pack/collection/23f656c3-0a67-4c5e-bcc8-12861c54b7b4"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Arbeitsagentur Jobs Ops Pack (revisión n8n + CSV de 500 filas) | 99 USD",
+      "description": "Kit manual de revisión de cambios en n8n: flujo inactivo de 3 nodos, 500 observaciones sintéticas, marcas esperadas, hoja de revisión, calculadora de presupuesto de tiempo y guía de configuración. 99 USD pago único.",
+      "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/es.md",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CLI gratuita de Arbeitsagentur Jobs Ops",
+      "description": "Herramienta Python 3.11+ sin dependencias externas que normaliza exportaciones CSV o JSON de Arbeitsagentur, elimina duplicados, marca campos inválidos, genera CSV para Google Sheets, sirve una API JSON local de solo lectura y emite solo ofertas nuevas o modificadas.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/es.md",
+      "inLanguage": "es",
+      "license": "https://opensource.org/license/mit",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/"
+      },
+      "featureList": [
+        "Normalizar exportaciones CSV y JSON de empleo con alias de columnas",
+        "Compatibilidad con el esquema de ejemplo de 5 columnas (id, entity_name, metric_value, currency, captured_at)",
+        "Descartar referencias repetidas y registrarlas en duplicates.csv",
+        "Marcar salarios, fechas, URLs y booleanos inválidos sin interrumpir la ejecución",
+        "Generar jobs.jsonl, jobs_handoff.json, sheets.csv, duplicates.csv y report.json",
+        "Emitir solo ofertas nuevas o modificadas con archivo de estado por monitor",
+        "Servir filas normalizadas mediante API JSON local con OpenAPI 3.1 y colección Postman",
+        "Calcular el periodo de retorno con parámetros editables"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿La CLI job-ops es realmente gratuita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. La CLI publicada en GitHub tiene licencia MIT y funciona sin cuenta, clave API, límite de uso ni llamadas de red. El Arbeitsagentur Jobs Ops Pack opcional en Gumroad cuesta 99 USD en pago único e incluye un flujo n8n inactivo de 3 nodos para revisar cambios, 500 observaciones sintéticas, marcas esperadas, una hoja de revisión para hojas de cálculo o Notion, una calculadora de presupuesto de tiempo y una guía de configuración."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué formatos de entrada acepta job-ops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Acepta archivos CSV UTF-8, arreglos JSON de objetos u objetos JSON con una clave rows, jobs, items o data. Los nombres de columna se reconocen sin distinguir mayúsculas, espacios, guiones ni guiones bajos, incluido el esquema de 5 columnas del pack (id, entity_name, metric_value, currency, captured_at)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo evita job-ops enviar alertas de empleo duplicadas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El comando monitor guarda una huella por job_id en un archivo de estado local asociado al monitor_id. La huella omite captured_at para que una descarga reciente no dispare cambios falsos. Las ofertas desconocidas salen como new, las modificadas como changed y las iguales se omiten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué ocurre con las filas que contienen datos inválidos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La ejecución no se detiene. Los booleanos inválidos pasan a false, una URL inválida se vacía, un salario no numérico queda vacío, un salario negativo se conserva y se marca, las fechas inválidas quedan vacías y las divisas erróneas se conservan con advertencia en report.json junto al número de fila."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La CLI gratuita hace scraping o envía datos fuera de mi equipo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Solo lee archivos CSV o JSON locales y escribe en la carpeta indicada en --out y el archivo --state. No realiza peticiones externas ni almacena información en servidores."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Arbeitsagentur Jobs Ops Pack",
+          "item": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Español",
+          "item": "https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/i18n/landing/es.md"
+        }
+      ]
+    }
+  ]
+}

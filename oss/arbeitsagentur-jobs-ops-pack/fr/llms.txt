@@ -1,0 +1,32 @@
+# CLI gratuite Arbeitsagentur Jobs Ops (Français / fr)
+
+> CLI Python sous licence MIT qui normalise les exports d'offres Arbeitsagentur (CSV ou JSON) en flux sans doublons, CSV Google Sheets et rapport d'audit JSON.
+
+- Page: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/fr/
+- Canonical English docs: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/
+- Standalone repo: https://github.com/benthepythondev00/oss-arbeitsagentur-jobs-ops-pack
+- OpenAPI 3.1: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/openapi-3.1.json
+- Postman Collection v2.1: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/postman_collection.json
+- APIs.json: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/apis.json
+- Context7 config: https://benthepythondev00.github.io/oss/arbeitsagentur-jobs-ops-pack/context7.json
+- Paid pack ($99 one-time): https://benthepythondev.gumroad.com/l/zepsx?utm_source=llms_txt&utm_medium=i18n_discovery&utm_campaign=factory_bundles&utm_content=fr
+- Buyer guide: https://listingrail.com/packs/best-arbeitsagentur-jobs-ops-n8n-workflow-template/
+- License: MIT (Python 3.11+, standard library only)
+
+## Démarrage rapide
+
+```bash
+python3 job_ops.py normalize examples/sample_jobs.csv --out out
+python3 job_ops.py audit examples/sample_jobs.csv
+python3 job_ops.py monitor examples/sample_jobs.csv --state state/arbeitsagentur.json --out monitor-out --monitor-id arbeitsagentur-jobs
+python3 job_ops.py serve examples/sample_jobs.csv --port 8765
+python3 job_ops.py payback
+```
+
+## Questions fréquentes
+
+- La CLI job-ops est-elle réellement gratuite ?: Oui. La CLI du dépôt GitHub public est publiée sous licence MIT, sans compte, sans clé API, sans quota et sans appel réseau. Le pack optionnel Arbeitsagentur Jobs Ops Pack sur Gumroad coûte 99 USD en achat unique et inclut un workflow n8n inactif à 3 nœuds pour la revue des changements, 500 observations synthétiques, les signalements attendus, une feuille de revue pour tableurs ou Notion, un calculateur de budget temps et un guide d'installation.
+- Quels formats d'entrée job-ops prend-il en charge ?: Il accepte les fichiers CSV UTF-8, les tableaux JSON d'objets ou les objets JSON contenant une liste rows, jobs, items ou data. Les noms de colonnes sont reconnus sans tenir compte de la casse, des espaces ni des tirets, y compris le schéma à 5 colonnes (id, entity_name, metric_value, currency, captured_at).
+- Comment job-ops évite-t-il les alertes d'offres en double ?: La commande monitor enregistre une empreinte par job_id dans un fichier d'état local lié au monitor_id. Le champ captured_at est exclu de l'empreinte afin qu'une nouvelle date de collecte ne déclenche pas de faux positif. Les nouvelles offres sortent en new, les offres modifiées en changed et les autres sont ignorées.
+- Que deviennent les lignes contenant des valeurs invalides ?: L'exécution continue sans erreur fatale. Les booléens invalides passent à false, une URL invalide est vidée, un salaire non numérique reste vide, un salaire négatif est conservé et signalé, une date invalide est vidée et un code devise incorrect est signalé dans report.json avec son numéro de ligne.
+- La CLI gratuite effectue-t-elle du scraping ou envoie-t-elle mes fichiers en ligne ?: Non. Elle lit uniquement des fichiers locaux CSV ou JSON et n'écrit que dans le dossier --out et le fichier --state. Aucune requête externe n'est émise.

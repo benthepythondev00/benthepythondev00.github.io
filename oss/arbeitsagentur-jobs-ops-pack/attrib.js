@@ -123,6 +123,7 @@
       event: eventName,
       session_id: sessionId(),
       page: "arbeitsagentur-jobs-ops-pack",
+      locale: (global.document && global.document.documentElement && global.document.documentElement.lang) || "en",
     };
     var attrs = captureAttribution();
     for (var key in attrs) {
