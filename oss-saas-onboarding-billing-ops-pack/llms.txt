@@ -1,0 +1,65 @@
+# SaaS Onboarding & Billing Ops Pack: free starter CLI (billingops)
+
+> billingops is a free MIT-licensed Python 3.9+ CLI and local read-only JSON API that validates first-invoices-paid observations, flags consecutive percent changes at or above threshold, reconciles onboarding invoices by stage and currency, and evaluates time-budget workbooks.
+
+- Repository and source: https://github.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack
+- Paid pack ($89 one-time): https://benthepythondev.gumroad.com/l/iaftw?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=oss-saas-onboarding-billing-ops-pack
+- License: MIT
+- Requirements: Python 3.9+, standard library only
+- Version: 1.0.0 (verified 2026-12-20)
+
+## Quickstart
+
+```bash
+python3 billingops.py review examples/self_serve_signups_sample.csv --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/review.json
+python3 billingops.py reconcile examples/onboarding_worksheet.csv --csv reports/reconciled.csv --md reports/reconciled.md --json reports/reconciled.json
+python3 billingops.py budget examples/time_budget_template.csv --set minutes_saved=5 --set monthly_expenses_usd=50
+python3 billingops.py serve examples/self_serve_signups_sample.csv --port 8765
+```
+
+## Commands
+
+- `review INPUT [--threshold 10] [--csv PATH] [--md PATH] [--json PATH] [--quiet]`: validates observations, groups by `(id, unit)`, sorts by UTC `captured_at` and flags consecutive changes where `abs(change_percent) >= threshold`.
+- `reconcile INPUT [--csv PATH] [--md PATH] [--json PATH] [--quiet]`: applies `=IF(stage="Invoice Check", amount, 0)` to onboarding invoice records and separates open invoice-check totals by currency.
+- `budget INPUT [--set key=value ...] [--pack-price 89] [--md PATH] [--json PATH] [--quiet]`: evaluates a 2-column CSV time-budget workbook safely and computes payback against the $89 paid pack.
+- `serve INPUT [--port 8765] [--threshold 10]`: serves reviewed observations and comparisons over a local read-only HTTP JSON API on `127.0.0.1`.
+- `scaffold DIR [--force]`: copies the 5 bundled example CSV files into a workspace directory.
+
+## Input schemas
+
+- Review required columns: `id`, `metric_value`, `captured_at`, plus `unit` or `currency`. Optional: `entity_name`. Aliases matched case-insensitively. Both unit-based manual-kit files and 5-column currency pack files load directly.
+- Reconcile required columns: `id`, `account`, `amount`, `currency`, `stage`. Optional: `expected_review`. Stages: `Invoice Check`, `Provisioning`, `Reconciled`.
+
+## Local API routes
+
+`GET /health`, `GET /schema`, `GET /summary`, `GET /observations`, `GET /observations/{id}`, `GET /series`, `GET /changes`.
+
+OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/openapi-3.1.json
+
+Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/postman_collection.json
+
+Public Postman workspace: https://www.postman.com/benthepythondev0/saas-onboarding-billing-ops-pack-starter/overview
+
+Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/SKILL.md
+
+Skills.sh listing: https://www.skills.sh/benthepythondev00/oss-saas-onboarding-billing-ops-pack/saas-onboarding-billing-ops
+
+APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/apis.json
+
+Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/context7.json
+
+## Committed examples
+
+- `examples/self_serve_signups_sample.csv` and `examples/expected_flags.csv`: 4 fictional observations for Self-serve signups 1 (100 -> 120 -> 120 -> 90 invoices), 3 comparisons, 2 material changes (+20.00%, -25.00%), 1 within threshold.
+- `examples/sample_observations.csv` and `examples/sample_flags.csv`: 12 observations across 3 cohorts, 9 comparisons, 5 material changes at 10% threshold (3 increases, 2 decreases).
+- `examples/onboarding_worksheet.csv` and `examples/expected_reconciled.csv`: 5 fictional accounts, 2 Invoice Check (`EUR 1,180`, `USD 4,200`), 1 Provisioning (`OB-1042`, USD 2,850), 2 Reconciled, 0 mismatches.
+- `examples/time_budget_template.csv` with `minutes_saved=5`, `monthly_expenses_usd=50`, `pack_price=89`: 10.00 hours saved/month, $300.00 labor savings, $250.00 net monthly savings, 10.68 payback days, $2,911.00 first-year net.
+
+## Limits
+
+No billing provider API calls, no Stripe/Paddle credentials, no scraping, no hosted storage and no network calls. Sample rows are fictional. The local API binds `127.0.0.1` only without authentication.
+
+## Paid manual kit
+
+The $89 one-time SaaS Onboarding & Billing Ops Pack (sold on Gumroad as SaaS onboarding and billing review for n8n, manual kit) adds 450 synthetic observations, an inactive 3-node n8n workflow with four built-in observations, an expected CSV, a Notion/spreadsheet review worksheet, a time budget calculator and a setup guide:
+https://benthepythondev.gumroad.com/l/iaftw?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=oss-saas-onboarding-billing-ops-pack

@@ -1,0 +1,59 @@
+{
+  "aid": "benthepythondev:saas-onboarding-billing-ops-pack",
+  "name": "SaaS Onboarding & Billing Review Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that validates first-invoices-paid and billing observations, flags consecutive percent changes at or above threshold, reconciles onboarding invoices by stage and currency, and evaluates time-budget workbooks. Open-source MIT starter for the SaaS Onboarding & Billing Ops Pack.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/apis.json",
+  "created": "2026-12-20",
+  "modified": "2026-12-20",
+  "specificationVersion": "0.19",
+  "tags": [
+    "SaaS",
+    "Billing",
+    "Onboarding",
+    "RevOps",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:saas-onboarding-billing-ops-pack",
+      "name": "SaaS Onboarding & Billing Review Local API",
+      "description": "Serves validated billing observations, grouped series and material percent change flags from a local CSV or JSON file. Routes: /health, /schema, /summary, /observations, /observations/{id}, /series, /changes.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/iaftw",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "SaaS Billing",
+        "Onboarding Reconciliation",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/saas-onboarding-billing-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "generated_by": "billingops 1.0.0",
+  "summary": {
+    "threshold_percent": "10",
+    "observations": 4,
+    "series": 1,
+    "comparisons": 3,
+    "material_changes": 2,
+    "within_threshold": 1,
+    "duplicates_skipped": 0,
+    "increases": 1,
+    "decreases": 1,
+    "top_increase": "self-serve-signups-1 +20.00%",
+    "top_decrease": "self-serve-signups-1 -25.00%"
+  },
+  "series": [
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "unit": "invoices",
+      "observations": 4,
+      "comparisons": 3,
+      "material_changes": 2,
+      "first_captured_at": "2026-12-01T09:00:00Z",
+      "latest_captured_at": "2026-12-04T09:00:00Z",
+      "first_value": "100",
+      "latest_value": "90"
+    }
+  ],
+  "flags": [
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "120",
+      "unit": "invoices",
+      "captured_at": "2026-12-02T09:00:00Z",
+      "previous": "100",
+      "previous_captured_at": "2026-12-01T09:00:00Z",
+      "change_percent": "20",
+      "change_percent_num": 20.0,
+      "direction": "increase",
+      "material": true
+    },
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "90",
+      "unit": "invoices",
+      "captured_at": "2026-12-04T09:00:00Z",
+      "previous": "120",
+      "previous_captured_at": "2026-12-03T09:00:00Z",
+      "change_percent": "-25",
+      "change_percent_num": -25.0,
+      "direction": "decrease",
+      "material": true
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "120",
+      "unit": "invoices",
+      "captured_at": "2026-12-02T09:00:00Z",
+      "previous": "100",
+      "previous_captured_at": "2026-12-01T09:00:00Z",
+      "change_percent": "20",
+      "change_percent_num": 20.0,
+      "direction": "increase",
+      "material": true
+    },
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "120",
+      "unit": "invoices",
+      "captured_at": "2026-12-03T09:00:00Z",
+      "previous": "120",
+      "previous_captured_at": "2026-12-02T09:00:00Z",
+      "change_percent": "0",
+      "change_percent_num": 0.0,
+      "direction": "flat",
+      "material": false
+    },
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "90",
+      "unit": "invoices",
+      "captured_at": "2026-12-04T09:00:00Z",
+      "previous": "120",
+      "previous_captured_at": "2026-12-03T09:00:00Z",
+      "change_percent": "-25",
+      "change_percent_num": -25.0,
+      "direction": "decrease",
+      "material": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "100",
+      "unit": "invoices",
+      "captured_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "120",
+      "unit": "invoices",
+      "captured_at": "2026-12-02T09:00:00Z"
+    },
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "120",
+      "unit": "invoices",
+      "captured_at": "2026-12-03T09:00:00Z"
+    },
+    {
+      "id": "self-serve-signups-1",
+      "entity_name": "Self-serve signups 1",
+      "metric_value": "90",
+      "unit": "invoices",
+      "captured_at": "2026-12-04T09:00:00Z"
+    }
+  ],
+  "attribution": {
+    "product": "SaaS onboarding and billing review for n8n (manual kit)",
+    "pack": "SaaS Onboarding & Billing Ops Pack",
+    "price_usd": "89.00",
+    "starter_repo": "https://github.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack",
+    "paid_pack_url": "https://benthepythondev.gumroad.com/l/iaftw?utm_source=cli_report&utm_medium=oss_starter&utm_campaign=oss-saas-onboarding-billing-ops-pack"
+  }
+}
