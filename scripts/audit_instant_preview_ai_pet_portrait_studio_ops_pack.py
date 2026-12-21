@@ -51,6 +51,7 @@ OVERCLAIMS = (
     "60-day guarantee",
     "daily sync pipeline",
 )
+COVER_DHASH_MAX_DISTANCE = 10
 
 
 def load_config(path: Path | None = None) -> dict:
@@ -65,7 +66,7 @@ def token() -> str:
 
 
 def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 120, method: str = "GET"):
-    h = {"User-Agent": "Mozilla/5.0 (compatible; ie-audit/1.0)"}
+    h = {"User-Agent": "Mozilla/5.0 (compatible; ie-audit/1.0)", "X-IE-Probe": "1"}
     if headers:
         h.update(headers)
     req = urllib.request.Request(url, headers=h, method=method)
@@ -101,6 +102,27 @@ def download_seller_file(meta: dict, get=http_get) -> bytes:
 
 def plain(value: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value or ""))).strip()
+
+
+def image_size_and_dhash(blob: bytes) -> tuple[tuple[int, int], str]:
+    """Return image dimensions and 64-bit dHash for an encoded image body."""
+    from PIL import Image
+
+    with Image.open(io.BytesIO(blob)) as im:
+        width, height = im.size
+        gray = im.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+        px = list(gray.tobytes())
+        bits = sum(
+            (1 << (r * 8 + c))
+            for r in range(8)
+            for c in range(8)
+            if px[r * 9 + c] > px[r * 9 + c + 1]
+        )
+    return (width, height), f"{bits:016x}"
+
+
+def dhash_distance(a: str, b: str) -> int:
+    return (int(a, 16) ^ int(b, 16)).bit_count()
 
 
 def parse_public_product(page_html: str) -> dict:
@@ -629,10 +651,44 @@ def audit_listing(cfg: dict, seller: dict, public: dict, *, get=http_get, check_
             bad.append(f"listing description carries overclaim {claim!r}")
 
     if check_assets:
-        asset_urls = list(cfg.get("coverAssetUrls") or [])
-        if covers:
-            asset_urls.append(str(covers[0]["url"]))
-        for url in asset_urls:
+        cover_assets = [a for a in (cfg.get("coverAssets") or []) if isinstance(a, dict)]
+        hero_bytes: bytes | None = None
+        hero_asset = next((a for a in cover_assets if a.get("role") == "hero"), None)
+        if hero_asset and hero_asset.get("path"):
+            hero_path = ROOT / str(hero_asset["path"])
+            if hero_path.is_file():
+                hero_bytes = hero_path.read_bytes()
+        for asset in cover_assets:
+            url = str(asset.get("url") or "")
+            remote_path = ROOT / str(asset.get("path") or "")
+            expected_sha = str(asset.get("sha256") or "")
+            expected_size = (int(asset.get("width") or 0), int(asset.get("height") or 0))
+            if not remote_path.is_file():
+                bad.append(f"reviewed cover asset file {asset.get('path')!r} is missing")
+            elif expected_sha and hashlib.sha256(remote_path.read_bytes()).hexdigest() != expected_sha:
+                bad.append(f"reviewed cover asset file {asset.get('path')!r} does not match config sha256")
+            status, headers, body = get(url)
+            if status != 200:
+                bad.append(f"live cover asset {url} answered HTTP {status}")
+                continue
+            content_type = str(headers.get("Content-Type") or headers.get("content-type") or "")
+            if content_type and not content_type.lower().startswith("image/"):
+                bad.append(f"live cover asset {url} is {content_type}, expected an image")
+                continue
+            try:
+                size, _dhash = image_size_and_dhash(body)
+            except Exception:  # noqa: BLE001 - an unreadable body is an audit finding
+                bad.append(f"live cover asset {url} is not a readable image")
+                continue
+            if expected_size != (0, 0) and size != expected_size:
+                bad.append(f"live cover asset {url} is {size[0]}x{size[1]}, expected {expected_size[0]}x{expected_size[1]}")
+            if expected_sha and hashlib.sha256(body).hexdigest() != expected_sha:
+                bad.append(f"live cover asset {url} does not match the reviewed V2 artwork")
+
+        checked_urls = {str(a.get("url") or "") for a in cover_assets}
+        for url in cfg.get("coverAssetUrls") or []:
+            if url in checked_urls:
+                continue
             status, headers, _body = get(url)
             if status != 200:
                 bad.append(f"live cover asset {url} answered HTTP {status}")
@@ -640,6 +696,32 @@ def audit_listing(cfg: dict, seller: dict, public: dict, *, get=http_get, check_
             content_type = str(headers.get("Content-Type") or headers.get("content-type") or "")
             if content_type and not content_type.lower().startswith("image/"):
                 bad.append(f"live cover asset {url} is {content_type}, expected an image")
+
+        if covers:
+            cover_url = str(covers[0]["url"])
+            status, headers, body = get(cover_url)
+            if status != 200:
+                bad.append(f"live cover asset {cover_url} answered HTTP {status}")
+            else:
+                content_type = str(headers.get("Content-Type") or headers.get("content-type") or "")
+                if content_type and not content_type.lower().startswith("image/"):
+                    bad.append(f"live cover asset {cover_url} is {content_type}, expected an image")
+                else:
+                    try:
+                        (cw, ch), cover_dhash = image_size_and_dhash(body)
+                    except Exception:  # noqa: BLE001 - an unreadable body is an audit finding
+                        bad.append(f"Gumroad cover {cover_url} is not a readable image")
+                    else:
+                        if cw != ch:
+                            bad.append(f"Gumroad cover {cover_url} is not square ({cw}x{ch})")
+                        if hero_bytes is not None:
+                            _hero_size, hero_dhash = image_size_and_dhash(hero_bytes)
+                            dist = dhash_distance(cover_dhash, hero_dhash)
+                            if dist > COVER_DHASH_MAX_DISTANCE:
+                                bad.append(
+                                    f"Gumroad cover {cover_url} does not match the reviewed V2 hero artwork "
+                                    f"(dHash distance {dist})"
+                                )
     return bad
 
 

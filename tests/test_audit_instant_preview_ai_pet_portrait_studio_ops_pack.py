@@ -75,8 +75,20 @@ def page_html(public):
     return f'<div data-page="{html.escape(json.dumps({"props": {"product": public}}))}"></div>'
 
 
+COVER_URL = "https://public-files.gumroad.com/cover"
+ASSETS_BY_URL = {asset["url"]: ROOT / asset["path"] for asset in CFG["coverAssets"]}
+
+
+def asset_bytes(url: str) -> bytes:
+    if url in ASSETS_BY_URL:
+        return ASSETS_BY_URL[url].read_bytes()
+    if url == COVER_URL:
+        return (ROOT / CFG["coverAssets"][0]["path"]).read_bytes()
+    return b"png"
+
+
 def ok_get(url, headers=None, timeout=120, method="GET"):
-    return 200, {"Content-Type": "image/png"}, b"png"
+    return 200, {"Content-Type": "image/png"}, asset_bytes(url)
 
 
 def rewrite(replacements: dict[str, bytes]) -> bytes:
@@ -246,6 +258,77 @@ class AuditTest(unittest.TestCase):
         self.assertIn("public page has no cover image", joined)
         self.assertIn("public page reports 1 files", joined)
         self.assertIn("public page total file size differs", joined)
+
+    def test_live_cover_assets_must_match_reviewed_v2_artwork(self):
+        p = product()
+        public = public_page_data(p)
+        files = {CFG["originalArchive"]["name"]: ORIGINAL, CFG["refreshArchive"]["name"]: REFRESH}
+        self.assertEqual(A.audit_bundle(CFG, p, public, files, get=ok_get), [])
+
+        hero = CFG["coverAssets"][0]
+        preview = CFG["coverAssets"][1]
+
+        def stale_get(url, headers=None, timeout=120, method="GET"):
+            if url == hero["url"]:
+                return 200, {"Content-Type": "image/png"}, (ROOT / preview["path"]).read_bytes()
+            return ok_get(url)
+
+        findings = A.audit_bundle(CFG, p, public, files, get=stale_get)
+        self.assertTrue(any("does not match the reviewed V2 artwork" in finding for finding in findings), findings)
+
+        def unreadable_get(url, headers=None, timeout=120, method="GET"):
+            if url == preview["url"]:
+                return 200, {"Content-Type": "image/png"}, b"not-an-image"
+            return ok_get(url)
+
+        findings = A.audit_bundle(CFG, p, public, files, get=unreadable_get)
+        self.assertTrue(any("is not a readable image" in finding for finding in findings), findings)
+
+        def wrong_type_get(url, headers=None, timeout=120, method="GET"):
+            if url == hero["url"]:
+                return 200, {"Content-Type": "text/html"}, b"<html></html>"
+            return ok_get(url)
+
+        findings = A.audit_bundle(CFG, p, public, files, get=wrong_type_get)
+        self.assertTrue(any("expected an image" in finding for finding in findings), findings)
+
+    def test_gumroad_cover_must_match_reviewed_hero_artwork(self):
+        from PIL import Image
+
+        p = product()
+        public = public_page_data(p)
+        files = {CFG["originalArchive"]["name"]: ORIGINAL, CFG["refreshArchive"]["name"]: REFRESH}
+        hero_path = ROOT / CFG["coverAssets"][0]["path"]
+        with Image.open(hero_path) as im:
+            resized = im.convert("RGB").resize((670, 670), Image.Resampling.LANCZOS)
+            buf = io.BytesIO()
+            resized.save(buf, format="JPEG", quality=88)
+        derivative = buf.getvalue()
+
+        def derivative_get(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 200, {"Content-Type": "image/jpeg"}, derivative
+            return ok_get(url)
+
+        self.assertEqual(A.audit_bundle(CFG, p, public, files, get=derivative_get), [])
+
+        stale_cover = (ROOT / CFG["coverAssets"][1]["path"]).read_bytes()
+
+        def stale_cover_get(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 200, {"Content-Type": "image/png"}, stale_cover
+            return ok_get(url)
+
+        findings = A.audit_bundle(CFG, p, public, files, get=stale_cover_get)
+        self.assertTrue(any("Gumroad cover" in finding and "does not match" in finding for finding in findings), findings)
+
+        def bad_cover_get(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 200, {"Content-Type": "image/png"}, b"broken"
+            return ok_get(url)
+
+        findings = A.audit_bundle(CFG, p, public, files, get=bad_cover_get)
+        self.assertTrue(any("Gumroad cover" in finding and "not a readable image" in finding for finding in findings), findings)
 
     def test_seller_download_tries_bearer_then_falls_back(self):
         calls = []
