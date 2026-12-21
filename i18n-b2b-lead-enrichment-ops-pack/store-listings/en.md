@@ -3,7 +3,7 @@
 - **Locale:** `en` (English)
 - **Product URL:** https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=en
 - **Price:** $129 USD one-time
-- **Localized docs URL:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/en.md
+- **Localized docs URL:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/
 - **Meta title:** B2B enrichment coverage review for n8n (manual kit) | $129
 - **Meta description:** Manual n8n change review for complete accounts: 1000 synthetic observations, 10% change flags, expected CSV, review worksheet, time budget calculator and guide. $129.
 

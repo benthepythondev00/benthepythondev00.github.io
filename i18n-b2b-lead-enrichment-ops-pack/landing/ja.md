@@ -4,7 +4,8 @@
 
 - **メタタイトル:** n8n向けB2Bエンリッチメント・カバレッジレビュー（マニュアルキット） | 129 USD
 - **メタ説明:** 完全なアカウントの変動を確認するn8n手動キット。1000件の合成観測データ、10%変動フラグ、期待値CSV、レビュー用シート、時間予算計算、セットアップガイド付き。129 USD。
-- **言語:** [English](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/en.md) | [Deutsch](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/de.md) | [Español](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/es.md) | [Français](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/fr.md) | [Português (BR)](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/pt-br.md) | [日本語](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/ja.md) | [한국어](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/ko.md)
+- **商品ページ（HTML）:** <https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/ja/>
+- **言語:** [English](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/) | [Deutsch](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/de/) | [Español](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/es/) | [Français](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/fr/) | [Português (BR)](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/pt-br/) | [日本語](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/ja/) | [한국어](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/ko/)
 - **価格:** 129 USD（一回払い）
 - **製品URL:** https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ja
 - **ストア掲載文:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/store-listings/ja.md

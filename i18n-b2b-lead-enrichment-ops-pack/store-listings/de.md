@@ -3,7 +3,7 @@
 - **Locale:** `de` (Deutsch)
 - **Produkt-URL:** https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=de
 - **Preis:** 129 USD (Einmalzahlung)
-- **Lokalisierte Doku-URL:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/de.md
+- **Lokalisierte Doku-URL:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/de/
 - **Meta-Titel:** B2B-Enrichment-Abdeckungsprüfung für n8n (manuelles Kit) | 129 USD
 - **Meta-Beschreibung:** Manuelles n8n-Kit zur Änderungsprüfung vollständiger Accounts: 1000 synthetische Beobachtungen, 10-%-Flags, Expected-CSV, Prüf-Arbeitsblatt, Zeitbudget-Rechner und Guide. 129 USD.
 
