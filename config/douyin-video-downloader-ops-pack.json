@@ -1,0 +1,121 @@
+{
+  "slug": "douyin-video-downloader-ops-pack",
+  "productId": "prd_c8607ed9c1ed4aa8",
+  "name": "Douyin Video & Downloader Ops Pack",
+  "listingTitle": "Douyin Video & Downloader Ops Pack",
+  "shortName": "Douyin Video Ops",
+  "priceUsd": 59,
+  "priceCents": 5900,
+  "currency": "USD",
+  "checkoutUrl": "https://benthepythondev.gumroad.com/l/uandnc",
+  "gumroadProductId": "GbxzsGiKO1CTZ8Dj2Y1xow==",
+  "zipSize": "5.98 KB",
+  "datasetRows": 400,
+  "workflowNodes": 3,
+  "datasetNote": "The V2 archive includes a 400-row synthetic clip inventory with columns clip_id, owner_permission, format, duration_sec and export_status; the original archive remains attached with the legacy 400-row synthetic schema-check sample (id, entity_name, metric_value, currency, captured_at). It is not live Douyin or video data; the listing states no live data or vendor integration is included.",
+  "bundleFormat": "domain_workflow_v2",
+  "workflowKind": "douyin_authorized_export_checklist",
+  "workflowVersion": "2.0",
+  "workflowFingerprint": "6cd7d8066729b4af",
+  "processFingerprint": "4c8bf3186f69feb7",
+  "workflowFilename": "douyin-video-downloader-ops-pack_workflow_v2.json",
+  "sampleNodeName": "Sample clip inventory",
+  "processNodeName": "Enforce rights & validate export format",
+  "vertical": "dev_data",
+  "datasetColumns": [
+    "clip_id",
+    "owner_permission",
+    "format",
+    "duration_sec",
+    "export_status"
+  ],
+  "notionViews": [
+    "Export Ready",
+    "Format Issues",
+    "Excluded Unverified Rights"
+  ],
+  "refreshSourceDir": "v2",
+  "originalArchive": {
+    "name": "douyin-video-downloader-ops-pack.zip",
+    "bytes": 6123,
+    "sha256": "fd33e0d69045ae81a810c778c1808d9aeaddacfea7b9ccb52d5df7a19fd4a32e",
+    "files": [
+      "douyin-video-downloader-ops-pack_workflow.json",
+      "douyin-video-downloader-ops-pack_sample_400.csv",
+      "NOTION_TEMPLATE.md",
+      "douyin-video-downloader-ops-pack_calculator.csv",
+      "PLAYBOOK.md"
+    ]
+  },
+  "refreshArchive": {
+    "name": "V2-douyin-video-downloader-ops-pack.zip",
+    "bytes": 4878,
+    "sha256": "6d997648721b2f12fb96b4d2d0265369ba97ec0eafd708d4e7d41cacf9167edf",
+    "files": [
+      "PLAYBOOK.md",
+      "douyin-video-downloader-ops-pack_workflow_v2.json",
+      "douyin-video-downloader-ops-pack_sample_400.csv",
+      "douyin-video-downloader-ops-pack_expected_output.json",
+      "NOTION_TEMPLATE.md",
+      "douyin-video-downloader-ops-pack_calculator.csv"
+    ]
+  },
+  "listingCopy": {
+    "name": "Douyin Video & Downloader Ops Pack",
+    "description": "<p><strong>Douyin Video &amp; Downloader Ops Pack</strong></p>\n<p>Offline n8n clip export readiness checklist: approves authorized MP4/MOV clips, flags format issues, and excludes clips with unknown usage rights. One-time digital kit ($59).</p>\n<h3>What's Included (V2 Domain Release)</h3>\n<ul>\n<li><strong>Importable n8n Workflow (<code>douyin-video-downloader-ops-pack_workflow_v2.json</code>):</strong> Offline 3-node workflow for Authorized Clip Export Checklist.</li>\n<li><strong>Synthetic Sample Dataset (<code>douyin-video-downloader-ops-pack_sample_400.csv</code>):</strong> 400 rows with columns (clip_id, owner_permission, format, duration_sec, export_status).</li>\n<li><strong>Expected Sample Output (<code>douyin-video-downloader-ops-pack_expected_output.json</code>):</strong> 3 verified reference results.</li>\n<li><strong>Notion Blueprint &amp; ROI Calculator:</strong> Structured review views and editable time/cost sheet.</li>\n</ul>\n<h3>Verified Rules</h3>\n<ul>\n<li>Only clips with `owner_permission = &#x27;authorized&#x27;` are eligible; unknown or missing usage rights are strictly excluded (`excluded_unverified_rights`).</li>\n<li>Checks allowed formats (`mp4`, `mov`), bounded positive duration, and export status before marking `export_ready`.</li>\n</ul>\n<p><strong>Disclosure:</strong> Open the V2 ZIP first; the original archive remains attached for reference. All clip records are synthetic. This kit creates an offline export checklist only; no video downloader, bypass, or scraper is included. No live data or vendor integration is included. Created with AI assistance and verified in code.</p>",
+    "custom_summary": "Offline n8n clip export readiness checklist: approves authorized MP4/MOV clips, flags format issues, and excludes clips with unknown usage rights. Includes 400 synthetic rows. Bring your own data."
+  },
+  "sampleRows": [
+    {
+      "clip_id": "CLIP-01",
+      "owner_permission": "authorized",
+      "format": "mp4",
+      "duration_sec": 45,
+      "export_status": "ready"
+    },
+    {
+      "clip_id": "CLIP-02",
+      "owner_permission": "authorized",
+      "format": "flv",
+      "duration_sec": 30,
+      "export_status": "ready"
+    },
+    {
+      "clip_id": "CLIP-03",
+      "owner_permission": "unknown",
+      "format": "mp4",
+      "duration_sec": 20,
+      "export_status": "ready"
+    }
+  ],
+  "sampleExpectedOutput": [
+    {
+      "clip_id": "CLIP-01",
+      "checklist_status": "export_ready",
+      "export_eligible": true,
+      "reason": "authorized_and_valid",
+      "format": "mp4",
+      "duration_sec": 45
+    },
+    {
+      "clip_id": "CLIP-02",
+      "checklist_status": "format_issue",
+      "export_eligible": false,
+      "reason": "unsupported_format",
+      "format": "flv",
+      "duration_sec": 30
+    },
+    {
+      "clip_id": "CLIP-03",
+      "checklist_status": "excluded_unverified_rights",
+      "export_eligible": false,
+      "reason": "unknown_usage_rights",
+      "format": "mp4",
+      "duration_sec": 20
+    }
+  ],
+  "coverAssetUrls": [
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-douyin-video-downloader-ops-pack-hero.png",
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-douyin-video-downloader-ops-pack-preview.png"
+  ]
+}

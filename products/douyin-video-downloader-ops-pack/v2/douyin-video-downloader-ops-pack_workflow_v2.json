@@ -1,0 +1,75 @@
+{
+  "name": "Douyin Video & Downloader Ops Pack • Authorized Clip Export Checklist",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample clip inventory",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"clip_id\": \"CLIP-01\", \"owner_permission\": \"authorized\", \"format\": \"mp4\", \"duration_sec\": 45, \"export_status\": \"ready\"}, {\"clip_id\": \"CLIP-02\", \"owner_permission\": \"authorized\", \"format\": \"flv\", \"duration_sec\": 30, \"export_status\": \"ready\"}, {\"clip_id\": \"CLIP-03\", \"owner_permission\": \"unknown\", \"format\": \"mp4\", \"duration_sec\": 20, \"export_status\": \"ready\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Enforce rights & validate export format",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ALLOWED_FORMATS = new Set(['mp4', 'mov']);\nconst out = [];\nfor (const {json: row} of $input.all()) {\n  const clipId = String(row.clip_id || '').trim();\n  const perm = String(row.owner_permission || '').trim().toLowerCase();\n  const fmt = String(row.format || '').trim().toLowerCase();\n  const dur = Number(row.duration_sec);\n  const expStatus = String(row.export_status || '').trim().toLowerCase();\n  if (!clipId) throw new Error('Require clip_id');\n  if (perm !== 'authorized') {\n    out.push({json: {clip_id: clipId, checklist_status: 'excluded_unverified_rights', export_eligible: false, reason: 'unknown_usage_rights', format: fmt || null, duration_sec: Number.isFinite(dur) ? dur : null}});\n    continue;\n  }\n  if (!ALLOWED_FORMATS.has(fmt)) {\n    out.push({json: {clip_id: clipId, checklist_status: 'format_issue', export_eligible: false, reason: 'unsupported_format', format: fmt || null, duration_sec: Number.isFinite(dur) ? dur : null}});\n    continue;\n  }\n  if (!Number.isFinite(dur) || dur <= 0 || dur > 3600) {\n    out.push({json: {clip_id: clipId, checklist_status: 'format_issue', export_eligible: false, reason: 'invalid_duration', format: fmt, duration_sec: Number.isFinite(dur) ? dur : null}});\n    continue;\n  }\n  if (expStatus !== 'ready' && expStatus !== 'completed') {\n    out.push({json: {clip_id: clipId, checklist_status: 'export_blocked', export_eligible: false, reason: 'export_status_' + (expStatus || 'missing'), format: fmt, duration_sec: dur}});\n    continue;\n  }\n  out.push({json: {clip_id: clipId, checklist_status: 'export_ready', export_eligible: true, reason: 'authorized_and_valid', format: fmt, duration_sec: dur}});\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample clip inventory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample clip inventory": {
+      "main": [
+        [
+          {
+            "node": "Enforce rights & validate export format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-douyin-video-downloader-ops-pack"
+  }
+}
