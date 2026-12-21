@@ -1,0 +1,1003 @@
+{
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "dir": "en",
+    "label": "English",
+    "native_name": "English",
+    "title": "Tech Stack Detector Ops Pack (n8n two-scan kit)",
+    "meta_title": "Tech Stack Detector Ops Pack | n8n two-scan kit | $99",
+    "meta_description": "Offline n8n kit that confirms new tech-stack dependencies only after two complete high-confidence scans and ignores failed scans. 600 synthetic rows, $99.",
+    "product_title": "Tech Stack Detector Ops Pack: n8n two-scan confirmation, 600 synthetic rows & ROI calculator",
+    "subtitle": "Offline n8n kit that confirms new tech-stack dependencies only after two complete high-confidence scans and ignores failed scans. Includes 600 synthetic rows, a 3-node workflow, expected output, Notion outline and ROI calculator.",
+    "summary": "Offline n8n tech-stack change verifier. Ignores failed scans and detections below 0.7 confidence, and marks a dependency confirmed_added only after two consecutive complete scans after baseline. Includes 600 synthetic rows, expected output, Notion blueprint and ROI calculator. Bring your own data.",
+    "hero_lede": "Offline n8n tech-stack change verifier for B2B SaaS ops teams. Confirms new dependencies only after two complete scans at 0.7 confidence or higher, ignores failed scans, and includes a 600-row synthetic CSV, two reference results, a Notion blueprint and an ROI calculator for $99 one-time.",
+    "hero_notes": "No live web scanner, crawler, live feed, credentials or vendor integration is included. All domains and scan records are synthetic. Created with AI assistance.",
+    "what": {
+      "h2": "What the workflow confirms",
+      "p1": "The workflow reads one row per scan observation and ignores failed scans plus detections below 0.7 confidence. It treats the first complete scan per domain as the baseline, marks only dependencies that appear in two consecutive complete scans after baseline as confirmed_added, and leaves single-scan additions as unconfirmed_change.",
+      "p2": "The built-in example returns two verified results for example.test: Stripe as confirmed_added with confirming_scans 2 and Hotjar as unconfirmed_change with confirming_scans 1, while one failed scan is counted in failed_scans_ignored. The 600 synthetic rows repeat the pattern across the sample so you can test the rule before bringing your own export."
+    },
+    "inside_h2": "What is in the V2 download",
+    "whats_inside": [
+      "Inactive 3-node n8n workflow (tech-stack-detector-ops-pack_workflow_v2.json) that runs without credentials",
+      "600 synthetic rows in tech-stack-detector-ops-pack_sample_600.csv with columns domain, technology, timestamp, confidence and scan_status",
+      "Expected output (tech-stack-detector-ops-pack_expected_output.json) with 2 verified results: confirmed_added, unconfirmed_change and failed_scans_ignored 1",
+      "Notion blueprint with Master Dashboard views Confirmed Additions, Unconfirmed Changes and Failed Scans",
+      "ROI spreadsheet calculator with C6 = C2*C4/60 and C7 = C6*C3-C5",
+      "Setup playbook and V2 archive; the original archive stays attached for reference"
+    ],
+    "steps": {
+      "h2": "Run the built-in sample",
+      "items": [
+        {
+          "h3": "Open the V2 ZIP first",
+          "p": "Use the V2 workflow, sample, expected output and playbook. The original archive remains attached for reference only."
+        },
+        {
+          "h3": "Import the inactive workflow into n8n",
+          "p": "Import tech-stack-detector-ops-pack_workflow_v2.json into your n8n workspace and keep it inactive."
+        },
+        {
+          "h3": "Run the sample without credentials",
+          "p": "Run Sample domain tech scans and Confirm added dependencies across 2 scans. Compare the two results with tech-stack-detector-ops-pack_expected_output.json: Stripe confirmed_added and Hotjar unconfirmed_change, with 1 failed scan ignored."
+        },
+        {
+          "h3": "Connect your own export",
+          "p": "Replace Sample domain tech scans with a CSV reader that emits one item per row with domain, technology, timestamp, confidence and scan_status. Use authorized synthetic or exported data and keep the 0.7 confidence floor."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Built-in example output",
+      "p": "The built-in sample for example.test contains baseline React on 17 December 2026, one failed scan on 18 December, then Stripe and Hotjar on 19 December and Stripe again on 20 December. Stripe appears in two consecutive complete scans after baseline, while Hotjar appears once.",
+      "table_head": [
+        "Domain",
+        "Technology",
+        "Complete scans after baseline",
+        "Output"
+      ],
+      "rows": [
+        [
+          "example.test",
+          "Stripe",
+          "2 consecutive (19 and 20 Dec)",
+          "confirmed_added, confirming_scans 2"
+        ],
+        [
+          "example.test",
+          "Hotjar",
+          "1 (19 Dec)",
+          "unconfirmed_change, confirming_scans 1"
+        ],
+        [
+          "example.test",
+          "Failed scan (18 Dec)",
+          "Ignored",
+          "failed_scans_ignored 1"
+        ]
+      ],
+      "note": "The expected output file contains both rows for example.test. Compare your run with tech-stack-detector-ops-pack_expected_output.json."
+    },
+    "limits_h2": "Limits and scope",
+    "honest_limits": "For your own data you connect a CSV reader mapped to domain, technology, timestamp, confidence and scan_status. No live web scanner, crawler, live feed, credentials or vendor integration is included. All domains and scan records are synthetic. Open the V2 ZIP first; the original archive remains attached for reference. The workflow ignores failed scans, detections below 0.7 confidence, and single-scan additions. Created with AI assistance and verified in code.",
+    "labels": {
+      "meta_title": "Meta title",
+      "meta_description": "Meta description",
+      "languages": "Languages",
+      "price": "Price",
+      "product_url": "Product URL",
+      "store_listing": "Store listing",
+      "llm_reference": "LLM reference",
+      "included": "Included in the $99 download",
+      "limits": "Limits and scope",
+      "cta": "Get the kit",
+      "search_tags": "Search tags",
+      "faq": "AEO / Buyer FAQ",
+      "subtitle": "Subtitle",
+      "store_description": "Store listing description",
+      "locale": "Locale",
+      "docs_url": "Localized docs URL"
+    },
+    "cta_label": "Get the $99 Tech Stack Detector Ops Pack",
+    "price_display": "$99 USD one-time",
+    "tags": [
+      "tech stack",
+      "n8n workflow",
+      "change detection",
+      "csv dataset",
+      "two-scan check",
+      "tech stack audit",
+      "saas ops",
+      "n8n template",
+      "failed scan filter",
+      "synthetic data",
+      "ops pack",
+      "dependency check"
+    ],
+    "faqs": [
+      {
+        "q": "What is included in the $99 Tech Stack Detector Ops Pack?",
+        "a": "The V2 archive includes an inactive 3-node n8n workflow, a 600-row synthetic CSV with columns domain, technology, timestamp, confidence and scan_status, a 2-row expected output JSON, a Notion blueprint, an ROI calculator and a setup playbook. The original archive remains attached for reference."
+      },
+      {
+        "q": "Does the pack scan websites or make HTTP or DNS requests?",
+        "a": "No. It reviews CSV scan observations you supply and makes no HTTP or DNS requests. For live website detection, use a separate live detector or crawler and export the observations."
+      },
+      {
+        "q": "How does the two-scan confirmation rule work?",
+        "a": "Failed scans and detections below 0.7 confidence are ignored. The first complete scan per domain is the baseline. A dependency becomes confirmed_added only when it appears in two consecutive complete scans after baseline; single-scan additions stay unconfirmed_change."
+      },
+      {
+        "q": "What columns does the CSV need, and what does the sample contain?",
+        "a": "Each row needs domain, technology, timestamp, confidence and scan_status. The sample has 600 synthetic rows and all domains and scan records are synthetic. The built-in demo uses example.test with React, Stripe, Hotjar and one failed scan."
+      },
+      {
+        "q": "What does the ROI calculator compute?",
+        "a": "Cell C6 multiplies monthly records by minutes saved per record and divides by 60; C7 multiplies those hours by the hourly rate and subtracts monthly cost. With 600 records, one minute saved per record, $65 per hour and $50 monthly cost, it returns 10 hours and $600 net monthly savings."
+      },
+      {
+        "q": "Is the 600-row CSV real company data, and is the original archive included?",
+        "a": "No. All domains and scan records are synthetic. The V2 archive is the current version; the original archive remains attached for reference only and its workflow uses the older CSV metric-change logic."
+      }
+    ]
+  },
+  "de": {
+    "code": "de",
+    "hreflang": "de",
+    "dir": "de",
+    "label": "Deutsch",
+    "native_name": "Deutsch",
+    "title": "Tech Stack Detector Ops Pack (n8n-Kit mit Zwei-Scan-Bestätigung)",
+    "meta_title": "Tech Stack Detector Ops Pack | n8n Zwei-Scan-Kit | 99 USD",
+    "meta_description": "Offline-n8n-Kit, das neue Tech-Stack-Abhängigkeiten nach zwei vollständigen Scans bestätigt und fehlgeschlagene Scans ignoriert. 600 synthetische Zeilen, 99 USD.",
+    "product_title": "Tech Stack Detector Ops Pack: Zwei-Scan-Bestätigung für n8n, 600 synthetische Zeilen & ROI-Rechner",
+    "subtitle": "Offline-n8n-Kit, das neue Tech-Stack-Abhängigkeiten erst nach zwei vollständigen Scans mit hoher Konfidenz bestätigt und fehlgeschlagene Scans ignoriert. Enthält 600 synthetische Zeilen, einen 3-Node-Workflow, eine Expected-Output-Datei, eine Notion-Gliederung und einen ROI-Rechner.",
+    "summary": "Offline-n8n-Prüfer für Tech-Stack-Änderungen. Ignoriert fehlgeschlagene Scans und Erkennungen unter 0,7 Konfidenz und markiert eine Abhängigkeit erst nach zwei aufeinanderfolgenden vollständigen Scans nach der Basislinie als confirmed_added. Enthält 600 synthetische Zeilen, Expected Output, Notion-Blueprint und ROI-Rechner. Eigene Daten werden mitgebracht.",
+    "hero_lede": "Offline-n8n-Prüfer für Tech-Stack-Änderungen für B2B-SaaS-Ops-Teams. Bestätigt neue Abhängigkeiten erst nach zwei vollständigen Scans mit mindestens 0,7 Konfidenz, ignoriert fehlgeschlagene Scans und enthält eine synthetische CSV mit 600 Zeilen, zwei Referenzergebnisse, einen Notion-Blueprint und einen ROI-Rechner für einmalig 99 USD.",
+    "hero_notes": "Kein Live-Webscanner, Crawler, Live-Feed, Zugangsdaten oder Anbieter-Integration enthalten. Alle Domains und Scan-Datensätze sind synthetisch. Mit KI-Unterstützung erstellt.",
+    "what": {
+      "h2": "Was der Workflow bestätigt",
+      "p1": "Der Workflow liest eine Zeile pro Scan-Beobachtung und ignoriert fehlgeschlagene Scans sowie Erkennungen unter 0,7 Konfidenz. Der erste vollständige Scan je Domain gilt als Basislinie. Nur Abhängigkeiten, die in zwei aufeinanderfolgenden vollständigen Scans nach der Basislinie erscheinen, werden zu confirmed_added; einmalige Ergänzungen bleiben unconfirmed_change.",
+      "p2": "Das eingebaute Beispiel liefert zwei geprüfte Ergebnisse für example.test: Stripe als confirmed_added mit confirming_scans 2 und Hotjar als unconfirmed_change mit confirming_scans 1; ein fehlgeschlagener Scan wird in failed_scans_ignored gezählt. Die 600 synthetischen Zeilen wiederholen das Muster, damit du die Regel vor eigenen Daten testen kannst."
+    },
+    "inside_h2": "Was im V2-Download enthalten ist",
+    "whats_inside": [
+      "Inaktiver 3-Node-n8n-Workflow (tech-stack-detector-ops-pack_workflow_v2.json), der ohne Zugangsdaten läuft",
+      "600 synthetische Zeilen in tech-stack-detector-ops-pack_sample_600.csv mit den Spalten domain, technology, timestamp, confidence und scan_status",
+      "Expected Output (tech-stack-detector-ops-pack_expected_output.json) mit 2 geprüften Ergebnissen: confirmed_added, unconfirmed_change und failed_scans_ignored 1",
+      "Notion-Blueprint mit Master-Dashboard-Ansichten Confirmed Additions, Unconfirmed Changes und Failed Scans",
+      "ROI-Tabellenrechner mit C6 = C2*C4/60 und C7 = C6*C3-C5",
+      "Setup-Playbook und V2-Archiv; das ursprüngliche Archiv bleibt als Referenz angehängt"
+    ],
+    "steps": {
+      "h2": "Eingebautes Beispiel ausführen",
+      "items": [
+        {
+          "h3": "Zuerst das V2-ZIP öffnen",
+          "p": "Nutze den V2-Workflow, die Stichprobe, den Expected Output und das Playbook. Das ursprüngliche Archiv bleibt nur als Referenz angehängt."
+        },
+        {
+          "h3": "Inaktiven Workflow in n8n importieren",
+          "p": "Importiere tech-stack-detector-ops-pack_workflow_v2.json in deinen n8n-Arbeitsbereich und lasse den Workflow inaktiv."
+        },
+        {
+          "h3": "Stichprobe ohne Zugangsdaten ausführen",
+          "p": "Führe Sample domain tech scans und Confirm added dependencies across 2 scans aus. Vergleiche die zwei Ergebnisse mit tech-stack-detector-ops-pack_expected_output.json: Stripe confirmed_added und Hotjar unconfirmed_change, mit 1 ignorierten fehlgeschlagenen Scan."
+        },
+        {
+          "h3": "Eigenen Export anbinden",
+          "p": "Ersetze Sample domain tech scans durch einen CSV-Reader, der pro Zeile ein Element mit domain, technology, timestamp, confidence und scan_status liefert. Nutze eigene autorisierte synthetische oder exportierte Daten und behalte die Konfidenzgrenze von 0,7 bei."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Eingebaute Beispielausgabe",
+      "p": "Die eingebaute Stichprobe für example.test enthält React als Basislinie am 17. Dezember 2026, einen fehlgeschlagenen Scan am 18. Dezember, dann Stripe und Hotjar am 19. Dezember und Stripe erneut am 20. Dezember. Stripe erscheint in zwei aufeinanderfolgenden vollständigen Scans nach der Basislinie, Hotjar nur einmal.",
+      "table_head": [
+        "Domain",
+        "Technologie",
+        "Vollständige Scans nach Basislinie",
+        "Ausgabe"
+      ],
+      "rows": [
+        [
+          "example.test",
+          "Stripe",
+          "2 aufeinanderfolgende (19. und 20. Dez.)",
+          "confirmed_added, confirming_scans 2"
+        ],
+        [
+          "example.test",
+          "Hotjar",
+          "1 (19. Dez.)",
+          "unconfirmed_change, confirming_scans 1"
+        ],
+        [
+          "example.test",
+          "Fehlgeschlagener Scan (18. Dez.)",
+          "Ignoriert",
+          "failed_scans_ignored 1"
+        ]
+      ],
+      "note": "Die Expected-Output-Datei enthält beide Zeilen für example.test. Vergleiche deinen Lauf mit tech-stack-detector-ops-pack_expected_output.json."
+    },
+    "limits_h2": "Grenzen und Umfang",
+    "honest_limits": "Für eigene Daten bindest du einen CSV-Reader mit domain, technology, timestamp, confidence und scan_status an. Kein Live-Webscanner, Crawler, Live-Feed, Zugangsdaten oder Anbieter-Integration enthalten. Alle Domains und Scan-Datensätze sind synthetisch. Öffne zuerst das V2-ZIP; das ursprüngliche Archiv bleibt als Referenz angehängt. Der Workflow ignoriert fehlgeschlagene Scans, Erkennungen unter 0,7 Konfidenz und einmalige Ergänzungen. Mit KI-Unterstützung erstellt und im Code geprüft.",
+    "labels": {
+      "meta_title": "Meta-Titel",
+      "meta_description": "Meta-Beschreibung",
+      "languages": "Sprachen",
+      "price": "Preis",
+      "product_url": "Produkt-URL",
+      "store_listing": "Store-Listing",
+      "llm_reference": "LLM-Referenz",
+      "included": "Enthalten im Download für 99 USD",
+      "limits": "Grenzen und Umfang",
+      "cta": "Kit holen",
+      "search_tags": "Such-Tags",
+      "faq": "AEO / Käufer-FAQ",
+      "subtitle": "Untertitel",
+      "store_description": "Store-Listing-Beschreibung",
+      "locale": "Locale",
+      "docs_url": "Lokalisierte Doku-URL"
+    },
+    "cta_label": "Tech Stack Detector Ops Pack für 99 USD einmalig holen",
+    "price_display": "99 USD (Einmalzahlung)",
+    "tags": [
+      "tech stack",
+      "n8n workflow",
+      "änderungen",
+      "csv datensatz",
+      "zwei-scan",
+      "stack audit",
+      "saas ops",
+      "n8n vorlage",
+      "scan filter",
+      "synthetische daten",
+      "ops paket",
+      "abhängigkeiten"
+    ],
+    "faqs": [
+      {
+        "q": "Was ist im Tech Stack Detector Ops Pack für 99 USD enthalten?",
+        "a": "Das V2-Archiv enthält einen inaktiven 3-Node-n8n-Workflow, eine synthetische CSV mit 600 Zeilen und den Spalten domain, technology, timestamp, confidence und scan_status, eine Expected-Output-JSON mit 2 Zeilen, einen Notion-Blueprint, einen ROI-Rechner und ein Setup-Playbook. Das ursprüngliche Archiv bleibt als Referenz angehängt."
+      },
+      {
+        "q": "Scannt das Pack Websites oder sendet es HTTP- oder DNS-Anfragen?",
+        "a": "Nein. Es prüft bereitgestellte CSV-Scan-Beobachtungen und sendet keine HTTP- oder DNS-Anfragen. Für Live-Erkennung nutzt du einen separaten Scanner oder Crawler und exportierst die Beobachtungen."
+      },
+      {
+        "q": "Wie funktioniert die Zwei-Scan-Bestätigung?",
+        "a": "Fehlgeschlagene Scans und Erkennungen unter 0,7 Konfidenz werden ignoriert. Der erste vollständige Scan je Domain ist die Basislinie. Eine Abhängigkeit wird nur dann confirmed_added, wenn sie in zwei aufeinanderfolgenden vollständigen Scans nach der Basislinie erscheint; einmalige Ergänzungen bleiben unconfirmed_change."
+      },
+      {
+        "q": "Welche Spalten braucht die CSV und was enthält die Stichprobe?",
+        "a": "Jede Zeile braucht domain, technology, timestamp, confidence und scan_status. Die Stichprobe hat 600 synthetische Zeilen; alle Domains und Scan-Datensätze sind synthetisch. Das eingebaute Beispiel nutzt example.test mit React, Stripe, Hotjar und einem fehlgeschlagenen Scan."
+      },
+      {
+        "q": "Was berechnet der ROI-Rechner?",
+        "a": "Zelle C6 multipliziert monatliche Datensätze mit eingesparten Minuten pro Datensatz und teilt durch 60; C7 multipliziert diese Stunden mit dem Stundensatz und zieht die monatlichen Kosten ab. Bei 600 Datensätzen, einer gesparten Minute pro Datensatz, 65 USD pro Stunde und 50 USD monatlichen Kosten ergeben sich 10 Stunden und 600 USD Nettoersparnis pro Monat."
+      },
+      {
+        "q": "Sind die 600 CSV-Zeilen echte Unternehmensdaten und ist das ursprüngliche Archiv enthalten?",
+        "a": "Nein. Alle Domains und Scan-Datensätze sind synthetisch. Das V2-Archiv ist die aktuelle Version; das ursprüngliche Archiv bleibt nur als Referenz angehängt und sein Workflow nutzt die ältere Logik für CSV-Metrik-Änderungen."
+      }
+    ]
+  },
+  "es": {
+    "code": "es",
+    "hreflang": "es",
+    "dir": "es",
+    "label": "Español",
+    "native_name": "Español",
+    "title": "Tech Stack Detector Ops Pack (kit n8n de confirmación en dos escaneos)",
+    "meta_title": "Tech Stack Detector Ops Pack | kit n8n de dos escaneos | 99 USD",
+    "meta_description": "Kit n8n offline que confirma nuevas dependencias del stack solo tras dos escaneos completos e ignora escaneos fallidos. 600 filas sintéticas, 99 USD.",
+    "product_title": "Tech Stack Detector Ops Pack: confirmación en dos escaneos para n8n, 600 filas sintéticas y calculadora ROI",
+    "subtitle": "Kit n8n offline que confirma nuevas dependencias del stack tecnológico solo tras dos escaneos completos de alta confianza e ignora los escaneos fallidos. Incluye 600 filas sintéticas, un flujo de 3 nodos, salida esperada, esquema de Notion y calculadora ROI.",
+    "summary": "Verificador offline de cambios en el stack tecnológico para n8n. Ignora escaneos fallidos y detecciones con confianza inferior a 0,7, y marca una dependencia como confirmed_added solo tras dos escaneos completos consecutivos después de la línea base. Incluye 600 filas sintéticas, salida esperada, plano de Notion y calculadora ROI. Trae tus propios datos.",
+    "hero_lede": "Verificador offline de cambios del stack tecnológico para equipos de operaciones SaaS B2B. Confirma nuevas dependencias solo tras dos escaneos completos con confianza de 0,7 o más, ignora escaneos fallidos e incluye un CSV sintético de 600 filas, dos resultados de referencia, un plano de Notion y una calculadora ROI por 99 USD una sola vez.",
+    "hero_notes": "No incluye escáner web en vivo, rastreador, feed en vivo, credenciales ni integración con proveedores. Todos los dominios y registros de escaneo son sintéticos. Creado con ayuda de IA.",
+    "what": {
+      "h2": "Qué confirma el flujo",
+      "p1": "El flujo lee una fila por observación de escaneo e ignora los escaneos fallidos y las detecciones por debajo de 0,7 de confianza. Toma el primer escaneo completo de cada dominio como línea base, marca como confirmed_added solo las dependencias que aparecen en dos escaneos completos consecutivos posteriores a la línea base y deja las apariciones de un solo escaneo como unconfirmed_change.",
+      "p2": "El ejemplo integrado devuelve dos resultados verificados para example.test: Stripe como confirmed_added con confirming_scans 2 y Hotjar como unconfirmed_change con confirming_scans 1, mientras un escaneo fallido se cuenta en failed_scans_ignored. Las 600 filas sintéticas repiten el patrón para probar la regla antes de usar tu propia exportación."
+    },
+    "inside_h2": "Qué incluye la descarga V2",
+    "whats_inside": [
+      "Flujo n8n inactivo de 3 nodos (tech-stack-detector-ops-pack_workflow_v2.json) que se ejecuta sin credenciales",
+      "600 filas sintéticas en tech-stack-detector-ops-pack_sample_600.csv con columnas domain, technology, timestamp, confidence y scan_status",
+      "Salida esperada (tech-stack-detector-ops-pack_expected_output.json) con 2 resultados verificados: confirmed_added, unconfirmed_change y failed_scans_ignored 1",
+      "Plano de Notion con vistas del Master Dashboard: Confirmed Additions, Unconfirmed Changes y Failed Scans",
+      "Calculadora ROI en hoja de cálculo con C6 = C2*C4/60 y C7 = C6*C3-C5",
+      "Playbook de configuración y archivo V2; el archivo original permanece adjunto como referencia"
+    ],
+    "steps": {
+      "h2": "Ejecutar el ejemplo integrado",
+      "items": [
+        {
+          "h3": "Abre primero el ZIP V2",
+          "p": "Usa el flujo, la muestra, la salida esperada y el playbook de V2. El archivo original solo permanece adjunto como referencia."
+        },
+        {
+          "h3": "Importa el flujo inactivo en n8n",
+          "p": "Importa tech-stack-detector-ops-pack_workflow_v2.json en tu espacio de n8n y mantenlo inactivo."
+        },
+        {
+          "h3": "Ejecuta la muestra sin credenciales",
+          "p": "Ejecuta Sample domain tech scans y Confirm added dependencies across 2 scans. Compara los dos resultados con tech-stack-detector-ops-pack_expected_output.json: Stripe confirmed_added y Hotjar unconfirmed_change, con 1 escaneo fallido ignorado."
+        },
+        {
+          "h3": "Conecta tu propia exportación",
+          "p": "Sustituye Sample domain tech scans por un lector CSV que emita un elemento por fila con domain, technology, timestamp, confidence y scan_status. Usa datos sintéticos o exportados autorizados y mantén el límite de confianza de 0,7."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Salida del ejemplo integrado",
+      "p": "La muestra integrada para example.test contiene React como línea base el 17 de diciembre de 2026, un escaneo fallido el 18 de diciembre, luego Stripe y Hotjar el 19 de diciembre y Stripe de nuevo el 20 de diciembre. Stripe aparece en dos escaneos completos consecutivos posteriores a la línea base y Hotjar aparece una sola vez.",
+      "table_head": [
+        "Dominio",
+        "Tecnología",
+        "Escaneos completos tras la línea base",
+        "Salida"
+      ],
+      "rows": [
+        [
+          "example.test",
+          "Stripe",
+          "2 consecutivos (19 y 20 dic.)",
+          "confirmed_added, confirming_scans 2"
+        ],
+        [
+          "example.test",
+          "Hotjar",
+          "1 (19 dic.)",
+          "unconfirmed_change, confirming_scans 1"
+        ],
+        [
+          "example.test",
+          "Escaneo fallido (18 dic.)",
+          "Ignorado",
+          "failed_scans_ignored 1"
+        ]
+      ],
+      "note": "El archivo de salida esperada contiene las dos filas de example.test. Compara tu ejecución con tech-stack-detector-ops-pack_expected_output.json."
+    },
+    "limits_h2": "Límites y alcance",
+    "honest_limits": "Para tus propios datos conectas un lector CSV mapeado a domain, technology, timestamp, confidence y scan_status. No incluye escáner web en vivo, rastreador, feed en vivo, credenciales ni integración con proveedores. Todos los dominios y registros de escaneo son sintéticos. Abre primero el ZIP V2; el archivo original permanece adjunto como referencia. El flujo ignora escaneos fallidos, detecciones por debajo de 0,7 de confianza y adiciones de un solo escaneo. Creado con ayuda de IA y verificado en código.",
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descripción meta",
+      "languages": "Idiomas",
+      "price": "Precio",
+      "product_url": "URL del producto",
+      "store_listing": "Ficha de tienda",
+      "llm_reference": "Referencia LLM",
+      "included": "Incluido en la descarga de 99 USD",
+      "limits": "Límites y alcance",
+      "cta": "Obtener el kit",
+      "search_tags": "Etiquetas de búsqueda",
+      "faq": "FAQ AEO / comprador",
+      "subtitle": "Subtítulo",
+      "store_description": "Descripción de la ficha de tienda",
+      "locale": "Locale",
+      "docs_url": "URL de documentación localizada"
+    },
+    "cta_label": "Obtener Tech Stack Detector Ops Pack por 99 USD",
+    "price_display": "99 USD (pago único)",
+    "tags": [
+      "tech stack",
+      "flujo n8n",
+      "cambios",
+      "csv sintético",
+      "dos escaneos",
+      "auditoría stack",
+      "ops saas",
+      "plantilla n8n",
+      "filtro de escaneo",
+      "datos sintéticos",
+      "pack ops",
+      "dependencias"
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué incluye Tech Stack Detector Ops Pack por 99 USD?",
+        "a": "El archivo V2 incluye un flujo n8n inactivo de 3 nodos, un CSV sintético de 600 filas con columnas domain, technology, timestamp, confidence y scan_status, un JSON de salida esperada con 2 filas, un plano de Notion, una calculadora ROI y un playbook de configuración. El archivo original permanece adjunto como referencia."
+      },
+      {
+        "q": "¿El pack escanea sitios web o hace peticiones HTTP o DNS?",
+        "a": "No. Revisa observaciones de escaneo en CSV que tú aportas y no hace peticiones HTTP ni DNS. Para detección en vivo, usa un detector o rastreador separado y exporta las observaciones."
+      },
+      {
+        "q": "¿Cómo funciona la confirmación en dos escaneos?",
+        "a": "Se ignoran los escaneos fallidos y las detecciones por debajo de 0,7 de confianza. El primer escaneo completo por dominio es la línea base. Una dependencia pasa a confirmed_added solo cuando aparece en dos escaneos completos consecutivos posteriores a la línea base; las adiciones de un solo escaneo quedan como unconfirmed_change."
+      },
+      {
+        "q": "¿Qué columnas necesita el CSV y qué contiene la muestra?",
+        "a": "Cada fila necesita domain, technology, timestamp, confidence y scan_status. La muestra tiene 600 filas sintéticas y todos los dominios y registros de escaneo son sintéticos. El ejemplo integrado usa example.test con React, Stripe, Hotjar y un escaneo fallido."
+      },
+      {
+        "q": "¿Qué calcula la calculadora ROI?",
+        "a": "La celda C6 multiplica los registros mensuales por los minutos ahorrados por registro y divide entre 60; C7 multiplica esas horas por la tarifa por hora y resta el coste mensual. Con 600 registros, un minuto ahorrado por registro, 65 USD por hora y 50 USD de coste mensual, devuelve 10 horas y 600 USD de ahorro neto mensual."
+      },
+      {
+        "q": "¿El CSV de 600 filas son datos reales de empresas y se incluye el archivo original?",
+        "a": "No. Todos los dominios y registros de escaneo son sintéticos. El archivo V2 es la versión actual; el archivo original permanece adjunto solo como referencia y su flujo usa la lógica anterior de cambios métricos en CSV."
+      }
+    ]
+  },
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "dir": "fr",
+    "label": "Français",
+    "native_name": "Français",
+    "title": "Tech Stack Detector Ops Pack (kit n8n de confirmation sur deux analyses)",
+    "meta_title": "Tech Stack Detector Ops Pack | kit n8n deux analyses | 99 USD",
+    "meta_description": "Kit n8n hors ligne qui confirme les dépendances de la stack après deux analyses complètes et ignore les analyses échouées. 600 lignes synthétiques, 99 USD.",
+    "product_title": "Tech Stack Detector Ops Pack : confirmation sur deux analyses pour n8n, 600 lignes synthétiques et calculateur ROI",
+    "subtitle": "Kit n8n hors ligne qui confirme les nouvelles dépendances de la stack technique seulement après deux analyses complètes à haute confiance et ignore les analyses échouées. Comprend 600 lignes synthétiques, un workflow à 3 nœuds, une sortie attendue, un plan Notion et un calculateur ROI.",
+    "summary": "Vérificateur hors ligne des changements de stack technique pour n8n. Ignore les analyses échouées et les détections sous 0,7 de confiance, et marque une dépendance confirmed_added seulement après deux analyses complètes consécutives après la référence. Comprend 600 lignes synthétiques, la sortie attendue, un plan Notion et un calculateur ROI. Utilisez vos propres données.",
+    "hero_lede": "Vérificateur hors ligne des changements de stack technique pour les équipes ops SaaS B2B. Confirme les nouvelles dépendances seulement après deux analyses complètes à 0,7 de confiance ou plus, ignore les analyses échouées et inclut un CSV synthétique de 600 lignes, deux résultats de référence, un plan Notion et un calculateur ROI pour 99 USD en paiement unique.",
+    "hero_notes": "Aucun scanner web en direct, crawler, flux en direct, identifiant ou intégration fournisseur n'est inclus. Tous les domaines et enregistrements d'analyse sont synthétiques. Créé avec l'aide de l'IA.",
+    "what": {
+      "h2": "Ce que le workflow confirme",
+      "p1": "Le workflow lit une ligne par observation d'analyse et ignore les analyses échouées ainsi que les détections sous 0,7 de confiance. Il utilise la première analyse complète de chaque domaine comme référence, marque confirmed_added uniquement les dépendances présentes dans deux analyses complètes consécutives après la référence, et laisse les ajouts vus une seule fois en unconfirmed_change.",
+      "p2": "L'exemple intégré renvoie deux résultats vérifiés pour example.test : Stripe en confirmed_added avec confirming_scans 2 et Hotjar en unconfirmed_change avec confirming_scans 1, tandis qu'une analyse échouée est comptée dans failed_scans_ignored. Les 600 lignes synthétiques reprennent le motif pour tester la règle avant d'utiliser votre propre export."
+    },
+    "inside_h2": "Ce que contient le téléchargement V2",
+    "whats_inside": [
+      "Workflow n8n inactif à 3 nœuds (tech-stack-detector-ops-pack_workflow_v2.json) qui fonctionne sans identifiants",
+      "600 lignes synthétiques dans tech-stack-detector-ops-pack_sample_600.csv avec les colonnes domain, technology, timestamp, confidence et scan_status",
+      "Sortie attendue (tech-stack-detector-ops-pack_expected_output.json) avec 2 résultats vérifiés : confirmed_added, unconfirmed_change et failed_scans_ignored 1",
+      "Plan Notion avec les vues du tableau de bord Master : Confirmed Additions, Unconfirmed Changes et Failed Scans",
+      "Calculateur ROI tableur avec C6 = C2*C4/60 et C7 = C6*C3-C5",
+      "Playbook d'installation et archive V2 ; l'archive d'origine reste jointe pour référence"
+    ],
+    "steps": {
+      "h2": "Exécuter l'exemple intégré",
+      "items": [
+        {
+          "h3": "Ouvrir d'abord l'archive ZIP V2",
+          "p": "Utilisez le workflow, l'échantillon, la sortie attendue et le playbook V2. L'archive d'origine reste jointe uniquement pour référence."
+        },
+        {
+          "h3": "Importer le workflow inactif dans n8n",
+          "p": "Importez tech-stack-detector-ops-pack_workflow_v2.json dans votre espace n8n et laissez-le inactif."
+        },
+        {
+          "h3": "Exécuter l'échantillon sans identifiants",
+          "p": "Exécutez Sample domain tech scans puis Confirm added dependencies across 2 scans. Comparez les deux résultats avec tech-stack-detector-ops-pack_expected_output.json : Stripe confirmed_added et Hotjar unconfirmed_change, avec 1 analyse échouée ignorée."
+        },
+        {
+          "h3": "Brancher votre propre export",
+          "p": "Remplacez Sample domain tech scans par un lecteur CSV qui émet un élément par ligne avec domain, technology, timestamp, confidence et scan_status. Utilisez des données synthétiques ou exportées autorisées et conservez le seuil de confiance de 0,7."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Sortie de l'exemple intégré",
+      "p": "L'échantillon intégré pour example.test contient React en référence le 17 décembre 2026, une analyse échouée le 18 décembre, puis Stripe et Hotjar le 19 décembre et Stripe de nouveau le 20 décembre. Stripe apparaît dans deux analyses complètes consécutives après la référence, Hotjar une seule fois.",
+      "table_head": [
+        "Domaine",
+        "Technologie",
+        "Analyses complètes après référence",
+        "Sortie"
+      ],
+      "rows": [
+        [
+          "example.test",
+          "Stripe",
+          "2 consécutives (19 et 20 déc.)",
+          "confirmed_added, confirming_scans 2"
+        ],
+        [
+          "example.test",
+          "Hotjar",
+          "1 (19 déc.)",
+          "unconfirmed_change, confirming_scans 1"
+        ],
+        [
+          "example.test",
+          "Analyse échouée (18 déc.)",
+          "Ignorée",
+          "failed_scans_ignored 1"
+        ]
+      ],
+      "note": "Le fichier de sortie attendue contient les deux lignes pour example.test. Comparez votre exécution avec tech-stack-detector-ops-pack_expected_output.json."
+    },
+    "limits_h2": "Limites et périmètre",
+    "honest_limits": "Pour vos propres données, branchez un lecteur CSV mappé sur domain, technology, timestamp, confidence et scan_status. Aucun scanner web en direct, crawler, flux en direct, identifiant ou intégration fournisseur n'est inclus. Tous les domaines et enregistrements d'analyse sont synthétiques. Ouvrez d'abord l'archive ZIP V2 ; l'archive d'origine reste jointe pour référence. Le workflow ignore les analyses échouées, les détections sous 0,7 de confiance et les ajouts vus une seule fois. Créé avec l'aide de l'IA et vérifié dans le code.",
+    "labels": {
+      "meta_title": "Titre meta",
+      "meta_description": "Description meta",
+      "languages": "Langues",
+      "price": "Prix",
+      "product_url": "URL du produit",
+      "store_listing": "Fiche boutique",
+      "llm_reference": "Référence LLM",
+      "included": "Inclus dans le téléchargement à 99 USD",
+      "limits": "Limites et périmètre",
+      "cta": "Obtenir le kit",
+      "search_tags": "Tags de recherche",
+      "faq": "FAQ AEO / acheteur",
+      "subtitle": "Sous-titre",
+      "store_description": "Description de la fiche boutique",
+      "locale": "Locale",
+      "docs_url": "URL de la documentation localisée"
+    },
+    "cta_label": "Obtenir le Tech Stack Detector Ops Pack pour 99 USD",
+    "price_display": "99 USD (paiement unique)",
+    "tags": [
+      "tech stack",
+      "workflow n8n",
+      "changements",
+      "jeu csv",
+      "deux analyses",
+      "audit stack",
+      "ops saas",
+      "modèle n8n",
+      "filtre scans",
+      "données synthétiques",
+      "pack ops",
+      "dépendances"
+    ],
+    "faqs": [
+      {
+        "q": "Que comprend Tech Stack Detector Ops Pack à 99 USD ?",
+        "a": "L'archive V2 comprend un workflow n8n inactif à 3 nœuds, un CSV synthétique de 600 lignes avec les colonnes domain, technology, timestamp, confidence et scan_status, une sortie attendue JSON de 2 lignes, un plan Notion, un calculateur ROI et un playbook d'installation. L'archive d'origine reste jointe pour référence."
+      },
+      {
+        "q": "Le pack scanne-t-il des sites web ou envoie-t-il des requêtes HTTP ou DNS ?",
+        "a": "Non. Il examine les observations d'analyse CSV que vous fournissez et n'envoie aucune requête HTTP ou DNS. Pour une détection en direct, utilisez un scanner ou un crawler séparé et exportez les observations."
+      },
+      {
+        "q": "Comment fonctionne la confirmation sur deux analyses ?",
+        "a": "Les analyses échouées et les détections sous 0,7 de confiance sont ignorées. La première analyse complète de chaque domaine sert de référence. Une dépendance devient confirmed_added seulement lorsqu'elle apparaît dans deux analyses complètes consécutives après la référence ; les ajouts vus une seule fois restent unconfirmed_change."
+      },
+      {
+        "q": "Quelles colonnes faut-il dans le CSV et que contient l'échantillon ?",
+        "a": "Chaque ligne a besoin de domain, technology, timestamp, confidence et scan_status. L'échantillon compte 600 lignes synthétiques et tous les domaines et enregistrements d'analyse sont synthétiques. L'exemple intégré utilise example.test avec React, Stripe, Hotjar et une analyse échouée."
+      },
+      {
+        "q": "Que calcule le calculateur ROI ?",
+        "a": "La cellule C6 multiplie les enregistrements mensuels par les minutes économisées par enregistrement puis divise par 60 ; C7 multiplie ces heures par le tarif horaire et soustrait le coût mensuel. Avec 600 enregistrements, une minute économisée par enregistrement, 65 USD par heure et 50 USD de coût mensuel, il renvoie 10 heures et 600 USD d'économie nette mensuelle."
+      },
+      {
+        "q": "Le CSV de 600 lignes contient-il de vraies données d'entreprise et l'archive d'origine est-elle incluse ?",
+        "a": "Non. Tous les domaines et enregistrements d'analyse sont synthétiques. L'archive V2 est la version actuelle ; l'archive d'origine reste jointe uniquement pour référence et son workflow utilise l'ancienne logique de changement de métriques CSV."
+      }
+    ]
+  },
+  "pt-BR": {
+    "code": "pt-BR",
+    "hreflang": "pt-BR",
+    "dir": "pt-br",
+    "label": "Português (BR)",
+    "native_name": "Português (BR)",
+    "title": "Tech Stack Detector Ops Pack (kit n8n de confirmação em dois scans)",
+    "meta_title": "Tech Stack Detector Ops Pack | kit n8n dois scans | 99 USD",
+    "meta_description": "Kit n8n offline que confirma novas dependências da stack só após dois scans completos de alta confiança e ignora scans com falha. 600 linhas sintéticas, 99 USD.",
+    "product_title": "Tech Stack Detector Ops Pack: confirmação em dois scans para n8n, 600 linhas sintéticas e calculadora de ROI",
+    "subtitle": "Kit n8n offline que confirma novas dependências da stack só após dois scans completos de alta confiança e ignora scans com falha. Inclui 600 linhas sintéticas, workflow de 3 nós, saída esperada, esboço no Notion e calculadora de ROI.",
+    "summary": "Verificador offline de mudanças na stack tecnológica para n8n. Ignora scans com falha e detecções abaixo de 0,7 de confiança, e marca uma dependência como confirmed_added somente após dois scans completos consecutivos após a linha de base. Inclui 600 linhas sintéticas, saída esperada, blueprint do Notion e calculadora de ROI. Use seus próprios dados.",
+    "hero_lede": "Verificador offline de mudanças na stack tecnológica para equipes de ops SaaS B2B. Confirma novas dependências somente após dois scans completos com confiança de 0,7 ou mais, ignora scans com falha e inclui CSV sintético de 600 linhas, dois resultados de referência, blueprint do Notion e calculadora de ROI por 99 USD uma única vez.",
+    "hero_notes": "Não inclui scanner web ao vivo, crawler, feed ao vivo, credenciais ou integração com fornecedor. Todos os domínios e registros de scan são sintéticos. Criado com auxílio de IA.",
+    "what": {
+      "h2": "O que o workflow confirma",
+      "p1": "O workflow lê uma linha por observação de scan e ignora scans com falha e detecções abaixo de 0,7 de confiança. Trata o primeiro scan completo de cada domínio como linha de base, marca como confirmed_added apenas dependências presentes em dois scans completos consecutivos após a linha de base e deixa adições vistas uma única vez como unconfirmed_change.",
+      "p2": "O exemplo integrado retorna dois resultados verificados para example.test: Stripe como confirmed_added com confirming_scans 2 e Hotjar como unconfirmed_change com confirming_scans 1, enquanto um scan com falha é contado em failed_scans_ignored. As 600 linhas sintéticas repetem o padrão para testar a regra antes de usar sua própria exportação."
+    },
+    "inside_h2": "O que vem no download V2",
+    "whats_inside": [
+      "Workflow n8n inativo de 3 nós (tech-stack-detector-ops-pack_workflow_v2.json) que roda sem credenciais",
+      "600 linhas sintéticas em tech-stack-detector-ops-pack_sample_600.csv com colunas domain, technology, timestamp, confidence e scan_status",
+      "Saída esperada (tech-stack-detector-ops-pack_expected_output.json) com 2 resultados verificados: confirmed_added, unconfirmed_change e failed_scans_ignored 1",
+      "Blueprint do Notion com visualizações do Master Dashboard: Confirmed Additions, Unconfirmed Changes e Failed Scans",
+      "Calculadora de ROI em planilha com C6 = C2*C4/60 e C7 = C6*C3-C5",
+      "Playbook de configuração e arquivo V2; o arquivo original permanece anexado para referência"
+    ],
+    "steps": {
+      "h2": "Rodar o exemplo integrado",
+      "items": [
+        {
+          "h3": "Abra o ZIP V2 primeiro",
+          "p": "Use o workflow, a amostra, a saída esperada e o playbook V2. O arquivo original permanece anexado apenas para referência."
+        },
+        {
+          "h3": "Importe o workflow inativo no n8n",
+          "p": "Importe tech-stack-detector-ops-pack_workflow_v2.json para seu workspace n8n e mantenha-o inativo."
+        },
+        {
+          "h3": "Rode a amostra sem credenciais",
+          "p": "Execute Sample domain tech scans e depois Confirm added dependencies across 2 scans. Compare os dois resultados com tech-stack-detector-ops-pack_expected_output.json: Stripe confirmed_added e Hotjar unconfirmed_change, com 1 scan com falha ignorado."
+        },
+        {
+          "h3": "Conecte sua própria exportação",
+          "p": "Substitua Sample domain tech scans por um leitor CSV que emita um item por linha com domain, technology, timestamp, confidence e scan_status. Use dados sintéticos ou exportados autorizados e mantenha o limite de confiança de 0,7."
+        }
+      ]
+    },
+    "example": {
+      "h2": "Saída do exemplo integrado",
+      "p": "A amostra integrada para example.test contém React como linha de base em 17 de dezembro de 2026, um scan com falha em 18 de dezembro, depois Stripe e Hotjar em 19 de dezembro e Stripe novamente em 20 de dezembro. Stripe aparece em dois scans completos consecutivos após a linha de base; Hotjar aparece uma vez.",
+      "table_head": [
+        "Domínio",
+        "Tecnologia",
+        "Scans completos após linha de base",
+        "Saída"
+      ],
+      "rows": [
+        [
+          "example.test",
+          "Stripe",
+          "2 consecutivos (19 e 20 dez.)",
+          "confirmed_added, confirming_scans 2"
+        ],
+        [
+          "example.test",
+          "Hotjar",
+          "1 (19 dez.)",
+          "unconfirmed_change, confirming_scans 1"
+        ],
+        [
+          "example.test",
+          "Scan com falha (18 dez.)",
+          "Ignorado",
+          "failed_scans_ignored 1"
+        ]
+      ],
+      "note": "O arquivo de saída esperada contém as duas linhas de example.test. Compare sua execução com tech-stack-detector-ops-pack_expected_output.json."
+    },
+    "limits_h2": "Limites e escopo",
+    "honest_limits": "Para seus próprios dados, conecte um leitor CSV mapeado para domain, technology, timestamp, confidence e scan_status. Não inclui scanner web ao vivo, crawler, feed ao vivo, credenciais ou integração com fornecedor. Todos os domínios e registros de scan são sintéticos. Abra o ZIP V2 primeiro; o arquivo original permanece anexado para referência. O workflow ignora scans com falha, detecções abaixo de 0,7 de confiança e adições vistas uma única vez. Criado com auxílio de IA e verificado em código.",
+    "labels": {
+      "meta_title": "Título meta",
+      "meta_description": "Descrição meta",
+      "languages": "Idiomas",
+      "price": "Preço",
+      "product_url": "URL do produto",
+      "store_listing": "Listagem na loja",
+      "llm_reference": "Referência LLM",
+      "included": "Incluído no download de 99 USD",
+      "limits": "Limites e escopo",
+      "cta": "Obter o kit",
+      "search_tags": "Tags de busca",
+      "faq": "FAQ AEO / comprador",
+      "subtitle": "Subtítulo",
+      "store_description": "Descrição da listagem na loja",
+      "locale": "Locale",
+      "docs_url": "URL da documentação localizada"
+    },
+    "cta_label": "Obter o Tech Stack Detector Ops Pack por 99 USD",
+    "price_display": "99 USD (pagamento único)",
+    "tags": [
+      "tech stack",
+      "workflow n8n",
+      "mudanças",
+      "base csv",
+      "dois scans",
+      "auditoria stack",
+      "ops saas",
+      "modelo n8n",
+      "filtro de scan",
+      "dados sintéticos",
+      "pacote ops",
+      "dependências"
+    ],
+    "faqs": [
+      {
+        "q": "O que está incluído no Tech Stack Detector Ops Pack por 99 USD?",
+        "a": "O arquivo V2 inclui um workflow n8n inativo de 3 nós, um CSV sintético de 600 linhas com colunas domain, technology, timestamp, confidence e scan_status, um JSON de saída esperada com 2 linhas, um blueprint do Notion, uma calculadora de ROI e um playbook de configuração. O arquivo original permanece anexado para referência."
+      },
+      {
+        "q": "O pacote escaneia sites ou faz requisições HTTP ou DNS?",
+        "a": "Não. Ele revisa observações de scan em CSV fornecidas por você e não faz requisições HTTP nem DNS. Para detecção ao vivo, use um scanner ou crawler separado e exporte as observações."
+      },
+      {
+        "q": "Como funciona a confirmação em dois scans?",
+        "a": "Scans com falha e detecções abaixo de 0,7 de confiança são ignorados. O primeiro scan completo de cada domínio é a linha de base. Uma dependência se torna confirmed_added somente quando aparece em dois scans completos consecutivos após a linha de base; adições vistas uma única vez permanecem unconfirmed_change."
+      },
+      {
+        "q": "Quais colunas o CSV precisa e o que contém a amostra?",
+        "a": "Cada linha precisa de domain, technology, timestamp, confidence e scan_status. A amostra tem 600 linhas sintéticas e todos os domínios e registros de scan são sintéticos. O exemplo integrado usa example.test com React, Stripe, Hotjar e um scan com falha."
+      },
+      {
+        "q": "O que a calculadora de ROI calcula?",
+        "a": "A célula C6 multiplica registros mensais por minutos economizados por registro e divide por 60; C7 multiplica essas horas pela taxa horária e subtrai o custo mensal. Com 600 registros, um minuto economizado por registro, 65 USD por hora e 50 USD de custo mensal, retorna 10 horas e 600 USD de economia líquida mensal."
+      },
+      {
+        "q": "O CSV de 600 linhas são dados reais de empresas e o arquivo original está incluído?",
+        "a": "Não. Todos os domínios e registros de scan são sintéticos. O arquivo V2 é a versão atual; o arquivo original permanece anexado apenas para referência e seu workflow usa a lógica anterior de mudança de métricas em CSV."
+      }
+    ]
+  },
+  "ja": {
+    "code": "ja",
+    "hreflang": "ja",
+    "dir": "ja",
+    "label": "日本語",
+    "native_name": "日本語",
+    "title": "Tech Stack Detector Ops Pack（n8n 2回スキャン確認キット）",
+    "meta_title": "Tech Stack Detector Ops Pack | n8n 2回スキャン確認 | 99 USD",
+    "meta_description": "2回の完全スキャンと高信頼度が揃った時だけ新しい技術スタック依存関係を確定し、失敗スキャンを無視するオフラインn8nキット。合成データ600行、99 USD。",
+    "product_title": "Tech Stack Detector Ops Pack：n8n向け2回スキャン確認、合成データ600行、ROI計算付き",
+    "subtitle": "2回の完全スキャンと高信頼度が揃った時だけ新しい技術スタック依存関係を確定し、失敗スキャンを無視するオフラインn8nキット。合成データ600行、3ノードのワークフロー、期待出力、Notion構成、ROI計算を含みます。",
+    "summary": "n8n向けのオフライン技術スタック変更検証キットです。失敗スキャンと信頼度0.7未満の検出を無視し、ベースライン後の連続する2回の完全スキャンで確認できた依存関係だけをconfirmed_addedにします。合成データ600行、期待出力、Notion構成、ROI計算を含みます。自社データを持ち込んで使えます。",
+    "hero_lede": "B2B SaaS運用チーム向けの、オフラインn8n技術スタック変更検証キットです。信頼度0.7以上の完全スキャンを2回確認してから新しい依存関係を確定し、失敗スキャンを無視します。合成CSV 600行、検証用の出力2件、Notion構成、ROI計算を含み、99 USDの一回払いです。",
+    "hero_notes": "ライブのウェブスキャナー、クローラー、ライブフィード、認証情報、ベンダー連携は含みません。すべてのドメインとスキャン記録は合成データです。AIの支援を受けて作成しています。",
+    "what": {
+      "h2": "ワークフローが確定する内容",
+      "p1": "ワークフローはスキャン観測ごとに1行を読み込み、失敗スキャンと信頼度0.7未満の検出を無視します。ドメインごとの最初の完全スキャンをベースラインとし、ベースライン後の連続する2回の完全スキャンに現れた依存関係だけをconfirmed_addedにします。1回だけ現れた追加はunconfirmed_changeのままです。",
+      "p2": "組み込みサンプルはexample.testについて2件の検証済み結果を返します。Stripeはconfirming_scans 2のconfirmed_added、Hotjarはconfirming_scans 1のunconfirmed_changeで、失敗スキャン1件はfailed_scans_ignoredに数えられます。合成データ600行でも同じパターンを繰り返すため、自社データを接続する前にルールをテストできます。"
+    },
+    "inside_h2": "V2ダウンロードに含まれるもの",
+    "whats_inside": [
+      "認証情報なしで動作する非アクティブな3ノードn8nワークフロー（tech-stack-detector-ops-pack_workflow_v2.json）",
+      "domain、technology、timestamp、confidence、scan_status列を持つ合成データ600行（tech-stack-detector-ops-pack_sample_600.csv）",
+      "confirmed_added、unconfirmed_change、failed_scans_ignored 1の検証済み2件を含む期待出力（tech-stack-detector-ops-pack_expected_output.json）",
+      "Master DashboardのビューConfirmed Additions、Unconfirmed Changes、Failed Scansを含むNotion構成",
+      "C6 = C2*C4/60、C7 = C6*C3-C5を使うスプレッドシートROI計算",
+      "セットアッププレイブックとV2アーカイブ。元のアーカイブは参照用として同梱されます"
+    ],
+    "steps": {
+      "h2": "組み込みサンプルを実行する",
+      "items": [
+        {
+          "h3": "まずV2のZIPを開く",
+          "p": "V2のワークフロー、サンプル、期待出力、プレイブックを使用します。元のアーカイブは参照用としてのみ同梱されています。"
+        },
+        {
+          "h3": "非アクティブなワークフローをn8nにインポートする",
+          "p": "tech-stack-detector-ops-pack_workflow_v2.jsonをn8nワークスペースにインポートし、非アクティブのままにします。"
+        },
+        {
+          "h3": "認証情報なしでサンプルを実行する",
+          "p": "Sample domain tech scansとConfirm added dependencies across 2 scansを実行します。結果2件をtech-stack-detector-ops-pack_expected_output.jsonと比べます。Stripeはconfirmed_added、Hotjarはunconfirmed_changeで、失敗スキャン1件が無視されます。"
+        },
+        {
+          "h3": "自社のエクスポートを接続する",
+          "p": "Sample domain tech scansを、1行につきdomain、technology、timestamp、confidence、scan_statusを持つ1アイテムを出力するCSVリーダーに置き換えます。権限のある合成データまたはエクスポートデータを使い、信頼度の下限0.7を維持します。"
+        }
+      ]
+    },
+    "example": {
+      "h2": "組み込みサンプルの出力",
+      "p": "example.testの組み込みサンプルには、2026年12月17日のReactベースライン、12月18日の失敗スキャン1件、12月19日のStripeとHotjar、12月20日のStripeが含まれます。Stripeはベースライン後の連続する2回の完全スキャンに現れ、Hotjarは1回だけ現れます。",
+      "table_head": [
+        "ドメイン",
+        "技術",
+        "ベースライン後の完全スキャン",
+        "出力"
+      ],
+      "rows": [
+        [
+          "example.test",
+          "Stripe",
+          "連続2回（12月19日・20日）",
+          "confirmed_added, confirming_scans 2"
+        ],
+        [
+          "example.test",
+          "Hotjar",
+          "1回（12月19日）",
+          "unconfirmed_change, confirming_scans 1"
+        ],
+        [
+          "example.test",
+          "失敗スキャン（12月18日）",
+          "無視",
+          "failed_scans_ignored 1"
+        ]
+      ],
+      "note": "期待出力ファイルにはexample.testの2行が含まれます。実行結果をtech-stack-detector-ops-pack_expected_output.jsonと比較してください。"
+    },
+    "limits_h2": "制限と範囲",
+    "honest_limits": "自社データにはdomain、technology、timestamp、confidence、scan_statusを対応付けたCSVリーダーを接続します。ライブのウェブスキャナー、クローラー、ライブフィード、認証情報、ベンダー連携は含みません。すべてのドメインとスキャン記録は合成データです。まずV2のZIPを開いてください。元のアーカイブは参照用として同梱されています。ワークフローは失敗スキャン、信頼度0.7未満の検出、1回だけの追加を無視します。AIの支援を受けて作成し、コードで検証しています。",
+    "labels": {
+      "meta_title": "メタタイトル",
+      "meta_description": "メタ説明",
+      "languages": "言語",
+      "price": "価格",
+      "product_url": "製品URL",
+      "store_listing": "ストア掲載",
+      "llm_reference": "LLMリファレンス",
+      "included": "99 USDのダウンロードに含まれるもの",
+      "limits": "制限と範囲",
+      "cta": "キットを入手",
+      "search_tags": "検索タグ",
+      "faq": "AEO / 購入者FAQ",
+      "subtitle": "サブタイトル",
+      "store_description": "ストア掲載の説明",
+      "locale": "ロケール",
+      "docs_url": "ローカライズ版ドキュメントURL"
+    },
+    "cta_label": "Tech Stack Detector Ops Packを99 USDで入手",
+    "price_display": "99 USD（一回払い）",
+    "tags": [
+      "テックスタック",
+      "n8n ワークフロー",
+      "変更検出",
+      "CSVデータ",
+      "2回スキャン",
+      "スタック監査",
+      "SaaS運用",
+      "n8n テンプレート",
+      "失敗スキャン",
+      "合成データ",
+      "運用パック",
+      "依存関係"
+    ],
+    "faqs": [
+      {
+        "q": "Tech Stack Detector Ops Pack（99 USD）には何が含まれますか？",
+        "a": "V2アーカイブには、非アクティブな3ノードn8nワークフロー、domain、technology、timestamp、confidence、scan_status列を持つ合成CSV 600行、2行の期待出力JSON、Notion構成、ROI計算、セットアッププレイブックが含まれます。元のアーカイブは参照用として同梱されています。"
+      },
+      {
+        "q": "このパックはウェブサイトをスキャンしたり、HTTPやDNSリクエストを行いますか？",
+        "a": "いいえ。提供されたCSVのスキャン観測を確認するだけで、HTTPやDNSリクエストは行いません。ライブ検出には別のスキャナーやクローラーを使い、観測データをエクスポートしてください。"
+      },
+      {
+        "q": "2回スキャン確認のルールはどう動きますか？",
+        "a": "失敗スキャンと信頼度0.7未満の検出は無視します。ドメインごとの最初の完全スキャンがベースラインです。依存関係は、ベースライン後の連続する2回の完全スキャンに現れた場合だけconfirmed_addedになります。1回だけの追加はunconfirmed_changeのままです。"
+      },
+      {
+        "q": "CSVにはどの列が必要で、サンプルには何が入っていますか？",
+        "a": "各行にはdomain、technology、timestamp、confidence、scan_statusが必要です。サンプルは合成データ600行で、すべてのドメインとスキャン記録は合成データです。組み込みデモはexample.testでReact、Stripe、Hotjar、失敗スキャン1件を使います。"
+      },
+      {
+        "q": "ROI計算は何を計算しますか？",
+        "a": "セルC6は月間レコード数に1レコード当たりの節約分を掛けて60で割ります。C7はその時間に時給を掛けて月額コストを引きます。600レコード、1レコード当たり1分節約、時給65 USD、月額コスト50 USDの場合、10時間と月間純節約600 USDを返します。"
+      },
+      {
+        "q": "600行のCSVは実在企業のデータですか？また元のアーカイブは含まれますか？",
+        "a": "いいえ。すべてのドメインとスキャン記録は合成データです。V2アーカイブが現行版で、元のアーカイブは参照用としてのみ同梱されています。元のワークフローは以前のCSV指標変更ロジックを使っています。"
+      }
+    ]
+  },
+  "ko": {
+    "code": "ko",
+    "hreflang": "ko",
+    "dir": "ko",
+    "label": "한국어",
+    "native_name": "한국어",
+    "title": "Tech Stack Detector Ops Pack (n8n 2회 스캔 확인 키트)",
+    "meta_title": "Tech Stack Detector Ops Pack | n8n 2회 스캔 확인 | 99 USD",
+    "meta_description": "두 번의 전체 스캔과 높은 신뢰도가 확인된 경우에만 새 기술 스택 종속성을 확정하고 실패한 스캔을 무시하는 오프라인 n8n 키트. 합성 데이터 600행, 99 USD.",
+    "product_title": "Tech Stack Detector Ops Pack: n8n 2회 스캔 확인, 합성 데이터 600행 및 ROI 계산기",
+    "subtitle": "두 번의 전체 스캔과 높은 신뢰도가 확인된 경우에만 새 기술 스택 종속성을 확정하고 실패한 스캔을 무시하는 오프라인 n8n 키트입니다. 합성 데이터 600행, 3노드 워크플로, 예상 출력, Notion 개요, ROI 계산기를 포함합니다.",
+    "summary": "n8n용 오프라인 기술 스택 변경 검증 키트입니다. 실패한 스캔과 신뢰도 0.7 미만 감지를 무시하며, 기준선 이후 연속된 두 번의 완전한 스캔에 나타난 종속성만 confirmed_added로 표시합니다. 합성 데이터 600행, 예상 출력, Notion 청사진, ROI 계산기를 포함합니다. 자체 데이터를 가져와 사용할 수 있습니다.",
+    "hero_lede": "B2B SaaS 운영 팀을 위한 오프라인 n8n 기술 스택 변경 검증 키트입니다. 신뢰도 0.7 이상의 완전한 스캔 두 번을 확인한 뒤 새 종속성을 확정하고 실패한 스캔을 무시합니다. 합성 CSV 600행, 참조 결과 2건, Notion 개요, ROI 계산기를 포함하며 99 USD 일회성 결제입니다.",
+    "hero_notes": "실시간 웹 스캐너, 크롤러, 실시간 피드, 자격 증명 또는 공급업체 연동은 포함되지 않습니다. 모든 도메인과 스캔 기록은 합성 데이터입니다. AI의 도움을 받아 작성했습니다.",
+    "what": {
+      "h2": "워크플로가 확정하는 내용",
+      "p1": "워크플로는 스캔 관측당 한 행을 읽고 실패한 스캔과 신뢰도 0.7 미만 감지를 무시합니다. 도메인별 첫 번째 완전한 스캔을 기준선으로 삼고, 기준선 이후 연속된 두 번의 완전한 스캔에 나타난 종속성만 confirmed_added로 표시하며, 한 번만 나타난 추가는 unconfirmed_change로 남깁니다.",
+      "p2": "내장 예시는 example.test에 대해 검증된 결과 2건을 반환합니다. Stripe는 confirming_scans 2의 confirmed_added, Hotjar는 confirming_scans 1의 unconfirmed_change이며, 실패한 스캔 1건은 failed_scans_ignored에 집계됩니다. 합성 데이터 600행에서도 같은 패턴을 반복하므로 자체 데이터를 연결하기 전에 규칙을 시험할 수 있습니다."
+    },
+    "inside_h2": "V2 다운로드에 포함된 항목",
+    "whats_inside": [
+      "자격 증명 없이 실행되는 비활성 3노드 n8n 워크플로(tech-stack-detector-ops-pack_workflow_v2.json)",
+      "domain, technology, timestamp, confidence, scan_status 열이 있는 합성 데이터 600행(tech-stack-detector-ops-pack_sample_600.csv)",
+      "검증된 결과 2건(confirmed_added, unconfirmed_change, failed_scans_ignored 1)이 담긴 예상 출력(tech-stack-detector-ops-pack_expected_output.json)",
+      "Master Dashboard 보기 Confirmed Additions, Unconfirmed Changes, Failed Scans가 포함된 Notion 청사진",
+      "C6 = C2*C4/60, C7 = C6*C3-C5 공식을 사용하는 스프레드시트 ROI 계산기",
+      "설정 플레이북과 V2 아카이브. 원본 아카이브는 참조용으로 함께 첨부됩니다"
+    ],
+    "steps": {
+      "h2": "내장 샘플 실행하기",
+      "items": [
+        {
+          "h3": "먼저 V2 ZIP 열기",
+          "p": "V2 워크플로, 샘플, 예상 출력, 플레이북을 사용하세요. 원본 아카이브는 참조용으로만 함께 첨부되어 있습니다."
+        },
+        {
+          "h3": "비활성 워크플로를 n8n에 가져오기",
+          "p": "tech-stack-detector-ops-pack_workflow_v2.json을 n8n 작업 공간에 가져오고 비활성 상태로 둡니다."
+        },
+        {
+          "h3": "자격 증명 없이 샘플 실행하기",
+          "p": "Sample domain tech scans와 Confirm added dependencies across 2 scans를 실행합니다. 결과 2건을 tech-stack-detector-ops-pack_expected_output.json과 비교하세요. Stripe는 confirmed_added, Hotjar는 unconfirmed_change이며 실패한 스캔 1건은 무시됩니다."
+        },
+        {
+          "h3": "자체 내보내기 연결하기",
+          "p": "Sample domain tech scans를 행마다 domain, technology, timestamp, confidence, scan_status가 있는 항목 하나를 출력하는 CSV 리더로 바꿉니다. 권한이 있는 합성 또는 내보낸 데이터를 사용하고 신뢰도 하한 0.7을 유지하세요."
+        }
+      ]
+    },
+    "example": {
+      "h2": "내장 샘플 출력",
+      "p": "example.test의 내장 샘플에는 2026년 12월 17일 React 기준선, 12월 18일 실패한 스캔 1건, 12월 19일 Stripe와 Hotjar, 12월 20일 Stripe가 포함됩니다. Stripe는 기준선 이후 연속된 두 번의 완전한 스캔에 나타나고 Hotjar는 한 번만 나타납니다.",
+      "table_head": [
+        "도메인",
+        "기술",
+        "기준선 이후 완전한 스캔",
+        "출력"
+      ],
+      "rows": [
+        [
+          "example.test",
+          "Stripe",
+          "연속 2회(12월 19일, 20일)",
+          "confirmed_added, confirming_scans 2"
+        ],
+        [
+          "example.test",
+          "Hotjar",
+          "1회(12월 19일)",
+          "unconfirmed_change, confirming_scans 1"
+        ],
+        [
+          "example.test",
+          "실패한 스캔(12월 18일)",
+          "무시됨",
+          "failed_scans_ignored 1"
+        ]
+      ],
+      "note": "예상 출력 파일에는 example.test의 두 행이 들어 있습니다. 실행 결과를 tech-stack-detector-ops-pack_expected_output.json과 비교하세요."
+    },
+    "limits_h2": "제한과 범위",
+    "honest_limits": "자체 데이터에는 domain, technology, timestamp, confidence, scan_status에 매핑된 CSV 리더를 연결해야 합니다. 실시간 웹 스캐너, 크롤러, 실시간 피드, 자격 증명 또는 공급업체 연동은 포함되지 않습니다. 모든 도메인과 스캔 기록은 합성 데이터입니다. 먼저 V2 ZIP을 여세요. 원본 아카이브는 참조용으로 함께 첨부되어 있습니다. 워크플로는 실패한 스캔, 신뢰도 0.7 미만 감지, 한 번만 나타난 추가를 무시합니다. AI의 도움을 받아 작성하고 코드로 검증했습니다.",
+    "labels": {
+      "meta_title": "메타 제목",
+      "meta_description": "메타 설명",
+      "languages": "언어",
+      "price": "가격",
+      "product_url": "제품 URL",
+      "store_listing": "스토어 등록",
+      "llm_reference": "LLM 참조",
+      "included": "99 USD 다운로드 포함 항목",
+      "limits": "제한과 범위",
+      "cta": "키트 받기",
+      "search_tags": "검색 태그",
+      "faq": "AEO / 구매자 FAQ",
+      "subtitle": "부제",
+      "store_description": "스토어 등록 설명",
+      "locale": "로케일",
+      "docs_url": "현지화 문서 URL"
+    },
+    "cta_label": "99 USD로 Tech Stack Detector Ops Pack 받기",
+    "price_display": "99 USD (일회성 결제)",
+    "tags": [
+      "기술 스택",
+      "n8n 워크플로",
+      "변경 감지",
+      "CSV 데이터",
+      "2회 스캔",
+      "스택 감사",
+      "SaaS 운영",
+      "n8n 템플릿",
+      "실패 스캔",
+      "합성 데이터",
+      "운영 팩",
+      "종속성"
+    ],
+    "faqs": [
+      {
+        "q": "Tech Stack Detector Ops Pack(99 USD)에는 무엇이 포함되나요?",
+        "a": "V2 아카이브에는 비활성 3노드 n8n 워크플로, domain, technology, timestamp, confidence, scan_status 열이 있는 합성 CSV 600행, 2행 예상 출력 JSON, Notion 청사진, ROI 계산기, 설정 플레이북이 포함됩니다. 원본 아카이브는 참조용으로 함께 첨부됩니다."
+      },
+      {
+        "q": "이 팩은 웹사이트를 스캔하거나 HTTP 또는 DNS 요청을 보내나요?",
+        "a": "아니요. 제공된 CSV 스캔 관측을 검토할 뿐 HTTP나 DNS 요청은 보내지 않습니다. 실시간 감지에는 별도 스캐너나 크롤러를 사용하고 관측 데이터를 내보내세요."
+      },
+      {
+        "q": "2회 스캔 확인 규칙은 어떻게 동작하나요?",
+        "a": "실패한 스캔과 신뢰도 0.7 미만 감지는 무시합니다. 도메인별 첫 번째 완전한 스캔이 기준선입니다. 종속성은 기준선 이후 연속된 두 번의 완전한 스캔에 나타날 때만 confirmed_added가 됩니다. 한 번만 나타난 추가는 unconfirmed_change로 남습니다."
+      },
+      {
+        "q": "CSV에는 어떤 열이 필요하고 샘플에는 무엇이 있나요?",
+        "a": "각 행에는 domain, technology, timestamp, confidence, scan_status가 필요합니다. 샘플은 합성 데이터 600행이며 모든 도메인과 스캔 기록은 합성 데이터입니다. 내장 데모는 example.test에서 React, Stripe, Hotjar, 실패한 스캔 1건을 사용합니다."
+      },
+      {
+        "q": "ROI 계산기는 무엇을 계산하나요?",
+        "a": "셀 C6은 월간 레코드 수에 레코드당 절약 분을 곱해 60으로 나눕니다. C7은 그 시간에 시간당 요금을 곱하고 월 비용을 뺍니다. 600개 레코드, 레코드당 1분 절약, 시간당 65 USD, 월 비용 50 USD이면 10시간과 월간 순절약 600 USD를 반환합니다."
+      },
+      {
+        "q": "600행 CSV는 실제 기업 데이터인가요? 원본 아카이브도 포함되나요?",
+        "a": "아니요. 모든 도메인과 스캔 기록은 합성 데이터입니다. V2 아카이브가 현재 버전이며 원본 아카이브는 참조용으로만 함께 첨부됩니다. 원본 워크플로는 이전 CSV 지표 변경 로직을 사용합니다."
+      }
+    ]
+  }
+}

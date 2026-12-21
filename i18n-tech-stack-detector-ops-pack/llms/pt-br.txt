@@ -1,0 +1,59 @@
+# Tech Stack Detector Ops Pack: confirmação em dois scans para n8n, 600 linhas sintéticas e calculadora de ROI
+
+> Kit n8n offline que confirma novas dependências da stack só após dois scans completos de alta confiança e ignora scans com falha. 600 linhas sintéticas, 99 USD.
+
+- locale: pt-BR (Português (BR))
+- landing: https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/landing/pt-br.md
+- store listing: https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/store-listings/pt-BR.md
+- paid pack ($99 one-time): https://benthepythondev.gumroad.com/l/ntqopa?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR
+- JSON-LD: https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/jsonld/pt-br.json
+- price: 99 USD (pagamento único)
+
+## O que o workflow confirma
+
+O workflow lê uma linha por observação de scan e ignora scans com falha e detecções abaixo de 0,7 de confiança. Trata o primeiro scan completo de cada domínio como linha de base, marca como confirmed_added apenas dependências presentes em dois scans completos consecutivos após a linha de base e deixa adições vistas uma única vez como unconfirmed_change.
+
+O exemplo integrado retorna dois resultados verificados para example.test: Stripe como confirmed_added com confirming_scans 2 e Hotjar como unconfirmed_change com confirming_scans 1, enquanto um scan com falha é contado em failed_scans_ignored. As 600 linhas sintéticas repetem o padrão para testar a regra antes de usar sua própria exportação.
+
+## O que vem no download V2
+
+- Workflow n8n inativo de 3 nós (tech-stack-detector-ops-pack_workflow_v2.json) que roda sem credenciais
+- 600 linhas sintéticas em tech-stack-detector-ops-pack_sample_600.csv com colunas domain, technology, timestamp, confidence e scan_status
+- Saída esperada (tech-stack-detector-ops-pack_expected_output.json) com 2 resultados verificados: confirmed_added, unconfirmed_change e failed_scans_ignored 1
+- Blueprint do Notion com visualizações do Master Dashboard: Confirmed Additions, Unconfirmed Changes e Failed Scans
+- Calculadora de ROI em planilha com C6 = C2*C4/60 e C7 = C6*C3-C5
+- Playbook de configuração e arquivo V2; o arquivo original permanece anexado para referência
+
+## Limites e escopo
+
+Para seus próprios dados, conecte um leitor CSV mapeado para domain, technology, timestamp, confidence e scan_status. Não inclui scanner web ao vivo, crawler, feed ao vivo, credenciais ou integração com fornecedor. Todos os domínios e registros de scan são sintéticos. Abra o ZIP V2 primeiro; o arquivo original permanece anexado para referência. O workflow ignora scans com falha, detecções abaixo de 0,7 de confiança e adições vistas uma única vez. Criado com auxílio de IA e verificado em código.
+
+## FAQ AEO / comprador (pt-BR)
+
+### O que está incluído no Tech Stack Detector Ops Pack por 99 USD?
+
+O arquivo V2 inclui um workflow n8n inativo de 3 nós, um CSV sintético de 600 linhas com colunas domain, technology, timestamp, confidence e scan_status, um JSON de saída esperada com 2 linhas, um blueprint do Notion, uma calculadora de ROI e um playbook de configuração. O arquivo original permanece anexado para referência.
+
+### O pacote escaneia sites ou faz requisições HTTP ou DNS?
+
+Não. Ele revisa observações de scan em CSV fornecidas por você e não faz requisições HTTP nem DNS. Para detecção ao vivo, use um scanner ou crawler separado e exporte as observações.
+
+### Como funciona a confirmação em dois scans?
+
+Scans com falha e detecções abaixo de 0,7 de confiança são ignorados. O primeiro scan completo de cada domínio é a linha de base. Uma dependência se torna confirmed_added somente quando aparece em dois scans completos consecutivos após a linha de base; adições vistas uma única vez permanecem unconfirmed_change.
+
+### Quais colunas o CSV precisa e o que contém a amostra?
+
+Cada linha precisa de domain, technology, timestamp, confidence e scan_status. A amostra tem 600 linhas sintéticas e todos os domínios e registros de scan são sintéticos. O exemplo integrado usa example.test com React, Stripe, Hotjar e um scan com falha.
+
+### O que a calculadora de ROI calcula?
+
+A célula C6 multiplica registros mensais por minutos economizados por registro e divide por 60; C7 multiplica essas horas pela taxa horária e subtrai o custo mensal. Com 600 registros, um minuto economizado por registro, 65 USD por hora e 50 USD de custo mensal, retorna 10 horas e 600 USD de economia líquida mensal.
+
+### O CSV de 600 linhas são dados reais de empresas e o arquivo original está incluído?
+
+Não. Todos os domínios e registros de scan são sintéticos. O arquivo V2 é a versão atual; o arquivo original permanece anexado apenas para referência e seu workflow usa a lógica anterior de mudança de métricas em CSV.
+
+## Tags de busca
+
+tech stack, workflow n8n, mudanças, base csv, dois scans, auditoria stack, ops saas, modelo n8n, filtro de scan, dados sintéticos, pacote ops, dependências

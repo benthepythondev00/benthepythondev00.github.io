@@ -1,0 +1,144 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Tech Stack Detector Ops Pack | kit n8n de dos escaneos | 99 USD",
+      "description": "Kit n8n offline que confirma nuevas dependencias del stack solo tras dos escaneos completos e ignora escaneos fallidos. 600 filas sintéticas, 99 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/landing/es.md",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tech Stack Detector Ops Pack: confirmación en dos escaneos para n8n, 600 filas sintéticas y calculadora ROI",
+      "description": "Verificador offline de cambios en el stack tecnológico para n8n. Ignora escaneos fallidos y detecciones con confianza inferior a 0,7, y marca una dependencia como confirmed_added solo tras dos escaneos completos consecutivos después de la línea base. Incluye 600 filas sintéticas, salida esperada, plano de Notion y calculadora ROI. Trae tus propios datos.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/landing/es.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/ntqopa?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/ntqopa"
+      ],
+      "inLanguage": "es",
+      "keywords": "tech stack, flujo n8n, cambios, csv sintético, dos escaneos, auditoría stack, ops saas, plantilla n8n, filtro de escaneo, datos sintéticos, pack ops, dependencias",
+      "featureList": [
+        "Flujo n8n inactivo de 3 nodos (tech-stack-detector-ops-pack_workflow_v2.json) que se ejecuta sin credenciales",
+        "600 filas sintéticas en tech-stack-detector-ops-pack_sample_600.csv con columnas domain, technology, timestamp, confidence y scan_status",
+        "Salida esperada (tech-stack-detector-ops-pack_expected_output.json) con 2 resultados verificados: confirmed_added, unconfirmed_change y failed_scans_ignored 1",
+        "Plano de Notion con vistas del Master Dashboard: Confirmed Additions, Unconfirmed Changes y Failed Scans",
+        "Calculadora ROI en hoja de cálculo con C6 = C2*C4/60 y C7 = C6*C3-C5",
+        "Playbook de configuración y archivo V2; el archivo original permanece adjunto como referencia"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/ntqopa?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué incluye Tech Stack Detector Ops Pack por 99 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El archivo V2 incluye un flujo n8n inactivo de 3 nodos, un CSV sintético de 600 filas con columnas domain, technology, timestamp, confidence y scan_status, un JSON de salida esperada con 2 filas, un plano de Notion, una calculadora ROI y un playbook de configuración. El archivo original permanece adjunto como referencia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El pack escanea sitios web o hace peticiones HTTP o DNS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Revisa observaciones de escaneo en CSV que tú aportas y no hace peticiones HTTP ni DNS. Para detección en vivo, usa un detector o rastreador separado y exporta las observaciones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona la confirmación en dos escaneos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se ignoran los escaneos fallidos y las detecciones por debajo de 0,7 de confianza. El primer escaneo completo por dominio es la línea base. Una dependencia pasa a confirmed_added solo cuando aparece en dos escaneos completos consecutivos posteriores a la línea base; las adiciones de un solo escaneo quedan como unconfirmed_change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué columnas necesita el CSV y qué contiene la muestra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada fila necesita domain, technology, timestamp, confidence y scan_status. La muestra tiene 600 filas sintéticas y todos los dominios y registros de escaneo son sintéticos. El ejemplo integrado usa example.test con React, Stripe, Hotjar y un escaneo fallido."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué calcula la calculadora ROI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La celda C6 multiplica los registros mensuales por los minutos ahorrados por registro y divide entre 60; C7 multiplica esas horas por la tarifa por hora y resta el coste mensual. Con 600 registros, un minuto ahorrado por registro, 65 USD por hora y 50 USD de coste mensual, devuelve 10 horas y 600 USD de ahorro neto mensual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El CSV de 600 filas son datos reales de empresas y se incluye el archivo original?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Todos los dominios y registros de escaneo son sintéticos. El archivo V2 es la versión actual; el archivo original permanece adjunto solo como referencia y su flujo usa la lógica anterior de cambios métricos en CSV."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Ejecutar el ejemplo integrado",
+      "inLanguage": "es",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Abre primero el ZIP V2",
+          "text": "Usa el flujo, la muestra, la salida esperada y el playbook de V2. El archivo original solo permanece adjunto como referencia."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importa el flujo inactivo en n8n",
+          "text": "Importa tech-stack-detector-ops-pack_workflow_v2.json en tu espacio de n8n y mantenlo inactivo."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Ejecuta la muestra sin credenciales",
+          "text": "Ejecuta Sample domain tech scans y Confirm added dependencies across 2 scans. Compara los dos resultados con tech-stack-detector-ops-pack_expected_output.json: Stripe confirmed_added y Hotjar unconfirmed_change, con 1 escaneo fallido ignorado."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Conecta tu propia exportación",
+          "text": "Sustituye Sample domain tech scans por un lector CSV que emita un elemento por fila con domain, technology, timestamp, confidence y scan_status. Usa datos sintéticos o exportados autorizados y mantén el límite de confianza de 0,7."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tech Stack Detector Ops Pack",
+          "item": "https://benthepythondev.gumroad.com/l/ntqopa"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Español",
+          "item": "https://benthepythondev00.github.io/i18n-tech-stack-detector-ops-pack/landing/es.md"
+        }
+      ]
+    }
+  ]
+}
