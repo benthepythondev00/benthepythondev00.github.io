@@ -3,7 +3,7 @@
 US Municipal Building Permit & Enriched Ops Pack Gumroad listing.
 
 Generates:
-  packs/best-us-municipal-building-permit-ops-n8n-workflow-template/index.html
+  packs/us-municipal-building-permit-enriched-ops-pack/index.html
 
 Usage:
   python3 scripts/build_us_municipal_building_permit_ops_pack_page.py --dry-run
@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SLUG = "best-us-municipal-building-permit-ops-n8n-workflow-template"
+SLUG = "us-municipal-building-permit-enriched-ops-pack"
 OUT_DIR = ROOT / "packs" / SLUG
 SITE_ORIGIN = "https://listingrail.com"
 TODAY = "2026-12-18"

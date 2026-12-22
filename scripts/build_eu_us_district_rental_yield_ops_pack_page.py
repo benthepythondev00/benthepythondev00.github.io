@@ -26,7 +26,7 @@ GTM_ID = "GTM-PQG7BMFT"
 CANONICAL = f"{SITE_ORIGIN}/packs/{SLUG}/"
 GUMROAD_URL = "https://benthepythondev.gumroad.com/l/qhehni"
 MULTI_PORTAL_GUIDE = f"{SITE_ORIGIN}/packs/best-multi-portal-rental-comps-yield-spreadsheet-template/"
-MUNICIPAL_GUIDE = f"{SITE_ORIGIN}/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/"
+MUNICIPAL_GUIDE = f"{SITE_ORIGIN}/packs/us-municipal-building-permit-enriched-ops-pack/"
 
 PRODUCT_NAME = "EU & US District Rental Yield Ops Pack"
 TITLE = "EU & US District Rental Yield Ops Pack ($119)"

@@ -25,7 +25,7 @@ GTM_ID = "GTM-PQG7BMFT"
 
 CANONICAL = f"{SITE_ORIGIN}/packs/{SLUG}/"
 GUMROAD_URL = "https://benthepythondev.gumroad.com/l/gqese"
-SIBLING_GUIDE = f"{SITE_ORIGIN}/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/"
+SIBLING_GUIDE = f"{SITE_ORIGIN}/packs/us-municipal-building-permit-enriched-ops-pack/"
 CONSTRUCTION_GUIDE = f"{SITE_ORIGIN}/packs/construction-takeoff-bid-tracking/"
 
 PRODUCT_NAME = "US Municipal Building Permits & pSEO Directory Ops Pack"

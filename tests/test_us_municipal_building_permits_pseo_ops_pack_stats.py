@@ -191,12 +191,12 @@ class TestUsMunicipalBuildingPermitsPseoOpsPackStats(unittest.TestCase):
             urls,
         )
         self.assertIn(
-            "https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/",
+            "https://listingrail.com/packs/us-municipal-building-permit-enriched-ops-pack/",
             urls,
         )
         self.assertIn("PR #281", sources[0]["note"])
         self.assertIn("40 gqese mentions", sources[0]["note"])
-        old_guide = next(s for s in sources if "permit-ops-n8n-workflow-template" in s["url"])
+        old_guide = next(s for s in sources if "us-municipal-building-permit-enriched-ops-pack" in s["url"])
         self.assertIn("otfdxn", old_guide["note"])
         self.assertIn("gqese", old_guide["note"])
 

@@ -19,7 +19,7 @@ PAGE = ROOT / "packs" / B.SLUG / "index.html"
 ENRICHED_PAGE = (
     ROOT
     / "packs"
-    / "best-us-municipal-building-permit-ops-n8n-workflow-template"
+    / "us-municipal-building-permit-enriched-ops-pack"
     / "index.html"
 )
 LLMS = ROOT / "packs" / "llms.txt"
