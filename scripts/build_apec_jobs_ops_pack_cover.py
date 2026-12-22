@@ -53,8 +53,8 @@ FACTORY_PUBLIC_DIR = Path("/opt/income-engine/data/public/factory")
 API = "https://api.gumroad.com/v2"
 HERO_PUBLIC_NAME = f"bundle-{SLUG}-hero.png"
 PREVIEW_PUBLIC_NAME = f"bundle-{SLUG}-preview.png"
-HERO_PUBLIC_URL = f"https://income.146-59-68-85.nip.io/factory-assets/{HERO_PUBLIC_NAME}"
-PREVIEW_PUBLIC_URL = f"https://income.146-59-68-85.nip.io/factory-assets/{PREVIEW_PUBLIC_NAME}"
+HERO_PUBLIC_URL = "https://raw.githubusercontent.com/benthepythondev00/benthepythondev00.github.io/5d01dad98a03fb783d9023633b89e79e9035812e/covers/apec-jobs-ops-pack.png"
+PREVIEW_PUBLIC_URL = "https://raw.githubusercontent.com/benthepythondev00/benthepythondev00.github.io/5d01dad98a03fb783d9023633b89e79e9035812e/covers/apec-jobs-ops-pack-preview.png"
 COVER_SIZE = 2000
 DHASH_MIN_DISTANCE = 10
 
