@@ -1,0 +1,13 @@
+---
+date: 2026-12-22
+job: job_ebc9b9d624ac4d10
+repo: benthepythondev00.github.io
+kind: repair
+---
+Staged the additive V2 domain refresh for EU & US District Rental Yield Ops Pack (district_rental_yield v2.0, workflow fingerprint 60bf2469b69d8c9b, process fingerprint 1172217f45f3f574, 6,040-byte zip sha256 59c14d89fd872f032b7734e92762a506465ddcab0206b629d4aaa04366e62095) with deterministic builder, live buyer audit and 14 unit tests; the live Gumroad delivery is still the legacy 7,643-byte manual_change_review_v1 kit with one attachment and old copy.
+Isolated n8n Code-node run of Sample district rent & price rows -> Normalize rent interval & calculate yield returns the 5 expected items (SYN-A/SYN-B 5% yield, SYN-C invalid_or_zero_purchase_price, SYN-D incomparable_currency, SYN-E missing_or_unsupported_rent_interval), matching expected_output.json and independent Python rules across all 600 CSV rows (496 included; 41 invalid_or_zero_purchase_price, 34 incomparable_currency, 29 missing_or_unsupported_rent_interval) plus 22 edge cases; calculator ($600 example), Notion views and playbook claims pass.
+Live checkout confirmed (title, $119 one-time, published, digital, checkout URL, 200 cover image and 200 hero/preview PNGs); live cover/hero/preview still carry stale V1 claims (scheduled feed, n8n comps sync, Notion Deal Hub, tables/pipeline/alerts, Automated Daily Sync Pipeline, 60-day guarantee, legacy node and schema names), and the public page still reports one legacy attachment with an "automation pipeline" overclaim.
+Files: config/eu-us-district-rental-yield-ops-pack.json, products/eu-us-district-rental-yield-ops-pack/ (original and V2 archives, v2 sources), scripts/build_eu_us_district_rental_yield_ops_pack.py, scripts/audit_eu_us_district_rental_yield_ops_pack.py, tests/test_audit_eu_us_district_rental_yield_ops_pack.py, changes/job_ebc9b9d624ac4d10.md.
+Deploy: GitHub Pages on merge (static V2 pack reference and audit tooling only); live Gumroad listing and cover stay unchanged until the engine refresh runs.
+Blocker: additive Gumroad seller write and bundleRefresh receipt need income-engine backend/app/legacy_packs.py refresh_pack on the engine host with an isolated n8n execution; live cover/hero/preview assets need regeneration before pack_release_qa releases distributionReady.
+Next: engine follow-up runs legacy_packs.refresh_pack for sha256 59c14d89fd872f032b7734e92762a506465ddcab0206b629d4aaa04366e62095, regenerates the factory cover/preview claims, then pack_release_qa releases distributionReady and stalled distribution job job_5db7a0513eac4969 resumes.
