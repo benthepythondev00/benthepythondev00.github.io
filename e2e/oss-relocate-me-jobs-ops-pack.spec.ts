@@ -215,4 +215,30 @@ test.describe('Free Relocate.me jobs ops CLI starter', () => {
     }
     expect(errors).toEqual([])
   })
+
+  test('@live Commands and outputs table keeps inline code flowing at 390px', async ({ page }) => {
+    const errors = watchErrors(page)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(PAGE)
+    const cells = await page.evaluate(() =>
+      [...document.querySelectorAll('#outputs table.responsive td')]
+        .filter((td) => td.querySelectorAll('code').length >= 2)
+        .map((td) => {
+          const codes = [...td.querySelectorAll('code')].map((code) => code.getBoundingClientRect())
+          const sameLine = codes.some((rect, index) => index > 0 && Math.abs(rect.top - codes[index - 1].top) < 4)
+          return {
+            label: td.getAttribute('data-label'),
+            height: Math.round(td.getBoundingClientRect().height),
+            sameLine,
+            text: (td.textContent || '').trim().slice(0, 80),
+          }
+        }),
+    )
+    expect(cells.length).toBeGreaterThan(0)
+    for (const cell of cells) {
+      expect(cell.sameLine, `inline code split into separate rows: ${cell.text}`).toBe(true)
+      expect(cell.height, `cell stretched by grid rows: ${cell.text}`).toBeLessThan(160)
+    }
+    expect(errors).toEqual([])
+  })
 })

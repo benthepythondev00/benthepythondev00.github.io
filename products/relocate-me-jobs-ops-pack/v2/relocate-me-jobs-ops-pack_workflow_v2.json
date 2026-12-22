@@ -1,0 +1,75 @@
+{
+  "name": "Relocate.me Jobs Ops Pack • Location & Explicit Visa Support Match",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample relocation vacancies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"vacancy_id\": \"VAC-01\", \"location\": \"Berlin, Germany\", \"visa_support\": \"explicit_yes\", \"observed_date\": \"2026-12-19\"}, {\"vacancy_id\": \"VAC-02\", \"location\": \"Berlin, Germany\", \"visa_support\": \"unknown\", \"observed_date\": \"2026-12-19\"}, {\"vacancy_id\": \"VAC-03\", \"location\": \"Berlin, Germany\", \"visa_support\": \"no\", \"observed_date\": \"2026-12-19\"}, {\"vacancy_id\": \"VAC-04\", \"location\": \"Austin, US\", \"visa_support\": \"explicit_yes\", \"observed_date\": \"2026-12-19\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Match location & explicit visa support",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const TARGET_LOCATIONS = new Set(['berlin, germany', 'amsterdam, netherlands']);\nconst YES_VALS = new Set(['yes', 'explicit_yes', 'sponsored', 'provided']);\nconst NO_VALS = new Set(['no', 'none', 'not_provided']);\nconst out = [];\nfor (const {json: row} of $input.all()) {\n  const vid = String(row.vacancy_id || '').trim();\n  const loc = typeof row.location === 'string' ? row.location.trim() : '';\n  const obs = String(row.observed_date || '').trim();\n  if (!vid || !loc || !/^\\d{4}-\\d{2}-\\d{2}$/.test(obs)) {\n    throw new Error('Require vacancy_id, location and YYYY-MM-DD observed_date');\n  }\n  const rawSupport = String(row.visa_support ?? '').trim().toLowerCase();\n  const support = YES_VALS.has(rawSupport) ? 'explicit_yes' : (NO_VALS.has(rawSupport) ? 'no' : 'unknown');\n  const locationKey = loc.toLowerCase().split(',').map(part => part.trim()).join(', ');\n  const locMatched = TARGET_LOCATIONS.has(locationKey);\n  let matchStatus = 'excluded_location_mismatch';\n  if (locMatched) {\n    if (support === 'explicit_yes') matchStatus = 'matched_explicit_relocation';\n    else if (support === 'no') matchStatus = 'excluded_no_relocation';\n    else matchStatus = 'location_matched_support_unknown';\n  }\n  out.push({json: {\n    vacancy_id: vid, location: loc, visa_support: support,\n    location_matched: locMatched, match_status: matchStatus, observed_date: obs,\n  }});\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample relocation vacancies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample relocation vacancies": {
+      "main": [
+        [
+          {
+            "node": "Match location & explicit visa support",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-relocate-me-jobs-ops-pack"
+  }
+}
