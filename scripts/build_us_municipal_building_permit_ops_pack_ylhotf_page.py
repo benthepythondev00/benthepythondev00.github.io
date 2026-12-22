@@ -26,7 +26,7 @@ GTM_ID = "GTM-PQG7BMFT"
 CANONICAL = f"{SITE_ORIGIN}/packs/{SLUG}/"
 GUMROAD_URL = "https://benthepythondev.gumroad.com/l/ylhotf"
 ENRICHED_GUIDE_URL = (
-    f"{SITE_ORIGIN}/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/"
+    f"{SITE_ORIGIN}/packs/us-municipal-building-permit-enriched-ops-pack/"
 )
 ACTOR_URL = (
     "https://apify.com/benthepythondev/us-municipal-building-permits-scraper"
@@ -195,8 +195,8 @@ FACTS = [
     ),
     (
         "Separate listings",
-        "The existing Listingrail buyer guide at "
-        "/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/ covers the "
+        "The separate Listingrail buyer guide at "
+        f"{ENRICHED_GUIDE_URL} covers the "
         "separate US Municipal Building Permit & Enriched Ops Pack at /l/otfdxn. This "
         "page covers the US Municipal Building Permit Ops Pack at /l/ylhotf; the two "
         "listings have different titles, file prefixes and listed contents.",
@@ -328,8 +328,8 @@ FAQS = [
     ),
     (
         "Is this the same as the US Municipal Building Permit & Enriched Ops Pack guide on Listingrail?",
-        "No. The existing guide at "
-        "https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/ "
+        "No. The separate guide at "
+        "https://listingrail.com/packs/us-municipal-building-permit-enriched-ops-pack/ "
         "covers the separate US Municipal Building Permit & Enriched Ops Pack at /l/otfdxn "
         "($119, 7.61 KB ZIP, generic Grants & Funding listing wording and generic CSV "
         "columns). This page covers the US Municipal Building Permit Ops Pack at /l/ylhotf "

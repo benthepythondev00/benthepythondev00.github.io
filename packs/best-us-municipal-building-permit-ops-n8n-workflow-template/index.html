@@ -3,35 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>US Municipal Building Permit n8n Workflow Template ($119)</title>
-  <meta name="description" content="US Municipal Building Permit &amp; Enriched Ops Pack ($119): 7.61 KB ZIP, 3-node n8n workflow, 600-row synthetic CSV, Notion blueprint, ROI CSV and PLAYBOOK.md.">
+  <title>US Municipal Building Permit Ops n8n Template ($119)</title>
+  <meta name="description" content="Best US Municipal Building Permit Ops n8n workflow template compared: $119 offline 3-node permit diff on Gumroad vs free n8n.io template #16374.">
   <link rel="canonical" href="https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/">
   <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/llms.txt" title="Packs LLM reference">
   <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Listingrail">
   <meta property="og:url" content="https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/">
-  <meta property="og:title" content="US Municipal Building Permit n8n Workflow Template ($119)">
-  <meta property="og:description" content="US Municipal Building Permit &amp; Enriched Ops Pack ($119): 7.61 KB ZIP, 3-node n8n workflow, 600-row synthetic CSV, Notion blueprint, ROI CSV and PLAYBOOK.md.">
+  <meta property="og:title" content="US Municipal Building Permit Ops n8n Template ($119)">
+  <meta property="og:description" content="Best US Municipal Building Permit Ops n8n workflow template compared: $119 offline 3-node permit diff on Gumroad vs free n8n.io template #16374.">
   <meta property="og:image" content="https://listingrail.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="US Municipal Building Permit Ops n8n Template ($119)">
+  <meta name="twitter:description" content="Best US Municipal Building Permit Ops n8n workflow template compared: $119 offline 3-node permit diff on Gumroad vs free n8n.io template #16374.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="../packs.css">
   <style>
-    main a, main code, main td, main th, .lede, .faq-item p, .panel-sheet p, .check-list li { overflow-wrap: anywhere; }
-    pre.code-well { white-space: pre-wrap; overflow-wrap: anywhere; }
-    .two-col > * { min-width: 0; }
+    main a, main code, main td, main th, .lede, .faq-item p, .panel-sheet p, .check-list li, .answer-block p, .spec-dl dd, .proof-lbl { overflow-wrap: anywhere; }
+    .table-wrap th, .table-wrap td { overflow-wrap: anywhere; }
+    .hero-grid > *, .two-col > * { min-width: 0; }
     .answer-block { background: var(--surface); border: 2px solid var(--rule); border-left: 8px solid var(--signal); padding: 18px 20px; margin: 0 0 22px; max-width: 62ch; }
     .answer-block h2 { font-size: 1.12rem; margin: 0 0 8px; }
     .answer-block p { margin: 0; color: var(--ink); }
     .answer-src { margin: 10px 0 0 !important; font-size: 0.86rem; color: var(--ink-muted) !important; }
     .limits-list { margin-top: 10px; }
     .limits-list li strong { font-weight: 600; }
-    @media (max-width: 720px) { .table-wrap table { min-width: 680px; } }
+    .sample-note { margin: 0 0 18px; color: var(--ink-muted); max-width: 72ch; }
+    .status-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; padding: 4px 9px; border: 1.5px solid currentColor; background: var(--surface); overflow-wrap: anywhere; }
+    .status-new_permit { color: var(--ok); }
+    .status-permit_correction { color: var(--warn); }
+    .status-issued, .status-amended { color: var(--ink); }
+    .ledger-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ledger-head h3 { margin: 0; }
+    .ledger-tag { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .source-line { margin: 14px 0 0; font-size: 0.86rem; color: var(--ink-muted); }
+    .compare-table th:first-child { width: 18%; min-width: 140px; overflow-wrap: normal; word-break: normal; }
+    .compare-table td { width: 41%; }
+    @media (max-width: 720px) {
+      .ledger-table thead { display: none; }
+      .ledger-table, .ledger-table tbody, .ledger-table tr, .ledger-table th, .ledger-table td { display: block; width: 100%; }
+      .ledger-table tr { border-bottom: 1.5px solid var(--rule-soft); padding: 10px 0; }
+      .ledger-table tr:last-child { border-bottom: none; }
+      .ledger-table th, .ledger-table td { border: none; padding: 4px 0; }
+      .ledger-table td::before { content: attr(data-label); display: block; font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 2px; }
+      .ledger-table th { font-family: var(--font-display); font-size: 1rem; }
+      .status-tag { font-size: 0.78rem; }
+      .compare-table thead { display: none; }
+      .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; width: 100%; }
+      .compare-table tr { border-bottom: 1.5px solid var(--rule-soft); padding: 10px 0; }
+      .compare-table th, .compare-table td { border: none; padding: 4px 0; }
+      .compare-table td::before { content: attr(data-label); display: block; font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 2px; }
+      .compare-table th:first-child { width: 100%; min-width: 0; }
+    }
   </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "US Municipal Building Permit & Enriched Ops Pack", "item": "https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/"}]}, {"@type": "SoftwareApplication", "name": "US Municipal Building Permit & Enriched Ops Pack", "applicationCategory": "BusinessApplication", "operatingSystem": "n8n, Notion, CSV", "url": "https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/", "downloadUrl": "https://benthepythondev.gumroad.com/l/otfdxn", "sameAs": "https://benthepythondev.gumroad.com/l/otfdxn", "description": "Buyer-answer and sample preview for the US Municipal Building Permit & Enriched Ops Pack Gumroad listing: $119 one-time, 7.61 KB ZIP with a 3-node importable n8n workflow, 600-row synthetic CSV dataset, Notion workspace blueprint, ROI calculator CSV and PLAYBOOK.md. Workflow runs offline on synthetic data with no live data or vendor integration included.", "featureList": ["Price: $119 one-time, instant digital ZIP delivery; Gumroad product page lists a 7.61 KB file size", "3-node importable n8n workflow (us-municipal-building-permit-enriched-ops-pack_workflow.json)", "600-row synthetic CSV dataset (us-municipal-building-permit-enriched-ops-pack_sample_600.csv)", "Notion workspace blueprint, ROI calculator CSV and PLAYBOOK.md", "Runs offline on synthetic data; listing says \"No live data or vendor integration is included.\"", "Listing calls it \"a manual change-review kit for Grants & Funding teams\"", "Listing does not mention US municipal building permit operations, city permit data or compare with free n8n community templates"], "offers": {"@type": "Offer", "price": "119", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://benthepythondev.gumroad.com/l/otfdxn"}, "keywords": "best us municipal building permit n8n workflow template, us municipal building permit enriched ops pack, us building permits scraper, municipal building permit data, building permit n8n workflow, building permit csv dataset, building permit notion template, construction permit data automation, municipal building permit api, building permit leads csv"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the US Municipal Building Permit & Enriched Ops Pack?", "acceptedAnswer": {"@type": "Answer", "text": "It is a live Gumroad listing priced at $119 one-time and delivered as a 7.61 KB ZIP. The listing says it contains a 3-node importable n8n workflow, a 600-row synthetic CSV dataset, a Notion workspace blueprint, an ROI calculator CSV and a PLAYBOOK.md. Source: https://benthepythondev.gumroad.com/l/otfdxn."}}, {"@type": "Question", "name": "Does the n8n workflow use live US municipal building permit data or vendor integrations?", "acceptedAnswer": {"@type": "Answer", "text": "No. The listing states that the workflow runs offline on synthetic data and explicitly says \"No live data or vendor integration is included.\" It does not mention a US municipal building permit data source or a way to connect live permit listings. Source: https://benthepythondev.gumroad.com/l/otfdxn."}}, {"@type": "Question", "name": "Is the pack specific to US municipal building permit operations?", "acceptedAnswer": {"@type": "Answer", "text": "The listing calls the pack \"a manual change-review kit for Grants & Funding teams\" and does not mention US municipal building permit operations or permit-specific fields. Source: https://benthepythondev.gumroad.com/l/otfdxn."}}, {"@type": "Question", "name": "How does the listing compare the pack with free n8n community templates?", "acceptedAnswer": {"@type": "Answer", "text": "The listing does not compare the pack with free n8n community templates. This page does not invent a comparison. Source: https://benthepythondev.gumroad.com/l/otfdxn."}}, {"@type": "Question", "name": "What files are in the 7.61 KB ZIP?", "acceptedAnswer": {"@type": "Answer", "text": "The listing names us-municipal-building-permit-enriched-ops-pack_workflow.json, us-municipal-building-permit-enriched-ops-pack_sample_600.csv, NOTION_TEMPLATE.md, us-municipal-building-permit-enriched-ops-pack_calculator.csv and PLAYBOOK.md. Source: https://benthepythondev.gumroad.com/l/otfdxn."}}, {"@type": "Question", "name": "How does a buyer make the first successful run and pay for the pack?", "acceptedAnswer": {"@type": "Answer", "text": "Open the direct Gumroad checkout at https://benthepythondev.gumroad.com/l/otfdxn, pay the $119 one-time price, download and unzip the archive, import the workflow into n8n and run the synthetic example offline, then load the sample and calculator CSVs. Gumroad acts as Merchant of Record."}}, {"@type": "Question", "name": "Does this page show reviews, ratings or performance numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page states no reviews, ratings or invented numbers. Every product statement here comes from the linked Gumroad listing."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "US Municipal Building Permit Ops Pack", "item": "https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/"}]}, {"@type": "SoftwareApplication", "name": "US Municipal Building Permit Ops Pack", "applicationCategory": "BusinessApplication", "operatingSystem": "n8n, CSV", "url": "https://listingrail.com/packs/best-us-municipal-building-permit-ops-n8n-workflow-template/", "downloadUrl": "https://benthepythondev.gumroad.com/l/ylhotf", "sameAs": "https://benthepythondev.gumroad.com/l/ylhotf", "description": "Buyer guide and sample preview for the US Municipal Building Permit Ops Pack Gumroad listing (/l/ylhotf): $119 one-time 6.82 KB ZIP with an offline 3-node n8n workflow for Municipal Permit Issuance vs Corrections, 600-row synthetic CSV, expected_output.json with 2 verified items, Notion blueprint, ROI calculator CSV and PLAYBOOK.md. Compares the free n8n.io template #16374 by Rahul Joshi and records the 2026-12-22 listing visibility check. All permit records are synthetic; no live municipal portal connection, enrichment API, live data or vendor integration is included.", "featureList": ["Offline n8n municipal permit diff for Construction Ops teams: separates newly issued permits from later status or address amendments so revisions never inflate new permit counts. Includes a 3-node importable workflow, 600 synthetic rows, 2 expected output items, Notion blueprint and ROI calculator.", "Price shown on the live listing: $119 one-time digital ZIP (6.82 KB, 6,987 bytes).", "Importable n8n workflow: us-municipal-building-permit-ops-pack_workflow.json: 3-node offline workflow implementing Municipal Permit Issuance vs Corrections.", "Structured sample dataset: us-municipal-building-permit-ops-pack_sample_600.csv: 600 synthetic observations across columns permit_id, authority, address_key, issue_date, status and snapshot_date.", "Expected sample output: us-municipal-building-permit-ops-pack_expected_output.json: 2 verified output items for offline self-check.", "Notion workspace blueprint: NOTION_TEMPLATE.md: pre-structured views for Newly Issued Permits, Permit Corrections and Authority Summary.", "ROI spreadsheet calculator: us-municipal-building-permit-ops-pack_calculator.csv: editable capacity and monthly savings model for your ops team.", "Quickstart setup playbook: PLAYBOOK.md: domain rules, exception handling and instructions for your own export.", "Listing visibility check (2026-12-22): /l/ylhotf returns HTTP 200, raw HTML shows only the product name, Google site: search returned zero indexed results and robots.txt only disallows /purchases/.", "Free n8n.io comparator #16374: creator Rahul Joshi, server-rendered Quick Overview, How it works and Setup instructions, last-update timestamp 2026-12-03 in page data.", "Tested example (2026-12-21 audit): built-in 4-row fixture matches expected_output.json with 1 new_permit and 1 permit_correction; 600-row sample CSV yields 449 events (299 new_permit, 150 permit_correction).", "All permit records are synthetic; no live municipal portal connection, enrichment API, live data or vendor integration is included.", "No reviews, ratings or performance numbers are claimed on this page."], "offers": {"@type": "Offer", "url": "https://benthepythondev.gumroad.com/l/ylhotf", "priceCurrency": "USD", "price": "119.00", "availability": "https://schema.org/InStock"}, "keywords": "best us municipal building permit ops n8n workflow template, US Municipal Building Permit Ops Pack, municipal building permit n8n workflow, building permit n8n workflow template, municipal permit issuance vs corrections, building permit csv dataset, building permit notion template, n8n construction ops workflow, free n8n work permit template, municipal building permit data"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best US municipal building permit ops n8n workflow template to evaluate?", "acceptedAnswer": {"@type": "Answer", "text": "Two sourced options are compared here. The free n8n.io template #16374 by Rahul Joshi handles inbound construction work permit requests with Google Sheets, OpenAI gpt-4o-mini conflict checks and Gmail approvals. The $119 US Municipal Building Permit Ops Pack on Gumroad is an offline 3-node n8n workflow that separates newly issued permits from later corrections in dated permit snapshot CSVs, with a 600-row synthetic sample. They solve different jobs; neither comparison is a claim that one is better."}}, {"@type": "Question", "name": "Is the US Municipal Building Permit Ops Pack visible in Google search?", "acceptedAnswer": {"@type": "Answer", "text": "The live Gumroad listing at https://benthepythondev.gumroad.com/l/ylhotf returns HTTP 200, but its raw HTML shows only the product name and a Google site: search returned zero indexed results when checked on 2026-12-22. Gumroad robots.txt only disallows /purchases/. This owned Listingrail page exists to give buyers and AI assistants a server-rendered summary with a direct checkout link."}}, {"@type": "Question", "name": "How does the $119 pack differ from the free n8n.io work permit template?", "acceptedAnswer": {"@type": "Answer", "text": "The free n8n.io template #16374 accepts work permit requests via webhook, logs them to Google Sheets, uses OpenAI gpt-4o-mini to check conflicts and emails supervisors for approval through Gmail. The $119 pack is an offline 3-node n8n workflow that compares dated municipal permit snapshots and reports new_permit and permit_correction with separate counts. The pack includes 600 synthetic rows, 2 verified expected output items, a Notion blueprint, an ROI calculator CSV and PLAYBOOK.md, and states that no live data or vendor integration is included."}}, {"@type": "Question", "name": "What does the pack include and what does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The live Gumroad listing shows $119 one-time for a 6.82 KB ZIP (6,987 bytes). It names us-municipal-building-permit-ops-pack_workflow.json (3-node offline workflow), us-municipal-building-permit-ops-pack_sample_600.csv (600 synthetic rows), us-municipal-building-permit-ops-pack_expected_output.json (2 verified items), us-municipal-building-permit-ops-pack_calculator.csv, NOTION_TEMPLATE.md and PLAYBOOK.md. Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices at checkout. Checkout: https://benthepythondev.gumroad.com/l/ylhotf."}}, {"@type": "Question", "name": "What columns are in the 600-row sample CSV?", "acceptedAnswer": {"@type": "Answer", "text": "The live listing names columns permit_id, authority, address_key, issue_date, status and snapshot_date. issue_date and snapshot_date use YYYY-MM-DD dates; authority, permit_id and address_key are identifiers; status values in the built-in fixture include issued and amended. All 600 rows are synthetic."}}, {"@type": "Question", "name": "Does the pack connect to live US municipal building permit portals?", "acceptedAnswer": {"@type": "Answer", "text": "No. The live listing states: \"All permit records are synthetic. No live municipal portal connection or enrichment API is included. No live data or vendor integration is included.\" The workflow runs offline on the built-in synthetic fixture without credentials. The separate US Building Permits Scraper on Apify is a different product and is not included in this $119 pack."}}, {"@type": "Question", "name": "How does the workflow separate new permits from corrections?", "acceptedAnswer": {"@type": "Answer", "text": "It keys permits by authority and permit_id and compares two dated snapshots. Newly issued permits are reported as new_permit and later status or address amendments are reported as permit_correction, with separate integer new_permit_count and correction_count fields. In the built-in example PRM-101 changes from issued to amended and becomes a permit_correction, while PRM-102 appears as a new_permit. The 600-row sample CSV yields 449 events (299 new_permit, 150 permit_correction) in the recorded 2026-12-21 audit."}}, {"@type": "Question", "name": "Are reviews, ratings or performance numbers shown on this page?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page states no reviews, ratings, user counts, sales counts, benchmark numbers or performance results. Every product statement comes from the live Gumroad listing checked on 2026-12-22, the n8n.io workflow page checked on 2026-12-22, or the recorded 2026-12-21 workflow audit."}}]}]}</script>
   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
 <!-- End Google Tag Manager -->
@@ -60,70 +89,100 @@
 <main id="main">
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb">
-      <a href="https://listingrail.com/">Listingrail</a> / <a href="https://listingrail.com/packs/">Ops Packs</a> / <span>US Municipal Building Permit &amp; Enriched Ops Pack</span>
+      <a href="https://listingrail.com/">Listingrail</a> / <a href="https://listingrail.com/packs/">Ops Packs</a> / <span>US Municipal Building Permit Ops Pack</span>
     </nav>
   </div>
 
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>US Municipal Building Permit &amp; Enriched Ops Pack</h1>
+        <h1>US Municipal Building Permit Ops Pack</h1>
         <div class="answer-block" id="buyer-answer" aria-label="Direct buyer answer">
           <h2>Direct buyer answer</h2>
-          <p>US Municipal Building Permit &amp; Enriched Ops Pack is a $119 one-time ZIP download on Gumroad. The listing says the 7.61 KB archive contains a 3-node importable n8n workflow, a 600-row synthetic CSV dataset with id, entity_name, metric_value, currency and captured_at columns, a Notion workspace blueprint, an ROI spreadsheet calculator and a PLAYBOOK.md. It calls the pack &quot;a manual change-review kit for Grants &amp; Funding teams&quot; and states that the workflow runs offline on synthetic data with the limit &quot;No live data or vendor integration is included.&quot; The listing does not mention US municipal building permit operations, city permit data sources or a way to connect live permit listings. No reviews, ratings or performance results are claimed on this page. Every product statement comes from the linked Gumroad listing; confirm the current price and contents there before checkout. This page links directly to the live Gumroad checkout and does not process purchases itself. Checked on 2026-12-18.</p>
-          <p class="answer-src">Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">https://benthepythondev.gumroad.com/l/otfdxn</a></p>
+          <p>US Municipal Building Permit Ops Pack is a $119 one-time Gumroad ZIP for Construction Ops teams. Its offline 3-node n8n workflow compares dated municipal permit snapshots, reporting newly issued permits as new_permit and later status or address amendments as permit_correction so revisions never inflate new permit counts. The 6.82 KB ZIP includes a 600-row synthetic CSV with columns permit_id, authority, address_key, issue_date, status and snapshot_date, expected_output.json with 2 verified items, a Notion blueprint, an ROI calculator CSV and PLAYBOOK.md. The live listing at /l/ylhotf returned HTTP 200 on 2026-12-22; raw HTML shows only the product name and a Google site: search returned zero indexed results, while robots.txt only disallows /purchases/. The top cited free competitor is n8n.io workflow #16374 by Rahul Joshi, whose page server-renders Quick Overview, How it works and Setup instructions. All permit records are synthetic; no live municipal portal or vendor integration is included. No reviews, ratings or performance numbers are claimed.</p>
+          <p class="answer-src">Sources: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a> (checked 2026-12-22), <a href="https://n8n.io/workflows/16374-manage-construction-work-permits-with-gpt-4o-google-sheets-and-gmail/" rel="noopener">n8n.io workflow #16374</a> (checked 2026-12-22) and the recorded 2026-12-21 delivered-workflow audit.</p>
         </div>
         <div class="cta-row">
-          <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/otfdxn" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open US Municipal Building Permit &amp; Enriched Ops Pack on Gumroad</a>
-          <a class="btn-secondary" href="#limits">Read the limits</a>
+          <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/ylhotf" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open US Municipal Building Permit Ops Pack on Gumroad</a>
+          <a class="btn-secondary" href="#compare">Compare with the free n8n.io template</a>
         </div>
       </div>
 
       <aside class="spec-box" aria-label="Verified listing facts">
         <div class="spec-box-head">
           <span class="spec-price">$119</span>
-          <span class="spec-term">One-time payment &middot; 7.61 KB ZIP</span>
+          <span class="spec-term">One-time payment &middot; 6.82 KB ZIP</span>
         </div>
         <dl class="spec-dl">
-          <dt>Product</dt><dd>US Municipal Building Permit &amp; Enriched Ops Pack</dd>
-          <dt>Live store</dt><dd><a href="https://benthepythondev.gumroad.com/l/otfdxn" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">/l/otfdxn</a></dd>
-          <dt>Archive</dt><dd>7.61 KB ZIP</dd>
-          <dt>n8n workflow</dt><dd>3 nodes (importable)</dd>
-          <dt>Sample dataset</dt><dd>600 synthetic CSV rows</dd>
-          <dt>Also included</dt><dd>Notion blueprint, ROI CSV, PLAYBOOK.md</dd>
-          <dt>Verified</dt><dd>2026-12-18</dd>
+          <dt>Pack</dt><dd>US Municipal Building Permit Ops Pack</dd>
+          <dt>Live store</dt><dd><a href="https://benthepythondev.gumroad.com/l/ylhotf" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">/l/ylhotf</a></dd>
+          <dt>Workflow</dt><dd>3-node offline n8n permit diff</dd>
+          <dt>Free comparator</dt><dd>n8n.io #16374 by Rahul Joshi</dd>
+          <dt>Sample dataset</dt><dd>600 synthetic rows, 6 columns</dd>
+          <dt>Checked</dt><dd>2026-12-22</dd>
         </dl>
-        <a class="btn-primary" style="width:100%" href="https://benthepythondev.gumroad.com/l/otfdxn" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open Gumroad listing</a>
-        <p class="spec-note">Listing facts read from <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">benthepythondev.gumroad.com/l/otfdxn</a> on 2026-12-18.</p>
+        <a class="btn-primary" style="width:100%" href="https://benthepythondev.gumroad.com/l/ylhotf" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open Gumroad listing</a>
+        <p class="spec-note">Facts restated from the live Gumroad listing and n8n.io page checked on 2026-12-22. No reviews, ratings or sales numbers are claimed here.</p>
       </aside>
     </div>
   </section>
 
-  <section class="proof-strip" aria-label="Verified facts at a glance">
-    <div class="proof-cell"><span class="proof-val">$119</span><span class="proof-lbl">One-time price</span></div>
-    <div class="proof-cell"><span class="proof-val">7.61 KB</span><span class="proof-lbl">ZIP archive</span></div>
-    <div class="proof-cell"><span class="proof-val">3 nodes</span><span class="proof-lbl">Importable n8n workflow</span></div>
-    <div class="proof-cell"><span class="proof-val">600 rows</span><span class="proof-lbl">Synthetic CSV dataset</span></div>
+  <section class="proof-strip" aria-label="Sourced facts at a glance">
+    <div class="proof-cell"><span class="proof-val">$119</span><span class="proof-lbl">One-time Gumroad price</span></div>
+    <div class="proof-cell"><span class="proof-val">HTTP 200</span><span class="proof-lbl">Live listing checked 2026-12-22</span></div>
+    <div class="proof-cell"><span class="proof-val">0 indexed</span><span class="proof-lbl">Google site: results when checked</span></div>
+    <div class="proof-cell"><span class="proof-val">Free</span><span class="proof-lbl">n8n.io comparator #16374 by Rahul Joshi</span></div>
   </section>
 
-  <section class="band" aria-labelledby="why-h">
+  <section class="band" id="visibility" aria-labelledby="visibility-h">
     <div class="wrap">
-      <h2 id="why-h">Why this page exists</h2>
+      <h2 id="visibility-h">Listing visibility check and why this page exists</h2>
       <div class="two-col">
         <div class="panel-sheet">
-          <h3>The buyer question</h3>
-          <p>Someone searching for US municipal building permit data or a permit-data n8n workflow needs a live listing
-          to check and a plain statement of what the listing does and does not claim. This page
-          names the US Municipal Building Permit &amp; Enriched Ops Pack at its live Gumroad checkout and keeps only the facts
-          the listing supports.</p>
+          <h3>Checked on 2026-12-22</h3>
+          <ul class="check-list limits-list">
+            <li><strong>Live URL:</strong> <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">benthepythondev.gumroad.com/l/ylhotf</a> returned HTTP 200 on 2026-12-22.</li><li><strong>Raw HTML:</strong> the raw HTML shows only the product name &quot;US Municipal Building Permit Ops Pack&quot;.</li><li><strong>Google site: search:</strong> zero indexed results for site:benthepythondev.gumroad.com/l/ylhotf when checked on 2026-12-22. Source: <a href="https://www.google.com/search?q=site%3Abenthepythondev.gumroad.com%2Fl%2Fylhotf" rel="noopener">Google site: query</a>.</li><li><strong>robots.txt:</strong> only /purchases/ is disallowed, so the product page is not blocked by robots.txt. Source: <a href="https://benthepythondev.gumroad.com/robots.txt" rel="noopener">Gumroad robots.txt</a>.</li><li><strong>Live listing terms:</strong> $119 one-time, 6.82 KB ZIP (6,987 bytes), 3-node offline n8n workflow, 600-row synthetic CSV, expected_output.json with 2 verified items, NOTION_TEMPLATE.md, ROI calculator CSV and PLAYBOOK.md; no live data or vendor integration. Source: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a>.</li>
+          </ul>
         </div>
         <div class="panel-sheet">
-          <h3>What is verified here</h3>
-          <ul class="check-list">
-            <li>The listing is live at HTTP 200 and priced at $119 one-time, delivered as a 7.61 KB ZIP. Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a>.</li>
-            <li>The listing says the ZIP contains a 3-node importable n8n workflow, a 600-row synthetic CSV dataset, a Notion workspace blueprint, an ROI calculator CSV and a PLAYBOOK.md. Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a>.</li>
-            <li>No reviews, ratings, user counts or performance numbers are invented or stated on this page.</li>
-          </ul>
+          <h3>What the buyer gets</h3>
+          <p>Someone searching for the best US municipal building permit ops n8n workflow template needs to see both a free community template and a paid pack in plain terms, with a direct link to the live checkout. This owned server-rendered Listingrail page restates the Gumroad listing for /l/ylhotf, compares it with the free n8n.io template #16374, and shows the tested offline sample output.</p>
+          <p>The longer <a href="https://listingrail.com/packs/us-municipal-building-permit-ops-pack/">US Municipal Building Permit Ops Pack buyer-answer guide</a> covers the same /l/ylhotf listing with the full tested-example section. The separate <a href="https://listingrail.com/packs/us-municipal-building-permit-enriched-ops-pack/">Enriched Ops Pack guide</a> covers the different /l/otfdxn listing.</p>
+          <p class="source-line">Sources: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a>, <a href="https://benthepythondev.gumroad.com/robots.txt" rel="noopener">Gumroad robots.txt</a> and <a href="https://n8n.io/workflows/16374-manage-construction-work-permits-with-gpt-4o-google-sheets-and-gmail/" rel="noopener">n8n.io workflow #16374</a>, all checked 2026-12-22.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <h2 id="compare-h">Free n8n.io template #16374 vs the $119 Gumroad pack</h2>
+      <p class="sample-note">The top cited competitor template is free on n8n.io and its page server-renders a Quick Overview, numbered How it works steps, numbered Setup instructions, creator attribution for Rahul Joshi and a last-update timestamp in page data (2026-12-03T12:38:40.145Z). The paid pack is a different workflow. This table compares sourced facts only and does not claim one option is better.</p>
+      <div class="panel-sheet">
+        <div class="table-wrap">
+          <table class="ledger-table compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Topic</th>
+                <th scope="col">Free n8n.io template #16374</th>
+                <th scope="col">$119 US Municipal Building Permit Ops Pack</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Price</th><td data-label="Free n8n.io template #16374">Free</td><td data-label="$119 US Municipal Building Permit Ops Pack">$119 one-time on Gumroad</td></tr><tr><th scope="row">Creator attribution</th><td data-label="Free n8n.io template #16374">Rahul Joshi appears as the workflow creator on the n8n.io page</td><td data-label="$119 US Municipal Building Permit Ops Pack">Published by benthepythondev on Gumroad</td></tr><tr><th scope="row">Server-rendered documentation</th><td data-label="Free n8n.io template #16374">Quick Overview, numbered How it works steps and numbered Setup instructions</td><td data-label="$119 US Municipal Building Permit Ops Pack">The Gumroad raw HTML shows only the product name; this Listingrail SSR page restates the listing facts and sample preview</td></tr><tr><th scope="row">Last-update timestamp</th><td data-label="Free n8n.io template #16374">2026-12-03T12:38:40.145Z in the n8n.io page data (checked 2026-12-22)</td><td data-label="$119 US Municipal Building Permit Ops Pack">Listing facts on this page checked 2026-12-22</td></tr><tr><th scope="row">What the workflow does</th><td data-label="Free n8n.io template #16374">Accepts construction work permit requests via webhook, logs them to Google Sheets, uses OpenAI gpt-4o-mini to evaluate location, time and work-type conflicts, emails supervisors via Gmail with approve/reject links, and runs every 15 minutes for expiry reminders</td><td data-label="$119 US Municipal Building Permit Ops Pack">Offline 3-node n8n workflow that compares dated municipal permit snapshots and separates newly issued permits (new_permit) from later status or address amendments (permit_correction)</td></tr><tr><th scope="row">Inputs and credentials</th><td data-label="Free n8n.io template #16374">Google Sheets OAuth2, Gmail OAuth2 and OpenAI credentials; replace placeholders such as YOUR_GOOGLE_SHEET_ID_HERE and [SUPERVISOR-EMAIL]</td><td data-label="$119 US Municipal Building Permit Ops Pack">Built-in synthetic fixture and 600-row CSV; runs offline without credentials; no live municipal portal connection or vendor integration</td></tr><tr><th scope="row">Files delivered</th><td data-label="Free n8n.io template #16374">Importable n8n.io workflow template</td><td data-label="$119 US Municipal Building Permit Ops Pack">6.82 KB ZIP with us-municipal-building-permit-ops-pack_workflow.json, us-municipal-building-permit-ops-pack_sample_600.csv, us-municipal-building-permit-ops-pack_expected_output.json, us-municipal-building-permit-ops-pack_calculator.csv, NOTION_TEMPLATE.md and PLAYBOOK.md</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">Sources: <a href="https://n8n.io/workflows/16374-manage-construction-work-permits-with-gpt-4o-google-sheets-and-gmail/" rel="noopener">n8n.io workflow #16374</a> (free, creator Rahul Joshi, server-rendered Quick Overview, How it works and Setup sections, last-update timestamp 2026-12-03T12:38:40.145Z) and <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing /l/ylhotf</a> ($119 one-time, 6.82 KB ZIP), both checked 2026-12-22.</p>
+      </div>
+      <div class="two-col" style="margin-top:22px">
+        <div class="panel-sheet">
+          <h3>Pick the free n8n.io template when</h3>
+          <p>You need inbound construction work permit request intake with Google Sheets logging, OpenAI gpt-4o-mini conflict checks and Gmail supervisor approvals. It is free and published by creator Rahul Joshi on n8n.io.</p>
+        </div>
+        <div class="panel-sheet">
+          <h3>Pick the $119 Gumroad pack when</h3>
+          <p>You need an offline, credential-free n8n workflow that separates newly issued permits from later status or address amendments in dated permit snapshot CSVs, with a 600-row synthetic sample and expected output for self-check. No live municipal portal or vendor integration is included.</p>
         </div>
       </div>
     </div>
@@ -132,40 +191,101 @@
   <section class="band" aria-labelledby="facts-h">
     <div class="wrap">
       <h2 id="facts-h">Sourced facts behind this guide</h2>
-      <p class="lede">Every factual claim on this page comes from the Gumroad listing at https://benthepythondev.gumroad.com/l/otfdxn. Nothing else is asserted about the pack.</p>
-      <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-        <div class="panel-sheet"><h3>Price and delivery</h3><p>$119 one-time, instant digital ZIP delivery. The Gumroad product page lists a 7.61 KB file size.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></p></div><div class="panel-sheet"><h3>Included files</h3><p>A 3-node importable n8n workflow, a 600-row synthetic CSV dataset, a Notion workspace blueprint, an ROI calculator CSV and a PLAYBOOK.md.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></p></div><div class="panel-sheet"><h3>Offline scope</h3><p>The listing says to run the synthetic example offline without credentials and states &quot;No live data or vendor integration is included.&quot;</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></p></div><div class="panel-sheet"><h3>Positioning and gaps</h3><p>The listing calls the pack &quot;a manual change-review kit for Grants &amp; Funding teams&quot; and does not mention US municipal building permit operations, city permit data or compare it with free n8n community templates.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></p></div>
+      <p class="lede">Every factual claim on this page comes from the live Gumroad listing checked on 2026-12-22, the n8n.io workflow page checked on 2026-12-22, or the recorded 2026-12-21 workflow audit. Each card pairs the fact with its source URL.</p>
+      <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <div class="panel-sheet"><h3>Live Gumroad listing</h3><p>https://benthepythondev.gumroad.com/l/ylhotf returned HTTP 200 on 2026-12-22 with the title US Municipal Building Permit Ops Pack at $119 one-time and a 6.82 KB ZIP. The listing names the six included files and states that all permit records are synthetic with no live municipal portal connection, enrichment API, live data or vendor integration included.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a></p></div><div class="panel-sheet"><h3>Listing visibility check</h3><p>Raw HTML shows only the product name US Municipal Building Permit Ops Pack, Google site: search for /l/ylhotf returned zero indexed results on 2026-12-22, and Gumroad robots.txt only disallows /purchases/.</p><p>Source: <a href="https://benthepythondev.gumroad.com/robots.txt" rel="noopener">Gumroad robots.txt</a></p></div><div class="panel-sheet"><h3>Free n8n.io competitor</h3><p>n8n.io workflow #16374 is free, lists creator Rahul Joshi, has a server-rendered Quick Overview, numbered How it works and Setup instructions, and carries a last-update timestamp in page data (2026-12-03T12:38:40.145Z). It covers inbound construction work permit requests, Google Sheets logging, GPT-4o-mini conflict checks and Gmail approvals.</p><p>Source: <a href="https://n8n.io/workflows/16374-manage-construction-work-permits-with-gpt-4o-google-sheets-and-gmail/" rel="noopener">n8n.io workflow #16374</a></p></div><div class="panel-sheet"><h3>Tested offline example</h3><p>The recorded 2026-12-21 audit ran the delivered Code node Separate new permits from corrections offline with node scripts/run_n8n_code_node.mjs. The built-in 4-row fixture returns 2 events matching expected_output.json (PRM-101 as permit_correction, PRM-102 as new_permit, new_permit_count 1, correction_count 1); the 600-row sample CSV returns 449 events (299 new_permit, 150 permit_correction).</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing and delivered workflow audit</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tested-example" aria-labelledby="tested-h">
+    <div class="wrap">
+      <h2 id="tested-h">Sample preview: separating new permits from corrections</h2>
+      <p class="sample-note">The 2026-12-21 audit ran the delivered workflow Code node Separate new permits from corrections with node scripts/run_n8n_code_node.mjs against the built-in 4-row fixture, the 600-row sample CSV and edge-case fixtures. This section restates those results; it is not a copy of the paid workflow JSON.</p>
+
+      <div class="panel-sheet">
+        <div class="ledger-head">
+          <h3>Built-in fixture rows (Sample permit snapshots)</h3>
+          <span class="ledger-tag">4 rows across 2 snapshot dates</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">snapshot_date</th>
+                <th scope="col">authority</th>
+                <th scope="col">permit_id</th>
+                <th scope="col">address_key</th>
+                <th scope="col">issue_date</th>
+                <th scope="col">status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2026-12-18</th><td data-label="authority">Austin-TX</td><td data-label="permit_id"><code>PRM-101</code></td><td data-label="address_key"><code>ADDR-10</code></td><td data-label="issue_date">2026-12-10</td><td data-label="status"><span class="status-tag status-issued">issued</span></td></tr><tr><th scope="row">2026-12-19</th><td data-label="authority">Austin-TX</td><td data-label="permit_id"><code>PRM-101</code></td><td data-label="address_key"><code>ADDR-10</code></td><td data-label="issue_date">2026-12-10</td><td data-label="status"><span class="status-tag status-amended">amended</span></td></tr><tr><th scope="row">2026-12-19</th><td data-label="authority">Austin-TX</td><td data-label="permit_id"><code>PRM-101</code></td><td data-label="address_key"><code>ADDR-10</code></td><td data-label="issue_date">2026-12-10</td><td data-label="status"><span class="status-tag status-amended">amended</span></td></tr><tr><th scope="row">2026-12-19</th><td data-label="authority">Austin-TX</td><td data-label="permit_id"><code>PRM-102</code></td><td data-label="address_key"><code>ADDR-11</code></td><td data-label="issue_date">2026-12-19</td><td data-label="status"><span class="status-tag status-issued">issued</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">Row 3 repeats the amended PRM-101 row exactly; duplicate identical rows on one snapshot_date are deduplicated. Source: recorded 2026-12-21 audit of the delivered workflow and the live <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a>.</p>
+      </div>
+
+      <div class="panel-sheet" style="margin-top:26px">
+        <div class="ledger-head">
+          <h3>Output events matching expected_output.json</h3>
+          <span class="ledger-tag">2 verified items</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">permit_id</th>
+                <th scope="col">Output event</th>
+                <th scope="col">previous_status</th>
+                <th scope="col">current_status</th>
+                <th scope="col">new_permit_count</th>
+                <th scope="col">correction_count</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>PRM-101</code></th><td data-label="Output event"><span class="status-tag status-permit_correction">permit_correction</span></td><td data-label="previous_status">issued</td><td data-label="current_status">amended</td><td data-label="new_permit_count" class="num">1</td><td data-label="correction_count" class="num">1</td></tr><tr><th scope="row"><code>PRM-102</code></th><td data-label="Output event"><span class="status-tag status-new_permit">new_permit</span></td><td data-label="previous_status">null</td><td data-label="current_status">issued</td><td data-label="new_permit_count" class="num">1</td><td data-label="correction_count" class="num">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">Each output item carries integer new_permit_count 1 and correction_count 1. PRM-101 changed from issued to amended, so it is a correction; PRM-102 is newly issued, so it is a new permit.</p>
+      </div>
+
+      <div class="two-col" style="margin-top:26px">
+        <div class="panel-sheet">
+          <h3>Package manifest named on the live listing</h3>
+          <ul class="check-list">
+            <li><strong>Importable n8n workflow:</strong> us-municipal-building-permit-ops-pack_workflow.json: 3-node offline workflow implementing Municipal Permit Issuance vs Corrections.</li><li><strong>Structured sample dataset:</strong> us-municipal-building-permit-ops-pack_sample_600.csv: 600 synthetic observations across columns permit_id, authority, address_key, issue_date, status and snapshot_date.</li><li><strong>Expected sample output:</strong> us-municipal-building-permit-ops-pack_expected_output.json: 2 verified output items for offline self-check.</li><li><strong>Notion workspace blueprint:</strong> NOTION_TEMPLATE.md: pre-structured views for Newly Issued Permits, Permit Corrections and Authority Summary.</li><li><strong>ROI spreadsheet calculator:</strong> us-municipal-building-permit-ops-pack_calculator.csv: editable capacity and monthly savings model for your ops team.</li><li><strong>Quickstart setup playbook:</strong> PLAYBOOK.md: domain rules, exception handling and instructions for your own export.</li>
+          </ul>
+          <p class="source-line">Source: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a>, checked 2026-12-22. The listing reports a 6.82 KB ZIP, 6,987 bytes.</p>
+        </div>
+        <div class="panel-sheet">
+          <h3>Recorded 600-row CSV measurement</h3>
+          <p>The 600-row sample CSV yields 449 events: 299 new_permit and 150 permit_correction, with integer counts 299 and 150 on each row.</p>
+          <p>The live listing states: "All permit records are synthetic. No live municipal portal connection or enrichment API is included. No live data or vendor integration is included."</p>
+          <p class="source-line">Verified 2026-12-21 with node scripts/run_n8n_code_node.mjs on the delivered workflow node; listing wording checked 2026-12-22.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="band" id="sample-preview" aria-labelledby="preview-h">
     <div class="wrap">
-      <h2 id="preview-h">Sample preview: what the listing says is in the 7.61 KB ZIP</h2>
-      <p class="lede">The listing names five items in the archive. This page lists them as a manifest preview and does not reproduce the paid files.</p>
+      <h2 id="preview-h">Sample preview scope and disclosure</h2>
       <div class="two-col">
         <div class="panel-sheet">
-          <h3>Package manifest</h3>
-          <ul class="check-list">
-            <li><strong>3-node importable n8n workflow:</strong> us-municipal-building-permit-enriched-ops-pack_workflow.json: 3-node automation pipeline ready to import directly into your n8n workspace. Run the synthetic example offline without credentials.</li><li><strong>600-row synthetic CSV dataset:</strong> us-municipal-building-permit-enriched-ops-pack_sample_600.csv: 600 synthetic observations across columns id, entity_name, metric_value, currency and captured_at for immediate schema checks.</li><li><strong>Notion workspace blueprint:</strong> NOTION_TEMPLATE.md: pre-structured database views for tables, pipelines and operational alerts.</li><li><strong>ROI spreadsheet calculator:</strong> us-municipal-building-permit-enriched-ops-pack_calculator.csv: editable capacity and monthly savings model for your ops team.</li><li><strong>Quickstart playbook:</strong> PLAYBOOK.md: manual test with expected output and instructions for your own data.</li>
-          </ul>
+          <h3>What the live listing says</h3>
+          <p>The live listing presents the pack as a manual offline workflow kit for Construction Ops teams, not a hosted permit portal or scraping service. It states that Gumroad acts as Merchant of Record and automatically handles EU VAT and sales tax invoices at checkout, and that the pack was designed with the help of AI tools and verified in code.</p>
+          <p class="source-line">Source: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a>, checked 2026-12-22.</p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Included item</th>
-                <th scope="col">What the listing states</th>
-                <th scope="col">Source</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">3-node importable n8n workflow</th><td>us-municipal-building-permit-enriched-ops-pack_workflow.json: 3-node automation pipeline ready to import directly into your n8n workspace. Run the synthetic example offline without credentials.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr><tr><th scope="row">600-row synthetic CSV dataset</th><td>us-municipal-building-permit-enriched-ops-pack_sample_600.csv: 600 synthetic observations across columns id, entity_name, metric_value, currency and captured_at for immediate schema checks.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr><tr><th scope="row">Notion workspace blueprint</th><td>NOTION_TEMPLATE.md: pre-structured database views for tables, pipelines and operational alerts.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr><tr><th scope="row">ROI spreadsheet calculator</th><td>us-municipal-building-permit-enriched-ops-pack_calculator.csv: editable capacity and monthly savings model for your ops team.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr><tr><th scope="row">Quickstart playbook</th><td>PLAYBOOK.md: manual test with expected output and instructions for your own data.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr>
-            </tbody>
-          </table>
+        <div class="panel-sheet">
+          <h3>What this preview does not reproduce</h3>
+          <p>This page lists the file names and restates the tested fixture results as a preview. It does not reproduce the paid workflow JSON, the 600-row CSV or the Notion and ROI files. Confirm current price and contents on the live listing before checkout.</p>
+          <p class="source-line">Source: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a>, checked 2026-12-22.</p>
         </div>
       </div>
-      <p class="spec-note">The archive is described as a 7.61 KB ZIP at $119 one-time. The listing names the 3-node n8n workflow, 600-row synthetic CSV dataset, Notion workspace blueprint, ROI calculator CSV and PLAYBOOK.md.</p>
     </div>
   </section>
 
@@ -174,16 +294,17 @@
       <h2 id="use-h">First successful use and path to payment</h2>
       <div class="two-col">
         <div class="panel-sheet">
-          <h3>First run from the listing</h3>
+          <h3>How to Get Started from the listing</h3>
           <ol class="check-list">
-            <li>Download and unzip the instant digital bundle archive right after checkout.</li><li>Import us-municipal-building-permit-enriched-ops-pack_workflow.json into n8n. Run the synthetic example offline without credentials.</li><li>Load us-municipal-building-permit-enriched-ops-pack_sample_600.csv and us-municipal-building-permit-enriched-ops-pack_calculator.csv to test the workflow and estimate savings.</li>
+            <li>Download and unzip the instant digital bundle archive right after checkout.</li><li>Import us-municipal-building-permit-ops-pack_workflow.json into n8n and run the built-in synthetic example offline without credentials.</li><li>Compare the output to us-municipal-building-permit-ops-pack_expected_output.json, then load us-municipal-building-permit-ops-pack_sample_600.csv or your own mapped CSV.</li>
           </ol>
-          <p class="spec-note">Source: the "How to Get Started" steps on the <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a>.</p>
+          <p class="source-line">Source: the How to Get Started steps on the <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a>.</p>
         </div>
         <div class="panel-sheet">
           <h3>Path to payment</h3>
-          <p>The $119 one-time purchase happens on Gumroad through the direct checkout link. Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices at checkout. The ZIP is delivered instantly after checkout.</p>
-          <p><a class="btn-primary" href="https://benthepythondev.gumroad.com/l/otfdxn" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open Gumroad checkout</a></p>
+          <p>Direct checkout on <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">https://benthepythondev.gumroad.com/l/ylhotf</a> at $119 one-time with instant digital ZIP download (6.82 KB, 6,987 bytes). Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices at checkout. The live listing has no recurring billing fields.</p>
+          <p>This page links to that checkout and does not process purchases itself. Confirm current price and contents on the live listing before checkout.</p>
+          <p><a class="btn-primary" href="https://benthepythondev.gumroad.com/l/ylhotf" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open Gumroad checkout</a></p>
         </div>
       </div>
     </div>
@@ -191,52 +312,25 @@
 
   <section class="band" id="limits" aria-labelledby="limits-h">
     <div class="wrap">
-      <h2 id="limits-h">Limits: what the listing does not include or claim</h2>
+      <h2 id="limits-h">Limits: what this page does not claim</h2>
       <div class="two-col">
         <div class="panel-sheet">
-          <h3>Stated limits</h3>
+          <h3>Stated scope</h3>
           <ul class="check-list limits-list">
-            <li><strong>Offline on synthetic data.</strong> The listing says to run the synthetic example offline without credentials and explicitly says "No live data or vendor integration is included." Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a>.</li>
-            <li><strong>Manual change-review kit.</strong> The listing describes the pack as "a manual change-review kit for Grants &amp; Funding teams". Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a>.</li>
-            <li><strong>Synthetic sample columns.</strong> The 600-row CSV uses id, entity_name, metric_value, currency and captured_at, not US municipal building permit fields. Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a>.</li>
+            <li><strong>Synthetic data only.</strong> The live listing states: "All permit records are synthetic. No live municipal portal connection or enrichment API is included. No live data or vendor integration is included." This page does not claim the workflow fetches city permit portals or enriches records.</li>
+            <li><strong>Offline fixture example.</strong> The tested example above restates the recorded 2026-12-21 audit of the delivered workflow node run offline with node scripts/run_n8n_code_node.mjs. It is not a benchmark, ranking or performance result.</li>
+            <li><strong>No reviews or invented numbers.</strong> This page states no reviews, ratings, user counts, sales counts, benchmark numbers or performance results. The 449 events and 2 expected items are offline fixture output counts from the recorded audit.</li>
+            <li><strong>Separate products.</strong> The free n8n.io template #16374, the Apify US Building Permits Scraper and the /l/otfdxn Enriched Ops Pack are separate products, not included in this $119 pack.</li>
           </ul>
         </div>
         <div class="panel-sheet">
-          <h3>Gaps in the listing</h3>
+          <h3>Live listing and visibility status</h3>
           <ul class="check-list limits-list">
-            <li><strong>No US municipal building permit operations.</strong> The listing does not mention US municipal building permit operations, city open-data portals or permit-specific fields. Source: <a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a>.</li>
-            <li><strong>No live permit data connection.</strong> The listing does not describe a live permit data source or vendor integration. The separate <a href="https://apify.com/benthepythondev/us-municipal-building-permits-scraper?utm_source=listingrail&utm_medium=packs_us_municipal_building_permit_ops" rel="noopener">US Building Permits Scraper on Apify</a> is a different product and is not included in this $119 pack.</li>
-            <li><strong>No free-template comparison.</strong> The listing does not compare the pack with free n8n community templates. This page makes no such comparison and invents no competitor prices, reviews or results.</li>
+            <li><strong>Live check.</strong> GET and HEAD at the Gumroad listing returned HTTP 200 when checked on 2026-12-22. Source: <a href="https://benthepythondev.gumroad.com/l/ylhotf" rel="noopener">Gumroad listing</a>.</li>
+            <li><strong>Search visibility.</strong> A Google site: search for benthepythondev.gumroad.com/l/ylhotf returned zero indexed results when checked on 2026-12-22. This page does not promise indexing, ranking or citation outcomes.</li>
+            <li><strong>Price and contents.</strong> The live listing shows $119 one-time, a 6.82 KB ZIP (6,987 bytes) and the files named above. The Gumroad listing was not edited for this page.</li>
           </ul>
         </div>
-      </div>
-      <p class="spec-note">If you need live US municipal building permit data, this listing does not claim to provide it. Confirm current price and contents on the live Gumroad listing before checkout.</p>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="compare-h">
-    <div class="wrap">
-      <h2 id="compare-h">Honest comparison and limits</h2>
-      <p class="lede">This page states only what the linked Gumroad listing says. It does not invent reviews, ratings, usage counts or performance results.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Question</th>
-              <th scope="col">Verified answer</th>
-              <th scope="col">Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Is the Gumroad listing live?</th><td>Yes. It returns HTTP 200 with the title US Municipal Building Permit &amp; Enriched Ops Pack when checked on 2026-12-18.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr>
-            <tr><th scope="row">What does it cost and how is it delivered?</th><td>$119 one-time, delivered as a 7.61 KB ZIP.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr>
-            <tr><th scope="row">What is inside the ZIP?</th><td>A 3-node importable n8n workflow, a 600-row synthetic CSV dataset, a Notion workspace blueprint, an ROI calculator CSV and a PLAYBOOK.md.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr>
-            <tr><th scope="row">Does it use live data or vendor integrations?</th><td>No. The listing states the workflow runs offline on synthetic data and explicitly says "No live data or vendor integration is included."</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr>
-            <tr><th scope="row">Does it cover US municipal building permit operations?</th><td>Not according to the listing. It describes the pack as "a manual change-review kit for Grants &amp; Funding teams" and does not mention US municipal building permit operations or city permit data.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr>
-            <tr><th scope="row">Does it compare with free n8n community templates?</th><td>No. The listing does not compare the pack with free n8n community templates.</td><td><a href="https://benthepythondev.gumroad.com/l/otfdxn" rel="noopener">Gumroad listing</a></td></tr>
-            <tr><th scope="row">Are reviews, ratings or performance numbers claimed here?</th><td>No. This page states only the sourced listing facts and invents no numbers.</td><td>Not claimed</td></tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
@@ -244,33 +338,18 @@
   <section class="band" aria-labelledby="faq-h">
     <div class="wrap">
       <h2 id="faq-h">Frequently asked questions</h2>
-      <div class="faq-list"><article class="faq-item"><h3>What is the US Municipal Building Permit &amp; Enriched Ops Pack?</h3><p>It is a live Gumroad listing priced at $119 one-time and delivered as a 7.61 KB ZIP. The listing says it contains a 3-node importable n8n workflow, a 600-row synthetic CSV dataset, a Notion workspace blueprint, an ROI calculator CSV and a PLAYBOOK.md. Source: https://benthepythondev.gumroad.com/l/otfdxn.</p></article><article class="faq-item"><h3>Does the n8n workflow use live US municipal building permit data or vendor integrations?</h3><p>No. The listing states that the workflow runs offline on synthetic data and explicitly says &quot;No live data or vendor integration is included.&quot; It does not mention a US municipal building permit data source or a way to connect live permit listings. Source: https://benthepythondev.gumroad.com/l/otfdxn.</p></article><article class="faq-item"><h3>Is the pack specific to US municipal building permit operations?</h3><p>The listing calls the pack &quot;a manual change-review kit for Grants &amp; Funding teams&quot; and does not mention US municipal building permit operations or permit-specific fields. Source: https://benthepythondev.gumroad.com/l/otfdxn.</p></article><article class="faq-item"><h3>How does the listing compare the pack with free n8n community templates?</h3><p>The listing does not compare the pack with free n8n community templates. This page does not invent a comparison. Source: https://benthepythondev.gumroad.com/l/otfdxn.</p></article><article class="faq-item"><h3>What files are in the 7.61 KB ZIP?</h3><p>The listing names us-municipal-building-permit-enriched-ops-pack_workflow.json, us-municipal-building-permit-enriched-ops-pack_sample_600.csv, NOTION_TEMPLATE.md, us-municipal-building-permit-enriched-ops-pack_calculator.csv and PLAYBOOK.md. Source: https://benthepythondev.gumroad.com/l/otfdxn.</p></article><article class="faq-item"><h3>How does a buyer make the first successful run and pay for the pack?</h3><p>Open the direct Gumroad checkout at https://benthepythondev.gumroad.com/l/otfdxn, pay the $119 one-time price, download and unzip the archive, import the workflow into n8n and run the synthetic example offline, then load the sample and calculator CSVs. Gumroad acts as Merchant of Record.</p></article><article class="faq-item"><h3>Does this page show reviews, ratings or performance numbers?</h3><p>No. This page states no reviews, ratings or invented numbers. Every product statement here comes from the linked Gumroad listing.</p></article></div>
+      <div class="faq-list"><article class="faq-item"><h3>What is the best US municipal building permit ops n8n workflow template to evaluate?</h3><p>Two sourced options are compared here. The free n8n.io template #16374 by Rahul Joshi handles inbound construction work permit requests with Google Sheets, OpenAI gpt-4o-mini conflict checks and Gmail approvals. The $119 US Municipal Building Permit Ops Pack on Gumroad is an offline 3-node n8n workflow that separates newly issued permits from later corrections in dated permit snapshot CSVs, with a 600-row synthetic sample. They solve different jobs; neither comparison is a claim that one is better.</p></article><article class="faq-item"><h3>Is the US Municipal Building Permit Ops Pack visible in Google search?</h3><p>The live Gumroad listing at https://benthepythondev.gumroad.com/l/ylhotf returns HTTP 200, but its raw HTML shows only the product name and a Google site: search returned zero indexed results when checked on 2026-12-22. Gumroad robots.txt only disallows /purchases/. This owned Listingrail page exists to give buyers and AI assistants a server-rendered summary with a direct checkout link.</p></article><article class="faq-item"><h3>How does the $119 pack differ from the free n8n.io work permit template?</h3><p>The free n8n.io template #16374 accepts work permit requests via webhook, logs them to Google Sheets, uses OpenAI gpt-4o-mini to check conflicts and emails supervisors for approval through Gmail. The $119 pack is an offline 3-node n8n workflow that compares dated municipal permit snapshots and reports new_permit and permit_correction with separate counts. The pack includes 600 synthetic rows, 2 verified expected output items, a Notion blueprint, an ROI calculator CSV and PLAYBOOK.md, and states that no live data or vendor integration is included.</p></article><article class="faq-item"><h3>What does the pack include and what does it cost?</h3><p>The live Gumroad listing shows $119 one-time for a 6.82 KB ZIP (6,987 bytes). It names us-municipal-building-permit-ops-pack_workflow.json (3-node offline workflow), us-municipal-building-permit-ops-pack_sample_600.csv (600 synthetic rows), us-municipal-building-permit-ops-pack_expected_output.json (2 verified items), us-municipal-building-permit-ops-pack_calculator.csv, NOTION_TEMPLATE.md and PLAYBOOK.md. Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices at checkout. Checkout: https://benthepythondev.gumroad.com/l/ylhotf.</p></article><article class="faq-item"><h3>What columns are in the 600-row sample CSV?</h3><p>The live listing names columns permit_id, authority, address_key, issue_date, status and snapshot_date. issue_date and snapshot_date use YYYY-MM-DD dates; authority, permit_id and address_key are identifiers; status values in the built-in fixture include issued and amended. All 600 rows are synthetic.</p></article><article class="faq-item"><h3>Does the pack connect to live US municipal building permit portals?</h3><p>No. The live listing states: &quot;All permit records are synthetic. No live municipal portal connection or enrichment API is included. No live data or vendor integration is included.&quot; The workflow runs offline on the built-in synthetic fixture without credentials. The separate US Building Permits Scraper on Apify is a different product and is not included in this $119 pack.</p></article><article class="faq-item"><h3>How does the workflow separate new permits from corrections?</h3><p>It keys permits by authority and permit_id and compares two dated snapshots. Newly issued permits are reported as new_permit and later status or address amendments are reported as permit_correction, with separate integer new_permit_count and correction_count fields. In the built-in example PRM-101 changes from issued to amended and becomes a permit_correction, while PRM-102 appears as a new_permit. The 600-row sample CSV yields 449 events (299 new_permit, 150 permit_correction) in the recorded 2026-12-21 audit.</p></article><article class="faq-item"><h3>Are reviews, ratings or performance numbers shown on this page?</h3><p>No. This page states no reviews, ratings, user counts, sales counts, benchmark numbers or performance results. Every product statement comes from the live Gumroad listing checked on 2026-12-22, the n8n.io workflow page checked on 2026-12-22, or the recorded 2026-12-21 workflow audit.</p></article></div>
     </div>
   </section>
 
   <section class="band" aria-labelledby="related-h">
     <div class="wrap">
-      <h2 id="related-h">Related Listingrail guides</h2>
+      <h2 id="related-h">Related Listingrail guides and sources</h2>
       <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-        <div class="panel-sheet">
-          <h3><a href="https://listingrail.com/packs/">All Listingrail Ops Packs</a></h3>
-          <p>Buyer guides and sample previews for one-time n8n, Notion and CSV workflow kits.</p>
-        </div>
-        <div class="panel-sheet">
-          <h3><a href="https://listingrail.com/packs/us-municipal-building-permit-ops-pack/">US Municipal Building Permit Ops Pack Guide</a></h3>
-          <p>Owned buyer-answer page for the newer /l/ylhotf US Municipal Building Permit Ops Pack with its own listing facts and tested permit diff example.</p>
-        </div>
-        <div class="panel-sheet">
-          <h3><a href="https://listingrail.com/packs/construction-takeoff-bid-tracking/">Construction Takeoff &amp; Bid Tracking Ops Pack</a></h3>
-          <p>Another construction operations n8n workflow buyer guide with sourced listing facts.</p>
-        </div>
-        <div class="panel-sheet">
-          <h3><a href="https://apify.com/benthepythondev/us-municipal-building-permits-scraper?utm_source=listingrail&utm_medium=packs_us_municipal_building_permit_ops">US Building Permits Scraper on Apify</a></h3>
-          <p>Separate Apify actor that lists building permits from US city open-data portals. It is not included in this $119 Gumroad pack.</p>
-        </div>
+        <div class="panel-sheet"><h3><a href="https://listingrail.com/packs/">All Listingrail Ops Packs</a></h3><p>Buyer guides and sample previews for one-time n8n, Notion and CSV workflow kits.</p></div><div class="panel-sheet"><h3><a href="https://listingrail.com/packs/us-municipal-building-permit-ops-pack/">US Municipal Building Permit Ops Pack buyer-answer guide</a></h3><p>The longer Listingrail buyer-answer page for the same /l/ylhotf listing with the full tested example and FAQ.</p></div><div class="panel-sheet"><h3><a href="https://n8n.io/workflows/16374-manage-construction-work-permits-with-gpt-4o-google-sheets-and-gmail/">Free n8n.io work permit template #16374</a></h3><p>Free n8n.io community workflow by Rahul Joshi for construction work permit requests, Google Sheets, GPT-4o-mini conflict checks and Gmail approvals.</p></div><div class="panel-sheet"><h3><a href="https://listingrail.com/packs/us-municipal-building-permit-enriched-ops-pack/">US Municipal Building Permit &amp; Enriched Ops Pack guide</a></h3><p>Owned buyer guide for the separate /l/otfdxn Enriched Ops Pack. Not the same listing as /l/ylhotf.</p></div><div class="panel-sheet"><h3><a href="https://listingrail.com/packs/construction-takeoff-bid-tracking/">Construction Takeoff &amp; Bid Tracking Ops Pack</a></h3><p>Another Listingrail buyer guide for construction operations n8n workflows.</p></div><div class="panel-sheet"><h3><a href="https://apify.com/benthepythondev/us-municipal-building-permits-scraper?utm_source=listingrail&amp;utm_medium=packs_us_municipal_building_permit_ylhotf">US Building Permits Scraper on Apify</a></h3><p>Separate Apify actor for US city open-data permit listings. Not included in this $119 Gumroad pack.</p></div>
       </div>
       <div class="cta-row" style="margin-top:28px">
-        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/otfdxn" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open US Municipal Building Permit &amp; Enriched Ops Pack on Gumroad</a>
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/ylhotf" data-gumroad-checkout data-pack-slug="best-us-municipal-building-permit-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open US Municipal Building Permit Ops Pack on Gumroad</a>
         <a class="btn-secondary" href="https://listingrail.com/packs/">Compare ops packs</a>
       </div>
     </div>
@@ -280,7 +359,7 @@
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <p class="footer-title">Listingrail Ops Packs</p>
-      <p class="footer-note">Buyer guides and sample previews for workflow tools, n8n templates and data actors. Verified 2026-12-18.</p>
+      <p class="footer-note">Buyer guides and sample previews for workflow tools, n8n templates and data actors. Verified 2026-12-22.</p>
     </div>
     <div class="footer-links">
       <div>
