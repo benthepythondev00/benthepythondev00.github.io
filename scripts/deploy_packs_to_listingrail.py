@@ -252,10 +252,38 @@ def verify_live() -> None:
                         print(f"OK {method:4s} {resp.status} {url}")
             except Exception as exc:
                 failures.append(f"{method} {url} -> {exc}")
+    bodies: dict[str, str] = {}
+    for path in ("/llms.txt", "/sitemap.xml", "/sitemap-packs.xml"):
+        url = f"{SITE_ORIGIN}{path}"
+        req = urllib.request.Request(url, method="GET", headers={"User-Agent": "ListingrailVerify/1.0", "X-IE-Probe": "1"})
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                bodies[path] = resp.read().decode("utf-8", "replace")
+        except Exception as exc:
+            failures.append(f"GET {url} -> {exc}")
+    if len(bodies) == 3:
+        failures.extend(
+            discovery_link_failures(bodies["/llms.txt"], bodies["/sitemap.xml"], bodies["/sitemap-packs.xml"])
+        )
     if failures:
         for f in failures:
             print(f"FAIL {f}", file=sys.stderr)
         sys.exit(1)
+
+
+def discovery_link_failures(llms_text: str, sitemap_index_text: str, packs_sitemap_text: str) -> list[str]:
+    failures: list[str] = []
+    if f"{SITE_ORIGIN}/packs/" not in llms_text:
+        failures.append(f"llms.txt missing {SITE_ORIGIN}/packs/")
+    if f"{SITE_ORIGIN}/sitemap-packs.xml" not in sitemap_index_text:
+        failures.append(f"sitemap.xml missing {SITE_ORIGIN}/sitemap-packs.xml")
+    for slug in PACK_SLUGS:
+        url = f"{SITE_ORIGIN}/packs/{slug}/"
+        if url not in llms_text:
+            failures.append(f"llms.txt missing {url}")
+        if url not in packs_sitemap_text:
+            failures.append(f"sitemap-packs.xml missing {url}")
+    return failures
 
 
 def main() -> None:
