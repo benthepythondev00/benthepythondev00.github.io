@@ -34,6 +34,8 @@ class EuUkPublicProcurementTenderAlertsOpsPackPageTest(unittest.TestCase):
             "EU & UK Public Procurement Tender Alerts Ops Pack",
             "best eu uk public procurement tender alerts ops n8n workflow template",
             "HTTP 200",
+            "0 indexed results in Google",
+            "Googlebot, OAI-SearchBot, Claude-SearchBot and PerplexityBot are allowed on /l/*",
             "$119",
             "7.14 KB",
             "7,313 bytes",
@@ -89,6 +91,7 @@ class EuUkPublicProcurementTenderAlertsOpsPackPageTest(unittest.TestCase):
             "Limits: what the listing does not include or claim",
             B.GUMROAD_URL,
             B.GUMROAD_ROBOTS_URL,
+            B.GOOGLE_SITE_QUERY_URL,
             B.TENDERLEDGER_URL,
             B.TENDERLEDGER_PARSER_URL,
             B.TED_FTS_CLIENT_URL,
@@ -187,6 +190,22 @@ class EuUkPublicProcurementTenderAlertsOpsPackPageTest(unittest.TestCase):
         self.assertIn(B.SLUG, D.PACK_SLUGS)
         self.assertIn(B.CANONICAL, D.LLMS_BLOCK)
         self.assertIn(B.CANONICAL, D.expected_live_urls())
+
+    def test_deploy_verifies_root_llms_and_sitemap_links(self):
+        llms = D.merge_llms_txt(
+            "# Listingrail\n\n## Optional\n- [Compare](https://listingrail.com/compare/)\n"
+        )
+        sitemap = D.merge_sitemap_index(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            "  <sitemap><loc>https://listingrail.com/sitemap-pages.xml</loc></sitemap>\n"
+            "</sitemapindex>\n"
+        )
+        packs_sitemap = SITEMAP.read_text(encoding="utf-8")
+        self.assertEqual(D.discovery_link_failures(llms, sitemap, packs_sitemap), [])
+        self.assertTrue(D.discovery_link_failures("# Listingrail\n", sitemap, packs_sitemap))
+        self.assertTrue(D.discovery_link_failures(llms, "<sitemapindex/>", packs_sitemap))
+        self.assertTrue(D.discovery_link_failures(llms, sitemap, "<urlset/>"))
 
     def test_no_em_or_en_dashes_in_page_and_config(self):
         for path in (PAGE, STATS):

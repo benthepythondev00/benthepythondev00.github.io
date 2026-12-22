@@ -28,6 +28,7 @@ GTM_ID = "GTM-PQG7BMFT"
 CANONICAL = f"{SITE_ORIGIN}/packs/{SLUG}/"
 GUMROAD_URL = "https://benthepythondev.gumroad.com/l/uxzeiu"
 GUMROAD_ROBOTS_URL = "https://benthepythondev.gumroad.com/robots.txt"
+GOOGLE_SITE_QUERY_URL = "https://www.google.com/search?q=site%3Abenthepythondev.gumroad.com%2Fl%2Fuxzeiu"
 PACK_SLUG = SLUG
 PACK_PRICE_USD = 119
 PRODUCT_NAME = "EU & UK Public Procurement Tender Alerts Ops Pack"
@@ -85,9 +86,15 @@ VISIBILITY = [
         "characters and 268 visible words."
     ).format(url=GUMROAD_URL),
     (
+        "<strong>Google site query:</strong> "
+        "<a href=\"{google}\" rel=\"noopener\">site:benthepythondev.gumroad.com/l/uxzeiu</a> "
+        "returned 0 indexed results in Google when checked on 2026-12-22."
+    ).format(google=GOOGLE_SITE_QUERY_URL),
+    (
         "<strong>Indexability:</strong> meta robots is empty and the page is "
         "self-canonical to /l/uxzeiu. Gumroad robots.txt disallows only /purchases/, "
-        "and the listing is linked from the Gumroad profile with 2 internal links. "
+        "so Googlebot, OAI-SearchBot, Claude-SearchBot and PerplexityBot are allowed "
+        "on /l/*. The listing is linked from the Gumroad profile with 2 internal links. "
         "Source: <a href=\"{robots}\" rel=\"noopener\">Gumroad robots.txt</a>."
     ).format(robots=GUMROAD_ROBOTS_URL),
     (
@@ -972,9 +979,12 @@ def check(page: str) -> list[str]:
         GTM_ID,
         GUMROAD_URL,
         GUMROAD_ROBOTS_URL,
+        GOOGLE_SITE_QUERY_URL,
         CANONICAL,
         PRODUCT_NAME,
         "HTTP 200",
+        "0 indexed results in Google",
+        "Googlebot, OAI-SearchBot, Claude-SearchBot and PerplexityBot are allowed on /l/*",
         "$119",
         "7.14 KB",
         "7,313 bytes",
