@@ -1,9 +1,11 @@
 {
   "slug": "eu-us-district-rental-yield-ops-pack",
+  "productId": "prd_b9e6d367b0de4980",
   "name": "EU & US District Rental Yield Ops Pack",
   "listingTitle": "EU & US District Rental Yield Ops Pack",
   "shortName": "EU & US District Rental Yield Ops",
   "priceUsd": 119,
+  "priceCents": 11900,
   "currency": "USD",
   "checkoutUrl": "https://benthepythondev.gumroad.com/l/qhehni",
   "gumroadProductId": "FdTzfGC7i9lQWGFb3X2yqw==",
@@ -11,7 +13,153 @@
   "zipSize": "7.46 KB",
   "datasetRows": 600,
   "workflowNodes": 3,
-  "datasetNote": "The 600-row CSV is a synthetic schema-check sample with columns id, entity_name, metric_value, currency and captured_at. It is not EU or US district rent, sale-price or rental-yield data; the listing states no live data or vendor integration is included.",
+  "datasetNote": "The V2 archive includes a 600-row synthetic listing sample with columns listing_id, district, purchase_price, rent_amount, rent_interval and currency; the original archive remains attached with the legacy 600-row synthetic schema-check sample (id, entity_name, metric_value, currency, captured_at). It is not live EU or US district rent, sale-price or rental-yield data; the listing states no live data or vendor integration is included.",
+  "bundleFormat": "domain_workflow_v2",
+  "workflowKind": "district_rental_yield",
+  "workflowVersion": "2.0",
+  "workflowFingerprint": "60bf2469b69d8c9b",
+  "processFingerprint": "1172217f45f3f574",
+  "workflowFilename": "eu-us-district-rental-yield-ops-pack_workflow_v2.json",
+  "sampleNodeName": "Sample district rent & price rows",
+  "processNodeName": "Normalize rent interval & calculate yield",
+  "vertical": "proptech_real_estate",
+  "datasetColumns": [
+    "listing_id",
+    "district",
+    "purchase_price",
+    "rent_amount",
+    "rent_interval",
+    "currency"
+  ],
+  "notionViews": [
+    "District Yield Table",
+    "Excluded Rows Audit",
+    "Currency Check"
+  ],
+  "refreshSourceDir": "v2",
+  "originalArchive": {
+    "name": "eu-us-district-rental-yield-ops-pack.zip",
+    "bytes": 7643,
+    "sha256": "f873c848184b161ced338494b135f1a51f434615ba4b06b0ec1da6a64d625095",
+    "files": [
+      "eu-us-district-rental-yield-ops-pack_workflow.json",
+      "eu-us-district-rental-yield-ops-pack_sample_600.csv",
+      "NOTION_TEMPLATE.md",
+      "eu-us-district-rental-yield-ops-pack_calculator.csv",
+      "PLAYBOOK.md"
+    ]
+  },
+  "refreshArchive": {
+    "name": "V2-eu-us-district-rental-yield-ops-pack.zip",
+    "bytes": 6040,
+    "sha256": "59c14d89fd872f032b7734e92762a506465ddcab0206b629d4aaa04366e62095",
+    "files": [
+      "PLAYBOOK.md",
+      "eu-us-district-rental-yield-ops-pack_workflow_v2.json",
+      "eu-us-district-rental-yield-ops-pack_sample_600.csv",
+      "eu-us-district-rental-yield-ops-pack_expected_output.json",
+      "NOTION_TEMPLATE.md",
+      "eu-us-district-rental-yield-ops-pack_calculator.csv"
+    ]
+  },
+  "listingCopy": {
+    "name": "EU & US District Rental Yield Ops Pack",
+    "description": "<p><strong>EU &amp; US District Rental Yield Ops Pack</strong></p>\n<p>Offline n8n gross rental yield calculator: normalizes monthly/annual rent to annual yield and excludes zero prices, missing intervals, or mixed currencies. One-time digital kit ($119).</p>\n<h3>What's Included (V2 Domain Release)</h3>\n<ul>\n<li><strong>Importable n8n Workflow (<code>eu-us-district-rental-yield-ops-pack_workflow_v2.json</code>):</strong> Offline 3-node workflow for District Gross Rental Yield.</li>\n<li><strong>Synthetic Sample Dataset (<code>eu-us-district-rental-yield-ops-pack_sample_600.csv</code>):</strong> 600 rows with columns (listing_id, district, purchase_price, rent_amount, rent_interval, currency).</li>\n<li><strong>Expected Sample Output (<code>eu-us-district-rental-yield-ops-pack_expected_output.json</code>):</strong> 5 verified reference results.</li>\n<li><strong>Notion Blueprint &amp; ROI Calculator:</strong> Structured review views and editable time/cost sheet.</li>\n</ul>\n<h3>Verified Rules</h3>\n<ul>\n<li>Normalizes monthly (x12) and annual (x1) rent into `annual_rent` and `gross_yield_pct` (1,000/mo and 12,000/yr against 240,000 both return 5%).</li>\n<li>Excludes rows with zero/missing purchase price (`invalid_or_zero_purchase_price`) or missing rent frequency (`missing_or_unsupported_rent_interval`).</li>\n<li>Never mixes currencies across a district (`incomparable_currency`) or infers an unstated rent interval.</li>\n</ul>\n<p><strong>Disclosure:</strong> Open the V2 ZIP first; the original archive remains attached for reference. All listings, districts, and prices are synthetic. No live property feed or currency conversion API is included. No live data or vendor integration is included. Created with AI assistance and verified in code.</p>",
+    "custom_summary": "Offline n8n gross rental yield calculator: normalizes monthly/annual rent to annual yield and excludes zero prices, missing intervals, or mixed currencies. Includes 600 synthetic rows. Bring your own data."
+  },
+  "sampleRows": [
+    {
+      "listing_id": "SYN-A",
+      "district": "District-01",
+      "purchase_price": 240000,
+      "rent_amount": 1000,
+      "rent_interval": "monthly",
+      "currency": "EUR"
+    },
+    {
+      "listing_id": "SYN-B",
+      "district": "District-01",
+      "purchase_price": 240000,
+      "rent_amount": 12000,
+      "rent_interval": "annual",
+      "currency": "EUR"
+    },
+    {
+      "listing_id": "SYN-C",
+      "district": "District-01",
+      "purchase_price": 0,
+      "rent_amount": 1000,
+      "rent_interval": "monthly",
+      "currency": "EUR"
+    },
+    {
+      "listing_id": "SYN-D",
+      "district": "District-01",
+      "purchase_price": 240000,
+      "rent_amount": 1000,
+      "rent_interval": "monthly",
+      "currency": "USD"
+    },
+    {
+      "listing_id": "SYN-E",
+      "district": "District-01",
+      "purchase_price": 240000,
+      "rent_amount": 1000,
+      "rent_interval": "",
+      "currency": "EUR"
+    }
+  ],
+  "sampleExpectedOutput": [
+    {
+      "listing_id": "SYN-A",
+      "district": "District-01",
+      "currency": "EUR",
+      "included": true,
+      "exclude_reason": null,
+      "annual_rent": 12000,
+      "gross_yield_pct": 5
+    },
+    {
+      "listing_id": "SYN-B",
+      "district": "District-01",
+      "currency": "EUR",
+      "included": true,
+      "exclude_reason": null,
+      "annual_rent": 12000,
+      "gross_yield_pct": 5
+    },
+    {
+      "listing_id": "SYN-C",
+      "district": "District-01",
+      "currency": "EUR",
+      "included": false,
+      "exclude_reason": "invalid_or_zero_purchase_price",
+      "annual_rent": null,
+      "gross_yield_pct": null
+    },
+    {
+      "listing_id": "SYN-D",
+      "district": "District-01",
+      "currency": "USD",
+      "included": false,
+      "exclude_reason": "incomparable_currency",
+      "annual_rent": null,
+      "gross_yield_pct": null
+    },
+    {
+      "listing_id": "SYN-E",
+      "district": "District-01",
+      "currency": "EUR",
+      "included": false,
+      "exclude_reason": "missing_or_unsupported_rent_interval",
+      "annual_rent": null,
+      "gross_yield_pct": null
+    }
+  ],
+  "coverAssetUrls": [
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-eu-us-district-rental-yield-ops-pack-hero.png",
+    "https://income.146-59-68-85.nip.io/factory-assets/bundle-eu-us-district-rental-yield-ops-pack-preview.png"
+  ],
   "keywords": [
     "best eu us district rental yield ops n8n workflow template",
     "eu us district rental yield ops pack",

@@ -1,0 +1,75 @@
+{
+  "name": "EU & US District Rental Yield Ops Pack • District Gross Rental Yield",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample district rent & price rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"listing_id\": \"SYN-A\", \"district\": \"District-01\", \"purchase_price\": 240000, \"rent_amount\": 1000, \"rent_interval\": \"monthly\", \"currency\": \"EUR\"}, {\"listing_id\": \"SYN-B\", \"district\": \"District-01\", \"purchase_price\": 240000, \"rent_amount\": 12000, \"rent_interval\": \"annual\", \"currency\": \"EUR\"}, {\"listing_id\": \"SYN-C\", \"district\": \"District-01\", \"purchase_price\": 0, \"rent_amount\": 1000, \"rent_interval\": \"monthly\", \"currency\": \"EUR\"}, {\"listing_id\": \"SYN-D\", \"district\": \"District-01\", \"purchase_price\": 240000, \"rent_amount\": 1000, \"rent_interval\": \"monthly\", \"currency\": \"USD\"}, {\"listing_id\": \"SYN-E\", \"district\": \"District-01\", \"purchase_price\": 240000, \"rent_amount\": 1000, \"rent_interval\": \"\", \"currency\": \"EUR\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Normalize rent interval & calculate yield",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const FACTORS = {monthly: 12, month: 12, annual: 1, yearly: 1, year: 1, quarterly: 4, weekly: 52};\nconst districtCurrency = new Map();\nconst rows = $input.all().map(({json}) => json);\nfor (const row of rows) {\n  const district = String(row.district || '').trim();\n  const ccy = String(row.base_currency || row.currency || '').trim().toUpperCase();\n  const price = Number(row.purchase_price);\n  if (district && ccy && Number.isFinite(price) && price > 0 && !districtCurrency.has(district)) {\n    districtCurrency.set(district, ccy);\n  }\n}\nconst out = [];\nfor (const row of rows) {\n  const listingId = String(row.listing_id || '').trim();\n  const district = String(row.district || '').trim();\n  const ccy = String(row.currency || '').trim().toUpperCase();\n  const interval = String(row.rent_interval || '').trim().toLowerCase();\n  const rawPrice = row.purchase_price;\n  const rawRent = row.rent_amount;\n  const price = rawPrice === '' || rawPrice === null || rawPrice === undefined ? NaN : Number(rawPrice);\n  const rent = rawRent === '' || rawRent === null || rawRent === undefined ? NaN : Number(rawRent);\n  if (!listingId || !district) throw new Error('Require listing_id and district');\n  const baseCcy = String(row.base_currency || districtCurrency.get(district) || '').trim().toUpperCase();\n  let reason = null;\n  if (!ccy) reason = 'missing_currency';\n  else if (baseCcy && ccy !== baseCcy) reason = 'incomparable_currency';\n  else if (!Number.isFinite(price) || price <= 0) reason = 'invalid_or_zero_purchase_price';\n  else if (!Object.prototype.hasOwnProperty.call(FACTORS, interval)) reason = 'missing_or_unsupported_rent_interval';\n  else if (!Number.isFinite(rent) || rent <= 0) reason = 'invalid_or_zero_rent_amount';\n  if (reason) {\n    out.push({json: {\n      listing_id: listingId, district, currency: ccy || null,\n      included: false, exclude_reason: reason, annual_rent: null, gross_yield_pct: null,\n    }});\n  } else {\n    const annualRent = +(rent * FACTORS[interval]).toFixed(2);\n    const grossYield = +((100 * annualRent) / price).toFixed(2);\n    out.push({json: {\n      listing_id: listingId, district, currency: ccy,\n      included: true, exclude_reason: null, annual_rent: annualRent, gross_yield_pct: grossYield,\n    }});\n  }\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample district rent & price rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample district rent & price rows": {
+      "main": [
+        [
+          {
+            "node": "Normalize rent interval & calculate yield",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-eu-us-district-rental-yield-ops-pack"
+  }
+}
