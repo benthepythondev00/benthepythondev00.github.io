@@ -13,7 +13,7 @@
   "zipSize": "6.5 KB",
   "datasetRows": 500,
   "workflowNodes": 3,
-  "datasetNote": "The 500-row CSV is a synthetic schema-check sample with columns id, entity_name, metric_value, currency and captured_at. It is not live APEC job data; the listing states no live data or vendor integration is included.",
+  "datasetNote": "The V2 archive includes a 500-row synthetic vacancy snapshot CSV with columns job_id, region, contract, executive_level, status, posted_date and snapshot_date; the original archive remains attached for reference with the legacy 500-row synthetic schema-check sample (id, entity_name, metric_value, currency, captured_at). It is not live APEC job data; the listing states no live data or vendor integration is included.",
   "bundleFormat": "domain_workflow_v2",
   "workflowKind": "apec_french_executive_jobs",
   "workflowVersion": "2.0",
@@ -151,8 +151,8 @@
     }
   ],
   "coverAssetUrls": [
-    "https://income.146-59-68-85.nip.io/factory-assets/bundle-apec-jobs-ops-pack-hero.png",
-    "https://income.146-59-68-85.nip.io/factory-assets/bundle-apec-jobs-ops-pack-preview.png"
+    "https://benthepythondev00.github.io/covers/apec-jobs-ops-pack.png",
+    "https://benthepythondev00.github.io/covers/apec-jobs-ops-pack-preview.png"
   ],
   "keywords": [
     "best apec jobs ops n8n workflow template",
@@ -203,5 +203,23 @@
       "n8n job board workflow",
       "notion recruiting ops template"
     ]
-  }
+  },
+  "coverAssets": [
+    {
+      "role": "hero",
+      "url": "https://benthepythondev00.github.io/covers/apec-jobs-ops-pack.png",
+      "path": "covers/apec-jobs-ops-pack.png",
+      "sha256": "f43ee127a34609b935eabb926e9c25590eaac6d55fe236f59a2fcb4cd9fecfc7",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "role": "preview",
+      "url": "https://benthepythondev00.github.io/covers/apec-jobs-ops-pack-preview.png",
+      "path": "covers/apec-jobs-ops-pack-preview.png",
+      "sha256": "7e16c0507be7dc58887bd46fff22b197c5032ae9653b376b5abca536d43cee95",
+      "width": 2000,
+      "height": 2000
+    }
+  ]
 }
