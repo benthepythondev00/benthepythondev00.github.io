@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Threads User Posts Ops Pack: informe offline de cambios de posts en n8n | 59 USD",
+      "description": "Flujo offline de n8n para instantáneas de posts de Threads: detecta posts nuevos y editados, suprime filas duplicadas y elimina los handles de autor de cada salida. 400 filas sintéticas, 2 resultados de referencia verificados, blueprint de Notion y calculadora. 59 USD.",
+      "url": "https://benthepythondev00.github.io/i18n-threads-user-posts-ops-pack/landing/es.md",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://benthepythondev00.github.io/i18n-threads-user-posts-ops-pack/",
+        "name": "benthepythondev00.github.io"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Threads User Posts Ops Pack: informe offline en n8n de cambios de posts con redacción de autores",
+      "description": "Kit offline para n8n que compara instantáneas fechadas de posts de Threads. Incluye un flujo inactivo de 3 nodos, 400 filas sintéticas con post_id, author_handle, edit_timestamp, text_version y snapshot_date, 2 resultados de referencia verificados, un blueprint de Notion y una calculadora. Aporta tu propia exportación autorizada.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "n8n",
+      "url": "https://benthepythondev00.github.io/i18n-threads-user-posts-ops-pack/landing/es.md",
+      "downloadUrl": "https://benthepythondev.gumroad.com/l/fcdxen?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/l/fcdxen"
+      ],
+      "inLanguage": "es",
+      "keywords": "posts de threads, flujo n8n, plantilla n8n, cambios de posts, redacción autor, revisión csv, duplicados, social ops, notion blueprint, flujo offline, validación datos, dev data",
+      "featureList": [
+        "Flujo n8n inactivo de 3 nodos threads-user-posts-ops-pack_workflow_v2.json para Redacted Post Change Report",
+        "CSV de muestra sintética de 400 filas threads-user-posts-ops-pack_sample_400.csv con columnas post_id, author_handle, edit_timestamp, text_version y snapshot_date",
+        "Salida esperada threads-user-posts-ops-pack_expected_output.json con 2 resultados de referencia verificados",
+        "Blueprint de espacio de trabajo de Notion en NOTION_TEMPLATE.md con 3 vistas de revisión: New Posts, Edited Posts y Duplicate Suppression",
+        "Calculadora de hoja de cálculo threads-user-posts-ops-pack_calculator.csv con fórmulas de horas ahorradas y ahorro neto mensual",
+        "Playbook de configuración y ZIP V2 V2-threads-user-posts-ops-pack.zip; el archivo original queda adjunto como referencia"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "59",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev.gumroad.com/l/fcdxen?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=es"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué incluye el kit V2 de 59 USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El ZIP V2 incluye un flujo de n8n inactivo de 3 nodos (threads-user-posts-ops-pack_workflow_v2.json), 400 filas sintéticas con post_id, author_handle, edit_timestamp, text_version y snapshot_date, una salida JSON esperada con 2 resultados de referencia verificados, un blueprint de Notion con 3 vistas, una calculadora de hoja de cálculo y un playbook de configuración. Abre primero el ZIP V2; el archivo original queda adjunto como referencia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo decide el flujo entre new_post y edited_post?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Valida cada fila, agrupa las instantáneas por snapshot_date y elimina filas idénticas de (post_id, edit_timestamp, text_version) dentro de un día mientras rechaza versiones conflictivas en el mismo día. Compara las dos fechas de instantánea más recientes: un post presente solo en la fecha más nueva se convierte en new_post, un post cuyo text_version o edit_timestamp cambió se convierte en edited_post y los posts sin cambios no aparecen en el informe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El flujo conserva los handles de autor en la salida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Cada elemento emitido elimina el campo author_handle y establece author_redacted: true. La muestra de entrada y tu exportación incluyen author_handle para validación y deduplicación, pero no aparece ningún handle en la salida JSON."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo ejecuto la muestra integrada sin credenciales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abre el ZIP V2, importa threads-user-posts-ops-pack_workflow_v2.json en n8n y déjalo inactivo. Ejecuta Sample post snapshots y luego Diff posts, suppress duplicates & redact authors. Compara los 2 resultados con threads-user-posts-ops-pack_expected_output.json."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuáles son los límites y hay datos en vivo de Threads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No se incluyen datos en vivo de Threads. Todos los posts y handles de la muestra son sintéticos; no hay credenciales de la API de Threads, scraper, sincronización programada, fuente en vivo ni integración con proveedores. Aporta tu propia exportación autorizada de instantáneas CSV y asigna sus columnas. Creado con ayuda de IA y verificado en código."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Ejecutar la muestra integrada sin credenciales",
+      "inLanguage": "es",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Abre primero el ZIP V2",
+          "text": "Usa V2-threads-user-posts-ops-pack.zip y su playbook de configuración. El archivo original queda adjunto solo como referencia."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Importa threads-user-posts-ops-pack_workflow_v2.json en n8n",
+          "text": "Deja el flujo inactivo. Usa solo nodos integrados de n8n y no necesita credenciales ni claves de API externas."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Ejecuta la muestra integrada y revisa 2 resultados",
+          "text": "Ejecuta Sample post snapshots y luego Diff posts, suppress duplicates & redact authors. Compara la salida con threads-user-posts-ops-pack_expected_output.json: POST-101 es edited_post de v1 a v2 con duplicates_suppressed 1 y POST-102 es new_post con previous_version null y duplicates_suppressed 0. Cada elemento mantiene author_redacted en true."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Sustituye la muestra por tu propia exportación CSV",
+          "text": "Asigna a tu exportación autorizada las columnas post_id, author_handle, edit_timestamp, text_version y snapshot_date y prueba primero con el CSV sintético de 400 filas. Después importa la calculadora CSV con evaluación de fórmulas activada y reemplaza C2 a C5 por tus cifras medidas."
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Threads User Posts Ops Pack: offline n8n redacted post change report",
+          "item": "https://benthepythondev.gumroad.com/l/fcdxen"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Español",
+          "item": "https://benthepythondev00.github.io/i18n-threads-user-posts-ops-pack/landing/es.md"
+        }
+      ]
+    }
+  ]
+}
