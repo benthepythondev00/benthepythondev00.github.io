@@ -1,0 +1,31 @@
+name: Construction bid revision review
+
+on:
+  push:
+    paths:
+      - "examples/sample_observations.csv"
+      - "examples/revision_worksheet.csv"
+      - "takeoffops/**"
+  schedule:
+    - cron: "20 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Review bid revision observations and route the worksheet
+        run: |
+          python3 -m takeoffops review examples/sample_observations.csv --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/review.json --quiet
+          python3 -m takeoffops worksheet examples/revision_worksheet.csv --csv reports/worksheet.csv --md reports/worksheet.md --json reports/worksheet.json --quiet
+          python3 -m takeoffops budget examples/time_budget_template.csv --set minutes_saved=5 --set monthly_expenses_usd=50 --json reports/budget.json --quiet
+      - name: Publish the summary
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: construction-bid-revision-review
+          path: reports/

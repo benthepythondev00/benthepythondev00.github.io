@@ -1,0 +1,6 @@
+revision_id,bid_package,trade_match,scope_match,addendum_checked,status,expected_status,flags
+R01,PKG-A,0,1,1,Scope Review,Scope Review,"trade_mismatch,shared_package"
+R02,PKG-A,1,0,1,Scope Review,Scope Review,"scope_mismatch,shared_package"
+R03,PKG-B,1,1,0,Addendum Check,Addendum Check,addendum_unchecked
+R04,PKG-C,1,1,1,Ready,Ready,
+R05,PKG-D,1,1,1,Ready,Addendum Check,expected_mismatch

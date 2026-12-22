@@ -1,0 +1,63 @@
+{
+  "aid": "benthepythondev:construction-takeoff-bid-ops-pack",
+  "name": "Construction Bid Revision Review Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that validates construction bid logs and bid revision observations, calculates weighted pipeline, deadlines, win rate and takeoff margin, flags consecutive percent changes at or above threshold, routes a bid revision worksheet and resolves a raw-grid time budget workbook. Open-source MIT starter for the Construction Takeoff & Bid Tracking Ops Pack (Construction bid revision review for n8n manual kit).",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/apis.json",
+  "created": "2026-12-22",
+  "modified": "2026-12-22",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Construction",
+    "Bid Tracking",
+    "Takeoff",
+    "Estimating",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:construction-takeoff-bid-ops-pack",
+      "name": "Construction Bid Revision Review API",
+      "description": "Serves validated bid revision observations, per-series summaries and consecutive percent-change flags from a local CSV or JSON file. Routes: /health, /schema, /summary, /observations, /observations/{id}, /series, /changes.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/noheb",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Construction Bids",
+        "Bid Revision Review",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/blob/main/README.md"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/construction-takeoff-bid-ops-pack-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/SKILL.md"
+        },
+        {
+          "type": "Skills.sh",
+          "url": "https://www.skills.sh/benthepythondev00/oss-construction-takeoff-bid-ops-pack/construction-takeoff-bid-ops"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "generated_by": "takeoffops 2.0.0",
+  "product": "Construction bid revision review for n8n (manual kit)",
+  "pack": "Construction Takeoff & Bid Tracking Ops Pack",
+  "summary": {
+    "revisions": 5,
+    "packages": 4,
+    "shared_packages": 1,
+    "expected_mismatches": 1,
+    "statuses": {
+      "Scope Review": 2,
+      "Addendum Check": 1,
+      "Ready": 2
+    }
+  },
+  "packages": [
+    {
+      "bid_package": "PKG-A",
+      "revisions": 2,
+      "revision_ids": [
+        "R01",
+        "R02"
+      ],
+      "shared": true
+    },
+    {
+      "bid_package": "PKG-B",
+      "revisions": 1,
+      "revision_ids": [
+        "R03"
+      ],
+      "shared": false
+    },
+    {
+      "bid_package": "PKG-C",
+      "revisions": 1,
+      "revision_ids": [
+        "R04"
+      ],
+      "shared": false
+    },
+    {
+      "bid_package": "PKG-D",
+      "revisions": 1,
+      "revision_ids": [
+        "R05"
+      ],
+      "shared": false
+    }
+  ],
+  "rows": [
+    {
+      "revision_id": "R01",
+      "bid_package": "PKG-A",
+      "trade_match": 0,
+      "scope_match": 1,
+      "addendum_checked": 1,
+      "status": "Scope Review",
+      "expected_status": "Scope Review",
+      "flags": [
+        "trade_mismatch",
+        "shared_package"
+      ]
+    },
+    {
+      "revision_id": "R02",
+      "bid_package": "PKG-A",
+      "trade_match": 1,
+      "scope_match": 0,
+      "addendum_checked": 1,
+      "status": "Scope Review",
+      "expected_status": "Scope Review",
+      "flags": [
+        "scope_mismatch",
+        "shared_package"
+      ]
+    },
+    {
+      "revision_id": "R03",
+      "bid_package": "PKG-B",
+      "trade_match": 1,
+      "scope_match": 1,
+      "addendum_checked": 0,
+      "status": "Addendum Check",
+      "expected_status": "Addendum Check",
+      "flags": [
+        "addendum_unchecked"
+      ]
+    },
+    {
+      "revision_id": "R04",
+      "bid_package": "PKG-C",
+      "trade_match": 1,
+      "scope_match": 1,
+      "addendum_checked": 1,
+      "status": "Ready",
+      "expected_status": "Ready",
+      "flags": []
+    },
+    {
+      "revision_id": "R05",
+      "bid_package": "PKG-D",
+      "trade_match": 1,
+      "scope_match": 1,
+      "addendum_checked": 1,
+      "status": "Ready",
+      "expected_status": "Addendum Check",
+      "flags": [
+        "expected_mismatch"
+      ]
+    }
+  ],
+  "attribution": {
+    "product": "Construction bid revision review for n8n (manual kit)",
+    "pack": "Construction Takeoff & Bid Tracking Ops Pack",
+    "price_usd": "139.00",
+    "starter_repo": "https://github.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack",
+    "paid_pack_url": "https://benthepythondev.gumroad.com/l/noheb?utm_source=cli_report&utm_medium=oss_starter&utm_campaign=oss-construction-takeoff-bid-ops-pack"
+  }
+}

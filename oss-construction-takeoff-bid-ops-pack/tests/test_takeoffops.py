@@ -344,7 +344,7 @@ class CliTest(unittest.TestCase):
     def test_version(self):
         result = self.run_cli("--version")
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(result.stdout.strip(), "takeoffops 1.0.0")
+        self.assertEqual(result.stdout.strip(), "takeoffops 2.0.0")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,226 @@
+{
+  "info": {
+    "_postman_id": "b3d2f1a0-7c48-4b61-9a52-0e5f3c7d81a4",
+    "name": "Construction Bid Revision Review Local API",
+    "description": "Requests for the local read-only API served by python3 -m takeoffops serve. Start it with python3 -m takeoffops serve examples/sample_observations.csv --port 8765, then send these requests or fork the collection. OpenAPI spec: https://github.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/blob/main/openapi-3.1.json. Paid Construction Takeoff & Bid Tracking Ops Pack ($139 one-time): https://benthepythondev.gumroad.com/l/noheb",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765",
+      "type": "string"
+    },
+    {
+      "key": "id",
+      "value": "level-2-framing-1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('tool is takeoffops', function () { var body = pm.response.json(); pm.expect(body.status).to.eql('ok'); pm.expect(body.tool).to.eql('takeoffops'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "description": "Server status and loaded row counts."
+      }
+    },
+    {
+      "name": "Get schema",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('required columns', function () { var body = pm.response.json(); pm.expect(body.required_columns).to.eql(['id', 'metric_value', 'captured_at']); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/schema",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "schema"
+          ]
+        },
+        "description": "Accepted columns, aliases, review rules and routes."
+      }
+    },
+    {
+      "name": "Get summary",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('summary counts', function () { var body = pm.response.json(); pm.expect(body.summary.observations).to.eql(11); pm.expect(body.summary.material_changes).to.eql(4); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/summary",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "summary"
+          ]
+        },
+        "description": "Review summary and attribution."
+      }
+    },
+    {
+      "name": "List observations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('observations returned', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(11); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/observations?limit=50",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "observations?limit=50"
+          ]
+        },
+        "description": "Validated observations. Optional query params: id, unit, limit."
+      }
+    },
+    {
+      "name": "Get observations by id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('series id count', function () { var body = pm.response.json(); pm.expect(body.id).to.eql('level-2-framing-1'); pm.expect(body.count).to.be.above(0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/observations/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "observations",
+            "{{id}}"
+          ]
+        },
+        "description": "All observations for one series id."
+      }
+    },
+    {
+      "name": "List series",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('series count', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(3); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/series",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "series"
+          ]
+        },
+        "description": "Grouped (id, unit) series summaries with first and latest values."
+      }
+    },
+    {
+      "name": "List material changes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('material changes', function () { var body = pm.response.json(); pm.expect(body.count).to.eql(4); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/changes?material=true",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "changes?material=true"
+          ]
+        },
+        "description": "Consecutive comparisons. Optional query params: id, unit, direction, material, limit."
+      }
+    }
+  ]
+}
