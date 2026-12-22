@@ -62,6 +62,9 @@ class ApecV2ArtworkTests(unittest.TestCase):
             "repost",
             "closed_role",
             "new_role",
+            "Repost",
+            "Closed role",
+            "New role",
             "unchanged job_id",
             "posted_date",
             "APEC-999",
@@ -98,6 +101,83 @@ class ApecV2ArtworkTests(unittest.TestCase):
                 "verified csv rows",
             ):
                 self.assertNotIn(stale, lowered)
+
+    def test_every_used_class_has_a_css_rule_and_note_is_styled(self):
+        for label, html_text in (("hero", C.render_hero_html()), ("preview", C.render_preview_html())):
+            used, _defined, missing = C.css_class_coverage(html_text)
+            self.assertTrue(used, f"{label} artwork has no classes")
+            self.assertEqual(missing, [], f"{label} artwork uses unstyled classes: {missing}")
+            style = re.search(r"<style>(.*?)</style>", html_text, re.S).group(1)
+            note_rule = re.search(r"\.note\s*\{([^}]*)\}", style)
+            self.assertIsNotNone(note_rule, f"{label} artwork is missing a .note CSS rule")
+            body = note_rule.group(1)
+            size = re.search(r"font-size:\s*([0-9.]+)px", body)
+            self.assertIsNotNone(size, f"{label} .note rule has no font-size")
+            self.assertLessEqual(float(size.group(1)), 10.0, f"{label} .note text is too large")
+            self.assertIn("color: var(--muted)", body, f"{label} .note text is not muted")
+
+    def test_workflow_nodes_are_joined_with_arrows(self):
+        for label, html_text in (("hero", C.render_hero_html()), ("preview", C.render_preview_html())):
+            self.assertEqual(html_text.count('class="node"'), 3, f"{label} should have three node cards")
+            self.assertEqual(html_text.count('class="arrow"'), 2, f"{label} should have two arrows")
+            self.assertEqual(html_text.count('</div><div class="arrow"></div><div class="node">'), 2)
+
+    def test_no_slop_chrome_or_raw_snake_case_status_pills(self):
+        for label, html_text in (("hero", C.render_hero_html()), ("preview", C.render_preview_html())):
+            text = normalized(html_text)
+            self.assertNotIn("·", text, f"{label} uses middle-dot meta chrome")
+            self.assertNotIn("linear-gradient", html_text, f"{label} uses graph-paper or gradient chrome")
+            self.assertNotIn('class="crop', html_text, f"{label} uses corner crop marks")
+            for raw in ("repost", "closed_role", "new_role"):
+                self.assertNotRegex(html_text, rf'<span class="status [^"]*">{re.escape(raw)}</span>')
+            for human in ("Repost", "Closed role", "New role"):
+                self.assertRegex(html_text, rf'<span class="status [^"]*">{human}</span>')
+            self.assertNotIn("PRIOR SNAPSHOT", text)
+            self.assertNotIn("LATEST SNAPSHOT", text)
+
+    def test_public_cover_urls_are_stable_github_pages_urls(self):
+        self.assertEqual(C.HERO_PUBLIC_URL, "https://benthepythondev00.github.io/covers/apec-jobs-ops-pack.png")
+        self.assertEqual(C.PREVIEW_PUBLIC_URL, "https://benthepythondev00.github.io/covers/apec-jobs-ops-pack-preview.png")
+        cfg = json.loads(C.CONFIG_PATH.read_text(encoding="utf-8"))
+        manifest = json.loads(C.MANIFEST_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(cfg["coverAssetUrls"], [C.HERO_PUBLIC_URL, C.PREVIEW_PUBLIC_URL])
+        self.assertEqual([a["url"] for a in cfg["coverAssets"]], cfg["coverAssetUrls"])
+        self.assertEqual(manifest["hero"]["publicUrl"], C.HERO_PUBLIC_URL)
+        self.assertEqual(manifest["preview"]["publicUrl"], C.PREVIEW_PUBLIC_URL)
+        for value in (C.HERO_PUBLIC_URL, C.PREVIEW_PUBLIC_URL):
+            self.assertNotIn("raw.githubusercontent.com", value)
+            self.assertIsNone(re.search(r"\b[0-9a-f]{40}\b", value))
+
+    def test_design_review_evidence_cites_competitors_skills_and_viewports(self):
+        doc = ROOT / "docs" / "packs" / "apec-jobs-ops-pack" / "design-review.md"
+        self.assertTrue(doc.is_file(), "missing competitor-first design review evidence")
+        text = doc.read_text(encoding="utf-8")
+        skills = (
+            "/home/paseo/.claude/skills/frontend-design/SKILL.md",
+            "/home/paseo/.claude/skills/impeccable/SKILL.md",
+            "/home/paseo/.claude/skills/design-taste-frontend/SKILL.md",
+            "/home/paseo/.claude/skills/design-anti-slop/SKILL.md",
+            "/home/paseo/.claude/skills/ui-ux-pro-max/SKILL.md",
+            "/home/paseo/.claude/skills/redesign-existing-projects/SKILL.md",
+        )
+        for skill in skills:
+            self.assertIn(skill, text)
+            self.assertTrue(Path(skill).is_file(), f"missing verified skill file {skill}")
+        competitors = (
+            "https://automatewithbishal.gumroad.com/l/tech-automation-agency-tools",
+            "https://hoxy.gumroad.com/l/workflow-blueprints-library",
+            "https://acquisitionai.gumroad.com/l/ypial",
+            "https://n8n.io/workflows/22539-track-target-company-job-postings-with-apify-and-google-sheets/",
+        )
+        for url in competitors:
+            self.assertIn(url, text)
+        competitor_dir = ROOT / "docs" / "packs" / "apec-jobs-ops-pack" / "competitors"
+        shots = list(competitor_dir.glob("*-1440.png")) + list(competitor_dir.glob("*-390.png"))
+        self.assertGreaterEqual(len(shots), 8, "expected 1440 and 390 screenshots for 4+ competitors")
+        for width in ("1440", "390"):
+            self.assertIn(f"-{width}.png", text)
+            self.assertIn("1440", text)
+            self.assertIn("390", text)
 
     def test_verify_cli_passes(self):
         self.assertEqual(C.main(["--verify"]), 0)

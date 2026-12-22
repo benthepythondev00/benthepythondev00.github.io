@@ -53,8 +53,8 @@ FACTORY_PUBLIC_DIR = Path("/opt/income-engine/data/public/factory")
 API = "https://api.gumroad.com/v2"
 HERO_PUBLIC_NAME = f"bundle-{SLUG}-hero.png"
 PREVIEW_PUBLIC_NAME = f"bundle-{SLUG}-preview.png"
-HERO_PUBLIC_URL = "https://raw.githubusercontent.com/benthepythondev00/benthepythondev00.github.io/5d01dad98a03fb783d9023633b89e79e9035812e/covers/apec-jobs-ops-pack.png"
-PREVIEW_PUBLIC_URL = "https://raw.githubusercontent.com/benthepythondev00/benthepythondev00.github.io/5d01dad98a03fb783d9023633b89e79e9035812e/covers/apec-jobs-ops-pack-preview.png"
+HERO_PUBLIC_URL = "https://benthepythondev00.github.io/covers/apec-jobs-ops-pack.png"
+PREVIEW_PUBLIC_URL = "https://benthepythondev00.github.io/covers/apec-jobs-ops-pack-preview.png"
 COVER_SIZE = 2000
 DHASH_MIN_DISTANCE = 10
 
@@ -100,9 +100,9 @@ V2_MANIFEST_FILES = (
 SAMPLE_INPUT_ROWS = tuple(CFG["sampleRows"])
 EXPECTED_ROWS = tuple(CFG["sampleExpectedOutput"])
 TRIAGE_ROWS = (
-    ("APEC-101", "FR-Ile-de-France", "CDI", "2026-12-10 to 2026-12-19", "repost", "same job_id, later posted_date"),
-    ("APEC-102", "FR-Auvergne-Rhone-Alpes", "CDI", "2026-12-11 to closed", "closed_role", "open before, closed or absent now"),
-    ("APEC-103", "FR-Nouvelle-Aquitaine", "CDI", "new 2026-12-19", "new_role", "new open job_id in latest snapshot"),
+    ("APEC-101", "FR-Ile-de-France", "CDI", "2026-12-10 to 2026-12-19", "repost", "Repost", "same job_id, later posted_date"),
+    ("APEC-102", "FR-Auvergne-Rhone-Alpes", "CDI", "2026-12-11 to closed", "closed_role", "Closed role", "open before, closed or absent now"),
+    ("APEC-103", "FR-Nouvelle-Aquitaine", "CDI", "new 2026-12-19", "new_role", "New role", "new open job_id in latest snapshot"),
 )
 
 # Copy that must never appear on the refreshed V2 artwork.
@@ -130,24 +130,31 @@ FORBIDDEN_ARTWORK_TEXT = (
 )
 
 
+def _nodes_html() -> str:
+    kinds = ("manualTrigger", "code", "code")
+    cards = [
+        f'<div class="node"><div class="node-name">{html_lib.escape(name)}</div>'
+        f'<div class="node-type mono">{kind}</div></div>'
+        for name, kind in zip(V2_NODE_NAMES, kinds)
+    ]
+    return '<div class="arrow"></div>'.join(cards)
+
+
 def _hero_template() -> str:
     rows = []
-    for job_id, region, contract, dates, status, reason in TRIAGE_ROWS:
+    for job_id, region, contract, dates, status_key, status_label, reason in TRIAGE_ROWS:
         rows.append(
             f'<div class="trow grid-row">'
             f'<div class="cell mono strong">{job_id}</div>'
             f'<div class="cell">{region}</div>'
             f'<div class="cell mono">{contract}</div>'
             f'<div class="cell mono">{dates}</div>'
-            f'<div class="cell result"><span class="status {status}">{status}</span>'
+            f'<div class="cell result"><span class="status {status_key}">{status_label}</span>'
+            f'<span class="event-key mono">event_type: {status_key}</span>'
             f'<span class="reason">{reason}</span></div>'
             f'</div>'
         )
-    nodes = "".join(
-        f'<div class="node"><div class="node-name">{html_lib.escape(name)}</div>'
-        f'<div class="node-type mono">{kind}</div></div>'
-        for name, kind in zip(V2_NODE_NAMES, ("manualTrigger", "code", "code"))
-    )
+    nodes = _nodes_html()
     manifest = "".join(f'<div class="file mono">{name}</div>' for name in V2_MANIFEST_FILES)
     columns = "".join(f'<span class="col mono">{name}</span>' for name in V2_CSV_COLUMNS)
     input_head = "".join(f"<div>{name}</div>" for name in V2_CSV_COLUMNS)
@@ -163,122 +170,109 @@ def _hero_template() -> str:
 <meta charset="utf-8" />
 <style>
   :root {
-    --paper: #F1F4F6;
-    --paper-2: #E4E9ED;
-    --ink: #0D141A;
-    --ink-2: #2B3741;
-    --muted: #5B6A77;
-    --line: #C6D0D8;
-    --blue: #0A5BC4;
-    --blue-soft: #E6F0FC;
-    --green: #0D6B45;
+    --paper: #F2F5F8;
+    --surface: #FFFFFF;
+    --paper-2: #E6ECF1;
+    --ink: #111A22;
+    --ink-2: #30404C;
+    --muted: #61717E;
+    --line: #D0DBE3;
+    --blue: #0B57C2;
+    --blue-soft: #E8F0FC;
+    --green: #0E6B45;
     --green-bg: #E2F2E9;
     --green-line: #8EC6A8;
-    --red: #A42318;
+    --red: #A92C20;
     --red-bg: #FBE9E6;
     --red-line: #E0A39B;
-    --amber: #7A4B00;
-    --amber-bg: #FFF1D5;
-    --amber-line: #E3C06F;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1000px; height: 1000px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: 'Liberation Sans', 'Nimbus Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  .canvas { position: relative; width: 1000px; height: 1000px; padding: 36px 44px 24px; display: flex; flex-direction: column; background:
-    linear-gradient(to right, rgba(13,20,26,0.045) 1px, transparent 1px) 0 0 / 25px 25px,
-    linear-gradient(to bottom, rgba(13,20,26,0.045) 1px, transparent 1px) 0 0 / 25px 25px,
-    var(--paper); }
-  .crop { position: absolute; width: 24px; height: 24px; border-color: var(--ink); opacity: .5; }
-  .crop.tl { top: 14px; left: 14px; border-top: 2px solid; border-left: 2px solid; }
-  .crop.tr { top: 14px; right: 14px; border-top: 2px solid; border-right: 2px solid; }
-  .crop.bl { bottom: 14px; left: 14px; border-bottom: 2px solid; border-left: 2px solid; }
-  .crop.br { bottom: 14px; right: 14px; border-bottom: 2px solid; border-right: 2px solid; }
-  .mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+  html, body { width: 1000px; height: 1000px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: 'Roboto', 'Liberation Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .canvas { position: relative; width: 1000px; height: 1000px; padding: 32px 44px 20px; display: flex; flex-direction: column; background: var(--paper); }
+  .mono { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; }
   .topbar { display: flex; align-items: center; justify-content: space-between; }
-  .eyebrow { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 700; letter-spacing: .01em; color: var(--ink); }
-  .mark { width: 11px; height: 11px; background: var(--blue); display: inline-block; }
-  .vtag { font-size: 10.5px; font-weight: 700; color: var(--blue); background: var(--blue-soft); border: 1px solid #A9C9EE; padding: 3px 7px; border-radius: 2px; }
-  .top-right { display: flex; align-items: center; gap: 12px; }
+  .top-left { display: flex; align-items: center; gap: 8px; }
+  .vtag { font-size: 10.5px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 4px 9px; border-radius: 2px; }
+  .meta-group { display: flex; align-items: center; gap: 16px; }
   .meta-note { font-size: 10.5px; color: var(--muted); }
   .price { background: var(--ink); color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 2px; }
-  .hero { display: flex; gap: 24px; align-items: flex-start; margin-top: 15px; }
+  .hero { display: flex; gap: 26px; align-items: flex-start; margin-top: 16px; }
   .hero-copy { flex: 1; min-width: 0; }
-  h1 { font-size: 46px; line-height: .98; letter-spacing: -1.4px; font-weight: 800; color: var(--ink); }
-  .sub { margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--ink-2); max-width: 580px; }
+  h1 { font-family: 'P052', 'Palatino Linotype', 'Liberation Serif', Georgia, serif; font-size: 56px; line-height: .98; letter-spacing: -1.2px; font-weight: 700; color: var(--ink); }
+  .sub { margin-top: 13px; font-size: 14px; line-height: 1.45; color: var(--ink-2); max-width: 580px; }
   .sub strong { font-weight: 700; color: var(--ink); }
-  .proof { width: 278px; flex-shrink: 0; background: #FFFFFF; border: 1.5px solid var(--ink); padding: 12px 13px 10px; position: relative; }
-  .proof::before, .proof::after { content: ''; position: absolute; width: 14px; height: 14px; border-color: var(--blue); }
-  .proof::before { top: -1.5px; left: -1.5px; border-top: 3px solid; border-left: 3px solid; }
-  .proof::after { bottom: -1.5px; right: -1.5px; border-bottom: 3px solid; border-right: 3px solid; }
+  .proof { width: 286px; flex-shrink: 0; background: var(--surface); border-top: 5px solid var(--blue); padding: 13px 14px 11px; }
   .proof-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; font-weight: 700; }
   .proof-head span { font-weight: 400; color: var(--muted); }
   .snaps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 11px 0 9px; }
-  .snap { border: 1.5px solid var(--ink); background: #F8FAFC; padding: 8px 8px 7px; }
-  .snap .d { font-size: 9.5px; color: var(--muted); font-weight: 700; }
-  .snap .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
-  .snap .t { font-size: 8.5px; color: var(--muted); margin-top: 2px; }
+  .snap { background: var(--paper-2); padding: 9px 9px 8px; }
+  .snap .d { font-size: 9.5px; color: var(--muted); font-weight: 600; }
+  .snap .v { font-size: 15px; font-weight: 800; margin-top: 3px; }
+  .snap .t { font-size: 8.5px; color: var(--muted); margin-top: 3px; }
   .events { display: flex; gap: 6px; margin-top: 2px; }
-  .ev { flex: 1; text-align: center; border: 1px solid var(--line); background: var(--paper-2); font-size: 8.5px; font-weight: 700; padding: 4px 2px; border-radius: 2px; }
+  .ev { flex: 1; text-align: center; background: var(--paper-2); font-size: 9px; font-weight: 700; padding: 5px 2px; border-radius: 2px; }
   .ev.repost { color: var(--blue); }
   .ev.closed_role { color: var(--red); }
   .ev.new_role { color: var(--green); }
-  .proof-foot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); margin-top: 8px; }
+  .proof-foot { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); margin-top: 9px; }
   .proof-foot b { color: var(--blue); font-size: 10.5px; }
-  .table-card { margin-top: 17px; background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 3px; padding: 12px 16px 8px; }
+  .table-card { margin-top: 14px; background: var(--surface); padding: 11px 16px 6px; }
   .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
   .card-head h2 { font-size: 14px; font-weight: 800; letter-spacing: -.1px; }
   .card-head span { font-size: 9.5px; color: var(--muted); }
-  .grid-row { display: grid; grid-template-columns: 0.85fr 1.55fr .7fr 1.55fr 2.15fr; align-items: center; column-gap: 10px; }
-  .thead { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); background: var(--paper-2); padding: 6px 8px; font-size: 9.5px; font-weight: 700; color: var(--ink-2); }
-  .trow { border-bottom: 1px solid var(--line); padding: 10px 8px; min-height: 57px; }
+  .grid-row { display: grid; grid-template-columns: 0.85fr 1.55fr .7fr 1.55fr 2.2fr; align-items: center; column-gap: 10px; }
+  .thead { background: var(--paper-2); padding: 7px 8px; font-size: 9.5px; font-weight: 700; color: var(--ink-2); }
+  .trow { border-bottom: 1px solid var(--line); padding: 7px 8px; min-height: 55px; }
   .trow:last-child { border-bottom: 0; }
   .cell { font-size: 11.5px; color: var(--ink-2); }
   .cell.strong { font-weight: 700; color: var(--ink); }
-  .result { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-  .status { display: inline-block; font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; font-weight: 700; padding: 2px 6px; border: 1px solid; border-radius: 2px; white-space: nowrap; }
-  .status.repost { color: var(--blue); background: var(--blue-soft); border-color: #A9C9EE; }
-  .status.closed_role { color: var(--red); background: var(--red-bg); border-color: var(--red-line); }
-  .status.new_role { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
+  .result { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .status { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 2px; white-space: nowrap; }
+  .status.repost { color: var(--blue); background: var(--blue-soft); }
+  .status.closed_role { color: var(--red); background: var(--red-bg); }
+  .status.new_role { color: var(--green); background: var(--green-bg); }
+  .event-key { font-size: 8px; color: var(--muted); white-space: nowrap; }
   .reason { font-size: 8.5px; color: var(--muted); }
-  .workflow { margin-top: 15px; }
+  .workflow { margin-top: 13px; }
   .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
   .section-head h2 { font-size: 13px; font-weight: 800; }
   .section-head span { font-size: 9.5px; color: var(--muted); }
   .nodes { display: flex; align-items: stretch; }
-  .node { background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 3px; padding: 9px 11px; flex: 1; min-width: 0; }
+  .node { background: var(--surface); padding: 10px 12px; flex: 1; min-width: 0; border-left: 3px solid var(--blue); }
   .node:nth-child(3) { flex: 1.5; }
   .node-name { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.15; }
   .node-type { font-size: 8.5px; color: var(--muted); margin-top: 4px; }
-  .arrow { width: 22px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; }
-  .arrow::before { content: ''; position: absolute; left: 3px; right: 4px; height: 1.5px; background: var(--blue); }
-  .arrow::after { content: ''; position: absolute; right: 2px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--blue); }
-  .manifest { margin-top: 14px; }
-  .files { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; border-top: 1px solid var(--ink); padding-top: 8px; }
+  .arrow { width: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  .arrow::before { content: ''; position: absolute; left: 4px; right: 5px; height: 2px; background: var(--blue); }
+  .arrow::after { content: ''; position: absolute; right: 3px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--blue); }
+  .manifest { margin-top: 12px; }
+  .files { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 22px; padding-top: 2px; }
   .file { font-size: 9.2px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bottom { display: grid; grid-template-columns: 1.03fr .97fr; gap: 16px; margin-top: 14px; }
-  .inputs { background: #FFFFFF; border: 1.5px solid var(--ink); border-radius: 3px; padding: 11px 13px 10px; }
-  .cols { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-  .col { font-size: 8.6px; color: var(--blue); background: var(--blue-soft); border: 1px solid #A9C9EE; padding: 3px 6px; border-radius: 2px; white-space: nowrap; }
-  .input-grid { display: grid; grid-template-columns: .85fr 1.28fr .55fr .9fr .55fr .9fr .9fr; column-gap: 4px; align-items: center; }
-  .input-head { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); background: var(--paper-2); padding: 5px 5px; margin-top: 8px; font-size: 7.5px; font-weight: 700; color: var(--ink-2); }
-  .input-row { border-bottom: 1px solid var(--line); padding: 5px 5px; font-size: 7.9px; color: var(--ink-2); }
+  .bottom { display: grid; grid-template-columns: 1.03fr .97fr; gap: 16px; margin-top: 12px; }
+  .inputs { background: var(--surface); padding: 11px 13px 10px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .col { font-size: 8.6px; color: var(--blue); background: var(--blue-soft); padding: 3px 6px; border-radius: 2px; white-space: nowrap; }
+  .input-grid { display: grid; grid-template-columns: .76fr 1.64fr .5fr .82fr .5fr .82fr .82fr; column-gap: 4px; align-items: center; }
+  .input-head { background: var(--paper-2); padding: 5px 5px; margin-top: 8px; font-size: 7.5px; font-weight: 700; color: var(--ink-2); }
+  .input-row { border-bottom: 1px solid var(--line); padding: 5px 5px; font-size: 7.4px; color: var(--ink-2); }
   .input-row:last-child { border-bottom: 0; }
-  .rules { background: var(--ink); color: #DCE5EC; border-radius: 3px; padding: 11px 14px 10px; }
+  .note { margin-top: 7px; font-size: 9px; line-height: 1.35; color: var(--muted); }
+  .rules { background: var(--ink); color: #DCE5EC; padding: 11px 14px 10px; }
   .rules .section-head h2 { color: #FFFFFF; }
-  .rules .section-head span { color: #9FB0BE; }
-  .rule { display: flex; gap: 7px; align-items: flex-start; padding: 4px 0; border-top: 1px solid #2B3945; }
-  .rule.first { border-top: 0; }
-  .rule b { width: 82px; flex-shrink: 0; font-size: 8.8px; color: #7FC8FF; }
+  .rules .section-head span { color: #A9B9C6; }
+  .rule { display: flex; gap: 7px; align-items: flex-start; padding: 5px 0; }
+  .rule.first { padding-top: 0; }
+  .rule b { width: 82px; flex-shrink: 0; font-size: 8.8px; color: #8CC5FF; }
   .rule span { font-size: 8.8px; line-height: 1.35; color: #DCE5EC; }
-  .footer { margin-top: auto; border-top: 1px solid var(--line); padding-top: 9px; display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5px; color: var(--muted); }
+  .footer { margin-top: auto; padding-top: 7px; display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5px; color: var(--muted); }
   .footer .url { font-size: 9.5px; color: var(--ink); font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="canvas">
-  <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
   <div class="topbar">
-    <div class="eyebrow"><span class="mark"></span><span>French executive vacancy diff workflow</span><span class="vtag">V2.0</span></div>
-    <div class="top-right"><span class="meta-note">__ROWS__ synthetic rows · 3-node workflow</span><span class="price">__PRICE__</span></div>
+    <div class="top-left"><span class="price">__PRICE__</span><span class="vtag">V2 domain release</span></div>
+    <div class="meta-group"><span class="meta-note">__ROWS__ synthetic rows</span><span class="meta-note">3-node workflow</span></div>
   </div>
   <div class="hero">
     <div class="hero-copy">
@@ -288,44 +282,44 @@ def _hero_template() -> str:
     <div class="proof">
       <div class="proof-head">Snapshot diff <span>two dated captures</span></div>
       <div class="snaps">
-        <div class="snap"><div class="d">PRIOR SNAPSHOT</div><div class="v mono">2026-12-18</div><div class="t">open roles</div></div>
-        <div class="snap"><div class="d">LATEST SNAPSHOT</div><div class="v mono">2026-12-19</div><div class="t">open + closed</div></div>
+        <div class="snap"><div class="d">Prior snapshot</div><div class="v mono">2026-12-18</div><div class="t">open roles</div></div>
+        <div class="snap"><div class="d">Latest snapshot</div><div class="v mono">2026-12-19</div><div class="t">open and closed roles</div></div>
       </div>
-      <div class="events"><span class="ev repost">repost</span><span class="ev closed_role">closed_role</span><span class="ev new_role">new_role</span></div>
+      <div class="events"><span class="ev repost">Repost</span><span class="ev closed_role">Closed role</span><span class="ev new_role">New role</span></div>
       <div class="proof-foot"><span>Sample output</span><b>3 events</b></div>
     </div>
   </div>
   <div class="table-card">
     <div class="card-head"><h2>Sample output</h2><span class="mono">matches expected_output.json on sample rows</span></div>
-    <div class="grid-row thead"><div>Job ID</div><div>Region</div><div>Contract</div><div>Posted date</div><div>Event type &amp; rule</div></div>
+    <div class="grid-row thead"><div>Job ID</div><div>Region</div><div>Contract</div><div>Posted date</div><div>Event and rule</div></div>
     __ROWS_HTML__
   </div>
   <div class="workflow">
-    <div class="section-head"><h2>Workflow nodes</h2><span>manual trigger · no credentials or network calls</span></div>
+    <div class="section-head"><h2>Workflow nodes</h2><span>Manual trigger, no credentials or network calls</span></div>
     <div class="nodes">__NODES__</div>
   </div>
   <div class="manifest">
-    <div class="section-head"><h2>V2 ZIP manifest · 6 files</h2><span>inside V2-apec-jobs-ops-pack.zip</span></div>
+    <div class="section-head"><h2>V2 ZIP manifest, 6 files</h2><span>Inside V2-apec-jobs-ops-pack.zip</span></div>
     <div class="files">__MANIFEST__</div>
   </div>
   <div class="bottom">
     <div class="inputs">
-      <div class="section-head"><h2>Sample CSV columns</h2><span>sample node rows · __SAMPLE_COUNT__ rows</span></div>
+      <div class="section-head"><h2>Sample CSV columns</h2><span>sample node rows, __SAMPLE_COUNT__ rows</span></div>
       <div class="cols">__COLUMNS__</div>
       <div class="input-grid input-head">__INPUT_HEAD__</div>
       __INPUT_ROWS__
-      <div class="note">Sample node rows span 2026-12-18 and 2026-12-19; APEC-999 (DE-Bavaria) and APEC-998 (non_cadre) are excluded.</div>
+      <div class="note">Sample node rows span 2026-12-18 and 2026-12-19. APEC-999 (DE-Bavaria) and APEC-998 (non_cadre) are excluded.</div>
     </div>
     <div class="rules">
-      <div class="section-head"><h2>Verified rules</h2><span>from workflow_v2.json</span></div>
+      <div class="section-head"><h2>Verified rules</h2><span>From workflow_v2.json</span></div>
       <div class="rule first"><b>French regions</b><span>Keeps rows in regions beginning FR- or France.</span></div>
       <div class="rule"><b>Executive levels</b><span>cadre, executive, directeur and manager; other levels are excluded.</span></div>
-      <div class="rule"><b>New vs repost</b><span>A new open job_id is new_role; the same job_id with a later posted_date is repost.</span></div>
-      <div class="rule"><b>Closed roles</b><span>An open job_id missing from the latest snapshot or marked closed is closed_role.</span></div>
+      <div class="rule"><b>New vs repost</b><span>A new open job_id is a new role; the same job_id with a later posted_date is a repost.</span></div>
+      <div class="rule"><b>Closed roles</b><span>An open job_id missing from the latest snapshot or marked closed is a closed role.</span></div>
     </div>
   </div>
   <div class="footer">
-    <span>Offline manual-trigger workflow · all postings synthetic · no live APEC connection</span>
+    <span>Offline manual-trigger workflow. All postings synthetic. No live APEC connection.</span>
     <span class="url mono">__URL__</span>
   </div>
 </div>
@@ -341,22 +335,19 @@ def _hero_template() -> str:
 
 def _preview_template() -> str:
     rows = []
-    for job_id, region, contract, dates, status, reason in TRIAGE_ROWS:
+    for job_id, region, contract, dates, status_key, status_label, reason in TRIAGE_ROWS:
         rows.append(
             f'<div class="trow grid-row">'
             f'<div class="cell mono strong">{job_id}</div>'
             f'<div class="cell">{region}</div>'
             f'<div class="cell mono">{contract}</div>'
             f'<div class="cell mono">{dates}</div>'
-            f'<div class="cell result"><span class="status {status}">{status}</span>'
+            f'<div class="cell result"><span class="status {status_key}">{status_label}</span>'
+            f'<span class="event-key mono">event_type: {status_key}</span>'
             f'<span class="reason">{reason}</span></div>'
             f'</div>'
         )
-    nodes = "".join(
-        f'<div class="node"><div class="node-name">{html_lib.escape(name)}</div>'
-        f'<div class="node-type mono">{kind}</div></div>'
-        for name, kind in zip(V2_NODE_NAMES, ("manualTrigger", "code", "code"))
-    )
+    nodes = _nodes_html()
     manifest = "".join(f'<div class="file mono">{name}</div>' for name in V2_MANIFEST_FILES)
     columns = "".join(f'<span class="col mono">{name}</span>' for name in V2_CSV_COLUMNS)
     return """<!DOCTYPE html>
@@ -366,72 +357,58 @@ def _preview_template() -> str:
 <style>
   :root {
     --bg: #0E151B;
-    --panel: #141D25;
-    --panel-2: #1A2630;
-    --edge: #2B3C4B;
-    --edge-2: #3B5367;
+    --panel: #151F28;
+    --panel-2: #1E2B36;
     --ink: #E9EFF5;
     --ink-2: #C3D0DB;
-    --muted: #8FA2B4;
+    --muted: #93A6B7;
     --cyan: #4CC2FF;
-    --cyan-soft: #11344A;
+    --cyan-soft: #113B54;
     --green: #5BD69B;
     --green-bg: #123B2A;
-    --green-line: #2E7D57;
     --red: #FF9081;
     --red-bg: #431C17;
-    --red-line: #8E4037;
-    --amber: #F2C15C;
-    --amber-bg: #3D3012;
-    --amber-line: #806628;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1000px; height: 1000px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: 'Liberation Sans', 'Nimbus Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  .canvas { position: relative; width: 1000px; height: 1000px; padding: 38px 44px 26px; display: flex; flex-direction: column; background:
-    linear-gradient(to right, rgba(120,170,210,0.075) 1px, transparent 1px) 0 0 / 25px 25px,
-    linear-gradient(to bottom, rgba(120,170,210,0.075) 1px, transparent 1px) 0 0 / 25px 25px,
-    var(--bg); }
-  .crop { position: absolute; width: 24px; height: 24px; border-color: var(--muted); opacity: .55; }
-  .crop.tl { top: 14px; left: 14px; border-top: 2px solid; border-left: 2px solid; }
-  .crop.tr { top: 14px; right: 14px; border-top: 2px solid; border-right: 2px solid; }
-  .crop.bl { bottom: 14px; left: 14px; border-bottom: 2px solid; border-left: 2px solid; }
-  .crop.br { bottom: 14px; right: 14px; border-bottom: 2px solid; border-right: 2px solid; }
-  .mono { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
-  .topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
-  .kicker { font-size: 12.5px; font-weight: 700; color: var(--cyan); letter-spacing: .01em; }
-  h1 { font-size: 44px; line-height: 1.02; letter-spacing: -1.3px; font-weight: 800; margin-top: 7px; }
-  .sub { margin-top: 9px; font-size: 13.5px; line-height: 1.35; color: var(--ink-2); max-width: 650px; }
-  .top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+  html, body { width: 1000px; height: 1000px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: 'Roboto', 'Liberation Sans', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .canvas { position: relative; width: 1000px; height: 1000px; padding: 38px 44px 26px; display: flex; flex-direction: column; background: var(--bg); }
+  .mono { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .top-left { display: flex; align-items: center; gap: 8px; }
+  .h1 { font-family: 'P052', 'Palatino Linotype', 'Liberation Serif', Georgia, serif; font-size: 48px; line-height: 1.02; letter-spacing: -1.1px; font-weight: 700; margin-top: 16px; }
+  .sub { margin-top: 10px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); max-width: 700px; }
   .price { background: var(--cyan); color: #06131C; font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 2px; }
-  .vtag { font-size: 10px; font-weight: 700; color: var(--cyan); border: 1px solid var(--edge-2); padding: 4px 8px; border-radius: 2px; }
-  .panel { margin-top: 17px; background: var(--panel); border: 1px solid var(--edge); border-radius: 3px; padding: 14px 17px; }
+  .vtag { font-size: 10px; font-weight: 700; color: var(--cyan); background: var(--cyan-soft); padding: 4px 8px; border-radius: 2px; }
+  .meta-note { font-size: 10.5px; color: var(--muted); }
+  .panel { margin-top: 17px; background: var(--panel); padding: 14px 17px; border-radius: 2px; }
   .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
   .section-head h2 { font-size: 14px; font-weight: 800; color: var(--ink); }
   .section-head span { font-size: 10px; color: var(--muted); }
   .nodes { display: flex; align-items: stretch; }
-  .node { background: var(--panel-2); border: 1px solid var(--edge-2); border-radius: 3px; padding: 13px 14px; flex: 1; min-width: 0; }
+  .node { background: var(--panel-2); padding: 13px 14px; flex: 1; min-width: 0; border-left: 3px solid var(--cyan); }
   .node:nth-child(3) { flex: 1.55; }
   .node-name { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.15; }
   .node-type { font-size: 9px; color: var(--cyan); margin-top: 6px; }
-  .arrow { width: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; }
-  .arrow::before { content: ''; position: absolute; left: 3px; right: 5px; height: 1.5px; background: var(--cyan); }
-  .arrow::after { content: ''; position: absolute; right: 2px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--cyan); }
-  .grid-row { display: grid; grid-template-columns: 0.85fr 1.6fr .72fr 1.55fr 2.14fr; align-items: center; column-gap: 9px; }
-  .thead { border-top: 1px solid var(--edge-2); border-bottom: 1px solid var(--edge); padding: 7px 8px; font-size: 9.5px; font-weight: 700; color: var(--muted); }
-  .trow { border-bottom: 1px solid var(--edge); padding: 11px 8px; min-height: 57px; }
+  .arrow { width: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  .arrow::before { content: ''; position: absolute; left: 4px; right: 5px; height: 2px; background: var(--cyan); }
+  .arrow::after { content: ''; position: absolute; right: 3px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--cyan); }
+  .grid-row { display: grid; grid-template-columns: 0.85fr 1.6fr .72fr 1.55fr 2.2fr; align-items: center; column-gap: 9px; }
+  .thead { background: var(--panel-2); padding: 7px 8px; font-size: 9.5px; font-weight: 700; color: var(--muted); }
+  .trow { border-bottom: 1px solid #2D3C49; padding: 10px 8px; min-height: 58px; }
   .trow:last-child { border-bottom: 0; }
   .cell { font-size: 11.5px; color: var(--ink-2); }
   .cell.strong { font-weight: 700; color: var(--ink); }
-  .result { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-  .status { display: inline-block; font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border: 1px solid; border-radius: 2px; white-space: nowrap; }
-  .status.repost { color: var(--cyan); background: var(--cyan-soft); border-color: var(--edge-2); }
-  .status.closed_role { color: var(--red); background: var(--red-bg); border-color: var(--red-line); }
-  .status.new_role { color: var(--green); background: var(--green-bg); border-color: var(--green-line); }
-  .reason { font-size: 9px; color: var(--muted); white-space: nowrap; }
+  .result { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .status { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 2px; white-space: nowrap; }
+  .status.repost { color: var(--cyan); background: var(--cyan-soft); }
+  .status.closed_role { color: var(--red); background: var(--red-bg); }
+  .status.new_role { color: var(--green); background: var(--green-bg); }
+  .event-key { font-size: 8px; color: var(--muted); }
+  .reason { font-size: 8.8px; color: var(--muted); white-space: nowrap; }
   .bottom { display: grid; grid-template-columns: 1fr 1.08fr; gap: 16px; margin-top: 17px; }
   .bottom .panel { margin-top: 0; display: flex; flex-direction: column; }
   .cols { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-  .col { font-size: 9.5px; color: var(--cyan); background: var(--cyan-soft); border: 1px solid var(--edge-2); padding: 4px 7px; border-radius: 2px; white-space: nowrap; }
+  .col { font-size: 9.5px; color: var(--cyan); background: var(--cyan-soft); padding: 4px 7px; border-radius: 2px; white-space: nowrap; }
   .files { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
   .file { font-size: 9.2px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .note { margin-top: 11px; font-size: 9.4px; line-height: 1.4; color: var(--muted); }
@@ -439,52 +416,49 @@ def _preview_template() -> str:
   .rules-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
   .rule-title { font-size: 11.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
   .rule-text { font-size: 9.5px; line-height: 1.42; color: var(--ink-2); }
-  .footer { margin-top: auto; border-top: 1px solid var(--edge); padding-top: 10px; display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; color: var(--muted); }
+  .footer { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; color: var(--muted); }
   .footer .url { font-size: 10px; color: var(--ink); font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="canvas">
-  <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
   <div class="topbar">
-    <div>
-      <div class="kicker">APEC Jobs Ops Pack</div>
-      <h1>APEC French Executive Vacancy Diff</h1>
-      <p class="sub">Offline n8n workflow on __ROWS__ synthetic vacancy snapshots: filters French executive (cadre) roles, reports new and closed roles, and detects reposts from an unchanged job_id with a later posted_date.</p>
-    </div>
-    <div class="top-right"><span class="price">__PRICE__</span><span class="vtag">V2.0 · offline manual trigger</span></div>
+    <div class="top-left"><span class="price">__PRICE__</span><span class="vtag">V2.0 offline manual trigger</span></div>
+    <span class="meta-note">__ROWS__ synthetic rows, 3-node workflow</span>
   </div>
+  <div class="h1">APEC Jobs Ops Pack</div>
+  <p class="sub">French executive vacancy diff workflow on __ROWS__ synthetic snapshots: filters French executive (cadre) roles, reports new and closed roles, and detects reposts from an unchanged job_id with a later posted_date.</p>
   <div class="panel">
-    <div class="section-head"><h2>Workflow · 3 nodes</h2><span>runs without credentials or network access</span></div>
+    <div class="section-head"><h2>Workflow, 3 nodes</h2><span>Runs without credentials or network access</span></div>
     <div class="nodes">__NODES__</div>
   </div>
   <div class="panel">
-    <div class="section-head"><h2>Verified sample output · 3 results</h2><span class="mono">matches expected_output.json</span></div>
-    <div class="grid-row thead"><div>Job ID</div><div>Region</div><div>Contract</div><div>Posted date</div><div>event_type &amp; rule</div></div>
+    <div class="section-head"><h2>Verified sample output, 3 results</h2><span class="mono">matches expected_output.json</span></div>
+    <div class="grid-row thead"><div>Job ID</div><div>Region</div><div>Contract</div><div>Posted date</div><div>Event and rule</div></div>
     __ROWS_HTML__
   </div>
   <div class="bottom">
     <div class="panel">
       <div class="section-head"><h2>CSV input columns</h2><span>__ROWS__ synthetic rows</span></div>
       <div class="cols">__COLUMNS__</div>
-      <div class="note">Sample node rows: APEC-101 (repost), APEC-102 (closed_role), APEC-103 (new_role); APEC-999 and APEC-998 are excluded.</div>
+      <div class="note">Sample node rows: APEC-101 is a repost, APEC-102 is a closed role, APEC-103 is a new role. APEC-999 and APEC-998 are excluded.</div>
     </div>
     <div class="panel">
-      <div class="section-head"><h2>V2 ZIP manifest · 6 files</h2><span>plus original archive for reference</span></div>
+      <div class="section-head"><h2>V2 ZIP manifest, 6 files</h2><span>Plus original archive for reference</span></div>
       <div class="files">__MANIFEST__</div>
       <div class="note">No live APEC scraper, job-board connector, or vendor data feed is included. All job IDs and postings are synthetic.</div>
     </div>
   </div>
   <div class="panel rules-panel">
-    <div class="section-head"><h2>Rule behavior</h2><span>offline code nodes · no credentials or network calls</span></div>
+    <div class="section-head"><h2>Rule behavior</h2><span>Offline code nodes, no credentials or network calls</span></div>
     <div class="rules-grid">
       <div><div class="rule-title">French cadre roles</div><div class="rule-text">Keeps FR-* and France regions and executive levels cadre, executive, directeur and manager only.</div></div>
-      <div><div class="rule-title">Reposts vs new roles</div><div class="rule-text">Same job_id with a later posted_date becomes repost; a new open job_id becomes new_role.</div></div>
-      <div><div class="rule-title">Closed roles</div><div class="rule-text">An open job_id absent from the latest snapshot or marked closed becomes closed_role.</div></div>
+      <div><div class="rule-title">Reposts vs new roles</div><div class="rule-text">Same job_id with a later posted_date becomes a repost; a new open job_id becomes a new role.</div></div>
+      <div><div class="rule-title">Closed roles</div><div class="rule-text">An open job_id absent from the latest snapshot or marked closed becomes a closed role.</div></div>
     </div>
   </div>
   <div class="footer">
-    <span>Manual trigger · no credentials or network calls · all postings synthetic</span>
+    <span>Manual trigger, no credentials or network calls. All postings synthetic.</span>
     <span class="url mono">__URL__</span>
   </div>
 </div>
@@ -708,6 +682,17 @@ def update_config_assets(info: dict) -> None:
     CONFIG_PATH.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def css_class_coverage(html_text: str) -> tuple[set[str], set[str], list[str]]:
+    """Return (used classes, defined classes, used classes with no CSS rule)."""
+    style_match = re.search(r"<style>(.*?)</style>", html_text, re.S)
+    style = style_match.group(1) if style_match else ""
+    used: set[str] = set()
+    for match in re.finditer(r'class="([^"]+)"', html_text):
+        used.update(part for part in match.group(1).split() if part and not part.startswith("__"))
+    defined = set(re.findall(r"\.([A-Za-z_][\w-]*)", style))
+    return used, defined, sorted(used - defined)
+
+
 def _truth_problems() -> list[str]:
     problems: list[str] = []
     for label, html_text in (("hero", render_hero_html()), ("preview", render_preview_html())):
@@ -738,6 +723,18 @@ def _truth_problems() -> list[str]:
             problems.append(f"{label} artwork mentions API")
         if re.search(r">\s*0[1-4]\s*<", html_text):
             problems.append(f"{label} artwork contains decorative 01-04 numbering")
+        used, _defined, missing = css_class_coverage(html_text)
+        if missing:
+            problems.append(f"{label} artwork uses classes without CSS rules: {missing}")
+        if len(re.findall(r'class="arrow"', html_text)) != 2:
+            problems.append(f"{label} artwork does not join its three workflow nodes with two arrows")
+        if "·" in text:
+            problems.append(f"{label} artwork uses middle-dot meta chrome")
+        if "linear-gradient" in html_text or 'class="crop' in html_text:
+            problems.append(f"{label} artwork uses graph-paper or crop-mark chrome")
+        for key in ("repost", "closed_role", "new_role"):
+            if re.search(rf'<span class="status [^"]*">{re.escape(key)}</span>', html_text):
+                problems.append(f"{label} artwork renders {key!r} as a raw snake_case status pill")
     return problems
 
 

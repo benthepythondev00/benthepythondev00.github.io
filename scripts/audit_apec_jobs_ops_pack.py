@@ -803,6 +803,10 @@ def audit_listing(cfg: dict, seller: dict, public: dict, *, get=http_get, check_
             cover_url = str(covers[0]["url"])
             status, headers, body = get(cover_url)
             if status != 200:
+                original = str(covers[0].get("original_url") or "")
+                if original.startswith("https://") and original != cover_url:
+                    status, headers, body = get(original)
+            if status != 200:
                 bad.append(f"live cover asset {cover_url} answered HTTP {status}")
             else:
                 content_type = str(headers.get("Content-Type") or headers.get("content-type") or "")

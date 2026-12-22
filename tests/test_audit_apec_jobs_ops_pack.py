@@ -353,6 +353,35 @@ class AuditTest(unittest.TestCase):
             self.assertEqual(A.hashlib.sha256(path.read_bytes()).hexdigest(), asset["sha256"])
             self.assertEqual((asset["width"], asset["height"]), (2000, 2000))
 
+    def test_public_cover_falls_back_to_original_url_when_rendition_is_refused(self):
+        hero_bytes = (ROOT / CFG["coverAssets"][0]["path"]).read_bytes()
+        original_url = "https://public-files.gumroad.com/original.png"
+        p = product(covers=[{
+            "type": "image",
+            "url": COVER_URL,
+            "original_url": original_url,
+            "width": 670,
+            "height": 670,
+        }])
+        public = public_page_data(p, covers=p["covers"])
+
+        def get(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 403, {"Content-Type": "application/xml"}, b"<Error>AccessDenied</Error>"
+            if url == original_url:
+                return 200, {"Content-Type": "image/png"}, hero_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        self.assertEqual(A.audit_listing(CFG, p, public, get=get), [])
+
+        def refused(url, headers=None, timeout=120, method="GET"):
+            if url in (COVER_URL, original_url):
+                return 403, {"Content-Type": "application/xml"}, b"<Error>AccessDenied</Error>"
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        findings = A.audit_listing(CFG, p, public, get=refused)
+        self.assertTrue(any("answered HTTP 403" in finding for finding in findings))
+
     def test_seller_download_tries_bearer_then_falls_back(self):
         calls = []
 
