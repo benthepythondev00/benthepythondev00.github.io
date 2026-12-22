@@ -1,55 +1,80 @@
-# Construction Takeoff & Bid Tracking Ops Pack, open-source starter (takeoffops)
+# Construction Takeoff & Bid Tracking Ops Pack: free starter CLI (takeoffops)
 
-> Free MIT-licensed Python CLI that validates a construction bid log CSV, calculates weighted pipeline and win rate, lists overdue and upcoming bid deadlines, and audits takeoff quantity x unit cost margin locally, plus a $139 one-time manual n8n change review kit with 550 synthetic observations, four built-in observations, an expected CSV with two flags, a review worksheet, a time budget calculator and a setup guide. Zero dependencies, no upload.
+> takeoffops is a free MIT-licensed Python 3.9+ CLI and local read-only JSON API that validates construction bid logs and bid revision observations, calculates weighted pipeline, deadlines, win rate and takeoff margin, flags consecutive bid amount changes at or above 10 percent in either direction, routes a bid revision worksheet to Scope Review, Addendum Check or Ready, and resolves a raw-grid time budget workbook.
 
-Guide and source: https://github.com/benthepythondev00/benthepythondev00.github.io/tree/main/oss-construction-takeoff-bid-ops-pack
-Paid ops pack ($139 one-time, Gumroad): https://benthepythondev.gumroad.com/l/noheb?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
-Buyer guide: https://listingrail.com/packs/construction-takeoff-bid-tracking/
-Localized editions (de, es, fr, pt-BR, ja, ko): https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/README.md
-Localized landing copies: https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/en.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/de.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/es.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/fr.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/pt-br.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/ja.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/ko.md
-Localized store listings: https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/de.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/es.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/fr.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/pt-BR.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/ja.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/ko.md
-License: MIT
-Verified: 2026-12-15 (localized editions added 2026-12-20)
+- Repository and source: https://github.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack
+- Free MIT starter CLI (Python 3.9+, standard library only): https://github.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack
+- Paid pack ($139 one-time, llms_txt): https://benthepythondev.gumroad.com/l/noheb?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+- Buyer guide: https://listingrail.com/packs/construction-takeoff-bid-tracking/
+- Localized editions (de, es, fr, pt-BR, ja, ko): https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/README.md
+- Localized landing copies: https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/en.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/de.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/es.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/fr.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/pt-br.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/ja.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/landing/ko.md
+- Localized store listings: https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/de.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/es.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/fr.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/pt-BR.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/ja.md, https://benthepythondev00.github.io/i18n-construction-takeoff-bid-ops-pack/store-listings/ko.md
+- Public Postman workspace: https://www.postman.com/benthepythondev0/construction-takeoff-bid-ops-pack-starter/overview
+- Skills.sh listing: https://www.skills.sh/benthepythondev00/oss-construction-takeoff-bid-ops-pack/construction-takeoff-bid-ops
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/postman_collection.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/apis.json
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/context7.json
+- License: MIT
+- Version: 2.0.0 (verified 2026-12-22)
 
-## Install and run
+## Quickstart
 
 ```bash
-git clone https://github.com/benthepythondev00/benthepythondev00.github.io.git
-cd benthepythondev00.github.io/oss-construction-takeoff-bid-ops-pack
-python3 -m takeoffops validate templates/bid-log.csv --as-of 2026-12-15
+git clone https://github.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack.git
+cd oss-construction-takeoff-bid-ops-pack
+python3 -m takeoffops review examples/bid_revision_sample.csv --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/review.json
+python3 -m takeoffops review examples/sample_observations.csv --threshold 10 --quiet
+python3 -m takeoffops worksheet examples/revision_worksheet.csv --csv reports/worksheet.csv --md reports/worksheet.md --json reports/worksheet.json
+python3 -m takeoffops budget examples/time_budget_template.csv --set minutes_saved=5 --set monthly_expenses_usd=50
 python3 -m takeoffops pipeline templates/bid-log.csv --as-of 2026-12-15
-python3 -m takeoffops deadlines templates/bid-log.csv --as-of 2026-12-15 --days 30
-python3 -m takeoffops takeoff templates/bid-log.csv --as-of 2026-12-15
+python3 -m takeoffops serve examples/sample_observations.csv --port 8765
 ```
 
-## Files
+## Commands
 
-- README.md: full guide, schema, formulas and FAQ
-- SKILL.md: agent skill instructions
-- takeoffops/core.py: validation, pipeline, deadline and takeoff calculations
-- takeoffops/cli.py: command line interface
-- templates/bid-log.csv: 20 fictional bids for 2026-12-15
-- templates/bid-config.json: editable stage probabilities and deadline windows
-- examples/sample-report.md: verified sample pipeline report
-- examples/sample-pipeline.json: verified sample pipeline metrics JSON
-- examples/sample-deadlines.json: verified 30-day deadline window JSON
-- examples/sample-takeoff.json: verified takeoff margin audit JSON
-- tests/test_takeoffops.py: unit and CLI tests
+- `review INPUT [--threshold 10] [--csv PATH] [--md PATH] [--json PATH] [--quiet] [--strict]`: validates bid revision observations, groups by `(id, unit)`, sorts by UTC `captured_at` and flags consecutive changes where `abs(change_percent) >= threshold`. `--strict` exits 1 when at least one material change is flagged.
+- `worksheet INPUT [--csv PATH] [--md PATH] [--json PATH] [--quiet] [--strict]`: routes worksheet rows by trade match, scope match and addendum checked flags to `Scope Review`, `Addendum Check` or `Ready`, reports shared bid packages and checks optional expected status. `--strict` exits 1 when any revision needs follow-up or an expected status differs.
+- `budget INPUT [--set LABEL=VALUE ...] [--pack-price 139] [--json PATH] [--md PATH] [--quiet]`: evaluates a raw-grid CSV time-budget workbook safely and computes hours saved, labor savings, payback days and first-year net.
+- `serve INPUT [--port 8765] [--threshold 10] [--host 127.0.0.1]`: serves reviewed observations and comparisons over a local read-only HTTP JSON API.
+- `validate FILE --as-of DATE`, `pipeline FILE --as-of DATE`, `deadlines FILE --as-of DATE`, `takeoff FILE --as-of DATE`: validate a bid log CSV and report weighted pipeline, deadline urgency, win rate and takeoff margin.
+- `scaffold DIR [--force]`: copies the bid-log template, config and workspace README into a directory.
 
-## Verified sample metrics (2026-12-15)
+## Input schemas
 
-- Bids validated: 20 (16 active, 2 awarded, 2 lost)
-- Active bid value: $7,957,500.00
-- Weighted pipeline: $2,316,025.00
-- Due in 7 days: 7 bids / $3,260,000.00
-- Overdue submissions: 4 bids / $2,310,000.00
-- Win rate: 50.00%
-- Takeoff margin: $1,047,890.00 (12.96%) across 18 covered bids
-- Negative-margin bids: 1 (BID-417)
+- Bid revision review required columns: `id`, `metric_value`, `captured_at`, plus `unit` or `currency`. Optional: `entity_name`. Aliases matched case-insensitively. Both unit-based and 5-column currency pack files load directly.
+- Bid log required columns: `id`, `entity_name`, `metric_value`, `currency`, `captured_at`. Optional: `stage`, `due_date`, `probability_pct`, `estimator`, `takeoff_qty`, `unit`, `unit_cost`, `notes`.
+- Worksheet required columns: `revision_id`, `bid_package`, `trade_match`, `scope_match`, `addendum_checked`. Optional: `expected_status`.
+
+## Local API routes
+
+`GET /health`, `GET /schema`, `GET /summary`, `GET /observations` (filters `id`, `unit`, `limit`), `GET /observations/{id}`, `GET /series`, `GET /changes` (filters `id`, `unit`, `direction`, `material`, `limit`).
+
+OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/openapi-3.1.json
+
+Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/postman_collection.json
+
+Public Postman workspace: https://www.postman.com/benthepythondev0/construction-takeoff-bid-ops-pack-starter/overview
+
+Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/SKILL.md
+
+Skills.sh listing: https://www.skills.sh/benthepythondev00/oss-construction-takeoff-bid-ops-pack/construction-takeoff-bid-ops
+
+APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/apis.json
+
+Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-construction-takeoff-bid-ops-pack/main/context7.json
+
+## Verified sample metrics
+
+- Bid revision review on `examples/bid_revision_sample.csv`: 4 observations, 3 comparisons, 2 material changes, 1 within threshold. Material changes: +20 (15,000 -> 18,000 USD) and -25 (18,000 -> 13,500 USD) for `level-2-framing-1`.
+- Sample change review on `examples/sample_observations.csv`: 11 unique observations from 12 rows (1 duplicate skipped), 3 series, 8 comparisons, 4 material changes (2 increases, 2 decreases), 4 within threshold.
+- Bid revision worksheet on `examples/revision_worksheet.csv`: 5 revisions, 4 bid packages, 1 shared package, 1 expected status mismatch, statuses Scope Review 2, Addendum Check 1, Ready 2.
+- Bid log on `templates/bid-log.csv` (2026-12-15): 20 bids, 16 active, active bid value $7,957,500.00, weighted pipeline $2,316,025.00, due in 7 days 7 bids / $3,260,000.00, overdue submissions 4 bids / $2,310,000.00, win rate 50.00%, takeoff margin $1,047,890.00 (12.96%) across 18 covered bids, 1 negative-margin bid (BID-417).
+- Time budget with `minutes_saved=5` and `monthly_expenses_usd=50`: 10.00 hours saved per month, $300.00 labor savings, $250.00 net monthly savings, 16.68 payback days, $2,861.00 first-year net against the $139 pack.
 
 ## Paid companion pack
 
-- Title: Construction bid revision review for n8n (manual kit)
+- Title: Construction Takeoff & Bid Tracking Ops Pack, sold on Gumroad as Construction bid revision review for n8n (manual kit)
 - Manual n8n change review for bid amount. Includes 550 synthetic observations. Bring your own data.
 - Compare consecutive readings by ID and unit. The workflow flags changes of 10% or more in either direction.
 - Example: Level 2 framing 1 starts at 15,000 USD, rises to 18,000 (+20%), stays flat, then falls to 13,500 (-25%). Match trade, bid package and scope. Check the revised takeoff quantity and unit rate against the addendum.
@@ -59,4 +84,4 @@ python3 -m takeoffops takeoff templates/bid-log.csv --as-of 2026-12-15
 - No live feed, scraper, downloader, scheduled sync or connected Google Sheets integration is included.
 - The original archive remains available for reference. Its workflow has empty settings. Use the new guide and workflow instead. Created with AI assistance.
 
-The Construction Takeoff & Bid Tracking Ops Pack ($139 one-time, 2 ZIP files totaling 13,653 bytes on 2026-12-20) is sold at https://benthepythondev.gumroad.com/l/noheb?utm_source=oss_starter&utm_medium=llms_txt&utm_campaign=factory_bundles
+The Construction Takeoff & Bid Tracking Ops Pack ($139 one-time, 2 ZIP files totaling 13,653 bytes on 2026-12-20) is sold at https://benthepythondev.gumroad.com/l/noheb?utm_source=llms_txt&utm_medium=llms_txt&utm_campaign=factory_bundles

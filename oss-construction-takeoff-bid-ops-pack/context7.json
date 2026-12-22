@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Construction Takeoff & Bid Tracking Ops CLI (takeoffops)",
+  "description": "Zero-dependency Python CLI and local read-only JSON API that validates construction bid logs and bid revision observations, calculates weighted pipeline, deadlines, win rate and takeoff margin, flags consecutive bid amount changes at or above 10 percent in either direction, routes a bid revision worksheet and resolves a raw-grid time budget workbook.",
+  "rules": [
+    "Run python3 -m takeoffops review <observations.csv> --threshold 10 --csv reports/flags.csv --md reports/summary.md --json reports/review.json. Python 3.9+ standard library only.",
+    "Review required columns are id, metric_value and captured_at, plus unit or currency. Optional column entity_name defaults to id. Header aliases are matched case-insensitively. Both unit-based manual-kit files and 5-column currency pack files load directly.",
+    "Observations are grouped by (id, unit) and sorted by UTC captured_at. change_percent = (value - previous) / previous * 100 rounded half-up to 2 decimals. Material changes are at or above --threshold (inclusive, default 10).",
+    "Exact duplicate observations at the same (id, unit, captured_at) are skipped and counted. Conflicting values at the same timestamp, naive timestamps, non-positive values or missing columns stop the run with the line number and exit code 2.",
+    "Run python3 -m takeoffops worksheet <revision_worksheet.csv> --csv reports/worksheet.csv --md reports/worksheet.md --json reports/worksheet.json. Required columns are revision_id, bid_package, trade_match, scope_match and addendum_checked; expected_status is optional.",
+    "Route each revision in order: trade_match=0 or scope_match=0 -> Scope Review; otherwise addendum_checked=0 -> Addendum Check; otherwise Ready. Shared bid packages and expected_status mismatches are flagged.",
+    "Run python3 -m takeoffops budget <workbook.csv> --set minutes_saved=5 --set monthly_expenses_usd=50 for a raw-grid time budget formula such as =B2*B3/60*B4-B5 and payback against the $139 pack price.",
+    "Run python3 -m takeoffops validate templates/bid-log.csv --as-of 2026-12-15, pipeline, deadlines and takeoff for the bid log CSV. The committed sample reports $7,957,500.00 active bid value, $2,316,025.00 weighted pipeline, 50.00% win rate and $1,047,890.00 (12.96%) takeoff margin with one negative-margin bid (BID-417).",
+    "Serve reviewed revision rows locally with python3 -m takeoffops serve <observations.csv> --port 8765. Routes are GET /health, /schema, /summary, /observations, /observations/{id}, /series and /changes. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The CLI makes no network calls and has no live feed, scraper, downloader, scheduled sync or connected Google Sheets integration. It does not measure PDF drawings or approve a bid. Sample rows are fictional. The paid manual n8n kit includes 550 synthetic observations."
+  ]
+}
