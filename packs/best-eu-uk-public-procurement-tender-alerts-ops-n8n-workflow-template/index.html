@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EU &amp; UK Public Procurement Tender Alerts Ops Pack ($119)</title>
+  <meta name="description" content="Best EU &amp; UK public procurement tender alerts ops n8n workflow template: $119 one-time, offline 3-node n8n, 600 synthetic rows, 100,000 value, 7-day threshold.">
+  <link rel="canonical" href="https://listingrail.com/packs/best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template/">
+  <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/llms.txt" title="Packs LLM reference">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Listingrail">
+  <meta property="og:url" content="https://listingrail.com/packs/best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template/">
+  <meta property="og:title" content="EU &amp; UK Public Procurement Tender Alerts Ops Pack ($119)">
+  <meta property="og:description" content="Best EU &amp; UK public procurement tender alerts ops n8n workflow template: $119 one-time, offline 3-node n8n, 600 synthetic rows, 100,000 value, 7-day threshold.">
+  <meta property="og:image" content="https://listingrail.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EU &amp; UK Public Procurement Tender Alerts Ops Pack ($119)">
+  <meta name="twitter:description" content="Best EU &amp; UK public procurement tender alerts ops n8n workflow template: $119 one-time, offline 3-node n8n, 600 synthetic rows, 100,000 value, 7-day threshold.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../packs.css">
+  <style>
+    main a, main code, main td, main th, .lede, .faq-item p, .panel-sheet p, .check-list li, .answer-block p, .spec-dl dd, .proof-lbl { overflow-wrap: anywhere; }
+    .table-wrap th, .table-wrap td { overflow-wrap: anywhere; }
+    .hero-grid > *, .two-col > * { min-width: 0; }
+    .answer-block { background: var(--surface); border: 2px solid var(--rule); border-left: 8px solid var(--signal); padding: 18px 20px; margin: 0 0 22px; max-width: 62ch; }
+    .answer-block h2 { font-size: 1.12rem; margin: 0 0 8px; }
+    .answer-block p { margin: 0; color: var(--ink); }
+    .answer-src { margin: 10px 0 0 !important; font-size: 0.86rem; color: var(--ink-muted) !important; }
+    .limits-list { margin-top: 10px; }
+    .limits-list li strong { font-weight: 600; }
+    .sample-note { margin: 0 0 18px; color: var(--ink-muted); max-width: 72ch; }
+    .status-tag { display: inline-block; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; padding: 4px 9px; border: 1.5px solid currentColor; background: var(--surface); overflow-wrap: anywhere; }
+    .status-pursue_qualified { color: var(--ok); }
+    .status-skip_below_threshold, .status-skip_short_deadline { color: var(--warn); }
+    .status-skip_cpv_mismatch { color: var(--ink-muted); }
+    .ledger-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .ledger-head h3 { margin: 0; }
+    .ledger-tag { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
+    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .source-line { margin: 14px 0 0; font-size: 0.86rem; color: var(--ink-muted); }
+    .compare-table th:first-child { width: 22%; min-width: 180px; overflow-wrap: normal; word-break: normal; }
+    .compare-table td { width: 26%; }
+    @media (max-width: 720px) {
+      .ledger-table thead { display: none; }
+      .ledger-table, .ledger-table tbody, .ledger-table tr, .ledger-table th, .ledger-table td { display: block; width: 100%; }
+      .ledger-table tr { border-bottom: 1.5px solid var(--rule-soft); padding: 10px 0; }
+      .ledger-table tr:last-child { border-bottom: none; }
+      .ledger-table th, .ledger-table td { border: none; padding: 4px 0; }
+      .ledger-table td::before { content: attr(data-label); display: block; font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 2px; }
+      .ledger-table th { font-family: var(--font-display); font-size: 1rem; }
+      .status-tag { font-size: 0.78rem; }
+      .compare-table thead { display: none; }
+      .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; width: 100%; }
+      .compare-table tr { border-bottom: 1.5px solid var(--rule-soft); padding: 10px 0; }
+      .compare-table th, .compare-table td { border: none; padding: 4px 0; }
+      .compare-table td::before { content: attr(data-label); display: block; font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 2px; }
+      .compare-table th:first-child { width: 100%; min-width: 0; }
+      .compare-table td { width: 100%; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Listingrail", "item": "https://listingrail.com/"}, {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": "https://listingrail.com/packs/"}, {"@type": "ListItem", "position": 3, "name": "EU & UK Public Procurement Tender Alerts Ops Pack", "item": "https://listingrail.com/packs/best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template/"}]}, {"@type": "SoftwareApplication", "name": "EU & UK Public Procurement Tender Alerts Ops Pack", "applicationCategory": "BusinessApplication", "operatingSystem": "n8n, Notion, CSV", "url": "https://listingrail.com/packs/best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template/", "downloadUrl": "https://benthepythondev.gumroad.com/l/uxzeiu", "sameAs": "https://benthepythondev.gumroad.com/l/uxzeiu", "description": "Buyer-answer guide and sample preview for the EU & UK Public Procurement Tender Alerts Ops Pack Gumroad listing (/l/uxzeiu): $119 one-time 7.14 KB ZIP (7,313 bytes) with an offline 3-node n8n workflow that filters EU TED and UK Find a Tender export rows by CPV prefix 72 or 48, estimated_value of at least 100,000 in the row currency and days_open of at least 7 days, labeling rows pursue_qualified, skip_cpv_mismatch, skip_below_threshold or skip_short_deadline. Includes 600 synthetic rows, 3 verified expected output items, Notion blueprint, ROI calculator CSV and PLAYBOOK.md. All tender notices are synthetic; no live TED EU or UK Find a Tender API connection, credentials, feed, scraper or vendor integration is included.", "featureList": ["Price shown on the live listing: $119 one-time digital ZIP (7.14 KB, 7,313 bytes).", "3-node offline n8n workflow: eu-uk-public-procurement-tender-alerts-ops-pack_workflow.json: inactive workflow with Run example, Sample EU/UK tender notices and Filter matching CPV tenders & deadlines. Runs offline without credentials.", "600-row synthetic CSV sample: eu-uk-public-procurement-tender-alerts-ops-pack_sample_600.csv: 600 synthetic rows across tender_id, authority, cpv_code, estimated_value, currency and days_open.", "3 verified expected outputs: eu-uk-public-procurement-tender-alerts-ops-pack_expected_output.json: 3 items matching the built-in sample rows.", "Notion workspace blueprint: NOTION_TEMPLATE.md: views for Qualified Tenders Feed, CPV Match Queue and Bid Deadlines Calendar.", "ROI calculator CSV: eu-uk-public-procurement-tender-alerts-ops-pack_calculator.csv: inputs records/month (600), USD/hour (65.00), minutes saved per record and USD/month.", "Quickstart playbook: PLAYBOOK.md: first-run steps, threshold rules and instructions for your own authorized export.", "Verified workflow rules (2026-12-22 audit): CPV prefix 72 or 48, estimated_value at least 100,000 in row currency with no FX conversion, days_open at least 7 days; thresholds inclusive.", "Recorded tested example (2026-12-22 audit): built-in 3 rows match expected_output.json (TED-8821 pursue_qualified, TED-8822 skip_below_threshold, TED-8823 skip_cpv_mismatch); 600-row sample yields 289 pursue_qualified, 150 skip_short_deadline, 150 skip_cpv_mismatch and 11 skip_below_threshold.", "All tender notices are synthetic; no live TED EU or UK Find a Tender or Contracts Finder API connection, credentials, feed, scraper or vendor integration is included.", "No reviews, ratings or performance numbers are claimed on this page."], "offers": {"@type": "Offer", "url": "https://benthepythondev.gumroad.com/l/uxzeiu", "priceCurrency": "USD", "price": "119.00", "availability": "https://schema.org/InStock"}, "keywords": "best eu uk public procurement tender alerts ops n8n workflow template, EU & UK Public Procurement Tender Alerts Ops Pack, eu uk public procurement tender alerts ops pack, eu uk public procurement tender alerts, public procurement tender alerts, procurement tender alerts, tender alerts n8n, eu ted tender alerts n8n, uk find a tender alerts n8n, cpv code tender filter n8n, public procurement n8n workflow template, procurement ops n8n workflow, eu tender alerts csv dataset, uk tender alerts csv dataset"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the EU & UK Public Procurement Tender Alerts Ops Pack?", "acceptedAnswer": {"@type": "Answer", "text": "It is a live Gumroad listing priced at $119 one-time and delivered as a 7.14 KB ZIP (7,313 bytes). The listing says it contains a 3-node offline n8n workflow, a 600-row synthetic CSV sample, 3 expected output items, a Notion workspace blueprint, an ROI calculator CSV and PLAYBOOK.md. Source: https://benthepythondev.gumroad.com/l/uxzeiu."}}, {"@type": "Question", "name": "Which tender rows are labeled pursue_qualified?", "acceptedAnswer": {"@type": "Answer", "text": "Rows whose cpv_code starts with 72 or 48, whose estimated_value is at least 100,000 in the row's currency, and whose days_open is at least 7 days. The thresholds are inclusive, so 100000 and 7 qualify. Rows that do not match are labeled skip_cpv_mismatch, skip_below_threshold or skip_short_deadline. Source: recorded 2026-12-22 workflow audit and https://benthepythondev.gumroad.com/l/uxzeiu."}}, {"@type": "Question", "name": "Does the n8n workflow fetch live EU TED or UK Find a Tender notices?", "acceptedAnswer": {"@type": "Answer", "text": "No. The workflow filters export rows offline. The listing states that no live TED EU or UK Find a Tender or Contracts Finder API connection, credentials, feed, scraper or vendor integration is included, and that the workflow does not fetch live notices or send live alerts. Supply your own authorized export through a CSV reader. Source: https://benthepythondev.gumroad.com/l/uxzeiu."}}, {"@type": "Question", "name": "What is in the 600-row synthetic CSV?", "acceptedAnswer": {"@type": "Answer", "text": "The 600 rows use columns tender_id, authority, cpv_code, estimated_value, currency and days_open. cpv_code is an 8-digit CPV string, estimated_value is a numeric amount in the row's 3-letter currency code (GBP or EUR in the sample) and days_open is numeric days (5 to 21 in the sample). Estimated values are compared as raw numbers without FX conversion. All rows are synthetic."}}, {"@type": "Question", "name": "What did the recorded 2026-12-22 test show?", "acceptedAnswer": {"@type": "Answer", "text": "The built-in 3 rows match expected_output.json: TED-8821 is pursue_qualified (cpv_and_value_match), TED-8822 is skip_below_threshold (below_min_value_100k) and TED-8823 is skip_cpv_mismatch (non_target_cpv_prefix). The 600-row sample yields 289 pursue_qualified, 150 skip_short_deadline, 150 skip_cpv_mismatch and 11 skip_below_threshold rows. Verified with node scripts/run_n8n_code_node.mjs."}}, {"@type": "Question", "name": "How does a buyer make the first run and pay for the pack?", "acceptedAnswer": {"@type": "Answer", "text": "Open the delivered ZIP, import eu-uk-public-procurement-tender-alerts-ops-pack_workflow.json into n8n, leave it inactive, run Sample EU/UK tender notices and Filter matching CPV tenders & deadlines manually without credentials, then compare the 3 rows with expected_output.json. Pay the $119 one-time price at https://benthepythondev.gumroad.com/l/uxzeiu. Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices."}}, {"@type": "Question", "name": "What happens at the inclusive threshold boundaries?", "acceptedAnswer": {"@type": "Answer", "text": "CPV prefixes 72 or 48, estimated_value 100000 and days_open 7 qualify. A value of 99999.99 is labeled skip_below_threshold, 6.99 days is labeled skip_short_deadline, and prefixes 73 and 49 are labeled skip_cpv_mismatch. Missing or non-numeric fields throw 'Require tender_id, authority, cpv_code, currency, estimated_value, and days_open'; empty numeric strings coerce to 0 and are labeled skip_below_threshold or skip_short_deadline instead of throwing."}}, {"@type": "Question", "name": "Are reviews, ratings or performance numbers shown on this page?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page states no reviews, ratings, sales counts, benchmark numbers or performance results. The 289, 150, 150 and 11 counts are recorded offline fixture output from the 2026-12-22 workflow audit, not a performance claim."}}]}]}</script>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://listingrail.com/">
+      <span class="brand-mark" aria-hidden="true">LR</span>
+      <span class="brand-name">Listingrail</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="https://listingrail.com/sources/">Portals</a>
+      <a href="https://listingrail.com/mcp/">MCP</a>
+      <a href="https://listingrail.com/feeds/">Feeds</a>
+      <a href="https://listingrail.com/packs/" aria-current="page">Ops Packs</a>
+      <a href="https://listingrail.com/pricing/">Pricing</a>
+    </nav>
+    <a class="nav-cta" href="https://listingrail.com/packs/">Browse Ops Packs</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="https://listingrail.com/">Listingrail</a> / <a href="https://listingrail.com/packs/">Ops Packs</a> / <span>EU &amp; UK Public Procurement Tender Alerts Ops Pack</span>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>EU &amp; UK Public Procurement Tender Alerts Ops Pack</h1>
+        <div class="answer-block" id="buyer-answer" aria-label="Direct buyer answer">
+          <h2>Direct buyer answer</h2>
+          <p>EU &amp; UK Public Procurement Tender Alerts Ops Pack is a $119 one-time Gumroad ZIP (7.14 KB, 7,313 bytes) for Procurement Ops teams. Its offline 3-node n8n workflow filters EU TED and UK Find a Tender export rows by CPV prefix 72 or 48, an estimated_value of at least 100,000 in the row&#x27;s currency and days_open of at least 7 days, labeling every row pursue_qualified, skip_cpv_mismatch, skip_below_threshold or skip_short_deadline. The archive includes 600 synthetic rows with columns tender_id, authority, cpv_code, estimated_value, currency and days_open, 3 expected output items, a Notion blueprint (Qualified Tenders Feed, CPV Match Queue, Bid Deadlines Calendar), an ROI calculator CSV and PLAYBOOK.md. All tender notices are synthetic; no live TED EU or UK Find a Tender API connection, credentials, feed, scraper or vendor integration is included. No reviews, ratings or performance numbers are claimed.</p>
+          <p class="answer-src">Sources: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a> (checked 2026-12-22) and the recorded 2026-12-22 delivered-workflow audit.</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/uxzeiu" data-gumroad-checkout data-pack-slug="best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open EU &amp; UK Public Procurement Tender Alerts Ops Pack on Gumroad</a>
+          <a class="btn-secondary" href="#tested-example">See the tested 3-row sample</a>
+        </div>
+      </div>
+
+      <aside class="spec-box" aria-label="Verified listing facts">
+        <div class="spec-box-head">
+          <span class="spec-price">$119</span>
+          <span class="spec-term">One-time payment &middot; 7.14 KB ZIP</span>
+        </div>
+        <dl class="spec-dl">
+          <dt>Pack</dt><dd>EU &amp; UK Public Procurement Tender Alerts Ops Pack</dd>
+          <dt>Live store</dt><dd><a href="https://benthepythondev.gumroad.com/l/uxzeiu" data-gumroad-checkout data-pack-slug="best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">/l/uxzeiu</a></dd>
+          <dt>Workflow</dt><dd>3-node offline n8n filter</dd>
+          <dt>CPV prefixes</dt><dd>72 or 48</dd>
+          <dt>Thresholds</dt><dd>Inclusive 100,000 value, 7 days</dd>
+          <dt>Sample dataset</dt><dd>600 synthetic rows, 6 columns</dd>
+          <dt>Checked</dt><dd>2026-12-22</dd>
+        </dl>
+        <a class="btn-primary" style="width:100%" href="https://benthepythondev.gumroad.com/l/uxzeiu" data-gumroad-checkout data-pack-slug="best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open Gumroad listing</a>
+        <p class="spec-note">Facts restated from the live Gumroad listing and recorded 2026-12-22 workflow audit. No reviews, ratings or sales numbers are claimed here.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="proof-strip" aria-label="Verified facts at a glance">
+    <div class="proof-cell"><span class="proof-val">$119</span><span class="proof-lbl">One-time Gumroad price</span></div>
+    <div class="proof-cell"><span class="proof-val">7.14 KB</span><span class="proof-lbl">ZIP archive (7,313 bytes)</span></div>
+    <div class="proof-cell"><span class="proof-val">3 nodes</span><span class="proof-lbl">Offline n8n workflow</span></div>
+    <div class="proof-cell"><span class="proof-val">600 rows</span><span class="proof-lbl">Synthetic CSV sample</span></div>
+  </section>
+
+  <section class="band" id="visibility" aria-labelledby="visibility-h">
+    <div class="wrap">
+      <h2 id="visibility-h">Listing visibility check and why this page exists</h2>
+      <div class="two-col">
+        <div class="panel-sheet">
+          <h3>Checked on 2026-12-22</h3>
+          <ul class="check-list limits-list">
+            <li><strong>Live URL:</strong> <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">benthepythondev.gumroad.com/l/uxzeiu</a> returned HTTP 200 on 2026-12-22 with the title EU &amp; UK Public Procurement Tender Alerts Ops Pack, a 49-character meta title, a 157-character meta description, 2,226 server-rendered text characters and 268 visible words.</li><li><strong>Indexability:</strong> meta robots is empty and the page is self-canonical to /l/uxzeiu. Gumroad robots.txt disallows only /purchases/, and the listing is linked from the Gumroad profile with 2 internal links. Source: <a href="https://benthepythondev.gumroad.com/robots.txt" rel="noopener">Gumroad robots.txt</a>.</li><li><strong>Crawler user agents:</strong> Googlebot, Googlebot-Mobile, OAI-SearchBot, PerplexityBot, Claude-SearchBot and Applebot each returned HTTP 200 when checked on 2026-12-22.</li><li><strong>Gumroad sitemap:</strong> the listing was absent from all 13 shards of the December 2026 Gumroad monthly product sitemap index read on 2026-12-22. The latest shard lastmod was 2026-12-21T19:05:47+00:00, before the listing was created at 2026-12-22T20:03:26Z, so this is a pending next sitemap build rather than a proven exclusion.</li><li><strong>Gumroad Discover:</strong> queries for the 14 tracked buyer terms returned 0 to 2 products on 2026-12-22 and none returned the uxzeiu listing. This is a visibility observation, not an indexability defect, and no rank is claimed.</li><li><strong>Owned page:</strong> the Listingrail buyer-answer URL and the GitHub Pages mirror both returned 404 before this publish. This server-rendered Listingrail page restates the live listing facts, exact thresholds, recorded sample output and first-use steps.</li>
+          </ul>
+        </div>
+        <div class="panel-sheet">
+          <h3>Why this page answers the buyer prompt</h3>
+          <p>Someone searching for the best EU and UK public procurement tender alerts ops n8n workflow template needs a plain answer grounded in the live $119 listing and a tested sample, not unsupported rankings. This server-rendered Listingrail page restates what the listing claims, shows the 3 verified expected output items and the 600-row sample labels, states the limits, lists first-use steps and links directly to Gumroad checkout.</p>
+          <p>The listing says it filters EU TED and UK Find a Tender exports offline. It does not fetch live notices or send live alerts, and it includes no live data or vendor integration. All 600 sample rows are synthetic.</p>
+          <p class="source-line">Sources: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a>, <a href="https://benthepythondev.gumroad.com/robots.txt" rel="noopener">Gumroad robots.txt</a> and the recorded 2026-12-22 workflow audit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="facts" aria-labelledby="facts-h">
+    <div class="wrap">
+      <h2 id="facts-h">Sourced facts behind this guide</h2>
+      <p class="lede">Every factual claim on this page comes from the live Gumroad listing checked on 2026-12-22 or the recorded 2026-12-22 delivered-workflow audit. Each card pairs the fact with its source URL.</p>
+      <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <div class="panel-sheet"><h3>Price and delivery</h3><p>$119 one-time with instant digital ZIP download (7.14 KB, 7,313 bytes). Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices at checkout. The live listing has no recurring billing fields (is_recurring_billing false, recurrences null).</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a></p></div><div class="panel-sheet"><h3>Included files</h3><p>The archive contains eu-uk-public-procurement-tender-alerts-ops-pack_workflow.json, eu-uk-public-procurement-tender-alerts-ops-pack_sample_600.csv, eu-uk-public-procurement-tender-alerts-ops-pack_expected_output.json, NOTION_TEMPLATE.md, eu-uk-public-procurement-tender-alerts-ops-pack_calculator.csv and PLAYBOOK.md.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a></p></div><div class="panel-sheet"><h3>Verified workflow rules</h3><p>An inactive 3-node n8n workflow (Run example, Sample EU/UK tender notices and Filter matching CPV tenders &amp; deadlines) filters export rows by CPV prefix 72 or 48, estimated_value of at least 100,000 in the row&#x27;s currency and days_open of at least 7 days. Every row is labeled pursue_qualified, skip_cpv_mismatch, skip_below_threshold or skip_short_deadline.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing and recorded 2026-12-22 workflow audit</a></p></div><div class="panel-sheet"><h3>Recorded test results</h3><p>The 2026-12-22 audit ran the delivered Code node Filter matching CPV tenders &amp; deadlines offline with node scripts/run_n8n_code_node.mjs. The 3 built-in rows match expected_output.json, and the 600-row sample CSV yields 289 pursue_qualified, 150 skip_short_deadline, 150 skip_cpv_mismatch and 11 skip_below_threshold rows.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing and recorded 2026-12-22 workflow audit</a></p></div><div class="panel-sheet"><h3>Offline scope and limits</h3><p>All tender notices are synthetic. No live TED EU or UK Find a Tender or Contracts Finder API connection, credentials, feed, scraper or vendor integration is included. The listing says the workflow filters EU TED and UK Find a Tender exports offline, does not fetch live notices or send live alerts, and includes no live data or vendor integration.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a></p></div><div class="panel-sheet"><h3>Tags and process disclosure</h3><p>Gumroad product API tags are n8n workflow, csv dataset, automation kit, data template, b2b ops pack and procurement ops. The listing states it was designed with the help of AI tools and verified in code.</p><p>Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tested-example" aria-labelledby="tested-h">
+    <div class="wrap">
+      <h2 id="tested-h">Sample preview: how the filter labels 3 built-in rows and 600 synthetic rows</h2>
+      <p class="sample-note">The recorded 2026-12-22 audit ran the delivered Code node Filter matching CPV tenders &amp; deadlines offline with node scripts/run_n8n_code_node.mjs against the built-in 3-row fixture, sample_600.csv, and boundary and invalid fixtures. This section restates those results; it does not reproduce the paid workflow JSON or CSV.</p>
+
+      <div class="panel-sheet">
+        <div class="ledger-head">
+          <h3>Built-in fixture rows (Sample EU/UK tender notices)</h3>
+          <span class="ledger-tag">3 rows</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">tender_id</th>
+                <th scope="col">authority</th>
+                <th scope="col">cpv_code</th>
+                <th scope="col">estimated_value</th>
+                <th scope="col">currency</th>
+                <th scope="col">days_open</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>TED-8821</code></th><td data-label="authority">UK Crown Cloud</td><td data-label="cpv_code"><code>72200000</code></td><td data-label="estimated_value" class="num">480000</td><td data-label="currency">GBP</td><td data-label="days_open" class="num">14</td></tr><tr><th scope="row"><code>TED-8822</code></th><td data-label="authority">Berlin Data Ops</td><td data-label="cpv_code"><code>72300000</code></td><td data-label="estimated_value" class="num">45000</td><td data-label="currency">EUR</td><td data-label="days_open" class="num">21</td></tr><tr><th scope="row"><code>TED-8823</code></th><td data-label="authority">Lyon Fleet Supply</td><td data-label="cpv_code"><code>34100000</code></td><td data-label="estimated_value" class="num">310000</td><td data-label="currency">EUR</td><td data-label="days_open" class="num">18</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">Source: recorded 2026-12-22 audit of the delivered workflow node and the live <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a>.</p>
+      </div>
+
+      <div class="panel-sheet" style="margin-top:26px">
+        <div class="ledger-head">
+          <h3>Output labels matching expected_output.json</h3>
+          <span class="ledger-tag">3 verified items</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">tender_id</th>
+                <th scope="col">Output label</th>
+                <th scope="col">reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>TED-8821</code></th><td data-label="Output label"><span class="status-tag status-pursue_qualified">pursue_qualified</span></td><td data-label="reason"><code>cpv_and_value_match</code></td></tr><tr><th scope="row"><code>TED-8822</code></th><td data-label="Output label"><span class="status-tag status-skip_below_threshold">skip_below_threshold</span></td><td data-label="reason"><code>below_min_value_100k</code></td></tr><tr><th scope="row"><code>TED-8823</code></th><td data-label="Output label"><span class="status-tag status-skip_cpv_mismatch">skip_cpv_mismatch</span></td><td data-label="reason"><code>non_target_cpv_prefix</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">TED-8821 meets the CPV prefix and 100,000 value checks; TED-8822 is below 100,000 in EUR; TED-8823 has a CPV code starting 34 rather than 72 or 48. Source: recorded 2026-12-22 audit.</p>
+      </div>
+
+      <div class="panel-sheet" style="margin-top:26px">
+        <div class="ledger-head">
+          <h3>Inclusive threshold rules and tested boundaries</h3>
+          <span class="ledger-tag">CPV 72 or 48, 100,000 value, 7 days</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Rule</th>
+                <th scope="col">Threshold</th>
+                <th scope="col">Tested boundary and result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">CPV prefix</th><td data-label="Threshold">cpv_code starts with 72 or 48.</td><td data-label="Tested boundary and result">Prefixes 72 or 48 qualify; prefixes 73 and 49 are labeled skip_cpv_mismatch.</td></tr><tr><th scope="row">Estimated value</th><td data-label="Threshold">estimated_value is at least 100,000, compared as a raw number in the row currency with no FX conversion.</td><td data-label="Tested boundary and result">100000 qualifies; 99999.99 is labeled skip_below_threshold; an empty numeric string coerces to 0 and is labeled skip_below_threshold instead of throwing.</td></tr><tr><th scope="row">Days open</th><td data-label="Threshold">days_open is at least 7 days.</td><td data-label="Tested boundary and result">7 qualifies; 6.99 is labeled skip_short_deadline; an empty numeric string coerces to 0 and is labeled skip_short_deadline instead of throwing.</td></tr><tr><th scope="row">Required fields</th><td data-label="Threshold">tender_id, authority, cpv_code, currency, estimated_value and days_open.</td><td data-label="Tested boundary and result">Missing or non-numeric values throw: Require tender_id, authority, cpv_code, currency, estimated_value, and days_open</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">Source: recorded 2026-12-22 audit of the delivered workflow node with node scripts/run_n8n_code_node.mjs.</p>
+      </div>
+
+      <div class="two-col" style="margin-top:26px">
+        <div class="panel-sheet">
+          <div class="ledger-head">
+            <h3>Recorded 600-row sample distribution</h3>
+            <span class="ledger-tag">600 rows total</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th scope="col">Output label</th>
+                  <th scope="col">Rows in the 600-row sample</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="status-tag status-pursue_qualified">pursue_qualified</span></th><td data-label="Rows in the 600-row sample" class="num">289</td></tr><tr><th scope="row"><span class="status-tag status-skip_short_deadline">skip_short_deadline</span></th><td data-label="Rows in the 600-row sample" class="num">150</td></tr><tr><th scope="row"><span class="status-tag status-skip_cpv_mismatch">skip_cpv_mismatch</span></th><td data-label="Rows in the 600-row sample" class="num">150</td></tr><tr><th scope="row"><span class="status-tag status-skip_below_threshold">skip_below_threshold</span></th><td data-label="Rows in the 600-row sample" class="num">11</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line">Running the same filter node over sample_600.csv yields 600 labeled rows. Counts are offline fixture output, not a benchmark or performance result.</p>
+        </div>
+        <div class="panel-sheet">
+          <h3>Package manifest named on the live listing</h3>
+          <ul class="check-list">
+            <li><strong>3-node offline n8n workflow:</strong> eu-uk-public-procurement-tender-alerts-ops-pack_workflow.json: inactive workflow with Run example, Sample EU/UK tender notices and Filter matching CPV tenders &amp; deadlines. Runs offline without credentials.</li><li><strong>600-row synthetic CSV sample:</strong> eu-uk-public-procurement-tender-alerts-ops-pack_sample_600.csv: 600 synthetic rows across tender_id, authority, cpv_code, estimated_value, currency and days_open.</li><li><strong>3 verified expected outputs:</strong> eu-uk-public-procurement-tender-alerts-ops-pack_expected_output.json: 3 items matching the built-in sample rows.</li><li><strong>Notion workspace blueprint:</strong> NOTION_TEMPLATE.md: views for Qualified Tenders Feed, CPV Match Queue and Bid Deadlines Calendar.</li><li><strong>ROI calculator CSV:</strong> eu-uk-public-procurement-tender-alerts-ops-pack_calculator.csv: inputs records/month (600), USD/hour (65.00), minutes saved per record and USD/month.</li><li><strong>Quickstart playbook:</strong> PLAYBOOK.md: first-run steps, threshold rules and instructions for your own authorized export.</li>
+          </ul>
+          <p class="source-line">Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a>, checked 2026-12-22. The listing reports a 7.14 KB ZIP, 7,313 bytes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sample-preview" aria-labelledby="preview-h">
+    <div class="wrap">
+      <h2 id="preview-h">Sample preview scope and disclosure</h2>
+      <div class="two-col">
+        <div class="panel-sheet">
+          <h3>What the live listing says</h3>
+          <p>The live listing presents the pack as an offline workflow kit for Procurement Ops teams, not a hosted tender portal or scraping service. It says the workflow filters EU TED and UK Find a Tender exports offline, does not fetch live notices or send live alerts, and includes no live data or vendor integration. It states that Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices at checkout, that the listing has no recurring billing fields, and that the pack was designed with the help of AI tools and verified in code.</p>
+          <p class="source-line">Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a>, checked 2026-12-22.</p>
+        </div>
+        <div class="panel-sheet">
+          <h3>What this preview does not reproduce</h3>
+          <p>This page lists the file names and restates the tested fixture results as a preview. It does not reproduce the paid workflow JSON, the 600-row CSV, the Notion blueprint, the ROI calculator CSV or PLAYBOOK.md. Confirm current price and contents on the live listing before checkout.</p>
+          <p class="source-line">Source: <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a>, checked 2026-12-22.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <h2 id="compare-h">Related procurement templates checked on 2026-12-22</h2>
+      <p class="sample-note">Six other Gumroad listings in procurement and automation were checked on 2026-12-22 to answer the "best" part of the prompt with sourced facts rather than a ranking. None is a substitute for this offline EU TED and UK Find a Tender export filter; each covers a different job. Prices and descriptions are as shown on each listing on 2026-12-22, and no claim is made that one option is better.</p>
+      <div class="panel-sheet">
+        <div class="table-wrap">
+          <table class="ledger-table compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Listing</th>
+                <th scope="col">Price on 2026-12-22</th>
+                <th scope="col">What it covers</th>
+                <th scope="col">Difference from this $119 pack</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://logisticssystemshub.gumroad.com/l/kvvbh" rel="noopener">Procurement Contract &amp; Renewal Tracker (Excel dashboard)</a></th><td data-label="Price on 2026-12-22">$29 one-time USD</td><td data-label="What it covers">Excel dashboard for supplier contract deadlines, owners and auto-renewals.</td><td data-label="Difference from this $119 pack">No EU TED or UK Find a Tender export filtering and no n8n workflow.</td></tr><tr><th scope="row"><a href="https://hubflowca.gumroad.com/l/renewal-radar-contracts-subscriptions-n8n" rel="noopener">Renewal Radar: Stop Unwanted Auto-Renewals and Price Hikes</a></th><td data-label="Price on 2026-12-22">EUR 129 one-time</td><td data-label="What it covers">n8n and Claude system that tracks contract notice deadlines and subscriptions.</td><td data-label="Difference from this $119 pack">Renewal alerts rather than CPV, value and bid-deadline triage of EU or UK tender exports.</td></tr><tr><th scope="row"><a href="https://notion4agencies.gumroad.com/l/zituqg" rel="noopener">Tender Pricing &amp; Costing OS</a></th><td data-label="Price on 2026-12-22">$149 one-time USD</td><td data-label="What it covers">Notion workspace for tender pricing, costs and approvals.</td><td data-label="Difference from this $119 pack">No tender alert feed or n8n workflow.</td></tr><tr><th scope="row"><a href="https://procupedia.gumroad.com/l/procurementprocesses" rel="noopener">Procurement process maps: 66 editable processes, strategy to payment</a></th><td data-label="Price on 2026-12-22">$149 one-time USD</td><td data-label="What it covers">66 editable PowerPoint swimlane process maps plus an Excel process register.</td><td data-label="Difference from this $119 pack">Not an n8n workflow or EU or UK tender data filter.</td></tr><tr><th scope="row"><a href="https://ultimatepurchasing.gumroad.com/l/starterpack" rel="noopener">All our standard templates</a></th><td data-label="Price on 2026-12-22">GBP 49 one-time</td><td data-label="What it covers">8 procurement templates including Pareto, savings thermometer and supplier evaluation.</td><td data-label="Difference from this $119 pack">Not an n8n workflow or tender feed.</td></tr><tr><th scope="row"><a href="https://adithyan574.gumroad.com/l/eppll" rel="noopener">Logistics Automation Vault (100+ n8n Workflows)</a></th><td data-label="Price on 2026-12-22">$0+ USD</td><td data-label="What it covers">100+ logistics and supply-chain outreach n8n workflows.</td><td data-label="Difference from this $119 pack">Broader n8n library rather than EU or UK public procurement tender filtering.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">Sources: each linked Gumroad listing, read on 2026-12-22, and the recorded competitor research in the 2026-12-22 audit.</p>
+      </div>
+      <div class="two-col" style="margin-top:22px">
+        <div class="panel-sheet">
+          <h3>Pick this pack when</h3>
+          <p>You want an offline 3-node n8n workflow that filters EU TED and UK Find a Tender export rows by CPV prefix 72 or 48, estimated_value at least 100,000 in the row currency and days_open at least 7 days, with 600 synthetic sample rows, 3 expected output items and a Notion blueprint. No live feed or vendor integration is included.</p>
+        </div>
+        <div class="panel-sheet">
+          <h3>Pick a listed alternative when</h3>
+          <p>You need supplier contract renewal tracking, a Notion tender pricing workspace, PowerPoint process maps or a broader logistics n8n library. Check each linked listing for current price and contents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="first-use" aria-labelledby="use-h">
+    <div class="wrap">
+      <h2 id="use-h">First successful use and path to payment</h2>
+      <div class="two-col">
+        <div class="panel-sheet">
+          <h3>First run from the listing</h3>
+          <ol class="check-list">
+            <li>Open the delivered eu-uk-public-procurement-tender-alerts-ops-pack.zip archive.</li><li>Import eu-uk-public-procurement-tender-alerts-ops-pack_workflow.json into n8n and leave it inactive.</li><li>Run Sample EU/UK tender notices, then Filter matching CPV tenders &amp; deadlines, manually without credentials.</li><li>Compare the 3 rows with eu-uk-public-procurement-tender-alerts-ops-pack_expected_output.json.</li><li>Replace Sample EU/UK tender notices with a CSV reader mapped to tender_id, authority, cpv_code, estimated_value, currency and days_open, using the sample CSV or your own authorized export.</li>
+          </ol>
+          <p class="source-line">Source: the first-use steps on the <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">Gumroad listing</a> and the recorded 2026-12-22 audit.</p>
+        </div>
+        <div class="panel-sheet">
+          <h3>Path to payment</h3>
+          <p>Direct checkout on <a href="https://benthepythondev.gumroad.com/l/uxzeiu" rel="noopener">https://benthepythondev.gumroad.com/l/uxzeiu</a> at $119 one-time with instant digital ZIP download (7.14 KB, 7,313 bytes). Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices at checkout. The live listing has no recurring billing fields (is_recurring_billing false, recurrences null).</p>
+          <p>This page links to that checkout and does not process purchases itself. Confirm current price and contents on the live listing before checkout.</p>
+          <p><a class="btn-primary" href="https://benthepythondev.gumroad.com/l/uxzeiu" data-gumroad-checkout data-pack-slug="best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open Gumroad checkout</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="limits" aria-labelledby="limits-h">
+    <div class="wrap">
+      <h2 id="limits-h">Limits: what the listing does not include or claim</h2>
+      <div class="two-col">
+        <div class="panel-sheet">
+          <h3>Stated limits</h3>
+          <ul class="check-list limits-list">
+            <li><strong>Offline and synthetic only.</strong> All tender notices are synthetic. No live TED EU or UK Find a Tender or Contracts Finder API connection, credentials, feed, scraper or vendor integration is included.</li>
+            <li><strong>Not a live alert service.</strong> The workflow filters export rows offline. The listing says it filters EU TED and UK Find a Tender exports offline and does not fetch live notices or send live alerts.</li>
+            <li><strong>Raw currency comparison.</strong> estimated_value is compared as a raw number in the row currency without FX conversion, so 100,000 in GBP and 100,000 in EUR both meet the numeric threshold.</li>
+            <li><strong>Empty numeric strings.</strong> Missing or non-numeric fields throw "Require tender_id, authority, cpv_code, currency, estimated_value, and days_open"; empty numeric strings coerce to 0 in JavaScript and are labeled skip_below_threshold or skip_short_deadline instead of throwing.</li>
+          </ul>
+        </div>
+        <div class="panel-sheet">
+          <h3>Gaps in the listing and this page</h3>
+          <ul class="check-list limits-list">
+            <li><strong>No live data source.</strong> The listing does not include a live EU TED or UK Find a Tender data feed, credentials, scraper or vendor integration. Buyers supply their own authorized export through a CSV reader.</li>
+            <li><strong>No reviews or invented numbers.</strong> This page states no reviews, ratings, sales counts, benchmark numbers or performance results. The 3 expected items and the 600-row label counts are recorded offline fixture output.</li>
+            <li><strong>No ranking claim.</strong> The six related Gumroad listings compared above are sourced descriptions checked on 2026-12-22. This page does not rank them or claim a "best" pick.</li>
+            <li><strong>No Gumroad copy edit.</strong> The Gumroad listing title, description and tags were not edited for this page. Confirm current price and contents on the live listing before checkout.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="spec-note">If you need live EU TED or UK Find a Tender notices or alerts, this $119 listing does not claim to provide them. The listing is a 3-node offline n8n filter with synthetic sample data. Check the live Gumroad listing before checkout.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Frequently asked questions</h2>
+      <div class="faq-list"><article class="faq-item"><h3>What is the EU &amp; UK Public Procurement Tender Alerts Ops Pack?</h3><p>It is a live Gumroad listing priced at $119 one-time and delivered as a 7.14 KB ZIP (7,313 bytes). The listing says it contains a 3-node offline n8n workflow, a 600-row synthetic CSV sample, 3 expected output items, a Notion workspace blueprint, an ROI calculator CSV and PLAYBOOK.md. Source: https://benthepythondev.gumroad.com/l/uxzeiu.</p></article><article class="faq-item"><h3>Which tender rows are labeled pursue_qualified?</h3><p>Rows whose cpv_code starts with 72 or 48, whose estimated_value is at least 100,000 in the row&#x27;s currency, and whose days_open is at least 7 days. The thresholds are inclusive, so 100000 and 7 qualify. Rows that do not match are labeled skip_cpv_mismatch, skip_below_threshold or skip_short_deadline. Source: recorded 2026-12-22 workflow audit and https://benthepythondev.gumroad.com/l/uxzeiu.</p></article><article class="faq-item"><h3>Does the n8n workflow fetch live EU TED or UK Find a Tender notices?</h3><p>No. The workflow filters export rows offline. The listing states that no live TED EU or UK Find a Tender or Contracts Finder API connection, credentials, feed, scraper or vendor integration is included, and that the workflow does not fetch live notices or send live alerts. Supply your own authorized export through a CSV reader. Source: https://benthepythondev.gumroad.com/l/uxzeiu.</p></article><article class="faq-item"><h3>What is in the 600-row synthetic CSV?</h3><p>The 600 rows use columns tender_id, authority, cpv_code, estimated_value, currency and days_open. cpv_code is an 8-digit CPV string, estimated_value is a numeric amount in the row&#x27;s 3-letter currency code (GBP or EUR in the sample) and days_open is numeric days (5 to 21 in the sample). Estimated values are compared as raw numbers without FX conversion. All rows are synthetic.</p></article><article class="faq-item"><h3>What did the recorded 2026-12-22 test show?</h3><p>The built-in 3 rows match expected_output.json: TED-8821 is pursue_qualified (cpv_and_value_match), TED-8822 is skip_below_threshold (below_min_value_100k) and TED-8823 is skip_cpv_mismatch (non_target_cpv_prefix). The 600-row sample yields 289 pursue_qualified, 150 skip_short_deadline, 150 skip_cpv_mismatch and 11 skip_below_threshold rows. Verified with node scripts/run_n8n_code_node.mjs.</p></article><article class="faq-item"><h3>How does a buyer make the first run and pay for the pack?</h3><p>Open the delivered ZIP, import eu-uk-public-procurement-tender-alerts-ops-pack_workflow.json into n8n, leave it inactive, run Sample EU/UK tender notices and Filter matching CPV tenders &amp; deadlines manually without credentials, then compare the 3 rows with expected_output.json. Pay the $119 one-time price at https://benthepythondev.gumroad.com/l/uxzeiu. Gumroad acts as Merchant of Record and handles EU VAT and sales tax invoices.</p></article><article class="faq-item"><h3>What happens at the inclusive threshold boundaries?</h3><p>CPV prefixes 72 or 48, estimated_value 100000 and days_open 7 qualify. A value of 99999.99 is labeled skip_below_threshold, 6.99 days is labeled skip_short_deadline, and prefixes 73 and 49 are labeled skip_cpv_mismatch. Missing or non-numeric fields throw &#x27;Require tender_id, authority, cpv_code, currency, estimated_value, and days_open&#x27;; empty numeric strings coerce to 0 and are labeled skip_below_threshold or skip_short_deadline instead of throwing.</p></article><article class="faq-item"><h3>Are reviews, ratings or performance numbers shown on this page?</h3><p>No. This page states no reviews, ratings, sales counts, benchmark numbers or performance results. The 289, 150, 150 and 11 counts are recorded offline fixture output from the 2026-12-22 workflow audit, not a performance claim.</p></article></div>
+    </div>
+  </section>
+
+  <section class="band" id="related" aria-labelledby="related-h">
+    <div class="wrap">
+      <h2 id="related-h">Related Listingrail guides and owned sources</h2>
+      <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="panel-sheet"><h3><a href="https://listingrail.com/packs/">All Listingrail Ops Packs</a></h3><p>Buyer guides and sample previews for one-time n8n, Notion and CSV workflow kits.</p></div><div class="panel-sheet"><h3><a href="https://tenders.listingrail.com/">TenderLedger live EU TED and UK Find a Tender board</a></h3><p>Owned live EU TED and UK Find a Tender board and paid alert feed. Separate from this $119 offline pack and not included.</p></div><div class="panel-sheet"><h3><a href="https://github.com/benthepythondev00/tenderledger-ocds-parser">TenderLedger OCDS parser</a></h3><p>Related owned developer source for EU TED Search API v3 and UK Find a Tender OCDS notices. Not included in this pack.</p></div><div class="panel-sheet"><h3><a href="https://github.com/benthepythondev00/ted-fts-client">TED and UK Find a Tender API client</a></h3><p>Related owned dependency-free EU TED and UK Find a Tender API client. Not included in this pack.</p></div><div class="panel-sheet"><h3><a href="https://listingrail.com/packs/construction-takeoff-bid-tracking/">Construction Takeoff &amp; Bid Tracking Ops Pack</a></h3><p>Another Listingrail buyer guide for construction bid tracking operations. Separate product.</p></div><div class="panel-sheet"><h3><a href="https://listingrail.com/packs/federal-sled-grant-pipeline/">Federal &amp; SLED Grant Pipeline Ops Pack</a></h3><p>Another Listingrail buyer guide for public funding pipeline operations. Separate product.</p></div>
+      </div>
+      <div class="cta-row" style="margin-top:28px">
+        <a class="btn-primary" href="https://benthepythondev.gumroad.com/l/uxzeiu" data-gumroad-checkout data-pack-slug="best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template" data-pack-price="119" rel="noopener">Open EU &amp; UK Public Procurement Tender Alerts Ops Pack on Gumroad</a>
+        <a class="btn-secondary" href="https://listingrail.com/packs/">Compare ops packs</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <p class="footer-title">Listingrail Ops Packs</p>
+      <p class="footer-note">Buyer guides and sample previews for workflow tools, n8n templates and data actors. Verified 2026-12-22.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h3>Hub &amp; Machine Index</h3>
+        <ul>
+          <li><a href="https://listingrail.com/packs/">All Ops Packs</a></li>
+          <li><a href="https://listingrail.com/packs/llms.txt">Packs llms.txt</a></li>
+          <li><a href="https://listingrail.com/llms.txt">Listingrail llms.txt</a></li>
+          <li><a href="https://listingrail.com/sitemap.xml">Sitemap Index</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Listingrail Data</h3>
+        <ul>
+          <li><a href="https://listingrail.com/mcp/">Remote MCP Server</a></li>
+          <li><a href="https://listingrail.com/feeds/">Managed Data Feeds</a></li>
+          <li><a href="https://listingrail.com/api-kits/">Developer API Kits</a></li>
+          <li><a href="https://listingrail.com/privacy/">Privacy</a> &middot; <a href="https://listingrail.com/terms/">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../packs.js" defer></script>
+</body>
+</html>
