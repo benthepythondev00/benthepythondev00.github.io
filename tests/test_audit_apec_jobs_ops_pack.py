@@ -78,8 +78,20 @@ def page_html(public):
     return f'<div data-page="{html.escape(json.dumps({"props": {"product": public}}))}"></div>'
 
 
+COVER_URL = "https://public-files.gumroad.com/cover"
+ASSETS_BY_URL = {asset["url"]: ROOT / asset["path"] for asset in CFG["coverAssets"]}
+
+
+def asset_bytes(url: str) -> bytes:
+    if url in ASSETS_BY_URL:
+        return ASSETS_BY_URL[url].read_bytes()
+    if url == COVER_URL:
+        return (ROOT / CFG["coverAssets"][0]["path"]).read_bytes()
+    return b"png"
+
+
 def ok_get(url, headers=None, timeout=120, method="GET"):
-    return 200, {"Content-Type": "image/png"}, b"png"
+    return 200, {"Content-Type": "image/png"}, asset_bytes(url)
 
 
 def rewrite(replacements: dict[str, bytes]) -> bytes:
@@ -302,6 +314,44 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(len(findings), len(urls) * 2)
         for url in urls:
             self.assertTrue(any(finding.startswith(url + ":") for finding in findings))
+
+    def test_live_cover_assets_must_match_reviewed_v2_artwork(self):
+        p = product()
+        public = public_page_data(p)
+        hero_url = CFG["coverAssets"][0]["url"]
+        preview_bytes = (ROOT / CFG["coverAssets"][1]["path"]).read_bytes()
+
+        def stale_hero(url, headers=None, timeout=120, method="GET"):
+            if url == hero_url:
+                return 200, {"Content-Type": "image/png"}, preview_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        findings = A.audit_listing(CFG, p, public, get=stale_hero)
+        self.assertTrue(any("does not match the reviewed V2 artwork" in finding for finding in findings))
+
+        def stale_cover(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 200, {"Content-Type": "image/png"}, preview_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        findings = A.audit_listing(CFG, p, public, get=stale_cover)
+        self.assertTrue(any("does not match the reviewed V2 hero artwork" in finding for finding in findings))
+
+    def test_config_truth_describes_v2_dataset_and_artwork(self):
+        cfg = A.load_config()
+        note = cfg["datasetNote"]
+        for column in cfg["datasetColumns"]:
+            self.assertIn(column, note)
+        self.assertIn("V2 archive", note)
+        self.assertIn("original archive remains attached", note)
+        self.assertEqual(len(cfg["coverAssetUrls"]), 2)
+        self.assertEqual([a["role"] for a in cfg["coverAssets"]], ["hero", "preview"])
+        self.assertEqual([a["url"] for a in cfg["coverAssets"]], cfg["coverAssetUrls"])
+        for asset in cfg["coverAssets"]:
+            path = ROOT / asset["path"]
+            self.assertTrue(path.is_file())
+            self.assertEqual(A.hashlib.sha256(path.read_bytes()).hexdigest(), asset["sha256"])
+            self.assertEqual((asset["width"], asset["height"]), (2000, 2000))
 
     def test_seller_download_tries_bearer_then_falls_back(self):
         calls = []

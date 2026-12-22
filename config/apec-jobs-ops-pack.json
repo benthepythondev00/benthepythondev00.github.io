@@ -13,7 +13,7 @@
   "zipSize": "6.5 KB",
   "datasetRows": 500,
   "workflowNodes": 3,
-  "datasetNote": "The 500-row CSV is a synthetic schema-check sample with columns id, entity_name, metric_value, currency and captured_at. It is not live APEC job data; the listing states no live data or vendor integration is included.",
+  "datasetNote": "The V2 archive includes a 500-row synthetic vacancy snapshot CSV with columns job_id, region, contract, executive_level, status, posted_date and snapshot_date; the original archive remains attached for reference with the legacy 500-row synthetic schema-check sample (id, entity_name, metric_value, currency, captured_at). It is not live APEC job data; the listing states no live data or vendor integration is included.",
   "bundleFormat": "domain_workflow_v2",
   "workflowKind": "apec_french_executive_jobs",
   "workflowVersion": "2.0",
@@ -203,5 +203,23 @@
       "n8n job board workflow",
       "notion recruiting ops template"
     ]
-  }
+  },
+  "coverAssets": [
+    {
+      "role": "hero",
+      "url": "https://income.146-59-68-85.nip.io/factory-assets/bundle-apec-jobs-ops-pack-hero.png",
+      "path": "covers/apec-jobs-ops-pack.png",
+      "sha256": "de45af651482c2cc7e3a027fbb754729d697a887f50d20ac0597e0c5842c7213",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "role": "preview",
+      "url": "https://income.146-59-68-85.nip.io/factory-assets/bundle-apec-jobs-ops-pack-preview.png",
+      "path": "covers/apec-jobs-ops-pack-preview.png",
+      "sha256": "57e3c7a1539db2628e6b651d1dc6354d4afba82113d791ec9f82581b02513728",
+      "width": 2000,
+      "height": 2000
+    }
+  ]
 }
