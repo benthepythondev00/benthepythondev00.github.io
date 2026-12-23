@@ -7,6 +7,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -165,6 +166,96 @@ class TestClusterAndSummary(unittest.TestCase):
         self.assertTrue(rec["rent_cuts_30d"]["unlocked"])
         self.assertEqual(rec["rent_cuts_30d"]["count"], 10)
         self.assertEqual(rec["rent_cuts_30d"]["n_matched"], 62)
+
+
+class TestApiQueryAndBatchMerge(unittest.TestCase):
+    def test_api_search_sends_bare_5_digit_zip_payload(self):
+        captured = {}
+
+        class FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return json.dumps({"listings": [raw_apt("x1", "78701", state="TX")]}).encode()
+
+        def fake_urlopen(req, timeout=None):
+            captured["url"] = req.full_url
+            captured["body"] = json.loads(req.data.decode())
+            captured["auth"] = req.headers.get("Authorization", "")
+            return FakeResp()
+
+        with patch.object(F.api_search_zip.__globals__["urllib"].request, "urlopen", fake_urlopen):
+            rows = F.api_search_zip("test-key", "78701-1234", 100, None)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(captured["body"], {"source": "apartments-com", "location": "78701", "type": "rent", "limit": 100})
+        self.assertEqual(captured["url"], F.API_URL)
+        self.assertEqual(captured["auth"], "Bearer test-key")
+
+    def test_merge_batch_snapshot_preserves_other_batches(self):
+        existing = {
+            "submarkets": [
+                {"batch": 2, "metro_slug": "charlotte-nc", "slug": "28203-south-end"},
+                {"batch": 1, "metro_slug": "austin-tx", "slug": "old-austin"},
+            ],
+            "skipped_below_floor": [{"key": "charlotte-nc/stale", "zips": ["28200"], "n_exact": 10}],
+        }
+        kept = [{"batch": 1, "metro_slug": "austin-tx", "slug": "78701-downtown"}]
+        skipped = [{"key": "austin-tx/78759-arboretum", "zips": ["78759"], "n_exact": 48}]
+        processed = {"austin-tx/old-austin", "austin-tx/78701-downtown", "austin-tx/78759-arboretum"}
+        merged, merged_skipped = F.merge_batch_snapshot(existing, processed, kept, skipped, batch=1)
+        self.assertEqual([(s["batch"], s["slug"]) for s in merged], [(2, "28203-south-end"), (1, "78701-downtown")])
+        self.assertEqual([x["key"] for x in merged_skipped], ["charlotte-nc/stale", "austin-tx/78759-arboretum"])
+
+    def test_merge_full_run_replaces_all_configured_submarkets(self):
+        existing = {"submarkets": [{"batch": 2, "metro_slug": "old", "slug": "old"}]}
+        kept = [{"batch": 2, "metro_slug": "charlotte-nc", "slug": "28203-south-end"}]
+        merged, _ = F.merge_batch_snapshot(existing, {"charlotte-nc/28203-south-end"}, kept, [], batch=None)
+        self.assertEqual([s["slug"] for s in merged], ["28203-south-end"])
+
+
+class TestTier1ConfigAndSnapshot(unittest.TestCase):
+    TIER1 = {"austin-tx", "phoenix-az", "denver-co", "dallas-tx", "atlanta-ga"}
+    PII_RE = F.CONTACT_RE
+
+    def test_config_has_exact_zip_tier1_submarkets(self):
+        cfg = json.loads((ROOT / "config" / "sunbelt_zips.json").read_text())
+        batch1 = [s for s in cfg["submarkets"] if int(s["batch"]) == 1]
+        self.assertEqual({s["metro_slug"] for s in batch1}, self.TIER1)
+        slugs = [s["slug"] for s in cfg["submarkets"]]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        for s in batch1:
+            self.assertIn(len(s["zips"]), (1, 2))
+            self.assertTrue(all(F.normalize_zip(z) == z for z in s["zips"]))
+            if len(s["zips"]) == 2:
+                self.assertTrue(s.get("cluster_reason"), s["slug"])
+            else:
+                self.assertIsNone(s.get("cluster_reason"), s["slug"])
+        for metro in self.TIER1:
+            self.assertTrue(any(s["metro_slug"] == metro for s in batch1), metro)
+
+    def test_committed_snapshot_clears_floor_scrubs_pii_and_ships_25_row_csvs(self):
+        snap = json.loads((ROOT / "data" / "rent-drops" / "zips" / "latest.json").read_text())
+        subs = snap["submarkets"]
+        self.assertEqual({s["metro_slug"] for s in subs if int(s["batch"]) == 1}, self.TIER1)
+        dumped = json.dumps(snap)
+        self.assertIsNone(self.PII_RE.search(dumped))
+        samples = ROOT / "data" / "rent-drops" / "zips" / "samples"
+        for s in subs:
+            self.assertGreaterEqual(s["n_apartments_com"], 60, s["slug"])
+            self.assertTrue(s["exact_zip_filter"]["strict_postal_match"])
+            self.assertEqual(len(s["sample_rows"]), 25, s["slug"])
+            self.assertTrue(s["metro_spread"]["metro_slug"], s["slug"])
+            if int(s["batch"]) == 1:
+                self.assertEqual(s["snapshot_date"], snap["snapshot_date"])
+            csv_path = samples / f"{s['metro_slug']}__{s['slug']}.csv"
+            self.assertTrue(csv_path.is_file(), csv_path)
+            rows = list(csv.DictReader(io.StringIO(csv_path.read_text())))
+            self.assertEqual(len(rows), 25, csv_path)
+            self.assertIsNone(self.PII_RE.search(csv_path.read_text()))
 
 
 if __name__ == "__main__":

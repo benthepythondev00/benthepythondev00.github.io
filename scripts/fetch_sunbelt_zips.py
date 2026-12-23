@@ -401,6 +401,44 @@ def write_atomic(path: Path, text: str) -> None:
     tmp.replace(path)
 
 
+def merge_batch_snapshot(
+    existing: dict,
+    processed_keys: set[str],
+    kept: list[dict],
+    skipped: list[dict],
+    *,
+    batch: int | None,
+) -> tuple[list[dict], list[dict]]:
+    """Merge one batch run into the committed snapshot without dropping other batches.
+
+    A full run (batch is None) replaces every configured submarket; a single-batch run
+    updates that batch in place and keeps the other batch's committed records intact.
+    """
+    kept_by_key = {f"{r['metro_slug']}/{r['slug']}": r for r in kept}
+    merged: list[dict] = []
+    seen: set[str] = set()
+    for old in existing.get("submarkets") or []:
+        key = f"{old['metro_slug']}/{old['slug']}"
+        if key in processed_keys:
+            rec = kept_by_key.get(key)
+            if rec is not None:
+                merged.append(rec)
+                seen.add(key)
+        elif batch is not None and int(old.get("batch", 0)) != batch:
+            merged.append(old)
+            seen.add(key)
+    for rec in kept:
+        key = f"{rec['metro_slug']}/{rec['slug']}"
+        if key not in seen:
+            merged.append(rec)
+            seen.add(key)
+    old_skipped = existing.get("skipped_below_floor") or []
+    merged_skipped = [x for x in old_skipped if x["key"] not in processed_keys] + [
+        x for x in skipped if x["key"] in processed_keys
+    ]
+    return merged, merged_skipped
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Fetch Sunbelt submarket & ZIP snapshots from Listingrail API.")
     ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
@@ -458,13 +496,22 @@ def main(argv: list[str] | None = None) -> int:
 
     history_dir = args.out_dir / "history"
     samples_dir = args.out_dir / "samples"
+    latest_path = args.out_dir / "latest.json"
+    existing_snap: dict = {}
+    if latest_path.is_file():
+        try:
+            existing_snap = json.loads(latest_path.read_text())
+        except json.JSONDecodeError:
+            existing_snap = {}
     prior_all = load_prior(history_dir, today)
 
     kept: list[dict] = []
     skipped: list[dict] = []
     hist_today: dict[str, dict] = {}
+    processed_keys: set[str] = set()
     for e in entries:
         key_id = f"{e['metro_slug']}/{e['slug']}"
+        processed_keys.add(key_id)
         per_zip_raw = [(normalize_zip(z), raw_by_zip[normalize_zip(z)]) for z in e["zips"]]
         prior = {d: rec[key_id] for d, rec in prior_all.items() if key_id in rec}
         rec, h = summarize_submarket(e, per_zip_raw, metros_by_slug[e["metro_slug"]], today, prior)
@@ -485,12 +532,16 @@ def main(argv: list[str] | None = None) -> int:
                 flush=True,
             )
 
+    merged_submarkets, merged_skipped = merge_batch_snapshot(
+        existing_snap, processed_keys, kept, skipped, batch=args.batch
+    )
+
     for rec in kept:
         csv_name = f"{rec['metro_slug']}__{rec['slug']}.csv"
         write_atomic(samples_dir / csv_name, csv_text(rec["sample_rows"]))
 
-    # Remove stale sample CSVs for submarkets no longer in kept
-    valid_csvs = {f"{rec['metro_slug']}__{rec['slug']}.csv" for rec in kept}
+    # Remove stale sample CSVs for submarkets no longer in the merged snapshot
+    valid_csvs = {f"{rec['metro_slug']}__{rec['slug']}.csv" for rec in merged_submarkets}
     if samples_dir.is_dir():
         for f in samples_dir.glob("*.csv"):
             if f.name not in valid_csvs:
@@ -516,12 +567,23 @@ def main(argv: list[str] | None = None) -> int:
                 "directly against the parent metro snapshot in data/rent-drops/latest.json."
             ),
         },
-        "skipped_below_floor": skipped,
-        "submarkets": kept,
+        "skipped_below_floor": merged_skipped,
+        "submarkets": merged_submarkets,
     }
-    write_atomic(history_dir / f"{today}.json", json.dumps(hist_today, separators=(",", ":"), sort_keys=True) + "\n")
+    hist_path = history_dir / f"{today}.json"
+    hist_all: dict = {}
+    if hist_path.is_file():
+        try:
+            hist_all = json.loads(hist_path.read_text())
+        except json.JSONDecodeError:
+            hist_all = {}
+    for key_id in processed_keys:
+        if key_id not in hist_today:
+            hist_all.pop(key_id, None)
+    hist_all.update(hist_today)
+    write_atomic(hist_path, json.dumps(hist_all, separators=(",", ":"), sort_keys=True) + "\n")
     write_atomic(args.out_dir / "latest.json", json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
-    print(f"Done: kept {len(kept)}/{len(entries)} submarkets (skipped {len(skipped)}) -> {args.out_dir / 'latest.json'}")
+    print(f"Done: kept {len(kept)}/{len(entries)} submarkets (skipped {len(skipped)}) -> {latest_path}")
     return 0
 
 
