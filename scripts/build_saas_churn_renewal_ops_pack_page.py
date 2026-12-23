@@ -41,10 +41,9 @@ SHOPIFY_GUIDE = (
 )
 
 PRODUCT_NAME = "SaaS Churn & Renewal Ops Pack"
-TITLE = "Best SaaS Churn & Renewal Ops n8n Workflow Template"
+TITLE = "SaaS Churn & Renewal Ops n8n Workflow Guide"
 META_DESC = (
-    "Compare n8n workflow 11469, Customerscore AI Renewal Flow and Silent "
-    "Account Risk Detector, plus the SaaS Churn & Renewal Ops Pack Gumroad listing."
+    "Compare n8n workflow 11469, Customerscore AI Renewal Flow and Silent Account Risk Detector with the SaaS Churn & Renewal Ops Gumroad listing."
 )
 
 KEYWORDS = [
@@ -253,6 +252,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n",

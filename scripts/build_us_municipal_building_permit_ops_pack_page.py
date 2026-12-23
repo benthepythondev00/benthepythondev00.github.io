@@ -28,10 +28,9 @@ GUMROAD_URL = "https://benthepythondev.gumroad.com/l/otfdxn"
 ACTOR_URL = "https://apify.com/benthepythondev/us-municipal-building-permits-scraper?utm_source=listingrail&utm_medium=packs_us_municipal_building_permit_ops"
 
 PRODUCT_NAME = "US Municipal Building Permit & Enriched Ops Pack"
-TITLE = "US Municipal Building Permit n8n Workflow Template ($119)"
+TITLE = "US Municipal Building Permit & Enriched Ops Pack ($119)"
 META_DESC = (
-    "US Municipal Building Permit & Enriched Ops Pack ($119): 7.61 KB ZIP, "
-    "3-node n8n workflow, 600-row synthetic CSV, Notion blueprint, ROI CSV and PLAYBOOK.md."
+    "US Municipal Building Permit & Enriched Ops Pack ($119): 7.61 KB ZIP, 3-node n8n workflow, 600-row sample CSV, Notion blueprint and ROI calculator."
 )
 
 KEYWORDS = [
@@ -198,6 +197,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, Notion, CSV",

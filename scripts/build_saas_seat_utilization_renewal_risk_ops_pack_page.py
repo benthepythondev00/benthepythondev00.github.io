@@ -46,10 +46,9 @@ SOFTWARE_ID = CANONICAL + "#software"
 PRODUCT_NAME = "SaaS Seat Utilization & Renewal Risk Ops Pack"
 PROMPT = "best saas seat utilization renewal risk ops n8n workflow template"
 
-TITLE = "Best SaaS Seat Utilization & Renewal Risk Ops n8n Guide"
+TITLE = "SaaS Seat Utilization & Renewal Risk Ops Pack n8n Guide"
 META_DESC = (
-    "Best saas seat utilization renewal risk ops n8n workflow template: "
-    "sourced n8n 11469 and n8n 18937 facts plus the live Gumroad listing link."
+    "Compare n8n workflow 11469 and n8n 18937 with the SaaS Seat Utilization & Renewal Risk Ops Pack: sourced facts and the live Gumroad listing."
 )
 
 KEYWORDS = [

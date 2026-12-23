@@ -48,8 +48,7 @@ PRODUCT_NAME = "US Municipal Building Permit Ops Pack"
 
 TITLE = "US Municipal Building Permit Ops n8n Template ($119)"
 META_DESC = (
-    "Best US Municipal Building Permit Ops n8n workflow template compared: $119 "
-    "offline 3-node permit diff on Gumroad vs free n8n.io template #16374."
+    "US Municipal Building Permit Ops n8n template: $119 one-time offline 3-node permit diff workflow, 600-row sample CSV and Notion blueprint."
 )
 
 KEYWORDS = [
@@ -337,6 +336,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, CSV",

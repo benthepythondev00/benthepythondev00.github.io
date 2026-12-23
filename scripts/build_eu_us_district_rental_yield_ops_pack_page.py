@@ -31,8 +31,7 @@ MUNICIPAL_GUIDE = f"{SITE_ORIGIN}/packs/us-municipal-building-permit-enriched-op
 PRODUCT_NAME = "EU & US District Rental Yield Ops Pack"
 TITLE = "EU & US District Rental Yield Ops Pack ($119)"
 META_DESC = (
-    "EU & US District Rental Yield Ops Pack ($119 one-time): "
-    "7.46 KB ZIP, 3-node n8n workflow, 600-row synthetic CSV, Notion blueprint, ROI CSV."
+    "EU & US District Rental Yield Ops Pack ($119 one-time): 7.46 KB ZIP, 3-node n8n workflow, 600-row synthetic CSV, Notion blueprint and ROI calculator."
 )
 
 KEYWORDS = [
@@ -212,6 +211,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, Notion, CSV",

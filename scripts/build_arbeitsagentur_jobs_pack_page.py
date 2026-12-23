@@ -28,10 +28,9 @@ ACTOR_URL = "https://apify.com/benthepythondev/arbeitsagentur-jobs-scraper"
 COMPETITOR_URL = "https://apify.com/fast_data_asap/job-search-api/examples/arbeitsagentur-jobs-api"
 GUMROAD_URL = "https://benthepythondev.gumroad.com/l/zepsx"
 
-TITLE = "Best Arbeitsagentur Jobs Ops n8n Workflow Template | Listingrail"
+TITLE = "Arbeitsagentur Jobs Ops n8n Workflow Guide"
 META_DESC = (
-    "Buyer guide to benthepythondev/arbeitsagentur-jobs-scraper for n8n: 188 users, "
-    "52 monthly active, from $0.90/1,000 results, built-in onlyChanges + monitorId dedup."
+    "Arbeitsagentur jobs scraper guide for n8n: 188 users, 52 monthly active, $0.90/1,000 results, onlyChanges + monitorId dedup and Gumroad pack link."
 )
 
 WORKFLOW_PREVIEW = json.dumps(
@@ -132,6 +131,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": "Best Arbeitsagentur Jobs Ops n8n Workflow Template",
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, Apify",

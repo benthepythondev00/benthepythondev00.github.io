@@ -69,10 +69,9 @@ PACK_SLUG = SLUG
 PACK_PRICE_USD = 119
 PRODUCT_NAME = "Competitor Price, Stock-Out & MAP & API Ops Pack"
 
-TITLE = "Competitor Price, Stock-Out & MAP & API Ops Pack ($119 n8n)"
+TITLE = "Competitor Price, Stock-Out & MAP & API Ops Pack ($119)"
 META_DESC = (
-    "Competitor Price, Stock-Out & MAP & API Ops Pack ($119): offline 3-node "
-    "n8n MAP-floor breach and rival stockout detector, 600 synthetic rows, 3 outputs."
+    "Competitor Price, Stock-Out & MAP & API Ops Pack ($119): offline 3-node n8n MAP and stockout detector, 600-row sample CSV and direct Gumroad checkout."
 )
 
 KEYWORDS = [
@@ -514,6 +513,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, Notion, CSV",

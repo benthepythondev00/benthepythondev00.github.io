@@ -31,8 +31,7 @@ CONSTRUCTION_GUIDE = f"{SITE_ORIGIN}/packs/construction-takeoff-bid-tracking/"
 PRODUCT_NAME = "US Municipal Building Permits & pSEO Directory Ops Pack"
 TITLE = "US Municipal Building Permits & pSEO Directory Pack ($119)"
 META_DESC = (
-    "US Municipal Building Permits & pSEO Directory Ops Pack ($119): 6.91 KB ZIP, "
-    "3-node offline n8n permit diff, 600 synthetic rows and tested run."
+    "US Municipal Building Permits & pSEO Directory Pack ($119): 6.91 KB ZIP, 3-node offline n8n permit diff, 600-row synthetic CSV and tested run."
 )
 
 KEYWORDS = [
@@ -250,6 +249,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, Notion, CSV",

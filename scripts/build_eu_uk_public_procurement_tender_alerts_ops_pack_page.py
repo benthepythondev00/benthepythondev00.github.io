@@ -41,8 +41,7 @@ FEDERAL_GUIDE_URL = f"{SITE_ORIGIN}/packs/federal-sled-grant-pipeline/"
 
 TITLE = "EU & UK Public Procurement Tender Alerts Ops Pack ($119)"
 META_DESC = (
-    "Best EU & UK public procurement tender alerts ops n8n workflow template: "
-    "$119 one-time, offline 3-node n8n, 600 synthetic rows, 100,000 value, 7-day threshold."
+    "EU & UK Public Procurement Tender Alerts Ops Pack ($119): offline 3-node n8n alert workflow, 600-row synthetic CSV and 100,000 value threshold."
 )
 
 KEYWORDS = [
@@ -443,6 +442,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, Notion, CSV",

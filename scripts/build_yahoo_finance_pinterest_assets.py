@@ -55,8 +55,10 @@ GUMROAD_URL = "https://benthepythondev.gumroad.com/l/fdgec"
 GTM_ID = "GTM-PQG7BMFT"
 TODAY = "2026-12-16"
 PUBLISHED_ISO = "2026-12-16T00:00:00Z"
+MODIFIED_ISO = "2026-12-23T00:00:00Z"
 
 PRODUCT_NAME = "Yahoo Finance Ops Pack"
+TITLE = "Yahoo Finance Ops Pack ($129 One-Time) | n8n & CSV Kit"
 PRICE_USD = 129
 PRICE_STR = "129.00"
 ZIP_SIZE = "9.11 KB"
@@ -790,8 +792,7 @@ def build_product_rich_pin_html() -> str:
     pin1 = PIN_SPECS[0]
     og_img = f"{CANONICAL}{pin1['stem']}.png"
     meta_desc = (
-        "Private Capital Ops workflow kit for Yahoo Finance metric syncs: 3-node n8n JSON, 800-row 5-col sample CSV, "
-        "Notion 3-view blueprint, ROI calculator, and playbook. $129 one-time."
+        "Yahoo Finance Ops Pack ($129 one-time): 3-node n8n daily sync JSON, 800-row 5-column sample CSV, Notion blueprint, ROI calculator and playbook."
     )
 
     jsonld_graph = {
@@ -838,7 +839,7 @@ def build_product_rich_pin_html() -> str:
                 "description": meta_desc,
                 "url": CANONICAL,
                 "datePublished": PUBLISHED_ISO,
-                "dateModified": PUBLISHED_ISO,
+                "dateModified": MODIFIED_ISO,
                 "author": {"@type": "Person", "name": "Ben (benthepythondev)", "url": GUMROAD_STOREFRONT},
                 "publisher": {"@type": "Organization", "name": "Listingrail", "url": SITE_ORIGIN},
                 "image": og_img,
@@ -970,7 +971,7 @@ def build_product_rich_pin_html() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{PRODUCT_NAME} ($129 One-Time) | Private Capital Ops n8n &amp; CSV Kit</title>
+  <title>{html.escape(TITLE)}</title>
   <meta name="description" content="{html.escape(meta_desc)}">
   <link rel="canonical" href="{CANONICAL}">
   <link rel="alternate" type="text/markdown" href="{MD_URL}" title="Markdown version">
@@ -996,11 +997,11 @@ def build_product_rich_pin_html() -> str:
   <meta property="product:brand" content="benthepythondev">
   <meta property="product:retailer_item_id" content="{SLUG}">
   <meta property="article:published_time" content="{PUBLISHED_ISO}">
-  <meta property="article:modified_time" content="{PUBLISHED_ISO}">
+  <meta property="article:modified_time" content="{MODIFIED_ISO}">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{PRODUCT_NAME} ($129 One-Time)">
-  <meta name="twitter:description" content="3-node n8n daily sync JSON, 800-row 5-col sample CSV, Notion 3-view blueprint, ROI calculator, and playbook. $129 one-time.">
+  <meta name="twitter:description" content="{html.escape(meta_desc)}">
   <meta name="twitter:image" content="{og_img}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -50,8 +50,7 @@ PROMPT = "best b2b decision-maker icp scoring ops n8n workflow template"
 
 TITLE = "B2B Decision-Maker ICP Scoring Ops n8n Guide"
 META_DESC = (
-    "Best b2b decision-maker icp scoring ops n8n workflow template: sourced "
-    "n8n 18609, 20737 and 13523 workflow facts and a live Gumroad listing link."
+    "Sourced n8n 18609, 20737 and 13523 workflow facts, ICP scoring steps and a live Gumroad listing link for the B2B Decision-Maker ICP Scoring Ops Pack."
 )
 
 KEYWORDS = [

@@ -29,10 +29,9 @@ SHOPIFY_GUIDE = f"{SITE_ORIGIN}/packs/best-shopify-store-launch-app-change-alert
 REAL_ESTATE_GUIDE = f"{SITE_ORIGIN}/packs/real-estate-wholesaler-deal-ops-pack/"
 
 PRODUCT_NAME = "Listingrail B2B2B Ops Pack"
-TITLE = "Best Listingrail B2B2B Ops n8n Workflow Template ($119)"
+TITLE = "Listingrail B2B2B Ops n8n Workflow Template ($119)"
 META_DESC = (
-    "Listingrail B2B2B Ops Pack ($119 one-time): 7.38 KB ZIP with 3-node n8n workflow, "
-    "600-row synthetic CSV dataset, Notion blueprint, ROI CSV and PLAYBOOK.md."
+    "Listingrail B2B2B Ops Pack ($119 one-time): 7.38 KB ZIP with 3-node n8n workflow, 600-row sample CSV, Notion blueprint and ROI calculator."
 )
 
 KEYWORDS = [
@@ -198,6 +197,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, Notion, CSV",

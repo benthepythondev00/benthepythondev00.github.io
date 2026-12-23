@@ -86,6 +86,8 @@ class PackSpec:
     keywords: list[str] = field(default_factory=list)
     meta_title: str = ""
     meta_description: str = ""
+    meta_date_published: str = ""
+    meta_date_modified: str = ""
     resource_links: list[tuple[str, str]] = field(default_factory=list)
     source_url: str = ""
     source_label: str = ""
@@ -181,6 +183,10 @@ PACKS: list[PackSpec] = [
     ),
     PackSpec(
         slug="b2b-data-ops-enrichment",
+        meta_title="B2B Data Ops & Enrichment Automation Pack ($129)",
+        meta_description="B2B Data Ops & Enrichment Automation Pack ($129): 4-node n8n workflow, 1,000-row sample CSV, Notion blueprint, ROI calculator and direct Gumroad checkout.",
+        meta_date_published="2026-12-15",
+        meta_date_modified="2026-12-23",
         name="B2B Data Ops & Enrichment Automation Pack",
         short_name="B2B Data Ops & Enrichment",
         category="RevOps & Data",
@@ -572,6 +578,10 @@ PACKS: list[PackSpec] = [
     ),
     PackSpec(
         slug="construction-takeoff-bid-tracking",
+        meta_title="Construction Takeoff & Bid Tracking Ops Pack ($139)",
+        meta_description="Construction Takeoff & Bid Tracking Ops Pack ($139): 3-node n8n workflow, 550-row sample CSV, Notion blueprint, ROI calculator and direct Gumroad checkout.",
+        meta_date_published="2026-12-15",
+        meta_date_modified="2026-12-23",
         name="Construction Takeoff & Bid Tracking Ops Pack",
         short_name="Construction Takeoff & Bids",
         category="Construction Ops",
@@ -2183,6 +2193,8 @@ def render_pack_page(p: PackSpec) -> str:
                 "downloadUrl": p.gumroad_url,
                 "description": p.summary,
                 "fileSize": p.zip_size,
+                **({"datePublished": p.meta_date_published} if p.meta_date_published else {}),
+                **({"dateModified": p.meta_date_modified} if p.meta_date_modified else {}),
                 "offers": {
                     "@type": "Offer",
                     "price": str(p.price_usd),

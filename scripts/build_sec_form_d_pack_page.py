@@ -35,10 +35,9 @@ PRODUCT_NAME = "SEC Form D Outbound Deal-Flow Kit"
 N8N_LABEL = "n8n workflow #12851"
 APIFY_LABEL = "Startup Funding Tracker: SEC Form D Raises & Leads"
 
-TITLE = f"Best SEC Form D Outbound Deal-Flow Spreadsheet Template | Listingrail"
+TITLE = "SEC Form D Outbound Deal-Flow Kit: n8n + Sheets Guide"
 META_DESC = (
-    "Buyer guide to the live SEC Form D Outbound Deal-Flow Kit on Gumroad, with sourced "
-    "notes on n8n workflow #12851 and the Apify Startup Funding Tracker actor."
+    "Buyer guide to the SEC Form D Outbound Deal-Flow Kit: live Gumroad listing, n8n #12851 EDGAR Form D to Sheets, and the Startup Funding Tracker actor."
 )
 
 CSV_HEADER_PREVIEW = (
@@ -158,6 +157,7 @@ def jsonld() -> str:
             },
             {
                 "@type": "SoftwareApplication",
+                "dateModified": "2026-12-23",
                 "name": PRODUCT_NAME,
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "n8n, Google Sheets",
