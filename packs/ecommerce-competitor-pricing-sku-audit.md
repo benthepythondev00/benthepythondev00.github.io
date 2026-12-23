@@ -141,6 +141,7 @@ An n8n workspace (self-hosted or cloud), a Google Sheet, and a Shopify Admin API
 
 ## Related packs
 
+- [Competitor Price, Stock-Out & MAP & API Ops Pack buyer guide](https://listingrail.com/packs/best-competitor-price-stock-out-map-api-ops-n8n-workflow-template/): $119 one-time offline 3-node n8n MAP-floor breach and rival stockout detector.
 - [Agency Automated Client KPI & Alerting Pack](https://listingrail.com/packs/agency-client-kpi-alerting.md): $49 one-time, 300-row sample CSV, 4-node n8n JSON.
 - [B2B Data Ops & Enrichment Automation Pack](https://listingrail.com/packs/b2b-data-ops-enrichment.md): $129 one-time, 1,000-row sample CSV, 4-node n8n JSON.
 - [B2B Recruiting Sourcing & ATS Ops Pack](https://listingrail.com/packs/b2b-recruiting-sourcing-ats.md): $79 one-time, 600-row sample CSV, 3-node n8n JSON.
