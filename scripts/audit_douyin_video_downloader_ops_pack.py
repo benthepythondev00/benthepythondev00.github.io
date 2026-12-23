@@ -10,6 +10,7 @@ against config/douyin-video-downloader-ops-pack.json and products/douyin-video-d
   python3 scripts/audit_douyin_video_downloader_ops_pack.py --product saved.json --page saved.html \
       --original-zip original.zip --v2-zip V2-douyin-video-downloader-ops-pack.zip
   python3 scripts/audit_douyin_video_downloader_ops_pack.py --skip-assets
+  python3 scripts/audit_douyin_video_downloader_ops_pack.py --ocr-cover  # also check stale cover claims
 
 Exit code 0 only when every check passes. The token is read from GUMROAD_TOKEN or
 ~/.secrets/gumroad-token.txt and never printed.
@@ -26,6 +27,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import urllib.error
@@ -53,6 +55,21 @@ OVERCLAIMS = (
     "auto-synced table rows",
     "verified csv rows",
     "60-day guarantee",
+)
+STALE_COVER_PATTERNS = (
+    (re.compile(r"automation\s+pipeline", re.I), "cover claims an automation pipeline"),
+    (re.compile(r"6[0o@][\s-]*day\s+guarantee", re.I), "cover promises a 60-day guarantee the offline kit does not provide"),
+    (re.compile(r"cron\s+trigger", re.I), "cover claims a Scheduled cron trigger"),
+    (re.compile(r"live\s+http\s+data\s+pull?", re.I), "cover claims a Live HTTP data pull"),
+    (re.compile(r"synced\s+table\s+rows", re.I), "cover claims Auto-synced table rows"),
+    (re.compile(r"verified\s+csv(?:\s+rows)?", re.I), "cover claims verified CSV rows"),
+    (re.compile(r"flag\s+material\s+changes", re.I), "cover shows the legacy Flag material changes node"),
+    (re.compile(r"sample\s+observations", re.I), "cover shows the legacy Sample observations node"),
+    (re.compile(r"douyin[-_\s]*video[-_\s]*(?:workflow|sample|calc)", re.I), "cover names legacy non-pack filenames"),
+    (re.compile(r"n8n\s+social\s+sync", re.I), "cover shows the legacy V1 n8n Social Sync label"),
+    (re.compile(r"research\s+roi\s+sheet", re.I), "cover shows the legacy V1 Research ROI Sheet label"),
+    (re.compile(r"daily\s+sync\s+pipeline", re.I), "cover claims an Automated Daily Sync Pipeline"),
+    (re.compile(r"entity_name|metric_value", re.I), "cover shows legacy generic CSV columns instead of clip_id/owner_permission/format/duration_sec/export_status"),
 )
 
 
@@ -531,6 +548,8 @@ def audit_refresh_archive(cfg: dict, blob: bytes) -> list[str]:
                 proc_fp = process_code_fingerprint(str((nodes[2].get("parameters") or {}).get("jsCode") or ""))
                 if cfg.get("processFingerprint") and proc_fp != cfg["processFingerprint"]:
                     bad.append(f"V2 workflow process code fingerprint is {proc_fp}, expected {cfg['processFingerprint']}")
+                if (workflow.get("meta") or {}).get("instanceId") != f"factory-core-{cfg['slug']}":
+                    bad.append("V2 workflow instanceId does not match the product")
                 connections = workflow.get("connections") or {}
                 for source, target in zip(
                     ["Run example", cfg["sampleNodeName"]],
@@ -797,10 +816,7 @@ def audit_listing(cfg: dict, seller: dict, public: dict, *, get=http_get, check_
             bad.append(f"listing description carries overclaim {claim!r}")
 
     if check_assets:
-        asset_urls = list(cfg.get("coverAssetUrls") or [])
-        if covers:
-            asset_urls.append(str(covers[0]["url"]))
-        for url in asset_urls:
+        for url in cfg.get("coverAssetUrls") or []:
             status, headers, _body = get(url)
             if status != 200:
                 bad.append(f"live cover asset {url} answered HTTP {status}")
@@ -808,6 +824,73 @@ def audit_listing(cfg: dict, seller: dict, public: dict, *, get=http_get, check_
             content_type = str(headers.get("Content-Type") or headers.get("content-type") or "")
             if content_type and not content_type.lower().startswith("image/"):
                 bad.append(f"live cover asset {url} is {content_type}, expected an image")
+        if covers:
+            cover_url = str(covers[0]["url"])
+            status, headers, _body = get(cover_url)
+            if status != 200:
+                original = str(covers[0].get("original_url") or "")
+                if original.startswith("https://") and original != cover_url:
+                    status, headers, _body = get(original)
+            if status != 200:
+                bad.append(f"live cover asset {cover_url} answered HTTP {status}")
+            else:
+                content_type = str(headers.get("Content-Type") or headers.get("content-type") or "")
+                if content_type and not content_type.lower().startswith("image/"):
+                    bad.append(f"live cover asset {cover_url} is {content_type}, expected an image")
+    return bad
+
+
+def cover_claim_findings(ocr_text: str) -> list[str]:
+    """Flag stale V1 claims found in cover/preview OCR text."""
+    bad: list[str] = []
+    normalized = re.sub(r"\s+", " ", ocr_text or "")
+    for pattern, label in STALE_COVER_PATTERNS:
+        if pattern.search(normalized):
+            bad.append(label)
+    return bad
+
+
+def ocr_image(blob: bytes) -> str:
+    if not shutil.which("tesseract"):
+        raise ValueError("tesseract is not installed for cover OCR")
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "cover.png"
+        path.write_bytes(blob)
+        proc = subprocess.run(["tesseract", str(path), "stdout"], capture_output=True, text=True, timeout=120)
+    if proc.returncode != 0:
+        raise ValueError(f"tesseract failed: {proc.stderr.strip()[:200]}")
+    return proc.stdout
+
+
+def fetch_cover_claims(cfg: dict, public: dict, get=http_get) -> list[str]:
+    """OCR the live cover, hero and preview assets and report stale V1 claims."""
+    targets: list[tuple[str, str | None]] = [(str(u), None) for u in (cfg.get("coverAssetUrls") or []) if u]
+    for cover in public.get("covers") or []:
+        if not isinstance(cover, dict):
+            continue
+        url = str(cover.get("url") or "")
+        orig = str(cover.get("original_url") or "") or None
+        if url.startswith("https://"):
+            targets.append((url, orig if orig and orig.startswith("https://") and orig != url else None))
+    bad: list[str] = []
+    seen: set[str] = set()
+    for url, fallback in targets:
+        if url in seen:
+            continue
+        seen.add(url)
+        status, _headers, body = get(url)
+        if (status != 200 or not body) and fallback:
+            status, _headers, body = get(fallback)
+        if status != 200 or not body:
+            bad.append(f"cannot OCR cover asset {url}: HTTP {status}")
+            continue
+        try:
+            text = ocr_image(body)
+        except ValueError as exc:
+            bad.append(str(exc))
+            continue
+        for finding in cover_claim_findings(text):
+            bad.append(f"{url}: {finding}")
     return bad
 
 
@@ -842,8 +925,12 @@ def run_audit(
     *,
     get=http_get,
     check_assets: bool = True,
+    check_cover_claims: bool = False,
 ) -> list[str]:
-    return audit_bundle(cfg, seller, public, seller_files, get=get, check_assets=check_assets)
+    bad = audit_bundle(cfg, seller, public, seller_files, get=get, check_assets=check_assets)
+    if check_cover_claims:
+        bad.extend(fetch_cover_claims(cfg, public, get=get))
+    return bad
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -854,6 +941,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--original-zip", type=Path, help="saved original seller ZIP")
     parser.add_argument("--v2-zip", type=Path, help="saved V2 refresh ZIP")
     parser.add_argument("--skip-assets", action="store_true", help="skip live cover image probes")
+    parser.add_argument("--ocr-cover", action="store_true", help="also OCR cover assets for stale claims")
     args = parser.parse_args(argv)
     cfg = load_config()
     if args.product:
@@ -887,7 +975,14 @@ def main(argv: list[str] | None = None) -> int:
                     files[name] = download_seller_file(meta)
                 except ValueError as exc:
                     download_errors.append(f"{name}: {exc}")
-    findings = run_audit(cfg, seller, public, files, check_assets=not args.skip_assets)
+    findings = run_audit(
+        cfg,
+        seller,
+        public,
+        files,
+        check_assets=not args.skip_assets,
+        check_cover_claims=args.ocr_cover,
+    )
     findings = [*download_errors, *findings]
     report = {
         "ok": not findings,
