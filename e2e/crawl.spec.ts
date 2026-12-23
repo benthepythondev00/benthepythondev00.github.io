@@ -10,7 +10,7 @@
 // its background and, below 500 px, a control under 24 px.
 // Every pass checks overflow and unfilled text. Mark a control that must not be clicked with data-qa-skip.
 import { expect, type Locator, type Page } from '@playwright/test'
-import { test } from './rent-drops-fixture'
+import { test } from './local-network'
 import fs from 'node:fs'
 import path from 'node:path'
 

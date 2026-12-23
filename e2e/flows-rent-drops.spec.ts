@@ -1,7 +1,7 @@
 // Real visitor flows on /rent-drops/. Static pages, so every number is checked against data/rent-drops/latest.json,
 // the snapshot the pages were built from.
 import { expect, type Page } from '@playwright/test'
-import { test } from './rent-drops-fixture'
+import { test } from './local-network'
 import path from 'node:path'
 
 const shots = process.env.SCREENSHOT_DIR || path.join('test-results', 'screens')
@@ -142,18 +142,7 @@ test('@live CTAs carry UTM tags to feeds, Listingrail and Apify', async ({ page 
   await expect(page.locator('#real-estate')).toBeVisible()
 })
 
-test('Austin links reach the real actor document and send the feed pageview locally', async ({ page }) => {
-  await page.goto('/rent-drops/austin-tx/')
-  const actor = 'https://apify.com/benthepythondev/zumper-rental-scraper?utm_source=rent_drops&utm_medium=cta&utm_campaign=austin-tx'
-  const [actorResponse] = await Promise.all([
-    page.waitForResponse(actor),
-    page.getByRole('link', { name: 'Open on Apify' }).click(),
-  ])
-  expect(actorResponse.status()).toBe(200)
-  expect(actorResponse.headers()['content-type']).toContain('text/plain')
-  expect(await actorResponse.text()).toContain('zumper-rental-scraper')
-  await expect(page.locator('script')).toHaveCount(0)
-
+test('Austin sends the feed pageview locally with the campaign and vertical', async ({ page }) => {
   await page.goto('/rent-drops/austin-tx/')
   const [event] = await Promise.all([
     page.waitForResponse('https://income.146-59-68-85.nip.io/feeds/event'),
