@@ -176,6 +176,7 @@ A one-time $69 operations kit for PPC and performance marketing teams: an import
 
 - [Competitor Price, Stock-Out & MAP & API Ops Pack buyer guide](https://listingrail.com/packs/best-competitor-price-stock-out-map-api-ops-n8n-workflow-template/): $119 one-time offline 3-node n8n MAP-floor breach and rival stockout detector (Gumroad: https://benthepythondev.gumroad.com/l/yxynnh).
 - [Competitor Price, Stock & MAP Violation Ops Pack buyer guide](https://listingrail.com/packs/best-competitor-price-stock-map-violation-ops-n8n-workflow-templ/): live Gumroad listing (/l/kiqny) with raw title only in this check, plus sourced n8n 9893 and n8n 21451 MAP violation workflow facts.
+- [SaaS Seat Utilization & Renewal Risk Ops Pack buyer guide](https://listingrail.com/packs/best-saas-seat-utilization-renewal-risk-ops-n8n-workflow-templat/): live Gumroad listing (/l/xuvrkj) with raw title only in this check, plus sourced n8n 11469 J-30 renewal enrichment and n8n 18937 unused SaaS seat audit and cancellation workflow facts.
 
 ## Buying and setup
 
