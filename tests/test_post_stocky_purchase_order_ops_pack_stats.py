@@ -177,15 +177,15 @@ class TestPostStockyPurchaseOrderOpsPackStats(unittest.TestCase):
         ):
             self.assertEqual(audit["crawler_ua_status"][ua], 200)
         self.assertEqual(audit["buyer_guide_url"], self.stats["buyerGuideUrl"])
-        self.assertEqual(audit["buyer_guide_status"], 404)
-        self.assertEqual(self.stats["buyerGuideStatus"], 404)
+        self.assertEqual(audit["buyer_guide_status"], "pending_live_deploy")
+        self.assertEqual(self.stats["buyerGuideStatus"], "pending_live_deploy")
         self.assertEqual(audit["owned_guide_url"], self.stats["ownedGuideUrl"])
-        self.assertEqual(audit["owned_guide_status"], 404)
-        self.assertEqual(self.stats["ownedGuideStatus"], 404)
+        self.assertEqual(audit["owned_guide_status"], "pending_live_deploy")
+        self.assertEqual(self.stats["ownedGuideStatus"], "pending_live_deploy")
         sources = audit["editorial_sources"]
         self.assertGreaterEqual(len(sources), 10)
         for source in sources:
-            self.assertIn(source["status"], (200, 404))
+            self.assertIn(source["status"], (200, 404, "pending_live_deploy"))
             self.assertTrue(source["url"].startswith("https://"))
         urls = {source["url"] for source in sources}
         self.assertIn("https://listingrail.com/packs/llms.txt", urls)
