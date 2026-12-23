@@ -155,6 +155,42 @@ class BillingTests(unittest.TestCase):
         }
         return {"id": code, "type": "checkout.session.completed", "data": {"object": item}}, sub
 
+    @patch("billing.stripe.Subscription.retrieve")
+    def test_shared_stripe_account_rejects_foreign_missing_and_unknown_checkouts(self, retrieve):
+        event, sub = self.purchase("starter", 149, "month")
+        obj = event["data"]["object"]
+        retrieve.return_value.to_dict.return_value = sub
+        for kind in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
+            for overrides in (
+                {},
+                {"metadata": None},
+                {"metadata": {}},
+                {"metadata": {"product": ""}},
+                {"metadata": dict(sub["metadata"], product="other")},
+                {"metadata": sub["metadata"], "id": "another_order"},
+                {"metadata": sub["metadata"], "client_reference_id": "different"},
+                {"metadata": dict(sub["metadata"], plan="pro")},
+            ):
+                billing.handle_webhook(
+                    self.db, dict(event, type=kind, data={"object": dict(obj, **overrides)}), "test"
+                )
+        for kind, foreign in (
+            ("invoice.paid", {"subscription": "other"}),
+            ("customer.subscription.deleted", {"id": "other"}),
+        ):
+            billing.handle_webhook(self.db, {"type": kind, "data": {"object": foreign}}, "test")
+        retrieve.assert_not_called()
+        self.assertEqual(self.db.execute("SELECT count(*) FROM mail").fetchone()[0], 0)
+        self.assertEqual(
+            self.db.execute("SELECT status FROM subscriptions").fetchone()[0], "pending"
+        )
+        obj["metadata"] = sub["metadata"]
+        billing.handle_webhook(self.db, event, "test")
+        retrieve.assert_called_once_with(sub["id"], api_key="test")
+        self.assertEqual(
+            self.db.execute("SELECT status FROM subscriptions").fetchone()[0], "active"
+        )
+
     def test_default_checkout_renew_cancel_and_replay(self):
         expected = {"starter": 149, "growth": 349, "pro": 799}
         self.assertEqual(set(billing.PLANS), set(expected))
@@ -471,6 +507,7 @@ class SnapshotSmokeTests(unittest.TestCase):
         db = billing.database(":memory:")
         self.addCleanup(db.close)
         billing.initialize(db)
+        db.execute("INSERT INTO subscriptions(stripe_subscription_id) VALUES('sub_qa')")
         obj = {"parent": {"subscription_details": {"subscription": "sub_qa"}}}
         event = {"type": "invoice.paid", "data": {"object": obj}}
         with (

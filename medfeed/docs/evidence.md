@@ -55,3 +55,7 @@ Applied rules include visible focus, meaningful labels, real data in the first v
 - [Stripe subscription webhooks](https://docs.stripe.com/billing/subscriptions/webhooks), [Checkout Sessions](https://docs.stripe.com/api/checkout/sessions/create) and [Resend idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys).
 - [GitHub Pages restrictions](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) exclude commercial SaaS hosting. Only the dedicated runtime serves the application.
 - Applied mem_b0822e77bd0d4fbe and mem_1592a69ebe944a75 to live-state checks, mem_30dff9306dcd4cd2 to host selection, mem_72db6aca4b7d4cfe and mem_c64d16bca31f4fab to exact IndexNow responses, mem_cce4d15e7b844eb3 to V2 inputs and mem_e3b2cf54d6324123 to credential handling.
+
+## Webhook isolation review
+
+The shared-account gate requested stricter checkout identification. Checkout events now require explicit MedFeed metadata and an existing local session with the same campaign session and plan before any Stripe subscription retrieval. Recurring events also require a known subscription. Regression coverage includes missing, null, empty and other-product metadata, a mismatched client reference, an unknown order, a wrong plan and foreign renewal and cancellation events. The engine's own isolation check returned no findings on the revision.

@@ -137,7 +137,7 @@ def deliver(db, key, test=False):
 def apply_event(db, event, subscription):
     """Use a current signed-provider subscription read, including for out-of-order events."""
     item = event["data"]["object"]
-    meta = subscription["metadata"]
+    meta = subscription.get("metadata") or {}
     if meta.get("product") != "medfeed":
         return
     sub_id = subscription["id"]
@@ -198,9 +198,23 @@ def handle_webhook(db, event, key):
     kind = event["type"]
     obj = event["data"]["object"]
     if kind in ("checkout.session.completed", "checkout.session.async_payment_succeeded"):
-        event = dict(event, type="checkout.session.completed")
-        if obj.get("metadata", {}).get("product") != "medfeed":
+        metadata = obj.get("metadata") or {}
+        if metadata.get("product") != "medfeed":
             return
+        # A shared Stripe account also receives checkout events from other sites.
+        # Bind to the exact locally issued checkout before making a Stripe API call.
+        order = db.execute(
+            "SELECT sid,plan FROM subscriptions WHERE stripe_session_id=?", (obj.get("id"),)
+        ).fetchone()
+        if (
+            not order
+            or not order["sid"]
+            or order["sid"] != obj.get("client_reference_id")
+            or metadata.get("sid") != order["sid"]
+            or metadata.get("plan") != order["plan"]
+        ):
+            return
+        event = dict(event, type="checkout.session.completed")
         sub = obj.get("subscription")
     elif kind in ("invoice.paid", "invoice.payment_failed"):
         sub = obj.get("subscription") or (
@@ -210,6 +224,11 @@ def handle_webhook(db, event, key):
         sub = obj["id"]
     else:
         return
+    if kind.startswith(("customer.subscription.", "invoice.")):
+        if not db.execute(
+            "SELECT 1 FROM subscriptions WHERE stripe_subscription_id=?", (sub,)
+        ).fetchone():
+            return
     if sub:
         current = stripe.Subscription.retrieve(sub, api_key=key)
         apply_event(db, event, current.to_dict())
