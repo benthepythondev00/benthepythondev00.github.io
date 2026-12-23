@@ -371,6 +371,13 @@
   .guide-step code { white-space: normal; }
   .guide-step pre code { white-space: pre; }
   .guide-step a, .guide-aside > a, .section-intro a { display: inline-block; min-height: 24px; }
+  .guide-step a[download], .guide-aside > a, .section-intro a[download] {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .sample-reasons { margin: 20px 0 12px; }
+  .sample-reasons div { display: grid; grid-template-columns: 5em 1fr; gap: 12px; padding: 8px 0; }
+  .sample-reasons dt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sample-reasons dd { margin: 0; }
   .band .sim-panel { margin-bottom: 32px; }
   @media (max-width: 600px) {
     .track summary { grid-template-columns: auto 1fr 16px; gap: 8px; }
@@ -435,6 +442,13 @@
   /* Sections */
   section.band { padding: 72px 0; }
   #v2 { background: var(--surface); }
+  #v2 .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; }
+  #v2 caption { font-weight: 700; text-align: left; padding-bottom: 12px; }
+  #v2 th { white-space: normal; }
+  #v2 td { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 960px) {
+    #v2 .wrap { grid-template-columns: 1fr; gap: 8px; }
+  }
   section.band.tinted { background: var(--surface-tint); }
   section.band.dark { background: var(--dark-bg); color: var(--dark-ink); border-bottom-color: #263042; }
   section.band.dark h2, section.band.dark h3 { color: var(--dark-ink); }
@@ -695,12 +709,21 @@
 
     <section class="band" id="v2">
       <div class="wrap">
-        <h2>Inside the V2 preview</h2>
-        <p class="section-intro">The 4,878-byte V2 ZIP contains six files. Run the three-node workflow
-          manually and compare the results with the expected JSON. The setup guide explains how to load the
-          separate CSV, build the Notion views and use the calculator.</p>
-        <p class="section-intro">Of 400 synthetic records, 265 pass, 68 have a format issue and 67 lack verified
-          permission. The workflow checks the values you supply. Review the underlying rights yourself.</p>
+        <div>
+          <h2>Check the full V2 sample</h2>
+          <p class="section-intro">The 4,878-byte V2 ZIP contains six files. Run the three-node workflow
+            manually and compare the results with the expected JSON. The setup guide explains how to load the
+            separate CSV, build the Notion views and use the calculator.</p>
+          <p class="section-intro">The workflow checks the values you supply. Review the underlying rights yourself.</p>
+        </div>
+        <table class="data-table">
+          <caption>Results for all 400 synthetic records</caption>
+          <tbody>
+            <tr><th scope="row">Export ready</th><td>265</td></tr>
+            <tr><th scope="row">Format issue</th><td>68</td></tr>
+            <tr><th scope="row">Excluded for unknown rights</th><td>67</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

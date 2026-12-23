@@ -1449,6 +1449,13 @@ def _shared_css(prefix: str = "") -> str:
   .guide-step code { white-space: normal; }
   .guide-step pre code { white-space: pre; }
   .guide-step a, .guide-aside > a, .section-intro a { display: inline-block; min-height: 24px; }
+  .guide-step a[download], .guide-aside > a, .section-intro a[download] {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .sample-reasons { margin: 20px 0 12px; }
+  .sample-reasons div { display: grid; grid-template-columns: 5em 1fr; gap: 12px; padding: 8px 0; }
+  .sample-reasons dt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sample-reasons dd { margin: 0; }
   .band .sim-panel { margin-bottom: 32px; }
   @media (max-width: 600px) {
     .track summary { grid-template-columns: auto 1fr 16px; gap: 8px; }
@@ -1513,6 +1520,13 @@ def _shared_css(prefix: str = "") -> str:
   /* Sections */
   section.band { padding: 72px 0; }
   #v2 { background: var(--surface); }
+  #v2 .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; }
+  #v2 caption { font-weight: 700; text-align: left; padding-bottom: 12px; }
+  #v2 th { white-space: normal; }
+  #v2 td { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 960px) {
+    #v2 .wrap { grid-template-columns: 1fr; gap: 8px; }
+  }
   section.band.tinted { background: var(--surface-tint); }
   section.band.dark { background: var(--dark-bg); color: var(--dark-ink); border-bottom-color: #263042; }
   section.band.dark h2, section.band.dark h3 { color: var(--dark-ink); }
@@ -1844,12 +1858,21 @@ def build_product_html() -> str:
 
     <section class="band" id="v2">
       <div class="wrap">
-        <h2>Inside the V2 preview</h2>
-        <p class="section-intro">The {V2['bytes']:,}-byte V2 ZIP contains six files. Run the three-node workflow
-          manually and compare the results with the expected JSON. The setup guide explains how to load the
-          separate CSV, build the Notion views and use the calculator.</p>
-        <p class="section-intro">Of 400 synthetic records, 265 pass, 68 have a format issue and 67 lack verified
-          permission. The workflow checks the values you supply. Review the underlying rights yourself.</p>
+        <div>
+          <h2>Check the full V2 sample</h2>
+          <p class="section-intro">The {V2['bytes']:,}-byte V2 ZIP contains six files. Run the three-node workflow
+            manually and compare the results with the expected JSON. The setup guide explains how to load the
+            separate CSV, build the Notion views and use the calculator.</p>
+          <p class="section-intro">The workflow checks the values you supply. Review the underlying rights yourself.</p>
+        </div>
+        <table class="data-table">
+          <caption>Results for all {PACK['datasetRows']} synthetic records</caption>
+          <tbody>
+            <tr><th scope="row">Export ready</th><td>265</td></tr>
+            <tr><th scope="row">Format issue</th><td>68</td></tr>
+            <tr><th scope="row">Excluded for unknown rights</th><td>67</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -2354,14 +2377,17 @@ def build_guide_html() -> str:
       <div class="guide-grid">
         <div>
           <article class="guide-step">
-            <h2>Run the V2 example</h2>
+            <h2>Run the three-clip example</h2>
             <p>Open <code>{V2['name']}</code>. In n8n, choose <strong>Import from File</strong> and select
               <code>{PACK['workflowFilename']}</code>. Leave it inactive and choose <strong>Execute Workflow</strong>.
               No credentials are needed.</p>
             <p><strong>{PACK['sampleNodeName']}</strong> sends three synthetic records to
               <strong>{html.escape(PACK['processNodeName'])}</strong>. Compare the results with the expected output JSON.</p>
-            <p>CLIP-01 passes as an authorized 45-second MP4. CLIP-02 fails the format check because it is FLV.
-              CLIP-03 is excluded because permission is unknown, even though its format is MP4.</p>
+            <dl class="sample-reasons">
+              <div><dt>CLIP-01</dt><dd>The authorized 45-second MP4 passes.</dd></div>
+              <div><dt>CLIP-02</dt><dd>FLV fails the format check. Use MP4 or MOV.</dd></div>
+              <div><dt>CLIP-03</dt><dd>Permission is unknown. The workflow excludes this MP4.</dd></div>
+            </dl>
             <a href="../{CLIP_SAMPLE}" download>Download the V2 example CSV</a>
           </article>
           <article class="guide-step">

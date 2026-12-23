@@ -29,6 +29,10 @@ for (const width of [375, 390, 430, 768, 1024, 1440]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     };
     await capture('product');
+    const inventory = page.getByRole('table', { name: 'Results for all 400 synthetic records' });
+    await expect(inventory.locator('td')).toHaveText(['265', '68', '67']);
+    await inventory.scrollIntoViewIfNeeded();
+    await capture('inventory');
     for (const [i, reason] of ['pass all checks', 'MP4 or MOV', "owner's permission"].entries()) {
       const row = rows.nth(i);
       await expect(row).toHaveAttribute('data-result', pack.sampleExpectedOutput[i].checklist_status);
@@ -41,6 +45,9 @@ for (const width of [375, 390, 430, 768, 1024, 1440]) {
     await page.getByRole('link', {name: 'Read the V2 guide'}).click();
     await expect(page).toHaveURL(new RegExp(GUIDE_PATH + '$'));
     await expect(page.locator('main')).toContainText(pack.workflowFilename);
+    await expect(page.locator('.sample-reasons dt')).toHaveText(['CLIP-01', 'CLIP-02', 'CLIP-03']);
+    const sampleLink = page.getByRole('link', {name: 'Download the V2 example CSV'});
+    expect(await sampleLink.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
     await expect(page.locator('main')).toContainText('265 export-ready clips, 68 format issues and 67 exclusions');
     await capture('guide');
     await page.getByRole('link', {name: 'Go to the V1 instructions'}).click();
