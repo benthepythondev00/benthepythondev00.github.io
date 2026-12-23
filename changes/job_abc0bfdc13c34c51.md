@@ -1,0 +1,11 @@
+---
+date: 2026-12-23
+job: job_abc0bfdc13c34c51
+repo: benthepythondev00.github.io
+kind: portfolio
+---
+Audited the live Competitor Price, Stock-Out & MAP & API Ops Pack listing on Gumroad (/l/yxynnh, engine product prd_ce59cf3f06934b15, created 2026-12-23T04:08:26Z, HTTP 200, $119 one-time, 5.06 KB ZIP / 5,186 bytes, 600 synthetic rows, 6 tags): indexable, self-canonical, 1 profile link, server-rendered 2,197 chars / 263 words, Product JSON-LD price 119.0 USD InStock sku yxynnh, HTTP 200 for Googlebot, Googlebot-Mobile, OAI-SearchBot, PerplexityBot, Claude-SearchBot and Applebot; absent from all 14 December 2026 Gumroad sitemap shards read 2026-12-23 (shard14 includes sibling kiqny) so treated as pending next build. Verified the delivered workflow node with `scripts/run_n8n_code_node.mjs`: built-in 3 rows match expected_output.json (SKU-8841 map_gap_usd -9.5 map_violation; SKU-8842 0 rival_out_of_stock_opportunity; SKU-8843 2 compliant_in_stock), 600-row CSV yields 300 map_violation, 150 rival_out_of_stock_opportunity and 150 compliant_in_stock; in-stock floor-equal, out-of-stock precedence, sub-cent rounding, mixed-currency pass-through and validation errors tested. Recorded 15 buyer terms with source/date in config and through the authoritative record_keywords callback (product prd_ce59cf3f06934b15, 15 added, ranks null) with Gumroad Discover totals (0 to 12, none returning yxynnh), 6 live Gumroad competitor listings, fit/rights/platform checks and editorial-source statuses; recorded near-duplicate sibling listing kiqny ($99, E-Commerce Merchants, normalized-identical 6-file pack) for ops/AEO review only. No public copy change: title (48 chars), 151-char meta, 6 tags and body already answer the buyer question honestly; missing Listingrail buyer-answer page (404) and related editorial links reported to AEO only.
+Files: config/competitor-price-stock-out-map-api-ops-pack.json, tests/test_competitor_price_stock_out_map_api_ops_pack_stats.py, changes/job_abc0bfdc13c34c51.md
+Deploy: none; tracking config, unit test and change record only, no public page or Gumroad copy changed.
+Blocker: none
+Next: recheck Gumroad monthly product sitemap inclusion after the next shard build, queue an AEO follow-up for a yxynnh buyer-answer page and related editorial links, and review the near-duplicate kiqny/yxynnh listings with Ben.
