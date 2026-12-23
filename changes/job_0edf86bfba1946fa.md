@@ -1,0 +1,11 @@
+---
+date: 2026-12-23
+job: job_0edf86bfba1946fa
+repo: benthepythondev00.github.io
+kind: portfolio
+---
+Audited the live B2B Decision-Maker ICP Scoring Ops Pack listing on Gumroad (/l/czgmx, engine product prd_dc93913df1614849, HTTP 200, $99 one-time, 5.49 KB ZIP / 5,625 bytes, 600 synthetic rows, 6 tags): indexable, self-canonical, server-rendered 2,190 chars / 260 words, Product JSON-LD price 99.0 USD InStock sku czgmx, HTTP 200 for Googlebot, Googlebot-Mobile, OAI-SearchBot, PerplexityBot, Claude-SearchBot and Applebot, linked once from the Gumroad seller profile; absent from all 14 December 2026 Gumroad sitemap shards read 2026-12-23 (654,140 URLs; shard14 includes sibling listings kiqny and xuvrkj) so treated as pending next build. Verified the delivered workflow node with `scripts/run_n8n_code_node.mjs`: built-in 3 rows match expected_output.json (DM-601 100 tier_1_sequence; DM-602 25 hold_low_fit; DM-603 75 enrich_email_first), 600-row CSV yields 300 tier_1_sequence, 150 hold_low_fit and 150 enrich_email_first; inclusive company_size 50-1000 boundaries, title regex (Founder not matched), unverified enrich_email_first precedence, string truthy values and validation errors tested. Recorded 14 buyer terms with source/date in config and through the authoritative record_keywords callback (product prd_dc93913df1614849, 14 added, ranks null; the duplicate punctuation variant was normalized by the engine) with Gumroad Discover totals (0 to 52, none returning czgmx), 5 live Gumroad competitor listings, fit/rights/platform checks and editorial-source statuses. No public copy change: title (39 chars), 158-char meta, 6 tags and body copy already answer the buyer question honestly; missing Listingrail and GitHub Pages buyer-answer pages (404), owned packs hub/llms/sitemap missing czgmx, and absent third-party earned links reported to AEO only.
+Files: config/b2b-decision-maker-icp-scoring-ops-pack.json, tests/test_b2b_decision_maker_icp_scoring_ops_pack_stats.py, changes/job_0edf86bfba1946fa.md
+Deploy: none; tracking config, unit test and change record only, no public page or Gumroad copy changed.
+Blocker: none
+Next: recheck Gumroad monthly product sitemap inclusion after the next shard build, queue an AEO follow-up for a czgmx buyer-answer page and related owned editorial links, and recheck Discover visibility after the listing indexes.
