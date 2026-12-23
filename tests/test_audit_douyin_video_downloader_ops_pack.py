@@ -324,6 +324,74 @@ class AuditTest(unittest.TestCase):
             self.assertEqual(A.download_seller_file({"url": "https://files.gumroad.com/attachments/x"}, get=ok), b"direct")
         self.assertEqual(len(calls), 1)
 
+    def test_refresh_archive_checks_workflow_instance_id(self):
+        workflow_name = CFG["workflowFilename"]
+        workflow = json.loads(zipfile.ZipFile(io.BytesIO(REFRESH)).read(workflow_name))
+        workflow["meta"] = {"instanceId": "wrong-instance"}
+        findings = A.audit_refresh_archive(CFG, rewrite({workflow_name: json.dumps(workflow).encode()}))
+        self.assertTrue(any("instanceId does not match" in finding for finding in findings))
+
+    def test_cover_claim_findings_catches_stale_v1_and_passes_clean_v2(self):
+        stale = (
+            "AUTOMATION PIPELINE 3 CONNECTED NODES Scheduled cron trigger "
+            "Sample observations Live HTTP data pull Flag material changes "
+            "Auto-synced table rows n8n Social Sync Research ROI Sheet "
+            "60-DAY GUARANTEE 400 VERIFIED CSV ROWS douyin-video_workflow.json "
+            "Automated Daily Sync Pipeline entity_name metric_value"
+        )
+        findings = A.cover_claim_findings(stale)
+        joined = " ".join(findings)
+        self.assertIn("automation pipeline", joined)
+        self.assertIn("60-day guarantee", joined)
+        self.assertIn("Scheduled cron trigger", joined)
+        self.assertIn("Live HTTP data pull", joined)
+        self.assertIn("Auto-synced table rows", joined)
+        self.assertIn("verified CSV rows", joined)
+        self.assertIn("Flag material changes", joined)
+        self.assertIn("Sample observations", joined)
+        self.assertIn("legacy non-pack filenames", joined)
+        self.assertIn("n8n Social Sync", joined)
+        self.assertIn("Research ROI Sheet", joined)
+        self.assertIn("Automated Daily Sync Pipeline", joined)
+        self.assertIn("legacy generic CSV columns", joined)
+
+        clean = (
+            "Douyin Video & Downloader Ops Pack V2 $59 One-Time "
+            "Offline n8n Authorized Clip Export Checklist "
+            "Run example -> Sample clip inventory -> Enforce rights & validate export format "
+            "400 synthetic clip rows (clip_id, owner_permission, format, duration_sec, export_status)"
+        )
+        self.assertEqual(A.cover_claim_findings(clean), [])
+
+    def test_cover_probe_and_ocr_fall_back_to_original_url(self):
+        p = product(
+            covers=[
+                {
+                    "type": "image",
+                    "url": "https://public-files.gumroad.com/resized-blocked",
+                    "original_url": "https://public-files.gumroad.com/original-ok",
+                    "width": 670,
+                    "height": 670,
+                }
+            ]
+        )
+        public = public_page_data(p)
+
+        def get(url, headers=None, timeout=120, method="GET"):
+            if "resized-blocked" in url:
+                return 403, {}, b""
+            return 200, {"Content-Type": "image/png"}, b"png-bytes"
+
+        self.assertEqual(A.audit_listing(CFG, p, public, get=get), [])
+        with mock.patch.object(A, "ocr_image", return_value="Scheduled cron trigger 60-day guarantee"):
+            ocr_findings = A.fetch_cover_claims(CFG, public, get=get)
+        self.assertTrue(any("Scheduled cron trigger" in f for f in ocr_findings))
+        self.assertTrue(any("60-day guarantee" in f for f in ocr_findings))
+
+        files = {CFG["originalArchive"]["name"]: ORIGINAL, CFG["refreshArchive"]["name"]: REFRESH}
+        with mock.patch.object(A, "ocr_image", return_value="Offline n8n Authorized Clip Export Checklist"):
+            self.assertEqual(A.run_audit(CFG, p, public, files, get=get, check_cover_claims=True), [])
+
 
 if __name__ == "__main__":
     unittest.main()

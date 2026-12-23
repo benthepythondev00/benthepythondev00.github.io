@@ -1,6 +1,13 @@
 # Douyin Video & Downloader Ops Pack ($59 One-Time)
 
-> Owned-domain Pinterest Product & Article Rich Pin landing page, 2:3 visual search catalog, ungated 12-row sample CSV, and live 3-node n8n change-review simulator for the **Douyin Video & Downloader Ops Pack** ($59 one-time ZIP on Gumroad).
+> Preview the V2 offline n8n checklist. One Gumroad ZIP means V1 only. Look for two ZIPs for V2.
+
+## V2 clip export checklist
+
+The 4,878-byte V2 archive contains a manual n8n workflow, 400 synthetic clip records, the expected
+output JSON, a Notion outline, calculator and playbook. It does not download media or grant rights.
+[Three example records](https://listingrail.com/packs/douyin-video-downloader-ops-pack/sample_clips.csv) produce one authorized MP4 ready for export, one FLV
+format issue and one exclusion for unknown permission. The full CSV gives 265 ready, 68 format issues and 67 exclusions.
 
 - Canonical Product Rich Pin URL: https://listingrail.com/packs/douyin-video-downloader-ops-pack/
 - Canonical Setup Guide (Article Rich Pin): https://listingrail.com/packs/douyin-video-downloader-ops-pack/guide/
@@ -13,7 +20,7 @@
   - RSS/XML: https://listingrail.com/packs/douyin-video-downloader-ops-pack/catalog.xml
   - JSON Manifest: https://listingrail.com/packs/douyin-video-downloader-ops-pack/pinterest-catalog.json
 
-## Verified ZIP Contents (6,123 bytes / 5.98 KB)
+## Original V1 metric tracker (6,123 bytes)
 
 1. `douyin-video-downloader-ops-pack_workflow.json` (2,744 bytes): 3 connected n8n nodes (`Run example` -> `Sample observations` -> `Flag material changes`) with offline JavaScript validation, `minimumPercent = 10`, and same-timestamp conflict error guard.
 2. `douyin-video-downloader-ops-pack_sample_400.csv` (40,161 bytes): 400 synthetic observations across 134 series (`id, entity_name, metric_value, currency, captured_at`), producing 266 material change flags at 10%.

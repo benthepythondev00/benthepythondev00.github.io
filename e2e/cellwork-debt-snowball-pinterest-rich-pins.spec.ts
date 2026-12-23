@@ -31,6 +31,7 @@ test.describe('Cellwork Debt Snowball & Family Finance Suite Pinterest Rich Pins
     for (let i = 0; i < 3; i++) {
       await imgs.nth(i).scrollIntoViewIfNeeded();
       await expect(imgs.nth(i)).toBeVisible();
+      await imgs.nth(i).evaluate((el: HTMLImageElement) => el.decode());
       const info = await imgs.nth(i).evaluate((el: HTMLImageElement) => ({
         complete: el.complete,
         w: el.naturalWidth,

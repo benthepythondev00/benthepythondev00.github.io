@@ -5,6 +5,7 @@ and quota-safe Zernio syndication script.
 from __future__ import annotations
 
 import csv
+import json
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -189,3 +190,55 @@ def test_zernio_quota_scheduling_and_board_selection():
     assert p_sched["publishNow"] is False
     assert p_sched["scheduledFor"] == "2026-12-18T01:00:00Z"
     assert p_sched["timezone"] == "UTC"
+
+
+def test_v2_pages_match_reviewed_sample_and_preserve_v1():
+    from scripts import build_douyin_video_downloader_pinterest_assets as build
+
+    product = (OUT_DIR / "index.html").read_text(encoding="utf-8")
+    guide = (OUT_DIR / "guide/index.html").read_text(encoding="utf-8")
+    assert product == build.build_product_html()
+    assert guide == build.build_guide_html()
+    assert MD_TWIN.read_text(encoding="utf-8") == build.build_markdown_twin()
+    assert "One ZIP means V1 only" in product
+    assert "Original V1 tracker" in guide
+    assert build.PACK["workflowFilename"] in guide
+    assert f"{build.V2['bytes']:,}-byte V2 ZIP" in product
+    assert 'id="sim-preset"' in product
+    assert 'id="roi-c2"' in product
+    assert "No downloader or live data" in product and "No downloader or live data" in guide
+    sample = (OUT_DIR / build.CLIP_SAMPLE).read_text(encoding="utf-8")
+    assert sample == build.clip_sample_csv()
+    source = build.ROOT / "products" / SLUG / "v2" / f"{SLUG}_sample_400.csv"
+    assert sample.splitlines() == source.read_text(encoding="utf-8").splitlines()[:4]
+    for row in build.PACK["sampleExpectedOutput"]:
+        assert f'data-result="{row["checklist_status"]}"' in product
+        assert row["clip_id"] in product and row["clip_id"] in guide
+
+
+def test_v2_seller_artwork_matches_cover_claim_policy():
+    import shutil
+    from scripts import audit_douyin_video_downloader_ops_pack as audit
+    from scripts import build_douyin_video_downloader_pinterest_assets as build
+
+    manifest = json.loads((build.ROOT / "data/gumroad-covers" / f"{SLUG}.json").read_text())
+    assert manifest["productId"] == build.PACK["gumroadProductId"]
+    assert manifest["listingUrl"] == GUMROAD_URL
+    assets = {asset["role"]: asset for asset in build.PACK["coverAssets"]}
+    assert manifest["pairDhashDistance"] == hamming(manifest["hero"]["dhash"], manifest["preview"]["dhash"])
+    assert manifest["pairDhashDistance"] >= DHASH_MIN_DISTANCE
+    for role, suffix in (("hero", ""), ("preview", "-preview")):
+        path = OUT_DIR.parents[1] / "covers" / f"{SLUG}{suffix}.png"
+        assert manifest[role]["path"] == assets[role]["path"] == str(path.relative_to(build.ROOT))
+        assert manifest[role]["publicUrl"] == assets[role]["url"]
+        assert manifest[role]["sha256"] == assets[role]["sha256"] == build.sha256_file(path)
+        assert manifest[role]["bytes"] == path.stat().st_size
+        assert manifest[role]["dhash"] == dhash(path)
+        with Image.open(path) as image:
+            assert image.format == "PNG"
+            assert image.size == (1600, 900)
+            image.verify()
+        if shutil.which("tesseract"):
+            text = audit.ocr_image(path.read_bytes())
+            assert "Douyin" in text and "Excluded" in text
+            assert not audit.cover_claim_findings(text)

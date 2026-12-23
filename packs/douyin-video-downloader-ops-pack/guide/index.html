@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3-Node Offline n8n Setup Guide | Douyin Ops Pack</title>
-  <meta name="description" content="Import the 3-node Douyin Video &amp; Downloader Ops Pack n8n JSON, verify +10% and -25.45% flags offline, configure conflict guards, and bridge the free MIT CLI.">
+  <title>V2 n8n clip export guide | Douyin Ops Pack</title>
+  <meta name="description" content="Preview the offline n8n checklist for Douyin clips. Compare recorded permission, format, duration and export status on three synthetic clips. No downloader or live data is included.">
   <link rel="canonical" href="https://listingrail.com/packs/douyin-video-downloader-ops-pack/guide/">
   <link rel="alternate" type="text/markdown" href="https://listingrail.com/packs/douyin-video-downloader-ops-pack.md" title="Markdown version">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -15,8 +15,8 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Listingrail">
   <meta property="og:url" content="https://listingrail.com/packs/douyin-video-downloader-ops-pack/guide/">
-  <meta property="og:title" content="3-Node Offline n8n Setup Guide for Douyin Video &amp; Downloader Ops Pack">
-  <meta property="og:description" content="Step-by-step rollout guide covering offline n8n dry-run validation, CSV reader replacement, timestamp conflict guards, Notion views, and douyin_ops.py CLI.">
+  <meta property="og:title" content="V2 n8n clip export guide for Douyin Video &amp; Downloader Ops Pack">
+  <meta property="og:description" content="Preview the offline n8n checklist for Douyin clips. Compare recorded permission, format, duration and export status on three synthetic clips. No downloader or live data is included.">
   <meta property="og:image" content="https://listingrail.com/packs/douyin-video-downloader-ops-pack/pin-douyin-n8n-pipeline-2x3.png">
   <meta property="og:image:secure_url" content="https://listingrail.com/packs/douyin-video-downloader-ops-pack/pin-douyin-n8n-pipeline-2x3.png">
   <meta property="og:image:type" content="image/png">
@@ -29,16 +29,12 @@
   <meta property="article:modified_time" content="2026-12-17T00:00:00Z">
   <meta property="article:tag" content="n8n workflow">
   <meta property="article:tag" content="Douyin video ops">
-  <meta property="article:tag" content="CSV change detection">
+  <meta property="article:tag" content="Clip export checklist">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="3-Node Offline n8n Setup Guide | Douyin Ops Pack">
-  <meta name="twitter:description" content="Import and run offline in 2 minutes, swap in your CSV export, and connect Notion alerts or the free MIT douyin_ops.py CLI.">
+  <meta name="twitter:title" content="V2 n8n clip export guide | Douyin Ops Pack">
+  <meta name="twitter:description" content="Preview the offline n8n checklist for Douyin clips. Compare recorded permission, format, duration and export status on three synthetic clips. No downloader or live data is included.">
   <meta name="twitter:image" content="https://listingrail.com/packs/douyin-video-downloader-ops-pack/pin-douyin-n8n-pipeline-2x3.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
@@ -101,8 +97,8 @@
     {
       "@type": "Article",
       "@id": "https://listingrail.com/packs/douyin-video-downloader-ops-pack/guide/#article",
-      "headline": "3-Node Offline n8n Setup Guide for Douyin Video & Downloader Ops Pack",
-      "description": "Step-by-step rollout guide to import the 3-node n8n JSON workflow, verify +10% and -25.45% change flags offline, configure timestamp conflict guards, connect Notion views, and normalize Douyin exports with the free MIT douyin_ops.py CLI.",
+      "headline": "V2 clip export guide for Douyin Video & Downloader Ops Pack",
+      "description": "Preview the offline n8n checklist for Douyin clips. Compare recorded permission, format, duration and export status on three synthetic clips. No downloader or live data is included.",
       "datePublished": "2026-12-17T00:00:00Z",
       "dateModified": "2026-12-17T00:00:00Z",
       "author": {
@@ -117,7 +113,7 @@
     {
       "@type": "TechArticle",
       "@id": "https://listingrail.com/packs/douyin-video-downloader-ops-pack/guide/#tech-article",
-      "headline": "3-Node Offline n8n Setup Guide for Douyin Video & Downloader Ops Pack",
+      "headline": "V2 clip export guide for Douyin Video & Downloader Ops Pack",
       "proficiencyLevel": "Beginner",
       "dependencies": "n8n Community or Cloud, optional Python 3.11+ for free MIT douyin_ops.py CLI",
       "datePublished": "2026-12-17T00:00:00Z",
@@ -136,6 +132,15 @@
   </script>
 
   <style>
+  @font-face {
+    font-family: 'Bricolage Grotesque'; font-weight: 200 800; font-display: swap;
+    src: url('../bricolage-grotesque.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Plus Jakarta Sans'; font-weight: 200 800; font-display: swap;
+    src: url('../plus-jakarta-sans.woff2') format('woff2');
+  }
+
   :root {
     --ground: #F7F8FA;
     --surface: #FFFFFF;
@@ -155,7 +160,6 @@
     --dark-muted: #C2CBD9;
     --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
     --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -167,7 +171,6 @@
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
   ::selection { background: var(--accent); color: #FFFFFF; }
   a { color: var(--accent-dark); text-underline-offset: 3px; }
@@ -233,8 +236,7 @@
   /* Hero */
   .hero-band {
     padding: 40px 0 64px;
-    background-image: radial-gradient(#D5DCE6 1px, transparent 1px);
-    background-size: 24px 24px;
+    background: var(--ground);
     border-bottom: 2px solid var(--line-strong);
   }
   .hero-grid {
@@ -262,16 +264,57 @@
     max-width: 60ch; margin: 0 0 24px;
   }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-  .fact-strip {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px; background: var(--line-strong); border: 2px solid var(--line-strong);
+  /* Each sample track uses the same one-minute scale. */
+  .clip-review { padding: clamp(16px, 2vw, 32px); }
+  .clip-review h2 { margin: 0; }
+  .clip-review > p { margin: 6px 0 20px; color: var(--ink-muted); }
+  .clip-review > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; }
+  .track { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes reveal-track {
+      from { transform: translateX(-6px); opacity: .7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .track summary > * { animation: reveal-track 220ms ease-out backwards; }
+    .track .timeline { animation-delay: 50ms; }
+    .track strong { animation-delay: 100ms; }
   }
-  .fact-cell { background: var(--surface); padding: 14px 16px; }
-  .fact-cell strong {
-    display: block; font-family: var(--font-display); font-size: 1.25rem;
-    font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums;
+  .track summary {
+    display: grid; grid-template-columns: auto 1fr auto 16px; gap: 12px;
+    align-items: center; padding: 18px 0; cursor: pointer; font-weight: 600;
   }
-  .fact-cell span { display: block; font-size: 0.85rem; color: var(--ink-muted); margin-top: 2px; }
+  .track summary::after { content: "+"; font-size: 1.3rem; text-align: center; }
+  .track[open] summary::after { content: "−"; }
+  .track summary:hover, .track[open] summary { color: var(--accent-dark); }
+  .track summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .track summary::-webkit-details-marker { display: none; }
+  .track p { margin: 0 0 16px; }
+  .timeline { background: var(--surface-tint); padding: 6px 8px; position: relative; color: var(--ink); }
+  .timeline::after { content: ""; position: absolute; inset: auto auto 0 0; width: var(--length); height: 4px; background: var(--ink-muted); }
+  [data-result="export_ready"] .timeline::after { background: var(--ok-ink); }
+  [data-result="format_issue"] .timeline::after { background: var(--accent); }
+  .track strong { width: 7em; }
+  .delivery { max-width: 62ch; }
+  .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: white; }
+  [id] { scroll-margin-top: 100px; }
+  .guide-step, .panel-head, .foot-links, .feed-bar { overflow-wrap: anywhere; }
+  .guide-step code { white-space: normal; }
+  .guide-step pre code { white-space: pre; }
+  .guide-step a, .guide-aside > a, .section-intro a { display: inline-block; min-height: 24px; }
+  .guide-step a[download], .guide-aside > a, .section-intro a[download] {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .sample-reasons { margin: 20px 0 12px; }
+  .sample-reasons div { display: grid; grid-template-columns: 5em 1fr; gap: 12px; padding: 8px 0; }
+  .sample-reasons dt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sample-reasons dd { margin: 0; }
+  .band .sim-panel { margin-bottom: 32px; }
+  @media (max-width: 600px) {
+    .track summary { grid-template-columns: auto 1fr 16px; gap: 8px; }
+    .track strong { width: auto; text-align: right; }
+    .track .timeline { grid-area: 2 / 1 / 3 / -1; }
+    .nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+  }
 
   /* Live Simulator Panel (data-ui) */
   .sim-panel {
@@ -280,7 +323,7 @@
   .sim-bar {
     background: var(--dark-bg); color: var(--dark-ink);
     padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+    font-size: 0.82rem; font-weight: 700;
   }
   .sim-bar .sig { color: #FF758F; }
   .sim-controls {
@@ -297,14 +340,14 @@
     font-family: var(--font-body); font-size: 0.92rem; color: var(--ink);
   }
   .sim-status {
-    padding: 12px 18px; font-family: var(--font-mono); font-size: 0.85rem;
+    padding: 12px 18px; font-size: 0.85rem;
     font-weight: 700; border-bottom: 1px solid var(--line);
     display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
   .sim-error {
     margin: 14px 18px; padding: 12px 14px;
     background: var(--accent-soft); color: var(--accent-dark);
-    font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700;
+    font-size: 0.84rem; font-weight: 700;
     border: 1.5px solid var(--accent);
   }
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -317,23 +360,31 @@
     padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top;
   }
   table.data-table tr:last-child td { border-bottom: 0; }
-  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .mono { font-variant-numeric: tabular-nums; }
   .num { text-align: right; white-space: nowrap; }
   .flag-pill {
     display: inline-block; padding: 2px 8px; font-family: var(--font-mono);
-    font-size: 0.8rem; font-weight: 700; border-radius: 2px;
+    font-size: 0.875rem; font-weight: 700; border-radius: 2px;
   }
   .flag-up { background: var(--ok-bg); color: var(--ok-ink); }
   .flag-down { background: var(--accent-soft); color: var(--accent-dark); }
 
   /* Sections */
-  section.band { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section.band { padding: 72px 0; }
+  #v2 { background: var(--surface); }
+  #v2 .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; }
+  #v2 caption { font-weight: 700; text-align: left; padding-bottom: 12px; }
+  #v2 th { white-space: normal; }
+  #v2 td { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 960px) {
+    #v2 .wrap { grid-template-columns: 1fr; gap: 8px; }
+  }
   section.band.tinted { background: var(--surface-tint); }
   section.band.dark { background: var(--dark-bg); color: var(--dark-ink); border-bottom-color: #263042; }
   section.band.dark h2, section.band.dark h3 { color: var(--dark-ink); }
   section.band.dark p { color: var(--dark-muted); }
   section.band.dark a { color: #FF8DA2; }
-  .section-intro { max-width: 68ch; color: var(--ink-muted); margin: 0 0 32px; }
+  .section-intro { max-width: 60ch; color: var(--ink-muted); margin: 0 0 32px; }
 
   /* Visual Catalog Gallery */
   .pin-grid {
@@ -358,10 +409,9 @@
   .pin-links a { font-size: 0.86rem; font-weight: 700; }
   .feed-bar {
     margin-top: 26px; padding: 16px 20px; background: var(--surface);
-    border: 1.5px solid var(--line-strong);
     display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
   }
-  .feed-bar code { font-family: var(--font-mono); font-size: 0.86rem; }
+  .feed-bar code { font-size: 0.86rem; }
 
   /* ZIP Artifact Inspector */
   .inspector-box { background: var(--surface); border: 2px solid var(--line-strong); }
@@ -381,7 +431,6 @@
   .tab-panel { padding: 20px; }
   .tab-panel[hidden] { display: none; }
   p code, li code {
-    font-family: var(--font-mono);
     font-size: 0.88em;
     background: var(--surface-tint);
     padding: 1px 5px;
@@ -391,7 +440,7 @@
   .guide-grid > * { min-width: 0; }
   .code-block {
     margin: 0; padding: 16px; background: #10141C; color: #EEF2F8;
-    font-family: var(--font-mono); font-size: 0.83rem; line-height: 1.55;
+    font-size: 0.83rem; line-height: 1.55;
     overflow-x: auto; max-width: 100%; max-height: 380px;
   }
   .panel-head {
@@ -416,15 +465,15 @@
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
     margin-bottom: 18px;
   }
-  .roi-kpi { background: var(--dark-surface); padding: 16px; border: 1px solid #2D374A; }
-  .roi-kpi span { display: block; font-size: 0.8rem; color: var(--dark-muted); }
+  .roi-kpi { background: var(--dark-surface); padding: 16px; }
+  .roi-kpi span { display: block; font-size: 0.875rem; color: var(--dark-muted); }
   .roi-kpi strong {
     display: block; margin-top: 6px; font-family: var(--font-display);
     font-size: 1.55rem; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums;
   }
   .roi-kpi.highlight strong { color: #7CE3B0; }
   .formula-note {
-    font-family: var(--font-mono); font-size: 0.83rem; color: var(--dark-muted);
+    font-size: 0.83rem; color: var(--dark-muted);
     margin: 0; line-height: 1.55;
   }
 
@@ -474,11 +523,15 @@
     background: var(--surface); border: 2px solid var(--line-strong);
     padding: 24px 26px; margin-bottom: 22px;
   }
+  .guide-shell .lead a {
+    display: flex; width: fit-content; align-items: center; min-height: 44px; margin-top: 8px;
+  }
   .guide-step p { color: var(--ink-muted); margin: 0 0 12px; }
   .guide-aside {
     background: var(--surface); border: 2px solid var(--line-strong); padding: 22px;
     position: sticky; top: 88px;
   }
+  .reference-heading { margin-top: 24px; }
   .guide-aside img { width: 100%; height: auto; aspect-ratio: 2 / 3; display: block; border: 1px solid var(--line); }
 
   @media (max-width: 960px) {
@@ -489,11 +542,20 @@
   }
   @media (max-width: 600px) {
     header.site-nav { position: static; }
-    .wrap { width: min(1240px, 100% - 24px); }
     .hero-band { padding: 28px 0 44px; }
     section.band { padding: 48px 0; }
-    .fact-strip, .sim-controls, .roi-inputs, .roi-kpi-row { grid-template-columns: minmax(0, 1fr); }
-    .nav-links { gap: 12px; }
+    .sim-controls, .roi-inputs, .roi-kpi-row { grid-template-columns: minmax(0, 1fr); }
+    .nav-links { gap: 4px 10px; justify-content: space-between; width: 100%; }
+    .nav-links a { flex: none; }
+    .nav-inner { gap: 0; padding-bottom: 0; }
+    .nav-links .btn-primary { display: none; }
+    .nav-links a[href="#visual-catalog"] { display: none; }
+    .guide-shell { padding-top: 0; }
+    .hero-actions .btn { flex: 1 1 auto; padding: 0 12px; }
+    .crumbs { padding-top: 4px; }
+    .crumbs .pack-suffix { display: none; }
+    .crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+    .hero-grid { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -509,11 +571,11 @@
     <div class="wrap nav-inner">
       <a class="wordmark" href="https://listingrail.com/packs/"><span class="rec-dot" aria-hidden="true"></span>Listingrail Ops Packs</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="https://listingrail.com/packs/douyin-video-downloader-ops-pack/">Overview</a>
-        <a href="https://listingrail.com/packs/douyin-video-downloader-ops-pack/guide/" aria-current="page">Setup Guide</a>
-        <a href="https://listingrail.com/packs/douyin-video-downloader-ops-pack/#inspector">ZIP Inspector</a>
-        <a href="https://listingrail.com/packs/douyin-video-downloader-ops-pack/#compare">Cost Benchmark</a>
-        <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/uandnc" data-gumroad-checkout data-pack-slug="douyin-video-downloader-ops-pack" data-pack-price="59">Buy Pack ($59)</a>
+        <a href="../">Overview</a>
+        <a href="./" aria-current="page">Setup guide</a>
+        <a href="../#inspector">V1 files</a>
+        <a href="../#compare">Costs</a>
+        <a class="btn btn-primary" href="https://benthepythondev.gumroad.com/l/uandnc" data-gumroad-checkout data-pack-slug="douyin-video-downloader-ops-pack" data-pack-price="59">View on Gumroad</a>
       </nav>
     </div>
   </header>
@@ -525,22 +587,47 @@
         <span aria-hidden="true">/</span>
         <a href="https://listingrail.com/packs/">Ops Packs</a>
         <span aria-hidden="true">/</span>
-        <a href="https://listingrail.com/packs/douyin-video-downloader-ops-pack/">Douyin Video &amp; Downloader Ops Pack</a>
+        <a href="https://listingrail.com/packs/douyin-video-downloader-ops-pack/" aria-label="Douyin Video &amp; Downloader Ops Pack">Douyin<span class="pack-suffix"> Video &amp; Downloader Ops Pack</span></a>
         <span aria-hidden="true">/</span>
-        <span>Setup Guide</span>
+        <span aria-current="page">Setup guide</span>
       </nav>
 
       <div style="margin-top:24px;margin-bottom:32px;">
-        <h1>3-node offline n8n setup guide</h1>
-        <p class="lead">
-          Import <code>douyin-video-downloader-ops-pack_workflow.json</code> into n8n, confirm the built-in +10.00%
-          and -25.45% flags offline, swap in your own CSV export or <code>douyin_ops.py</code> output, and route
-          material changes into Notion.
-        </p>
+        <h1>Douyin clip export guide</h1>
+        <p class="lead">Use the V2 ZIP for clip checks. If Gumroad lists only one ZIP, you have the original tracker.
+          <a href="#v1">Go to the V1 instructions</a></p>
       </div>
 
       <div class="guide-grid">
         <div>
+          <article class="guide-step">
+            <h2>Run the three-clip example</h2>
+            <p>Open <code>V2-douyin-video-downloader-ops-pack.zip</code>. In n8n, choose <strong>Import from File</strong> and select
+              <code>douyin-video-downloader-ops-pack_workflow_v2.json</code>. Leave it inactive and choose <strong>Execute Workflow</strong>.
+              No credentials are needed.</p>
+            <p><strong>Sample clip inventory</strong> sends three synthetic records to
+              <strong>Enforce rights &amp; validate export format</strong>. Compare the results with the expected output JSON.</p>
+            <dl class="sample-reasons">
+              <div><dt>CLIP-01</dt><dd>The authorized 45-second MP4 passes.</dd></div>
+              <div><dt>CLIP-02</dt><dd>FLV fails the format check. Use MP4 or MOV.</dd></div>
+              <div><dt>CLIP-03</dt><dd>Permission is unknown. The workflow excludes this MP4.</dd></div>
+            </dl>
+            <a href="../sample_clips.csv" download>Download the V2 example CSV</a>
+          </article>
+          <article class="guide-step">
+            <h2>Check the full inventory</h2>
+            <p>Replace the sample node with a CSV reader. Send one item per row from the 400-row V2 CSV.
+              Keep the column names <code>clip_id, owner_permission, format, duration_sec, export_status</code>.</p>
+            <p>A missing clip ID stops the run. Only <code>authorized</code> clips qualify. Use MP4 or MOV,
+              a duration above zero and at most 3,600 seconds, and an export status of <code>ready</code> or
+              <code>completed</code>. The workflow checks metadata only. It cannot verify a license or fetch video.</p>
+            <p>Check for 265 export-ready clips, 68 format issues and 67 exclusions. Create the Notion views
+              Export Ready, Format Issues, Excluded Unverified Rights from the outline. In the calculator, replace C2 through C5
+              with your measured inputs.</p>
+          </article>
+
+          <h2 id="v1">Original V1 tracker</h2>
+          <p>Use this separate workflow only for dated metrics. Its CSV has different columns.</p>
           <article class="guide-step">
             <h2>1. Import and execute the offline dry-run</h2>
             <p>
@@ -611,10 +698,13 @@ python3 douyin_ops.py plan examples/sample_posts.json --out plan-out --kind vide
         </div>
 
         <aside class="guide-aside">
-          <h3>Architecture Pin (2:3)</h3>
+          <h3>V2 sample results</h3>
+          <p>Compare the three clip decisions before you switch to your own data.</p>
+          <a href="../#sample">See the checklist preview</a>
+          <h3 class="reference-heading">V1 workflow reference</h3>
           <picture>
             <source srcset="../pin-douyin-n8n-pipeline-2x3.webp" type="image/webp">
-            <img src="../pin-douyin-n8n-pipeline-2x3.png" alt="Vertical 2:3 dark technical architecture schematic showing the 3-node n8n pipeline from Run example through Sample observations to Flag material changes plus Notion and MIT CLI tools" width="1000" height="1500" loading="lazy" decoding="async">
+            <img src="../pin-douyin-n8n-pipeline-2x3.png" alt="Vertical 2:3 dark technical architecture schematic showing the 3-node n8n pipeline from Run example through Sample observations to Flag material changes plus Notion and MIT CLI tools" width="1000" height="1500">
           </picture>
           <p style="font-size:0.9rem;color:var(--ink-muted);margin:12px 0;">
             Save this 2:3 architecture reference to your workflow automation board on Pinterest.

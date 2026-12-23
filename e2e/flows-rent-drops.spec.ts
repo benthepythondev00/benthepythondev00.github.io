@@ -1,7 +1,10 @@
 // Real visitor flows on /rent-drops/. Static pages, so every number is checked against data/rent-drops/latest.json,
 // the snapshot the pages were built from.
-import { expect, test, type Page } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+import { installLocalNetwork } from './local-network'
 import path from 'node:path'
+
+test.beforeEach(installLocalNetwork)
 
 const shots = process.env.SCREENSHOT_DIR || path.join('test-results', 'screens')
 const usd = (x: number) => '$' + Math.round(x).toLocaleString('en-US')
@@ -139,6 +142,18 @@ test('@live CTAs carry UTM tags to feeds, Listingrail and Apify', async ({ page 
   await page.getByRole('link', { name: 'See feed plans' }).click()
   await expect(page).toHaveURL(/\/feeds\//)
   await expect(page.locator('#real-estate')).toBeVisible()
+})
+
+test('Austin sends the feed pageview locally with the campaign and vertical', async ({ page }) => {
+  await page.goto('/rent-drops/austin-tx/')
+  const [event] = await Promise.all([
+    page.waitForResponse('https://income.146-59-68-85.nip.io/feeds/event'),
+    page.getByRole('link', { name: 'See feed plans' }).click(),
+  ])
+  expect(event.status()).toBe(204)
+  expect(event.request().postDataJSON()).toMatchObject({
+    event: 'pageview', vertical: 'real-estate', utm_source: 'rent_drops', utm_campaign: 'austin-tx',
+  })
 })
 
 async function zipSnapshot(page: Page) {

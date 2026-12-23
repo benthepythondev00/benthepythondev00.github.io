@@ -7,6 +7,9 @@ const PORT = Number(process.env.PW_PORT || 44000 + ([...process.cwd()].reduce((s
 
 export default defineConfig({
   testDir: 'e2e',
+  // local-crawl.spec.ts loads the unchanged QA kit with the local network hook.
+  // Discover it only through that entry point so every route runs exactly once.
+  testIgnore: '**/e2e/crawl.spec.ts',
   fullyParallel: true,
   workers: 1,
   // Retry a transient failure (a popup or external request that missed its window on a loaded shared host);
