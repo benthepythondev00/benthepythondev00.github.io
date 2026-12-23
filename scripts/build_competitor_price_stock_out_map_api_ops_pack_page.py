@@ -33,6 +33,38 @@ BEST_BUY_GUIDE_URL = (
 )
 ECOM_CATALOG_URL = f"{SITE_ORIGIN}/packs/ecom-catalog-pricing-pack/"
 PACK_HUB_URL = f"{SITE_ORIGIN}/packs/"
+N8N_21691_URL = (
+    "https://n8n.io/workflows/21691-track-competitor-prices-promos-and-stock-"
+    "with-mrscraper-gemini-and-slack"
+)
+N8N_21414_URL = (
+    "https://n8n.io/workflows/21414-monitor-competitor-prices-and-stock-with-"
+    "gemini-google-sheets-and-slack-alerts"
+)
+N8N_23646_URL = (
+    "https://n8n.io/workflows/23646-send-weekly-competitor-price-and-stock-"
+    "reports-with-apify-openai-and-gmail"
+)
+N8N_TEMPLATES = [
+    (
+        "n8n 21691",
+        "The n8n 21691 template tracks competitor prices, promos and stock with "
+        "MrScraper, Gemini and Slack, logging to Google Sheets.",
+        N8N_21691_URL,
+    ),
+    (
+        "n8n 21414",
+        "The n8n 21414 template monitors competitor prices and stock with Gemini "
+        "and Google Sheets and sends Slack alerts on price moves or stock changes.",
+        N8N_21414_URL,
+    ),
+    (
+        "n8n 23646",
+        "The n8n 23646 template sends weekly competitor price and stock reports "
+        "with Apify, OpenAI and Gmail and can compare against an own-SKU price map.",
+        N8N_23646_URL,
+    ),
+]
 PACK_SLUG = SLUG
 PACK_PRICE_USD = 119
 PRODUCT_NAME = "Competitor Price, Stock-Out & MAP & API Ops Pack"
@@ -417,6 +449,17 @@ FAQS = [
         "recorded offline fixture output from the 2026-12-23 workflow audit, not a "
         "performance claim.",
     ),
+    (
+        "Which n8n.io templates track competitor prices, promos and stock?",
+        "The n8n 21691 template tracks competitor prices, promos and stock with "
+        "MrScraper, Gemini and Slack, logging to Google Sheets. The n8n 21414 template "
+        "monitors competitor prices and stock with Gemini and Google Sheets and sends "
+        "Slack alerts on price moves or stock changes. The n8n 23646 template sends "
+        "weekly competitor price and stock reports with Apify, OpenAI and Gmail and can "
+        "compare against an own-SKU price map. Sources: "
+        + N8N_21691_URL + ", " + N8N_21414_URL + " and " + N8N_23646_URL + ". These are "
+        "separate n8n.io workflow templates and are not files in this $119 pack.",
+    ),
 ]
 
 RELATED = [
@@ -505,6 +548,20 @@ def jsonld() -> str:
                 },
             },
             {
+                "@type": "ItemList",
+                "name": "Sourced n8n.io templates for competitor price and stock tracking",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": index,
+                        "name": f"{label} template",
+                        "url": url,
+                        "description": fact,
+                    }
+                    for index, (label, fact, url) in enumerate(N8N_TEMPLATES, start=1)
+                ],
+            },
+            {
                 "@type": "FAQPage",
                 "mainEntity": [
                     {
@@ -556,6 +613,12 @@ def render() -> str:
         f'<td data-label="What it covers">{esc(covers)}</td>'
         f'<td data-label="Difference from this $119 pack">{esc(diff)}</td></tr>'
         for name, url, price, covers, diff in COMPETITORS
+    )
+    n8n_rows = "".join(
+        f'<tr><th scope="row"><a href="{esc(url)}" rel="noopener">{esc(label)} template</a></th>'
+        f'<td data-label="What the template covers">{esc(fact)}</td>'
+        f'<td data-label="Source"><a href="{esc(url)}" rel="noopener">{esc(url)}</a></td></tr>'
+        for label, fact, url in N8N_TEMPLATES
     )
     first_use_items = "".join(f"<li>{esc(step)}</li>" for step in FIRST_USE)
     related_cards = "".join(
@@ -609,6 +672,7 @@ def render() -> str:
     .ledger-head h3 {{ margin: 0; }}
     .ledger-tag {{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }}
     .num {{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; }}
+    .n8n-table th[scope="row"] {{ white-space: nowrap; }}
     .source-line {{ margin: 14px 0 0; font-size: 0.86rem; color: var(--ink-muted); }}
     .compare-table th:first-child {{ width: 22%; min-width: 180px; overflow-wrap: normal; word-break: normal; }}
     .compare-table td {{ width: 26%; }}
@@ -920,6 +984,30 @@ def render() -> str:
     </div>
   </section>
 
+  <section class="band" id="n8n-templates" aria-labelledby="n8n-h">
+    <div class="wrap">
+      <h2 id="n8n-h">Store, API and stock-out coverage in n8n.io workflow templates</h2>
+      <p class="sample-note">Three separate n8n.io workflow templates cover competitor prices, promos and stock. Each fact below is restated from its source page, checked on {TODAY}; these templates are not included in this $119 pack and no ranking, review, rating or usage number is claimed for them.</p>
+      <div class="panel-sheet">
+        <div class="table-wrap">
+          <table class="ledger-table n8n-table">
+            <thead>
+              <tr>
+                <th scope="col">n8n.io template</th>
+                <th scope="col">What the template covers</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {n8n_rows}
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">Sources: each linked n8n.io workflow page, read on {TODAY}.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="first-use" aria-labelledby="use-h">
     <div class="wrap">
       <h2 id="use-h">First successful use and path to payment</h2>
@@ -1110,6 +1198,14 @@ def check(page: str) -> list[str]:
         "FAQPage",
         "BreadcrumbList",
         "SoftwareApplication",
+        "ItemList",
+        "Store, API and stock-out coverage in n8n.io workflow templates",
+        N8N_21691_URL,
+        N8N_21414_URL,
+        N8N_23646_URL,
+        "n8n 21691 template tracks competitor prices, promos and stock with MrScraper, Gemini and Slack, logging to Google Sheets.",
+        "n8n 21414 template monitors competitor prices and stock with Gemini and Google Sheets and sends Slack alerts on price moves or stock changes.",
+        "n8n 23646 template sends weekly competitor price and stock reports with Apify, OpenAI and Gmail and can compare against an own-SKU price map.",
         "data-gumroad-checkout",
         f'data-pack-slug="{PACK_SLUG}"',
         f'data-pack-price="{PACK_PRICE_USD}"',
@@ -1120,6 +1216,7 @@ def check(page: str) -> list[str]:
         'id="tested-example"',
         'id="sample-preview"',
         'id="compare"',
+        'id="n8n-templates"',
         'id="first-use"',
         'id="limits"',
         'id="related"',
