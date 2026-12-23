@@ -30,7 +30,7 @@ jobs:
       - name: Fetch Sunbelt submarket ZIP snapshot
         env:
           LISTINGRAIL_API_KEY: ${{ secrets.LISTINGRAIL_API_KEY }}
-        run: python scripts/fetch_sunbelt_zips.py --batch 2 --workers 3
+        run: python scripts/fetch_sunbelt_zips.py --workers 3
       - run: python -m unittest tests.test_rent_drops tests.test_fetch_sunbelt_zips
       - name: Build /rent-drops/ pages from the new snapshot
         run: python scripts/build_rent_drops.py

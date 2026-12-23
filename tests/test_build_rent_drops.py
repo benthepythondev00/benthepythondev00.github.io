@@ -504,6 +504,31 @@ class BatchGateAndZipPages(unittest.TestCase):
             # Batch 2 sitemap MUST NOT be emitted while Batch 1 gate is closed
             self.assertFalse((sm_dir / "sitemap-sunbelt-tier2-submarkets.xml").exists())
 
+    def test_zip_snapshot_allows_per_batch_dates_and_pages_use_own_date(self):
+        s = snap()
+        zs = zip_snap_fixture()
+        zs["submarkets"][1]["batch"] = 1
+        zs["submarkets"][1]["snapshot_date"] = "2026-12-23"
+        for row in zs["submarkets"][1]["sample_rows"]:
+            row["snapshot_date"] = "2026-12-23"
+        zs["snapshot_date"] = "2026-12-23"
+        B.validate_zip_snapshot(zs)
+        pm = s["metros"][0]
+        batch1_page = B.zip_page(zs["submarkets"][1], zs, pm, zs["submarkets"], indexable=False)
+        self.assertIn('datetime="2026-12-23"', batch1_page)
+        self.assertEqual(next(o for o in jsonld(batch1_page) if o["@type"] == "Dataset")["dateModified"], "2026-12-23")
+        batch2_page = B.zip_page(zs["submarkets"][0], zs, pm, zs["submarkets"], indexable=False)
+        self.assertIn('datetime="2026-12-06"', batch2_page)
+        self.assertEqual(next(o for o in jsonld(batch2_page) if o["@type"] == "Dataset")["dateModified"], "2026-12-06")
+        # A date drift inside one batch is still rejected.
+        drift = copy.deepcopy(zs["submarkets"][0])
+        drift.update({"slug": "28204-adjacent", "snapshot_date": "2026-12-07"})
+        for row in drift["sample_rows"]:
+            row["snapshot_date"] = "2026-12-07"
+        zs["submarkets"].append(drift)
+        with self.assertRaisesRegex(B.SnapshotError, "batch 2 date"):
+            B.validate_zip_snapshot(zs)
+
 
 if __name__ == "__main__":
     unittest.main()

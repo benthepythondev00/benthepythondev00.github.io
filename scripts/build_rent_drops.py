@@ -1099,6 +1099,7 @@ def validate_zip_snapshot(zsnap: dict) -> None:
     date.fromisoformat(d)
     min_exact = int(zsnap.get("min_exact_properties", 60))
     seen = set()
+    batch_dates: dict[str, str] = {}
     for s in zsnap["submarkets"]:
         for k in REQUIRED_ZIP:
             if k not in s:
@@ -1107,8 +1108,15 @@ def validate_zip_snapshot(zsnap: dict) -> None:
         if not re.fullmatch(r"[a-z0-9-]+", s["slug"]) or key in seen:
             raise SnapshotError(f"bad or duplicate submarket slug {key!r}")
         seen.add(key)
-        if s["snapshot_date"] != d:
-            raise SnapshotError(f"{key}: snapshot_date {s['snapshot_date']} != {d}")
+        sd = s.get("snapshot_date")
+        try:
+            date.fromisoformat(str(sd))
+        except ValueError:
+            raise SnapshotError(f"{key}: bad snapshot_date {sd!r}")
+        bkey = str(s.get("batch"))
+        if bkey in batch_dates and batch_dates[bkey] != sd:
+            raise SnapshotError(f"{key}: snapshot_date {sd} != batch {bkey} date {batch_dates[bkey]}")
+        batch_dates[bkey] = sd
         if s["n_apartments_com"] < min_exact:
             raise SnapshotError(f"{key}: n_apartments_com={s['n_apartments_com']} < {min_exact}")
         if not s["exact_zip_filter"].get("strict_postal_match"):
@@ -1125,8 +1133,8 @@ def validate_zip_snapshot(zsnap: dict) -> None:
             if e.get("published") and e.get("n", 0) < 20:
                 raise SnapshotError(f"{key}: bucket {b} published with n={e.get('n')}")
         for row in s["sample_rows"]:
-            if row.get("snapshot_date") != d:
-                raise SnapshotError(f"{key}: sample row dated {row.get('snapshot_date')} != {d}")
+            if row.get("snapshot_date") != sd:
+                raise SnapshotError(f"{key}: sample row dated {row.get('snapshot_date')} != {sd}")
             extra = set(row) - set(ZIP_SAMPLE_FIELDS)
             if extra:
                 raise SnapshotError(f"{key}: sample row has unexpected fields {sorted(extra)}")
@@ -1690,7 +1698,8 @@ def zip_reproduce_section(sub: dict) -> str:
 
 
 def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict], indexable: bool) -> str:
-    d = zip_snap["snapshot_date"]
+    d = sub["snapshot_date"]
+    snap_ctx = {**zip_snap, "snapshot_date": d}
     year = date.fromisoformat(d).year
     metro = sub["metro_label"]
     c = sub["concessions"]
@@ -1720,7 +1729,7 @@ def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict]
             f"{sub['label']} ({metro}) apartment concessions & net-effective rents, {d}",
             summary,
             SITE + path,
-            zip_snap,
+            snap_ctx,
             sub["sample_csv"],
             f"{sub['name']}, ZIP {sub['zip_display']}, {metro}",
             sub["n_apartments_com"],
@@ -1786,7 +1795,7 @@ def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict]
 <nav class="near" aria-labelledby="near-h"><h2 id="near-h">Other tracked {esc(metro)} submarkets</h2><ul>{sib_html}</ul><p><a href="{parent_path}">Back to {esc(metro)} overview</a> · <a href="{BASE}">All 50 US metros</a></p></nav>
 </main>
 """
-        + footer(zip_snap)
+        + footer(snap_ctx)
     )
 
 
@@ -1835,14 +1844,13 @@ def build(snap: dict, out: Path, sitemap_path: Path | None = None,
     indexed_by_batch: dict[int, list[dict]] = {}
     if zip_snap is not None:
         batches_cfg = zip_snap.get("batches") or {}
-        zd = zip_snap["snapshot_date"]
         for mslug, subs in subs_by_metro.items():
             pm = metros_by_slug.get(mslug)
             if pm is None:
                 raise SnapshotError(f"parent metro {mslug!r} missing from metro snapshot")
             for s in subs:
                 bnum = int(s["batch"])
-                allowed, _ = batch_indexing_allowed(bnum, batches_cfg, zd)
+                allowed, _ = batch_indexing_allowed(bnum, batches_cfg, s["snapshot_date"])
                 pages[out / mslug / s["slug"] / "index.html"] = zip_page(s, zip_snap, pm, subs, indexable=allowed)
                 if allowed:
                     indexed_by_batch.setdefault(bnum, []).append(s)
@@ -1873,7 +1881,7 @@ def build(snap: dict, out: Path, sitemap_path: Path | None = None,
         for bnum, subs in indexed_by_batch.items():
             sm_name = (batches_cfg.get(str(bnum)) or {}).get("sitemap")
             if sm_name and subs:
-                (zip_sitemap_dir / sm_name).write_text(zip_sitemap_xml(subs, zip_snap["snapshot_date"]))
+                (zip_sitemap_dir / sm_name).write_text(zip_sitemap_xml(subs, subs[0]["snapshot_date"]))
     return list(pages)
 
 
@@ -1899,7 +1907,7 @@ def main(argv: list[str] | None = None) -> int:
             n_zips = 0
             if zip_snap:
                 for s in zip_snap["submarkets"]:
-                    zip_summary_text(s, zip_snap["snapshot_date"])
+                    zip_summary_text(s, s["snapshot_date"])
                 n_zips = len(zip_snap["submarkets"])
             print(f"Dry run: {len(snap['metros']) + 1} metro/hub + {n_zips} ZIP pages from {a.snapshot} ({snap['snapshot_date']}), noindex={not INDEX}")
             return 0
