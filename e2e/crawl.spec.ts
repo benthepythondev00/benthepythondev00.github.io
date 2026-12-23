@@ -9,7 +9,8 @@
 // on sideways overflow, a broken image or video, a label that spills out of its button or badge, text the same colour as
 // its background and, below 500 px, a control under 24 px.
 // Every pass checks overflow and unfilled text. Mark a control that must not be clicked with data-qa-skip.
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
+import { test } from './rent-drops-fixture'
 import fs from 'node:fs'
 import path from 'node:path'
 
