@@ -17,6 +17,30 @@ for (const width of [375, 390, 430, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
     await page.goto(PRODUCT_PATH);
     await page.evaluate(() => document.fonts.ready);
+    const checkBreadcrumb = async () => {
+      const trail = page.getByRole('navigation', {name: 'Breadcrumb'});
+      await expect(trail.locator('[aria-current="page"]')).toHaveCount(1);
+      if (width > 600) {
+        await expect(trail.locator('.pack-suffix')).toBeVisible();
+        return;
+      }
+      await expect(trail.locator('.pack-suffix')).toBeHidden();
+      const boxes = await trail.getByRole('link').evaluateAll(links => links.map(link => {
+        const {width, height} = link.getBoundingClientRect();
+        return {width, height};
+      }));
+      expect(boxes.length).toBeGreaterThanOrEqual(2);
+      for (const box of boxes) {
+        expect(box.width).toBeGreaterThanOrEqual(44);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+      }
+      const centers = await trail.locator(':scope > *').evaluateAll(items => items.map(item => {
+        const {top, height} = item.getBoundingClientRect();
+        return top + height / 2;
+      }));
+      expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(1);
+    };
+    await checkBreadcrumb();
     await expect(page.locator('.delivery')).toContainText(`$${pack.priceUsd} USD once`);
     await expect(page.locator('.delivery')).toContainText('One ZIP means V1 only');
     const checkout = page.getByRole('link', { name: 'Check files on Gumroad' });
@@ -44,13 +68,17 @@ for (const width of [375, 390, 430, 768, 1024, 1440]) {
     await capture('decisions');
     await page.getByRole('link', {name: 'Read the V2 guide'}).click();
     await expect(page).toHaveURL(new RegExp(GUIDE_PATH + '$'));
+    await page.evaluate(() => document.fonts.ready);
+    await checkBreadcrumb();
     await expect(page.locator('main')).toContainText(pack.workflowFilename);
     await expect(page.locator('.sample-reasons dt')).toHaveText(['CLIP-01', 'CLIP-02', 'CLIP-03']);
     const sampleLink = page.getByRole('link', {name: 'Download the V2 example CSV'});
     expect(await sampleLink.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
     await expect(page.locator('main')).toContainText('265 export-ready clips, 68 format issues and 67 exclusions');
     await capture('guide');
-    await page.getByRole('link', {name: 'Go to the V1 instructions'}).click();
+    const instructions = page.getByRole('link', {name: 'Go to the V1 instructions'});
+    expect(await instructions.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    await instructions.click();
     await expect(page.locator('#v1')).toBeInViewport();
   });
 }

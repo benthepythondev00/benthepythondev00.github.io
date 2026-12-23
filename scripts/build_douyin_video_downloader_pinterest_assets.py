@@ -1671,6 +1671,9 @@ def _shared_css(prefix: str = "") -> str:
     background: var(--surface); border: 2px solid var(--line-strong);
     padding: 24px 26px; margin-bottom: 22px;
   }
+  .guide-shell .lead a {
+    display: flex; width: fit-content; align-items: center; min-height: 44px; margin-top: 8px;
+  }
   .guide-step p { color: var(--ink-muted); margin: 0 0 12px; }
   .guide-aside {
     background: var(--surface); border: 2px solid var(--line-strong); padding: 22px;
@@ -1697,7 +1700,9 @@ def _shared_css(prefix: str = "") -> str:
     .nav-links a[href="#visual-catalog"] { display: none; }
     .guide-shell { padding-top: 0; }
     .hero-actions .btn { flex: 1 1 auto; padding: 0 12px; }
-    .crumbs { padding-top: 12px; }
+    .crumbs { padding-top: 4px; }
+    .crumbs .pack-suffix { display: none; }
+    .crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
     .hero-grid { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1832,7 +1837,7 @@ def build_product_html() -> str:
         <span aria-hidden="true">/</span>
         <a href="{SITE_ORIGIN}/packs/">Ops Packs</a>
         <span aria-hidden="true">/</span>
-        <span>Douyin Video &amp; Downloader Ops Pack</span>
+        <span aria-current="page">Douyin<span class="pack-suffix"> Video &amp; Downloader Ops Pack</span></span>
       </nav>
     </div>
 
@@ -2363,15 +2368,15 @@ def build_guide_html() -> str:
         <span aria-hidden="true">/</span>
         <a href="{SITE_ORIGIN}/packs/">Ops Packs</a>
         <span aria-hidden="true">/</span>
-        <a href="{CANONICAL}">Douyin Video &amp; Downloader Ops Pack</a>
+        <a href="{CANONICAL}" aria-label="Douyin Video &amp; Downloader Ops Pack">Douyin<span class="pack-suffix"> Video &amp; Downloader Ops Pack</span></a>
         <span aria-hidden="true">/</span>
-        <span>Setup Guide</span>
+        <span aria-current="page">Setup guide</span>
       </nav>
 
       <div style="margin-top:24px;margin-bottom:32px;">
         <h1>Douyin clip export guide</h1>
         <p class="lead">Use the V2 ZIP for clip checks. If Gumroad lists only one ZIP, you have the original tracker.
-          <a href="#v1">Go to the V1 instructions</a>.</p>
+          <a href="#v1">Go to the V1 instructions</a></p>
       </div>
 
       <div class="guide-grid">
