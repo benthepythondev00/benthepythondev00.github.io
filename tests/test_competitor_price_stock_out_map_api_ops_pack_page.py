@@ -108,6 +108,13 @@ class CompetitorPriceStockOutMapApiOpsPackPageTest(unittest.TestCase):
             "Sample SKU rival pricing rows",
             "Detect MAP breaches & stockout openings",
             "run_n8n_code_node.mjs",
+            "The n8n 21691 template tracks competitor prices, promos and stock with MrScraper, Gemini and Slack, logging to Google Sheets.",
+            "The n8n 21414 template monitors competitor prices and stock with Gemini and Google Sheets and sends Slack alerts on price moves or stock changes.",
+            "The n8n 23646 template sends weekly competitor price and stock reports with Apify, OpenAI and Gmail and can compare against an own-SKU price map.",
+            B.N8N_21691_URL,
+            B.N8N_21414_URL,
+            B.N8N_23646_URL,
+            "Store, API and stock-out coverage in n8n.io workflow templates",
             "First successful use and path to payment",
             "Limits: what the listing does not include or claim",
             B.GUMROAD_URL,
@@ -140,6 +147,7 @@ class CompetitorPriceStockOutMapApiOpsPackPageTest(unittest.TestCase):
             'id="tested-example"',
             'id="sample-preview"',
             'id="compare"',
+            'id="n8n-templates"',
             'id="first-use"',
             'id="limits"',
             'id="related"',
@@ -177,9 +185,14 @@ class CompetitorPriceStockOutMapApiOpsPackPageTest(unittest.TestCase):
             obj = json.loads(raw)
             nodes.extend(obj.get("@graph", [obj]))
         types = {n.get("@type") for n in nodes}
-        for expected in ("SoftwareApplication", "FAQPage", "BreadcrumbList"):
+        for expected in ("SoftwareApplication", "FAQPage", "BreadcrumbList", "ItemList"):
             self.assertIn(expected, types)
         self.assertNotIn("Product", types)
+        item_list = next(n for n in nodes if n.get("@type") == "ItemList")
+        self.assertEqual(
+            [item["url"] for item in item_list["itemListElement"]],
+            [B.N8N_21691_URL, B.N8N_21414_URL, B.N8N_23646_URL],
+        )
         software = next(n for n in nodes if n.get("@type") == "SoftwareApplication")
         self.assertEqual(software["keywords"], ", ".join(B.KEYWORDS))
         self.assertEqual(software["downloadUrl"], B.GUMROAD_URL)
