@@ -1,8 +1,10 @@
 // Real visitor flows on /rent-drops/. Static pages, so every number is checked against data/rent-drops/latest.json,
 // the snapshot the pages were built from.
-import { expect, type Page } from '@playwright/test'
-import { test } from './local-network'
+import { test, expect, type Page } from '@playwright/test'
+import { installLocalNetwork } from './local-network'
 import path from 'node:path'
+
+test.beforeEach(installLocalNetwork)
 
 const shots = process.env.SCREENSHOT_DIR || path.join('test-results', 'screens')
 const usd = (x: number) => '$' + Math.round(x).toLocaleString('en-US')

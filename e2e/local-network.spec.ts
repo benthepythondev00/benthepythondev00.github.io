@@ -1,5 +1,7 @@
-import { expect } from '@playwright/test'
-import { test } from './local-network'
+import { test, expect } from '@playwright/test'
+import { installLocalNetwork } from './local-network'
+
+test.beforeEach(installLocalNetwork)
 
 for (const link of [
   {
