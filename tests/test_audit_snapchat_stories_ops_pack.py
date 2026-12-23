@@ -75,8 +75,20 @@ def page_html(public):
     return f'<div data-page="{html.escape(json.dumps({"props": {"product": public}}))}"></div>'
 
 
+COVER_URL = "https://public-files.gumroad.com/cover"
+ASSETS_BY_URL = {asset["url"]: ROOT / asset["path"] for asset in CFG["coverAssets"]}
+
+
+def asset_bytes(url: str) -> bytes:
+    if url in ASSETS_BY_URL:
+        return ASSETS_BY_URL[url].read_bytes()
+    if url == COVER_URL:
+        return (ROOT / CFG["coverAssets"][0]["path"]).read_bytes()
+    return b"png"
+
+
 def ok_get(url, headers=None, timeout=120, method="GET"):
-    return 200, {"Content-Type": "image/png"}, b"png"
+    return 200, {"Content-Type": "image/png"}, asset_bytes(url)
 
 
 def rewrite(replacements: dict[str, bytes]) -> bytes:
@@ -300,6 +312,60 @@ class AuditTest(unittest.TestCase):
         with mock.patch.object(A, "token", return_value="test-token"):
             self.assertEqual(A.download_seller_file({"url": "https://files.gumroad.com/attachments/x"}, get=ok), b"direct")
         self.assertEqual(len(calls), 1)
+
+    def test_live_cover_assets_must_match_reviewed_v2_artwork(self):
+        p = product()
+        public = public_page_data(p)
+        hero_url = CFG["coverAssets"][0]["url"]
+        preview_bytes = (ROOT / CFG["coverAssets"][1]["path"]).read_bytes()
+
+        def stale_hero(url, headers=None, timeout=120, method="GET"):
+            if url == hero_url:
+                return 200, {"Content-Type": "image/png"}, preview_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        findings = A.audit_listing(CFG, p, public, get=stale_hero)
+        self.assertTrue(any("does not match the reviewed V2 artwork" in finding for finding in findings))
+
+        def stale_cover(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 200, {"Content-Type": "image/png"}, preview_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        findings = A.audit_listing(CFG, p, public, get=stale_cover)
+        self.assertTrue(any("does not match the reviewed V2 hero artwork" in finding for finding in findings))
+
+    def test_config_cover_assets_match_committed_artwork(self):
+        cfg = A.load_config()
+        self.assertEqual(len(cfg["coverAssetUrls"]), 2)
+        self.assertEqual([a["role"] for a in cfg["coverAssets"]], ["hero", "preview"])
+        self.assertEqual([a["url"] for a in cfg["coverAssets"]], cfg["coverAssetUrls"])
+        for asset in cfg["coverAssets"]:
+            path = ROOT / asset["path"]
+            self.assertTrue(path.is_file())
+            self.assertEqual(A.hashlib.sha256(path.read_bytes()).hexdigest(), asset["sha256"])
+            self.assertEqual((asset["width"], asset["height"]), (2000, 2000))
+
+    def test_public_cover_falls_back_to_original_url_when_rendition_is_refused(self):
+        hero_bytes = (ROOT / CFG["coverAssets"][0]["path"]).read_bytes()
+        original_url = "https://public-files.gumroad.com/original.png"
+        p = product(covers=[{
+            "type": "image",
+            "url": COVER_URL,
+            "original_url": original_url,
+            "width": 670,
+            "height": 670,
+        }])
+        public = public_page_data(p, covers=p["covers"])
+
+        def get(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 403, {"Content-Type": "application/xml"}, b"<Error>AccessDenied</Error>"
+            if url == original_url:
+                return 200, {"Content-Type": "image/png"}, hero_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        self.assertEqual(A.audit_listing(CFG, p, public, get=get), [])
 
 
 if __name__ == "__main__":
