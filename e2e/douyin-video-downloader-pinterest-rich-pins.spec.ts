@@ -89,9 +89,10 @@ test.describe('Douyin Video & Downloader Ops Pack Pinterest Rich Pins', () => {
     const imgs = page.locator('#visual-catalog img');
     await expect(imgs).toHaveCount(3);
     for (let i = 0; i < 3; i++) {
-      await imgs.nth(i).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(150);
-      const box = await imgs.nth(i).evaluate((el: HTMLImageElement) => ({
+      const pin = imgs.nth(i);
+      await pin.scrollIntoViewIfNeeded();
+      await pin.evaluate((el: HTMLImageElement) => el.decode());
+      const box = await pin.evaluate((el: HTMLImageElement) => ({
         complete: el.complete,
         w: el.naturalWidth,
         h: el.naturalHeight,
