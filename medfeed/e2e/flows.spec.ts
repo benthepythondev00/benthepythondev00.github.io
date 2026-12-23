@@ -76,3 +76,44 @@ for(const width of [1440,390]){
     await expect(page.getByText('This link has expired.',{exact:false})).toBeVisible()
   })
 }
+
+test('all displayed tiers, intervals and attribution through checkout', async({page,context})=>{
+  await page.setViewportSize({width:390,height:844})
+  const matrix = [
+    ['starter','Starter',149,1490],
+    ['growth','Growth',349,3490],
+    ['pro','Pro',799,7990],
+  ] as const
+  for(const [code,name,monthly,annual] of matrix){
+    for(const period of ['month','year']){
+      await page.goto('/?gclid=qa-unique&utm_source=search&utm_medium=cpc&utm_campaign=feed&utm_term=npi&utm_content=one')
+      const session=await page.locator('body').getAttribute('data-session')
+      await context.clearCookies()
+      if(period==='year') await page.getByRole('button',{name:'Annual'}).click()
+      const price='$'+(period==='year'?annual:monthly).toLocaleString('en-US')
+      await expect(page.locator('[data-price='+code+']')).toHaveText(price+'/'+period)
+      await page.locator('[data-tier='+code+']').click()
+      await expect(page.locator('h1')).toHaveText('MedFeed '+name)
+      await expect(page.locator('.amount')).toHaveText(price+' per '+period)
+      await expect(page.getByText('Continue to Stripe')).toBeInViewport({ratio:1})
+      for(const [key,val] of Object.entries({sid:session!,gclid:'qa-unique',utm_source:'search',utm_medium:'cpc',utm_campaign:'feed',utm_term:'npi',utm_content:'one'})){
+        await expect(page.locator('input[name="'+key+'"]')).toHaveValue(val)
+      }
+    }
+  }
+})
+
+test('anonymous download, access gates and visible field definitions', async({page})=>{
+  await page.goto('/export?state=TX')
+  await expect(page.locator('h1')).toHaveText('Open your feed')
+  await page.goto('/sample')
+  const download=page.waitForEvent('download')
+  await page.getByText('Download CSV').click()
+  const records = fs.readFileSync(await (await download).path(),'utf8').trim().split(/\r?\n/)
+  expect(records).toHaveLength(26)
+  expect(records[0]).toContain('leie_checked,oig_flag')
+  expect(records[1]).toContain('2024,2525,734,212597.27')
+  await page.getByText('Read field definitions').click()
+  await expect(page.getByText('What should I verify?')).toBeVisible()
+  await expect(page.locator('main')).toContainText('A negative result does not establish eligibility')
+})

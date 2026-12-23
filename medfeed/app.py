@@ -10,6 +10,7 @@ import sqlite3
 import time
 from pathlib import Path
 
+import requests
 import stripe
 from flask import (
     Flask,
@@ -228,12 +229,31 @@ def events():
         "lead",
     ):
         abort(400)
+    if request.headers.get("X-IE-Probe") == "1" and not TEST:
+        return "", 204
     sid, attrs = visitor(body)
     with db():
         db().execute(
             "INSERT INTO events(sid,event,attribution) VALUES(?,?,?)",
             (sid, body["event"], json.dumps(attrs)),
         )
+    if not TEST and os.getenv("IE_DISABLE_FUNNEL_FORWARD") != "1":
+        endpoint = os.getenv("IE_FUNNEL_STEP_URL", "http://127.0.0.1:8796/api/funnel/step")
+        try:
+            response = requests.post(
+                endpoint,
+                timeout=1.5,
+                headers={"X-IE-Session": sid},
+                json={
+                    "product": "medfeed",
+                    "session_id": sid,
+                    "step": body["event"],
+                    "consent": body.get("consent") is not False,
+                },
+            )
+            response.raise_for_status()
+        except requests.RequestException:
+            log.warning("Funnel unavailable, retained event locally")
     return "", 204
 
 

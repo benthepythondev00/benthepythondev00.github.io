@@ -8,7 +8,7 @@ window.dataLayer = window.dataLayer || []
 function emit(event) {
   window.dataLayer.push({event,session_id:session})
   fetch('/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-IE-Session':session},
-    body:JSON.stringify({...context,event})}).catch(()=>{})
+    body:JSON.stringify({...context,event,consent:read('analytics')!=='decline'})}).catch(()=>{})
 }
 function attribute(link) {
   const url = new URL(link.href)

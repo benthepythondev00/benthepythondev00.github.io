@@ -346,6 +346,41 @@ class SiteTests(unittest.TestCase):
                     self.assertNotIn("provider account", page)
         self.assertEqual(self.db.execute("SELECT count(*) FROM usage").fetchone()[0], 0)
 
+    @patch("app.requests.post")
+    def test_telemetry_filters_probes_and_does_not_forward_click_ids(self, send):
+        event = {"event": "pricing_view", "sid": "test-funnel-record", "gclid": "private"}
+        with (
+            patch.object(app, "TEST", False),
+            patch.dict(os.environ, {"IE_DISABLE_FUNNEL_FORWARD": "0"}),
+        ):
+            self.client.post("/event", json=event, headers={"X-IE-Probe": "1"})
+            send.assert_not_called()
+            self.client.post("/event", json={**event, "consent": False})
+            self.assertFalse(send.call_args.kwargs["json"]["consent"])
+            self.assertNotIn("gclid", send.call_args.kwargs["json"])
+            self.assertEqual(send.call_args.kwargs["headers"]["X-IE-Session"], event["sid"])
+            send.side_effect = requests.Timeout()
+            self.assertEqual(self.client.post("/event", json=event).status_code, 204)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM events").fetchone()[0], 2)
+
+    @patch("app.stripe.checkout.Session.create")
+    def test_provider_checkout_refusal_and_retry(self, create):
+        form = {"plan": "starter", "email": "test@example.com", "sid": "test-funnel-record"}
+        with patch.object(app, "TEST", False), patch.object(app, "fresh", return_value=True):
+            for status in (401, 402, 403):
+                create.side_effect = app.stripe.StripeError(
+                    "private console refusal", http_status=status
+                )
+                response = self.client.post("/checkout", data=form)
+                self.assertIn("temporarily unavailable", response.text)
+                self.assertNotIn("private console", response.text)
+            self.assertEqual(self.db.execute("SELECT count(*) FROM subscriptions").fetchone()[0], 0)
+            create.side_effect = None
+            create.return_value = Mock(id="session", url="https://checkout.stripe.com/")
+            for _ in range(2):
+                self.assertEqual(self.client.post("/checkout", data=form).status_code, 303)
+            self.assertEqual(self.db.execute("SELECT count(*) FROM subscriptions").fetchone()[0], 1)
+
     def test_webhook_signature(self):
         raw = json.dumps(
             {
@@ -398,3 +433,51 @@ class IntegrationTests(unittest.TestCase):
             with patch("refresh.csv_stream", return_value=[]), self.assertRaises(ValueError):
                 refresh.publish(Path(work))
             self.assertEqual(snapshot.read_bytes(), b"previous")
+
+
+class SnapshotSmokeTests(unittest.TestCase):
+    def test_api_composes_three_real_schemas(self):
+        registry = {
+            "result_count": 1,
+            "results": [
+                {
+                    "number": 1003019092,
+                    "basic": {
+                        "status": "A",
+                        "first_name": "KRISTEN",
+                        "last_name": "HAWTHORNE",
+                        "last_updated": "2023-03-07",
+                    },
+                    "taxonomies": [{"primary": True, "desc": "Ophthalmology"}],
+                    "addresses": [{"address_purpose": "LOCATION", "city": "Austin", "state": "TX"}],
+                }
+            ],
+        }
+        cms = dict(
+            zip(refresh.COLUMNS, ("1003019092", "Ophthalmology", "2525", "734", "212597.27"))
+        )
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        feed.index_flags(db, [{"NPI": "9999999999"}], "2026-12-23")
+        with patch(
+            "feed.fetch", side_effect=[Mock(json=lambda: registry), Mock(json=lambda: [cms])]
+        ) as fetch:
+            self.assertEqual(feed.lookup(db, "1003019092"), feed.sample_rows()[0])
+            self.assertEqual(
+                fetch.call_args_list[1].kwargs["params"]["filter[Rndrng_NPI]"], "1003019092"
+            )
+
+    def test_paid_event_calls_reconciliation_with_latest_subscription(self):
+        db = billing.database(":memory:")
+        self.addCleanup(db.close)
+        billing.initialize(db)
+        obj = {"parent": {"subscription_details": {"subscription": "sub_qa"}}}
+        event = {"type": "invoice.paid", "data": {"object": obj}}
+        with (
+            patch("billing.stripe.Subscription.retrieve") as retrieve,
+            patch("billing.apply_event") as apply,
+        ):
+            retrieve.return_value.to_dict.return_value = {"id": "sub_qa"}
+            billing.handle_webhook(db, event, "test")
+            retrieve.assert_called_once_with("sub_qa", api_key="test")
+            apply.assert_called_once_with(db, event, {"id": "sub_qa"})
