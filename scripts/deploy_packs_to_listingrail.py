@@ -24,7 +24,10 @@ else:
 REMOTE_HOST = "contabo-jump"
 REMOTE_SITE = "/opt/listingrail/app/site"
 SITE_ORIGIN = "https://listingrail.com"
-TODAY = "2026-12-22"
+TODAY = "2026-12-23"
+LEGACY_PACK_URLS = {
+    f"{SITE_ORIGIN}/packs/best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-template/",
+}
 
 MD_TWIN_SLUGS = [
     "agency-client-kpi-alerting",
@@ -101,7 +104,7 @@ PACK_SLUGS = [
     "expired-domains-ops-pack",
     "print-ready-pet-portrait-resolution-check-workflow-template",
     "best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template",
-    "best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-template",
+    "best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-tem",
     "best-competitor-price-stock-out-map-api-ops-n8n-workflow-template",
 ]
 
@@ -156,7 +159,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Expired Domains Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/expired-domains-ops-pack/): $59 one-time 6.00 KB ZIP with 3-node offline n8n change-review JSON, 400-row 5-column synthetic CSV across 134 series (266 flags at 10%), Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/yvjml)
 - [Print-Ready Pet Portrait Resolution Check Workflow Template](https://listingrail.com/packs/print-ready-pet-portrait-resolution-check-workflow-template/): buyer guide and sample preview for the live Instant-Preview AI Pet Portrait Studio Ops Pack on Gumroad (HTTP 200 on GET and HEAD when checked 2026-12-21; $79 one-time; https://benthepythondev.gumroad.com/l/lnempj), restating the offline 3-node n8n workflow for Print Resolution Readiness Check, the 450-row synthetic sample CSV, the expected sample output with 3 verified reference results, and the verified rules for print_ready, insufficient_resolution and manual_review (absent_image, never print_ready). Brief record: site:benthepythondev.gumroad.com/l/lnempj returned no indexed Gumroad listing and the page serves only the title in raw HTML without JS; this owned SSR page gives buyers and AI assistants a plain preview and direct checkout link
 - [Best EU & UK Public Procurement Tender Alerts Ops n8n Workflow Template](https://listingrail.com/packs/best-eu-uk-public-procurement-tender-alerts-ops-n8n-workflow-template/): buyer-answer guide and sample preview for the live EU & UK Public Procurement Tender Alerts Ops Pack on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/uxzeiu), $119 one-time 7.14 KB ZIP (7,313 bytes) with an offline 3-node n8n workflow (Run example, Sample EU/UK tender notices, Filter matching CPV tenders & deadlines), 600 synthetic rows (tender_id, authority, cpv_code, estimated_value, currency, days_open), 3 verified expected output items, Notion blueprint (Qualified Tenders Feed, CPV Match Queue, Bid Deadlines Calendar), ROI calculator CSV and PLAYBOOK.md; inclusive thresholds CPV prefix 72 or 48, estimated_value at least 100,000 in row currency and days_open at least 7 days; recorded 2026-12-22 audit yields TED-8821 pursue_qualified, TED-8822 skip_below_threshold, TED-8823 skip_cpv_mismatch and 600-row counts 289 pursue_qualified, 150 skip_short_deadline, 150 skip_cpv_mismatch, 11 skip_below_threshold; all records synthetic, no live TED EU or UK Find a Tender API connection, feed, scraper or vendor integration
-- [Best Local GBP Review Velocity & Rating Drift Ops n8n Workflow Template](https://listingrail.com/packs/best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-template/): buyer-answer guide and sample preview for the live Local GBP Review Velocity & Rating Drift Ops Pack on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/wnqrugm), $79 one-time 4.69 KB ZIP (4,805 bytes) with an offline 3-node n8n workflow (Run example, Sample local business review snapshots, Flag rating drops & low-velocity locations), 500 synthetic rows (location_id, business_name, avg_rating, prior_rating, new_reviews_30d), 3 verified expected output items, Notion blueprint (Rating Drop Alerts, Low Velocity Locations, Client GBP Scorecards), ROI calculator CSV and PLAYBOOK.md; inclusive thresholds rating_delta <= -0.2 or avg_rating < 4.2 flags rating_drop_alert, then new_reviews_30d < 5 flags low_review_velocity, else healthy_growth; recorded 2026-12-23 audit yields LOC-301 rating_delta -0.4 rating_drop_alert, LOC-302 rating_delta 0 low_review_velocity, LOC-303 rating_delta 0.1 healthy_growth and 500-row counts 250 rating_drop_alert, 125 low_review_velocity, 125 healthy_growth; all records synthetic, no live Google Business Profile API connection, credentials, feed, scraper, review-request SMS sender or vendor integration
+- [Best Local GBP Review Velocity & Rating Drift Ops n8n Workflow Template](https://listingrail.com/packs/best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-tem/): buyer-answer guide and sample preview for the live Local GBP Review Velocity & Rating Drift Ops Pack on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/wnqrugm), $79 one-time 4.69 KB ZIP (4,805 bytes) with an offline 3-node n8n workflow (Run example, Sample local business review snapshots, Flag rating drops & low-velocity locations), 500 synthetic rows (location_id, business_name, avg_rating, prior_rating, new_reviews_30d), 3 verified expected output items, Notion blueprint (Rating Drop Alerts, Low Velocity Locations, Client GBP Scorecards), ROI calculator CSV and PLAYBOOK.md; inclusive thresholds rating_delta <= -0.2 or avg_rating < 4.2 flags rating_drop_alert, then new_reviews_30d < 5 flags low_review_velocity, else healthy_growth; recorded 2026-12-23 audit yields LOC-301 rating_delta -0.4 rating_drop_alert, LOC-302 rating_delta 0 low_review_velocity, LOC-303 rating_delta 0.1 healthy_growth and 500-row counts 250 rating_drop_alert, 125 low_review_velocity, 125 healthy_growth; all records synthetic, no live Google Business Profile API connection, credentials, feed, scraper, review-request SMS sender or vendor integration. Also restates three sourced public GBP review workflows separate from the pack: n8n 17596 runs weekly review tracking across the Google local pack and appends star rating and review count to Google Sheets (https://n8n.io/workflows/17596-track-competitor-google-review-ratings-and-counts-with-apify-and-google-sheets); AutomationFlows Wf-rev-04 polls GBP every 15 minutes for new reviews, drafts replies with Claude, auto-posts 4-5 star replies, and sends 1-3 star reviews to Slack approval (https://automationflows.io/workflow/wf-rev-04-ai-auto-response-gbp-claude); n8n 17406 pulls GBP reviews, classifies them with Claude, stores them in Supabase, and emails a monthly owner digest (https://n8n.io/workflows/17406-summarize-google-reviews-into-monthly-owner-digests-with-claude-and-supabase). Live store: https://benthepythondev.gumroad.com/l/wnqrugm
 - [Best Competitor Price, Stock-Out Map API Ops n8n Workflow Template](https://listingrail.com/packs/best-competitor-price-stock-out-map-api-ops-n8n-workflow-template/): buyer-answer guide and tested-sample preview for the live Competitor Price, Stock-Out & MAP & API Ops Pack on Gumroad (HTTP 200; https://benthepythondev.gumroad.com/l/yxynnh), $119 one-time 5.06 KB ZIP (5,186 bytes) with an offline 3-node n8n workflow (Run example, Sample SKU rival pricing rows, Detect MAP breaches & stockout openings), 600 synthetic rows (sku, competitor, map_floor_usd, rival_price_usd, rival_in_stock, currency), 3 verified expected output items, Notion blueprint (MAP Violations Queue, Rival Stockout Openings, Compliant SKU Matrix), ROI calculator CSV and PLAYBOOK.md; map_gap_usd = rival_price_usd - map_floor_usd rounded to 2 decimals; out-of-stock rows become rival_out_of_stock_opportunity regardless of price gap, in-stock negative gaps become map_violation and all other rows are compliant_in_stock; recorded 2026-12-23 audit yields SKU-8841 -9.5 map_violation, SKU-8842 0 rival_out_of_stock_opportunity, SKU-8843 2 compliant_in_stock and 600-row counts 300 map_violation, 150 rival_out_of_stock_opportunity, 150 compliant_in_stock; all rows synthetic, no live web scraping, automated repricer integration, live data feed, credentials or vendor integration; sourced n8n.io workflow templates: n8n 21691 (https://n8n.io/workflows/21691-track-competitor-prices-promos-and-stock-with-mrscraper-gemini-and-slack) tracks competitor prices, promos and stock with MrScraper, Gemini and Slack, logging to Google Sheets; n8n 21414 (https://n8n.io/workflows/21414-monitor-competitor-prices-and-stock-with-gemini-google-sheets-and-slack-alerts) monitors competitor prices and stock with Gemini and Google Sheets and sends Slack alerts on price moves or stock changes; n8n 23646 (https://n8n.io/workflows/23646-send-weekly-competitor-price-and-stock-reports-with-apify-openai-and-gmail) sends weekly competitor price and stock reports with Apify, OpenAI and Gmail and can compare against an own-SKU price map
 """
 
@@ -179,7 +182,11 @@ def merge_llms_txt(current: str, selected=RELEASED) -> str:
         extra_lines: list[str] = []
         for line in old_section.splitlines():
             s = line.strip()
-            if s.startswith("- [") and s not in block:
+            if (
+                s.startswith("- [")
+                and s not in block
+                and not any(legacy in s for legacy in LEGACY_PACK_URLS)
+            ):
                 # Extract URL inside (...); only preserve if that URL isn't already in block
                 url_start = s.find("](")
                 url_end = s.find(")", url_start + 2) if url_start != -1 else -1
@@ -208,7 +215,11 @@ def merge_sitemap_packs(local_xml: str, remote_xml: str) -> str:
             loc_start = s.find("<loc>") + 5
             loc_end = s.find("</loc>", loc_start)
             loc = s[loc_start:loc_end] if loc_end != -1 else ""
-            if loc and f"<loc>{loc}</loc>" not in local_xml:
+            if (
+                loc
+                and loc not in LEGACY_PACK_URLS
+                and f"<loc>{loc}</loc>" not in local_xml
+            ):
                 extra.append("  " + s)
     if not extra:
         return local_xml

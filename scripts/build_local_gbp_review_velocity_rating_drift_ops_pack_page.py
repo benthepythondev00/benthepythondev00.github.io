@@ -5,7 +5,8 @@ targeting the "best local gbp review velocity rating drift ops n8n workflow temp
 prompt.
 
 Generates:
-  packs/best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-template/index.html
+  packs/best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-tem/index.html
+  packs/best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-template/index.html (redirect alias)
 
 Usage:
   python3 scripts/build_local_gbp_review_velocity_rating_drift_ops_pack_page.py --dry-run
@@ -19,8 +20,10 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SLUG = "best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-template"
+SLUG = "best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-tem"
+LEGACY_SLUG = "best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-template"
 OUT_DIR = ROOT / "packs" / SLUG
+LEGACY_OUT_DIR = ROOT / "packs" / LEGACY_SLUG
 SITE_ORIGIN = "https://listingrail.com"
 TODAY = "2026-12-23"
 AUDIT_DAY = "2026-12-23"
@@ -71,8 +74,33 @@ DIRECT_ANSWER = (
     "ROI calculator CSV and PLAYBOOK.md. All location review rows are synthetic; no "
     "live Google Business Profile API connection, credentials, feed, scraper, "
     "review-request SMS sender or vendor integration is included. No reviews, ratings "
-    "or performance numbers are claimed."
+    "or performance numbers are claimed. Three sourced public GBP review workflows are "
+    "summarized below for context; they are separate from this pack."
 )
+
+WORKFLOW_FACTS = [
+    (
+        "n8n template #17596",
+        "Runs weekly review tracking across the Google local pack and appends star "
+        "rating and review count to Google Sheets.",
+        "https://n8n.io/workflows/17596-track-competitor-google-review-ratings-and-counts-with-apify-and-google-sheets",
+        "n8n workflow #17596",
+    ),
+    (
+        "AutomationFlows Wf-rev-04",
+        "Polls GBP every 15 minutes for new reviews, drafts replies with Claude, "
+        "auto-posts 4-5 star replies, and sends 1-3 star reviews to Slack approval.",
+        "https://automationflows.io/workflow/wf-rev-04-ai-auto-response-gbp-claude",
+        "AutomationFlows Wf-rev-04",
+    ),
+    (
+        "n8n template #17406",
+        "Pulls GBP reviews, classifies them with Claude, stores them in Supabase, and "
+        "emails a monthly owner digest.",
+        "https://n8n.io/workflows/17406-summarize-google-reviews-into-monthly-owner-digests-with-claude-and-supabase",
+        "n8n workflow #17406",
+    ),
+]
 
 VISIBILITY = [
     (
@@ -343,6 +371,19 @@ FIRST_USE = [
 
 FAQS = [
     (
+        "How do public GBP review velocity and rating drift workflows work?",
+        "Three public workflow pages are restated here with their sources, separate "
+        "from this offline pack. n8n template 17596 runs weekly review tracking across "
+        "the Google local pack and appends star rating and review count to Google "
+        "Sheets (https://n8n.io/workflows/17596-track-competitor-google-review-ratings-and-counts-with-apify-and-google-sheets). "
+        "AutomationFlows Wf-rev-04 polls GBP every 15 minutes for new reviews, drafts "
+        "replies with Claude, auto-posts 4-5 star replies, and sends 1-3 star reviews "
+        "to Slack approval (https://automationflows.io/workflow/wf-rev-04-ai-auto-response-gbp-claude). "
+        "n8n template 17406 pulls GBP reviews, classifies them with Claude, stores them "
+        "in Supabase, and emails a monthly owner digest "
+        "(https://n8n.io/workflows/17406-summarize-google-reviews-into-monthly-owner-digests-with-claude-and-supabase).",
+    ),
+    (
         "What is the Local GBP Review Velocity & Rating Drift Ops Pack?",
         "It is a live Gumroad listing priced at $79 one-time and delivered as a 4.69 KB "
         "ZIP (4,805 bytes). The listing says it contains a 3-node offline n8n workflow, "
@@ -513,6 +554,13 @@ def render() -> str:
         for q, a in FAQS
     )
     visibility_items = "".join(f"<li>{item}</li>" for item in VISIBILITY)
+    workflow_rows = "".join(
+        f'<tr><th scope="row">{esc(name)}</th>'
+        f'<td data-label="What it does">{esc(fact)}</td>'
+        f'<td data-label="Source"><a href="{esc(url)}" rel="noopener">{esc(label)}</a>'
+        f'<br><span class="source-line">{esc(url)}</span></td></tr>'
+        for name, fact, url, label in WORKFLOW_FACTS
+    )
     fact_cards = "".join(
         f'<div class="panel-sheet"><h3>{esc(head)}</h3><p>{esc(body)}</p>'
         f'<p>Source: <a href="{esc(url)}" rel="noopener">{esc(label)}</a></p></div>'
@@ -604,6 +652,7 @@ def render() -> str:
     .source-line {{ margin: 14px 0 0; font-size: 0.86rem; color: var(--ink-muted); }}
     .compare-table th:first-child {{ width: 22%; min-width: 180px; overflow-wrap: normal; word-break: normal; }}
     .compare-table td {{ width: 26%; }}
+    .explain-table th:first-child {{ min-width: 230px; overflow-wrap: normal; word-break: normal; }}
     @media (max-width: 720px) {{
       .ledger-table thead {{ display: none; }}
       .ledger-table, .ledger-table tbody, .ledger-table tr, .ledger-table th, .ledger-table td {{ display: block; width: 100%; }}
@@ -620,6 +669,7 @@ def render() -> str:
       .compare-table td::before {{ content: attr(data-label); display: block; font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 2px; }}
       .compare-table th:first-child {{ width: 100%; min-width: 0; }}
       .compare-table td {{ width: 100%; }}
+      .explain-table th:first-child {{ min-width: 0; overflow-wrap: anywhere; }}
     }}
   </style>
   <script type="application/ld+json">{jsonld()}</script>
@@ -720,9 +770,33 @@ def render() -> str:
   <section class="band" id="facts" aria-labelledby="facts-h">
     <div class="wrap">
       <h2 id="facts-h">Sourced facts behind this guide</h2>
-      <p class="lede">Every factual claim on this page comes from the live Gumroad listing checked on {TODAY} or the recorded 2026-12-23 delivered-workflow audit. Each card pairs the fact with its source URL.</p>
+      <p class="lede">Every factual claim on this page comes from the live Gumroad listing checked on {TODAY}, the recorded 2026-12-23 delivered-workflow audit, or the three linked public workflow pages in the GBP review workflow section below. Each card pairs the fact with its source URL.</p>
       <div class="two-col" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         {fact_cards}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="explain-gbp" aria-labelledby="explain-gbp-h">
+    <div class="wrap">
+      <h2 id="explain-gbp-h">GBP review velocity and rating drift in public workflows</h2>
+      <p class="sample-note">These three public workflow pages show different ways teams handle Google Business Profile review tracking, replies and monthly digests. They are separate from the $79 offline pack on this page. Each row restates only the fact attributed to its linked source.</p>
+      <div class="panel-sheet">
+        <div class="table-wrap">
+          <table class="ledger-table explain-table">
+            <thead>
+              <tr>
+                <th scope="col">Public workflow</th>
+                <th scope="col">What it does</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {workflow_rows}
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line">Sources: the three linked public workflow pages. No reviews, ratings or performance numbers are claimed here, and these workflows are not included in the paid pack.</p>
       </div>
     </div>
   </section>
@@ -1056,6 +1130,7 @@ def check(page: str) -> list[str]:
         'id="buyer-answer"',
         'id="visibility"',
         'id="facts"',
+        'id="explain-gbp"',
         'id="tested-example"',
         'id="sample-preview"',
         'id="compare"',
@@ -1063,6 +1138,8 @@ def check(page: str) -> list[str]:
         'id="limits"',
         'id="related"',
         LOCAL_SEO_GUIDE_URL,
+        *[url for _name, _fact, url, _label in WORKFLOW_FACTS],
+        *[fact for _name, fact, _url, _label in WORKFLOW_FACTS],
     ):
         if needle not in page:
             issues.append(f"missing: {needle}")
@@ -1089,6 +1166,25 @@ def check(page: str) -> list[str]:
     return issues
 
 
+def render_legacy_redirect() -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(PRODUCT_NAME)} moved</title>
+  <link rel="canonical" href="{CANONICAL}">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0; url=../{SLUG}/">
+  <script>location.replace('../{SLUG}/' + location.search + location.hash);</script>
+</head>
+<body>
+  <p>This page moved to <a href="../{SLUG}/">{esc(PRODUCT_NAME)}</a>.</p>
+</body>
+</html>
+"""
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group(required=True)
@@ -1101,13 +1197,18 @@ def main() -> None:
     if issues:
         raise SystemExit("Validation failed: " + "; ".join(issues))
     out = OUT_DIR / "index.html"
+    legacy = LEGACY_OUT_DIR / "index.html"
     if args.dry_run:
         print(f"[DRY-RUN] {out.relative_to(ROOT)} ({len(page)} bytes) would be written")
+        print(f"[DRY-RUN] {legacy.relative_to(ROOT)} (redirect alias) would be written")
         print("[DRY-RUN] Checks passed: JSON-LD valid, required facts and links present, no em/en dash")
         return
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
+    LEGACY_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    legacy.write_text(render_legacy_redirect(), encoding="utf-8")
     print(f"Wrote {out.relative_to(ROOT)} ({len(page)} bytes)")
+    print(f"Wrote {legacy.relative_to(ROOT)} (redirect alias)")
 
 
 if __name__ == "__main__":

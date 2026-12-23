@@ -16,6 +16,7 @@ import build_local_gbp_review_velocity_rating_drift_ops_pack_page as B  # noqa: 
 import deploy_packs_to_listingrail as D  # noqa: E402
 
 PAGE = ROOT / "packs" / B.SLUG / "index.html"
+LEGACY_PAGE = ROOT / "packs" / B.LEGACY_SLUG / "index.html"
 LLMS = ROOT / "packs" / "llms.txt"
 SITEMAP = ROOT / "packs" / "sitemap-packs.xml"
 STATS = ROOT / "config" / "local-gbp-review-velocity-ops-pack.json"
@@ -26,6 +27,20 @@ class LocalGbpReviewVelocityRatingDriftOpsPackPageTest(unittest.TestCase):
         text = PAGE.read_text(encoding="utf-8")
         self.assertEqual(text, B.render())
         self.assertEqual(B.check(text), [])
+        self.assertEqual(
+            B.SLUG,
+            "best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-tem",
+        )
+        self.assertEqual(
+            B.CANONICAL,
+            "https://listingrail.com/packs/best-local-gbp-review-velocity-rating-drift-ops-n8n-workflow-tem/",
+        )
+        self.assertEqual(
+            LEGACY_PAGE.read_text(encoding="utf-8"),
+            B.render_legacy_redirect(),
+        )
+        self.assertIn(f'<link rel="canonical" href="{B.CANONICAL}">', LEGACY_PAGE.read_text(encoding="utf-8"))
+        self.assertIn(f'url=../{B.SLUG}/', LEGACY_PAGE.read_text(encoding="utf-8"))
 
     def test_required_facts_sources_and_thresholds(self):
         text = PAGE.read_text(encoding="utf-8")
@@ -89,6 +104,12 @@ class LocalGbpReviewVelocityRatingDriftOpsPackPageTest(unittest.TestCase):
             B.GUMROAD_URL,
             B.GUMROAD_ROBOTS_URL,
             B.LOCAL_SEO_GUIDE_URL,
+            "Runs weekly review tracking across the Google local pack and appends star rating and review count to Google Sheets.",
+            "Polls GBP every 15 minutes for new reviews, drafts replies with Claude, auto-posts 4-5 star replies, and sends 1-3 star reviews to Slack approval.",
+            "Pulls GBP reviews, classifies them with Claude, stores them in Supabase, and emails a monthly owner digest.",
+            "https://n8n.io/workflows/17596-track-competitor-google-review-ratings-and-counts-with-apify-and-google-sheets",
+            "https://automationflows.io/workflow/wf-rev-04-ai-auto-response-gbp-claude",
+            "https://n8n.io/workflows/17406-summarize-google-reviews-into-monthly-owner-digests-with-claude-and-supabase",
         ):
             self.assertIn(needle, plain, f"missing: {needle}")
         for name, url, price, _covers, _diff in B.COMPETITORS:
@@ -110,6 +131,7 @@ class LocalGbpReviewVelocityRatingDriftOpsPackPageTest(unittest.TestCase):
             "Direct buyer answer",
             'id="visibility"',
             'id="facts"',
+            'id="explain-gbp"',
             'id="tested-example"',
             'id="sample-preview"',
             'id="compare"',
@@ -172,6 +194,7 @@ class LocalGbpReviewVelocityRatingDriftOpsPackPageTest(unittest.TestCase):
     def test_llms_sitemap_and_deploy_include_page(self):
         llms = LLMS.read_text(encoding="utf-8")
         self.assertIn(B.CANONICAL, llms)
+        self.assertNotIn(f"{D.SITE_ORIGIN}/packs/{B.LEGACY_SLUG}/", llms)
         self.assertIn(B.GUMROAD_URL, llms)
         for keyword in B.KEYWORDS:
             self.assertIn(keyword, llms)
@@ -179,6 +202,7 @@ class LocalGbpReviewVelocityRatingDriftOpsPackPageTest(unittest.TestCase):
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = {el.text for el in root.findall("sm:url/sm:loc", ns)}
         self.assertIn(B.CANONICAL, locs)
+        self.assertNotIn(f"{D.SITE_ORIGIN}/packs/{B.LEGACY_SLUG}/", locs)
         self.assertIn(B.SLUG, D.PACK_SLUGS)
         self.assertIn(B.CANONICAL, D.LLMS_BLOCK)
         self.assertIn(B.CANONICAL, D.expected_live_urls())
@@ -195,6 +219,21 @@ class LocalGbpReviewVelocityRatingDriftOpsPackPageTest(unittest.TestCase):
         )
         packs_sitemap = SITEMAP.read_text(encoding="utf-8")
         self.assertEqual(D.discovery_link_failures(llms, sitemap, packs_sitemap), [])
+        legacy = f"{D.SITE_ORIGIN}/packs/{B.LEGACY_SLUG}/"
+        old_llms = (
+            f"# Listingrail\n\n{D.LLMS_SECTION_START}\n\n"
+            f"- [Old]({legacy}): old\n"
+            "- [Sibling](https://listingrail.com/packs/sibling/): keep\n\n"
+            "## Optional\n- [Compare](https://listingrail.com/compare/)\n"
+        )
+        merged_llms = D.merge_llms_txt(old_llms)
+        self.assertNotIn(legacy, merged_llms)
+        self.assertIn("https://listingrail.com/packs/sibling/", merged_llms)
+        remote_packs = packs_sitemap.replace(
+            "</urlset>",
+            f'  <url><loc>{legacy}</loc><lastmod>2026-12-23</lastmod></url>\n</urlset>',
+        )
+        self.assertNotIn(legacy, D.merge_sitemap_packs(packs_sitemap, remote_packs))
         self.assertTrue(D.discovery_link_failures("# Listingrail\n", sitemap, packs_sitemap))
         self.assertTrue(D.discovery_link_failures(llms, "<sitemapindex/>", packs_sitemap))
         self.assertTrue(D.discovery_link_failures(llms, sitemap, "<urlset/>"))
