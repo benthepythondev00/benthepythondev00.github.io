@@ -172,6 +172,10 @@ A one-time $69 operations kit for PPC and performance marketing teams: an import
 - Buy on Gumroad: https://benthepythondev.gumroad.com/l/bdogoth?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=factory_bundles
 - Keywords: negative keyword list template, Google Ads negative keyword spreadsheet, n8n Google Ads workflow, Google Ads negative keyword automation, PPC audit checklist template, landing page CRO checklist template, negative keyword management Google Ads, search term report negative keywords, paid search negative keyword tool, n8n PPC reporting workflow
 
+## Related buyer guides
+
+- [Competitor Price, Stock-Out & MAP & API Ops Pack buyer guide](https://listingrail.com/packs/best-competitor-price-stock-out-map-api-ops-n8n-workflow-template/): $119 one-time offline 3-node n8n MAP-floor breach and rival stockout detector (Gumroad: https://benthepythondev.gumroad.com/l/yxynnh).
+
 ## Buying and setup
 
 - Every pack is a one-time purchase via Gumroad, the Merchant of Record, with no subscription or per-seat renewal.
