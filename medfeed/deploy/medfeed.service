@@ -1,0 +1,18 @@
+[Unit]
+Description=MedFeed provider service
+After=network-online.target
+[Service]
+User=medfeed
+WorkingDirectory=/srv/medfeed/app
+EnvironmentFile=/etc/medfeed.env
+ExecStart=/var/lib/medfeed/runtime/env/bin/python -m gunicorn --no-control-socket --bind unix:/run/medfeed/http.sock --umask 007 --threads 4 --timeout 85 app:app
+RuntimeDirectory=medfeed
+Group=www-data
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/medfeed
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

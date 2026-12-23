@@ -1,0 +1,17 @@
+[Unit]
+Description=MedFeed %i
+After=network-online.target
+[Service]
+Type=oneshot
+User=medfeed
+WorkingDirectory=/srv/medfeed/app
+EnvironmentFile=/etc/medfeed.env
+ExecStart=/var/lib/medfeed/runtime/env/bin/python %i.py
+UMask=0077
+Nice=15
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/medfeed

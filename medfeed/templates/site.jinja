@@ -1,0 +1,139 @@
+{% set titles={'home':'NPI lookup, Medicare utilization and OIG data','method':'Provider data sources and field definitions','sample':'Austin provider data sample CSV','account':'Your provider feed','checkout':'Start your feed','payment':'Test checkout','privacy':'Privacy and data use'} %}
+{% set base=terms.starter %}
+{% set desc="Look up a US provider by NPI, review " ~ year ~ " Medicare totals and check for possible OIG matches. Download a free sample. Managed feeds from $" ~ base.amount ~ "/month." %}
+{% if view=='sample' %}{% set desc="Download 25 Austin provider records as CSV with NPI, specialty, " ~ year ~ " Medicare payments, services and OIG review flags. See the fields before subscribing." %}
+{% elif view=='method' %}{% set desc="Learn how MedFeed joins NPPES to CMS provider totals, interprets missing data and flags possible matches for verification in the official OIG search." %}
+{% elif view!='home' %}{% set desc=titles[view] ~ " for the MedFeed US healthcare provider data service." %}{% endif %}
+{% set faq=[
+ ("What does a provider record include?", "MedFeed pairs the NPI registry’s practice location with " ~ year ~ " Original Medicare service counts, beneficiaries and payments. A separate field shows possible matches in the federal exclusion file."),
+ ("Does a missing match mean the provider is eligible?", "No. Many OIG records lack an NPI. Names, spelling and states can change. Verify identity through OIG’s online search before making any decision."),
+ ("How often does the feed change?", "We rebuild weekly from NPPES releases and the latest full OIG file. OIG replaces its file monthly. Medicare totals describe one calendar year and do not update weekly.") ] %}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ titles[view] }} | MedFeed</title>
+<meta name="description" content="{{ desc }}">
+<meta property="og:title" content="{{ titles[view] }} | MedFeed">
+<meta property="og:image" content="{{ origin }}/static/preview.png"><meta property="og:image:alt" content="MedFeed lookup beside an Austin provider sample">
+<meta property="og:description" content="{{ desc }}"><meta property="og:type" content="website">
+<meta property="og:url" content="{{ origin }}{{ '/' if view=='home' else request.path }}">
+<link rel="canonical" href="{{ origin }}{{ '/' if view=='home' else request.path }}">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/static/style.css">
+{% if view=='home' %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"WebApplication","name":"MedFeed","url":origin,"description":desc,"operatingSystem":"Web","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":base.amount,"priceCurrency":"USD","name":"Starter monthly"}}|tojson }}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q,a in faq %}{{ {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}|tojson }}{{ "," if not loop.last }}{% endfor %}]}</script>
+{% elif view=='sample' %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Dataset","name":titles[view],"description":"A fixed sample of 25 Austin Medicare provider records joined with NPPES and OIG screening indicators. Verify possible matches through OIG.","creator":{"@type":"Organization","name":"Listingrail"},"datePublished":rows[0].leie_checked,"url":origin+"/sample","distribution":{"@type":"DataDownload","contentUrl":origin+"/sample.csv","encodingFormat":"text/csv"}}|tojson }}</script>
+{% endif %}
+</head>
+<body data-view="{{ view }}" data-session="{{ sid }}" data-attribution='{{ attrs|tojson }}' data-qa="{{ 'yes' if qa else 'no' }}">
+<header><div class="wrap mast"><a class="brand" href="/"><img src="/static/mark.svg" width="36" height="36" alt="">MedFeed</a>
+<nav><a href="/sample">Sample</a><a href="/method">Sources</a><a href="/#pricing">Pricing</a><a href="/account">Sign in</a></nav></div></header>
+<main>
+{% if view=='home' %}
+<section class="hero"><div class="wrap split">
+<div class="intro">
+<h1>Look up a US healthcare provider</h1>
+<p>Enter an NPI to see practice details, Medicare payments and possible OIG exclusions in one record.</p>
+<form action="/lookup" id="lookup"><label for="npi">National Provider Identifier</label>
+<div class="search"><input id="npi" name="npi" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" autocomplete="off" placeholder="10-digit NPI" value="{{ npi|default('') }}" required><button>Look up</button></div></form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<div class="actions"><a class="primary" data-buy href="/checkout?plan=starter">Start feed for ${{ base.amount }}/mo</a>
+<a href="/sample" >View sample CSV</a></div>
+</div>
+{% if record %}
+<article class="record" id="record">
+<div class="tab">{{ 'Lookup result' if npi else 'Sample record' }}</div>
+<div class="paper">
+<div class="recordhead"><div><h2>{{ record.name }}</h2><p>{{ record.specialty }}</p></div><strong>{{ record.city }}, {{ record.state }}</strong></div>
+<dl><div><dt>NPI</dt><dd>{{ record.npi }}</dd></div><div><dt>NPPES updated</dt><dd>{{ record.nppes_updated }}</dd></div></dl>
+<h3>Medicare utilization in {{ record.medicare_year }}</h3>
+{% if record.services is not none %}
+<dl><div><dt>Services</dt><dd>{{ '{:,}'.format(record.services) }}</dd></div><div><dt>Beneficiaries</dt><dd>{{ '{:,}'.format(record.beneficiaries) }}</dd></div>
+<div><dt>Medicare payments</dt><dd>${{ '{:,.2f}'.format(record.payment_usd|float) }}</dd></div></dl>
+{% else %}<p>No provider total reported for this NPI.</p>{% endif %}
+<div class="review"><h3>OIG exclusion review</h3><p>{{ record.oig_flag }}. Checked {{ record.leie_checked }}.</p>
+<a target="_blank" rel="noopener" href="https://exclusions.oig.hhs.gov/">Verify identity with OIG</a></div>
+</div></article>
+{% else %}<article class="record"><div class="tab">Lookup result</div><div class="paper"><h2>No record to show</h2><p>{{ error }}</p><a href="/sample">Explore the sample instead</a></div></article>{% endif %}
+</div></section>
+<div class="wrap"><section class="guide"><h2>Before you use the data</h2>
+<div>{% for q,a in faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+<a href="/method">See field definitions and matching rules</a></div></section>
+<section id="pricing"><h2>Choose your provider feed</h2>
+<p>Export by state and specialty. Annual billing includes two months free. Cancel renewal in your account.</p>
+<div class="toggle" role="group" aria-label="Billing period"><button type="button" aria-pressed="true" data-period="">Monthly</button><button type="button" data-period="_annual" aria-pressed="false">Annual</button></div>
+{% for key,t in plans.items() %}
+<div class="price"><h3>{{ t.name }}</h3><p>{{ '{:,} rows per month'.format(t.rows) if t.rows else 'Unlimited rows under fair use' }}<br>CSV{{ ' and REST API' if t.api else '' }}</p>
+<strong data-price="{{ key }}">${{ t.monthly }}/month</strong><a data-buy data-tier="{{ key }}" href="/checkout?plan={{ key }}">Choose {{ t.name }}</a></div>
+{% endfor %}
+<p class="fine">A row counts each time you export it. Fair use covers your team’s internal analysis and excludes redistribution or resale. Each request can return up to 10,000 rows.</p>
+</section>
+<section class="guide"><h2>How MedFeed compares</h2><div><p><a href="https://www.definitivehc.com/pricing" target="_blank" rel="noopener">Definitive Healthcare</a> offers a custom quote. <a href="https://www.alphasophia.com/pricing" target="_blank" rel="noopener">Alpha Sophia</a> offers all-payer insights on request. <a href="https://www.careprecise.com/" target="_blank" rel="noopener">CarePrecise</a> offers downloadable databases.</p>
+<p>MedFeed starts at ${{ base.amount }} per month for a narrower dataset. You can inspect the <a href="/sample">Austin sample</a> before you subscribe. It covers Original Medicare only.</p></div></section>
+{% if not qa %}<div id="updates"></div><script src="https://income.146-59-68-85.nip.io/api/public/capture/widget.js" data-business="medfeed" data-mode="inline" data-target="#updates" data-magnet="provider-data-updates" data-headline="MedFeed release notes" data-subtext="Get an email when provider data changes." data-cta="Subscribe to updates" defer></script>{% endif %}
+</div>
+{% elif view=='sample' %}
+<section class="wrap inner"><h1>Austin provider sample</h1>
+<p>{{ rows|length }} providers in the {{ year }} Medicare file, joined by NPI with registry records and checked against the OIG file on {{ rows[0].leie_checked }}. This fixed sample is for evaluating the fields. Use a fresh lookup for research.</p>
+<div class="actions"><a class="primary" href="/sample.csv" download>Download CSV</a><a href="/method">Read field definitions</a></div>
+<table><thead><tr><th>Provider and NPI</th><th>Specialty</th><th>Services</th><th>Medicare payments</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><a href="/lookup?npi={{ row.npi }}">{{ row.name }}</a><br>{{ row.npi }}</td><td>{{ row.specialty }}</td><td>{{ '{:,}'.format(row.services) }}</td><td>${{ '{:,.2f}'.format(row.payment_usd|float) }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% elif view=='method' %}
+<section class="wrap inner prose"><h1>How to read a provider record</h1>
+<p>Listingrail joins federal records for US staffing and medical sales teams. The <a href="/sample">Austin CSV</a> shows the fields as they appear in an export.</p>
+<h2>Who is the provider?</h2>
+<p>The <a href="https://npiregistry.cms.hhs.gov/api-page" target="_blank" rel="noopener">NPPES registry</a> supplies the name, practice city, state and last update. A 10-digit NPI identifies an individual or organization. An NPI does not establish licensure. A move since the Medicare reporting year can change the state in your export.</p>
+<p>Lookups query the registry directly. The managed file joins active providers from <a href="https://download.cms.gov/nppes/NPI_Files.html" target="_blank" rel="noopener">NPPES monthly and weekly files</a> to the Medicare provider file. An active provider without a reported Medicare total can appear in lookup but will be absent from the export.</p>
+<h2>What did Medicare pay?</h2>
+<p>The <a href="https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider" target="_blank" rel="noopener">CMS provider file</a> reports {{ year }} Original Medicare fee-for-service activity. Services count billable units. Beneficiaries count distinct people within one provider’s totals. Adding beneficiary counts across providers can count a person twice.</p>
+<p>Payments are Medicare’s payments in US dollars. They exclude patient contributions. A missing row means there is no published figure here. The specialty comes from CMS when available and otherwise from the registry’s primary taxonomy.</p>
+<h2>What should I verify?</h2>
+<p>We compare the NPI against the <a href="https://oig.hhs.gov/exclusions/leie-database-supplement-downloads/" target="_blank" rel="noopener">OIG List of Excluded Individuals and Entities</a>. Where an exclusion has no usable NPI, we compare first and last name or organization name plus state, ignoring case and punctuation. This can miss aliases or flag people with the same name.</p>
+<p>Every possible match needs review. Verify identity in the <a href="https://exclusions.oig.hhs.gov/" target="_blank" rel="noopener">official OIG search</a> using the identifiers OIG requires. Never send those identifiers to MedFeed. A negative result does not establish eligibility.</p>
+<p>MedFeed is independent. CMS, HHS and OIG do not sponsor or endorse this service.</p></section>
+{% elif view=='privacy' %}
+<section class="wrap inner prose"><h1>Privacy and data use</h1><p>We send a lookup NPI to the federal registry and CMS. Enter public provider identifiers only. We do not request patient information, birth dates or Social Security numbers.</p>
+<p>We store account email, plan, billing references and usage on our server. Stripe collects payment details and Resend delivers account mail. Sign-in links expire in 15 minutes. Unfinished checkouts expire after 48 hours. We remove canceled account records after 90 days.</p>
+<p>We keep session events and campaign fields for 90 days. Google Tag Manager runs only if you allow it. The optional email signup sends your address to Listingrail’s subscription service until you unsubscribe.</p>
+<div class="actions"><button id="analytics">Allow analytics</button><button id="decline">Decline analytics</button></div><p id="choice" role="status"></p>
+<p>For access, corrections or deletion, email <a href="mailto:hello@listingrail.com">hello@listingrail.com</a>.</p></section>
+{% else %}
+<section class="wrap inner form">
+{% if view in ('checkout','payment') %}
+<h1>MedFeed {{ plan.name }}</h1><p class="amount">${{ '{:,}'.format(plan.amount) }} per {{ plan.interval }}</p>
+<p>{{ '{:,} rows per month'.format(plan.rows) if plan.rows else 'Unlimited rows for internal use' }} by CSV{{ ' and REST API' if plan.api else '' }}. {{ 'Two months free with annual prepayment.' if plan.interval=='year' }} Renews each {{ plan.interval }} until canceled.</p>
+{% if view=='checkout' %}
+<form method="post" id="purchase"><input type="hidden" name="plan" value="{{ plan.code }}">
+<label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+<button>Continue to Stripe</button></form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<a href="/#pricing">Compare plans</a>
+{% else %}<p>Test payment for {{ email }}</p><form method="post"><button>Simulate payment</button></form>{% endif %}
+{% elif not user %}
+<h1>Open your feed</h1>
+{% if sent %}<p>If this email has an active subscription, a sign-in link will arrive shortly. It expires in 15 minutes.</p>
+{% if login %}<a href="{{ login }}">Open test email link</a>{% endif %}
+{% else %}
+{% if request.args.get('welcome') %}<p>Thanks for subscribing. Request your sign-in link below once payment clears.</p>{% endif %}
+{% if request.args.get('expired') %}<p>This link has expired. Request a new one.</p>{% endif %}
+<form method="post"><label for="email">Subscription email</label><input type="email" autocomplete="email" name="email" id="email" required><button>Email my sign-in link</button></form>{% endif %}
+{% else %}
+<h1>{{ plan.name }} feed</h1><p>Signed in as {{ user.email }}</p>
+{% for key,msg in [('empty','No records matched. Try another state or specialty.'),('limit','You reached your monthly allowance. Try fewer rows.'),('portal','Test billing portal'),('unavailable','Billing is temporarily unavailable.')] %}{% if request.args.get(key) %}<p role="status">{{ msg }}</p>{% endif %}{% endfor %}
+<form action="/export"><label for="state">State abbreviation</label><input id="state" name="state" required pattern="[a-zA-Z]{2}" maxlength="2" placeholder="TX">
+<label for="specialty">CMS specialty, optional</label><input name="specialty" id="specialty" placeholder="Ophthalmology">
+<label for="limit">Rows per file</label><input type="number" id="limit" name="limit" min="1" max="10000" value="1000">
+<label for="after">Continue after NPI, optional</label><input id="after" name="after" pattern="[0-9]{10}"><button>Export CSV</button></form>
+{% if plan.api %}<form method="post" action="/key"><button>Replace API key</button></form>
+{% if api_key %}<p>Save this key now. You will only see it once.</p><code>{{ api_key }}</code>{% endif %}
+<p>Send your key in the Authorization header as a Bearer token to <code>GET /v1/providers?state=TX&amp;limit=100</code>. Use the last returned NPI as the next request’s <code>after</code> parameter.</p>{% endif %}
+<form method="post" action="/portal"><button>Manage billing</button></form>
+<form method="post" action="/logout"><button>Sign out</button></form>
+{% endif %}</section>
+{% endif %}
+</main>
+<footer><div class="wrap"><span>Powered by Listingrail — listingrail.com</span><a href="/privacy">Privacy and analytics</a></div></footer>
+<script id="terms" type="application/json">{{ terms|tojson }}</script><script src="/static/app.js"></script>
+</body></html>
