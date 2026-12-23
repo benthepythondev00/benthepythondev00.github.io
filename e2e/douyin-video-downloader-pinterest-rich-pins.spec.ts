@@ -1,8 +1,69 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { test, expect } from '@playwright/test';
 
 const PRODUCT_PATH = '/packs/douyin-video-downloader-ops-pack/';
 const GUIDE_PATH = '/packs/douyin-video-downloader-ops-pack/guide/';
-const GUMROAD_URL = 'https://benthepythondev.gumroad.com/l/uandnc';
+const pack = JSON.parse(fs.readFileSync(path.join(__dirname, '../config/douyin-video-downloader-ops-pack.json'), 'utf8'));
+const GUMROAD_URL = pack.checkoutUrl;
+const shots = process.env.SCREENSHOT_DIR || 'test-results/screens';
+
+test.beforeEach(async ({ page }) => {
+  await page.route('https://www.googletagmanager.com/**', route => route.fulfill({ status: 204 }));
+});
+
+for (const width of [375, 390, 430, 768, 1024, 1440]) {
+  test(`@live V2 sample, guide and purchase limits at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
+    await page.goto(PRODUCT_PATH);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('.delivery')).toContainText(`$${pack.priceUsd} USD once`);
+    await expect(page.locator('.delivery')).toContainText('One ZIP means V1 only');
+    const checkout = page.getByRole('link', { name: 'Check files on Gumroad' });
+    await expect(checkout).toBeInViewport({ ratio: 1 });
+    await expect(checkout).toHaveAttribute('href', GUMROAD_URL);
+    const rows = page.locator('.track');
+    await expect(rows).toHaveCount(3);
+    const capture = async (step: string) => {
+      await page.screenshot({path: path.join(shots, `douyin-${step}-${width}.png`)});
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    };
+    await capture('product');
+    for (const [i, reason] of ['pass all checks', 'MP4 or MOV', "owner's permission"].entries()) {
+      const row = rows.nth(i);
+      await expect(row).toHaveAttribute('data-result', pack.sampleExpectedOutput[i].checklist_status);
+      await row.locator('summary').click();
+      await expect(row.locator('p')).toBeVisible();
+      await expect(row.locator('p')).toContainText(reason);
+    }
+    await page.locator('.clip-review').scrollIntoViewIfNeeded();
+    await capture('decisions');
+    await page.getByRole('link', {name: 'Read the V2 guide'}).click();
+    await expect(page).toHaveURL(new RegExp(GUIDE_PATH + '$'));
+    await expect(page.locator('main')).toContainText(pack.workflowFilename);
+    await expect(page.locator('main')).toContainText('265 export-ready clips, 68 format issues and 67 exclusions');
+    await capture('guide');
+    await page.getByRole('link', {name: 'Go to the V1 instructions'}).click();
+    await expect(page.locator('#v1')).toBeInViewport();
+  });
+}
+
+test('V2 sample CSV and attributed checkout link', async ({page}) => {
+  await page.goto(PRODUCT_PATH + '?gclid=qa-test&utm_source=pinterest&utm_medium=visual_pin&utm_campaign=douyin');
+  const download = page.waitForEvent('download');
+  await page.locator('.clip-review a[download]').click();
+  const csv = fs.readFileSync(await (await download).path(), 'utf8').trim().split(/\r?\n/);
+  expect(csv).toEqual(['clip_id,owner_permission,format,duration_sec,export_status',
+    'CLIP-01,authorized,mp4,45,ready', 'CLIP-02,authorized,flv,30,ready', 'CLIP-03,unknown,mp4,20,ready']);
+  await page.reload();
+  await page.route(GUMROAD_URL + '**', route => route.fulfill({status: 204}));
+  const request = page.waitForRequest(GUMROAD_URL + '**');
+  await page.getByRole('link', {name: 'Check files on Gumroad'}).click();
+  const target = new URL((await request).url());
+  expect(Object.fromEntries(target.searchParams)).toMatchObject({
+    gclid: 'qa-test', utm_source: 'pinterest', utm_medium: 'visual_pin', utm_campaign: 'douyin'
+  });
+});
 
 test.describe('Douyin Video & Downloader Ops Pack Pinterest Rich Pins', () => {
   test('Product Rich Pin page renders cleanly, simulator & ROI compute, sample CSV downloads, tabs switch, and attribution propagates', async ({ page }) => {
@@ -11,7 +72,7 @@ test.describe('Douyin Video & Downloader Ops Pack Pinterest Rich Pins', () => {
 
     await page.goto(`${PRODUCT_PATH}?gclid=test_dy_59&utm_source=pinterest&utm_medium=visual_pin&utm_campaign=douyin-video-downloader-ops-pack`);
 
-    await expect(page.locator('h1')).toContainText('Review Douyin metric swings offline in n8n');
+    await expect(page.locator('h1')).toContainText('Check Douyin clips before export');
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'product');
     await expect(page.locator('meta[property="product:price:amount"]')).toHaveAttribute('content', '59.00');
     await expect(page.locator('meta[property="product:price:currency"]')).toHaveAttribute('content', 'USD');
@@ -97,7 +158,7 @@ test.describe('Douyin Video & Downloader Ops Pack Pinterest Rich Pins', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(GUIDE_PATH);
 
-    await expect(page.locator('h1')).toContainText('3-node offline n8n setup guide');
+    await expect(page.locator('h1')).toContainText('Douyin clip export guide');
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
     await expect(page.locator('meta[name="pinterest-rich-pin"]')).toHaveAttribute('content', 'true');
 

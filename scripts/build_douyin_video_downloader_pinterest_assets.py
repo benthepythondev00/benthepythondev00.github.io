@@ -28,6 +28,7 @@ import argparse
 import csv
 import hashlib
 import html
+import io
 import json
 import os
 import subprocess
@@ -55,16 +56,23 @@ SAMPLE_URL = f"{CANONICAL}{SAMPLE_FILENAME}"
 STARTER_REPO_URL = "https://github.com/benthepythondev00/oss-douyin-video-downloader-ops-pack"
 APIFY_ACTOR_URL = "https://apify.com/benthepythondev/douyin-video-scraper"
 GUMROAD_STOREFRONT = "https://benthepythondev.gumroad.com/"
-GUMROAD_URL = "https://benthepythondev.gumroad.com/l/uandnc"
+PACK = json.loads((ROOT / "config" / f"{SLUG}.json").read_text(encoding="utf-8"))
+GUMROAD_URL = PACK["checkoutUrl"]
 GTM_ID = "GTM-PQG7BMFT"
 TODAY = "2026-12-17"
 PUBLISHED_ISO = "2026-12-17T00:00:00Z"
 
 BRAND = "benthepythondev"
-PRODUCT_NAME = "Douyin Video & Downloader Ops Pack"
-PRICE_USD = 59
-PRICE_STR = "59.00"
-ZIP_BYTES = 6123
+PRODUCT_NAME = PACK["name"]
+PRICE_USD = PACK["priceUsd"]
+PRICE_STR = f"{PRICE_USD:.2f}"
+V2 = PACK["refreshArchive"]
+CLIP_SAMPLE = "sample_clips.csv"
+V2_DESCRIPTION = (
+    "Preview the offline n8n checklist for Douyin clips. Compare recorded permission, format, duration "
+    "and export status on three synthetic clips. No downloader or live data is included."
+)
+ZIP_BYTES = PACK["originalArchive"]["bytes"]
 ZIP_SIZE = "5.98 KB"
 WORKFLOW_BYTES = 2744
 SAMPLE_CSV_BYTES = 40161
@@ -303,7 +311,7 @@ COMPETITORS: list[tuple[str, str, str, str, str, str]] = [
         "$59 once",
         "$59",
         "3-node n8n JSON + 400-row CSV + Notion + ROI CSV",
-        "Dev and media ops teams running offline metric change triage and Notion alert views with zero seat rent",
+        "Media teams reviewing their own records offline",
         "Offline template pack only; bring your own n8n instance and CSV data source",
     ),
     (
@@ -340,51 +348,59 @@ COMPETITORS: list[tuple[str, str, str, str, str, str]] = [
     ),
 ]
 
-FAQS: list[tuple[str, str]] = [
-    (
-        "What exact files ship inside douyin-video-downloader-ops-pack.zip?",
-        "The verified 6,123-byte (5.98 KB) ZIP archive contains five files: douyin-video-downloader-ops-pack_workflow.json "
-        "(2,744 bytes, 3 connected n8n nodes with runnable JavaScript validation and diff logic), "
-        "douyin-video-downloader-ops-pack_sample_400.csv (40,161 bytes, 400 synthetic rows across 134 series), "
-        "NOTION_TEMPLATE.md (Master Dashboard outline for Table, Pipeline, and Alerts views), "
-        "douyin-video-downloader-ops-pack_calculator.csv (477 bytes, formula-enabled Excel and Google Sheets ROI workbook), "
-        "and PLAYBOOK.md (1,259 bytes, 5-step rollout guide).",
-    ),
-    (
-        "Does the paid Ops Pack scrape Douyin or download videos automatically?",
-        "No. The $59 pack is strictly an offline change-review workflow, synthetic test dataset, Notion blueprint, "
-        "and ROI calculator. It does not scrape Douyin, hold credentials, download media files, or bundle any data license. "
-        "Not affiliated with ByteDance or Douyin. For local JSON/CSV normalization and curl download manifests, use our "
-        "free MIT douyin_ops.py CLI; for live public post collection, connect a separate data source such as the Apify "
-        "Douyin Video Scraper actor.",
-    ),
-    (
-        "Which columns and validation rules does the 3-node n8n workflow enforce?",
-        "Node 3 (Flag material changes) requires a non-empty id, a strictly positive numeric metric_value, a currency code, "
-        "and a parseable ISO-8601 captured_at timestamp. Rows are grouped by [id, currency] and sorted chronologically. "
-        "If two rows share an exact timestamp with different metric_value numbers, the node throws 'Conflicting observations "
-        "at one time' and halts the run rather than silently corrupting alert ratios.",
-    ),
-    (
-        "How many rows get flagged when running the full 400-row sample CSV at 10%?",
-        "The 400-row synthetic CSV contains 133 complete 3-point series (each rising +10.00% then falling -25.45%) plus "
-        "one single-point series (douyin-video-downloader-ops-pack-0134) that proves single observations produce zero false "
-        "alerts. At the default minimumPercent = 10 threshold, Node 3 emits 266 flagged rows (133 upward spikes and 133 drops).",
-    ),
-    (
-        "How does the free MIT douyin_ops.py CLI work alongside the $59 Gumroad pack?",
-        "The free MIT starter repository (github.com/benthepythondev00/oss-douyin-video-downloader-ops-pack) ships "
-        "douyin_ops.py, a standard-library Python 3.11+ CLI that normalizes Apify Douyin JSON or flat CSV exports, "
-        "deduplicates post IDs, tracks new/changed posts with state fingerprints, generates POSIX curl download scripts, "
-        "and serves a local read-only JSON API. The $59 pack adds the ready-to-import 3-node n8n workflow, 400-row schema "
-        "test CSV, Notion Master Dashboard outline, formula ROI workbook, and quickstart playbook.",
-    ),
-    (
-        "How are payment, EU VAT, and delivery handled at checkout?",
-        "Checkout is a one-time $59 USD payment processed by Gumroad as Merchant of Record. Gumroad calculates and remits "
-        "EU VAT and US sales tax automatically and unlocks the instant 5.98 KB ZIP download right after payment.",
-    ),
+FAQS = [
+    ("Which ZIP should I open?",
+     "Check the Gumroad file count before buying. One ZIP is the original V1 metric tracker alone. "
+     "For clip checks, look for two ZIPs and open the one starting with V2. It contains an n8n workflow, "
+     "400 synthetic clips in CSV, expected output JSON, a Notion outline, a calculator and a setup guide."),
+    ("Does the pack download videos?",
+     "No. It works with records you supply. It cannot grant permission, inspect video files, scrape Douyin "
+     "or connect to a live account."),
+    ("What passes the V2 checks?",
+     "Each clip needs an ID, recorded authorization, MP4 or MOV format, a duration above zero and at most "
+     "3,600 seconds, and a status of ready or completed. Missing permission excludes the clip."),
+    ("What does checkout cost?",
+     f"Gumroad lists the pack at ${PRICE_USD} USD once, plus applicable tax. Check the total before paying. "
+     "You supply your own n8n installation."),
 ]
+
+
+def clip_sample_csv() -> str:
+    """The built-in example only. The 400-row inventory stays in the archive."""
+    stream = io.StringIO()
+    writer = csv.DictWriter(stream, fieldnames=PACK["datasetColumns"], lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(PACK["sampleRows"])
+    return stream.getvalue()
+
+
+def clip_review() -> str:
+    """Use the verified fixture for both the readable result and the duration scale."""
+    labels = {
+        "authorized_and_valid": ("Export ready", "The permission and file details pass all checks."),
+        "unsupported_format": ("Format issue", "Supply an MP4 or MOV file and check it again."),
+        "unknown_usage_rights": ("Excluded", "Confirm the owner's permission before using this clip."),
+    }
+    tracks = []
+    for row, output in zip(PACK["sampleRows"], PACK["sampleExpectedOutput"], strict=True):
+        title, reason = labels[output["reason"]]
+        seconds = row["duration_sec"]
+        tracks.append(f"""
+          <details class="track" data-result="{output['checklist_status']}">
+            <summary>
+              <span>{row['clip_id']}</span>
+              <span class="timeline" style="--length:{seconds / 60:.4%}">{row['format'].upper()} / {seconds}s</span>
+              <strong>{title}</strong>
+            </summary>
+            <p>Permission is {row['owner_permission']}. Export status is {row['export_status']}. {reason}</p>
+          </details>""")
+    return f"""
+        <div class="sim-panel clip-review" id="sample" data-ui="clip-review">
+          <h2>V2 sample results</h2>
+          <p>Open a clip to see why it passed or failed.</p>
+{''.join(tracks)}
+          <a href="{CLIP_SAMPLE}" download>Download three sample records (CSV)</a>
+        </div>"""
 
 
 def sha256_file(path: Path) -> str:
@@ -1138,13 +1154,8 @@ def _build_product_jsonld() -> str:
                 "@id": f"{CANONICAL}#product",
                 "name": PRODUCT_NAME,
                 "sku": SLUG,
-                "mpn": "DOUYIN-OPS-PACK-V1",
                 "category": "Software > Business & Productivity Software > Workflow Automation Templates",
-                "description": (
-                    "Offline manual change-review kit for dev-data and short-video ops teams: 3-node importable "
-                    "n8n JSON workflow, 400-row 5-column synthetic CSV across 134 series, Notion Master Dashboard "
-                    "outline (Table, Pipeline, Alerts), formula-enabled ROI CSV, and setup playbook. $59 one-time ZIP."
-                ),
+                "description": V2_DESCRIPTION,
                 "image": [f"{CANONICAL}{p['stem']}.png" for p in PIN_SPECS],
                 "brand": {"@type": "Brand", "name": BRAND},
                 "offers": {
@@ -1163,7 +1174,6 @@ def _build_product_jsonld() -> str:
                 "name": f"{PRODUCT_NAME} (n8n JSON + MIT douyin_ops.py Companion)",
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "Cross-platform (n8n, Excel, Google Sheets, Notion, Python 3.11+)",
-                "softwareVersion": "1.0",
                 "url": CANONICAL,
                 "downloadUrl": GUMROAD_URL,
                 "offers": {
@@ -1177,12 +1187,8 @@ def _build_product_jsonld() -> str:
             {
                 "@type": "TechArticle",
                 "@id": f"{CANONICAL}#article",
-                "headline": f"{PRODUCT_NAME}: Offline 3-Node n8n Change-Review Kit & 400-Row CSV Schema",
-                "description": (
-                    "Complete technical breakdown of the 5.98 KB Douyin Video & Downloader Ops Pack ZIP, "
-                    "live browser threshold and conflict simulator, verified Dec 2026 Year-1 SaaS cost benchmark, "
-                    "and free MIT douyin_ops.py CLI companion."
-                ),
+                "headline": f"{PRODUCT_NAME} V2 clip export checklist",
+                "description": V2_DESCRIPTION,
                 "datePublished": PUBLISHED_ISO,
                 "dateModified": PUBLISHED_ISO,
                 "author": {"@id": f"{SITE_ORIGIN}/#author"},
@@ -1245,12 +1251,8 @@ def _build_article_jsonld() -> str:
             {
                 "@type": "Article",
                 "@id": f"{GUIDE_CANONICAL}#article",
-                "headline": "3-Node Offline n8n Setup Guide for Douyin Video & Downloader Ops Pack",
-                "description": (
-                    "Step-by-step rollout guide to import the 3-node n8n JSON workflow, verify +10% and -25.45% "
-                    "change flags offline, configure timestamp conflict guards, connect Notion views, and normalize "
-                    "Douyin exports with the free MIT douyin_ops.py CLI."
-                ),
+                "headline": "V2 clip export guide for Douyin Video & Downloader Ops Pack",
+                "description": V2_DESCRIPTION,
                 "datePublished": PUBLISHED_ISO,
                 "dateModified": PUBLISHED_ISO,
                 "author": {"@id": f"{SITE_ORIGIN}/#author"},
@@ -1261,7 +1263,7 @@ def _build_article_jsonld() -> str:
             {
                 "@type": "TechArticle",
                 "@id": f"{GUIDE_CANONICAL}#tech-article",
-                "headline": "3-Node Offline n8n Setup Guide for Douyin Video & Downloader Ops Pack",
+                "headline": "V2 clip export guide for Douyin Video & Downloader Ops Pack",
                 "proficiencyLevel": "Beginner",
                 "dependencies": "n8n Community or Cloud, optional Python 3.11+ for free MIT douyin_ops.py CLI",
                 "datePublished": PUBLISHED_ISO,
@@ -1276,8 +1278,17 @@ def _build_article_jsonld() -> str:
     return json.dumps(graph, indent=2)
 
 
-def _shared_css() -> str:
-    return """
+def _shared_css(prefix: str = "") -> str:
+    return f"""
+  @font-face {{
+    font-family: 'Bricolage Grotesque'; font-weight: 200 800; font-display: swap;
+    src: url('{prefix}bricolage-grotesque.woff2') format('woff2');
+  }}
+  @font-face {{
+    font-family: 'Plus Jakarta Sans'; font-weight: 200 800; font-display: swap;
+    src: url('{prefix}plus-jakarta-sans.woff2') format('woff2');
+  }}
+""" + """
   :root {
     --ground: #F7F8FA;
     --surface: #FFFFFF;
@@ -1297,7 +1308,6 @@ def _shared_css() -> str:
     --dark-muted: #C2CBD9;
     --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
     --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -1309,7 +1319,6 @@ def _shared_css() -> str:
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
   ::selection { background: var(--accent); color: #FFFFFF; }
   a { color: var(--accent-dark); text-underline-offset: 3px; }
@@ -1375,8 +1384,7 @@ def _shared_css() -> str:
   /* Hero */
   .hero-band {
     padding: 40px 0 64px;
-    background-image: radial-gradient(#D5DCE6 1px, transparent 1px);
-    background-size: 24px 24px;
+    background: var(--ground);
     border-bottom: 2px solid var(--line-strong);
   }
   .hero-grid {
@@ -1404,16 +1412,50 @@ def _shared_css() -> str:
     max-width: 60ch; margin: 0 0 24px;
   }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-  .fact-strip {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px; background: var(--line-strong); border: 2px solid var(--line-strong);
+  /* Each sample track uses the same one-minute scale. */
+  .clip-review { padding: clamp(16px, 2vw, 32px); }
+  .clip-review h2 { margin: 0; }
+  .clip-review > p { margin: 6px 0 20px; color: var(--ink-muted); }
+  .clip-review > a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; }
+  .track { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes reveal-track {
+      from { transform: translateX(-6px); opacity: .7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .track summary > * { animation: reveal-track 220ms ease-out backwards; }
+    .track .timeline { animation-delay: 50ms; }
+    .track strong { animation-delay: 100ms; }
   }
-  .fact-cell { background: var(--surface); padding: 14px 16px; }
-  .fact-cell strong {
-    display: block; font-family: var(--font-display); font-size: 1.25rem;
-    font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums;
+  .track summary {
+    display: grid; grid-template-columns: auto 1fr auto 16px; gap: 12px;
+    align-items: center; padding: 18px 0; cursor: pointer; font-weight: 600;
   }
-  .fact-cell span { display: block; font-size: 0.85rem; color: var(--ink-muted); margin-top: 2px; }
+  .track summary::after { content: "+"; font-size: 1.3rem; text-align: center; }
+  .track[open] summary::after { content: "−"; }
+  .track summary:hover, .track[open] summary { color: var(--accent-dark); }
+  .track summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .track summary::-webkit-details-marker { display: none; }
+  .track p { margin: 0 0 16px; }
+  .timeline { background: var(--surface-tint); padding: 6px 8px; position: relative; color: var(--ink); }
+  .timeline::after { content: ""; position: absolute; inset: auto auto 0 0; width: var(--length); height: 4px; background: var(--ink-muted); }
+  [data-result="export_ready"] .timeline::after { background: var(--ok-ink); }
+  [data-result="format_issue"] .timeline::after { background: var(--accent); }
+  .track strong { width: 7em; }
+  .delivery { max-width: 62ch; }
+  .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: white; }
+  [id] { scroll-margin-top: 100px; }
+  .guide-step, .panel-head, .foot-links, .feed-bar { overflow-wrap: anywhere; }
+  .guide-step code { white-space: normal; }
+  .guide-step pre code { white-space: pre; }
+  .guide-step a, .guide-aside > a, .section-intro a { display: inline-block; min-height: 24px; }
+  .band .sim-panel { margin-bottom: 32px; }
+  @media (max-width: 600px) {
+    .track summary { grid-template-columns: auto 1fr 16px; gap: 8px; }
+    .track strong { width: auto; text-align: right; }
+    .track .timeline { grid-area: 2 / 1 / 3 / -1; }
+    .nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+  }
 
   /* Live Simulator Panel (data-ui) */
   .sim-panel {
@@ -1422,7 +1464,7 @@ def _shared_css() -> str:
   .sim-bar {
     background: var(--dark-bg); color: var(--dark-ink);
     padding: 13px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+    font-size: 0.82rem; font-weight: 700;
   }
   .sim-bar .sig { color: #FF758F; }
   .sim-controls {
@@ -1439,14 +1481,14 @@ def _shared_css() -> str:
     font-family: var(--font-body); font-size: 0.92rem; color: var(--ink);
   }
   .sim-status {
-    padding: 12px 18px; font-family: var(--font-mono); font-size: 0.85rem;
+    padding: 12px 18px; font-size: 0.85rem;
     font-weight: 700; border-bottom: 1px solid var(--line);
     display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
   .sim-error {
     margin: 14px 18px; padding: 12px 14px;
     background: var(--accent-soft); color: var(--accent-dark);
-    font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700;
+    font-size: 0.84rem; font-weight: 700;
     border: 1.5px solid var(--accent);
   }
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -1459,23 +1501,24 @@ def _shared_css() -> str:
     padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top;
   }
   table.data-table tr:last-child td { border-bottom: 0; }
-  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .mono { font-variant-numeric: tabular-nums; }
   .num { text-align: right; white-space: nowrap; }
   .flag-pill {
     display: inline-block; padding: 2px 8px; font-family: var(--font-mono);
-    font-size: 0.8rem; font-weight: 700; border-radius: 2px;
+    font-size: 0.875rem; font-weight: 700; border-radius: 2px;
   }
   .flag-up { background: var(--ok-bg); color: var(--ok-ink); }
   .flag-down { background: var(--accent-soft); color: var(--accent-dark); }
 
   /* Sections */
-  section.band { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section.band { padding: 72px 0; }
+  #v2 { background: var(--surface); }
   section.band.tinted { background: var(--surface-tint); }
   section.band.dark { background: var(--dark-bg); color: var(--dark-ink); border-bottom-color: #263042; }
   section.band.dark h2, section.band.dark h3 { color: var(--dark-ink); }
   section.band.dark p { color: var(--dark-muted); }
   section.band.dark a { color: #FF8DA2; }
-  .section-intro { max-width: 68ch; color: var(--ink-muted); margin: 0 0 32px; }
+  .section-intro { max-width: 60ch; color: var(--ink-muted); margin: 0 0 32px; }
 
   /* Visual Catalog Gallery */
   .pin-grid {
@@ -1500,10 +1543,9 @@ def _shared_css() -> str:
   .pin-links a { font-size: 0.86rem; font-weight: 700; }
   .feed-bar {
     margin-top: 26px; padding: 16px 20px; background: var(--surface);
-    border: 1.5px solid var(--line-strong);
     display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
   }
-  .feed-bar code { font-family: var(--font-mono); font-size: 0.86rem; }
+  .feed-bar code { font-size: 0.86rem; }
 
   /* ZIP Artifact Inspector */
   .inspector-box { background: var(--surface); border: 2px solid var(--line-strong); }
@@ -1523,7 +1565,6 @@ def _shared_css() -> str:
   .tab-panel { padding: 20px; }
   .tab-panel[hidden] { display: none; }
   p code, li code {
-    font-family: var(--font-mono);
     font-size: 0.88em;
     background: var(--surface-tint);
     padding: 1px 5px;
@@ -1533,7 +1574,7 @@ def _shared_css() -> str:
   .guide-grid > * { min-width: 0; }
   .code-block {
     margin: 0; padding: 16px; background: #10141C; color: #EEF2F8;
-    font-family: var(--font-mono); font-size: 0.83rem; line-height: 1.55;
+    font-size: 0.83rem; line-height: 1.55;
     overflow-x: auto; max-width: 100%; max-height: 380px;
   }
   .panel-head {
@@ -1558,15 +1599,15 @@ def _shared_css() -> str:
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
     margin-bottom: 18px;
   }
-  .roi-kpi { background: var(--dark-surface); padding: 16px; border: 1px solid #2D374A; }
-  .roi-kpi span { display: block; font-size: 0.8rem; color: var(--dark-muted); }
+  .roi-kpi { background: var(--dark-surface); padding: 16px; }
+  .roi-kpi span { display: block; font-size: 0.875rem; color: var(--dark-muted); }
   .roi-kpi strong {
     display: block; margin-top: 6px; font-family: var(--font-display);
     font-size: 1.55rem; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums;
   }
   .roi-kpi.highlight strong { color: #7CE3B0; }
   .formula-note {
-    font-family: var(--font-mono); font-size: 0.83rem; color: var(--dark-muted);
+    font-size: 0.83rem; color: var(--dark-muted);
     margin: 0; line-height: 1.55;
   }
 
@@ -1621,6 +1662,7 @@ def _shared_css() -> str:
     background: var(--surface); border: 2px solid var(--line-strong); padding: 22px;
     position: sticky; top: 88px;
   }
+  .reference-heading { margin-top: 24px; }
   .guide-aside img { width: 100%; height: auto; aspect-ratio: 2 / 3; display: block; border: 1px solid var(--line); }
 
   @media (max-width: 960px) {
@@ -1631,11 +1673,18 @@ def _shared_css() -> str:
   }
   @media (max-width: 600px) {
     header.site-nav { position: static; }
-    .wrap { width: min(1240px, 100% - 24px); }
     .hero-band { padding: 28px 0 44px; }
     section.band { padding: 48px 0; }
-    .fact-strip, .sim-controls, .roi-inputs, .roi-kpi-row { grid-template-columns: minmax(0, 1fr); }
-    .nav-links { gap: 12px; }
+    .sim-controls, .roi-inputs, .roi-kpi-row { grid-template-columns: minmax(0, 1fr); }
+    .nav-links { gap: 4px 10px; justify-content: space-between; width: 100%; }
+    .nav-links a { flex: none; }
+    .nav-inner { gap: 0; padding-bottom: 0; }
+    .nav-links .btn-primary { display: none; }
+    .nav-links a[href="#visual-catalog"] { display: none; }
+    .guide-shell { padding-top: 0; }
+    .hero-actions .btn { flex: 1 1 auto; padding: 0 12px; }
+    .crumbs { padding-top: 12px; }
+    .hero-grid { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -1701,8 +1750,8 @@ def build_product_html() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Douyin Video &amp; Downloader Ops Pack ($59) | n8n Change Kit</title>
-  <meta name="description" content="Offline 3-node n8n change-review workflow, 400-row synthetic CSV across 134 series, Notion 3-view dashboard blueprint, and formula ROI workbook for $59 once.">
+  <title>{html.escape(PRODUCT_NAME)} (${PRICE_USD}) | V2 clip checklist</title>
+  <meta name="description" content="{V2_DESCRIPTION}">
   <link rel="canonical" href="{CANONICAL}">
   <link rel="alternate" type="text/markdown" href="{MD_URL}" title="Markdown version">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -1713,8 +1762,8 @@ def build_product_html() -> str:
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="Listingrail">
   <meta property="og:url" content="{CANONICAL}">
-  <meta property="og:title" content="Douyin Video &amp; Downloader Ops Pack: 3-Node n8n Workflow, 400-Row CSV &amp; Notion Kit ($59)">
-  <meta property="og:description" content="Run offline change detection in n8n with zero credentials, validate 400 synthetic CSV observations across 134 series, and map alerts to Notion for $59 one-time.">
+  <meta property="og:title" content="Douyin Video &amp; Downloader Ops Pack: 3-Node n8n Workflow, 400-Row CSV &amp; Notion Kit (${PRICE_USD})">
+  <meta property="og:description" content="{V2_DESCRIPTION}">
   <meta property="og:image" content="{CANONICAL}{PIN_SPECS[0]['stem']}.png">
   <meta property="og:image:secure_url" content="{CANONICAL}{PIN_SPECS[0]['stem']}.png">
   <meta property="og:image:type" content="image/png">
@@ -1731,11 +1780,9 @@ def build_product_html() -> str:
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Douyin Video &amp; Downloader Ops Pack ($59 Once)">
-  <meta name="twitter:description" content="3-node offline n8n change-review JSON, 400-row CSV, Notion blueprint, and formula ROI CSV. Verified 5.98 KB instant ZIP.">
+  <meta name="twitter:title" content="Douyin Video &amp; Downloader Ops Pack (${PRICE_USD} Once)">
+  <meta name="twitter:description" content="{V2_DESCRIPTION}">
   <meta name="twitter:image" content="{CANONICAL}{PIN_SPECS[0]['stem']}.png">
-
-  {_font_head()}
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>
@@ -1754,12 +1801,12 @@ def build_product_html() -> str:
     <div class="wrap nav-inner">
       <a class="wordmark" href="{SITE_ORIGIN}/packs/"><span class="rec-dot" aria-hidden="true"></span>Listingrail Ops Packs</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#visual-catalog">Visual Catalog</a>
-        <a href="#inspector">Inside the ZIP</a>
-        <a href="#roi">ROI Model</a>
-        <a href="#compare">Cost Benchmark</a>
-        <a href="{GUIDE_CANONICAL}">Setup Guide</a>
-        <a class="btn btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Buy Pack ($59)</a>
+        <a href="guide/">Setup guide</a>
+        <a href="#inspector">V1 files</a>
+        <a href="#roi">Calculator</a>
+        <a href="#compare">Costs</a>
+        <a href="#visual-catalog">V1 examples</a>
+        <a class="btn btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">View on Gumroad</a>
       </nav>
     </div>
   </header>
@@ -1778,39 +1825,63 @@ def build_product_html() -> str:
     <section class="hero-band">
       <div class="wrap hero-grid">
         <div>
-          <h1>Review Douyin metric swings offline in n8n</h1>
+          <h1>Check Douyin clips before export</h1>
           <p class="lead">
-            The Douyin Video &amp; Downloader Ops Pack is a verified 5.98 KB digital kit for dev-data and short-video
-            ops teams. Import the 3-node n8n JSON workflow with zero API keys, validate 400 synthetic CSV observations
-            across 134 series, organize flagged swings in Notion, and calculate team payback for $59 one-time via Gumroad.
+            Preview the V2 n8n workflow. It checks recorded permission, file format, duration and export status
+            offline. It never downloads video or grants usage rights.
           </p>
-          <div class="hero-actions" style="align-items:center;">
-            <a class="btn btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get the $59 Ops Pack on Gumroad</a>
-            <a class="btn btn-secondary" href="{SAMPLE_FILENAME}" download="{SAMPLE_FILENAME}">Download 12-row sample CSV</a>
-          </div>
-          <p style="margin:-12px 0 22px;font-size:0.92rem;color:var(--ink-muted);">
-            Prefer to verify the n8n workflow first? <a href="{GUIDE_CANONICAL}" style="font-weight:700;">Read the 3-node offline setup guide</a>.
-          </p>
-          <div class="fact-strip" aria-label="Verified package facts">
-            <div class="fact-cell">
-              <strong>$59 once</strong>
-              <span>Gumroad MoR (EU VAT handled)</span>
-            </div>
-            <div class="fact-cell">
-              <strong>5 files / 5.98 KB</strong>
-              <span>6,123 B ZIP, instant download</span>
-            </div>
-            <div class="fact-cell">
-              <strong>400 rows / 134 IDs</strong>
-              <span>266 flags at 10% threshold</span>
-            </div>
+          <p class="delivery"><strong>${PRICE_USD} USD once, plus applicable tax.</strong>
+            Check the file count on Gumroad. One ZIP means V1 only. For the clip checklist, look for two ZIPs
+            and open V2 first.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Check files on Gumroad</a>
+            <a class="btn btn-secondary" href="guide/">Read the V2 guide</a>
           </div>
         </div>
+{clip_review()}
+      </div>
+    </section>
 
+    <section class="band" id="v2">
+      <div class="wrap">
+        <h2>Inside the V2 preview</h2>
+        <p class="section-intro">The {V2['bytes']:,}-byte V2 ZIP contains six files. Run the three-node workflow
+          manually and compare the results with the expected JSON. The setup guide explains how to load the
+          separate CSV, build the Notion views and use the calculator.</p>
+        <p class="section-intro">Of 400 synthetic records, 265 pass, 68 have a format issue and 67 lack verified
+          permission. The workflow checks the values you supply. Review the underlying rights yourself.</p>
+      </div>
+    </section>
+
+    <section class="band" id="visual-catalog">
+      <div class="wrap">
+        <h2>V1 reference sheets</h2>
+        <p class="section-intro">These original examples cover metric changes and costs. Use the V2 guide for clip checks.</p>
+        <div class="pin-grid">
+          {pins_html}
+        </div>
+        <div class="feed-bar">
+          <div><strong>Catalog Feeds:</strong> ready for Pinterest Merchant Catalog ingestion and verification</div>
+          <div class="pin-links">
+            <a href="pinterest-catalog.csv"><code>pinterest-catalog.csv</code></a>
+            <a href="catalog.xml"><code>catalog.xml</code></a>
+            <a href="pinterest-catalog.json"><code>pinterest-catalog.json</code></a>
+            <a href="{MD_URL}"><code>{SLUG}.md</code></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band tinted" id="inspector">
+      <div class="wrap">
+        <h2>Original V1 files</h2>
+        <p class="section-intro">The original {ZIP_BYTES:,}-byte ZIP tracks changes in metrics.
+          The V1 columns and thresholds do not apply to V2 clips.
+          <a href="{SAMPLE_FILENAME}" download="{SAMPLE_FILENAME}">Download the 12-row V1 sample CSV</a>.</p>
         <div class="sim-panel" data-ui="change-review-simulator" aria-label="Live 3-node n8n Change-Review Simulator">
           <div class="sim-bar">
-            <span>Node 3: Flag material changes</span>
-            <span class="sig">LIVE BROWSER RULE CHECK</span>
+            <span>V1 metric simulator</span>
+            <span class="sig">Local example</span>
           </div>
           <div class="sim-controls">
             <div class="field">
@@ -1847,38 +1918,6 @@ def build_product_html() -> str:
             </table>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="band" id="visual-catalog">
-      <div class="wrap">
-        <h2>Pinterest Rich Pins and 2:3 visual search catalog</h2>
-        <p class="section-intro">
-          Every visual asset below is rendered at 1400x2100 PNG (2:3 vertical Pinterest ratio) with an optimized
-          1000x1500 WebP preview and indexed in machine-readable CSV, RSS/XML, and JSON catalog feeds.
-        </p>
-        <div class="pin-grid">
-          {pins_html}
-        </div>
-        <div class="feed-bar">
-          <div><strong>Catalog Feeds:</strong> ready for Pinterest Merchant Catalog ingestion and verification</div>
-          <div class="pin-links">
-            <a href="pinterest-catalog.csv"><code>pinterest-catalog.csv</code></a>
-            <a href="catalog.xml"><code>catalog.xml</code></a>
-            <a href="pinterest-catalog.json"><code>pinterest-catalog.json</code></a>
-            <a href="{MD_URL}"><code>{SLUG}.md</code></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band tinted" id="inspector">
-      <div class="wrap">
-        <h2>Inspect every file inside the 6,123-byte ZIP before you buy</h2>
-        <p class="section-intro">
-          Review the exact n8n JSON nodes, synthetic CSV column headers, Notion Master Dashboard views, ROI spreadsheet
-          formulas, and quickstart instructions shipped inside <code>douyin-video-downloader-ops-pack.zip</code>.
-        </p>
 
         <div class="inspector-box" data-inspector>
           <div class="tab-bar" role="tablist" aria-label="ZIP artifact tabs">
@@ -1934,11 +1973,11 @@ def build_product_html() -> str:
 
     <section class="band" id="roi">
       <div class="wrap">
-        <h2>Raw-grid ROI formula workbench</h2>
+        <h2>Estimate time savings</h2>
         <p class="section-intro">
           Mirrors the exact formulas inside <code>douyin-video-downloader-ops-pack_calculator.csv</code>: cell
           <code>C6 = C2*C4/60</code> and cell <code>C7 = C6*C3-C5</code>. Defaults are loaded with the playbook's
-          600-record worked example; enter your own team assumptions below.
+          600-record V1 example. Enter your own measurements below.
         </p>
 
         <div class="roi-grid">
@@ -1972,7 +2011,7 @@ def build_product_html() -> str:
                 <strong id="roi-out-net">$600</strong>
               </div>
               <div class="roi-kpi highlight">
-                <span>Year-1 net (after $59)</span>
+                <span>Year-1 net (after ${PRICE_USD})</span>
                 <strong id="roi-out-yr1">$7,141</strong>
               </div>
             </div>
@@ -1987,11 +2026,11 @@ def build_product_html() -> str:
 
     <section class="band tinted" id="compare">
       <div class="wrap">
-        <h2>Year-1 cost benchmark against live monitoring suites</h2>
+        <h2>First-year costs</h2>
         <p class="section-intro">
           Pricing below was checked live on December 17, 2026 across n8n, Brand24, and Sprout Social. Pick hosted SaaS
-          if you want a managed social inbox or multi-platform crawler; pick this $59 kit when you own your CSV exports
-          and want local, auditable change rules with zero recurring seat fees.
+          if you want a managed social inbox or multi-platform crawler; pick this ${PRICE_USD} kit when you own your CSV exports
+          and want to run checks locally.
         </p>
         <div class="table-scroll" style="background:#FFFFFF;border:2px solid #10141C;">
           <table class="data-table">
@@ -2015,18 +2054,18 @@ def build_product_html() -> str:
 
     <section class="band" id="limits">
       <div class="wrap">
-        <h2>Scope limits and open-source companion tools</h2>
+        <h2>What you need to supply</h2>
         <p class="section-intro">
-          Clear boundaries save buyer time. Here is exactly what the $59 pack does not include, plus our free MIT CLI
+          Clear boundaries save buyer time. Here is exactly what the ${PRICE_USD} pack does not include, plus our free MIT CLI
           and optional public collector if you want end-to-end Douyin ingest.
         </p>
         <div class="split-2">
           <div class="plain-panel">
-            <h3>Explicit limits of the $59 ZIP</h3>
+            <h3>Explicit limits of the ${PRICE_USD} ZIP</h3>
             <ul>
               <li><strong>No live Douyin scraping or downloads inside the ZIP:</strong> All 400 CSV rows are synthetic schema test records. The n8n workflow makes zero external HTTP calls until you connect your own CSV reader or feed.</li>
               <li><strong>Independent third-party kit:</strong> Douyin is a trademark of ByteDance Ltd. This workflow kit is not affiliated with, endorsed by, or connected to ByteDance or Douyin.</li>
-              <li><strong>Same-unit series discipline:</strong> Node 3 compares consecutive timestamps inside each <code>[id, currency]</code> pair and halts on conflicting values at identical timestamps.</li>
+              <li><strong>V1 metrics only.</strong> Node 3 compares consecutive timestamps inside each <code>[id, currency]</code> pair and halts on conflicting values at identical timestamps.</li>
             </ul>
           </div>
           <div class="plain-panel">
@@ -2034,7 +2073,7 @@ def build_product_html() -> str:
             <ul>
               <li><strong>Free MIT starter CLI (<a href="{STARTER_REPO_URL}" target="_blank" rel="noopener noreferrer">oss-douyin-video-downloader-ops-pack</a>):</strong> Zero-dependency Python 3.11+ tool (<code>douyin_ops.py</code>) that normalizes Apify JSON or flat CSV exports, deduplicates post IDs, tracks content fingerprints with <code>monitor</code>, generates POSIX <code>curl</code> download scripts with <code>plan</code>, and serves a local read-only JSON API.</li>
               <li><strong>Optional live Apify collector (<a href="{APIFY_ACTOR_URL}" target="_blank" rel="noopener noreferrer">douyin-video-scraper</a>):</strong> If you need fresh public Douyin post metadata to feed into <code>douyin_ops.py</code> and this n8n pack, run the separate Apify actor and export JSON or CSV.</li>
-              <li><strong>Ready to roll out?</strong> Follow the <a href="{GUIDE_CANONICAL}">3-node offline n8n setup guide</a> or get the complete ZIP on <a href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Gumroad ($59 one-time)</a>.</li>
+              <li><strong>Ready to roll out?</strong> Follow the <a href="{GUIDE_CANONICAL}">3-node offline n8n setup guide</a> or get the complete ZIP on <a href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Gumroad (${PRICE_USD} one-time)</a>.</li>
             </ul>
           </div>
         </div>
@@ -2045,7 +2084,7 @@ def build_product_html() -> str:
       <div class="wrap">
         <h2>Technical questions and answers</h2>
         <p class="section-intro">
-          Direct specifications verified against the live Gumroad package (<code>/l/uandnc</code>) and delivered archive.
+          Check which archive you have before choosing a sample.
         </p>
         <div class="faq-list">
           {faq_html}
@@ -2063,10 +2102,10 @@ def build_product_html() -> str:
         </div>
         <div class="foot-links">
           <a href="{SITE_ORIGIN}/packs/">All Ops Packs</a>
-          <a href="{GUIDE_CANONICAL}">Setup Guide</a>
+          <a href="guide/">Setup guide</a>
           <a href="{MD_URL}">Markdown Twin</a>
           <a href="{STARTER_REPO_URL}" target="_blank" rel="noopener noreferrer">MIT CLI Repo</a>
-          <a href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Gumroad Checkout ($59)</a>
+          <a href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Gumroad Checkout (${PRICE_USD})</a>
           <a href="{SITE_ORIGIN}/privacy/">Privacy</a>
           <a href="{SITE_ORIGIN}/terms/">Terms</a>
         </div>
@@ -2079,7 +2118,13 @@ def build_product_html() -> str:
   </footer>
 
   <script src="../packs.js" defer></script>
-  <script src="/api/public/capture/widget.js" defer></script>
+  <script>
+    if (location.hostname === 'listingrail.com') {{
+      const widget = document.createElement('script');
+      widget.src = '/api/public/capture/widget.js';
+      document.head.appendChild(widget);
+    }}
+  </script>
   <script>
   (function () {{
     'use strict';
@@ -2229,8 +2274,8 @@ def build_guide_html() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3-Node Offline n8n Setup Guide | Douyin Ops Pack</title>
-  <meta name="description" content="Import the 3-node Douyin Video &amp; Downloader Ops Pack n8n JSON, verify +10% and -25.45% flags offline, configure conflict guards, and bridge the free MIT CLI.">
+  <title>V2 n8n clip export guide | Douyin Ops Pack</title>
+  <meta name="description" content="{V2_DESCRIPTION}">
   <link rel="canonical" href="{GUIDE_CANONICAL}">
   <link rel="alternate" type="text/markdown" href="{MD_URL}" title="Markdown version">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -2241,8 +2286,8 @@ def build_guide_html() -> str:
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Listingrail">
   <meta property="og:url" content="{GUIDE_CANONICAL}">
-  <meta property="og:title" content="3-Node Offline n8n Setup Guide for Douyin Video &amp; Downloader Ops Pack">
-  <meta property="og:description" content="Step-by-step rollout guide covering offline n8n dry-run validation, CSV reader replacement, timestamp conflict guards, Notion views, and douyin_ops.py CLI.">
+  <meta property="og:title" content="V2 n8n clip export guide for Douyin Video &amp; Downloader Ops Pack">
+  <meta property="og:description" content="{V2_DESCRIPTION}">
   <meta property="og:image" content="{CANONICAL}{pin2['stem']}.png">
   <meta property="og:image:secure_url" content="{CANONICAL}{pin2['stem']}.png">
   <meta property="og:image:type" content="image/png">
@@ -2255,14 +2300,12 @@ def build_guide_html() -> str:
   <meta property="article:modified_time" content="{PUBLISHED_ISO}">
   <meta property="article:tag" content="n8n workflow">
   <meta property="article:tag" content="Douyin video ops">
-  <meta property="article:tag" content="CSV change detection">
+  <meta property="article:tag" content="Clip export checklist">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="3-Node Offline n8n Setup Guide | Douyin Ops Pack">
-  <meta name="twitter:description" content="Import and run offline in 2 minutes, swap in your CSV export, and connect Notion alerts or the free MIT douyin_ops.py CLI.">
+  <meta name="twitter:title" content="V2 n8n clip export guide | Douyin Ops Pack">
+  <meta name="twitter:description" content="{V2_DESCRIPTION}">
   <meta name="twitter:image" content="{CANONICAL}{pin2['stem']}.png">
-
-  {_font_head()}
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>
@@ -2271,7 +2314,7 @@ def build_guide_html() -> str:
 {jsonld}
   </script>
 
-  <style>{_shared_css()}</style>
+  <style>{_shared_css("../")}</style>
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2281,11 +2324,11 @@ def build_guide_html() -> str:
     <div class="wrap nav-inner">
       <a class="wordmark" href="{SITE_ORIGIN}/packs/"><span class="rec-dot" aria-hidden="true"></span>Listingrail Ops Packs</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="{CANONICAL}">Overview</a>
-        <a href="{GUIDE_CANONICAL}" aria-current="page">Setup Guide</a>
-        <a href="{CANONICAL}#inspector">ZIP Inspector</a>
-        <a href="{CANONICAL}#compare">Cost Benchmark</a>
-        <a class="btn btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Buy Pack ($59)</a>
+        <a href="../">Overview</a>
+        <a href="./" aria-current="page">Setup guide</a>
+        <a href="../#inspector">V1 files</a>
+        <a href="../#compare">Costs</a>
+        <a class="btn btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">View on Gumroad</a>
       </nav>
     </div>
   </header>
@@ -2303,16 +2346,38 @@ def build_guide_html() -> str:
       </nav>
 
       <div style="margin-top:24px;margin-bottom:32px;">
-        <h1>3-node offline n8n setup guide</h1>
-        <p class="lead">
-          Import <code>douyin-video-downloader-ops-pack_workflow.json</code> into n8n, confirm the built-in +10.00%
-          and -25.45% flags offline, swap in your own CSV export or <code>douyin_ops.py</code> output, and route
-          material changes into Notion.
-        </p>
+        <h1>Douyin clip export guide</h1>
+        <p class="lead">Use the V2 ZIP for clip checks. If Gumroad lists only one ZIP, you have the original tracker.
+          <a href="#v1">Go to the V1 instructions</a>.</p>
       </div>
 
       <div class="guide-grid">
         <div>
+          <article class="guide-step">
+            <h2>Run the V2 example</h2>
+            <p>Open <code>{V2['name']}</code>. In n8n, choose <strong>Import from File</strong> and select
+              <code>{PACK['workflowFilename']}</code>. Leave it inactive and choose <strong>Execute Workflow</strong>.
+              No credentials are needed.</p>
+            <p><strong>{PACK['sampleNodeName']}</strong> sends three synthetic records to
+              <strong>{html.escape(PACK['processNodeName'])}</strong>. Compare the results with the expected output JSON.</p>
+            <p>CLIP-01 passes as an authorized 45-second MP4. CLIP-02 fails the format check because it is FLV.
+              CLIP-03 is excluded because permission is unknown, even though its format is MP4.</p>
+            <a href="../{CLIP_SAMPLE}" download>Download the V2 example CSV</a>
+          </article>
+          <article class="guide-step">
+            <h2>Check the full inventory</h2>
+            <p>Replace the sample node with a CSV reader. Send one item per row from the 400-row V2 CSV.
+              Keep the column names <code>{', '.join(PACK['datasetColumns'])}</code>.</p>
+            <p>A missing clip ID stops the run. Only <code>authorized</code> clips qualify. Use MP4 or MOV,
+              a duration above zero and at most 3,600 seconds, and an export status of <code>ready</code> or
+              <code>completed</code>. The workflow checks metadata only. It cannot verify a license or fetch video.</p>
+            <p>Check for 265 export-ready clips, 68 format issues and 67 exclusions. Create the Notion views
+              {', '.join(PACK['notionViews'])} from the outline. In the calculator, replace C2 through C5
+              with your measured inputs.</p>
+          </article>
+
+          <h2 id="v1">Original V1 tracker</h2>
+          <p>Use this separate workflow only for dated metrics. Its CSV has different columns.</p>
           <article class="guide-step">
             <h2>1. Import and execute the offline dry-run</h2>
             <p>
@@ -2376,17 +2441,20 @@ python3 douyin_ops.py plan examples/sample_posts.json --out plan-out --kind vide
               your team's own values in cells <code>C2</code> to <code>C5</code>.
             </p>
             <div class="hero-actions" style="margin-bottom:0;margin-top:16px;">
-              <a class="btn btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get the $59 Ops Pack on Gumroad</a>
+              <a class="btn btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Get the ${PRICE_USD} Ops Pack on Gumroad</a>
               <a class="btn btn-secondary" href="{CANONICAL}">Back to interactive simulator</a>
             </div>
           </article>
         </div>
 
         <aside class="guide-aside">
-          <h3>Architecture Pin (2:3)</h3>
+          <h3>V2 sample results</h3>
+          <p>Compare the three clip decisions before you switch to your own data.</p>
+          <a href="../#sample">See the checklist preview</a>
+          <h3 class="reference-heading">V1 workflow reference</h3>
           <picture>
             <source srcset="../{pin2['stem']}.webp" type="image/webp">
-            <img src="../{pin2['stem']}.png" alt="{html.escape(pin2['alt'])}" width="1000" height="1500" loading="lazy" decoding="async">
+            <img src="../{pin2['stem']}.png" alt="{html.escape(pin2['alt'])}" width="1000" height="1500">
           </picture>
           <p style="font-size:0.9rem;color:var(--ink-muted);margin:12px 0;">
             Save this 2:3 architecture reference to your workflow automation board on Pinterest.
@@ -2404,13 +2472,13 @@ python3 douyin_ops.py plan examples/sample_posts.json --out plan-out --kind vide
       <div class="foot-grid">
         <div>
           <div class="foot-brand">Listingrail Ops Packs</div>
-          <div>Setup documentation for the Douyin Video &amp; Downloader Ops Pack ($59 one-time).</div>
+          <div>Setup documentation for the Douyin Video &amp; Downloader Ops Pack (${PRICE_USD} one-time).</div>
         </div>
         <div class="foot-links">
           <a href="{CANONICAL}">Pack Overview</a>
           <a href="{SITE_ORIGIN}/packs/">All Ops Packs</a>
           <a href="{MD_URL}">Markdown Twin</a>
-          <a href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Gumroad ($59)</a>
+          <a href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="{PRICE_USD}">Gumroad (${PRICE_USD})</a>
         </div>
       </div>
       <p class="foot-note">
@@ -2427,14 +2495,21 @@ python3 douyin_ops.py plan examples/sample_posts.json --out plan-out --kind vide
 
 
 def build_markdown_twin() -> str:
-    return f"""# {PRODUCT_NAME} ($59 One-Time)
+    return f"""# {PRODUCT_NAME} (${PRICE_USD} One-Time)
 
-> Owned-domain Pinterest Product & Article Rich Pin landing page, 2:3 visual search catalog, ungated 12-row sample CSV, and live 3-node n8n change-review simulator for the **{PRODUCT_NAME}** ($59 one-time ZIP on Gumroad).
+> Preview the V2 offline n8n checklist. One Gumroad ZIP means V1 only. Look for two ZIPs for V2.
+
+## V2 clip export checklist
+
+The {V2['bytes']:,}-byte V2 archive contains a manual n8n workflow, 400 synthetic clip records, the expected
+output JSON, a Notion outline, calculator and playbook. It does not download media or grant rights.
+[Three example records]({CANONICAL}{CLIP_SAMPLE}) produce one authorized MP4 ready for export, one FLV
+format issue and one exclusion for unknown permission. The full CSV gives 265 ready, 68 format issues and 67 exclusions.
 
 - Canonical Product Rich Pin URL: {CANONICAL}
 - Canonical Setup Guide (Article Rich Pin): {GUIDE_CANONICAL}
 - Ungated 12-row Sample CSV: {SAMPLE_URL}
-- Gumroad Checkout ($59 one-time, EU VAT handled by Gumroad MoR): {GUMROAD_URL}
+- Gumroad Checkout (${PRICE_USD} one-time, EU VAT handled by Gumroad MoR): {GUMROAD_URL}
 - Free MIT CLI Companion: {STARTER_REPO_URL}
 - Related Live Apify Collector (separate product): {APIFY_ACTOR_URL}
 - Pinterest Catalog Feeds:
@@ -2442,7 +2517,7 @@ def build_markdown_twin() -> str:
   - RSS/XML: {CANONICAL}catalog.xml
   - JSON Manifest: {CANONICAL}pinterest-catalog.json
 
-## Verified ZIP Contents (6,123 bytes / 5.98 KB)
+## Original V1 metric tracker ({ZIP_BYTES:,} bytes)
 
 1. `douyin-video-downloader-ops-pack_workflow.json` (2,744 bytes): 3 connected n8n nodes (`Run example` -> `Sample observations` -> `Flag material changes`) with offline JavaScript validation, `minimumPercent = 10`, and same-timestamp conflict error guard.
 2. `douyin-video-downloader-ops-pack_sample_400.csv` (40,161 bytes): 400 synthetic observations across 134 series (`id, entity_name, metric_value, currency, captured_at`), producing 266 material change flags at 10%.
@@ -2460,7 +2535,7 @@ def build_markdown_twin() -> str:
 
 | Option | Billing | Year-1 Spend |
 | --- | --- | --- |
-| {PRODUCT_NAME} | $59 one-time ZIP | $59 |
+| {PRODUCT_NAME} | ${PRICE_USD} one-time ZIP | ${PRICE_USD} |
 | n8n Cloud Pro (10k runs/mo) | EUR 50/mo billed annually | EUR 600 |
 | Brand24 Individual (3 keywords) | $199/mo billed annually | $2,388 |
 | Sprout Social Standard (1 seat) | $199/seat/mo billed annually | $2,388 |
@@ -2579,6 +2654,7 @@ def verify_artifacts(out_dir: Path) -> list[str]:
         out_dir / "index.html",
         out_dir / "guide" / "index.html",
         out_dir / SAMPLE_FILENAME,
+        out_dir / CLIP_SAMPLE,
         out_dir / "pinterest-catalog.csv",
         out_dir / "catalog.xml",
         out_dir / "pinterest-catalog.json",
@@ -2660,6 +2736,7 @@ def main() -> None:
         OUT_DIR.mkdir(parents=True, exist_ok=True)
         GUIDE_DIR.mkdir(parents=True, exist_ok=True)
         pin_meta = _render_pins(OUT_DIR)
+        (OUT_DIR / CLIP_SAMPLE).write_text(clip_sample_csv(), encoding="utf-8")
         (OUT_DIR / SAMPLE_FILENAME).write_text(build_sample_csv_text(), encoding="utf-8")
         (OUT_DIR / "index.html").write_text(build_product_html(), encoding="utf-8")
         (GUIDE_DIR / "index.html").write_text(build_guide_html(), encoding="utf-8")
