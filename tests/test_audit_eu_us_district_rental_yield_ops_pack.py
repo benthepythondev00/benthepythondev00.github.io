@@ -75,8 +75,20 @@ def page_html(public):
     return f'<div data-page="{html.escape(json.dumps({"props": {"product": public}}))}"></div>'
 
 
+COVER_URL = "https://public-files.gumroad.com/cover"
+ASSETS_BY_URL = {asset["url"]: ROOT / asset["path"] for asset in CFG["coverAssets"]}
+
+
+def asset_bytes(url: str) -> bytes:
+    if url in ASSETS_BY_URL:
+        return ASSETS_BY_URL[url].read_bytes()
+    if url == COVER_URL:
+        return (ROOT / CFG["coverAssets"][0]["path"]).read_bytes()
+    return b"png"
+
+
 def ok_get(url, headers=None, timeout=120, method="GET"):
-    return 200, {"Content-Type": "image/png"}, b"png"
+    return 200, {"Content-Type": "image/png"}, asset_bytes(url)
 
 
 def rewrite(replacements: dict[str, bytes]) -> bytes:
@@ -97,6 +109,18 @@ class BuildTest(unittest.TestCase):
         self.assertIn(f"${CFG['priceUsd']}", CFG["listingCopy"]["description"])
         self.assertIn(f"{CFG['datasetRows']} rows with columns", CFG["listingCopy"]["description"])
         self.assertEqual(len(CFG["coverAssetUrls"]), 2)
+        self.assertEqual([a["role"] for a in CFG["coverAssets"]], ["hero", "preview"])
+        self.assertEqual([a["url"] for a in CFG["coverAssets"]], CFG["coverAssetUrls"])
+        for asset in CFG["coverAssets"]:
+            path = ROOT / asset["path"]
+            self.assertTrue(path.is_file())
+            self.assertEqual(A.hashlib.sha256(path.read_bytes()).hexdigest(), asset["sha256"])
+            self.assertEqual((asset["width"], asset["height"]), (2000, 2000))
+        note = CFG["datasetNote"]
+        for column in CFG["datasetColumns"]:
+            self.assertIn(column, note)
+        self.assertIn("V2 archive", note)
+        self.assertIn("original archive remains attached", note)
 
     def test_committed_refresh_rebuilds_to_the_reviewed_bytes(self):
         built = B.build_bytes(CFG)
@@ -305,8 +329,10 @@ class AuditTest(unittest.TestCase):
         self.assertIn("public page total file size differs", joined)
 
     def test_cover_asset_failures_are_reported(self):
+        hero_url = CFG["coverAssets"][0]["url"]
+
         def get(url, headers=None, timeout=120, method="GET"):
-            if "hero" in url:
+            if url == hero_url:
                 return 404, {}, b"missing"
             return 200, {"Content-Type": "text/html"}, b"<html>"
 
@@ -315,6 +341,82 @@ class AuditTest(unittest.TestCase):
         self.assertIn("live cover asset", joined)
         self.assertIn("HTTP 404", joined)
         self.assertIn("expected an image", joined)
+
+    def test_live_cover_assets_must_match_reviewed_v2_artwork(self):
+        p = product()
+        public = public_page_data(p)
+        hero_url = CFG["coverAssets"][0]["url"]
+        preview_bytes = (ROOT / CFG["coverAssets"][1]["path"]).read_bytes()
+
+        def stale_hero(url, headers=None, timeout=120, method="GET"):
+            if url == hero_url:
+                return 200, {"Content-Type": "image/png"}, preview_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        findings = A.audit_listing(CFG, p, public, get=stale_hero)
+        self.assertTrue(any("does not match the reviewed V2 artwork" in finding for finding in findings))
+
+        def stale_cover(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 200, {"Content-Type": "image/png"}, preview_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        findings = A.audit_listing(CFG, p, public, get=stale_cover)
+        self.assertTrue(any("does not match the reviewed V2 hero artwork" in finding for finding in findings))
+
+    def test_public_cover_falls_back_to_original_url_when_rendition_is_refused(self):
+        hero_bytes = (ROOT / CFG["coverAssets"][0]["path"]).read_bytes()
+        original_url = "https://public-files.gumroad.com/original.png"
+        p = product(covers=[{
+            "type": "image",
+            "url": COVER_URL,
+            "original_url": original_url,
+            "width": 670,
+            "height": 670,
+        }])
+        public = public_page_data(p, covers=p["covers"])
+
+        def get(url, headers=None, timeout=120, method="GET"):
+            if url == COVER_URL:
+                return 403, {"Content-Type": "application/xml"}, b"<Error>AccessDenied</Error>"
+            if url == original_url:
+                return 200, {"Content-Type": "image/png"}, hero_bytes
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        self.assertEqual(A.audit_listing(CFG, p, public, get=get), [])
+
+        def refused(url, headers=None, timeout=120, method="GET"):
+            if url in (COVER_URL, original_url):
+                return 403, {"Content-Type": "application/xml"}, b"<Error>AccessDenied</Error>"
+            return ok_get(url, headers=headers, timeout=timeout, method=method)
+
+        findings = A.audit_listing(CFG, p, public, get=refused)
+        self.assertTrue(any("answered HTTP 403" in finding for finding in findings))
+
+    def test_isolated_n8n_execution_matches_reviewed_nodes(self):
+        execution = json.loads((A.PACK / "n8n-execution.json").read_text())
+        self.assertEqual(execution["status"], "success")
+        self.assertTrue(execution["finished"])
+        self.assertEqual(set(execution["data"]), {"resultData"})
+        result = execution["data"]["resultData"]
+        self.assertNotIn("error", result)
+        self.assertEqual(result["lastNodeExecuted"], CFG["processNodeName"])
+        run_data = result["runData"]
+        self.assertEqual(
+            list(run_data),
+            ["Run example", CFG["sampleNodeName"], CFG["processNodeName"]],
+        )
+        expected = {
+            "Run example": [{}],
+            CFG["sampleNodeName"]: [dict(r) for r in CFG["sampleRows"]],
+            CFG["processNodeName"]: CFG["sampleExpectedOutput"],
+        }
+        for node, want in expected.items():
+            runs = run_data[node]
+            self.assertEqual(len(runs), 1)
+            self.assertEqual(runs[0]["executionStatus"], "success")
+            items = [item["json"] for item in runs[0]["data"]["main"][0]]
+            self.assertEqual(items, want)
 
     def test_cover_ocr_flags_stale_v1_claims(self):
         stale = (
