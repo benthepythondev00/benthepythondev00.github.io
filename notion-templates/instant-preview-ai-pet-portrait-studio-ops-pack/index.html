@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Notion Pet Portrait Print-Readiness Template</title>
+  <meta name="description" content="Free Notion template for pet portrait studios: triage print orders into print_ready, insufficient_resolution or manual_review using exact PPI formulas.">
+  <link rel="canonical" href="https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/">
+  <link rel="alternate" type="text/plain" href="https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/llms.txt" title="LLM summary">
+  <link rel="alternate" type="text/markdown" href="https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/start-here.md" title="Notion Start Here page">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Notion Pet Portrait Print-Readiness Template">
+  <meta property="og:description" content="Free Notion template for pet portrait studios: triage print orders into print_ready, insufficient_resolution or manual_review using exact PPI formulas.">
+  <meta property="og:url" content="https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/">
+  <meta property="og:image" content="https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Notion Pet Portrait Print-Readiness Template">
+  <meta name="twitter:description" content="Free Notion template for pet portrait studios: triage print orders into print_ready, insufficient_resolution or manual_review using exact PPI formulas.">
+  <meta name="twitter:image" content="https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/og.png">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://benthepythondev00.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Free Notion Pet Portrait Print-Readiness Template", "item": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/"}]}, {"@type": "WebPage", "@id": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/", "url": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/", "name": "Free Notion Pet Portrait Print-Readiness Template", "description": "Free Notion template for pet portrait studios: triage print orders into print_ready, insufficient_resolution or manual_review using exact PPI formulas.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en-US", "about": {"@id": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/#template"}, "mainEntity": {"@id": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/#faq"}, "isPartOf": {"@type": "WebSite", "name": "benthepythondev00.github.io", "url": "https://benthepythondev00.github.io/"}}, {"@type": "SoftwareApplication", "@id": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/#template", "name": "Pet Portrait Print-Readiness Triage Board", "applicationCategory": "BusinessApplication", "operatingSystem": "Notion", "url": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/", "downloadUrl": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/pet-portrait-print-readiness-notion-template.zip", "description": "This is a free Notion workspace template for pet portrait studios. It pairs with the $79 Instant-Preview AI Pet Portrait Studio Ops Pack on Gumroad. The template contains one Print Order Triage database seeded with 24 synthetic sample rows, three formulas, and setup steps for three views: Print-Ready Queue, Undersized Orders and Manual Review. Each row compares explicit image pixel dimensions with the ordered print size in inches and the minimum PPI. Effective PPI is the larger of the direct and rotated orientation matches, rounded to 2 decimals. A present image at or above Min PPI becomes print_ready. A present image below Min PPI becomes insufficient_resolution. An absent image or missing pixel dimensions becomes manual_review and is never marked print-ready. It also includes a read-only Custom Agent page for daily triage. It ships with synthetic data only and includes no AI image generator, print-fulfillment API or visual quality inspection model. Download the files, import the CSV into Notion, then add the companion n8n workflow for offline automation.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/"}, "featureList": ["Print Order Triage Notion database with 24 synthetic sample rows", "Three Notion formulas: Effective PPI, Print Status and Reason", "Three view definitions: Print-Ready Queue, Undersized Orders, Manual Review", "Custom Agent - Print Triage Watch read-only triage instructions", "Start Here setup page and deterministic import zip"], "keywords": "pet portrait studio, print resolution, order triage, print on demand, studio operations, print ready, Notion template", "mentions": {"@id": "https://benthepythondev.gumroad.com/l/lnempj"}}, {"@type": "SoftwareApplication", "@id": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/#companion-pack", "name": "Instant-Preview AI Pet Portrait Studio Ops Pack", "applicationCategory": "BusinessApplication", "operatingSystem": "n8n, Notion, CSV", "url": "https://benthepythondev.gumroad.com/l/lnempj", "sameAs": "https://benthepythondev.gumroad.com/l/lnempj", "description": "Live $79 one-time Gumroad pack with an offline 3-node n8n workflow, 450 synthetic rows, 3 expected output items, Notion blueprint, ROI calculator CSV and PLAYBOOK.md. All orders are synthetic; no AI image generator, print-fulfillment API or visual quality inspection model is included.", "offers": {"@type": "Offer", "price": "79.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://benthepythondev.gumroad.com/l/lnempj"}}, {"@type": "FAQPage", "@id": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/#faq", "mainEntity": [{"@type": "Question", "name": "What is this free Notion template?", "acceptedAnswer": {"@type": "Answer", "text": "It is a free Notion workspace template that pairs with the $79 Instant-Preview AI Pet Portrait Studio Ops Pack. It contains one Print Order Triage database with 24 synthetic sample rows, three formulas, setup steps for three views and a read-only Custom Agent instruction page."}}, {"@type": "Question", "name": "How does the template decide between print_ready, insufficient_resolution and manual_review?", "acceptedAnswer": {"@type": "Answer", "text": "It compares explicit image pixel dimensions with the ordered print size in inches and the minimum PPI. Effective PPI is the larger of the direct and rotated orientation matches, rounded to 2 decimals. If the image is present and effective PPI is at least Min PPI, the row is print_ready. If the image is present below the threshold, the row is insufficient_resolution. An absent image or missing pixel dimensions becomes manual_review with reason absent_image and is never marked print-ready."}}, {"@type": "Question", "name": "Does this template generate pet portraits or connect to a print-fulfillment API?", "acceptedAnswer": {"@type": "Answer", "text": "No. It ships with synthetic sample rows and accepts your own authorized CSV export. No AI image generator, print-fulfillment API, visual quality inspection model, live data feed, credentials or vendor integration is included."}}, {"@type": "Question", "name": "What is in the 24-row sample and the paid 450-row pack?", "acceptedAnswer": {"@type": "Answer", "text": "The free sample has 24 synthetic rows: 13 print_ready, 8 insufficient_resolution and 3 manual_review. The $79 pack adds the full 450-row synthetic CSV (269 print_ready, 135 insufficient_resolution, 46 manual_review), the offline 3-node n8n workflow, 3 expected output items, the ROI calculator CSV and PLAYBOOK.md."}}, {"@type": "Question", "name": "Do I need a paid Notion plan to use the template?", "acceptedAnswer": {"@type": "Answer", "text": "No paid Notion plan is needed to import the Markdown and CSV files and use the database and formulas. Notion Custom Agents and Notion AI features depend on your Notion plan and AI credits."}}, {"@type": "Question", "name": "Is the Notion Marketplace listing live, and how do I buy the full pack?", "acceptedAnswer": {"@type": "Answer", "text": "The Notion Marketplace listing is staged and needs the creator account login before submission, so direct download from this page is the tested kit. The full pack is a live $79 one-time purchase at https://benthepythondev.gumroad.com/l/lnempj."}}, {"@type": "Question", "name": "Does the template measure blur, lighting or color profile?", "acceptedAnswer": {"@type": "Answer", "text": "No. It evaluates explicit pixel dimensions against print size and target minimum PPI only. It never infers blur, lighting, color profile or aesthetic quality, and the Quality Note field repeats that limit on every row."}}, {"@type": "Question", "name": "Is the template legal or print-quality advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an operational order-triage helper. Print specifications and minimum PPI requirements come from your own print vendor or production plan, and you should confirm them before routing orders."}}]}]}</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://benthepythondev00.github.io/">
+      <span class="brand-mark" aria-hidden="true">PP</span>
+      <span class="brand-name">Pet Portrait Print Ops</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#rule">Rule</a>
+      <a href="#sample">Sample ledger</a>
+      <a href="#setup">Notion setup</a>
+      <a href="#agent">Custom Agent</a>
+      <a href="#pack">Full pack</a>
+    </nav>
+    <a class="nav-cta" href="pet-portrait-print-readiness-notion-template.zip" download>Download free kit</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="https://benthepythondev00.github.io/">Home</a> / <span>Free Notion pet portrait print-readiness template</span>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Print-ready pet portraits in Notion</h1>
+        <div class="cta-row">
+          <a class="btn-primary" href="pet-portrait-print-readiness-notion-template.zip" download data-cta="download-kit-hero">Download the free Notion kit (.zip)</a>
+          <a class="btn-secondary" href="https://benthepythondev.gumroad.com/l/lnempj" data-gumroad-checkout data-cta="buy-hero" data-pack-slug="instant-preview-ai-pet-portrait-studio-ops-pack" data-pack-price="79" rel="noopener">Get the full $79 pack on Gumroad</a>
+        </div>
+        <div class="answer-block" id="buyer-answer" aria-label="Direct answer">
+          <h2>What is this free Notion template?</h2>
+          <p>This is a free Notion workspace template for pet portrait studios. It pairs with the $79 Instant-Preview AI Pet Portrait Studio Ops Pack on Gumroad. The template contains one Print Order Triage database seeded with 24 synthetic sample rows, three formulas, and setup steps for three views: Print-Ready Queue, Undersized Orders and Manual Review. Each row compares explicit image pixel dimensions with the ordered print size in inches and the minimum PPI. Effective PPI is the larger of the direct and rotated orientation matches, rounded to 2 decimals. A present image at or above Min PPI becomes print_ready. A present image below Min PPI becomes insufficient_resolution. An absent image or missing pixel dimensions becomes manual_review and is never marked print-ready. It also includes a read-only Custom Agent page for daily triage. It ships with synthetic data only and includes no AI image generator, print-fulfillment API or visual quality inspection model. Download the files, import the CSV into Notion, then add the companion n8n workflow for offline automation.</p>
+          <p class="answer-src">Sources: live Gumroad listing <a href="https://benthepythondev.gumroad.com/l/lnempj" rel="noopener">/l/lnempj</a> (checked 2026-12-24) and the delivered V2 workflow audit (2026-12-24).</p>
+        </div>
+      </div>
+
+      <aside class="spec-box" aria-label="Template facts">
+        <div class="spec-box-head">
+          <span class="spec-price">Free</span>
+          <span class="spec-term">Notion template kit</span>
+        </div>
+        <dl class="spec-dl">
+          <dt>Template</dt><dd>Pet Portrait Print-Readiness Triage Board</dd>
+          <dt>Database seed</dt><dd>24 synthetic sample rows</dd>
+          <dt>Views</dt><dd>3 queues (setup steps included)</dd>
+          <dt>Formulas</dt><dd>Effective PPI, Print Status, Reason</dd>
+          <dt>Agent brief</dt><dd>Print Triage Watch, read-only triage</dd>
+          <dt>Companion pack</dt><dd><a href="https://benthepythondev.gumroad.com/l/lnempj" data-gumroad-checkout data-cta="buy-spec" data-pack-slug="instant-preview-ai-pet-portrait-studio-ops-pack" data-pack-price="79" rel="noopener">$79 one-time on Gumroad</a></dd>
+          <dt>Checked</dt><dd>2026-12-24</dd>
+        </dl>
+        <a class="btn-primary" style="width:100%" href="pet-portrait-print-readiness-notion-template.zip" download data-cta="download-kit-spec">Download the template files</a>
+        <p class="spec-note">Synthetic sample only. The Notion Marketplace listing is staged until account login; this direct kit is the same tested files.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="proof-strip" aria-label="Verified facts at a glance">
+    <div class="proof-cell"><span class="proof-val">24 rows</span><span class="proof-lbl">Synthetic sample rows in the CSV</span></div>
+    <div class="proof-cell"><span class="proof-val">3 views</span><span class="proof-lbl">Print-ready, undersized, manual review</span></div>
+    <div class="proof-cell"><span class="proof-val">450 rows</span><span class="proof-lbl">Full synthetic sample in the $79 pack</span></div>
+    <div class="proof-cell"><span class="proof-val">$79</span><span class="proof-lbl">One-time companion pack on Gumroad</span></div>
+  </section>
+
+  <section class="band" id="rule" aria-labelledby="rule-h">
+    <div class="wrap">
+      <h2 id="rule-h">Test the exact rule on one print order</h2>
+      <p class="lede">Prefilled with built-in order ORD-1001. This uses the same arithmetic as the delivered n8n Code node and the Notion formulas. It runs in your browser and sends nothing.</p>
+      <div class="rule-grid">
+        <div class="print-check">
+          <h3>Print-readiness checker</h3>
+          <p class="hint">Enter explicit pixel dimensions and the ordered print size. Missing dimensions or an absent image route to manual_review.</p>
+          <form id="rule-check-form" novalidate>
+            <div class="check-grid">
+              <div class="check-field"><label for="rc-present">Image present</label><select id="rc-present" name="image_present"><option value="true" selected>true</option><option value="false">false</option></select></div>
+              <div class="check-field"><label for="rc-width">Image width (px)</label><input id="rc-width" name="image_width_px" type="number" step="1" min="1" value="2400"></div>
+              <div class="check-field"><label for="rc-height">Image height (px)</label><input id="rc-height" name="image_height_px" type="number" step="1" min="1" value="3000"></div>
+              <div class="check-field"><label for="rc-pw">Print width (in)</label><input id="rc-pw" name="print_width_in" type="number" step="0.01" min="0.01" value="8"></div>
+              <div class="check-field"><label for="rc-ph">Print height (in)</label><input id="rc-ph" name="print_height_in" type="number" step="0.01" min="0.01" value="10"></div>
+              <div class="check-field"><label for="rc-minppi">Min PPI</label><input id="rc-minppi" name="min_ppi" type="number" step="1" min="1" value="300"></div>
+            </div>
+            <div class="check-output" aria-live="polite">
+              <div><span>Effective PPI</span><strong id="rc-ppi">300</strong></div>
+              <div><span>Print Status</span><strong id="rc-status">print_ready</strong></div>
+              <div><span>Reason</span><strong id="rc-reason">meets_dimension_threshold</strong></div>
+            </div>
+            <p class="check-note" id="rc-note">Pixel dimensions only; no visual or print quality inferred.</p>
+            <p class="form-error" id="rc-error" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="panel-sheet">
+          <div class="ledger-head">
+            <h3>Built-in 3-row fixture output</h3>
+            <span class="ledger-tag">matches expected_output.json</span>
+          </div>
+          <div class="fixture-list">
+            <article class="fixture-ticket"><div class="ticket-head"><strong>ORD-1001</strong><span class="status-tag status-print_ready">print_ready</span></div><p class="ticket-spec">image present: 2400 x 3000 px for 8 x 10 in print at min 300 PPI</p><p class="ticket-result">Effective PPI: 300 | Reason: meets_dimension_threshold</p></article><article class="fixture-ticket"><div class="ticket-head"><strong>ORD-1002</strong><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></div><p class="ticket-spec">image present: 800 x 1000 px for 8 x 10 in print at min 300 PPI</p><p class="ticket-result">Effective PPI: 100 | Reason: below_minimum_ppi</p></article><article class="fixture-ticket"><div class="ticket-head"><strong>ORD-1003</strong><span class="status-tag status-manual_review">manual_review</span></div><p class="ticket-spec">no image supplied for 8 x 10 in print at min 300 PPI</p><p class="ticket-result">Effective PPI: - | Reason: absent_image</p></article>
+          </div>
+          <p class="source-line">ORD-1001 is present at 2400 x 3000 px for an 8 x 10 in print with a 300 PPI minimum, so it is 300 PPI and print_ready. ORD-1002 is 800 x 1000 px, so it is 100 PPI and insufficient_resolution. ORD-1003 has no image, so it is manual_review with reason absent_image. Expected output read from the delivered pack file.</p>
+          <div class="ruler">
+            <h3>Print-size reference from the delivered sample specs</h3>
+            <div class="ruler-grid"><div class="ruler-cell"><strong>8 x 10 in</strong><span>300 PPI</span><span>needs 2400 x 3000 px</span></div><div class="ruler-cell"><strong>12 x 16 in</strong><span>300 PPI</span><span>needs 3600 x 4800 px</span></div><div class="ruler-cell"><strong>16 x 20 in</strong><span>200 PPI</span><span>needs 3200 x 4000 px</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sample" aria-labelledby="sample-h">
+    <div class="wrap">
+      <h2 id="sample-h">The 24-row synthetic sample ledger</h2>
+      <p class="lede">First 24 rows of the delivered 450-row synthetic sample, already labeled with the exact rule. Counts: 13 print_ready, 8 insufficient_resolution, 3 manual_review. Download the same data as CSV: <a href="print-order-triage-sample.csv" download>print-order-triage-sample.csv</a>.</p>
+      <div class="table-wrap">
+        <table class="ledger-table" id="sample-ledger">
+          <thead>
+            <tr>
+              <th scope="col">Order ID</th>
+              <th scope="col">Image Present</th>
+              <th scope="col">Image Width (px)</th>
+              <th scope="col">Image Height (px)</th>
+              <th scope="col">Print Width (in)</th>
+              <th scope="col">Print Height (in)</th>
+              <th scope="col">Min PPI</th>
+              <th scope="col">Effective PPI</th>
+              <th scope="col">Print Status</th>
+              <th scope="col">Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Order ID" class="num">ORD-1001</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">2400</td><td data-label="Image Height (px)" class="num">3000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">300</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1002</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">800</td><td data-label="Image Height (px)" class="num">1000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">100</td><td data-label="Print Status"><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></td><td data-label="Reason"><span class="reason-code">below_<wbr>minimum_<wbr>ppi</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1003</td><td data-label="Image Present">false</td><td data-label="Image Width (px)" class="num">-</td><td data-label="Image Height (px)" class="num">-</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">-</td><td data-label="Print Status"><span class="status-tag status-manual_review">manual_review</span></td><td data-label="Reason"><span class="reason-code">absent_<wbr>image</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1004</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3600</td><td data-label="Image Height (px)" class="num">4800</td><td data-label="Print Width (in)" class="num">12</td><td data-label="Print Height (in)" class="num">16</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">300</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1005</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3200</td><td data-label="Image Height (px)" class="num">4000</td><td data-label="Print Width (in)" class="num">16</td><td data-label="Print Height (in)" class="num">20</td><td data-label="Min PPI" class="num">200</td><td data-label="Effective PPI" class="num">200</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1006</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">800</td><td data-label="Image Height (px)" class="num">1000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">100</td><td data-label="Print Status"><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></td><td data-label="Reason"><span class="reason-code">below_<wbr>minimum_<wbr>ppi</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1007</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3600</td><td data-label="Image Height (px)" class="num">4800</td><td data-label="Print Width (in)" class="num">12</td><td data-label="Print Height (in)" class="num">16</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">300</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1008</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3200</td><td data-label="Image Height (px)" class="num">4000</td><td data-label="Print Width (in)" class="num">16</td><td data-label="Print Height (in)" class="num">20</td><td data-label="Min PPI" class="num">200</td><td data-label="Effective PPI" class="num">200</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1009</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">800</td><td data-label="Image Height (px)" class="num">1000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">100</td><td data-label="Print Status"><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></td><td data-label="Reason"><span class="reason-code">below_<wbr>minimum_<wbr>ppi</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1010</td><td data-label="Image Present">false</td><td data-label="Image Width (px)" class="num">-</td><td data-label="Image Height (px)" class="num">-</td><td data-label="Print Width (in)" class="num">12</td><td data-label="Print Height (in)" class="num">16</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">-</td><td data-label="Print Status"><span class="status-tag status-manual_review">manual_review</span></td><td data-label="Reason"><span class="reason-code">absent_<wbr>image</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1011</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3200</td><td data-label="Image Height (px)" class="num">4000</td><td data-label="Print Width (in)" class="num">16</td><td data-label="Print Height (in)" class="num">20</td><td data-label="Min PPI" class="num">200</td><td data-label="Effective PPI" class="num">200</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1012</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">800</td><td data-label="Image Height (px)" class="num">1000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">100</td><td data-label="Print Status"><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></td><td data-label="Reason"><span class="reason-code">below_<wbr>minimum_<wbr>ppi</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1013</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3600</td><td data-label="Image Height (px)" class="num">4800</td><td data-label="Print Width (in)" class="num">12</td><td data-label="Print Height (in)" class="num">16</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">300</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1014</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3200</td><td data-label="Image Height (px)" class="num">4000</td><td data-label="Print Width (in)" class="num">16</td><td data-label="Print Height (in)" class="num">20</td><td data-label="Min PPI" class="num">200</td><td data-label="Effective PPI" class="num">200</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1015</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">800</td><td data-label="Image Height (px)" class="num">1000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">100</td><td data-label="Print Status"><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></td><td data-label="Reason"><span class="reason-code">below_<wbr>minimum_<wbr>ppi</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1016</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3600</td><td data-label="Image Height (px)" class="num">4800</td><td data-label="Print Width (in)" class="num">12</td><td data-label="Print Height (in)" class="num">16</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">300</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1017</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3200</td><td data-label="Image Height (px)" class="num">4000</td><td data-label="Print Width (in)" class="num">16</td><td data-label="Print Height (in)" class="num">20</td><td data-label="Min PPI" class="num">200</td><td data-label="Effective PPI" class="num">200</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1018</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">800</td><td data-label="Image Height (px)" class="num">1000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">100</td><td data-label="Print Status"><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></td><td data-label="Reason"><span class="reason-code">below_<wbr>minimum_<wbr>ppi</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1019</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3600</td><td data-label="Image Height (px)" class="num">4800</td><td data-label="Print Width (in)" class="num">12</td><td data-label="Print Height (in)" class="num">16</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">300</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1020</td><td data-label="Image Present">false</td><td data-label="Image Width (px)" class="num">-</td><td data-label="Image Height (px)" class="num">-</td><td data-label="Print Width (in)" class="num">16</td><td data-label="Print Height (in)" class="num">20</td><td data-label="Min PPI" class="num">200</td><td data-label="Effective PPI" class="num">-</td><td data-label="Print Status"><span class="status-tag status-manual_review">manual_review</span></td><td data-label="Reason"><span class="reason-code">absent_<wbr>image</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1021</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">800</td><td data-label="Image Height (px)" class="num">1000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">100</td><td data-label="Print Status"><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></td><td data-label="Reason"><span class="reason-code">below_<wbr>minimum_<wbr>ppi</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1022</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3600</td><td data-label="Image Height (px)" class="num">4800</td><td data-label="Print Width (in)" class="num">12</td><td data-label="Print Height (in)" class="num">16</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">300</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1023</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">3200</td><td data-label="Image Height (px)" class="num">4000</td><td data-label="Print Width (in)" class="num">16</td><td data-label="Print Height (in)" class="num">20</td><td data-label="Min PPI" class="num">200</td><td data-label="Effective PPI" class="num">200</td><td data-label="Print Status"><span class="status-tag status-print_ready">print_ready</span></td><td data-label="Reason"><span class="reason-code">meets_<wbr>dimension_<wbr>threshold</span></td></tr><tr><td data-label="Order ID" class="num">ORD-1024</td><td data-label="Image Present">true</td><td data-label="Image Width (px)" class="num">800</td><td data-label="Image Height (px)" class="num">1000</td><td data-label="Print Width (in)" class="num">8</td><td data-label="Print Height (in)" class="num">10</td><td data-label="Min PPI" class="num">300</td><td data-label="Effective PPI" class="num">100</td><td data-label="Print Status"><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></td><td data-label="Reason"><span class="reason-code">below_<wbr>minimum_<wbr>ppi</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-line">All rows are synthetic and fictional. The $79 pack carries the full 450-row sample (269 print_ready, 135 insufficient_resolution, 46 manual_review), the offline 3-node n8n workflow, 3 expected output items, the ROI calculator CSV and PLAYBOOK.md.</p>
+    </div>
+  </section>
+
+  <section class="band" id="setup" aria-labelledby="setup-h">
+    <div class="wrap">
+      <h2 id="setup-h">Set up the template in Notion</h2>
+      <p class="lede">Import three files, set the property types, paste three formulas and add the three views. About five minutes in Notion on desktop or web.</p>
+      <div class="two-col">
+        <div class="panel-sheet">
+          <h3>Import and setup steps</h3>
+          <ol class="check-list">
+            <li>Open <strong>Settings -&gt; Import -&gt; Markdown &amp; CSV</strong> in Notion and import the files from the template zip: <code>Start Here.md</code>, <code>Custom Agent - Print Triage Watch.md</code> and <code>Print Order Triage.csv</code>. Notion creates this page, the agent page and a database page from the CSV.</li>
+            <li>Drag the <strong>Print Order Triage</strong> database into this page.</li>
+            <li>Set the property types from the table below. The imported CSV already contains computed values so the queues work immediately.</li>
+            <li>Replace the three computed columns with live formulas: change <strong>Effective PPI</strong>, <strong>Print Status</strong> and <strong>Reason</strong> to Formula properties and paste the expressions beside this list. Notion then calculates new rows automatically.</li>
+            <li>Add the three views with the filters and sorts in the Views table below.</li>
+            <li>Optional: open <strong>Custom Agent - Print Triage Watch.md</strong> and paste its instructions into a Notion Custom Agent connected to this page and the Print Order Triage database.</li>
+          </ol>
+        </div>
+        <div class="panel-sheet">
+          <h3>Formulas</h3>
+          <p>Paste these expressions into Notion Formula properties:</p>
+          <pre class="code-well"><code>Effective PPI = if(prop(&quot;Image Present&quot;) and !empty(prop(&quot;Image Width (px)&quot;)) and !empty(prop(&quot;Image Height (px)&quot;)) and prop(&quot;Print Width (in)&quot;) &gt; 0 and prop(&quot;Print Height (in)&quot;) &gt; 0 and prop(&quot;Min PPI&quot;) &gt; 0, round(max(min(prop(&quot;Image Width (px)&quot;) / prop(&quot;Print Width (in)&quot;), prop(&quot;Image Height (px)&quot;) / prop(&quot;Print Height (in)&quot;)), min(prop(&quot;Image Width (px)&quot;) / prop(&quot;Print Height (in)&quot;), prop(&quot;Image Height (px)&quot;) / prop(&quot;Print Width (in)&quot;))), 2), &quot;&quot;)
+Print Status = if(prop(&quot;Image Present&quot;) and !empty(prop(&quot;Image Width (px)&quot;)) and !empty(prop(&quot;Image Height (px)&quot;)) and prop(&quot;Print Width (in)&quot;) &gt; 0 and prop(&quot;Print Height (in)&quot;) &gt; 0 and prop(&quot;Min PPI&quot;) &gt; 0, if(prop(&quot;Effective PPI&quot;) &gt;= prop(&quot;Min PPI&quot;), &quot;print_ready&quot;, &quot;insufficient_resolution&quot;), &quot;manual_review&quot;)
+Reason = if(prop(&quot;Print Status&quot;) == &quot;print_ready&quot;, &quot;meets_dimension_threshold&quot;, if(prop(&quot;Print Status&quot;) == &quot;insufficient_resolution&quot;, &quot;below_minimum_ppi&quot;, &quot;absent_image&quot;))</code></pre>
+          <p>The direct and rotated orientation matches are both checked, and the larger effective PPI wins. The result is rounded to 2 decimals.</p>
+          <p>The formula rule is <code>effective_ppi = round(max(min(width / print_width, height / print_height), min(width / print_height, height / print_width)), 2)</code>.</p>
+        </div>
+      </div>
+      <h3 class="sub-h">Views</h3>
+      <div class="table-wrap">
+        <table class="data-table views-table">
+          <thead>
+            <tr><th scope="col">View</th><th scope="col">Filter</th><th scope="col">Sort</th><th scope="col">Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Print-Ready Queue</strong></td><td>Print Status is print_ready</td><td>Order ID ascending</td><td>Orders whose explicit pixel dimensions meet the minimum PPI for the ordered print size.</td></tr>
+<tr><td><strong>Undersized Orders</strong></td><td>Print Status is insufficient_resolution</td><td>Effective PPI ascending</td><td>Present images below the minimum PPI, lowest effective PPI first.</td></tr>
+<tr><td><strong>Manual Review</strong></td><td>Print Status is manual_review</td><td>Order ID ascending</td><td>Orders with an absent image or missing pixel dimensions, never marked print-ready.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">Properties</h3>
+      <div class="table-wrap">
+        <table class="data-table properties-table">
+          <thead>
+            <tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Order ID</strong></td><td>Title</td><td>Stable order key; trimmed and required.</td></tr>
+<tr><td><strong>Image Present</strong></td><td>Checkbox</td><td>Checked when the source image exists in the export.</td></tr>
+<tr><td><strong>Image Width (px)</strong></td><td>Number</td><td>Pixel width of the delivered image; blank when absent.</td></tr>
+<tr><td><strong>Image Height (px)</strong></td><td>Number</td><td>Pixel height of the delivered image; blank when absent.</td></tr>
+<tr><td><strong>Print Width (in)</strong></td><td>Number</td><td>Ordered print width in inches; must be greater than 0.</td></tr>
+<tr><td><strong>Print Height (in)</strong></td><td>Number</td><td>Ordered print height in inches; must be greater than 0.</td></tr>
+<tr><td><strong>Min PPI</strong></td><td>Number</td><td>Minimum pixels per inch for the print product; must be greater than 0.</td></tr>
+<tr><td><strong>Effective PPI</strong></td><td>Formula</td><td>if(prop(&quot;Image Present&quot;) and !empty(prop(&quot;Image Width (px)&quot;)) and !empty(prop(&quot;Image Height (px)&quot;)) and prop(&quot;Print Width (in)&quot;) &gt; 0 and prop(&quot;Print Height (in)&quot;) &gt; 0 and prop(&quot;Min PPI&quot;) &gt; 0, round(max(min(prop(&quot;Image Width (px)&quot;) / prop(&quot;Print Width (in)&quot;), prop(&quot;Image Height (px)&quot;) / prop(&quot;Print Height (in)&quot;)), min(prop(&quot;Image Width (px)&quot;) / prop(&quot;Print Height (in)&quot;), prop(&quot;Image Height (px)&quot;) / prop(&quot;Print Width (in)&quot;))), 2), &quot;&quot;)</td></tr>
+<tr><td><strong>Print Status</strong></td><td>Formula</td><td>if(prop(&quot;Image Present&quot;) and !empty(prop(&quot;Image Width (px)&quot;)) and !empty(prop(&quot;Image Height (px)&quot;)) and prop(&quot;Print Width (in)&quot;) &gt; 0 and prop(&quot;Print Height (in)&quot;) &gt; 0 and prop(&quot;Min PPI&quot;) &gt; 0, if(prop(&quot;Effective PPI&quot;) &gt;= prop(&quot;Min PPI&quot;), &quot;print_ready&quot;, &quot;insufficient_resolution&quot;), &quot;manual_review&quot;)</td></tr>
+<tr><td><strong>Reason</strong></td><td>Formula</td><td>if(prop(&quot;Print Status&quot;) == &quot;print_ready&quot;, &quot;meets_dimension_threshold&quot;, if(prop(&quot;Print Status&quot;) == &quot;insufficient_resolution&quot;, &quot;below_minimum_ppi&quot;, &quot;absent_image&quot;))</td></tr>
+<tr><td><strong>Quality Note</strong></td><td>Text</td><td>Fixed note: Pixel dimensions only; no visual or print quality inferred.</td></tr>
+<tr><td><strong>Review Status</strong></td><td>Select</td><td>To review, In progress, Resolved.</td></tr>
+<tr><td><strong>Owner</strong></td><td>Text</td><td>Person or team responsible for the follow-up.</td></tr>
+<tr><td><strong>Notes</strong></td><td>Text</td><td>Short evidence note or next action.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="agent" aria-labelledby="agent-h">
+    <div class="wrap">
+      <h2 id="agent-h">A read-only Custom Agent brief for daily triage</h2>
+      <p class="lede">The kit includes <a href="custom-agent-print-triage-watch.md">Custom Agent - Print Triage Watch.md</a>, a read-only instruction page for a Notion Custom Agent connected to Print Order Triage.</p>
+      <div class="two-col">
+        <div class="panel-sheet">
+          <h3>What the agent does</h3>
+          <ul class="check-list">
+            <li>Reads every row in Print Order Triage and reports counts for print_ready, insufficient_resolution and manual_review.</li>
+            <li>Lists Undersized Orders sorted by Effective PPI ascending with a suggested next step marked as a draft for a person.</li>
+            <li>Lists Manual Review rows and calls out an absent image or missing pixel dimensions.</li>
+          </ul>
+          <h3>Guardrails built into the brief</h3>
+          <ul class="check-list">
+            <li>Read-only by default: no edits, emails or notices without explicit human approval.</li>
+            <li>No web browsing, image generation or print-fulfillment calls; never invents an order, dimension, status or reason.</li>
+            <li>States that data is the user's own export or the synthetic sample, not live or scraped.</li>
+          </ul>
+        </div>
+        <div class="panel-sheet">
+          <h3>Tested example (built-in fixture rows)</h3>
+          <div class="fixture-list">
+            <article class="fixture-ticket"><div class="ticket-head"><strong>ORD-1001</strong><span class="status-tag status-print_ready">print_ready</span></div><p class="ticket-result">Effective PPI: 300 | Reason: meets_dimension_threshold</p></article>
+            <article class="fixture-ticket"><div class="ticket-head"><strong>ORD-1002</strong><span class="status-tag status-insufficient_resolution">insufficient_resolution</span></div><p class="ticket-result">Effective PPI: 100 | Reason: below_minimum_ppi</p></article>
+            <article class="fixture-ticket"><div class="ticket-head"><strong>ORD-1003</strong><span class="status-tag status-manual_review">manual_review</span></div><p class="ticket-result">Effective PPI: - | Reason: absent_image</p></article>
+          </div>
+          <p class="source-line">Expected summary for those 3 rows: 1 print_ready (ORD-1001, 300 PPI), 1 insufficient_resolution (ORD-1002, 100 PPI) and 1 manual_review (ORD-1003, absent_image). Download the agent page: <a href="custom-agent-print-triage-watch.md">custom-agent-print-triage-watch.md</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pack" aria-labelledby="pack-h">
+    <div class="wrap">
+      <h2 id="pack-h">What the $79 pack adds</h2>
+      <div class="two-col">
+        <div class="panel-sheet">
+          <h3>Instant-Preview AI Pet Portrait Studio Ops Pack</h3>
+          <p>The live $79 one-time Gumroad pack ships the V2 Domain Release archive:</p>
+          <ul class="check-list">
+            <li><strong>Importable n8n workflow</strong> (<code>instant-preview-ai-pet-portrait-studio-ops-pack_workflow_v2.json</code>): offline 3-node workflow for Print Resolution Readiness Check.</li>
+            <li><strong>Synthetic sample dataset</strong> (<code>instant-preview-ai-pet-portrait-studio-ops-pack_sample_450.csv</code>): 450 rows with columns order_id, image_present, image_width_px, image_height_px, print_width_in, print_height_in and min_ppi.</li>
+            <li><strong>Expected sample output</strong> (<code>instant-preview-ai-pet-portrait-studio-ops-pack_expected_output.json</code>): 3 verified reference results.</li>
+            <li><strong>Notion blueprint and ROI calculator</strong>: structured review views and editable time/cost sheet.</li>
+          </ul>
+          <p>The full 450-row synthetic sample labels as 269 print_ready, 135 insufficient_resolution and 46 manual_review.</p>
+          <p><a class="btn-primary" href="https://benthepythondev.gumroad.com/l/lnempj" data-gumroad-checkout data-cta="buy-pack" data-pack-slug="instant-preview-ai-pet-portrait-studio-ops-pack" data-pack-price="79" rel="noopener">Open the $79 pack on Gumroad</a></p>
+        </div>
+        <div class="spec-box">
+          <div class="spec-box-head">
+            <span class="spec-price">$79</span>
+            <span class="spec-term">One-time digital kit</span>
+          </div>
+          <dl class="spec-dl">
+            <dt>Format</dt><dd>V2 ZIP + original archive</dd>
+            <dt>Rows</dt><dd>450 synthetic</dd>
+            <dt>Workflow</dt><dd>Offline 3-node n8n</dd>
+            <dt>Notion kit</dt><dd>24-row sample + 3 formulas</dd>
+            <dt>Disclosure</dt><dd>Synthetic data only; no live integration</dd>
+          </dl>
+          <p class="spec-note">Open the V2 ZIP first; the original archive remains attached for reference. All orders are synthetic. No AI image generator, print-fulfillment API, visual quality inspection model, live data or vendor integration is included. Created with AI assistance and verified in code.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions buyers ask before importing</h2>
+      <div class="faq-list">
+        <article class="faq-item"><h3>What is this free Notion template?</h3><p>It is a free Notion workspace template that pairs with the $79 Instant-Preview AI Pet Portrait Studio Ops Pack. It contains one Print Order Triage database with 24 synthetic sample rows, three formulas, setup steps for three views and a read-only Custom Agent instruction page.</p></article>
+<article class="faq-item"><h3>How does the template decide between print_ready, insufficient_resolution and manual_review?</h3><p>It compares explicit image pixel dimensions with the ordered print size in inches and the minimum PPI. Effective PPI is the larger of the direct and rotated orientation matches, rounded to 2 decimals. If the image is present and effective PPI is at least Min PPI, the row is print_ready. If the image is present below the threshold, the row is insufficient_resolution. An absent image or missing pixel dimensions becomes manual_review with reason absent_image and is never marked print-ready.</p></article>
+<article class="faq-item"><h3>Does this template generate pet portraits or connect to a print-fulfillment API?</h3><p>No. It ships with synthetic sample rows and accepts your own authorized CSV export. No AI image generator, print-fulfillment API, visual quality inspection model, live data feed, credentials or vendor integration is included.</p></article>
+<article class="faq-item"><h3>What is in the 24-row sample and the paid 450-row pack?</h3><p>The free sample has 24 synthetic rows: 13 print_ready, 8 insufficient_resolution and 3 manual_review. The $79 pack adds the full 450-row synthetic CSV (269 print_ready, 135 insufficient_resolution, 46 manual_review), the offline 3-node n8n workflow, 3 expected output items, the ROI calculator CSV and PLAYBOOK.md.</p></article>
+<article class="faq-item"><h3>Do I need a paid Notion plan to use the template?</h3><p>No paid Notion plan is needed to import the Markdown and CSV files and use the database and formulas. Notion Custom Agents and Notion AI features depend on your Notion plan and AI credits.</p></article>
+<article class="faq-item"><h3>Is the Notion Marketplace listing live, and how do I buy the full pack?</h3><p>The Notion Marketplace listing is staged and needs the creator account login before submission, so direct download from this page is the tested kit. The full pack is a live $79 one-time purchase at https://benthepythondev.gumroad.com/l/lnempj.</p></article>
+<article class="faq-item"><h3>Does the template measure blur, lighting or color profile?</h3><p>No. It evaluates explicit pixel dimensions against print size and target minimum PPI only. It never infers blur, lighting, color profile or aesthetic quality, and the Quality Note field repeats that limit on every row.</p></article>
+<article class="faq-item"><h3>Is the template legal or print-quality advice?</h3><p>No. It is an operational order-triage helper. Print specifications and minimum PPI requirements come from your own print vendor or production plan, and you should confirm them before routing orders.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-title">Pet Portrait Print-Readiness Triage Board</p>
+      <p class="footer-note">Free Notion workspace template paired with the $79 Instant-Preview AI Pet Portrait Studio Ops Pack. Synthetic sample only; checks are in the delivered workflow and test suite. Checked 2026-12-24.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h3>Free kit files</h3>
+        <ul>
+          <li><a href="pet-portrait-print-readiness-notion-template.zip" download>Notion template kit (.zip)</a></li>
+          <li><a href="start-here.md">Start Here.md</a></li>
+          <li><a href="print-order-triage-sample.csv">Print Order Triage sample CSV</a></li>
+          <li><a href="custom-agent-print-triage-watch.md">Custom Agent - Print Triage Watch.md</a></li>
+          <li><a href="llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Companion pack</h3>
+        <ul>
+          <li><a href="https://benthepythondev.gumroad.com/l/lnempj" data-gumroad-checkout data-cta="buy-footer" data-pack-slug="instant-preview-ai-pet-portrait-studio-ops-pack" data-pack-price="79" rel="noopener">Instant-Preview AI Pet Portrait Studio Ops Pack ($79)</a></li>
+          <li><a href="https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/">Public preview page</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="rule.js"></script>
+<script src="app.js"></script>
+<script src="attrib.js"></script>
+</body>
+</html>

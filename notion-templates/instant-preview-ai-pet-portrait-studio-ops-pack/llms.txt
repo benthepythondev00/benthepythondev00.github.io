@@ -1,0 +1,26 @@
+# Free Notion Pet Portrait Print-Readiness Template
+
+> Free Notion workspace template for pet portrait studios that triages print orders by explicit pixel dimensions and target minimum PPI. Pairs with the $79 Instant-Preview AI Pet Portrait Studio Ops Pack on Gumroad.
+
+Canonical URL: https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/
+Companion pack: https://benthepythondev.gumroad.com/l/lnempj ($79 one-time)
+Checked: 2026-12-24
+
+## What it does
+- One Notion database, Print Order Triage, seeded with 24 synthetic sample rows.
+- Three Notion formulas: Effective PPI, Print Status and Reason.
+- Three views: Print-Ready Queue, Undersized Orders and Manual Review.
+- One read-only Custom Agent instruction page, Custom Agent - Print Triage Watch.
+- Rule: effective PPI is the larger of min(width / print width, height / print height) and min(width / print height, height / print width), rounded to 2 decimals. If the image is present and effective PPI is at least Min PPI, the row is print_ready (meets_dimension_threshold). If the image is present below Min PPI, the row is insufficient_resolution (below_minimum_ppi). An absent image or missing pixel dimensions becomes manual_review (absent_image).
+- 24-row sample counts: 13 print_ready, 8 insufficient_resolution, 3 manual_review.
+- Full 450-row sample in the $79 pack: 269 print_ready, 135 insufficient_resolution, 46 manual_review.
+
+## Files
+- [Start Here](https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/start-here.md): setup steps, properties, formulas, views, tested rows and limits.
+- [Print Order Triage sample CSV](https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/print-order-triage-sample.csv): 24 synthetic rows with computed columns.
+- [Custom Agent - Print Triage Watch](https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/custom-agent-print-triage-watch.md): read-only Notion Custom Agent instructions.
+- [Notion template zip](https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/pet-portrait-print-readiness-notion-template.zip): three-file import kit for Notion Settings -> Import -> Markdown & CSV.
+- [Full pack on Gumroad](https://benthepythondev.gumroad.com/l/lnempj): $79 one-time V2 pack with the offline 3-node n8n workflow, 450-row synthetic CSV, 3 expected output items, ROI calculator CSV and PLAYBOOK.md.
+
+## Limits
+Synthetic sample only. No AI image generator, print-fulfillment API, visual quality inspection model, live data feed, credentials or vendor integration is included. Evaluates pixel dimensions against print size only; never infers blur, lighting, color profile or aesthetic quality. The Notion Marketplace listing is staged and is not yet live.
