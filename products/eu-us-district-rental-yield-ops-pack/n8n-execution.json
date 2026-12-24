@@ -1,0 +1,216 @@
+{
+  "data": {
+    "resultData": {
+      "runData": {
+        "Run example": [
+          {
+            "startTime": 1798109957036,
+            "executionIndex": 0,
+            "source": [],
+            "hints": [],
+            "executionTime": 2,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {},
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Sample district rent & price rows": [
+          {
+            "startTime": 1798109957039,
+            "executionIndex": 1,
+            "source": [
+              {
+                "previousNode": "Run example",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 2587,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "listing_id": "SYN-A",
+                      "district": "District-01",
+                      "purchase_price": 240000,
+                      "rent_amount": 1000,
+                      "rent_interval": "monthly",
+                      "currency": "EUR"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "listing_id": "SYN-B",
+                      "district": "District-01",
+                      "purchase_price": 240000,
+                      "rent_amount": 12000,
+                      "rent_interval": "annual",
+                      "currency": "EUR"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "listing_id": "SYN-C",
+                      "district": "District-01",
+                      "purchase_price": 0,
+                      "rent_amount": 1000,
+                      "rent_interval": "monthly",
+                      "currency": "EUR"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "listing_id": "SYN-D",
+                      "district": "District-01",
+                      "purchase_price": 240000,
+                      "rent_amount": 1000,
+                      "rent_interval": "monthly",
+                      "currency": "USD"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "listing_id": "SYN-E",
+                      "district": "District-01",
+                      "purchase_price": 240000,
+                      "rent_amount": 1000,
+                      "rent_interval": "",
+                      "currency": "EUR"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Normalize rent interval & calculate yield": [
+          {
+            "startTime": 1798109959626,
+            "executionIndex": 2,
+            "source": [
+              {
+                "previousNode": "Sample district rent & price rows",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 44,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "listing_id": "SYN-A",
+                      "district": "District-01",
+                      "currency": "EUR",
+                      "included": true,
+                      "exclude_reason": null,
+                      "annual_rent": 12000,
+                      "gross_yield_pct": 5
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "listing_id": "SYN-B",
+                      "district": "District-01",
+                      "currency": "EUR",
+                      "included": true,
+                      "exclude_reason": null,
+                      "annual_rent": 12000,
+                      "gross_yield_pct": 5
+                    },
+                    "pairedItem": {
+                      "item": 1
+                    }
+                  },
+                  {
+                    "json": {
+                      "listing_id": "SYN-C",
+                      "district": "District-01",
+                      "currency": "EUR",
+                      "included": false,
+                      "exclude_reason": "invalid_or_zero_purchase_price",
+                      "annual_rent": null,
+                      "gross_yield_pct": null
+                    },
+                    "pairedItem": {
+                      "item": 2
+                    }
+                  },
+                  {
+                    "json": {
+                      "listing_id": "SYN-D",
+                      "district": "District-01",
+                      "currency": "USD",
+                      "included": false,
+                      "exclude_reason": "incomparable_currency",
+                      "annual_rent": null,
+                      "gross_yield_pct": null
+                    },
+                    "pairedItem": {
+                      "item": 3
+                    }
+                  },
+                  {
+                    "json": {
+                      "listing_id": "SYN-E",
+                      "district": "District-01",
+                      "currency": "EUR",
+                      "included": false,
+                      "exclude_reason": "missing_or_unsupported_rent_interval",
+                      "annual_rent": null,
+                      "gross_yield_pct": null
+                    },
+                    "pairedItem": {
+                      "item": 4
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "lastNodeExecuted": "Normalize rent interval & calculate yield"
+    }
+  },
+  "mode": "cli",
+  "startedAt": "2026-12-24T10:59:17.032Z",
+  "stoppedAt": "2026-12-24T10:59:19.674Z",
+  "storedAt": "db",
+  "status": "success",
+  "finished": true
+}
