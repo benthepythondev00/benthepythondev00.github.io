@@ -432,6 +432,7 @@ def build_llms_txt() -> str:
         f"- [Cellwork Complete 3-Suite Collection]({SITE_ORIGIN}/books/cellwork-complete-3-suite.md): Bundle of three spreadsheet suites, 37 tabs, $18 saving.",
         f"- [Cellwork Debt Snowball & Annual Family Finance Suite]({SITE_ORIGIN}/books/cellwork-debt-snowball-suite.md): 12 linked tabs for debt payoff and annual budget.",
         f"- [Cellwork Small Business & Trade Bookkeeping Suite]({SITE_ORIGIN}/books/cellwork-trade-bookkeeping-suite.md): 11 linked tabs for job costing and bookkeeping.",
+        "- [Free wedding budget spreadsheet](https://listingrail.com/spreadsheets/wedding-budget-spreadsheet/): Excel starter, Google Sheets instructions, guest-count example and Vertex42 comparison.",
         f"- [Cellwork Wedding Budget & Planning Suite]({SITE_ORIGIN}/books/cellwork-wedding-suite.md): 14 linked tabs for wedding budget and vendor payments.",
         f"- [ClearLedger 2027]({SITE_ORIGIN}/books/clearledger-2027.md): 8-tab personal finance and 25-debt payoff spreadsheet.",
         f"- [LegacyVault 2027]({SITE_ORIGIN}/books/legacyvault-2027.md): Fillable emergency and estate organizer kit.",
