@@ -9,7 +9,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 ROUTE = "/spreadsheets/wedding-budget-spreadsheet/"
 PAGE = ROOT / ROUTE.strip("/")
-URL = "https://benthepythondev00.github.io" + ROUTE
+URL = "https://listingrail.com" + ROUTE
 HTML = (PAGE / "index.html").read_text()
 SUITE = json.loads((ROOT / "config/cellwork-wedding-suite.json").read_text())
 
@@ -66,7 +66,33 @@ class WeddingStarter(unittest.TestCase):
         self.assertTrue(all(h.endswith("?") for h in re.findall(r"<h2[^>]*>(.*?)</h2>", HTML)))
         self.assertIn("GTM-PQG7BMFT", HTML)
         self.assertIn("download data-qa-skip", HTML)
-        for path in ["books/llms.txt", "sitemap-spreadsheets.xml"]:
+        for path in ["books/llms.txt", "spreadsheets/sitemap.xml"]:
             self.assertIn(URL, (ROOT / path).read_text())
         for path in ["books", "cellwork/calculators/wedding-budget", "cellwork-debt-snowball"]:
             self.assertIn(ROUTE, (ROOT / path / "index.html").read_text())
+
+    def test_listingrail_overlay_is_additive_and_self_contained(self):
+        import tempfile
+        from scripts.stage_wedding_starter import discovery, stage
+        index = ('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                 '<sitemap><loc>https://listingrail.com/other.xml</loc></sitemap></sitemapindex>')
+        with self.assertRaises(ValueError):
+            discovery("", "<urlset/>")
+        with tempfile.TemporaryDirectory() as work:
+            snapshot = Path(work)
+            (snapshot / "llms.txt").write_text("# Existing\n")
+            (snapshot / "sitemap.xml").write_text(index)
+            out = snapshot / "overlay"
+            stage(snapshot, out)
+            llms, xml = (out / "llms.txt").read_text(), (out / "sitemap.xml").read_text()
+            self.assertEqual(discovery(llms, xml), (llms, xml))
+            self.assertIn("other.xml", xml)
+            self.assertIn("spreadsheets/sitemap.xml", xml)
+            self.assertIn("# Existing", llms)
+            self.assertIn(URL, llms)
+            page = out / ROUTE.strip("/")
+            html = (page / "index.html").read_text()
+            for item in re.findall(r'(?:href|src)="([^"]+)"', html):
+                if not item.startswith(("https://", "#")):
+                    self.assertTrue((page / item).is_file(), item)
+            self.assertIn('href="https://benthepythondev00.github.io/books/"', html)

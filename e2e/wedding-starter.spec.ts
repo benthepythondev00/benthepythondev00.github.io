@@ -59,3 +59,29 @@ test('wedding starter fits intermediate screens and dark mode', async ({ page })
     await page.screenshot({path: path.join(shots, `wedding-starter-${width}${dark ? '-dark' : ''}.png`), fullPage:true})
   }
 })
+
+test('production download counts use one anonymous visit and exclude URL data', async ({page, baseURL}) => {
+  const events: Record<string, unknown>[] = []
+  const endpoint = 'https://income.146-59-68-85.nip.io/api/funnel/step'
+  // Serve the local page under the production origin without contacting the live site.
+  await page.route('https://listingrail.com/**', async r => {
+    const source = new URL(r.request().url())
+    const response = await r.fetch({url: new URL(source.pathname, baseURL).href})
+    await r.fulfill({response})
+  })
+  await page.route(endpoint, async r => {
+    if (r.request().method() === 'POST') events.push(r.request().postDataJSON())
+    await r.fulfill({status: 204, headers: {
+      'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'X-IE-Probe',
+    }})
+  })
+  await page.goto('https://listingrail.com' + route + '?gclid=private')
+  await page.locator('a[download]').click()
+  await expect.poll(() => events.length).toBe(2)
+  expect(events[0].session_id).toBeTruthy()
+  expect(events[1]).toEqual({
+    product: 'cellwork-wedding-suite', session_id: events[0].session_id,
+    step: 'starter_download', step_order: 2,
+  })
+  expect(JSON.stringify(events)).not.toContain('private')
+})
