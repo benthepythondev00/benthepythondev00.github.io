@@ -1,0 +1,83 @@
+{
+  "destination": "n8n.io workflow library",
+  "creatorPortal": "https://creators.n8n.io/dashboard",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "threads-user-posts-ops-pack",
+    "name": "Threads User Posts Ops Pack",
+    "priceUsd": 59,
+    "sourceListingId": "factory_bundles:threads-user-posts-ops-pack"
+  },
+  "submission": {
+    "type": "free",
+    "title": "Diff Threads post CSV snapshots with author redaction",
+    "workflowFile": "workflow.json",
+    "descriptionFile": "description.md",
+    "category": "Social Media",
+    "tags": [
+      "threads",
+      "social media",
+      "csv",
+      "change detection",
+      "deduplication",
+      "privacy",
+      "reporting"
+    ],
+    "priceUsd": 0,
+    "purchaseUrl": null
+  },
+  "paidRoute": {
+    "availableNow": false,
+    "requirement": "A new creator submits one free template at a time; after 3 approved templates the account becomes a verified creator and can offer paid templates. Payment, delivery and support stay with the creator.",
+    "buyButtonPlacement": "After verification, set price and purchaseUrl in the Creator portal paid-template flow only; never put a checkout URL or promotion in workflow.json, sticky notes or description.md.",
+    "sourceCheckout": "Gumroad listing for factory_bundles:threads-user-posts-ops-pack ($59 one-time)"
+  },
+  "tested": {
+    "exactZip": {
+      "path": "products/threads-user-posts-ops-pack/files/V2-threads-user-posts-ops-pack.zip",
+      "sha256": "783d6dd831b103500d7ce19eefc5cba45a134273690d978b08bc06deade9ecb0",
+      "bytes": 5195,
+      "originalZipPath": "products/threads-user-posts-ops-pack/files/threads-user-posts-ops-pack.zip",
+      "originalZipSha256": "03af405dc4c77ef383e4da612a552e04288d0202ed4d1822150ab62bc209e3ac",
+      "originalZipBytes": 6053,
+      "workflowFixtureRows": 400,
+      "workflowFixtureOutputItems": 299,
+      "workflowFixtureNewPosts": 199,
+      "workflowFixtureEditedPosts": 100,
+      "workflowFixtureDuplicatesSuppressed": 1,
+      "builtInSampleInputRows": 4,
+      "builtInSampleOutputItems": 2,
+      "calculatorDefaultNetUsd": 0.0,
+      "calculatorExampleNetUsd": 383.33
+    },
+    "stagedWorkflow": {
+      "harness": "scripts/run_n8n_code_node.mjs",
+      "sampleInputRows": 8,
+      "sampleOutputItems": 3,
+      "fullFixtureOutputItems": 299,
+      "eventFilterNewPostItems": 1,
+      "eventFilterEditedPostItems": 2,
+      "minDuplicatesSuppressed1Items": 1,
+      "postIdPrefixPost104Items": 1,
+      "includeUnchangedItems": 4
+    },
+    "liveN8nImport": false,
+    "liveN8nImportNote": "No live n8n instance or creator login was used in this job. The exact JSON must be imported into a fresh n8n workflow and run with the sample fixture before submitting to the Creator portal."
+  },
+  "compliance": {
+    "originalWork": true,
+    "aiAssisted": true,
+    "reviewedAndTested": true,
+    "noSecretsOrCredentials": true,
+    "noExternalPromotionInTemplate": true,
+    "duplicateCheck": "GET https://api.n8n.io/api/templates/search on 2026-12-24: search=meta threads returned 1 workflow (2802 Automatically import your Meta Threads posts into Notion, 2,970 views, requires Meta Threads API token and Notion); search=threads posts returned 15 (2802, 14961 Generate trending X/Facebook/Threads posts with Apify/Gemini/Buffer 281 views, 9004 Find hiring posts on Threads with Apify/AI/Telegram 245 views, 17057 Publish AI social posts from Telegram to Threads via OpenAI/Blotato 204 views); search=threads csv returned 41 generic matches (none diffing Threads CSV snapshots or redacting authors); search=benthepythondev returned 0. No existing template diffs exported Threads post CSV snapshots, suppresses same-day duplicates or redacts author handles without credentials. Unlike the repository's separately staged metric-change templates (Tech Stack Detector, Relocate.me, Expired Domains), this template implements a distinct dated-snapshot post diff, duplicate-suppression and author-redaction workflow. Submit one template at a time, not as a batch.",
+    "rulesChecked": [
+      "https://docs.n8n.io/contribute/create-templates/",
+      "https://docs.n8n.io/contribute/create-templates/submission-guidelines/",
+      "https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines/",
+      "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+      "https://n8n.io/legal/self-serve-terms/"
+    ],
+    "creatorAccount": "No n8n creator credential is listed in the engine credential registry or ~/.secrets; no signup, upload, post or outreach was performed in this job."
+  }
+}
