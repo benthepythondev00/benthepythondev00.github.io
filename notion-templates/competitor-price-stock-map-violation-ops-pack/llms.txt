@@ -1,0 +1,40 @@
+# Competitor MAP Violation & Stockout Tracker for Notion
+
+> Free Notion template kit for e-commerce teams tracking competitor MAP-floor breaches and rival stockout openings. Companion to the Competitor Price, Stock & MAP Violation Ops Pack on Gumroad ($99 one-time).
+
+## Canonical page
+- [Free Notion MAP Violation & Stockout Tracker Template](https://benthepythondev00.github.io/notion-templates/competitor-price-stock-map-violation-ops-pack/)
+
+## What is included
+- Start Here page: https://benthepythondev00.github.io/notion-templates/competitor-price-stock-map-violation-ops-pack/start-here.md
+- Rival Price Watch sample CSV (24 synthetic rows, columns SKU, Competitor, MAP Floor (USD), Rival Price (USD), Rival In Stock, Currency, MAP Gap (USD), Signal, Review Status, Owner, Notes): https://benthepythondev00.github.io/notion-templates/competitor-price-stock-map-violation-ops-pack/rival-price-watch-sample.csv
+- Notion Custom Agent instructions (MAP Watch, read-only triage): https://benthepythondev00.github.io/notion-templates/competitor-price-stock-map-violation-ops-pack/custom-agent-map-watch.md
+- Importable zip: https://benthepythondev00.github.io/notion-templates/competitor-price-stock-map-violation-ops-pack/competitor-map-violation-notion-template.zip
+
+## Rule
+- MAP gap = round(rival price minus MAP floor, 2).
+- Out-of-stock rival: rival_out_of_stock_opportunity (takes precedence over price gap).
+- In-stock rival with gap below 0: map_violation.
+- Every other row: compliant_in_stock.
+- Tested fixture: SKU-8841 RivalMart 89.0 / 79.5 in stock = gap -9.5 map_violation; SKU-8842 DirectGear 68.0 / 68.0 out of stock = gap 0 rival_out_of_stock_opportunity; SKU-8843 ShopCraft 52.0 / 54.0 in stock = gap 2 compliant_in_stock.
+- 24-row sample counts: 12 map_violation, 6 rival_out_of_stock_opportunity, 6 compliant_in_stock.
+- Delivered workflow on the 600-row synthetic sample: 300 map_violation, 150 rival_out_of_stock_opportunity, 150 compliant_in_stock.
+
+## Notion formulas
+- MAP Gap (USD): round(prop("Rival Price (USD)") - prop("MAP Floor (USD)"), 2)
+- Signal: if(prop("Rival In Stock"), if(prop("MAP Gap (USD)") < 0, "map_violation", "compliant_in_stock"), "rival_out_of_stock_opportunity")
+
+## Views
+- MAP Violations Queue: Signal is map_violation, sorted MAP Gap (USD) ascending.
+- Rival Stockout Openings: Signal is rival_out_of_stock_opportunity, sorted SKU ascending.
+- Compliant SKU Matrix: Signal is compliant_in_stock, sorted SKU ascending.
+
+## Companion paid pack ($99 one-time)
+- Competitor Price, Stock & MAP Violation Ops Pack: https://benthepythondev.gumroad.com/l/kiqny
+- Includes an offline 3-node n8n workflow, 600-row synthetic CSV, 3 expected output items, Notion blueprint, ROI calculator CSV and PLAYBOOK.md.
+
+## Limits
+- Sample rows are synthetic and fictional. No live scraping, repricer, live data feed, credentials or vendor integration is included.
+- The Notion Marketplace listing is staged until the creator account login is complete; the direct kit on this page is the tested equivalent.
+- Not affiliated with or endorsed by Notion Labs.
+- Checked 2026-12-24.

@@ -1,0 +1,75 @@
+{
+  "name": "Competitor Price, Stock & MAP Violation Ops Pack • MAP Floor Breach & Rival Stockout Detector",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Sample SKU rival pricing rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\"sku\": \"SKU-8841\", \"competitor\": \"RivalMart\", \"map_floor_usd\": 89.0, \"rival_price_usd\": 79.5, \"rival_in_stock\": true, \"currency\": \"USD\"}, {\"sku\": \"SKU-8842\", \"competitor\": \"DirectGear\", \"map_floor_usd\": 68.0, \"rival_price_usd\": 68.0, \"rival_in_stock\": false, \"currency\": \"USD\"}, {\"sku\": \"SKU-8843\", \"competitor\": \"ShopCraft\", \"map_floor_usd\": 52.0, \"rival_price_usd\": 54.0, \"rival_in_stock\": true, \"currency\": \"USD\"}].map(json => ({json}));"
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Detect MAP breaches & stockout openings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const toBool = v => v === true || ['true', '1', 'yes'].includes(String(v || '').trim().toLowerCase());\nconst out = [];\nfor (const {json: row} of $input.all()) {\n  const sku = String(row.sku || '').trim();\n  const comp = String(row.competitor || '').trim();\n  const floor = Number(row.map_floor_usd);\n  const price = Number(row.rival_price_usd);\n  const ccy = String(row.currency || '').trim().toUpperCase();\n  if (!sku || !comp || !ccy || !Number.isFinite(floor) || floor <= 0 || !Number.isFinite(price) || price <= 0) {\n    throw new Error('Require sku, competitor, currency, positive map_floor_usd, and positive rival_price_usd');\n  }\n  const inStock = toBool(row.rival_in_stock);\n  const gap = +(price - floor).toFixed(2);\n  let signal = 'compliant_in_stock';\n  if (!inStock) signal = 'rival_out_of_stock_opportunity';\n  else if (gap < 0) signal = 'map_violation';\n  out.push({json: {sku, competitor: comp, map_gap_usd: gap, signal, currency: ccy}});\n}\nreturn out;"
+      }
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Sample SKU rival pricing rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample SKU rival pricing rows": {
+      "main": [
+        [
+          {
+            "node": "Detect MAP breaches & stockout openings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "factory-core-competitor-price-stock-map-violation-ops-pack"
+  }
+}
