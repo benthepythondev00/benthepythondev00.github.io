@@ -19,6 +19,7 @@ import re
 import sys
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,9 +31,15 @@ BASE = "/rent-drops/"
 CSV_BASE = "/data/rent-drops/samples/"
 RETIRED = True  # job_6e9befc3f0d4422d: the host has 0 of 162 pages in the index; no owned home yet
 INDEX = False if RETIRED else os.environ.get("RENT_DROPS_INDEX", "").strip() == "1"
-BATCH1_INDEX = os.environ.get("RENT_DROPS_BATCH1_INDEX", "").strip() == "1"
-BATCH2_INDEX = os.environ.get("RENT_DROPS_BATCH2_INDEX", "").strip() == "1"
+BATCH1_INDEX = False if RETIRED else os.environ.get("RENT_DROPS_BATCH1_INDEX", "").strip() == "1"
+BATCH2_INDEX = False if RETIRED else os.environ.get("RENT_DROPS_BATCH2_INDEX", "").strip() == "1"
 GTM_ID = "GTM-PQG7BMFT"
+
+PSEO_MIN_WORDS = 300
+PSEO_MIN_NUMBERS = 40
+PSEO_MIN_LINKS = 3
+PSEO_MIN_UNIQUE = 0.40
+PSEO_MAX_SIMILAR = 0.60
 
 BEDS = ("0", "1", "2", "3")
 SUMMARY_MIN, SUMMARY_MAX = 130, 170
@@ -1707,18 +1714,32 @@ def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict]
     one = sub["bedrooms"].get("1", {})
     two = sub["bedrooms"].get("2", {})
 
-    title = f"{sub['name']} ({sub['zip_display']}) {sub['city']} rent concessions ({fmt_date(d)})"
-    if len(title) > 70:
-        title = f"{sub['name']} ({sub['zip_display']}) {sub['city']} concessions {year}"
-    if len(title) > 70:
-        title = f"{sub['city']} {sub['zip_display']} apartment concessions {year}"
+    title = f"{sub['name']} ({sub['zip_display']}) {sub['city']} rent concessions {year}"
+    if len(title) > 60:
+        title = f"{sub['name']} ({sub['zip_display']}) rent concessions {year}"
+    if len(title) > 60:
+        title = f"{sub['city']} {sub['zip_display']} rent concessions ({year})"
 
-    bits = [f"{pct(c['share_pct'])} of {c['n_properties']} exact-ZIP properties offer specials ({_fmt_pp(sp['concession_share_spread_pp'])} vs {sub['city']} metro)"]
+    bed_bit = ""
     if one.get("published"):
-        bits.append(f"1BR {usd(one['headline_median'])} ask / {usd(one['net_effective_median'])} net-eff")
+        bed_bit = f"1BR {usd(one['headline_median'])} ask / {usd(one['net_effective_median'])} net"
     elif two.get("published"):
-        bits.append(f"2BR {usd(two['headline_median'])} ask / {usd(two['net_effective_median'])} net-eff")
-    desc = f"{sub['label']}, {metro} ({fmt_date(d)}): " + "; ".join(bits) + ". Free 25-row Excel CSV & burn-off calculator."
+        bed_bit = f"2BR {usd(two['headline_median'])} ask / {usd(two['net_effective_median'])} net"
+    bed_sep = f"; {bed_bit}" if bed_bit else ""
+    desc = (
+        f"{sub['name']} ({sub['zip_display']}, {sub['state']}): {pct(c['share_pct'])} of {c['n_properties']} props "
+        f"offer specials ({_fmt_pp(sp['concession_share_spread_pp'])} vs {sub['city']}){bed_sep}. Free 25-row CSV."
+    )
+    if len(desc) > 160:
+        desc = (
+            f"ZIP {sub['zip_display']} ({sub['city']}, {sub['state']}): {pct(c['share_pct'])} of {c['n_properties']} "
+            f"props offer specials ({_fmt_pp(sp['concession_share_spread_pp'])} vs metro){bed_sep}. Free CSV."
+        )
+    if len(desc) > 160:
+        desc = (
+            f"ZIP {sub['zip_display']} ({sub['city']}, {sub['state']}): {pct(c['share_pct'])} of {c['n_properties']} "
+            f"props with specials ({_fmt_pp(sp['concession_share_spread_pp'])}){bed_sep}."
+        )
 
     path = f"{BASE}{sub['metro_slug']}/{sub['slug']}/"
     parent_path = f"{BASE}{sub['metro_slug']}/"
@@ -1817,6 +1838,151 @@ def check_page(page: str) -> None:
         raise SnapshotError(f"contact-like text in page: {hit.group(0)!r}")
 
 
+class _AuditPage(HTMLParser):
+    SKIP = {"script", "style", "nav", "header", "footer", "noscript"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.meta: dict[str, str] = {}
+        self.links: list[str] = []
+        self.ld: list[str] = []
+        self.canonical: str | None = None
+        self.title = ""
+        self._stack: list[str] = []
+        self._buf: list[str] = []
+        self._article: list[str] = []
+        self._in_title = False
+        self._ld: list[str] | None = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "meta" and a.get("name"):
+            self.meta[a["name"].lower()] = a.get("content") or ""
+        elif tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a.get("href")
+        elif tag == "a" and a.get("href"):
+            self.links.append(a["href"])
+        elif tag == "title":
+            self._in_title = True
+        elif tag == "script" and a.get("type") == "application/ld+json":
+            self._ld = []
+        if tag in self.SKIP or tag == "article":
+            self._stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+        if tag == "script" and self._ld is not None:
+            self.ld.append("".join(self._ld))
+            self._ld = None
+        if self._stack and self._stack[-1] == tag:
+            self._stack.pop()
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+        if self._ld is not None:
+            self._ld.append(data)
+        if not any(t in self.SKIP for t in self._stack):
+            self._buf.append(data)
+            if "article" in self._stack:
+                self._article.append(data)
+
+    @property
+    def text(self) -> str:
+        return " ".join(" ".join(self._article or self._buf).split())
+
+
+def _shingles(text: str, n: int = 5) -> set[str]:
+    w = re.findall(r"[\w$£€%.,-]+", text.lower())
+    return {" ".join(w[i : i + n]) for i in range(max(len(w) - n + 1, 0))}
+
+
+def _ld_nodes(p: _AuditPage) -> list[dict]:
+    out = []
+    for raw in p.ld:
+        try:
+            d = json.loads(raw)
+        except ValueError:
+            continue
+        items = d.get("@graph", [d]) if isinstance(d, dict) else (d if isinstance(d, list) else [])
+        out += [node for node in items if isinstance(node, dict)]
+    return out
+
+
+def _ld_types(node: dict) -> list[str]:
+    t = node.get("@type")
+    return [str(x) for x in t] if isinstance(t, list) else ([str(t)] if t else [])
+
+
+def pseo_audit(batch: dict[str, str]) -> dict[str, list[str]]:
+    """Run the income-engine pseo.audit() gate across a batch of rendered pages."""
+    pages: dict[str, _AuditPage] = {}
+    for u, h in batch.items():
+        p = _AuditPage()
+        p.feed(h)
+        pages[u] = p
+    sh = {u: _shingles(p.text) for u, p in pages.items()}
+    titles: dict[str, list[str]] = {}
+    descs: dict[str, list[str]] = {}
+    for u, p in pages.items():
+        titles.setdefault(" ".join(p.title.split()).lower(), []).append(u)
+        descs.setdefault(p.meta.get("description", "").lower(), []).append(u)
+
+    report: dict[str, list[str]] = {}
+    for u, p in pages.items():
+        s = sh[u]
+        bad: list[str] = []
+        host = re.sub(r"^https?://([^/]+).*", r"\1", u)
+        if p.canonical != u:
+            bad.append(f"canonical is {p.canonical or 'missing'}, not {u}")
+        tlen = len(p.title.strip())
+        if not 15 <= tlen <= 90:
+            bad.append(f"title length {tlen} (15-90)")
+        if len(titles[" ".join(p.title.split()).lower()]) > 1:
+            bad.append("title shared with another page")
+        d = p.meta.get("description", "")
+        if not d or len(descs[d.lower()]) > 1:
+            bad.append("description missing or shared with another page")
+        wc = len(p.text.split())
+        if wc < PSEO_MIN_WORDS:
+            bad.append(f"{wc} words of own content (min {PSEO_MIN_WORDS})")
+        nums = len(set(re.findall(r"\d[\d,.]*", p.text)))
+        if nums < PSEO_MIN_NUMBERS:
+            bad.append(f"{nums} distinct numbers on page (min {PSEO_MIN_NUMBERS})")
+        rest = set().union(*[v for k, v in sh.items() if k != u]) if len(sh) > 1 else set()
+        uniq = len(s - rest) / len(s) if s else 0.0
+        if uniq < PSEO_MIN_UNIQUE:
+            bad.append(f"{uniq:.0%} unique content (min {PSEO_MIN_UNIQUE:.0%})")
+        twin = max(((len(s & v) / len(s | v) if s | v else 0.0, k) for k, v in sh.items() if k != u), default=(0.0, ""))
+        if twin[0] > PSEO_MAX_SIMILAR:
+            bad.append(f"{twin[0]:.0%} alike {twin[1]} (max {PSEO_MAX_SIMILAR:.0%})")
+        inner = {lnk for lnk in p.links if lnk.startswith("/") or host in lnk}
+        if len(inner) < PSEO_MIN_LINKS:
+            bad.append(f"{len(inner)} internal links (min {PSEO_MIN_LINKS})")
+        nodes = _ld_nodes(p)
+        types = {t for n in nodes for t in _ld_types(n)}
+        if "Dataset" not in types:
+            bad.append("missing @type Dataset JSON-LD")
+        for n in nodes:
+            if "Product" in _ld_types(n) and not (n.get("review") or n.get("aggregateRating")):
+                bad.append("Product JSON-LD without reviews")
+                break
+        faq_qs = [
+            q.get("name", "")
+            for n in nodes
+            if "FAQPage" in _ld_types(n)
+            for q in (n.get("mainEntity") or [])
+        ]
+        flat = p.text.lower()
+        for q in faq_qs:
+            if " ".join(q.split()).lower() not in flat:
+                bad.append(f"FAQPage question not visible on page: {q[:80]}")
+                break
+        report[u] = bad
+    return report
+
+
 def sitemap_xml(snap: dict) -> str:
     d = snap["snapshot_date"]
     urls = [f"{SITE}{BASE}"] + [f"{SITE}{BASE}{m['slug']}/" for m in snap["metros"]]
@@ -1893,6 +2059,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--sitemap", type=Path, default=ROOT / "sitemap-rent-drops.xml")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--audit", action="store_true", help="Run pseo_audit() on generated ZIP + parent hub pages and fail on any issue")
     a = ap.parse_args(argv)
     try:
         snap = load_snapshot(a.snapshot)
@@ -1912,13 +2079,28 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Dry run: {len(snap['metros']) + 1} metro/hub + {n_zips} ZIP pages from {a.snapshot} ({snap['snapshot_date']}), noindex={not INDEX}")
             return 0
         paths = build(snap, a.out, sitemap_path=a.sitemap, zip_snap=zip_snap, zip_sitemap_dir=ROOT)
+        if a.audit and zip_snap:
+            audit_batch: dict[str, str] = {}
+            parent_metros = sorted({s["metro_slug"] for s in zip_snap["submarkets"]})
+            for mslug in parent_metros:
+                audit_batch[f"{SITE}{BASE}{mslug}/"] = (a.out / mslug / "index.html").read_text(encoding="utf-8")
+            for s in zip_snap["submarkets"]:
+                u = f"{SITE}{BASE}{s['metro_slug']}/{s['slug']}/"
+                audit_batch[u] = (a.out / s["metro_slug"] / s["slug"] / "index.html").read_text(encoding="utf-8")
+            report = pseo_audit(audit_batch)
+            failing = {u: probs for u, probs in report.items() if probs}
+            if failing:
+                details = "; ".join(f"{u}: {', '.join(probs)}" for u, probs in list(failing.items())[:10])
+                raise SnapshotError(f"pseo_audit failed for {len(failing)}/{len(report)} pages: {details}")
+            print(f"pSEO audit passed: {len(report)}/{len(report)} pages")
     except SnapshotError as exc:
         print(f"ERROR: {exc}. Nothing written.", file=sys.stderr)
         return 1
     z_msg = ""
     if zip_snap:
+        b1_ok, b1_why = batch_indexing_allowed(1, zip_snap.get("batches"), zip_snap["snapshot_date"])
         b2_ok, b2_why = batch_indexing_allowed(2, zip_snap.get("batches"), zip_snap["snapshot_date"])
-        z_msg = f", {len(zip_snap['submarkets'])} ZIP pages (batch2 index={b2_ok}: {b2_why})"
+        z_msg = f", {len(zip_snap['submarkets'])} ZIP pages (batch1 index={b1_ok}: {b1_why}; batch2 index={b2_ok}: {b2_why})"
     print(f"Built {len(paths)} pages under {a.out} (snapshot {snap['snapshot_date']}, noindex={not INDEX}{z_msg})")
     return 0
 
