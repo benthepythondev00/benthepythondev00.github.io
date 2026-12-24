@@ -1,0 +1,195 @@
+{
+  "data": {
+    "resultData": {
+      "runData": {
+        "Run example": [
+          {
+            "startTime": 1798100000000,
+            "executionIndex": 0,
+            "source": [],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {},
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Sample vacancy snapshots": [
+          {
+            "startTime": 1798100000001,
+            "executionIndex": 1,
+            "source": [
+              {
+                "previousNode": "Run example",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "job_id": "APEC-101",
+                      "region": "FR-Ile-de-France",
+                      "contract": "CDI",
+                      "executive_level": "cadre",
+                      "status": "open",
+                      "posted_date": "2026-12-10",
+                      "snapshot_date": "2026-12-18"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "job_id": "APEC-102",
+                      "region": "FR-Auvergne-Rhone-Alpes",
+                      "contract": "CDI",
+                      "executive_level": "cadre",
+                      "status": "open",
+                      "posted_date": "2026-12-11",
+                      "snapshot_date": "2026-12-18"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "job_id": "APEC-999",
+                      "region": "DE-Bavaria",
+                      "contract": "CDI",
+                      "executive_level": "cadre",
+                      "status": "open",
+                      "posted_date": "2026-12-10",
+                      "snapshot_date": "2026-12-18"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "job_id": "APEC-998",
+                      "region": "FR-Occitanie",
+                      "contract": "CDD",
+                      "executive_level": "non_cadre",
+                      "status": "open",
+                      "posted_date": "2026-12-10",
+                      "snapshot_date": "2026-12-18"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "job_id": "APEC-101",
+                      "region": "FR-Ile-de-France",
+                      "contract": "CDI",
+                      "executive_level": "cadre",
+                      "status": "open",
+                      "posted_date": "2026-12-19",
+                      "snapshot_date": "2026-12-19"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  },
+                  {
+                    "json": {
+                      "job_id": "APEC-103",
+                      "region": "FR-Nouvelle-Aquitaine",
+                      "contract": "CDI",
+                      "executive_level": "cadre",
+                      "status": "open",
+                      "posted_date": "2026-12-19",
+                      "snapshot_date": "2026-12-19"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Filter French cadre roles & detect reposts": [
+          {
+            "startTime": 1798100000002,
+            "executionIndex": 2,
+            "source": [
+              {
+                "previousNode": "Sample vacancy snapshots",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "event_type": "repost",
+                      "job_id": "APEC-101",
+                      "region": "FR-Ile-de-France",
+                      "contract": "CDI",
+                      "previous_posted_date": "2026-12-10",
+                      "current_posted_date": "2026-12-19"
+                    }
+                  },
+                  {
+                    "json": {
+                      "event_type": "closed_role",
+                      "job_id": "APEC-102",
+                      "region": "FR-Auvergne-Rhone-Alpes",
+                      "contract": "CDI",
+                      "previous_posted_date": "2026-12-11",
+                      "current_posted_date": null
+                    }
+                  },
+                  {
+                    "json": {
+                      "event_type": "new_role",
+                      "job_id": "APEC-103",
+                      "region": "FR-Nouvelle-Aquitaine",
+                      "contract": "CDI",
+                      "previous_posted_date": null,
+                      "current_posted_date": "2026-12-19"
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "lastNodeExecuted": "Filter French cadre roles & detect reposts"
+    }
+  },
+  "mode": "local-code-node-harness",
+  "startedAt": "2026-12-24T10:30:00.000Z",
+  "stoppedAt": "2026-12-24T10:30:00.250Z",
+  "storedAt": "db",
+  "status": "success",
+  "finished": true
+}

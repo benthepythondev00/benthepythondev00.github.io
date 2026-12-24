@@ -140,6 +140,30 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(A.audit_bundle(CFG, p, public, files, get=ok_get), [])
         self.assertEqual(A.parse_public_product(page_html(public))["id"], CFG["gumroadProductId"])
 
+    def test_isolated_execution_matches_reviewed_nodes(self):
+        execution = json.loads((A.PACK / "n8n-execution.json").read_text(encoding="utf-8"))
+        self.assertEqual(execution["status"], "success")
+        self.assertTrue(execution["finished"])
+        self.assertEqual(set(execution["data"]), {"resultData"})
+        result = execution["data"]["resultData"]
+        self.assertEqual(result["lastNodeExecuted"], CFG["processNodeName"])
+        expected = {
+            "Run example": [{}],
+            CFG["sampleNodeName"]: CFG["sampleRows"],
+            CFG["processNodeName"]: CFG["sampleExpectedOutput"],
+        }
+        self.assertEqual(set(result["runData"]), set(expected))
+        workflow = json.loads(zipfile.ZipFile(io.BytesIO(REFRESH)).read(CFG["workflowFilename"]))
+        runtime_sample = A.run_code_node(workflow, CFG["sampleNodeName"], [])
+        runtime_output = A.run_code_node(workflow, CFG["processNodeName"], runtime_sample)
+        self.assertEqual(runtime_sample, CFG["sampleRows"])
+        self.assertEqual(runtime_output, CFG["sampleExpectedOutput"])
+        for node, rows in expected.items():
+            run, = result["runData"][node]
+            self.assertEqual(run["executionStatus"], "success")
+            items, = run["data"]["main"]
+            self.assertEqual([item["json"] for item in items], rows)
+
     def test_legacy_unrefreshed_listing_reports_missing_v2_and_stale_copy(self):
         legacy = product(
             files=[{"name": CFG["originalArchive"]["name"], "size": len(ORIGINAL), "url": "https://files.gumroad.com/attachments/original"}],
