@@ -229,3 +229,51 @@ test('@live Tier-2 ZIP underwriting burn-off calculator, 25-row Excel CSV, and U
     'https://listingrail.com/pricing/?utm_source=rent_drops&utm_medium=cta&utm_campaign=charlotte-nc-28203-south-end',
   )
 })
+
+test('@live Tier-1 Sunbelt parent hubs link all 50 submarkets, 25-row CSVs return 200, and gclid persists', async ({ page }) => {
+  const zdata = await zipSnapshot(page)
+  const tier1Metros = [
+    ['austin-tx', 'Austin, TX'],
+    ['phoenix-az', 'Phoenix, AZ'],
+    ['denver-co', 'Denver, CO'],
+    ['dallas-tx', 'Dallas, TX'],
+    ['atlanta-ga', 'Atlanta, GA'],
+  ] as const
+
+  for (const [slug, label] of tier1Metros) {
+    const subs = zdata.submarkets.filter((s: any) => s.batch === 1 && s.metro_slug === slug)
+    expect(subs.length).toBe(10)
+    await page.goto(`/rent-drops/${slug}/`)
+    await expect(page.locator('#submarkets h2')).toContainText(`Top Submarkets & ZIPs in ${label}`)
+    await expect(page.locator('#submarkets table.subhub tbody tr')).toHaveCount(10)
+  }
+
+  // Tier-1 single-ZIP page with gclid/UTM capture persisted onto CTA links
+  const austin78701 = zdata.submarkets.find((s: any) => s.metro_slug === 'austin-tx' && s.slug === '78701-downtown-rainey')
+  expect(austin78701).toBeTruthy()
+  await page.goto('/rent-drops/austin-tx/78701-downtown-rainey/?gclid=probe_gclid_78701&utm_source=google&utm_campaign=sunbelt_t1')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('78701')
+  await expect(page.locator('.share-num')).toHaveText(`${Math.round(austin78701.concessions.share_pct)}%`)
+  await expect(page.getByRole('link', { name: 'See feed plans' })).toHaveAttribute('href', /gclid=probe_gclid_78701/)
+  await expect(page.getByRole('link', { name: 'Listingrail pricing' })).toHaveAttribute('href', /gclid=probe_gclid_78701/)
+  const attrib = await page.evaluate(() => JSON.parse(localStorage.getItem('rent_drops_attrib') || '{}'))
+  expect(attrib).toMatchObject({ gclid: 'probe_gclid_78701', utm_source: 'google', utm_campaign: 'sunbelt_t1' })
+  await snap(page, 'zip-austin-78701', 1)
+
+  // Verify 25-row Excel-ready CSV returns HTTP 200 with zero PII
+  const csvHref = await page.getByRole('link', { name: /Download austin-tx__78701-downtown-rainey\.csv/ }).getAttribute('href')
+  const csvRes = await page.request.get(csvHref!)
+  expect(csvRes.status()).toBe(200)
+  const csvLines = (await csvRes.text()).trim().split(/\r?\n/)
+  expect(csvLines.length).toBe(26)
+  expect(csvLines[0]).not.toMatch(/email|phone|agent/i)
+
+  // Tier-1 explicit 2-ZIP cluster page (Downtown / Midtown Phoenix 85003 + 85004)
+  const phxCluster = zdata.submarkets.find((s: any) => s.metro_slug === 'phoenix-az' && s.slug === 'downtown-phoenix-85003-85004')
+  expect(phxCluster).toBeTruthy()
+  await page.goto('/rent-drops/phoenix-az/downtown-phoenix-85003-85004/')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow')
+  await expect(page.locator('.cluster-note')).toContainText('Explicit 2-ZIP submarket cluster (85003 + 85004)')
+  await snap(page, 'zip-phoenix-cluster', 1)
+})

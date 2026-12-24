@@ -529,6 +529,52 @@ class BatchGateAndZipPages(unittest.TestCase):
         with self.assertRaisesRegex(B.SnapshotError, "batch 2 date"):
             B.validate_zip_snapshot(zs)
 
+    def test_committed_tier1_pages_hubs_csvs_and_pseo_audit(self):
+        root = Path(__file__).resolve().parent.parent
+        zsnap = json.loads((root / "data" / "rent-drops" / "zips" / "latest.json").read_text(encoding="utf-8"))
+        t1 = [s for s in zsnap["submarkets"] if s["batch"] == 1]
+        self.assertEqual(len(t1), 50)
+        tier1_metros = ("austin-tx", "phoenix-az", "denver-co", "dallas-tx", "atlanta-ga")
+        audit_batch: dict[str, str] = {}
+        for metro in tier1_metros:
+            hub_path = root / "rent-drops" / metro / "index.html"
+            self.assertTrue(hub_path.is_file(), f"missing hub {hub_path}")
+            hub_html = hub_path.read_text(encoding="utf-8")
+            self.assertIn("Top Submarkets &amp; ZIPs", hub_html)
+            self.assertIn('<meta name="robots" content="noindex,follow"', hub_html)
+            audit_batch[f"{B.SITE}{B.BASE}{metro}/"] = hub_html
+            metro_subs = [s for s in t1 if s["metro_slug"] == metro]
+            self.assertEqual(len(metro_subs), 10)
+            for s in metro_subs:
+                self.assertIn(f"/rent-drops/{metro}/{s['slug']}/", hub_html)
+
+        for s in t1:
+            page_path = root / "rent-drops" / s["metro_slug"] / s["slug"] / "index.html"
+            self.assertTrue(page_path.is_file(), f"missing Tier-1 page {page_path}")
+            page_html = page_path.read_text(encoding="utf-8")
+            # Dead-host retirement guard (tests/test_pseo_batches.py + scripts/retire_stale_copies.py)
+            self.assertIn('<meta name="robots" content="noindex,follow"', page_html)
+            self.assertIn("GTM-PQG7BMFT", page_html)
+            self.assertIn("rent_drops_attrib", page_html)
+            title = B.html.unescape(re.search(r"<title>(.*?)</title>", page_html).group(1))
+            desc = B.html.unescape(re.search(r'<meta name="description" content="([^"]+)"', page_html).group(1))
+            self.assertLessEqual(len(title), 60, f"title too long ({len(title)}): {title}")
+            self.assertLessEqual(len(desc), 160, f"desc too long ({len(desc)}): {desc}")
+            csv_path = root / s["sample_csv"].lstrip("/")
+            self.assertTrue(csv_path.is_file(), f"missing CSV {csv_path}")
+            self.assertIn(s["sample_csv"], page_html)
+            audit_batch[f"{B.SITE}{B.BASE}{s['metro_slug']}/{s['slug']}/"] = page_html
+
+        report = B.pseo_audit(audit_batch)
+        failing = {u: probs for u, probs in report.items() if probs}
+        self.assertEqual(failing, {}, f"pseo_audit failed: {failing}")
+
+    def test_retired_host_blocks_env_index_flip(self):
+        self.assertTrue(B.RETIRED)
+        self.assertFalse(B.INDEX)
+        self.assertFalse(B.BATCH1_INDEX)
+        self.assertFalse(B.BATCH2_INDEX)
+
 
 if __name__ == "__main__":
     unittest.main()
