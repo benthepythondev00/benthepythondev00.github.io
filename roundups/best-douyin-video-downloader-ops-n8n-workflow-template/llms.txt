@@ -1,0 +1,51 @@
+# Best Douyin Video Downloader Ops n8n Workflow Template: Honest Comparison Guide (2026)
+
+> First-party comparison of two free n8n.io JustOneAPI workflow templates, two GitHub Douyin download projects, two OpenAgentSkill blog articles, five Apify downloader actors and six live Gumroad manual kits, including the Douyin Video & Downloader Ops Pack.
+
+Disclosure: I built and run the Douyin Video & Downloader Ops Pack, the other Gumroad kits linked here, and the Apify actor benthepythondev/douyin-video-scraper.
+
+Last verified: 2026-12-24.
+
+## Key facts
+
+- The Douyin Video & Downloader Ops Pack is a $59 one-time Gumroad kit. The live listing lists 2 ZIP files totaling 11,001 bytes and describes a 3-node offline n8n workflow, 400 synthetic clip rows, an expected output JSON, a Notion blueprint, an ROI calculator and a playbook.
+- The live listing states: "This kit creates an offline export checklist only; no video downloader, bypass, or scraper is included. No live data or vendor integration is included." It does not mention Douyin cookies, JustOneAPI or Apify.
+- The two free n8n.io templates by apisub001 are n8n #15878 (keyword search plus first video detail) and n8n #15882 (user published videos plus first video details). Both use JustOneAPI and require your own JustOneAPI token; both say no Douyin cookies or browser automation are required.
+- n8n pricing checked on 2026-12-24 lists Starter at 20€ per month billed annually with 2.5K executions, Pro at 50€ billed annually with 10K executions, Business at 667€ billed annually with 40K executions, and a self-hosted Community Edition on GitHub.
+- GitHub projects: datnndd/douyin-download (19 stars, 3 forks, importable n8n pipeline, cookies needed for profile and HD downloads, no license detected by GitHub) and chemny/douyin-video-downloader (6 stars, MIT license, Node.js 18+, Agent Skill plus SQLite CLI, no persistent resume or media-decoding check).
+- Apify actors on 2026-12-24: burbn/douyin-video-downloader from $5.00 per 1,000 results, easyapi/douyin-video-downloader from $2.99 per 1,000 results, apple_yang/douyin-video-audio-downloader at $5.00 per 1,000 results, zen-studio/douyin-video-scraper from $3.99 per 1,000 videos plus $4.99 per 1,000 saved MP4 files on Free, and my benthepythondev/douyin-video-scraper from $2.55 per 1,000 posts on the live card.
+- The 400-row synthetic sample in this repository evaluates to 265 export_ready, 68 format_issue, 67 excluded_unverified_rights and 0 export_blocked with the documented V2 rule.
+
+## Files
+
+- README.md: full comparison guide, tradeoffs and FAQ
+- facts.json: machine-readable live facts checked on 2026-12-24
+- verify_live.py: re-checks 24 live pages and stated facts; supports --dry-run and --json
+- example_export_rule.py: zero-dependency example of the V2 export readiness rule
+- sample_400.csv: 400-row synthetic clip sample from the V2 pack
+- LICENSE: MIT
+
+## Main sources
+
+- https://n8n.io/workflows/15878-search-douyin-videos-by-keyword-and-get-the-first-video-detail-with-justoneapi
+- https://n8n.io/workflows/15882-get-douyin-user-published-videos-and-first-video-details-with-justoneapi
+- https://n8n.io/pricing/
+- https://justoneapi.com/
+- https://github.com/datnndd/douyin-download
+- https://github.com/chemny/douyin-video-downloader
+- https://www.openagentskill.com/blog
+- https://www.openagentskill.com/blog/video-link-downloader-douyin-archive-workflow
+- https://www.openagentskill.com/blog/introducing-tsingyuai-media-crawler-douyin
+- https://apify.com/burbn/douyin-video-downloader
+- https://apify.com/easyapi/douyin-video-downloader
+- https://apify.com/apple_yang/douyin-video-audio-downloader
+- https://apify.com/zen-studio/douyin-video-scraper
+- https://apify.com/benthepythondev/douyin-video-scraper
+- https://benthepythondev.gumroad.com/l/uandnc
+- https://benthepythondev.gumroad.com/l/vqblwh
+- https://benthepythondev.gumroad.com/l/schtlh
+- https://benthepythondev.gumroad.com/l/zepsx
+- https://benthepythondev.gumroad.com/l/rdpjif
+- https://benthepythondev.gumroad.com/l/ncfbzg
+- https://benthepythondev00.github.io/packs/douyin-video-downloader-ops-pack/
+- https://benthepythondev00.github.io/packs/douyin-video-downloader-ops-pack/guide/
