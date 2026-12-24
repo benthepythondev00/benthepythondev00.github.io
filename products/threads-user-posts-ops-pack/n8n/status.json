@@ -1,0 +1,97 @@
+{
+  "product": "threads-user-posts-ops-pack",
+  "source": "factory_bundles",
+  "sourceListingId": "factory_bundles:threads-user-posts-ops-pack",
+  "destination": "n8n.io workflow library",
+  "updatedAt": "2026-12-24",
+  "lifecycle": {
+    "staged": {
+      "status": true,
+      "path": "products/threads-user-posts-ops-pack/n8n/",
+      "verifiedBy": "tests/test_threads_user_posts_n8n_crosslist.py"
+    },
+    "submitted": {
+      "status": false,
+      "submittedAt": null,
+      "destinationTemplateId": null,
+      "note": "No upload, post, signup or outreach was performed. Submission needs a signed-in n8n creator account at https://creators.n8n.io/dashboard and a fresh n8n import run first."
+    },
+    "verified_public": {
+      "status": false,
+      "verifiedAt": null,
+      "publicBuyerUrl": null,
+      "note": "Only a public HTTP 200 n8n.io/workflows page for this exact template counts as live; a paid buyer URL cannot exist until verified-creator status is reached."
+    }
+  },
+  "outcomes": {
+    "referral": {
+      "count": 0,
+      "sourceParam": "utm_source=n8n_template"
+    },
+    "first_use": {
+      "count": 0,
+      "definition": "Copies/imports of the free n8n template; n8n.io does not expose a public clipboard-count API, so record page views and any creator-reported uses separately."
+    },
+    "paid": {
+      "count": 0,
+      "currency": "USD",
+      "grossRevenue": 0
+    }
+  },
+  "eligibility": {
+    "fit": true,
+    "fitReason": "The exact V2 ZIP contains a tested 3-node domain n8n workflow (threads_posts_change_redacted v2.0), a 400-row synthetic 5-column CSV fixture, verified expected output and a calculator with resolving formulas; the free template fills a clear n8n.io gap (template search on 2026-12-24 has 1 Meta Threads archive workflow requiring Meta API tokens + Notion, and Apify/AI/Blotato workflows requiring external keys, with zero offline CSV post-diff + duplicate-suppression + author-redaction workflows) and can list free immediately as a new creator.",
+    "indexedDiscovery": [
+      {
+        "surface": "n8n.io/workflows free template via Creator Hub",
+        "url": "https://n8n.io/workflows/",
+        "stateBefore": "HTTP 200; template search on 2026-12-24 has no credential-free CSV Threads post diff, duplicate suppression and author redaction workflow",
+        "stateAfter": "staged workflow ready, submitted=false; new creators submit one template at a time"
+      },
+      {
+        "surface": "Public GitHub repository",
+        "url": "https://github.com/benthepythondev00/benthepythondev00.github.io",
+        "stateBefore": "public, searchable repo carrying the V2 pack, OSS starter, i18n assets and tests",
+        "stateAfter": "adds products/threads-user-posts-ops-pack/n8n/, docs and tests; searchable on GitHub"
+      },
+      {
+        "surface": "Existing GitHub Pages tutorial and OSS docs",
+        "url": "https://benthepythondev00.github.io/how-to-get-threads-user-posts-data.html",
+        "stateBefore": "live tutorial for the Apify Threads User Posts actor; GitHub Pages host is noindex per engine memory",
+        "stateAfter": "not edited in this job; neutral documentation stays separate from the staged n8n template"
+      },
+      {
+        "surface": "n8n Community forum",
+        "url": "https://community.n8n.io/",
+        "stateBefore": "searchable forum with active Threads API setup troubleshooting threads; no automated posting allowed",
+        "stateAfter": "draft post for Ben only in docs/threads-user-posts-ops-pack/n8n-launch-plan.md"
+      }
+    ],
+    "checkoutOnlyLinks": [
+      {
+        "surface": "Gumroad listing",
+        "url": "https://benthepythondev.gumroad.com/l/fcdxen",
+        "state": "Live checkout page at $59 one-time; raw HTTP GET renders client-side React and Gumroad pages are treated as checkout-only, not indexed discovery."
+      },
+      {
+        "surface": "Future n8n paid-template Buy button",
+        "url": null,
+        "state": "Only available after verified-creator status (3 approved templates); configured in the Creator portal, never in the workflow JSON or sticky notes."
+      }
+    ],
+    "rejectedDestinations": [
+      {
+        "destination": "Notion template gallery",
+        "reason": "Rejected for this exact pack: NOTION_TEMPLATE.md is 183 bytes and 6 lines with only a title, one dashboard heading and three view names (New Posts, Edited Posts, Duplicate Suppression); no database properties, relations, filters, formulas or duplicable template link. The brief requires a duplicable Notion template."
+      },
+      {
+        "destination": "Paid n8n.io template now",
+        "reason": "Rejected for immediate action: n8n docs allow paid templates only after 3 approved templates make the account a verified creator. Stage one free template first."
+      },
+      {
+        "destination": "Apify Store, RapidAPI, MCPize, Chrome Web Store, Roblox",
+        "reason": "Not applicable: the product is an n8n workflow bundle, not an actor, hosted API, MCP server, browser extension or game."
+      }
+    ]
+  }
+}

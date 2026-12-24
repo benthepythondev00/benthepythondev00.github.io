@@ -1,0 +1,179 @@
+{
+  "name": "Diff Threads post CSV snapshots with author redaction",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Diff Threads post CSV snapshots with author redaction\n\n### How it works\nThis workflow helps social-ops, brand-safety and research teams compare recurring CSV exports of Meta Threads posts without API tokens or live scraping. Paste snapshot rows into **Report settings** and click **Test workflow**. The first Code node parses the CSV and validates every row: required columns (`post_id`, `edit_timestamp`, `text_version`, `snapshot_date`), valid ISO 8601 edit timestamps and `YYYY-MM-DD` snapshot dates. The second Code node groups rows by `snapshot_date`, collapses identical same-day duplicates into a `duplicates_suppressed` count, stops on conflicting same-day versions and compares the two latest dated snapshots. It emits `new_post` and `edited_post` events sorted by `post_id` and strips `author_handle` from every item (`author_redacted: true`). Narrow the output with `eventFilter` (`any`, `new_post` or `edited_post`), `minDuplicatesSuppressed`, `postIdPrefix` or `includeUnchanged`.\n\n### Setup\nNo credentials or external services are needed. Open **Report settings** and paste your CSV into `csvText` using the header `post_id,author_handle,edit_timestamp,text_version,snapshot_date` (`author_handle` is optional and always redacted). Run the workflow with the default sample to inspect 3 change items: two edited posts (`POST-101` with 1 duplicate suppressed and `POST-104`) and one new post (`POST-102`), while unchanged `POST-103` is skipped.\n\n### Customization\nAdjust the filter fields in **Report settings** to match your review queue. Replace **Report settings** with a Google Sheets, HTTP Request or file-read node that outputs the same columns, then attach a database, Slack or Notion step after **Diff posts, suppress duplicates & redact authors**.",
+        "color": 7,
+        "height": 560,
+        "width": 560
+      },
+      "id": "7f3a9c1e-2b4d-4e8a-9c5f-1a2b3c4d5e01",
+      "name": "Setup overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -680,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1 · Settings and input\nPaste dated Threads post snapshots into **Report settings** and choose optional filters (`eventFilter`, `minDuplicatesSuppressed`, `postIdPrefix`, `includeUnchanged`). The default sample returns 3 redacted change items.",
+        "height": 110,
+        "width": 520
+      },
+      "id": "7f3a9c1e-2b4d-4e8a-9c5f-1a2b3c4d5e02",
+      "name": "Note: settings and input",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2 · Parse, diff and redact\n**Parse and validate post snapshots** checks every CSV row, then **Diff posts, suppress duplicates & redact authors** compares the two latest dates and strips `author_handle`.",
+        "height": 110,
+        "width": 620
+      },
+      "id": "7f3a9c1e-2b4d-4e8a-9c5f-1a2b3c4d5e03",
+      "name": "Note: parse, diff and redact",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        540,
+        -140
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "7f3a9c1e-2b4d-4e8a-9c5f-1a2b3c4d5e04",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eventFilter",
+              "name": "eventFilter",
+              "type": "string",
+              "value": "any"
+            },
+            {
+              "id": "minDuplicatesSuppressed",
+              "name": "minDuplicatesSuppressed",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "id": "postIdPrefix",
+              "name": "postIdPrefix",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "includeUnchanged",
+              "name": "includeUnchanged",
+              "type": "boolean",
+              "value": false
+            },
+            {
+              "id": "csvText",
+              "name": "csvText",
+              "type": "string",
+              "value": "post_id,author_handle,edit_timestamp,text_version,snapshot_date\nPOST-101,@alice_demo,2026-12-18T08:00:00Z,v1,2026-12-18\nPOST-101,@alice_demo,2026-12-19T07:30:00Z,v2,2026-12-19\nPOST-101,@alice_demo,2026-12-19T07:30:00Z,v2,2026-12-19\nPOST-102,@bob_demo,2026-12-19T09:00:00Z,v1,2026-12-19\nPOST-103,@carol_demo,2026-12-18T10:15:00Z,v1,2026-12-18\nPOST-103,@carol_demo,2026-12-18T10:15:00Z,v1,2026-12-19\nPOST-104,@dave_demo,2026-12-18T11:00:00Z,v1,2026-12-18\nPOST-104,@dave_demo,2026-12-19T14:20:00Z,v3,2026-12-19"
+            }
+          ]
+        }
+      },
+      "id": "7f3a9c1e-2b4d-4e8a-9c5f-1a2b3c4d5e05",
+      "name": "Report settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        280,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = $input.all()[0].json.csvText;\nif (typeof raw !== 'string' || !raw.trim()) {\n  throw new Error('csvText is empty. Paste a CSV with post_id,edit_timestamp,text_version,snapshot_date (author_handle optional).');\n}\nfunction parseCsv(text) {\n  const rows = [];\n  let row = [];\n  let cell = '';\n  let quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (quoted) {\n      if (ch === '\"') {\n        if (text[i + 1] === '\"') {\n          cell += '\"';\n          i++;\n        } else {\n          quoted = false;\n        }\n      } else {\n        cell += ch;\n      }\n    } else if (ch === '\"') {\n      quoted = true;\n    } else if (ch === ',') {\n      row.push(cell);\n      cell = '';\n    } else if (ch === '\\n' || ch === '\\r') {\n      if (ch === '\\r' && text[i + 1] === '\\n') i++;\n      row.push(cell);\n      cell = '';\n      rows.push(row);\n      row = [];\n    } else {\n      cell += ch;\n    }\n  }\n  if (quoted) throw new Error('CSV has an unclosed quote.');\n  if (cell.length > 0 || row.length > 0) {\n    row.push(cell);\n    rows.push(row);\n  }\n  return rows.filter((r) => !(r.length === 1 && r[0].trim() === ''));\n}\nconst rows = parseCsv(raw.replace(/^\\uFEFF/, ''));\nif (rows.length < 2) throw new Error('CSV needs a header row and at least one data row.');\nconst header = rows.shift().map((name) => name.trim().toLowerCase());\nconst required = ['post_id', 'edit_timestamp', 'text_version', 'snapshot_date'];\nfor (const column of required) {\n  if (!header.includes(column)) throw new Error('CSV is missing required column: ' + column);\n}\nconst index = Object.fromEntries(required.map((column) => [column, header.indexOf(column)]));\nconst out = [];\nrows.forEach((cells, position) => {\n  const line = position + 2;\n  if (cells.length !== header.length) {\n    throw new Error('Row ' + line + ' has ' + cells.length + ' values; expected ' + header.length + '.');\n  }\n  const postId = String(cells[index.post_id] || '').trim();\n  const editTs = String(cells[index.edit_timestamp] || '').trim();\n  const version = String(cells[index.text_version] || '').trim();\n  const snapDate = String(cells[index.snapshot_date] || '').trim();\n  if (!postId) throw new Error('Row ' + line + ': post_id is required.');\n  if (!version) throw new Error('Row ' + line + ': text_version is required.');\n  if (!Number.isFinite(Date.parse(editTs))) throw new Error('Row ' + line + ': edit_timestamp must be a valid ISO 8601 timestamp.');\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(snapDate)) throw new Error('Row ' + line + ': snapshot_date must use YYYY-MM-DD.');\n  out.push({ json: { post_id: postId, edit_timestamp: editTs, text_version: version, snapshot_date: snapDate } });\n});\nif (out.length === 0) throw new Error('CSV has no data rows.');\nreturn out;"
+      },
+      "id": "7f3a9c1e-2b4d-4e8a-9c5f-1a2b3c4d5e06",
+      "name": "Parse and validate post snapshots",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const settings = $('Report settings').first().json || {};\nconst eventFilter = settings.eventFilter ?? 'any';\nif (!['any', 'new_post', 'edited_post'].includes(eventFilter)) {\n  throw new Error('eventFilter must be any, new_post or edited_post.');\n}\nconst minDuplicatesSuppressed = Number(settings.minDuplicatesSuppressed ?? 0);\nif (!Number.isFinite(minDuplicatesSuppressed) || minDuplicatesSuppressed < 0) {\n  throw new Error('minDuplicatesSuppressed must be a number of 0 or more.');\n}\nconst postIdPrefix = settings.postIdPrefix ?? '';\nif (typeof postIdPrefix !== 'string') {\n  throw new Error('postIdPrefix must be a string (empty disables the filter).');\n}\nconst includeUnchanged = Boolean(settings.includeUnchanged ?? false);\nconst prefix = postIdPrefix.trim().toLowerCase();\n\nconst bySnap = new Map();\nfor (const { json: row } of $input.all()) {\n  const postId = String(row.post_id || '').trim();\n  const editTs = String(row.edit_timestamp || '').trim();\n  const version = String(row.text_version || '').trim();\n  const snapDate = String(row.snapshot_date || '').trim();\n  if (!postId || !version || !Number.isFinite(Date.parse(editTs)) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(snapDate)) {\n    throw new Error('Require post_id, text_version, valid ISO edit_timestamp and YYYY-MM-DD snapshot_date');\n  }\n  if (!bySnap.has(snapDate)) bySnap.set(snapDate, new Map());\n  const snap = bySnap.get(snapDate);\n  if (snap.has(postId)) {\n    const existing = snap.get(postId);\n    if (existing.text_version !== version || existing.edit_timestamp !== editTs) {\n      throw new Error('Conflicting post versions on ' + snapDate + ' for ' + postId);\n    }\n    existing.dups += 1;\n  } else {\n    snap.set(postId, { post_id: postId, edit_timestamp: editTs, text_version: version, dups: 0 });\n  }\n}\nconst dates = [...bySnap.keys()].sort();\nif (dates.length < 2) throw new Error('Need at least two dated post snapshots');\nconst prior = bySnap.get(dates[dates.length - 2]);\nconst curr = bySnap.get(dates[dates.length - 1]);\nconst out = [];\nfor (const [postId, rec] of [...curr.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {\n  const prev = prior.get(postId);\n  let item = null;\n  if (!prev) {\n    item = {\n      post_id: postId,\n      event_type: 'new_post',\n      previous_version: null,\n      current_version: rec.text_version,\n      edit_timestamp: rec.edit_timestamp,\n      author_redacted: true,\n      duplicates_suppressed: rec.dups,\n    };\n  } else if (prev.text_version !== rec.text_version || prev.edit_timestamp !== rec.edit_timestamp) {\n    item = {\n      post_id: postId,\n      event_type: 'edited_post',\n      previous_version: prev.text_version,\n      current_version: rec.text_version,\n      edit_timestamp: rec.edit_timestamp,\n      author_redacted: true,\n      duplicates_suppressed: rec.dups,\n    };\n  } else if (includeUnchanged) {\n    item = {\n      post_id: postId,\n      event_type: 'unchanged_post',\n      previous_version: prev.text_version,\n      current_version: rec.text_version,\n      edit_timestamp: rec.edit_timestamp,\n      author_redacted: true,\n      duplicates_suppressed: rec.dups,\n    };\n  }\n  if (!item) continue;\n  if (eventFilter !== 'any' && item.event_type !== eventFilter) continue;\n  if (item.duplicates_suppressed < minDuplicatesSuppressed) continue;\n  if (prefix && !item.post_id.toLowerCase().startsWith(prefix)) continue;\n  out.push({ json: item });\n}\nreturn out;"
+      },
+      "id": "7f3a9c1e-2b4d-4e8a-9c5f-1a2b3c4d5e07",
+      "name": "Diff posts, suppress duplicates & redact authors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Report settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report settings": {
+      "main": [
+        [
+          {
+            "node": "Parse and validate post snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and validate post snapshots": {
+      "main": [
+        [
+          {
+            "node": "Diff posts, suppress duplicates & redact authors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
