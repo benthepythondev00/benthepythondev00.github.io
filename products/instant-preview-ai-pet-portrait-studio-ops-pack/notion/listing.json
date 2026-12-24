@@ -1,0 +1,202 @@
+{
+  "destination": "Notion Marketplace (Templates and Community AI Agents)",
+  "creatorProfile": "https://app.notion.com/profile",
+  "creatorDashboard": "https://app.notion.com/profile/templates",
+  "updatedAt": "2026-12-24",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "instant-preview-ai-pet-portrait-studio-ops-pack",
+    "engineProductId": "prd_c1e85d2447db4d21",
+    "name": "Instant-Preview AI Pet Portrait Studio Ops Pack",
+    "priceUsd": 79,
+    "checkoutUrl": "https://benthepythondev.gumroad.com/l/lnempj",
+    "gumroadPermalink": "lnempj",
+    "liveAsset": "https://benthepythondev.gumroad.com/l/lnempj"
+  },
+  "submission": {
+    "status": "staged",
+    "type": "free",
+    "templateName": "Pet Portrait Print-Readiness Triage Board",
+    "templateSiteUrl": null,
+    "marketplaceUrl": null,
+    "category": "Work",
+    "categoryCandidate": "Operations",
+    "language": "en-US",
+    "priceUsd": 0,
+    "sellWith": null,
+    "thirdPartyPaymentSupported": true,
+    "accessLocking": "Open",
+    "emailRequirement": "None",
+    "shortDescription": "Free Notion tracker for pet portrait studios: triage orders into print_ready, insufficient_resolution or manual_review with 24 synthetic rows and 3 formulas.",
+    "fullDescription": "A free Notion workspace template for pet portrait studios and print order teams that check image resolution before printing. It pairs with the $79 Instant-Preview AI Pet Portrait Studio Ops Pack on Gumroad. The template contains one Print Order Triage database seeded with 24 synthetic sample rows, three formula properties (Effective PPI, Print Status, Reason), setup steps for three views (Print-Ready Queue, Undersized Orders, Manual Review), and a read-only Custom Agent instruction page for a daily triage brief. A row with image dimensions whose effective PPI meets Min PPI becomes print_ready; a present image below Min PPI becomes insufficient_resolution; an absent image or missing pixel dimensions becomes manual_review with reason absent_image. Synthetic data only. No AI image generator, print-fulfillment API or visual quality inspection model is included. The companion pack link is https://benthepythondev.gumroad.com/l/lnempj.",
+    "tags": [
+      "pet portrait studio",
+      "print resolution",
+      "order triage",
+      "print on demand",
+      "studio operations",
+      "print ready",
+      "Notion template"
+    ],
+    "screenshots": [],
+    "screenshotPlan": [
+      "Published template home with the Start Here callout and attribution block (desktop 1920x1200 and mobile 1125x2436).",
+      "Print Order Triage table view with the Print Status column visible.",
+      "Print-Ready Queue view filtered to print_ready orders, sorted by Order ID.",
+      "Undersized Orders and Manual Review views with Effective PPI and Reason visible."
+    ],
+    "attributionUrl": "https://benthepythondev.gumroad.com/l/lnempj",
+    "attributionPlacement": "One clean link in the Start Here attribution section and visible links to the exact offer on the public preview page."
+  },
+  "template": {
+    "name": "Pet Portrait Print-Readiness Triage Board",
+    "pageType": "standalone page",
+    "database": {
+      "name": "Print Order Triage",
+      "sampleRows": 24,
+      "sampleSource": "first 24 rows of the delivered 450-row synthetic sample",
+      "columns": [
+        "Order ID",
+        "Image Present",
+        "Image Width (px)",
+        "Image Height (px)",
+        "Print Width (in)",
+        "Print Height (in)",
+        "Min PPI",
+        "Effective PPI",
+        "Print Status",
+        "Reason",
+        "Quality Note",
+        "Review Status",
+        "Owner",
+        "Notes"
+      ]
+    },
+    "formulas": {
+      "Effective PPI": "if(prop(\"Image Present\") and !empty(prop(\"Image Width (px)\")) and !empty(prop(\"Image Height (px)\")) and prop(\"Print Width (in)\") > 0 and prop(\"Print Height (in)\") > 0 and prop(\"Min PPI\") > 0, round(max(min(prop(\"Image Width (px)\") / prop(\"Print Width (in)\"), prop(\"Image Height (px)\") / prop(\"Print Height (in)\")), min(prop(\"Image Width (px)\") / prop(\"Print Height (in)\"), prop(\"Image Height (px)\") / prop(\"Print Width (in)\"))), 2), \"\")",
+      "Print Status": "if(prop(\"Image Present\") and !empty(prop(\"Image Width (px)\")) and !empty(prop(\"Image Height (px)\")) and prop(\"Print Width (in)\") > 0 and prop(\"Print Height (in)\") > 0 and prop(\"Min PPI\") > 0, if(prop(\"Effective PPI\") >= prop(\"Min PPI\"), \"print_ready\", \"insufficient_resolution\"), \"manual_review\")",
+      "Reason": "if(prop(\"Print Status\") == \"print_ready\", \"meets_dimension_threshold\", if(prop(\"Print Status\") == \"insufficient_resolution\", \"below_minimum_ppi\", \"absent_image\"))"
+    },
+    "views": [
+      {
+        "name": "Print-Ready Queue",
+        "filter": "Print Status is print_ready",
+        "sort": "Order ID ascending",
+        "purpose": "Orders whose explicit pixel dimensions meet the minimum PPI for the ordered print size."
+      },
+      {
+        "name": "Undersized Orders",
+        "filter": "Print Status is insufficient_resolution",
+        "sort": "Effective PPI ascending",
+        "purpose": "Present images below the minimum PPI, lowest effective PPI first."
+      },
+      {
+        "name": "Manual Review",
+        "filter": "Print Status is manual_review",
+        "sort": "Order ID ascending",
+        "purpose": "Orders with an absent image or missing pixel dimensions, never marked print-ready."
+      }
+    ],
+    "agent": {
+      "name": "Print Triage Watch",
+      "page": "Custom Agent - Print Triage Watch.md",
+      "readOnly": true
+    },
+    "downloadZip": "https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/pet-portrait-print-readiness-notion-template.zip"
+  },
+  "premise": {
+    "checkedOn": "2026-12-24",
+    "duplicateCheck": {
+      "method": "Live Notion template search __NEXT_DATA__ read on 2026-12-24 for templates, agents, skills and creators",
+      "queries": {
+        "benthepythondev": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0,
+          "creators": 0
+        },
+        "instant preview ai pet portrait": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0
+        },
+        "pet portrait print readiness": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0
+        },
+        "pet portrait order tracker": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0
+        },
+        "pet portrait studio": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0
+        },
+        "pet portrait": {
+          "templates": 1,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "pet business": {
+          "templates": 95,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "print order": {
+          "templates": 246,
+          "agents": 1,
+          "skills": 18,
+          "matching": 0
+        },
+        "print resolution check": {
+          "templates": 23,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "print ready orders": {
+          "templates": 89,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        }
+      },
+      "result": "No existing Notion template or agent for pet portrait print-readiness triage from this pack or creator. One generic pet-portrait result (Artist Commission Tracker) and generic print-on-demand trackers exist, but none implements the pixel-dimension and PPI classifier."
+    },
+    "newListing": true
+  },
+  "rulesChecked": [
+    "https://www.notion.com/help/selling-on-marketplace",
+    "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+    "https://www.notion.com/help/getting-featured-in-the-template-gallery",
+    "https://www.notion.com/help/template-localization-on-marketplace",
+    "https://www.notion.com/help/import-data-into-notion",
+    "https://www.notion.com/help/duplicate-public-pages",
+    "https://www.notion.com/help/formula-syntax"
+  ],
+  "rightsAndCompliance": {
+    "originalContent": true,
+    "rights": "Synthetic sample rows and original template text from our own $79 pack; no third-party brand, logo, screenshot or copied template content.",
+    "spamFree": true,
+    "standalonePage": true,
+    "clearInstructions": true,
+    "limitationsDisclosed": true,
+    "aiAssisted": true
+  },
+  "blocker": {
+    "reason": "Notion Marketplace publish and creator-dashboard submission require a signed-in Notion account; no Notion token, cookie session or saved browser profile exists in the engine.",
+    "owner": "Ben",
+    "needsBenStep": "Log in to Notion once (cookies session web_notion_com)",
+    "nextCheck": "2026-12-25T09:00:00Z"
+  },
+  "templateSampleCounts": {
+    "print_ready": 13,
+    "insufficient_resolution": 8,
+    "manual_review": 3
+  }
+}
