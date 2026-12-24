@@ -1,0 +1,173 @@
+{
+  "name": "Flag material amount-sold changes in SEC Form D CSV snapshots",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Flag material amount-sold changes in SEC Form D CSV snapshots\n\n### How it works\nThis workflow helps venture capital analysts, private-market researchers and B2B outbound teams review recurring CSV exports of SEC Form D and Form D/A amendment observations. Paste one row per filing snapshot into **Amendment settings** and click **Test workflow**. The parser validates required columns, positive `amount_sold` numbers, three-letter unit codes and ISO 8601 timestamps. A second Code node groups rows by `id` and `unit`, sorts each offering by `captured_at`, and compares consecutive readings. Rows whose percentage move meets or exceeds `minimumPercent` are returned with `previous`, `change_percent` and `direction`. Use `directionFilter` (`both`, `increases` or `decreases`) and `minAmountSold` to isolate capital-raise surges or large offerings. Flat readings and single observations emit no alert; conflicting values at the same timestamp stop the run.\n\n### Setup\nNo credentials or external services are required. Open **Amendment settings** and paste your CSV into `csvText` with the header `id,entity_name,amount_sold,unit,captured_at` (`entity_name` is optional). Set `minimumPercent` (default `10`), `directionFilter` (default `both`) and `minAmountSold` (default `0`, floor off). Run the workflow and verify the two default flags: +20% (750,000 to 900,000 USD) and -25% (900,000 to 675,000 USD).\n\n### Customization\nAdjust the percentage threshold, direction filter or minimum amount-sold floor to match your deal-flow policy. Replace **Amendment settings** with a CSV file, Google Sheets or HTTP Request node emitting the same fields, then attach Slack, email or a CRM after **Flag material changes**.",
+        "color": 7,
+        "height": 560,
+        "width": 560
+      },
+      "id": "4a7e9b10-2c3d-4f5a-8e6b-1d2c3a4b5c01",
+      "name": "Setup overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -680,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1 · Settings and CSV input\nPaste SEC Form D observations into **Amendment settings** and configure the threshold, direction filter and amount-sold floor. Default sample returns +20% and -25%.",
+        "height": 110,
+        "width": 520
+      },
+      "id": "4a7e9b10-2c3d-4f5a-8e6b-1d2c3a4b5c02",
+      "name": "Note: settings and input",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2 · Validate and flag amendments\n**Parse and validate observations** checks every row, then **Flag material changes** compares consecutive `amount_sold` readings per offering and applies your filters.",
+        "height": 110,
+        "width": 620
+      },
+      "id": "4a7e9b10-2c3d-4f5a-8e6b-1d2c3a4b5c03",
+      "name": "Note: validate and flag",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        540,
+        -140
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "4a7e9b10-2c3d-4f5a-8e6b-1d2c3a4b5c04",
+      "name": "Run example",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "minimumPercent",
+              "name": "minimumPercent",
+              "type": "number",
+              "value": 10
+            },
+            {
+              "id": "directionFilter",
+              "name": "directionFilter",
+              "type": "string",
+              "value": "both"
+            },
+            {
+              "id": "minAmountSold",
+              "name": "minAmountSold",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "id": "csvText",
+              "name": "csvText",
+              "type": "string",
+              "value": "id,entity_name,amount_sold,unit,captured_at\nsample-1,Demo offering 1,750000,USD,2026-01-01T09:00:00Z\nsample-1,Demo offering 1,900000,USD,2026-01-02T09:00:00Z\nsample-1,Demo offering 1,900000,USD,2026-01-03T09:00:00Z\nsample-1,Demo offering 1,675000,USD,2026-01-04T09:00:00Z\nsample-2,Demo offering 2,500000,USD,2026-01-01T09:00:00Z\nsample-2,Demo offering 2,520000,USD,2026-01-02T09:00:00Z"
+            }
+          ]
+        }
+      },
+      "id": "4a7e9b10-2c3d-4f5a-8e6b-1d2c3a4b5c05",
+      "name": "Amendment settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        280,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = $input.all()[0].json.csvText;\nif (typeof raw !== 'string' || !raw.trim()) {\n  throw new Error('csvText is empty. Paste a CSV with id,amount_sold,unit,captured_at (entity_name optional).');\n}\nfunction parseCsv(text) {\n  const rows = [];\n  let row = [];\n  let cell = '';\n  let quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (quoted) {\n      if (ch === '\"') {\n        if (text[i + 1] === '\"') {\n          cell += '\"';\n          i++;\n        } else {\n          quoted = false;\n        }\n      } else {\n        cell += ch;\n      }\n    } else if (ch === '\"') {\n      quoted = true;\n    } else if (ch === ',') {\n      row.push(cell);\n      cell = '';\n    } else if (ch === '\\n' || ch === '\\r') {\n      if (ch === '\\r' && text[i + 1] === '\\n') i++;\n      row.push(cell);\n      cell = '';\n      rows.push(row);\n      row = [];\n    } else {\n      cell += ch;\n    }\n  }\n  if (quoted) throw new Error('CSV has an unclosed quote.');\n  if (cell.length > 0 || row.length > 0) {\n    row.push(cell);\n    rows.push(row);\n  }\n  return rows.filter((r) => !(r.length === 1 && r[0].trim() === ''));\n}\nconst rows = parseCsv(raw.replace(/^\\uFEFF/, ''));\nif (rows.length < 2) throw new Error('CSV needs a header row and at least one data row.');\nconst header = rows.shift().map((name) => name.trim().toLowerCase());\nconst required = ['id', 'amount_sold', 'unit', 'captured_at'];\nfor (const column of required) {\n  if (!header.includes(column)) throw new Error('CSV is missing required column: ' + column);\n}\nconst index = Object.fromEntries(required.map((column) => [column, header.indexOf(column)]));\nconst hasEntity = header.includes('entity_name');\nconst entityIndex = hasEntity ? header.indexOf('entity_name') : -1;\nconst out = [];\nrows.forEach((cells, position) => {\n  const line = position + 2;\n  if (cells.length !== header.length) {\n    throw new Error('Row ' + line + ' has ' + cells.length + ' values; expected ' + header.length + '.');\n  }\n  const id = String(cells[index.id] || '').trim();\n  const entityName = hasEntity ? String(cells[entityIndex] || '').trim() || id : id;\n  const unit = String(cells[index.unit] || '').trim().toUpperCase();\n  const amountSold = Number(String(cells[index.amount_sold] || '').trim().replace(/,/g, ''));\n  const capturedAt = String(cells[index.captured_at] || '').trim();\n  if (!id) throw new Error('Row ' + line + ': id is required.');\n  if (!/^[A-Z]{3}$/.test(unit)) throw new Error('Row ' + line + ': unit must be a 3-letter code such as USD.');\n  if (!Number.isFinite(amountSold) || amountSold <= 0) throw new Error('Row ' + line + ': amount_sold must be a positive number.');\n  const time = Date.parse(capturedAt);\n  if (!Number.isFinite(time)) throw new Error('Row ' + line + ': captured_at must be an ISO 8601 timestamp.');\n  out.push({ json: { id, entity_name: entityName, amount_sold: amountSold, unit, captured_at: new Date(time).toISOString(), captured_at_ms: time } });\n});\nif (out.length === 0) throw new Error('CSV has no data rows.');\nreturn out;"
+      },
+      "id": "4a7e9b10-2c3d-4f5a-8e6b-1d2c3a4b5c06",
+      "name": "Parse and validate observations",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const settings = $('Amendment settings').first().json;\nconst minimumPercent = Number(settings.minimumPercent);\nif (!Number.isFinite(minimumPercent) || minimumPercent < 0) {\n  throw new Error('minimumPercent must be a number of 0 or more.');\n}\nconst minAmountSold = Number(settings.minAmountSold ?? 0);\nif (!Number.isFinite(minAmountSold) || minAmountSold < 0) {\n  throw new Error('minAmountSold must be a number of 0 or more (0 disables the floor).');\n}\nconst directionFilter = String(settings.directionFilter || 'both').trim().toLowerCase();\nif (!['both', 'increases', 'decreases'].includes(directionFilter)) {\n  throw new Error('directionFilter must be both, increases, or decreases.');\n}\nconst series = new Map();\nfor (const { json: row } of $input.all()) {\n  const value = Number(row.amount_sold);\n  const time = Number.isFinite(row.captured_at_ms) ? row.captured_at_ms : Date.parse(row.captured_at);\n  if (!String(row.id || '').trim() || !row.unit || !Number.isFinite(time) ||\n      !Number.isFinite(value) || value <= 0) {\n    throw new Error('Check id, unit, captured_at and positive amount_sold');\n  }\n  const key = JSON.stringify([String(row.id).trim(), String(row.unit).toUpperCase()]);\n  if (!series.has(key)) series.set(key, new Map());\n  const points = series.get(key);\n  if (points.has(time) && points.get(time).value !== value) {\n    throw new Error('Conflicting observations at one time');\n  }\n  points.set(time, { value, row });\n}\nconst results = [];\nfor (const points of series.values()) {\n  const sorted = [...points].sort((a, b) => a[0] - b[0]);\n  for (let i = 1; i < sorted.length; i++) {\n    const previous = sorted[i - 1][1].value;\n    const { value, row } = sorted[i][1];\n    const change = 100 * (value - previous) / previous;\n    if (Math.abs(change) < minimumPercent) continue;\n    if (directionFilter === 'increases' && change <= 0) continue;\n    if (directionFilter === 'decreases' && change >= 0) continue;\n    if (minAmountSold > 0 && value < minAmountSold) continue;\n    results.push({ json: {\n      id: row.id,\n      entity_name: row.entity_name,\n      amount_sold: value,\n      unit: row.unit,\n      captured_at: row.captured_at,\n      previous,\n      change_percent: +change.toFixed(2),\n      direction: change < 0 ? 'down' : 'up'\n    } });\n  }\n}\nreturn results;"
+      },
+      "id": "4a7e9b10-2c3d-4f5a-8e6b-1d2c3a4b5c07",
+      "name": "Flag material changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Amendment settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Amendment settings": {
+      "main": [
+        [
+          {
+            "node": "Parse and validate observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and validate observations": {
+      "main": [
+        [
+          {
+            "node": "Flag material changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "staged-sec-form-d-amendment-review"
+  }
+}

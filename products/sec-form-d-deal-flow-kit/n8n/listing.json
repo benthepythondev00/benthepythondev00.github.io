@@ -1,0 +1,86 @@
+{
+  "destination": "n8n.io workflow library",
+  "creatorPortal": "https://creators.n8n.io/dashboard",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "sec-form-d-deal-flow-kit",
+    "name": "SEC Form D amendment review for n8n (manual kit)",
+    "priceUsd": 149,
+    "sourceListingId": "factory_bundles:sec-form-d-deal-flow-kit",
+    "sourceUrl": "https://benthepythondev.gumroad.com/l/nzumh"
+  },
+  "submission": {
+    "type": "free",
+    "title": "Flag material amount-sold changes in SEC Form D CSV snapshots",
+    "workflowFile": "workflow.json",
+    "descriptionFile": "description.md",
+    "category": "Finance",
+    "tags": [
+      "sec form d",
+      "sec edgar",
+      "deal flow",
+      "venture capital",
+      "startup funding",
+      "csv",
+      "change detection"
+    ],
+    "priceUsd": 0,
+    "purchaseUrl": null
+  },
+  "paidRoute": {
+    "availableNow": false,
+    "requirement": "New creators submit one free template at a time; after 3 approved templates the account becomes a verified creator and can offer paid templates. Payment, delivery and support stay with the creator.",
+    "buyButtonPlacement": "After verification, set price and purchaseUrl in the Creator portal paid-template flow only; never put a checkout URL or promotion in workflow.json, sticky notes or description.md.",
+    "sourceCheckout": "Gumroad listing for factory_bundles:sec-form-d-deal-flow-kit ($149 one-time, https://benthepythondev.gumroad.com/l/nzumh)"
+  },
+  "tested": {
+    "exactZip": {
+      "path": "products/sec-form-d-deal-flow-kit/files/START-HERE-sec-form-d-deal-flow-kit.zip",
+      "sha256": "34fb1239afc94d628ff7f77fb8132d231be1f31033d5182ced7ab0ec40253b37",
+      "bytes": 8052,
+      "workflowSampleRows": 4,
+      "workflowSampleFlags": 2,
+      "workflowFixtureRows": 800,
+      "workflowFixtureFlags": 400,
+      "workflowFixtureFlagPercents": [-25, 20],
+      "workflowFixtureRises": 200,
+      "workflowFixtureDrops": 200,
+      "calculatorDefaultNetUsd": 0.0,
+      "calculatorPlaybookExampleNetUsd": 250.0,
+      "supersededArchive": {
+        "name": "sec-form-d-deal-flow-kit.zip",
+        "bytes": 9365,
+        "sha256": "9a0a37b7ede1f98766f60d3f2f004d5df8324a5973270ef7d8de2753126fe0d4",
+        "note": "Retained on Gumroad for reference only; its workflow has empty node parameters and its NOTION_TEMPLATE.md is a 172-byte 6-line outline."
+      }
+    },
+    "stagedWorkflow": {
+      "harness": "scripts/run_n8n_code_node.mjs",
+      "runtime": "Node v22.23.4",
+      "sampleRows": 6,
+      "sampleFlags": 2,
+      "fullFixtureFlags": 400,
+      "increasesOnlySampleFlags": 1,
+      "decreasesOnlySampleFlags": 1,
+      "minAmountSold800kSampleFlags": 1
+    },
+    "liveN8nImport": false,
+    "liveN8nImportNote": "No live n8n instance or creator login was used in this job. Import workflow.json into a fresh n8n workflow and run the default sample once before Creator portal submission."
+  },
+  "compliance": {
+    "originalWork": true,
+    "aiAssisted": true,
+    "reviewedAndTested": true,
+    "noSecretsOrCredentials": true,
+    "noExternalPromotionInTemplate": true,
+    "duplicateCheck": "GET https://api.n8n.io/api/templates/search on 2026-12-24: search='sec form d' returned 6 workflows (#12851, #23118, #23400, #20906, etc.), all polling live SEC EDGAR/Apify feeds for new filings (and #20906 explicitly skips amendments); search='sec-form-d-deal-flow-kit' returned 0; search='benthepythondev' returned 0; search='deal flow' returned 2 (#2464 pitch deck RAG, #25732 Apify+OpenAI scorer); search='startup funding' returned 2 (#3107 Claude+Perplexity+Airtable, #20030 Webz.io). No existing template compares consecutive amount_sold readings across SEC Form D/A CSV amendments offline.",
+    "rulesChecked": [
+      "https://docs.n8n.io/contribute/create-templates/",
+      "https://docs.n8n.io/contribute/create-templates/submission-guidelines/",
+      "https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines/",
+      "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+      "https://n8n.io/legal/self-serve-terms/"
+    ],
+    "creatorAccount": "No n8n creator credential is available in this session; no signup, upload, post or outreach was performed."
+  }
+}

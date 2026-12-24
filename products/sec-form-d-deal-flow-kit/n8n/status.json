@@ -1,0 +1,59 @@
+{
+  "product": "sec-form-d-deal-flow-kit",
+  "source": "factory_bundles",
+  "sourceListingId": "factory_bundles:sec-form-d-deal-flow-kit",
+  "destination": "n8n.io workflow library",
+  "updatedAt": "2026-12-24",
+  "lifecycle": {
+    "staged": {
+      "status": true,
+      "path": "products/sec-form-d-deal-flow-kit/n8n/",
+      "verifiedBy": "tests/test_sec_form_d_n8n_crosslist.py"
+    },
+    "submitted": {
+      "status": false,
+      "submittedAt": null,
+      "destinationTemplateId": null,
+      "note": "No upload, post, signup, spend or outreach was performed. Submission requires a signed-in n8n creator account at https://creators.n8n.io/dashboard and a fresh n8n import run first."
+    },
+    "verified_public": {
+      "status": false,
+      "verifiedAt": null,
+      "publicBuyerUrl": null,
+      "note": "Only a public HTTP 200 n8n.io/workflows page for this exact template counts as live. The source Gumroad page (https://benthepythondev.gumroad.com/l/nzumh) is a checkout page, not the destination listing."
+    }
+  },
+  "outcomes": {
+    "referral": {
+      "count": 0,
+      "sourceParam": "utm_source=n8n_template"
+    },
+    "first_use": {
+      "count": 0,
+      "definition": "Copies/imports of the free n8n template; n8n.io does not publish a clipboard-count API, so page views and creator-reported uses are tracked separately."
+    },
+    "paid": {
+      "count": 0,
+      "currency": "USD",
+      "grossRevenue": 0
+    }
+  },
+  "eligibility": {
+    "fit": true,
+    "fitReason": "The live START-HERE ZIP (8,052 bytes) ships a working 3-node n8n amendment-review workflow, an 800-row synthetic fixture (400 expected flags) and a raw-grid time-budget calculator (=B2*B3/60*B4-B5 yielding $250 on the playbook example). Live n8n.io search on 2026-12-24 shows 6 SEC Form D workflows, all requiring external APIs/credentials and none comparing consecutive amount_sold amendments offline.",
+    "rejectedDestinations": [
+      {
+        "destination": "Notion template gallery",
+        "reason": "Rejected for this exact pack: START-HERE includes only a 2-row review_queue.csv worksheet (530 bytes) and the retained legacy archive has a 172-byte 6-line NOTION_TEMPLATE.md outline with no database properties, relations, formulas or duplicable Notion template URL. The brief requires a duplicable Notion template."
+      },
+      {
+        "destination": "Paid n8n.io template now",
+        "reason": "Rejected for immediate action: n8n creator docs require 3 approved templates to become a verified creator before paid templates can be offered. Stage one free template first."
+      },
+      {
+        "destination": "Apify Store, RapidAPI, MCPize, Chrome Web Store, Roblox",
+        "reason": "Not applicable: the product is an offline n8n workflow and CSV review kit, not an Apify actor, hosted HTTP API, MCP server, browser extension or Roblox experience."
+      }
+    ]
+  }
+}
