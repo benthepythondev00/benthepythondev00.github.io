@@ -51,6 +51,7 @@ MD_TWIN_SLUGS = [
     "cellwork-trade-bookkeeping-suite",
     "cellwork-all-three-suite",
     "cellwork-debt-snowball-suite",
+    "cellwork-wedding-suite",
     "tech-stack-detector-ops-pack",
     "douyin-video-downloader-ops-pack",
     "threads-user-posts-ops-pack",
@@ -97,6 +98,7 @@ PACK_SLUGS = [
     "cellwork-trade-bookkeeping-suite",
     "cellwork-all-three-suite",
     "cellwork-debt-snowball-suite",
+    "cellwork-wedding-suite",
     "tech-stack-detector-ops-pack",
     "douyin-video-downloader-ops-pack",
     "threads-user-posts-ops-pack",
@@ -156,6 +158,7 @@ Owned-domain buyer guides and free sample previews for 13 one-time B2B workflow 
 - [Best SaaS Churn Renewal Ops n8n Workflow Template](https://listingrail.com/packs/best-saas-churn-renewal-ops-n8n-workflow-template/): buyer-answer guide and sample preview comparing three sourced SaaS churn and renewal workflows (n8n workflow 11469, Customerscore AI Renewal Flow, Silent Account Risk Detector), plus the live SaaS Churn & Renewal Ops Pack Gumroad listing (/l/pclgsc, HTTP 200); the brief records the existing Gumroad listing as returning only the title "SaaS Churn & Renewal Ops Pack" and the live page title on 2026-12-19 is "SaaS renewal cohort review for n8n (manual kit)"
 - [Chrome Extension MV3 + Direct Stripe Licensing + CWS API v2 Starter Kit (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/chrome-extension-mv3-starter-kit/): $39 Solo / $119 Team one-time 38.2 KB TypeScript starter kit with direct Stripe Payment Link checkout, zero-dependency Node 22+ HMAC-SHA256 webhook server, 7-day offline grace cache, Chrome Web Store API v2 GitHub Actions CI, Vitest + Playwright E2E tests, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/hwrbbv)
 - [Cellwork Debt Snowball & Annual Family Finance Suite (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/cellwork-debt-snowball-suite/): $29 one-time 227 KB ZIP with 12 linked Excel & Google Sheets tabs (up to 25 debts, automatic rollover, Snowball vs Avalanche, 12-month cash flow, sinking funds, net worth, emergency fund) plus 100-page A4 printable PDF in English and German, ungated free 5-creditor .xlsx starter, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/cellwork-debt-snowball-suite)
+- [Cellwork Wedding Budget & Planning Suite (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/cellwork-wedding-suite/): $39 one-time 250,853-byte ZIP with 14 linked Excel & Google Sheets tabs (225 verified formulas, guest list, seating chart, vendor bids, payment schedule, 12-month timeline) plus 100-page A4 printable binder PDF in English and German, ungated free budget .xlsx starter, 60-day guarantee, buyer license terms, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/cellwork-wedding-suite)
 - [Tech Stack Detector Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/tech-stack-detector-ops-pack/): $99 one-time 7.36 KB ZIP with 3-node offline n8n change-review JSON, 600-row synthetic CSV across 200 series (400 flags at 10%), Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/ntqopa)
 - [Douyin Video & Downloader Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/douyin-video-downloader-ops-pack/): $59 one-time 5.98 KB ZIP with 3-node offline n8n change-review JSON, 400-row synthetic CSV across 134 series (266 flags at 10%), Notion 3-view Master Dashboard outline, raw-grid ROI calculator CSV, ungated 12-row sample CSV, Product & Article Rich Pins, and 2:3 visual search catalog feeds (Gumroad: https://benthepythondev.gumroad.com/l/uandnc)
 - [Threads User Posts Ops Pack (Pinterest Rich Pins & Visual Catalog)](https://listingrail.com/packs/threads-user-posts-ops-pack/): Compare dated Threads exports offline in n8n. The $59 V2 kit reports edits and new posts, skips duplicate rows and removes author handles. Includes 400 synthetic rows, a two-post reference report, a Notion blueprint and a calculator. Free 12-row preview. https://benthepythondev.gumroad.com/l/fcdxen

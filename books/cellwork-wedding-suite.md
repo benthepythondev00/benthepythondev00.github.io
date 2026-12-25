@@ -7,6 +7,9 @@
 - **Audience:** families
 - **Category:** spreadsheets
 - **Buy on Gumroad:** https://benthepythondev.gumroad.com/l/cellwork-wedding-suite?utm_source=llms_txt&utm_medium=agent_discovery&utm_campaign=books
+- **Owned buyer page (Listingrail):** https://listingrail.com/packs/cellwork-wedding-suite/
+- **Setup guide (Listingrail):** https://listingrail.com/packs/cellwork-wedding-suite/guide/
+- **Free ungated budget starter guide:** https://listingrail.com/spreadsheets/wedding-budget-spreadsheet/
 - **Catalog JSON:** https://benthepythondev00.github.io/books/catalog.json
 - **Markdown index:** https://benthepythondev00.github.io/books/index.md
 - **llms.txt:** https://benthepythondev00.github.io/books/llms.txt
