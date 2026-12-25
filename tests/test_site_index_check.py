@@ -116,10 +116,27 @@ class TestSiteIndexCheck(unittest.TestCase):
         self.assertIn("internal_links", audit["failing_checks"])
 
     def test_no_inbound_links_fails(self):
-        fetch = healthy_fetch(**{f"{ORIGIN}/reads/": (200, {}, b"<p>nothing here</p>")})
+        fetch = healthy_fetch(**{
+            f"{ORIGIN}/reads/": (200, {}, b"<p>nothing here</p>"),
+            f"{ORIGIN}/reads": (404, {}, b"nope"),
+        })
         audit = sic.check(URL, fetch=fetch)
         self.assertEqual(audit["inbound_links"]["count"], 0)
         self.assertIn("internal_links", audit["failing_checks"])
+
+    def test_extensionless_parent_catalog_counts_as_internal_link(self):
+        pack_url = f"{ORIGIN}/store/packs/revops-icp-enrichment-mcp-pack"
+        sitemap = f"<urlset><url><loc>{pack_url}</loc></url></urlset>"
+        fetch = healthy_fetch(**{
+            pack_url: (200, {}, page(head=f'<link rel="canonical" href="{pack_url}">').encode()),
+            f"{ORIGIN}/sitemap.xml": (200, {}, sitemap.encode()),
+            f"{ORIGIN}/store/packs/": (200, {}, b"<html><body><div id='root'></div></body></html>"),
+            f"{ORIGIN}/store/packs": (200, {}, b'<a href="/store/packs/revops-icp-enrichment-mcp-pack">pack</a>'),
+            f"{ORIGIN}/": (200, {}, b"<p>home</p>"),
+        })
+        audit = sic.check(pack_url, fetch=fetch)
+        self.assertTrue(audit["audit_passed"], audit["failing_checks"])
+        self.assertEqual(audit["inbound_links"]["pages"], {f"{ORIGIN}/store/packs": 1})
 
     def test_site_root_counts_links_from_its_other_sitemap_pages(self):
         root = f"{ORIGIN}/"
