@@ -26,6 +26,7 @@ GTM_ID = "GTM-PQG7BMFT"
 CANONICAL = f"{SITE_ORIGIN}/packs/{SLUG}/"
 GUMROAD_URL = "https://benthepythondev.gumroad.com/l/schtlh"
 ACTOR_URL = "https://apify.com/benthepythondev/apec-jobs-scraper?utm_source=listingrail&utm_medium=packs_apec_jobs_ops"
+MCP_PACK_URL = "https://getfeedrail.com/store/packs/apec-jobs-mcp-pack"
 
 PRODUCT_NAME = "APEC Jobs Ops Pack"
 TITLE = "Best APEC Jobs Ops n8n Workflow Template ($79)"
@@ -521,6 +522,10 @@ def render() -> str:
           <h3><a href="{ACTOR_URL}">APEC Jobs Scraper on Apify</a></h3>
           <p>Separate Apify actor for French executive job listings. It is not included in the $79 Gumroad pack.</p>
         </div>
+        <div class="panel-sheet">
+          <h3><a href="{MCP_PACK_URL}">APEC Jobs MCP &amp; Automation Starter Pack</a></h3>
+          <p>Separate $39 one-time local JSON-RPC 2.0 MCP starter pack with 3 deterministic tools, a Notion blueprint and a synthetic fixture.</p>
+        </div>
       </div>
       <div class="cta-row" style="margin-top:28px">
         <a class="btn-primary" href="{GUMROAD_URL}" data-gumroad-checkout data-pack-slug="{SLUG}" data-pack-price="79" rel="noopener">Open APEC Jobs Ops Pack on Gumroad</a>
@@ -568,6 +573,7 @@ def check(page: str) -> list[str]:
     for needle in (
         GTM_ID,
         GUMROAD_URL,
+        MCP_PACK_URL,
         CANONICAL,
         PRODUCT_NAME,
         "HTTP 200",

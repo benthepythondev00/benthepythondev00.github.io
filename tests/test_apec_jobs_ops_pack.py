@@ -46,9 +46,11 @@ class ApecJobsOpsPackPageTest(unittest.TestCase):
             "apec-jobs-ops-pack_workflow.json",
             "apec-jobs-ops-pack_sample_500.csv",
             B.GUMROAD_URL,
+            B.MCP_PACK_URL,
         ):
             self.assertIn(needle, text)
         self.assertIn(f'href="{B.GUMROAD_URL}"', text)
+        self.assertIn(f'href="{B.MCP_PACK_URL}"', text)
         self.assertNotIn("aggregateRating", text)
         self.assertNotIn('"ratingValue"', text)
         self.assertNotIn("benthepythondev00.github.io", text)
