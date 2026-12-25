@@ -1,0 +1,35 @@
+{
+  "channel": "google_workspace_sheets_addons",
+  "productId": "prd_c8607ed9c1ed4aa8",
+  "slug": "douyin-video-downloader-ops-pack",
+  "appName": "Clip Export Readiness for Douyin Ops",
+  "shortDescription": "Offline Google Sheets checklist that validates clip usage rights, MP4/MOV format, duration bounds, and export status.",
+  "detailedDescription": "Clip Export Readiness for Douyin Ops is a free, offline Google Sheets Editor Add-on for operations teams auditing short-video clip inventories before handoff.\n\nWhat it does inside Google Sheets:\n- Validates 5 columns (clip_id, owner_permission, format, duration_sec, export_status) with one click from the sidebar or via custom formulas.\n- Excludes any clip whose owner_permission is not 'authorized' (excluded_unverified_rights).\n- Flags unsupported containers (anything outside mp4 or mov) and out-of-range durations (must be > 0 and <= 3600 seconds).\n- Flags incomplete export states (export_status must be ready or completed).\n- Includes custom functions: =DOUYIN_EXPORT_STATUS(), =DOUYIN_EXPORT_ELIGIBLE(), =DOUYIN_EXPORT_REASON(), and =DOUYIN_AUDIT_RANGE().\n- Includes a 3-row synthetic sample loader and an editable ROI time-savings calculator tab.\n\nPrivacy and scope:\n- Runs 100% locally inside your active Google Sheet using minimal scopes (spreadsheets.currentonly and script.container.ui).\n- Makes zero external network calls and never transmits spreadsheet data off-platform.\n- Creates an offline export readiness checklist only; no video downloader, bypass, or scraper is included.\n\nCompanion Ops Pack:\nTeams who also want the 3-node n8n workflow, 400-row synthetic validation CSV, Notion review views, and setup playbook can get the optional one-time Douyin Video & Downloader Ops Pack ($59) at https://benthepythondev.gumroad.com/l/uandnc.",
+  "category": "Productivity",
+  "pricing": "FREE",
+  "visibility": "PUBLIC",
+  "hostApps": ["SHEETS"],
+  "oauthScopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/spreadsheets.currentonly",
+      "justification": "Reads the 5 clip-inventory columns from the active sheet when the user clicks Run Export Audit and writes the 3 checklist output columns back to the same sheet."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/script.container.ui",
+      "justification": "Displays the Google Sheets add-on menu and audit sidebar UI."
+    }
+  ],
+  "urls": {
+    "applicationHomepage": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/",
+    "privacyPolicy": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/privacy.html",
+    "termsOfService": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/terms.html",
+    "support": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/support.html",
+    "companionOffer": "https://benthepythondev.gumroad.com/l/uandnc"
+  },
+  "assets": {
+    "icon32": "sheets-addons/douyin-video-downloader-ops-pack/assets/icon-32.png",
+    "icon128": "sheets-addons/douyin-video-downloader-ops-pack/assets/icon-128.png",
+    "banner220x140": "sheets-addons/douyin-video-downloader-ops-pack/assets/banner-220x140.png",
+    "screenshot1280x800": "sheets-addons/douyin-video-downloader-ops-pack/assets/screenshot-1280x800.png"
+  }
+}

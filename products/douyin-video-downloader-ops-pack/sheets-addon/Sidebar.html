@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Douyin Clip Export Audit</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f4f6f5;
+      --ink: #111815;
+      --muted: #47544e;
+      --accent: #188038;
+      --accent-hover: #13682d;
+      --danger: #b42318;
+      --warn: #b54708;
+      --line: #d6ddd9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .actions {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    button {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      text-align: center;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button:hover:not(.primary) { background: var(--surface); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .panel {
+      background: var(--surface);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .metric {
+      background: var(--bg);
+      padding: 8px;
+    }
+    .metric .num {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric .lbl { font-size: 11px; color: var(--muted); }
+    .ready .num { color: var(--accent); }
+    .warn .num { color: var(--warn); }
+    .danger .num { color: var(--danger); }
+    .status {
+      padding: 10px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      font-size: 12px;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.err { color: var(--danger); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: var(--bg);
+      padding: 1px 4px;
+    }
+    .foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .foot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Douyin Clip Export Audit</h1>
+  <p>Validate clip rights, MP4/MOV format, duration (1–3600s), and export status inside this sheet. Offline only; no data leaves your spreadsheet.</p>
+
+  <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+
+  <div class="actions">
+    <button id="btnAudit" class="primary" onclick="runAudit()">Run Export Audit on Active Sheet</button>
+    <button id="btnSample" onclick="runSample()">Insert 3-Row Sample Inventory</button>
+    <button id="btnRoi" onclick="runRoi()">Insert ROI Calculator Tab</button>
+  </div>
+
+  <div class="panel" id="summaryPanel">
+    <h2>Latest Sheet Summary</h2>
+    <div class="metrics">
+      <div class="metric ready"><span class="num" id="cntReady">0</span><span class="lbl">Export Ready</span></div>
+      <div class="metric warn"><span class="num" id="cntFormat">0</span><span class="lbl">Format Issues</span></div>
+      <div class="metric warn"><span class="num" id="cntBlocked">0</span><span class="lbl">Export Blocked</span></div>
+      <div class="metric danger"><span class="num" id="cntExcluded">0</span><span class="lbl">Unverified Rights</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Custom Sheet Formulas</h2>
+    <p style="margin-bottom:6px">Use directly in any cell:</p>
+    <div><code>=DOUYIN_EXPORT_STATUS(A2,B2,C2,D2,E2)</code></div>
+    <div style="margin-top:4px"><code>=DOUYIN_AUDIT_RANGE(A2:E401)</code></div>
+  </div>
+
+  <div class="foot">
+    Need the 3-node n8n workflow, 400-row sample CSV, Notion views, and setup playbook?
+    <a href="https://benthepythondev.gumroad.com/l/uandnc?utm_source=google_sheets_addon&utm_medium=sidebar&utm_campaign=factory_bundles" target="_blank" rel="noopener">Douyin Video &amp; Downloader Ops Pack ($59)</a>
+  </div>
+
+  <script>
+    function setBusy(busy) {
+      document.getElementById('btnAudit').disabled = busy;
+      document.getElementById('btnSample').disabled = busy;
+      document.getElementById('btnRoi').disabled = busy;
+    }
+    function showStatus(msg, isErr) {
+      var box = document.getElementById('statusBox');
+      box.textContent = msg;
+      box.className = 'status show' + (isErr ? ' err' : '');
+    }
+    function runAudit() {
+      setBusy(true);
+      showStatus('Auditing active sheet...', false);
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setBusy(false);
+          if (!res || !res.ok) {
+            showStatus((res && res.error) || 'Audit could not complete.', true);
+            return;
+          }
+          document.getElementById('cntReady').textContent = res.counts.export_ready;
+          document.getElementById('cntFormat').textContent = res.counts.format_issue;
+          document.getElementById('cntBlocked').textContent = res.counts.export_blocked;
+          document.getElementById('cntExcluded').textContent = res.counts.excluded_unverified_rights;
+          showStatus('Audited ' + res.counts.total + ' clip rows in "' + res.sheetName + '".', false);
+        })
+        .withFailureHandler(function(err) {
+          setBusy(false);
+          showStatus(err && err.message ? err.message : 'Unexpected Apps Script error.', true);
+        })
+        .auditActiveSheet();
+    }
+    function runSample() {
+      setBusy(true);
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setBusy(false);
+          if (!res || !res.ok) {
+            showStatus((res && res.error) || 'Could not insert sample rows.', true);
+            return;
+          }
+          showStatus('Inserted ' + res.insertedRows + ' synthetic sample clips. Click "Run Export Audit" next.', false);
+        })
+        .withFailureHandler(function(err) {
+          setBusy(false);
+          showStatus(err && err.message ? err.message : 'Error inserting sample.', true);
+        })
+        .insertSampleRows();
+    }
+    function runRoi() {
+      setBusy(true);
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setBusy(false);
+          if (!res || !res.ok) {
+            showStatus((res && res.error) || 'Could not insert ROI calculator.', true);
+            return;
+          }
+          showStatus('Ready on tab "' + res.sheetName + '".', false);
+        })
+        .withFailureHandler(function(err) {
+          setBusy(false);
+          showStatus(err && err.message ? err.message : 'Error creating ROI tab.', true);
+        })
+        .insertRoiCalculator();
+    }
+  </script>
+</body>
+</html>
