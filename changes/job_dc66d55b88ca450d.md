@@ -1,0 +1,14 @@
+---
+date: 2026-12-25
+job: job_dc66d55b88ca450d
+repo: benthepythondev00.github.io
+kind: storefront
+---
+Audited cross-list marketplace eligibility for SaaS renewal cohort review for n8n (manual kit) ($119, `Uq8qFysh7IqIzUz7xpq7AQ==`, `https://benthepythondev.gumroad.com/l/pclgsc`, 0 sales). Verified both live Gumroad attachments via API: `START-HERE-saas-churn-renewal-ops-pack.zip` (5,956 bytes, SHA-256 `6c26e585...`) contains a working 3-node zero-credential n8n workflow (Node check: 4-row sample -> 2 flags matching `expected.csv`, 500-row synthetic CSV -> 250 flags, `time_budget.csv` formula verified); legacy `saas-churn-renewal-ops-pack.zip` (6,611 bytes, `5969f1ee...`) has empty node parameters and must not be packaged.
+Destinations: n8n.io Workflow Library is eligible #1 (free companion template; `saas churn` has 1 workflow, `saas renewal` 5, 0 Ben templates; needs sticky notes + fresh n8n import test); Listingrail `/packs/` SSR buyer guide exists in git but returns HTTP 404 (deploy after PR #196); Skills.sh can register existing MIT `oss-saas-churn-renewal-ops-pack/SKILL.md` ($0); Whop is ALREADY LISTED as `prod_lxNOvaZLkSXCZ` ($119, HTTP 200, 0 members) with bare stub copy `"(factory_bundles)"` (do not duplicate; enrich in place); Etsy blocked on OAuth + $0.20 spend; Notion Marketplace blocked on no live duplicable template; Payhip blocked on signup + $50 sales gate; Lemon Squeezy (sunsetting 2027-03-31), Creative Fabrica, Creative Market, KDP, and hosted API/actor stores rejected. Research only: no packaging, upload, post, spend, signup, outreach, or permission change.
+Beat leaders (2026-12-25): ChartMogul (Free-$119+/mo) -> ours: $119 one-time + free MIT CLI; Baremetrics ($49-$749/mo + $129/mo add-ons; HN user: "offers too many features I don't use") -> ours: focused seat-delta n8n kit; n8n #11469 (1,259 views, free, 18 nodes requiring CRM/Postgres/Zendesk/Slack/Jira) -> ours: 3 core nodes, zero external credentials.
+Files: docs/saas-churn-renewal-ops-pack/marketplace-eligibility.md, docs/saas-churn-renewal-ops-pack/listing-research.md, docs/saas-churn-renewal-ops-pack/launch-plan.md, config/saas-churn-renewal-ops-pack-crosslist.json, tests/test_saas_churn_renewal_ops_pack_crosslist.py, changes/job_dc66d55b88ca450d.md
+Deploy: not deployed; research record only; source Gumroad (`/l/pclgsc`) and existing Whop (`prod_lxNOvaZLkSXCZ`) remain live
+Blocker: none for research; n8n.io needs sticky notes + fresh n8n import test + creator login; Whop needs in-place copy/fulfillment audit on `prod_lxNOvaZLkSXCZ`; Listingrail `/packs/` waits on PR #196; Etsy needs OAuth + $0.20 spend
+Next: queue follow-up n8n.io free companion template staging job, Whop `prod_lxNOvaZLkSXCZ` in-place enrichment job, Listingrail `/packs/` deploy after PR #196, and `skills.sh.json` registration
+Manifest fields missing and not guessed: storeIds, testCommand, deployCommand
