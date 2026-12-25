@@ -1,0 +1,66 @@
+{
+  "tool": "pet_portrait_ops",
+  "version": "2.0.0",
+  "input_file": "calculator_template.csv",
+  "pack_price_usd": 79,
+  "hours_saved_per_month": 15,
+  "net_monthly_savings_usd": 950,
+  "payback_days": 2.49,
+  "first_year_net_usd": 11321,
+  "rows": [
+    {
+      "cell": "C2",
+      "section": "Inputs",
+      "parameter": "monthly_records",
+      "formula_or_raw": "450",
+      "value": 450,
+      "notes": "Expected records processed per month"
+    },
+    {
+      "cell": "C3",
+      "section": "Inputs",
+      "parameter": "hourly_analyst_rate_usd",
+      "formula_or_raw": "65.00",
+      "value": 65,
+      "notes": "Blended ops team hourly cost"
+    },
+    {
+      "cell": "C4",
+      "section": "Inputs",
+      "parameter": "minutes_saved_per_record",
+      "formula_or_raw": "0",
+      "value": 2,
+      "notes": "Enter measured minutes saved per observation"
+    },
+    {
+      "cell": "C5",
+      "section": "Inputs",
+      "parameter": "monthly_cost_usd",
+      "formula_or_raw": "0",
+      "value": 25,
+      "notes": "Include subscriptions and review time"
+    },
+    {
+      "cell": "C6",
+      "section": "Model",
+      "parameter": "hours_saved_per_month",
+      "formula_or_raw": "=C2*C4/60",
+      "value": 15,
+      "notes": "Records times minutes divided by 60"
+    },
+    {
+      "cell": "C7",
+      "section": "Summary",
+      "parameter": "net_monthly_savings_usd",
+      "formula_or_raw": "=C6*C3-C5",
+      "value": 950,
+      "notes": "Labor savings less ongoing cost"
+    }
+  ],
+  "attribution": {
+    "product_name": "Instant-Preview AI Pet Portrait Studio Ops Pack",
+    "price_usd": "79.00",
+    "paid_pack_url": "https://benthepythondev.gumroad.com/l/lnempj?utm_source=cli_report&utm_medium=oss_starter&utm_campaign=oss-instant-preview-ai-pet-portrait-studio-ops-pack",
+    "starter_repo": "https://github.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack"
+  }
+}

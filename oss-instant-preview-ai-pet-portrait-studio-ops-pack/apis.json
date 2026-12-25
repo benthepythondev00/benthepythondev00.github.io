@@ -1,0 +1,63 @@
+{
+  "aid": "benthepythondev:instant-preview-ai-pet-portrait-studio-ops-pack",
+  "name": "Pet Portrait Print-Readiness Triage Local API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that classifies pet portrait print orders into print_ready, insufficient_resolution, or manual_review using explicit pixel dimensions, target print sizes, and minimum PPI. Free MIT starter for the Instant-Preview AI Pet Portrait Studio Ops Pack ($79 one-time on Gumroad).",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/apis.json",
+  "created": "2026-12-25",
+  "modified": "2026-12-25",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Print Readiness",
+    "PPI",
+    "Pet Portraits",
+    "Print on Demand",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:instant-preview-ai-pet-portrait-studio-ops-pack",
+      "name": "Pet Portrait Print-Readiness Triage API",
+      "description": "Serves validated print-readiness triage results, Notion dashboard queues, and stateless single-order PPI checks from a local CSV or JSON export. Routes: /health, /schema, /summary, /orders, /orders/{order_id}, /queues, /check.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/lnempj",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Print Readiness",
+        "PPI Check",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/blob/main/README.md"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/pet-portrait-print-readiness-ops-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/SKILL.md"
+        },
+        {
+          "type": "Skills.sh",
+          "url": "https://www.skills.sh/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/pet-portrait-print-readiness-ops"
+        }
+      ]
+    }
+  ]
+}

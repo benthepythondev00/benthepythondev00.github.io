@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Smoke check CLI triage and budget
+        run: |
+          python3 pet_portrait_ops.py triage examples/sample_orders_3.csv --quiet
+          python3 pet_portrait_ops.py triage examples/sample_studio_batch.csv --quiet
+          python3 pet_portrait_ops.py budget examples/calculator_template.csv --set minutes_saved_per_record=2 --set monthly_cost_usd=25 --quiet

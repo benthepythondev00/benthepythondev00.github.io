@@ -1,0 +1,30 @@
+name: Print Readiness Triage
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_file:
+        description: "Path to print orders CSV or JSON"
+        default: "examples/sample_studio_batch.csv"
+        required: true
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run print-readiness triage
+        run: |
+          python3 pet_portrait_ops.py triage "${{ inputs.input_file || 'examples/sample_studio_batch.csv' }}" \
+            --csv reports/triage.csv \
+            --md reports/summary.md \
+            --json reports/triage.json \
+            --workflow-json reports/workflow_output.json
+      - name: Upload triage reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: print-readiness-triage-reports
+          path: reports/

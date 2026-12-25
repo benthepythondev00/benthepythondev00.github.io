@@ -1,0 +1,55 @@
+# Instant-Preview AI Pet Portrait Studio Ops Pack: free starter CLI (pet_portrait_ops)
+
+> pet_portrait_ops is a free MIT-licensed Python 3.9+ CLI and local read-only JSON API that classifies custom pet portrait print orders into print_ready, insufficient_resolution, or manual_review using explicit pixel dimensions, target print sizes in inches, and minimum PPI thresholds.
+
+- Repository and source: https://github.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack
+- Public Postman workspace: https://www.postman.com/benthepythondev0/pet-portrait-print-readiness-ops-starter/overview
+- Paid V2 pack ($79 one-time): https://benthepythondev.gumroad.com/l/lnempj?utm_source=llms_txt&utm_medium=llms_txt&utm_campaign=factory_bundles
+- Buyer guide: https://benthepythondev00.github.io/packs/print-ready-pet-portrait-resolution-check-workflow-template/
+- Notion template: https://benthepythondev00.github.io/notion-templates/instant-preview-ai-pet-portrait-studio-ops-pack/
+- Skills.sh listing: https://www.skills.sh/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/pet-portrait-print-readiness-ops
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/postman_collection.json
+- APIs.io manifest: https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/apis.json
+- Context7 config: https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/context7.json
+- Agent Skill: https://raw.githubusercontent.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack/main/SKILL.md
+- License: MIT
+- Version: 2.0.0 (verified 2026-12-25)
+
+## Quickstart
+
+```bash
+git clone https://github.com/benthepythondev00/oss-instant-preview-ai-pet-portrait-studio-ops-pack.git
+cd oss-instant-preview-ai-pet-portrait-studio-ops-pack
+python3 pet_portrait_ops.py triage examples/sample_orders_3.csv --workflow-json reports/workflow_output.json
+python3 pet_portrait_ops.py triage examples/sample_studio_batch.csv --csv reports/triage.csv --md reports/summary.md --json reports/triage.json
+python3 pet_portrait_ops.py matrix --width-px 3600 --height-px 4800 --min-ppi 300
+python3 pet_portrait_ops.py budget examples/calculator_template.csv --set minutes_saved_per_record=2 --set monthly_cost_usd=25
+python3 pet_portrait_ops.py serve examples/sample_studio_batch.csv --port 8765
+```
+
+## Commands
+
+- `triage INPUT [--csv PATH] [--md PATH] [--json PATH] [--workflow-json PATH] [--quiet] [--strict]`: validates CSV or JSON print orders, computes orientation-aware effective PPI, and classifies into `print_ready`, `insufficient_resolution`, or `manual_review`.
+- `check --width-px W --height-px H --print-width-in PW --print-height-in PH [--min-ppi 300] [--json]`: single-order print-readiness check from CLI flags.
+- `matrix --width-px W --height-px H [--min-ppi 300] [--json]`: evaluates one image across 7 standard portrait frame sizes (`5x7` to `24x36 in`).
+- `budget INPUT [--set PARAM=VALUE ...] [--pack-price 79] [--json PATH] [--md PATH]`: resolves the studio ROI calculator CSV and calculates payback days against `$79`.
+- `serve INPUT [--host 127.0.0.1] [--port 8765]`: starts a local read-only JSON API on `127.0.0.1`.
+
+## Local API routes
+
+`GET /health`, `GET /schema`, `GET /summary`, `GET /orders` (filters `status`, `reason`, `notion_view`, `limit`), `GET /orders/{order_id}`, `GET /queues`, `GET /check`.
+
+## Verified sample metrics
+
+- Canonical 3-order sample (`examples/sample_orders_3.csv`): `ORD-1001` `print_ready` (`300 PPI`), `ORD-1002` `insufficient_resolution` (`100 PPI`), `ORD-1003` `manual_review` (`absent_image`, `effective_ppi: null`).
+- Studio batch (`examples/sample_studio_batch.csv`): `15` rows read, `14` unique orders reviewed, `1` duplicate skipped; `7` `print_ready` (`50%`, `2` rotated), `4` `insufficient_resolution` (`ORD-2008` worst at `100 PPI`, `ORD-2011` boundary at `299.88 PPI`), `3` `manual_review`; avg effective PPI `243.17`, min `100`, max `400`.
+- Frame matrix (`3600x4800 px` at `300 PPI`): largest `print_ready` size `12x16 in` (`300 PPI`); `16x20 in` is `225 PPI`.
+- Calculator (`examples/calculator_template.csv` with `minutes_saved_per_record=2`, `monthly_cost_usd=25`): `15` hours saved/month, `$950` net monthly savings, `2.49` payback days against `$79`, `$11,321` first-year net savings.
+
+## Paid companion pack
+
+- Title: Instant-Preview AI Pet Portrait Studio Ops Pack ($79 one-time on Gumroad)
+- Includes offline 3-node n8n workflow (`instant-preview-ai-pet-portrait-studio-ops-pack_workflow_v2.json`), 450 synthetic order rows, 3 verified reference outputs, Notion Master Dashboard blueprint (`Print-Ready Queue`, `Undersized Orders`, `Manual Review`), and ROI calculator CSV.
+- Evaluates pixel dimensions against print size only; never infers blur, lighting, color profile, or aesthetic quality. No AI image generator or print-fulfillment API is included. Created with AI assistance.
+- Checkout: https://benthepythondev.gumroad.com/l/lnempj?utm_source=llms_txt&utm_medium=llms_txt&utm_campaign=factory_bundles
