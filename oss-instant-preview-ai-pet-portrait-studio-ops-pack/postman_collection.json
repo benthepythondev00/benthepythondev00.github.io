@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "Pet Portrait Print-Readiness Triage Local API",
+    "description": "Postman Collection v2.1 for the free MIT starter CLI and local JSON API (`pet_portrait_ops.py serve`) for the Instant-Preview AI Pet Portrait Studio Ops Pack ($79 one-time on Gumroad: https://benthepythondev.gumroad.com/l/lnempj).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765"
+    },
+    {
+      "key": "orderId",
+      "value": "ORD-2001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Schema and rules",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/schema",
+          "host": ["{{baseUrl}}"],
+          "path": ["schema"]
+        }
+      }
+    },
+    {
+      "name": "Batch summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/summary",
+          "host": ["{{baseUrl}}"],
+          "path": ["summary"]
+        }
+      }
+    },
+    {
+      "name": "List triaged orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/orders?status=insufficient_resolution&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["orders"],
+          "query": [
+            { "key": "status", "value": "insufficient_resolution" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get order by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/orders/{{orderId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["orders", "{{orderId}}"]
+        }
+      }
+    },
+    {
+      "name": "Notion dashboard queues",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/queues",
+          "host": ["{{baseUrl}}"],
+          "path": ["queues"]
+        }
+      }
+    },
+    {
+      "name": "Stateless single-order PPI check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/check?order_id=ORD-1001&width_px=2400&height_px=3000&print_width_in=8&print_height_in=10&min_ppi=300",
+          "host": ["{{baseUrl}}"],
+          "path": ["check"],
+          "query": [
+            { "key": "order_id", "value": "ORD-1001" },
+            { "key": "width_px", "value": "2400" },
+            { "key": "height_px", "value": "3000" },
+            { "key": "print_width_in", "value": "8" },
+            { "key": "print_height_in", "value": "10" },
+            { "key": "min_ppi", "value": "300" }
+          ]
+        }
+      }
+    }
+  ]
+}

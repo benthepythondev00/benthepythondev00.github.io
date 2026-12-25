@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Pet Portrait Print-Readiness Triage CLI (pet_portrait_ops)",
+  "description": "Zero-dependency Python 3.9+ CLI and local read-only JSON API that classifies pet portrait print orders into print_ready, insufficient_resolution, or manual_review using explicit pixel dimensions, target print inches, and minimum PPI. Free MIT starter for the Instant-Preview AI Pet Portrait Studio Ops Pack.",
+  "rules": [
+    "Run `python3 pet_portrait_ops.py triage <orders.csv> --csv reports/triage.csv --md reports/summary.md --json reports/triage.json --workflow-json reports/workflow_output.json`. Python 3.9+ standard library only.",
+    "Required columns are order_id, image_present, image_width_px, image_height_px, print_width_in, print_height_in, and min_ppi. Header aliases are matched case-insensitively with spaces, hyphens, and slashes normalized to underscores.",
+    "Effective PPI is max(min(w / print_w, h / print_h), min(w / print_h, h / print_w)), rounded half-up to 2 decimals, so rotated landscape/portrait images fit automatically without false rejections.",
+    "Any order with image_present=false, blank pixel dimensions, or non-positive width/height routes to manual_review (reason: absent_image, effective_ppi: null, Notion view: Manual Review) and is never marked print_ready.",
+    "Orders with effective_ppi >= min_ppi route to print_ready (reason: meets_dimension_threshold, Notion view: Print-Ready Queue); orders below min_ppi route to insufficient_resolution (reason: below_minimum_ppi, Notion view: Undersized Orders).",
+    "Exact duplicate rows are skipped and counted. Conflicting duplicate order_id rows, missing required columns, invalid booleans, or non-positive print sizes/min_ppi exit with code 2 and the CSV line number before writing output files.",
+    "Use `python3 pet_portrait_ops.py check` for a single-order CLI check, `matrix` to test one image resolution across 5x7 to 24x36 inch frames, and `budget` to evaluate the ROI calculator CSV against the $79 pack price.",
+    "Start the local read-only JSON API with `python3 pet_portrait_ops.py serve <orders.csv> --port 8765`. Routes are GET /health, /schema, /summary, /orders, /orders/{order_id}, /queues, and /check. OpenAPI 3.1 is openapi-3.1.json and Postman Collection v2.1 is postman_collection.json.",
+    "The CLI makes no network calls, includes no AI image generator, no print-fulfillment API, and never infers blur, lighting, color profile, or aesthetic quality. Sample rows are fictional."
+  ]
+}
