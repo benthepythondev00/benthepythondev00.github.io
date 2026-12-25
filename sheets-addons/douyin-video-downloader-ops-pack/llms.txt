@@ -1,0 +1,21 @@
+# Clip Export Readiness for Douyin Ops (Google Sheets Add-on)
+
+> Free, offline Google Sheets Editor Add-on and custom formula kit that audits 5-column clip inventories (`clip_id`, `owner_permission`, `format`, `duration_sec`, `export_status`) for export readiness without sending data off-platform.
+
+## URLs
+- Install & Live Simulator: https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/
+- Direct Add-on ZIP: https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/douyin-sheets-addon.zip
+- Privacy Policy: https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/privacy.html
+- Terms of Service: https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/terms.html
+- Support: https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/support.html
+- Full Companion Pack ($59 one-time): https://benthepythondev.gumroad.com/l/uandnc
+
+## Verified Rules
+- `owner_permission` must equal `authorized`; otherwise `excluded_unverified_rights` (`unknown_usage_rights`).
+- `format` must be `mp4` or `mov`; otherwise `format_issue` (`unsupported_format`).
+- `duration_sec` must be a finite number > 0 and <= 3600; otherwise `format_issue` (`invalid_duration`).
+- `export_status` must be `ready` or `completed`; otherwise `export_blocked` (`export_status_<value>`).
+- Passing rows return `export_ready` (`export_eligible: true`, `reason: authorized_and_valid`).
+
+## Disclosure
+All sample clip records are synthetic. Offline export readiness checklist only; no video downloader, bypass, or scraper is included.

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clip Export Readiness Google Sheets Add-on | Douyin Video Ops</title>
+  <meta name="description" content="Free offline Google Sheets add-on and custom formulas for auditing Douyin clip usage rights, MP4/MOV format, duration bounds, and export readiness. Zero external data transfer.">
+  <link rel="canonical" href="https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Ben (benthepythondev)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clip Export Readiness Google Sheets Add-on | Douyin Video Ops">
+  <meta property="og:description" content="Free offline Google Sheets Editor Add-on and custom formulas that audit clip usage rights, MP4/MOV container format, duration bounds, and export status.">
+  <meta property="og:url" content="https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/">
+  <meta property="og:image" content="https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/assets/screenshot-1280x800.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PQG7BMFT');</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://benthepythondev00.github.io/#organization",
+      "name": "benthepythondev",
+      "url": "https://benthepythondev00.github.io/",
+      "sameAs": [
+        "https://benthepythondev.gumroad.com/",
+        "https://github.com/benthepythondev00"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://benthepythondev00.github.io/#author",
+      "name": "Ben (benthepythondev)",
+      "url": "https://benthepythondev00.github.io/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Catalog",
+          "item": "https://benthepythondev00.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Google Sheets Add-on: Douyin Clip Export Readiness",
+          "item": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/#addon",
+      "name": "Clip Export Readiness for Douyin Ops (Google Sheets Add-on)",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Google Sheets",
+      "softwareVersion": "2.0.0",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "description": "Free offline Google Sheets Editor Add-on that audits 5-column clip inventories (clip_id, owner_permission, format, duration_sec, export_status) with custom formulas and a native sidebar.",
+      "url": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/",
+      "downloadUrl": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/douyin-sheets-addon.zip",
+      "author": { "@id": "https://benthepythondev00.github.io/#author" },
+      "publisher": { "@id": "https://benthepythondev00.github.io/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/#webpage",
+      "url": "https://benthepythondev00.github.io/sheets-addons/douyin-video-downloader-ops-pack/",
+      "name": "Clip Export Readiness Google Sheets Add-on | Douyin Video Ops",
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": { "@id": "https://benthepythondev00.github.io/#author" },
+      "isPartOf": { "@id": "https://benthepythondev00.github.io/#organization" }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQG7BMFT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="https://benthepythondev00.github.io/">benthepythondev</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#rules">Audit rules</a>
+        <a href="#install">Apps Script install</a>
+        <a href="#compare">Free vs $59 Pack</a>
+        <a href="./privacy.html">Privacy</a>
+        <a class="nav-cta" href="https://benthepythondev.gumroad.com/l/uandnc" data-offer-link>Get $59 Ops Pack</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <h1>Audit clip export readiness inside Google Sheets.</h1>
+          </div>
+          <div>
+            <p class="hero-lead">Free, offline Google Sheets Editor Add-on and custom formulas that validate usage rights, MP4/MOV format, duration bounds, and export status on your own rows with zero external data transfer.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="./douyin-sheets-addon.zip" download>Download Sheets Add-on ZIP</a>
+              <a class="btn-secondary" href="https://benthepythondev.gumroad.com/l/uandnc" data-offer-link>Full n8n &amp; Notion Ops Pack ($59)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-stage" data-ui="sheets-simulator">
+          <div class="sheet-bar">
+            <span class="sheet-title">Live Google Sheets Formula Preview</span>
+            <div class="sheet-controls">
+              <button type="button" class="sheet-btn" id="btnCanonical">3 Canonical Clips</button>
+              <button type="button" class="sheet-btn" id="btnExtended">6 Edge-Case Clips</button>
+              <button type="button" class="sheet-btn" id="btnCopyFormula">Copy formula</button>
+            </div>
+          </div>
+
+          <div class="formula-bar" aria-label="Google Sheets formula bar">
+            <span class="formula-fx">fx</span>
+            <span>=DOUYIN_AUDIT_RANGE(A2:E401)</span>
+          </div>
+
+          <div class="table-scroll">
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th>clip_id</th>
+                  <th>owner_permission</th>
+                  <th>format</th>
+                  <th>duration_sec</th>
+                  <th>export_status</th>
+                  <th class="col-out">checklist_status</th>
+                  <th class="col-out">export_eligible</th>
+                  <th class="col-out">reason</th>
+                </tr>
+              </thead>
+              <tbody id="simBody">
+                <tr>
+                  <td><code>CLIP-01</code></td>
+                  <td>authorized</td>
+                  <td>mp4</td>
+                  <td>45</td>
+                  <td>ready</td>
+                  <td><span class="status-chip status-export_ready">export_ready</span></td>
+                  <td>TRUE</td>
+                  <td><code>authorized_and_valid</code></td>
+                </tr>
+                <tr>
+                  <td><code>CLIP-02</code></td>
+                  <td>authorized</td>
+                  <td>flv</td>
+                  <td>30</td>
+                  <td>ready</td>
+                  <td><span class="status-chip status-format_issue">format_issue</span></td>
+                  <td>FALSE</td>
+                  <td><code>unsupported_format</code></td>
+                </tr>
+                <tr>
+                  <td><code>CLIP-03</code></td>
+                  <td>unknown</td>
+                  <td>mp4</td>
+                  <td>20</td>
+                  <td>ready</td>
+                  <td><span class="status-chip status-excluded_unverified_rights">excluded_unverified_rights</span></td>
+                  <td>FALSE</td>
+                  <td><code>unknown_usage_rights</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sim-summary" aria-label="Live audit counts">
+            <div class="sim-stat"><strong id="statReady">1</strong><span>Export Ready</span></div>
+            <div class="sim-stat"><strong id="statFormat">1</strong><span>Format Issues</span></div>
+            <div class="sim-stat"><strong id="statBlocked">0</strong><span>Export Blocked</span></div>
+            <div class="sim-stat"><strong id="statExcluded">1</strong><span>Unverified Rights</span></div>
+          </div>
+        </div>
+
+        <dl class="hero-facts">
+          <div>
+            <dt>OAuth Scopes</dt>
+            <dd>2 minimal (current sheet only)</dd>
+          </div>
+          <div>
+            <dt>External Network Calls</dt>
+            <dd>0 (100% offline Apps Script)</dd>
+          </div>
+          <div>
+            <dt>Reference Dataset Verified</dt>
+            <dd>400 synthetic clips tested</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band band-tinted" id="rules">
+      <div class="wrap two-col">
+        <div>
+          <h2>What the add-on validates on every row</h2>
+          <p class="band-intro">Operations teams auditing short-video inventories need deterministic pass/fail gates before handing clips to editors or archive pipelines. Every rule in <code>Evaluator.gs</code> matches the V2 n8n workflow in the Douyin Video &amp; Downloader Ops Pack.</p>
+          <p>Change any dropdown or duration in the simulator above to confirm how the Apps Script engine classifies each edge case.</p>
+        </div>
+        <ul class="rule-list">
+          <li>
+            <strong>Strict rights exclusion first</strong>
+            <p>Only rows with <code>owner_permission = "authorized"</code> pass the rights gate. Unknown, blank, or denied values are immediately marked <code>excluded_unverified_rights</code> with <code>export_eligible = FALSE</code>.</p>
+          </li>
+          <li>
+            <strong>Allowed container check</strong>
+            <p>Only <code>mp4</code> and <code>mov</code> containers pass. Legacy or incompatible formats such as <code>flv</code> or <code>webm</code> return <code>format_issue</code> (<code>unsupported_format</code>).</p>
+          </li>
+          <li>
+            <strong>Bounded duration validation</strong>
+            <p>Duration must be a finite positive number up to 3,600 seconds. Zero, negative, missing, or over-limit durations return <code>format_issue</code> (<code>invalid_duration</code>).</p>
+          </li>
+          <li>
+            <strong>Export queue readiness</strong>
+            <p><code>export_status</code> must be <code>ready</code> or <code>completed</code>. Pending or failed rows return <code>export_blocked</code> with the exact status reason.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="install">
+      <div class="wrap two-col">
+        <div>
+          <h2>Install in Google Sheets in two minutes</h2>
+          <p class="band-intro">The complete Google Workspace Marketplace submission package is staged for Google OAuth verification. You can install the exact same Apps Script add-on in any Google Sheet today with zero external accounts or API keys.</p>
+          <ol>
+            <li>Download <a href="./douyin-sheets-addon.zip" download><code>douyin-sheets-addon.zip</code></a> and unzip the 5 files.</li>
+            <li>Open your Google Sheet and click <strong>Extensions &gt; Apps Script</strong>.</li>
+            <li>Enable <strong>Show "appsscript.json" manifest file in editor</strong> under Project Settings, then paste <code>appsscript.json</code>.</li>
+            <li>Add <code>Evaluator.gs</code>, <code>Code.gs</code>, and HTML file <code>Sidebar.html</code>, save, and reload Google Sheets.</li>
+            <li>Open <strong>Extensions &gt; Douyin Clip Ops &gt; Open Export Audit Sidebar</strong> or type <code>=DOUYIN_AUDIT_RANGE(A2:E401)</code>.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="code-header">
+            <span>appsscript.json (minimal non-restricted scopes)</span>
+          </div>
+          <pre class="code-box"><code>{
+  "timeZone": "Etc/UTC",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/spreadsheets.currentonly",
+    "https://www.googleapis.com/auth/script.container.ui"
+  ]
+}</code></pre>
+          <p class="band-intro" style="margin-bottom:0">Because the add-on requests only <code>spreadsheets.currentonly</code> and <code>script.container.ui</code>, it cannot read other Drive files and makes zero outbound HTTP requests.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-tinted" id="compare">
+      <div class="wrap">
+        <h2>Free Google Sheets Add-on vs. Full $59 Ops Pack</h2>
+        <p class="band-intro">Use the free MIT-licensed Google Sheets Add-on on its own as long as you want. Upgrade to the one-time $59 Douyin Video &amp; Downloader Ops Pack when your team wants the n8n automation workflow, Notion review views, and 400-row validation kit.</p>
+        <div class="table-scroll">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Free Google Sheets Add-on</th>
+                <th>Douyin Video &amp; Downloader Ops Pack ($59 once)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Authorized clip rights, MP4/MOV, duration &amp; status rules</td>
+                <td>Included (<code>Evaluator.gs</code> + 4 custom formulas)</td>
+                <td>Included (importable 3-node n8n workflow JSON)</td>
+              </tr>
+              <tr>
+                <td>Interactive sidebar &amp; 3-row sample loader</td>
+                <td>Included (<code>Sidebar.html</code> + <code>Code.gs</code>)</td>
+                <td>Included (plus 400-row synthetic validation CSV)</td>
+              </tr>
+              <tr>
+                <td>Notion workspace review views (Export Ready / Format Issues / Excluded)</td>
+                <td>Not included</td>
+                <td>Included (<code>NOTION_TEMPLATE.md</code>)</td>
+              </tr>
+              <tr>
+                <td>ROI time-savings calculator &amp; setup playbook</td>
+                <td>Basic ROI tab generator</td>
+                <td>Full editable calculator CSV + V2 setup playbook</td>
+              </tr>
+              <tr>
+                <td>Price &amp; delivery</td>
+                <td>Free (MIT, direct ZIP download)</td>
+                <td><a href="https://benthepythondev.gumroad.com/l/uandnc" data-offer-link>$59 one-time on Gumroad</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Scope, privacy, and honest limits</h2>
+        <div class="qa-grid">
+          <div class="qa-item">
+            <h3>Does this add-on download Douyin videos or scrape live feeds?</h3>
+            <p>No. This add-on creates an offline export readiness checklist only. No video downloader, bypass, scraper, or live Douyin API integration is included. You bring your own authorized clip inventory rows.</p>
+          </div>
+          <div class="qa-item">
+            <h3>Where is my spreadsheet data processed?</h3>
+            <p>All evaluation runs inside your own Google Apps Script container on the active spreadsheet. No rows are sent to any external server, database, or third-party API.</p>
+          </div>
+          <div class="qa-item">
+            <h3>Who maintains this add-on and how was it verified?</h3>
+            <p>Built and maintained by Ben (benthepythondev). Tested automatically against the 3 canonical reference clips and all 400 synthetic rows from the V2 ops pack dataset. Last updated 2026-12-25.</p>
+          </div>
+          <div class="qa-item">
+            <h3>Does it support Google Granular OAuth Consent?</h3>
+            <p>Yes. <code>Code.gs</code> checks <code>ScriptApp.getAuthorizationInfo(ScriptApp.AuthMode.FULL)</code> before reading or writing cells and surfaces a clear re-authorization message if spreadsheet access was unchecked.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="wordmark" href="https://benthepythondev00.github.io/">benthepythondev</a>
+        <p class="footer-meta">All sample clip records are synthetic. Offline export readiness checklist only; no video downloader, bypass, or scraper is included. Created with AI assistance and verified in automated tests.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./support.html">Support</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="https://benthepythondev.gumroad.com/l/uandnc" data-offer-link>Douyin Ops Pack ($59)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./evaluator.js"></script>
+  <script src="./app.js"></script>
+  <script src="./attrib.js"></script>
+</body>
+</html>
