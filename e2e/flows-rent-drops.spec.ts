@@ -229,3 +229,79 @@ test('@live Tier-2 ZIP underwriting burn-off calculator, 25-row Excel CSV, and U
     'https://listingrail.com/pricing/?utm_source=rent_drops&utm_medium=cta&utm_campaign=charlotte-nc-28203-south-end',
   )
 })
+
+test('@live Tier-1 Sunbelt parent metro hubs link all 50 submarkets and render exact-ZIP + 2-ZIP cluster pages', async ({ page }) => {
+  const zdata = await zipSnapshot(page)
+  const tier1Metros = ['austin-tx', 'phoenix-az', 'denver-co', 'dallas-tx', 'atlanta-ga']
+  for (const mslug of tier1Metros) {
+    const subs = zdata.submarkets.filter((s: any) => s.batch === 1 && s.metro_slug === mslug)
+    expect(subs.length).toBe(10)
+    await page.goto(`/rent-drops/${mslug}/`)
+    await expect(page.locator('#submarkets h2')).toContainText('Top Submarkets & ZIPs')
+    await expect(page.locator('#submarkets table.subhub tbody tr')).toHaveCount(10)
+  }
+
+  // Tier-1 single-ZIP page: Austin 78701 (Downtown Austin / Rainey Street)
+  const austin78701 = zdata.submarkets.find((s: any) => s.metro_slug === 'austin-tx' && s.slug === '78701-downtown-rainey')
+  expect(austin78701).toBeTruthy()
+  await page.goto('/rent-drops/austin-tx/78701-downtown-rainey/')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('78701')
+  await expect(page.locator('.share-num')).toHaveText(`${Math.round(austin78701.concessions.share_pct)}%`)
+  await expect(page.locator('#metro-spread')).toContainText('Austin, TX')
+  await expect(page.locator('#rent-cuts .cuts-num')).toHaveCount(0)
+  await snap(page, 'zip-austin-78701', 1)
+
+  // Tier-1 explicit 2-ZIP cluster page: Phoenix 85003 + 85004
+  const phxCluster = zdata.submarkets.find((s: any) => s.metro_slug === 'phoenix-az' && s.slug === 'downtown-phoenix-85003-85004')
+  expect(phxCluster).toBeTruthy()
+  await page.goto('/rent-drops/phoenix-az/downtown-phoenix-85003-85004/')
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow')
+  await expect(page.locator('.cluster-note')).toContainText('Explicit 2-ZIP submarket cluster (85003 + 85004)')
+  await snap(page, 'zip-phoenix-cluster', 1)
+
+  // Tier-1 3BR-only fallback page: Phoenix 85086 (1BR/2BR held < 20)
+  await page.goto('/rent-drops/phoenix-az/85086-desert-ridge/')
+  await expect(page.locator('.lead-facts')).toContainText('3BR net-effective')
+  await expect(page.locator('#metro-spread')).toContainText('3BR net-effective vs Phoenix')
+})
+
+test('@live Tier-1 ZIP underwriting burn-off calculator, 25-row CSV, and UTM CTAs', async ({ page }) => {
+  await page.goto('/rent-drops/austin-tx/78701-downtown-rainey/')
+  const form = page.locator('form[data-ner]')
+  await form.locator('[name=asking]').fill('2400')
+  await form.locator('[name=lease]').fill('12')
+  await form.locator('[name=units]').fill('150')
+  await form.locator('[name=kind]').selectOption('months')
+  await form.locator('[name=amount]').fill('2')
+  await form.locator('[name=fees]').fill('0')
+  // 2 months free on $2,400 over 12 months across 150 units: $2,000 net, $720,000/yr GPR loss, $3,600,000/yr eff GPR
+  await expect(form.locator('[data-out=net]')).toHaveText('$2,000')
+  await expect(form.locator('[data-out=gpr-loss]')).toContainText('$720,000 / yr')
+  await expect(form.locator('[data-out=gpr-effective]')).toContainText('$3,600,000 / yr across 150 units')
+  await expect(form.locator('[data-out=renewal]')).toContainText('+20.0% ($2,400 a month)')
+
+  // Zero-login 25-row Excel-ready ZIP CSV sample
+  const link = page.getByRole('link', { name: /Download austin-tx__78701-downtown-rainey\.csv/ })
+  const href = await link.getAttribute('href')
+  const res = await page.request.get(href!)
+  expect(res.status()).toBe(200)
+  const lines = (await res.text()).trim().split(/\r?\n/)
+  expect(lines.length).toBe(26)
+  expect(lines[0]).toContain('zip,property_name,beds,sqft,asking_rent,concession_text,free_weeks,net_effective_rent,rent_per_sqft,snapshot_date')
+  expect(lines[0]).not.toMatch(/email|phone|agent/i)
+
+  // UTM-tagged CTAs to /feeds/#real-estate, Listingrail pricing, and Apify apartments-com-rent-monitor
+  await expect(page.getByRole('link', { name: 'See feed plans' })).toHaveAttribute(
+    'href',
+    '/feeds/?utm_source=rent_drops&utm_medium=cta&utm_campaign=austin-tx-78701-downtown-rainey#real-estate',
+  )
+  await expect(page.getByRole('link', { name: 'Listingrail pricing' })).toHaveAttribute(
+    'href',
+    'https://listingrail.com/pricing/?utm_source=rent_drops&utm_medium=cta&utm_campaign=austin-tx-78701-downtown-rainey',
+  )
+  await expect(page.getByRole('link', { name: 'Open on Apify' })).toHaveAttribute(
+    'href',
+    'https://apify.com/benthepythondev/apartments-com-rent-monitor?utm_source=rent_drops&utm_medium=cta&utm_campaign=austin-tx-78701-downtown-rainey',
+  )
+})

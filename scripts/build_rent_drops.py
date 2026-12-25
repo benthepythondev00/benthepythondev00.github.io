@@ -568,14 +568,17 @@ def concession_section(m: dict) -> str:
     if c.get("median_effective_discount_pct"):
         facts.append(f"<div><dt>Median saving on a year's rent</dt><dd>{pct(c['median_effective_discount_pct'], 1)}</dd></div>")
     if c.get("n_already_net"):
-        facts.append(f"<div><dt>Rate already net of the special</dt><dd>{c['n_already_net']} properties</dd></div>")
+        facts.append(f"<div><dt>Rate already net of the special</dt><dd>{c['n_already_net']} {'property' if c['n_already_net'] == 1 else 'properties'}</dd></div>")
     share = float(c["share_pct"])
+    uncounted = max(0, (c.get("n_with_specials_text") or 0) - (c.get("n_verified") or 0))
+    uncounted_verb = "was" if uncounted == 1 else "were"
+    verified_word = "property" if c["n_verified"] == 1 else "properties"
     return f"""<section id="concessions" aria-labelledby="conc-h">
   <h2 id="conc-h">Move-in concessions</h2>
   <div class="conc">
     <div class="conc-share">
       <p class="share-num">{pct(share)}</p>
-      <p class="share-cap">of {c['n_properties']} priced Apartments.com properties advertised a concrete special ({c['n_verified']} properties). {c.get('n_with_specials_text', 0) - c['n_verified'] if c.get('n_with_specials_text', 0) > c['n_verified'] else 0} more had special text that did not name a value and were not counted.</p>
+      <p class="share-cap">of {c['n_properties']} priced Apartments.com properties advertised a concrete special ({c['n_verified']} {verified_word}). {uncounted} more had special text that did not name a value and {uncounted_verb} not counted.</p>
       <div class="meter" role="img" aria-label="{pct(share)} of properties"><span style="width:{share:.1f}%"></span></div>
     </div>
     <div>
@@ -860,7 +863,7 @@ def highlights_section(m: dict, snap: dict) -> str:
 
 
 def submarkets_hub_section(m: dict, subs: list[dict]) -> str:
-    """Top Submarkets & ZIPs hub rendered on parent metro pages (Charlotte, Nashville, Tampa, Orlando, Raleigh)."""
+    """Top Submarkets & ZIPs hub rendered on parent Sunbelt metro pages (Tier-1 and Tier-2)."""
     if not subs:
         return ""
     city = m["label"]
@@ -1203,14 +1206,23 @@ def zip_summary_text(sub: dict, snap_date: str) -> str:
             f"Median 2BR asking rent was {usd(two['headline_median'])}/mo, or {usd(two['net_effective_median'])} "
             f"net-effective (-{usd(gap2)}/mo across {two['n']} plans)."
         )
+    if not one.get("published") and not two.get("published") and pub:
+        b, e = pub[0]
+        gap_b = e["headline_median"] - e["net_effective_median"]
+        gap_txt = f" (-{usd(gap_b)}/mo across {e['n']} plans)" if gap_b >= 0.5 else f" across {e['n']} plans"
+        core.append(
+            f"Median {e['label']} asking rent was {usd(e['headline_median'])}/mo, or {usd(e['net_effective_median'])} "
+            f"net-effective{gap_txt}."
+        )
     optional = []
     if sub.get("rent_per_sqft_median"):
         m_psf = sp.get("metro_rent_per_sqft")
         psf_bit = f" versus ${m_psf:.2f}/sq ft across {metro}" if m_psf else ""
         optional.append(f"Median asking rent per square foot in {sub['name']} was ${sub['rent_per_sqft_median']:.2f}{psf_bit}.")
     if ez.get("n_neighbor_dropped"):
+        nd = ez["n_neighbor_dropped"]
         optional.append(
-            f"Strict postal filtering excluded {ez['n_neighbor_dropped']} neighboring-ZIP properties from the portal response "
+            f"Strict postal filtering excluded {nd} neighboring-ZIP propert{'y' if nd == 1 else 'ies'} from the portal response "
             f"({ez['exact_purity_pct']:.1f}% exact-ZIP purity)."
         )
     if sub["is_cluster"]:
@@ -1260,7 +1272,8 @@ def zip_spread_section(sub: dict, parent_metro: dict) -> str:
         f"{pct(c['share_pct'])} in {sub['zip_display']} vs {pct(sp['metro_concession_share_pct'])} in {metro}"
         if (c.get("share_pct") is not None and sp.get("metro_concession_share_pct") is not None) else "Metro comparison"
     )
-    # Strip card 2: 1BR net-effective spread (or 2BR if 1BR held)
+    # Strip card 2: 1BR net-effective spread (falling back to 2BR, 3BR, or Studio if held)
+    alt_sp = next(((sp.get("bedrooms") or {}).get(b) for b in ("3", "0") if (sp.get("bedrooms") or {}).get(b)), None)
     if one_sp:
         card2_k = f"1BR net-effective vs {sub['city']}"
         card2_v = _fmt_usd_diff(one_sp["net_effective_diff_usd"]) + "/mo"
@@ -1269,6 +1282,10 @@ def zip_spread_section(sub: dict, parent_metro: dict) -> str:
         card2_k = f"2BR net-effective vs {sub['city']}"
         card2_v = _fmt_usd_diff(two_sp["net_effective_diff_usd"]) + "/mo"
         card2_sub = f"{usd(two_sp['submarket_net_effective'])} vs {usd(two_sp['metro_net_effective'])} metro ({two_sp['net_effective_diff_pct']:+.1f}%)"
+    elif alt_sp:
+        card2_k = f"{alt_sp['label']} net-effective vs {sub['city']}"
+        card2_v = _fmt_usd_diff(alt_sp["net_effective_diff_usd"]) + "/mo"
+        card2_sub = f"{usd(alt_sp['submarket_net_effective'])} vs {usd(alt_sp['metro_net_effective'])} metro ({alt_sp['net_effective_diff_pct']:+.1f}%)"
     else:
         card2_k = "1BR net-effective vs metro"
         card2_v = "n/a"
@@ -1301,6 +1318,11 @@ def zip_spread_section(sub: dict, parent_metro: dict) -> str:
             f"Why {sub['name']} ({sub['zip_display']}) runs {pp:.1f} points above the {metro} metro baseline: "
             f"concentrated new multifamily deliveries inside {sub['zip_display']} are competing directly on move-in specials, "
             f"pushing concessions above the broader {sub['city']} market average."
+        )
+    elif pp is not None and abs(pp) <= 0.05:
+        why = (
+            f"Concession breadth in {sub['name']} ({sub['zip_display']}) sits even with the broader {metro} sample, "
+            f"showing how exact-ZIP comp sets align with or diverge from metro-level averages once neighboring ZIPs are filtered out."
         )
     else:
         why = (
@@ -1389,18 +1411,20 @@ def zip_highlights_section(sub: dict, siblings: list[dict]) -> str:
             if nz not in sub["zips"]:
                 dropped_neighbors[nz] = dropped_neighbors.get(nz, 0) + cnt
     top_drop = ", ".join(f"{nz} ({cnt})" for nz, cnt in sorted(dropped_neighbors.items(), key=lambda kv: (-kv[1], kv[0]))[:4])
+    nd = ez["n_neighbor_dropped"]
+    row_word = "row" if nd == 1 else "rows"
     if sub["is_cluster"]:
         split_txt = ", ".join(f"ZIP {z}: {cnt} properties" for z, cnt in (ez.get("per_zip_counts") or {}).items())
         bullets.append(
             f"<strong>Explicit 2-ZIP cluster boundary:</strong> {esc(sub['name'])} combines {esc(split_txt)} "
-            f"({sub['n_apartments_com']} deduplicated exact properties; {ez['n_neighbor_dropped']} out-of-cluster rows "
+            f"({sub['n_apartments_com']} deduplicated exact properties; {nd} out-of-cluster {row_word} "
             f"discarded{f', led by {esc(top_drop)}' if top_drop else ''})."
         )
     else:
         bullets.append(
             f"<strong>Strict postal-code purity:</strong> {ez['exact_purity_pct']:.1f}% of in-state portal rows matched "
-            f"ZIP {esc(sub['zip_display'])} exactly ({sub['n_apartments_com']} kept; {ez['n_neighbor_dropped']} adjacent-ZIP "
-            f"rows dropped{f', including {esc(top_drop)}' if top_drop else ''})."
+            f"ZIP {esc(sub['zip_display'])} exactly ({sub['n_apartments_com']} kept; {nd} adjacent-ZIP "
+            f"{row_word} dropped{f', including {esc(top_drop)}' if top_drop else ''})."
         )
 
     # 3. Asking rent & $/sqft span from the 25-row ZIP sample
@@ -1541,6 +1565,17 @@ def zip_faq(sub: dict, snap_date: str) -> list[tuple[str, str]]:
             f"The median 2BR floor plan asked {usd(two['headline_median'])}/mo and worked out to "
             f"{usd(two['net_effective_median'])}/mo net-effective across {two['n']} floor plans."
         ))
+    else:
+        pub_other = [(b, sub["bedrooms"][b]) for b in ("3", "0") if sub["bedrooms"][b].get("published")]
+        if pub_other:
+            _, alt_b = pub_other[0]
+            qa.append((
+                f"What is the {alt_b['label']} net-effective rent in {label}?",
+                f"1BR and 2BR medians in {label} are held because fewer than 20 non-student floor plans were present "
+                f"({one['n']} 1BR and {two['n']} 2BR plans). The median {alt_b['label']} floor plan asked "
+                f"{usd(alt_b['headline_median'])}/mo and worked out to {usd(alt_b['net_effective_median'])}/mo "
+                f"net-effective across {alt_b['n']} floor plans."
+            ))
 
     if sub["is_cluster"]:
         counts_txt = " and ".join(f"{cnt} in {z}" for z, cnt in (sub["exact_zip_filter"].get("per_zip_counts") or {}).items())
@@ -1552,11 +1587,12 @@ def zip_faq(sub: dict, snap_date: str) -> list[tuple[str, str]]:
         ))
     else:
         ez = sub["exact_zip_filter"]
+        nd = ez["n_neighbor_dropped"]
         qa.append((
             f"Why does {label} differ from the {metro} metro concession average?",
             f"Portal searches for a whole metro skew toward outer-ring lease-up communities advertising aggressive specials. "
             f"Our {label} benchmark keeps only exact postal_code == {sub['zip_display']} rows ({sub['n_apartments_com']} kept, "
-            f"{ez['n_neighbor_dropped']} adjacent-ZIP rows dropped), showing actual submarket concession breadth."
+            f"{nd} adjacent-ZIP {'row' if nd == 1 else 'rows'} dropped), showing actual submarket concession breadth."
         ))
 
     if rc.get("unlocked") and rc.get("count") is not None:
@@ -1594,13 +1630,20 @@ def underwriting_calculator(sub: dict) -> str:
     c = sub["concessions"]
     one = sub["bedrooms"].get("1", {})
     two = sub["bedrooms"].get("2", {})
-    base_asking = round(one["headline_median"]) if one.get("published") else (round(two["headline_median"]) if two.get("published") else 1800)
+    fallback_pub = next((sub["bedrooms"][b] for b in ("3", "0") if sub["bedrooms"][b].get("published")), None)
+    base_asking = (
+        round(one["headline_median"]) if one.get("published")
+        else (round(two["headline_median"]) if two.get("published")
+              else (round(fallback_pub["headline_median"]) if fallback_pub else 1800))
+    )
     base_wk = wk(c["median_free_weeks"]) if c.get("median_free_weeks") else 4
     presets = []
     if one.get("published"):
         presets.append((f"{sub['zip_display']} 1BR median", {"asking": round(one["headline_median"]), "kind": "weeks", "amount": base_wk, "units": 100}))
     if two.get("published"):
         presets.append((f"{sub['zip_display']} 2BR median", {"asking": round(two["headline_median"]), "kind": "weeks", "amount": base_wk, "units": 100}))
+    if not presets and fallback_pub:
+        presets.append((f"{sub['zip_display']} {fallback_pub['label']} median", {"asking": round(fallback_pub["headline_median"]), "kind": "weeks", "amount": base_wk, "units": 100}))
     presets.append(("1 unit (renter)", {"asking": base_asking, "kind": "weeks", "amount": base_wk, "units": 1}))
     presets.append(("2 months free (200 units)", {"asking": base_asking, "kind": "months", "amount": 2, "units": 200}))
     btns = "".join(
@@ -1697,7 +1740,8 @@ def zip_reproduce_section(sub: dict) -> str:
 """
 
 
-def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict], indexable: bool) -> str:
+def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict], indexable: bool,
+             metro_count: int = 50) -> str:
     d = sub["snapshot_date"]
     snap_ctx = {**zip_snap, "snapshot_date": d}
     year = date.fromisoformat(d).year
@@ -1706,6 +1750,7 @@ def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict]
     sp = sub["metro_spread"]
     one = sub["bedrooms"].get("1", {})
     two = sub["bedrooms"].get("2", {})
+    alt_bed = next((sub["bedrooms"][b] for b in ("3", "0") if sub["bedrooms"][b].get("published")), None)
 
     title = f"{sub['name']} ({sub['zip_display']}) {sub['city']} rent concessions ({fmt_date(d)})"
     if len(title) > 70:
@@ -1718,6 +1763,8 @@ def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict]
         bits.append(f"1BR {usd(one['headline_median'])} ask / {usd(one['net_effective_median'])} net-eff")
     elif two.get("published"):
         bits.append(f"2BR {usd(two['headline_median'])} ask / {usd(two['net_effective_median'])} net-eff")
+    elif alt_bed:
+        bits.append(f"{alt_bed['label']} {usd(alt_bed['headline_median'])} ask / {usd(alt_bed['net_effective_median'])} net-eff")
     desc = f"{sub['label']}, {metro} ({fmt_date(d)}): " + "; ".join(bits) + ". Free 25-row Excel CSV & burn-off calculator."
 
     path = f"{BASE}{sub['metro_slug']}/{sub['slug']}/"
@@ -1726,7 +1773,7 @@ def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict]
     qa = zip_faq(sub, d)
     jsonld = [
         dataset_ld(
-            f"{sub['label']} ({metro}) apartment concessions & net-effective rents, {d}",
+            f"{sub['label']}, {metro} apartment concessions & net-effective rents, {d}",
             summary,
             SITE + path,
             snap_ctx,
@@ -1746,6 +1793,8 @@ def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict]
         lead_facts.append(f"<div><dt>1BR net-effective</dt><dd>{usd(one['net_effective_median'])}</dd></div>")
     elif two.get("published"):
         lead_facts.append(f"<div><dt>2BR net-effective</dt><dd>{usd(two['net_effective_median'])}</dd></div>")
+    elif alt_bed:
+        lead_facts.append(f"<div><dt>{esc(alt_bed['label'])} net-effective</dt><dd>{usd(alt_bed['net_effective_median'])}</dd></div>")
     lead_facts.append(f"<div><dt>Exact-ZIP properties</dt><dd>{sub['n_apartments_com']:,}</dd></div>")
 
     cluster_callout = ""
@@ -1792,7 +1841,7 @@ def zip_page(sub: dict, zip_snap: dict, parent_metro: dict, siblings: list[dict]
 {zip_cta_section(sub)}
 {zip_reproduce_section(sub)}
 {method_html(zip_snap['method'])}
-<nav class="near" aria-labelledby="near-h"><h2 id="near-h">Other tracked {esc(metro)} submarkets</h2><ul>{sib_html}</ul><p><a href="{parent_path}">Back to {esc(metro)} overview</a> · <a href="{BASE}">All 50 US metros</a></p></nav>
+<nav class="near" aria-labelledby="near-h"><h2 id="near-h">Other tracked {esc(metro)} submarkets</h2><ul>{sib_html}</ul><p><a href="{parent_path}">Back to {esc(metro)} overview</a> · <a href="{BASE}">All {metro_count} US metros</a></p></nav>
 </main>
 """
         + footer(snap_ctx)
@@ -1851,7 +1900,9 @@ def build(snap: dict, out: Path, sitemap_path: Path | None = None,
             for s in subs:
                 bnum = int(s["batch"])
                 allowed, _ = batch_indexing_allowed(bnum, batches_cfg, s["snapshot_date"])
-                pages[out / mslug / s["slug"] / "index.html"] = zip_page(s, zip_snap, pm, subs, indexable=allowed)
+                pages[out / mslug / s["slug"] / "index.html"] = zip_page(
+                    s, zip_snap, pm, subs, indexable=allowed, metro_count=len(snap["metros"])
+                )
                 if allowed:
                     indexed_by_batch.setdefault(bnum, []).append(s)
 

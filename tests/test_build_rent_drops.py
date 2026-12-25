@@ -529,6 +529,83 @@ class BatchGateAndZipPages(unittest.TestCase):
         with self.assertRaisesRegex(B.SnapshotError, "batch 2 date"):
             B.validate_zip_snapshot(zs)
 
+    def test_3br_only_fallback_and_singular_neighbor_grammar(self):
+        s = snap()
+        zs = zip_snap_fixture()
+        sub = zs["submarkets"][0]
+        sub["bedrooms"] = {
+            "0": bucket("Studio", 0),
+            "1": bucket("1BR", 2),
+            "2": bucket("2BR", 13),
+            "3": bucket("3BR", 33, 2500, 2400),
+        }
+        sub["exact_zip_filter"]["n_neighbor_dropped"] = 1
+        sub["concessions"]["n_with_specials_text"] = sub["concessions"]["n_verified"] + 1
+        sub["metro_spread"]["bedrooms"] = {
+            "0": None,
+            "1": None,
+            "2": None,
+            "3": {
+                "label": "3BR", "submarket_headline": 2500, "metro_headline": 2300,
+                "headline_diff_usd": 200, "headline_diff_pct": 8.7,
+                "submarket_net_effective": 2400, "metro_net_effective": 2100,
+                "net_effective_diff_usd": 300, "net_effective_diff_pct": 14.3,
+            },
+        }
+        page = B.zip_page(sub, zs, s["metros"][0], zs["submarkets"], indexable=False)
+        self.assertIn("1 neighboring-ZIP property from the portal response", page)
+        self.assertNotIn("1 neighboring-ZIP properties", page)
+        self.assertIn("1 adjacent-ZIP row dropped", page)
+        self.assertNotIn("1 adjacent-ZIP rows dropped", page)
+        self.assertIn("1 more had special text that did not name a value and was not counted.", page)
+        self.assertIn("3BR net-effective vs Testville", page)
+        self.assertIn("<dt>3BR net-effective</dt><dd>$2,400</dd>", page)
+        self.assertIn("What is the 3BR net-effective rent in South End / Dilworth (28203)?", page)
+        self.assertIn("28203 3BR median", page)
+        self.assertIn('name="asking" inputmode="decimal" value="2500"', page)
+
+
+class CommittedTier1Pages(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parent.parent
+    TIER1_METROS = ("austin-tx", "phoenix-az", "denver-co", "dallas-tx", "atlanta-ga")
+
+    def test_all_50_tier1_pages_and_5_parent_metro_hubs_committed(self):
+        zsnap = json.loads((self.ROOT / "data" / "rent-drops" / "zips" / "latest.json").read_text())
+        tier1 = [s for s in zsnap["submarkets"] if s["batch"] == 1]
+        self.assertEqual(len(tier1), 50)
+        for mslug in self.TIER1_METROS:
+            parent_path = self.ROOT / "rent-drops" / mslug / "index.html"
+            self.assertTrue(parent_path.is_file(), mslug)
+            parent_html = parent_path.read_text()
+            self.assertIn('id="submarkets"', parent_html)
+            self.assertIn("Top Submarkets &amp; ZIPs in ", parent_html)
+            subs = [s for s in tier1 if s["metro_slug"] == mslug]
+            self.assertEqual(len(subs), 10, mslug)
+            for sub in subs:
+                href = f"/rent-drops/{mslug}/{sub['slug']}/"
+                self.assertIn(f'href="{href}"', parent_html)
+                page_path = self.ROOT / "rent-drops" / mslug / sub["slug"] / "index.html"
+                self.assertTrue(page_path.is_file(), str(page_path))
+                page_html = page_path.read_text()
+                self.assertIn('<meta name="robots" content="noindex,follow"', page_html)
+                self.assertIn("GTM-PQG7BMFT", page_html)
+                self.assertIn("rent_drops_attrib", page_html)
+                self.assertIn(f'datetime="{sub["snapshot_date"]}"', page_html)
+                self.assertIn('id="metro-spread"', page_html)
+                self.assertIn('id="calculator"', page_html)
+                self.assertIn('name="units"', page_html)
+                self.assertIn(f'href="{sub["sample_csv"]}"', page_html)
+                self.assertIn("apartments-com-rent-monitor?utm_source=rent_drops", page_html)
+                self.assertIn("/feeds/?utm_source=rent_drops", page_html)
+                self.assertIn("listingrail.com/pricing/?utm_source=rent_drops", page_html)
+                if sub["is_cluster"]:
+                    self.assertIn("Explicit 2-ZIP submarket cluster", page_html)
+                lds = jsonld(page_html)
+                types = {o["@type"] for o in lds}
+                self.assertEqual(types, {"Dataset", "FAQPage", "BreadcrumbList"})
+                bc = next(o for o in lds if o["@type"] == "BreadcrumbList")
+                self.assertEqual(len(bc["itemListElement"]), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
