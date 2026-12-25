@@ -3,6 +3,7 @@
 > Complete wedding budget calculator, vendor payment schedule, guest/RSVP matrix, and printable day-of timeline workbook.
 
 - **Price:** $39.00 one-time, instant digital download
+- **License:** Personal and single-business use, one-time purchase, zero subscription, no resale or redistribution (standalone `LICENSE` file included in the ZIP)
 - **Format:** Excel (.xlsx), Google Sheets, Printable PDF
 - **Audience:** families
 - **Category:** spreadsheets
@@ -26,7 +27,7 @@ The Cellwork Wedding Budget & Planning Suite is a wedding budget and planning sp
 - Seating chart, vendor bids, payment schedule, and payment due calendar
 - 12-month timeline and contingency reserve
 - 100-page printable planning binder PDF for venue walk-throughs
-- Excel (.xlsx), Google Sheets import file, and PDF in English and German, delivered in one ZIP
+- Excel (.xlsx), Google Sheets import file, PDF, and standalone `LICENSE` file in English and German, delivered in one ZIP
 
 ## Who it is for
 
@@ -54,6 +55,10 @@ Yes. The guest list tab includes an automatic per-guest cost breakdown, and the 
 **Is it a subscription?**
 
 No. The suite is a one-time $39 purchase. The complete three-suite collection is $79 and saves $18 versus buying separately.
+
+**What are the buyer license terms?**
+
+The one-time $39 purchase grants a non-exclusive license for personal and single-business use (your own wedding or one independent planning practice) with zero subscription. Reselling, redistributing, or republishing the template files is not permitted; full terms are in the standalone `LICENSE` file inside the ZIP.
 
 **What if it does not work for me?**
 

@@ -147,10 +147,13 @@ WEDDING_DESCRIPTION = (
     f"contingency reserve and a payment due calendar. The download also holds a 100-page printable "
     f"planning binder PDF for venue walk-throughs.\n\n"
     f"The download holds the Excel workbook (.xlsx), the Google Sheets import file with the same tabs "
-    f"and formulas, and the printable PDF, in English and German, in one ZIP file downloaded after "
-    f"checkout.\n\n"
+    f"and formulas, the printable PDF, and a standalone LICENSE file, in English and German, in one ZIP "
+    f"file downloaded after checkout.\n\n"
     f"The price is $39 as a one-time purchase. The complete three-suite collection is $79: bought on "
     f"their own the three suites cost $97, so the collection is $18 less.\n\n"
+    f"Buyer license: one-time purchase for personal and single-business use (your own wedding or one "
+    f"independent planning practice), zero subscription, no resale or redistribution of the template "
+    f"files. Full terms are in the LICENSE file inside the ZIP.\n\n"
     f"{_GUARANTEE_SINGLE}\n\n"
     f"Try the free interactive browser calculator first: {WEDDING_CALC}\n\n"
     f"Product facts on this page: {WEDDING_URL}"
@@ -225,6 +228,10 @@ MUST_HAVE = {
         "100-page",
         "English and German",
         "$39",
+        "one-time purchase",
+        "personal and single-business use",
+        "no resale or redistribution",
+        "LICENSE",
         "$79",
         "$97",
         "$18",
