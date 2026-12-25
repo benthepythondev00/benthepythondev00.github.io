@@ -153,7 +153,11 @@ def check(url: str, key: str | None = None, fetch=http_get, link_sources: list[s
         sources = link_sources or sitemap.get("urls", [])
     else:
         parent = path.rstrip("/").rsplit("/", 1)[0] + "/"
-        sources = link_sources or [f"{origin}{parent}", origin + "/"]
+        default_sources = [f"{origin}{parent}"]
+        if parent != "/":
+            default_sources.append(f"{origin}{parent.rstrip('/')}")
+        default_sources.append(origin + "/")
+        sources = link_sources or default_sources
     sources = [s for s in dict.fromkeys(sources) if s.rstrip("/") != url.rstrip("/")]
     links = inbound_links(url, sources, fetch)
 

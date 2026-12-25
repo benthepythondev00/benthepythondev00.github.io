@@ -26,6 +26,7 @@ def healthy_fetch(**overrides):
         f"{ORIGIN}/robots.txt": (200, {"Content-Type": "text/plain"}, ROBOTS.encode()),
         f"{ORIGIN}/sitemap.xml": (200, {"Content-Type": "application/xml"}, SITEMAP.encode()),
         f"{ORIGIN}/reads/": (200, {}, f'<a href="apps-to-track-pmdd.html">read</a>'.encode()),
+        f"{ORIGIN}/reads": (404, {}, b"not found"),
         f"{ORIGIN}/": (200, {}, b"<p>home</p>"),
         f"{ORIGIN}/{KEY}.txt": (200, {"Content-Type": "text/plain"}, KEY.encode()),
     }
@@ -92,6 +93,7 @@ class TestSiteIndexCheck(unittest.TestCase):
             dir_url: (200, {}, page(head=f'<link rel="canonical" href="{dir_url}">').encode()),
             f"{ORIGIN}/sitemap.xml": (200, {}, sitemap.encode()),
             f"{ORIGIN}/monitors/": (200, {}, b'<a href="/monitors/alerts/">alerts</a>'),
+            f"{ORIGIN}/monitors": (404, {}, b"nope"),
             f"{ORIGIN}/": (200, {}, b'<a href="/monitors/alerts/">one</a><a href="/monitors/alerts/">two</a>'),
         })
         audit = sic.check(dir_url, fetch=fetch)
@@ -106,6 +108,7 @@ class TestSiteIndexCheck(unittest.TestCase):
                                           f'<a href="{dir_url}">self</a>').encode()),
             f"{ORIGIN}/sitemap.xml": (200, {}, sitemap.encode()),
             f"{ORIGIN}/monitors/": (404, {}, b"nope"),
+            f"{ORIGIN}/monitors": (404, {}, b"nope"),
             f"{ORIGIN}/": (200, {}, b"<p>home</p>"),
         })
         audit = sic.check(dir_url, fetch=fetch)
@@ -190,6 +193,7 @@ def shop_fetch(**overrides):
         NOV_INDEX: (200, {}, f"<sitemapindex><sitemap><loc>{NOV_SHARD}</loc></sitemap></sitemapindex>".encode()),
         NOV_SHARD: (200, {}, f"<urlset><url><loc>{LISTING}</loc></url></urlset>".encode()),
         f"{SHOP}/l/": (404, {}, b"nope"),
+        f"{SHOP}/l": (404, {}, b"nope"),
         f"{SHOP}/": (200, {}, f'<a href="{LISTING}?layout=profile">book</a>'.encode()),
     }
     pages.update(overrides)
@@ -213,6 +217,22 @@ class TestSellerSubdomainStore(unittest.TestCase):
         audit = sic.check(LISTING, fetch=shop_fetch())
         self.assertEqual(audit["inbound_links"]["pages"], {f"{SHOP}/": 1})
         self.assertTrue(audit["audit_passed"], audit["failing_checks"])
+
+    def test_parent_catalog_without_trailing_slash_counts_as_internal(self):
+        pack_url = "https://getfeedrail.com/store/packs/remote-jobs-mcp-pack"
+        origin = "https://getfeedrail.com"
+        pages = {
+            pack_url: (200, {"Content-Type": "text/html; charset=utf-8"},
+                       page(head=f'<link rel="canonical" href="{pack_url}">').encode()),
+            f"{origin}/robots.txt": (200, {}, f"User-agent: *\nAllow: /\nSitemap: {origin}/store/sitemap.xml\n".encode()),
+            f"{origin}/store/sitemap.xml": (200, {}, f"<urlset><url><loc>{pack_url}</loc></url></urlset>".encode()),
+            f"{origin}/store/packs/": (200, {}, b"<html><body><div id='root'></div></body></html>"),
+            f"{origin}/store/packs": (200, {}, b'<html><body><a href="/store/packs/remote-jobs-mcp-pack">Pack</a></body></html>'),
+            f"{origin}/": (200, {}, b"<html><body>home</body></html>"),
+        }
+        audit = sic.check(pack_url, fetch=lambda u: pages[u])
+        self.assertTrue(audit["audit_passed"], audit["failing_checks"])
+        self.assertEqual(audit["inbound_links"]["pages"], {f"{origin}/store/packs": 1})
 
 
 if __name__ == "__main__":
