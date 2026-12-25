@@ -78,6 +78,14 @@ class Descriptions(unittest.TestCase):
             self.assertIn(u.GUARANTEE, text, key)
             self.assertIn("within 60 days of purchase", text, key)
 
+    def test_wedding_description_states_buyer_license_and_keeps_guarantee(self):
+        text = u.WEDDING_DESCRIPTION
+        self.assertIn("personal and single-business use", text)
+        self.assertIn("no resale or redistribution", text)
+        self.assertIn("LICENSE", text)
+        self.assertIn("one-time purchase", text)
+        self.assertIn(u.GUARANTEE, text)
+
     def test_each_single_cross_sells_the_collection(self):
         for key in ("wedding", "bookkeeping", "debt"):
             self.assertIn("$79", u.DESCRIPTIONS[key])
