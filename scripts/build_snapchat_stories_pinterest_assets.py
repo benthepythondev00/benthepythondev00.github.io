@@ -1717,7 +1717,7 @@ def build_product_rich_pin_html() -> str:
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>Listingrail Ops Packs by benthepythondev. <a href="../">All packs</a> | <a href="guide/">Setup guide</a> | <a href="../{SLUG}.md">Markdown twin</a> | <a href="pinterest-catalog.csv">Catalog CSV</a> | <a href="{STARTER_REPO_URL}" target="_blank" rel="noopener">MIT CLI</a> | <a href="mailto:benthepythondev0@gmail.com">Support</a>. Not affiliated with Snap Inc.</span>
+      <span>Listingrail Ops Packs by benthepythondev. <a href="../">All packs</a> | <a href="guide/">Setup guide</a> | <a href="../{SLUG}.md">Markdown twin</a> | <a href="pinterest-catalog.csv">Catalog CSV</a> | <a href="{STARTER_REPO_URL}" target="_blank" rel="noopener">MIT CLI</a> | <a href="https://getfeedrail.com/store/packs/snapchat-stories-mcp-pack" target="_blank" rel="noopener">MCP Starter Pack</a> | <a href="mailto:benthepythondev0@gmail.com">Support</a>. Not affiliated with Snap Inc.</span>
     </div>
   </footer>
 
