@@ -1,0 +1,8 @@
+[Unit]
+Description=Rebuild the MedFeed weekly provider snapshot
+[Timer]
+OnCalendar=Tue *-*-* 06:00:00 UTC
+Persistent=true
+RandomizedDelaySec=1h
+[Install]
+WantedBy=timers.target
