@@ -1,0 +1,301 @@
+{
+  "audit_date": "2026-12-25",
+  "job_id": "job_40efd25ef89547de",
+  "scope": "research_only",
+  "product": {
+    "slug": "multi-portal-rental-comps-yield-kit",
+    "source": "factory_bundles",
+    "title": "Multi-portal rental comps review for n8n (manual kit)",
+    "gumroad_product_id": "GJNY1p4cg_bNvk79ic0a2A==",
+    "gumroad_url": "https://benthepythondev.gumroad.com/l/yphvuz",
+    "price_usd": 99.0,
+    "gumroad_sales_count": 0,
+    "working_zip_name": "START-HERE-multi-portal-rental-comps-yield-kit.zip",
+    "working_zip_bytes": 7163,
+    "working_zip_sha256": "85bbdb44a8a9d2f76e14773796f70f40e8d651afea5f537c64f6b2c18a98700d",
+    "working_zip_entries": [
+      "START_HERE.md",
+      "expected.csv",
+      "observations.csv",
+      "review_queue.csv",
+      "review_workflow.json",
+      "time_budget.csv"
+    ],
+    "legacy_placeholder_zip_name": "multi-portal-rental-comps-yield-kit.zip",
+    "legacy_placeholder_zip_bytes": 8263,
+    "legacy_placeholder_zip_sha256": "f723e4edb60360100302a571f006450bdfbb651bfab81ba35f7d721019d791a1",
+    "do_not_package_legacy_zip": true,
+    "synthetic_observations_rows": 650,
+    "verified_builtin_flags": 2,
+    "verified_full_csv_flags": 325,
+    "missing_manifest_fields": [
+      "storeIds",
+      "testCommand",
+      "deployCommand"
+    ]
+  },
+  "rights_and_quality": {
+    "working_workflow_executed_in_node": true,
+    "oss_starter_unit_tests_passed": 41,
+    "all_observations_synthetic": true,
+    "third_party_scraped_rows_present": false,
+    "standalone_license_file_in_zip": false,
+    "ai_assisted_disclosed_on_gumroad": true,
+    "notion_template_is_live_duplicable_url": false,
+    "gumroad_tag_truncated": "proptech real"
+  },
+  "existing_placements": [
+    {
+      "surface": "Gumroad product",
+      "url": "https://benthepythondev.gumroad.com/l/yphvuz",
+      "http_status": 200,
+      "discovery_type": "checkout_only",
+      "live": true
+    },
+    {
+      "surface": "Whop product (prod_hMcUmMNG1eE41)",
+      "url": "https://whop.com/content-rewards-45f2/multi-portal-rental-comps-review-for-n8n-manual-kit/",
+      "http_status": 200,
+      "discovery_type": "indexed_marketplace",
+      "live": true,
+      "needs_in_place_enrichment": true
+    },
+    {
+      "surface": "GitHub OSS starter (MIT)",
+      "url": "https://github.com/benthepythondev00/oss-multi-portal-rental-comps-yield-kit",
+      "http_status": 200,
+      "discovery_type": "developer_oss",
+      "live": true
+    },
+    {
+      "surface": "Skills.sh directory",
+      "url": "https://www.skills.sh/benthepythondev00/benthepythondev00.github.io/multi-portal-rental-comps-yield-kit",
+      "http_status": 200,
+      "discovery_type": "developer_directory",
+      "live": true
+    },
+    {
+      "surface": "Postman public workspace",
+      "url": "https://www.postman.com/benthepythondev0/multi-portal-rental-comps-yield-kit-starter/overview",
+      "http_status": 200,
+      "discovery_type": "developer_directory",
+      "live": true
+    },
+    {
+      "surface": "GitHub Pages i18n docs",
+      "url": "https://benthepythondev00.github.io/i18n-multi-portal-rental-comps-yield-kit/landing/en.md",
+      "http_status": 200,
+      "discovery_type": "owned_noindex",
+      "live": true
+    },
+    {
+      "surface": "GitHub Pages pack page (stale)",
+      "url": "https://benthepythondev00.github.io/packs/best-multi-portal-rental-comps-yield-spreadsheet-template/",
+      "http_status": 200,
+      "discovery_type": "owned_noindex",
+      "live": true
+    },
+    {
+      "surface": "Listingrail packs SSR hub",
+      "url": "https://listingrail.com/packs/best-multi-portal-rental-comps-yield-spreadsheet-template/",
+      "http_status": 404,
+      "discovery_type": "owned_indexed_ssr",
+      "live": false
+    }
+  ],
+  "lifecycle": {
+    "staged": false,
+    "submitted": false,
+    "verified_public": false,
+    "new_spend_usd": 0.0,
+    "public_buyer_url": null
+  },
+  "destinations": [
+    {
+      "id": "n8n_workflows",
+      "name": "n8n.io Workflow Library",
+      "status": "eligible_first_free",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 listing fee; $0 commission on free templates",
+      "eligibility": "Free creator account; 1 submission at a time until 3 approved templates unlock verified creator badge and paid templates; requires sticky notes, synthetic example data (already met by review_workflow.json), fresh n8n import test, and aiAssisted disclosure.",
+      "blockers": [
+        "review_workflow.json lacks required n8n sticky notes (How it works / Setup)",
+        "Requires fresh n8n instance import-and-execute verification before submission",
+        "Creator Portal submission requires creator login session (creators-n8n-io-password.txt absent on remote worker)"
+      ],
+      "next_safe_action": "Queue a follow-up staging job to add sticky notes to review_workflow.json, import-test it in a fresh n8n instance, and submit 1 free template via Creator Hub.",
+      "sources": [
+        "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+        "https://n8n.io/legal/self-serve-terms/"
+      ]
+    },
+    {
+      "id": "listingrail_packs",
+      "name": "Listingrail /packs/ SSR Hub",
+      "status": "eligible_owned_ssr",
+      "discovery_type": "owned_indexed_ssr",
+      "fees": "$0",
+      "eligibility": "Owned SSR hub indexed by Google and cited by Gemini; currently HTTP 404 for this pack while GitHub Pages packs/ HTML is stale.",
+      "blockers": [
+        "Existing packs/best-multi-portal-rental-comps-yield-spreadsheet-template/index.html is stale and not deployed to listingrail.com/packs/"
+      ],
+      "next_safe_action": "Queue a follow-up SSR buyer guide refresh job matching the verified START-HERE ZIP facts and publish on listingrail.com/packs/.",
+      "sources": [
+        "https://listingrail.com/packs/best-multi-portal-rental-comps-yield-spreadsheet-template/"
+      ]
+    },
+    {
+      "id": "whop",
+      "name": "Whop Marketplace",
+      "status": "already_listed_needs_enrichment",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 listing fee; 2.7% + $0.30 domestic card (+1.5% international, +1% FX); optional +2% Whop tax remittance",
+      "eligibility": "Already listed as prod_hMcUmMNG1eE41 (plan_1noXq97xWRb6A, $99 one-time, visibility: visible, 0 members) under biz_9yjg9N1XyXntvc (verified: false). Do not create a duplicate listing.",
+      "blockers": [
+        "Already listed (prod_hMcUmMNG1eE41) — creating another listing would duplicate it",
+        "Live headline and description contain bare placeholder text '(factory_bundles)'",
+        "Must verify delivered file is START-HERE-multi-portal-rental-comps-yield-kit.zip only and add explicit buyer license text"
+      ],
+      "next_safe_action": "Queue an in-place Whop listing QA/enrichment job on prod_hMcUmMNG1eE41 without Gumroad or external checkout links.",
+      "sources": [
+        "https://docs.whop.com/fees",
+        "https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md",
+        "https://whop.com/content-rewards-45f2/multi-portal-rental-comps-review-for-n8n-manual-kit/"
+      ]
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy Digital Downloads",
+      "status": "blocked_account_and_spend",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0.20 USD listing fee + 6.5% transaction + 4% + EUR 0.30 processing (Bulgaria) + variable shop setup fee",
+      "eligibility": "Seller-designed digital downloads up to 5 files / 20 MB each (.zip supported; START-HERE ZIP is 7.2 KB and 100% synthetic); Bulgaria eligible; mandatory AI disclosure; AI-generated functional instructions prohibited.",
+      "blockers": [
+        "No Etsy OAuth credentials on host (etsy-token.json, etsy-keystring.txt, etsy-shared-secret.txt absent)",
+        "$0.20 listing fee and shop setup fee are new spend",
+        "Must package only START-HERE ZIP plus explicit buyer license (never the legacy placeholder ZIP)"
+      ],
+      "next_safe_action": "Defer until Ben connects Etsy OAuth and approves $0.20 listing spend.",
+      "sources": [
+        "https://help.etsy.com/hc/en-us/articles/360024112614-What-Can-I-Sell-on-Etsy",
+        "https://help.etsy.com/hc/en-us/articles/115015628347-How-to-Manage-Your-Digital-Listings",
+        "https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics"
+      ]
+    },
+    {
+      "id": "notion_marketplace",
+      "name": "Notion Marketplace",
+      "status": "blocked_asset_gap",
+      "discovery_type": "indexed_marketplace",
+      "fees": "8% + $0.40 (+1% FX non-US) for paid native checkout; $0 for free templates",
+      "eligibility": "Requires a live duplicable Notion workspace template, creator profile, and paid-template waitlist approval + Stripe onboarding.",
+      "blockers": [
+        "review_queue.csv is a 2-row CSV worksheet and legacy NOTION_TEMPLATE.md is a 180-byte stub; no live duplicable Notion page URL exists"
+      ],
+      "next_safe_action": "Do not submit until a live duplicable Notion workspace template is built and tested.",
+      "sources": [
+        "https://www.notion.com/marketplace"
+      ]
+    },
+    {
+      "id": "payhip",
+      "name": "Payhip",
+      "status": "blocked_signup_and_sales_gate",
+      "discovery_type": "checkout_only_until_50usd",
+      "fees": "$0/mo + 5% + processor fees on Free Forever plan",
+      "eligibility": "Payhip Marketplace discovery requires >= $50 USD in real sales and accounts team review; public API has no product creation endpoint.",
+      "blockers": [
+        "No Payhip account",
+        "Manual dashboard setup required",
+        "No marketplace discovery at $0 sales"
+      ],
+      "next_safe_action": "Defer behind n8n.io and Whop enrichment.",
+      "sources": [
+        "https://help.payhip.com/article/307-marketplace"
+      ]
+    },
+    {
+      "id": "lemonsqueezy",
+      "name": "Lemon Squeezy",
+      "status": "rejected",
+      "discovery_type": "checkout_only",
+      "fees": "5% + $0.50 (sunsetting)",
+      "eligibility": "Stopped accepting new signups 2026-11-16; shutting down 2027-03-31.",
+      "blockers": [
+        "Platform winding down on 2027-03-31"
+      ],
+      "next_safe_action": "Reject; do not list.",
+      "sources": [
+        "https://docs.lemonsqueezy.com/migration"
+      ]
+    },
+    {
+      "id": "creative_fabrica",
+      "name": "Creative Fabrica",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "Subscription download pool only",
+      "eligibility": "Subscription-only marketplace since 2026-06-01; no one-time $99 checkout.",
+      "blockers": [
+        "Business model mismatch for $99 one-time ops bundle"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://help.creativefabrica.com/hc/en-us/articles/360030052131-How-do-I-pay-with-store-credit"
+      ]
+    },
+    {
+      "id": "creative_market",
+      "name": "Creative Market",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "50% default commission + buyer platform fee",
+      "eligibility": "Design-asset marketplace requiring portfolio review.",
+      "blockers": [
+        "Category mismatch for n8n/CSV ops bundle and 50% commission"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://support.creativemarket.com/hc/en-us/articles/201193714-All-About-Shop-Sales-Analytics"
+      ]
+    },
+    {
+      "id": "amazon_kdp",
+      "name": "Amazon KDP",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "N/A",
+      "eligibility": "eBooks and print books only; cannot deliver .zip, .json, or .csv files.",
+      "blockers": [
+        "Incompatible file format"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://kdp.amazon.com/en_US/help/topic/G200634390"
+      ]
+    }
+  ],
+  "competitors": [
+    {
+      "name": "DealCheck",
+      "url": "https://dealcheck.io/pricing/",
+      "price": "$0 Starter (5 comps) / $10/mo Plus / $20/mo Pro",
+      "users": "350,000+ investors and agents",
+      "rating": "4.8/5 (App Store)"
+    },
+    {
+      "name": "RentCast",
+      "url": "https://www.rentcast.io/pricing",
+      "price": "$0 Free (5 comps) / $12/mo annual ($19/mo monthly); API $0-$449/mo",
+      "users": "150M+ property records claimed",
+      "rating": "No aggregate rating on pricing page"
+    },
+    {
+      "name": "HelloData",
+      "url": "https://www.hellodata.ai/pricing",
+      "price": "$300/mo per user (Standard)",
+      "users": "38,000+ multifamily professionals",
+      "rating": "No aggregate rating on pricing page"
+    }
+  ]
+}
