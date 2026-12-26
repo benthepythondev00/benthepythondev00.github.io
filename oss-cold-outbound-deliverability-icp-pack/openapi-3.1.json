@@ -1,0 +1,399 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cold Outbound Delivery Review API",
+    "version": "1.0.0",
+    "summary": "Read-only local HTTP API for reviewing outbound hard-bounce readings and 10 percent change flags.",
+    "description": "Serves reviewed observation rows, material changes, per-series summaries and schema metadata from a local CSV file. The API computes from local data only, makes no external calls, sends no email and requires no credentials. The open-source starter for the Cold Outbound Deliverability & ICP Ops Pack, sold on Gumroad as Outbound delivery review for n8n (manual kit).",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/pnyxfw"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local read-only server started by outbound_review.py serve"
+    }
+  ],
+  "tags": [
+    {"name": "Observations", "description": "Reviewed outbound delivery readings and change flags"},
+    {"name": "Changes", "description": "Material changes at or above the threshold"},
+    {"name": "Report", "description": "Summary and schema metadata"},
+    {"name": "Health", "description": "Server liveness"}
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": ["Health"],
+        "operationId": "getHealth",
+        "summary": "Check the local server",
+        "responses": {
+          "200": {
+            "description": "Server is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status", "version", "observations", "series", "min_percent"],
+                  "properties": {
+                    "status": {"type": "string", "const": "ok"},
+                    "version": {"type": "string"},
+                    "observations": {"type": "integer", "minimum": 0},
+                    "series": {"type": "integer", "minimum": 0},
+                    "min_percent": {"type": "number"}
+                  }
+                },
+                "example": {
+                  "status": "ok",
+                  "version": "1.0.0",
+                  "observations": 12,
+                  "series": 5,
+                  "min_percent": 10.0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "tags": ["Report"],
+        "operationId": "getSchema",
+        "summary": "Get the JSON Schema and review rules for one observation row",
+        "responses": {
+          "200": {
+            "description": "Input schema for an outbound delivery observation",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/InputSchema"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "tags": ["Report"],
+        "operationId": "getSummary",
+        "summary": "Get change review totals, units, date range and largest moves",
+        "responses": {
+          "200": {
+            "description": "Review summary",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ReviewSummary"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations": {
+      "get": {
+        "tags": ["Observations"],
+        "operationId": "listObservations",
+        "summary": "List reviewed readings in input order",
+        "responses": {
+          "200": {
+            "description": "Reviewed readings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "observations"],
+                  "properties": {
+                    "count": {"type": "integer", "minimum": 0},
+                    "observations": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Observation"}
+                    }
+                  }
+                },
+                "example": {
+                  "count": 12,
+                  "observations": [
+                    {
+                      "id": "send.brightpath.example",
+                      "entity_name": "Brightpath sender",
+                      "unit": "hard_bounces",
+                      "metric_value": 20.0,
+                      "captured_at": "2026-12-01T09:00:00Z",
+                      "previous_metric_value": null,
+                      "change_percent": null,
+                      "direction": "baseline",
+                      "material_change": "no",
+                      "flags": ["baseline"],
+                      "note": "Baseline reading"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/observations/{id}": {
+      "get": {
+        "tags": ["Observations"],
+        "operationId": "getObservationSeries",
+        "summary": "List reviewed readings for one series id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"},
+            "description": "Series id, for example send.brightpath.example."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Readings for one series id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "count", "observations"],
+                  "properties": {
+                    "id": {"type": "string"},
+                    "count": {"type": "integer", "minimum": 0},
+                    "observations": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Observation"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No readings match the id",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Error"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/changes": {
+      "get": {
+        "tags": ["Changes"],
+        "operationId": "listChanges",
+        "summary": "List material changes at or above the threshold, largest absolute move first",
+        "responses": {
+          "200": {
+            "description": "Material changes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "min_percent", "changes"],
+                  "properties": {
+                    "count": {"type": "integer", "minimum": 0},
+                    "min_percent": {"type": "number"},
+                    "changes": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Observation"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/series": {
+      "get": {
+        "tags": ["Report"],
+        "operationId": "listSeries",
+        "summary": "List per-series counts, date bounds and latest values",
+        "responses": {
+          "200": {
+            "description": "Series summaries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "series"],
+                  "properties": {
+                    "count": {"type": "integer", "minimum": 0},
+                    "series": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/Series"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "InputSchema": {
+        "type": "object",
+        "required": ["$schema", "type", "required", "properties"],
+        "properties": {
+          "$schema": {"type": "string"},
+          "title": {"type": "string"},
+          "type": {"type": "string", "const": "object"},
+          "required": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "properties": {"type": "object"},
+          "additionalProperties": {"type": "boolean"},
+          "x-review-rules": {"type": "object"}
+        }
+      },
+      "Observation": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_name",
+          "unit",
+          "metric_value",
+          "captured_at",
+          "previous_metric_value",
+          "change_percent",
+          "direction",
+          "material_change",
+          "flags"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "unit": {"type": "string"},
+          "metric_value": {"type": "number"},
+          "captured_at": {"type": "string"},
+          "previous_metric_value": {"type": ["number", "null"]},
+          "change_percent": {"type": ["number", "null"]},
+          "direction": {"type": "string", "enum": ["baseline", "up", "down", "flat"]},
+          "material_change": {"type": "string", "enum": ["yes", "no"]},
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "baseline",
+                "material_change",
+                "within_threshold",
+                "from_zero",
+                "duplicate_observation"
+              ]
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "Series": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_name",
+          "unit",
+          "observations",
+          "changes",
+          "material_changes",
+          "first_captured_at",
+          "last_captured_at",
+          "latest_metric_value"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "unit": {"type": "string"},
+          "observations": {"type": "integer", "minimum": 0},
+          "changes": {"type": "integer", "minimum": 0},
+          "material_changes": {"type": "integer", "minimum": 0},
+          "first_captured_at": {"type": "string"},
+          "last_captured_at": {"type": "string"},
+          "latest_metric_value": {"type": "number"}
+        }
+      },
+      "ReviewSummary": {
+        "type": "object",
+        "required": [
+          "observations",
+          "series",
+          "changes",
+          "material_changes",
+          "within_threshold",
+          "baselines",
+          "duplicate_observations",
+          "min_percent",
+          "units",
+          "date_range"
+        ],
+        "properties": {
+          "observations": {"type": "integer", "minimum": 0},
+          "series": {"type": "integer", "minimum": 0},
+          "changes": {"type": "integer", "minimum": 0},
+          "material_changes": {"type": "integer", "minimum": 0},
+          "within_threshold": {"type": "integer", "minimum": 0},
+          "baselines": {"type": "integer", "minimum": 0},
+          "duplicate_observations": {"type": "integer", "minimum": 0},
+          "min_percent": {"type": "number"},
+          "units": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "date_range": {
+            "type": "object",
+            "required": ["start", "end"],
+            "properties": {
+              "start": {"type": "string"},
+              "end": {"type": "string"}
+            }
+          },
+          "largest_increase": {
+            "oneOf": [
+              {"$ref": "#/components/schemas/ChangeHighlight"},
+              {"type": "null"}
+            ]
+          },
+          "largest_decrease": {
+            "oneOf": [
+              {"$ref": "#/components/schemas/ChangeHighlight"},
+              {"type": "null"}
+            ]
+          },
+          "flag_counts": {"type": "object"}
+        }
+      },
+      "ChangeHighlight": {
+        "type": "object",
+        "required": ["id", "entity_name", "unit", "captured_at", "change_percent"],
+        "properties": {
+          "id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "unit": {"type": "string"},
+          "captured_at": {"type": "string"},
+          "change_percent": {"type": "number"}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {"type": "string"},
+          "id": {"type": "string"},
+          "path": {"type": "string"}
+        }
+      }
+    }
+  }
+}
