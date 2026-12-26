@@ -3,7 +3,7 @@
 - **Idioma:** `pt-BR` (Português (BR))
 - **URL do produto:** https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=pt-BR
 - **Preço:** 129 USD (pagamento único)
-- **URL da documentação localizada:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/pt-br.md
+- **URL da documentação localizada:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/pt-br/
 - **Título meta:** Revisão de cobertura de enriquecimento B2B para n8n (kit manual) | 129 USD
 - **Descrição meta:** Kit manual de n8n para revisar mudanças em contas completas: 1000 observações sintéticas, alertas de mudança de 10%, CSV esperado, planilha de revisão, calculadora de tempo e guia. 129 USD.
 

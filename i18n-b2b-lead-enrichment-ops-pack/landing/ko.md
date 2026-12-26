@@ -4,7 +4,8 @@
 
 - **메타 제목:** n8n용 B2B 보강 커버리지 검토(매뉴얼 키트) | 129 USD
 - **메타 설명:** 완전한 계정의 변화를 검토하는 n8n 매뉴얼 키트. 1,000개 합성 관측, 10% 변화 플래그, 예상 CSV, 검토 시트, 시간 예산 계산기, 설정 가이드 포함. 129 USD.
-- **언어:** [English](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/en.md) | [Deutsch](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/de.md) | [Español](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/es.md) | [Français](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/fr.md) | [Português (BR)](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/pt-br.md) | [日本語](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/ja.md) | [한국어](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/ko.md)
+- **제품 페이지(HTML):** <https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/ko/>
+- **언어:** [English](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/) | [Deutsch](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/de/) | [Español](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/es/) | [Français](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/fr/) | [Português (BR)](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/pt-br/) | [日本語](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/ja/) | [한국어](https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/ko/)
 - **가격:** 129 USD(일회 결제)
 - **제품 URL:** https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ko
 - **스토어 등록문:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/store-listings/ko.md

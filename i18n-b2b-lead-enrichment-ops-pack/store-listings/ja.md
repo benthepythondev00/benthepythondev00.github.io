@@ -3,7 +3,7 @@
 - **ロケール:** `ja` (日本語)
 - **製品URL:** https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ja
 - **価格:** 129 USD（一回払い）
-- **ローカライズ版ドキュメントURL:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/ja.md
+- **ローカライズ版ドキュメントURL:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/ja/
 - **メタタイトル:** n8n向けB2Bエンリッチメント・カバレッジレビュー（マニュアルキット） | 129 USD
 - **メタ説明:** 完全なアカウントの変動を確認するn8n手動キット。1000件の合成観測データ、10%変動フラグ、期待値CSV、レビュー用シート、時間予算計算、セットアップガイド付き。129 USD。
 

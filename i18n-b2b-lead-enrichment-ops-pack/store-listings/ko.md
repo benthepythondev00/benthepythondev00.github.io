@@ -3,7 +3,7 @@
 - **로케일:** `ko` (한국어)
 - **제품 URL:** https://benthepythondev.gumroad.com/l/rdpjif?utm_source=i18n_listing&utm_medium=localized_store&utm_campaign=factory_bundles&utm_content=ko
 - **가격:** 129 USD(일회 결제)
-- **현지화 문서 URL:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/landing/ko.md
+- **현지화 문서 URL:** https://benthepythondev00.github.io/i18n-b2b-lead-enrichment-ops-pack/ko/
 - **메타 제목:** n8n용 B2B 보강 커버리지 검토(매뉴얼 키트) | 129 USD
 - **메타 설명:** 완전한 계정의 변화를 검토하는 n8n 매뉴얼 키트. 1,000개 합성 관측, 10% 변화 플래그, 예상 CSV, 검토 시트, 시간 예산 계산기, 설정 가이드 포함. 129 USD.
 
