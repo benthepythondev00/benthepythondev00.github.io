@@ -1,0 +1,238 @@
+{
+  "audit_date": "2026-12-25",
+  "job_id": "job_ce7fb297f2ed43a2",
+  "scope": "research_only",
+  "product": {
+    "slug": "fmcsa-freight-broker-intake-pack",
+    "source": "factory_bundles",
+    "title": "FMCSA Freight Broker Intake & Carrier Vetting Ops Pack",
+    "gumroad_product_id": "iI_kgxryP2lcjV7uaH6yhA==",
+    "gumroad_url": "https://benthepythondev.gumroad.com/l/wycmc",
+    "price_usd": 99.0,
+    "gumroad_sales_count": 0,
+    "canonical_zip_path": "products/fmcsa-freight-broker-intake-pack/files/fmcsa-freight-broker-intake-pack.zip",
+    "canonical_zip_bytes": 25724,
+    "canonical_zip_sha256": "20162ac4d38d8ea73d57ab805f3b4e17faf1201b8f8328344934d9f58821719d",
+    "zip_entries": [
+      "NOTION_TEMPLATE.md",
+      "PLAYBOOK.md",
+      "fmcsa-freight-broker-intake-pack_calculator.csv",
+      "fmcsa-freight-broker-intake-pack_sample_600.csv",
+      "fmcsa-freight-broker-intake-pack_workflow.json"
+    ],
+    "sample_rows": 600,
+    "sample_columns": 17,
+    "workflow_nodes": 7,
+    "decisions": {
+      "PASS": 239,
+      "REVIEW": 201,
+      "HOLD": 160
+    },
+    "missing_manifest_fields": [
+      "storeIds",
+      "testCommand",
+      "deployCommand"
+    ]
+  },
+  "rights_and_quality": {
+    "live_gumroad_audit_passed": true,
+    "unit_tests_passed": 33,
+    "standalone_license_file_in_zip": false,
+    "playbook_license_clause_present": true,
+    "synthetic_sample_data_only": true,
+    "third_party_scraping_risk": false,
+    "not_legal_advice_disclaimer_present": true,
+    "notion_template_is_live_duplicable_url": false,
+    "workflow_has_n8n_sticky_notes": false
+  },
+  "existing_placements": [
+    {
+      "surface": "Gumroad product",
+      "url": "https://benthepythondev.gumroad.com/l/wycmc",
+      "http_status": 200,
+      "discovery_type": "checkout_only",
+      "live": true,
+      "buyer_ready": true
+    },
+    {
+      "surface": "Whop product (existing incomplete stub)",
+      "product_id": "prod_vvohedvUuLjK6",
+      "plan_id": "plan_AWF6ieK9xweFu",
+      "url": "https://whop.com/content-rewards-45f2/fmcsa-freight-broker-intake-carrier-vetting-ops-pack/",
+      "http_status": 200,
+      "discovery_type": "checkout_only_stub",
+      "live": true,
+      "buyer_ready": false,
+      "issues": [
+        "experiences is empty (no ZIP delivery attached)",
+        "headline and description contain raw '(factory_bundles)' stub text",
+        "logo_url is null",
+        "marketplace_status is not_available"
+      ]
+    },
+    {
+      "surface": "GitHub Pages pack buyer guide",
+      "url": "https://benthepythondev00.github.io/packs/fmcsa-freight-broker-intake-pack/",
+      "http_status": 200,
+      "discovery_type": "owned_noindex",
+      "live": true,
+      "buyer_ready": true
+    },
+    {
+      "surface": "Listingrail packs SSR hub",
+      "url": "https://listingrail.com/packs/fmcsa-freight-broker-intake-pack/",
+      "http_status": 404,
+      "discovery_type": "owned_indexed_ssr",
+      "live": false,
+      "buyer_ready": false
+    }
+  ],
+  "lifecycle": {
+    "staged": false,
+    "submitted": false,
+    "verified_public": false,
+    "new_spend_usd": 0.0,
+    "public_buyer_url": null
+  },
+  "destinations": [
+    {
+      "id": "n8n_workflows",
+      "name": "n8n.io Workflow Library",
+      "status": "eligible_first_free",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 listing fee; $0 commission on free templates",
+      "eligibility": "Free creator account; 1 submission at a time until 3 approved templates unlock verified creator badge and paid templates; requires sticky notes, synthetic sample data, fresh n8n import test, and zero promotional links. Live API search shows only 1 'fmcsa' workflow total (#22715).",
+      "blockers": [
+        "Current workflow.json has 0 sticky notes and relies on a Google Sheet ID instead of a self-contained synthetic sample trigger",
+        "Requires fresh n8n instance import-and-execute verification before submission",
+        "No n8n creator credentials in ~/.secrets (requires Ben creator login at creators.n8n.io)"
+      ],
+      "next_safe_action": "Queue a follow-up staging job to build a sticky-note-compliant companion workflow JSON with synthetic sample input, import-test it, and submit 1 free template via Creator Hub.",
+      "sources": [
+        "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+        "https://n8n.io/legal/self-serve-terms/",
+        "https://n8n.io/workflows/22715-log-new-fmcsa-trucking-carriers-daily-with-apify-and-google-sheets/"
+      ]
+    },
+    {
+      "id": "whop",
+      "name": "Whop Marketplace",
+      "status": "eligible_in_place_completion_only",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 listing fee; 2.7% + $0.30 domestic card (+1.5% international, +1% FX); optional +2% Whop tax remittance",
+      "eligibility": "Existing product prod_vvohedvUuLjK6 ($99 one-time, plan_AWF6ieK9xweFu) already exists on verified account biz_9yjg9N1XyXntvc. Do NOT create a duplicate; complete in-place with no off-platform checkout links.",
+      "blockers": [
+        "Existing stub prod_vvohedvUuLjK6 has experiences: [] (no ZIP attached), raw '(factory_bundles)' copy, null logo_url, and marketplace_status: not_available"
+      ],
+      "next_safe_action": "Queue a follow-up in-place completion job to update prod_vvohedvUuLjK6 with canonical 25,724-byte ZIP fulfillment, clean non-steering copy, 2000x2000 cover, and Marketplace visibility.",
+      "sources": [
+        "https://docs.whop.com/fees",
+        "https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md"
+      ]
+    },
+    {
+      "id": "listingrail_packs",
+      "name": "Listingrail /packs/ SSR Hub",
+      "status": "eligible_owned_deploy",
+      "discovery_type": "owned_indexed_ssr",
+      "fees": "$0",
+      "eligibility": "Owned SSR hub indexed by Google; source HTML already exists in repo (packs/fmcsa-freight-broker-intake-pack/index.html) but live URL returns HTTP 404.",
+      "blockers": [
+        "https://listingrail.com/packs/fmcsa-freight-broker-intake-pack/ returns HTTP 404 (not deployed to Listingrail host yet)",
+        "MyCarrierPortal competitor price in guide/calculator is $500/mo vs live $650/mo"
+      ],
+      "next_safe_action": "Queue a follow-up deploy/sync job to publish packs/fmcsa-freight-broker-intake-pack/ on listingrail.com/packs/ and refresh the MyCarrierPortal $650/mo benchmark.",
+      "sources": [
+        "https://listingrail.com/packs/fmcsa-freight-broker-intake-pack/",
+        "https://www.mycarrierportal.com/features/pricing/"
+      ]
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy Digital Downloads",
+      "status": "blocked_account_and_spend",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0.20 USD listing fee + 6.5% transaction + payment processing + variable shop setup fee",
+      "eligibility": "Seller-designed digital downloads up to 5 files / 20 MB each (.zip supported); mandatory AI disclosure; AI-generated functional instructions prohibited. Synthetic CSV carries zero third-party data IP risk.",
+      "blockers": [
+        "No Etsy OAuth credentials in ~/.secrets",
+        "$0.20 listing fee and shop setup fee are new spend"
+      ],
+      "next_safe_action": "Defer until Ben connects Etsy OAuth and approves $0.20 listing spend.",
+      "sources": [
+        "https://help.etsy.com/hc/en-us/articles/360024112614-What-Can-I-Sell-on-Etsy",
+        "https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics"
+      ]
+    },
+    {
+      "id": "notion_marketplace",
+      "name": "Notion Marketplace",
+      "status": "blocked_asset_gap",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 for free templates; 8% + $0.40 (+1% FX non-US) for paid native checkout",
+      "eligibility": "Requires a live duplicable Notion workspace template URL, creator profile, and paid-template waitlist approval + Stripe onboarding.",
+      "blockers": [
+        "NOTION_TEMPLATE.md is a Markdown blueprint, not a live duplicable Notion page URL"
+      ],
+      "next_safe_action": "Do not submit until a live duplicable Notion workspace template is built and tested.",
+      "sources": [
+        "https://www.notion.com/marketplace"
+      ]
+    },
+    {
+      "id": "payhip",
+      "name": "Payhip",
+      "status": "blocked_signup_and_sales_gate",
+      "discovery_type": "checkout_only_until_50usd",
+      "fees": "$0/mo + 5% + processor fees on Free Forever plan",
+      "eligibility": "Payhip Marketplace discovery requires >= $50 USD in prior real sales and accounts team review; manual product creation.",
+      "blockers": [
+        "No Payhip account",
+        "Manual dashboard setup required",
+        "No native marketplace discovery at $0 sales"
+      ],
+      "next_safe_action": "Defer behind n8n.io and Whop.",
+      "sources": [
+        "https://help.payhip.com/article/307-marketplace"
+      ]
+    },
+    {
+      "id": "lemonsqueezy",
+      "name": "Lemon Squeezy",
+      "status": "rejected",
+      "discovery_type": "checkout_only",
+      "fees": "5% + $0.50 (sunsetting)",
+      "eligibility": "Stopped accepting new signups 2026-11-16; shutting down 2027-03-31.",
+      "blockers": [
+        "Platform winding down on 2027-03-31"
+      ],
+      "next_safe_action": "Reject; do not list.",
+      "sources": [
+        "https://docs.lemonsqueezy.com/migration"
+      ]
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Descartes MyCarrierPortal",
+      "url": "https://www.mycarrierportal.com/features/pricing/",
+      "price": "Starting: $650 / month",
+      "users": "Enterprise brokers and 3PLs",
+      "rating": "No public star rating on pricing page"
+    },
+    {
+      "name": "Truckstop Carrier Hub",
+      "url": "https://truckstop.com/product/carrier-hub/",
+      "price": "Starting at $99 / month (Basic)",
+      "users": "Truckstop broker network",
+      "rating": "No public star rating on product page"
+    },
+    {
+      "name": "n8n.io #22715 Log new FMCSA trucking carriers daily with Apify and Google Sheets",
+      "url": "https://n8n.io/workflows/22715-log-new-fmcsa-trucking-carriers-daily-with-apify-and-google-sheets/",
+      "price": "Free template (requires Apify)",
+      "users": "19 views",
+      "rating": "No per-template rating on n8n.io"
+    }
+  ]
+}
