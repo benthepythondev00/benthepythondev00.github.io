@@ -15,6 +15,7 @@ TIMESTAMP_COLUMNS = ("scraped_at", "captured_at")
 SCORE_COLUMNS = ("sentiment_score", "metric_value")
 MENTIONS_COLUMNS = ("mentions_24h", "mentions")
 SIGNAL_VALUES = ("bullish", "neutral", "bearish")
+MOMENTUM_VALUES = SIGNAL_VALUES + ("strong_bullish", "strong_bearish")
 SIGNAL_SCORES = {"bullish": 100.0, "neutral": 0.0, "bearish": -100.0}
 
 DEFAULT_CONFIG = {
@@ -62,13 +63,14 @@ class Observation:
     source: str
     captured_at: datetime
     signal: str
-    score: float
+    score: Optional[float]
     mentions: Optional[float]
     rank: Optional[int]
     rank_24h_ago: Optional[int]
     mention_change_pct: Optional[float]
     engagement_ratio: Optional[float]
     row_number: int
+    momentum_signal: Optional[str] = None
 
 
 def _parse_timestamp(value: str, field: str, errors: List[str]) -> Optional[datetime]:
@@ -146,6 +148,12 @@ def read_observations(path: Path, as_of: Optional[date] = None) -> List[Observat
         if missing:
             raise ValidationError([f"header: missing required column(s): {', '.join(missing)}"])
 
+        # The actor derives even its ordinary BULLISH/NEUTRAL/BEARISH labels
+        # from activity. Identify the export by schema, never by label strength.
+        actor_export = {"ticker", "scraped_at", "sentiment_signal"}.issubset(headers) and (
+            "mentions_24h_ago" in headers or "rank_change" in headers
+        )
+        valid_signals = MOMENTUM_VALUES if actor_export else SIGNAL_VALUES
         rows: List[Observation] = []
         seen_ids: Dict[str, int] = {}
         for line_no, raw in enumerate(reader, start=2):
@@ -176,11 +184,10 @@ def read_observations(path: Path, as_of: Optional[date] = None) -> List[Observat
                 )
 
             signal_raw = row.get("sentiment_signal", "").lower()
-            if signal_raw and signal_raw not in SIGNAL_VALUES:
-                errors.append(
-                    f"{prefix}: sentiment_signal must be bullish, neutral or bearish, got {row.get('sentiment_signal', '')!r}"
-                )
-                signal_raw = ""
+            if signal_raw and signal_raw not in valid_signals:
+                allowed = ", ".join(valid_signals[:-1]) + " or " + valid_signals[-1]
+                hint = " Keep the full actor export for momentum labels." if signal_raw in MOMENTUM_VALUES else ""
+                errors.append(f"{prefix}: sentiment_signal must be {allowed}, got {row['sentiment_signal']!r}.{hint}")
 
             score_raw = _first(row, SCORE_COLUMNS)
             score: Optional[float] = None
@@ -189,10 +196,10 @@ def read_observations(path: Path, as_of: Optional[date] = None) -> List[Observat
                 if score is not None and not (-100.0 <= score <= 100.0):
                     errors.append(f"{prefix}: score must be between -100 and 100, got {score_raw!r}")
                     score = None
-            elif signal_raw:
-                score = SIGNAL_SCORES[signal_raw]
-            else:
+            elif not signal_raw:
                 errors.append(f"{prefix}: needs sentiment_signal or sentiment_score/metric_value")
+            elif not actor_export and signal_raw in SIGNAL_SCORES:
+                score = SIGNAL_SCORES[signal_raw]
 
             mentions_raw = _first(row, MENTIONS_COLUMNS)
             mentions = _parse_float(mentions_raw, f"{prefix} mentions_24h", errors, minimum=0.0) if mentions_raw else None
@@ -200,7 +207,7 @@ def read_observations(path: Path, as_of: Optional[date] = None) -> List[Observat
             rank = _parse_int(row["rank"], f"{prefix} rank", errors, minimum=1) if row.get("rank") else None
             rank_24h_ago = (
                 _parse_int(row["rank_24h_ago"], f"{prefix} rank_24h_ago", errors, minimum=1)
-                if row.get("rank_24h_ago")
+                if row.get("rank_24h_ago") and not (actor_export and row["rank_24h_ago"] == "0")
                 else None
             )
             mention_change_pct = (
@@ -226,8 +233,9 @@ def read_observations(path: Path, as_of: Optional[date] = None) -> List[Observat
                     name=name,
                     source=row.get("source", ""),
                     captured_at=captured_at if captured_at is not None else datetime.min,
-                    signal=signal_raw,
-                    score=score if score is not None else 0.0,
+                    signal="" if actor_export else signal_raw,
+                    momentum_signal=signal_raw.upper() if actor_export and signal_raw else None,
+                    score=score,
                     mentions=mentions,
                     rank=rank,
                     rank_24h_ago=rank_24h_ago,
@@ -283,6 +291,7 @@ def window_bounds(as_of: date, days: int) -> Tuple[date, date, date, date]:
 
 
 def _weighted_index(rows: Sequence[Observation]) -> Optional[float]:
+    rows = [row for row in rows if row.score is not None]
     if not rows:
         return None
     total_weight = 0.0
@@ -296,9 +305,11 @@ def _weighted_index(rows: Sequence[Observation]) -> Optional[float]:
     return round(total / total_weight, 2)
 
 
-def _effective_signal(observation: Observation, thresholds: Dict[str, float]) -> str:
+def _effective_signal(observation: Observation, thresholds: Dict[str, float]) -> Optional[str]:
     if observation.signal:
         return observation.signal
+    if observation.score is None:
+        return None
     if observation.score >= thresholds["bullish"]:
         return "bullish"
     if observation.score <= thresholds["bearish"]:
@@ -341,7 +352,9 @@ def entity_rows(
         index = _weighted_index(current)
         prior_index = _weighted_index(prior)
         delta = round(index - prior_index, 2) if index is not None and prior_index is not None else None
-        if delta is None:
+        if index is None:
+            direction = None
+        elif delta is None:
             direction = "new"
         elif delta >= thresholds["flat_band"]:
             direction = "rising"
@@ -350,16 +363,22 @@ def entity_rows(
         else:
             direction = "flat"
 
-        if index is not None and index >= thresholds["bullish"]:
+        if index is None:
+            sentiment_label = None
+        elif index >= thresholds["bullish"]:
             sentiment_label = "bullish"
-        elif index is not None and index <= thresholds["bearish"]:
+        elif index <= thresholds["bearish"]:
             sentiment_label = "bearish"
         else:
             sentiment_label = "neutral"
 
         latest = _latest(current)
-        latest_prior = _latest(prior)
         assert latest is not None
+        # The same ticker can appear in different actor feeds in each window.
+        # Only compare snapshots from the same feed for mentions and rank.
+        if latest.momentum_signal:
+            prior = [o for o in prior if o.source == latest.source and o.momentum_signal]
+        latest_prior = _latest(prior)
 
         mentions = latest.mentions
         mentions_prior = latest_prior.mentions if latest_prior is not None else None
@@ -390,6 +409,7 @@ def entity_rows(
                 "direction": direction,
                 "label": sentiment_label,
                 "latest_signal": _effective_signal(latest, thresholds),
+                **({"momentum_signal": latest.momentum_signal} if latest.momentum_signal else {}),
                 "observations": len(current),
                 "mentions_24h": mentions,
                 "mentions_prior": mentions_prior,
@@ -425,7 +445,7 @@ def entity_rows(
     elif sort == "ticker":
         out.sort(key=lambda r: str(r["ticker"]))
     elif sort == "score":
-        out.sort(key=lambda r: (-(r["sentiment_index"] if r["sentiment_index"] is not None else 0.0), str(r["ticker"])))
+        out.sort(key=lambda r: (r["sentiment_index"] is None, -(r["sentiment_index"] or 0.0), str(r["ticker"])))
     else:
         raise ValidationError([f"sort: unknown value {sort!r}"])
     return out
@@ -505,7 +525,9 @@ def score_alert(entity: Dict[str, object], config: Dict[str, Dict[str, float]]) 
     elif delta is not None and delta <= -thresholds["drop_points"]:
         next_step = "Review negative drivers and sources before acting"
     elif mention_change_pct is not None and mention_change_pct >= thresholds["surge_pct"]:
-        if index is not None and index < 0 or entity["latest_signal"] == "bearish":
+        if index is None or entity["latest_signal"] is None:
+            next_step = "Check what is driving the increase in mentions"
+        elif index < 0 or entity["latest_signal"] == "bearish":
             next_step = "Check what is driving the bearish chatter"
         else:
             next_step = "Verify the positive catalyst while chatter is elevated"
@@ -547,6 +569,7 @@ def alert_rows(
                 "signals": signals,
                 "label": entity["label"],
                 "latest_signal": entity["latest_signal"],
+                **({"momentum_signal": entity["momentum_signal"]} if "momentum_signal" in entity else {}),
                 "sentiment_index": entity["sentiment_index"],
                 "prior_sentiment_index": entity["prior_sentiment_index"],
                 "sentiment_delta": entity["sentiment_delta"],
@@ -618,10 +641,14 @@ def analyze(
         "total_mentions_current": total_mentions,
     }
 
+    if any(o.momentum_signal for o in observations):
+        metrics["scored_current"] = sum(o.score is not None for o in current_obs)
+        metrics["scored_prior"] = sum(o.score is not None for o in prior_obs)
+
     top_bullish = None
     top_bearish = None
-    if entities:
-        by_index = sorted(entities, key=lambda e: (-(e["sentiment_index"] or 0.0), str(e["ticker"])))
+    by_index = [e for e in entities if e["sentiment_index"] is not None]
+    if by_index:
         top_bullish = {"ticker": by_index[0]["ticker"], "sentiment_index": by_index[0]["sentiment_index"]}
         top_bearish = {"ticker": by_index[-1]["ticker"], "sentiment_index": by_index[-1]["sentiment_index"]}
 

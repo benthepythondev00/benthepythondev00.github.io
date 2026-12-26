@@ -72,8 +72,8 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "Does sentimentops send my observation data anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. sentimentops reads the CSV from local disk and prints to stdout. It has no network code, telemetry, login or API key."}},
-        {"@type": "Question", "name": "Which CSV formats work with sentimentops?", "acceptedAnswer": {"@type": "Answer", "text": "Any CSV with one of ticker or entity_name, one of scraped_at or captured_at, and either sentiment_signal (BULLISH, NEUTRAL, BEARISH) or a numeric score in sentiment_score or metric_value from -100 to 100. The Stock Sentiment Intelligence actor export and the paid pack dataset load without edits."}},
-        {"@type": "Question", "name": "How is the ticker sentiment index weighted?", "acceptedAnswer": {"@type": "Answer", "text": "Each observation contributes its score times mentions_24h in the current window. Rows without mentions get a weight of 1. The index is the weighted sum divided by total weight, and a plain mean is used when every weight is zero."}},
+        {"@type": "Question", "name": "Which CSV formats work with sentimentops?", "acceptedAnswer": {"@type": "Answer", "text": "The full actor export loads as attention data. Its labels track changes in mentions and rank. For sentiment, supply independent scores or explicit labels. The paid pack dataset loads directly."}},
+        {"@type": "Question", "name": "How is the ticker sentiment index weighted?", "acceptedAnswer": {"@type": "Answer", "text": "Each scored observation contributes its score times mentions_24h in the current window. Rows without mentions get a weight of 1. The index is the weighted sum divided by total weight, and a plain mean is used when every weight is zero."}},
         {"@type": "Question", "name": "How are alert scores calculated?", "acceptedAnswer": {"@type": "Answer", "text": "A deterministic 0 to 100 score adds points for a bearish sentiment index, a drop against the prior window, a mention surge or drop, a rank climb, mixed bullish and bearish observations, and thin coverage. Bands are high at 60 or more, medium at 30 to 59 and low below 30."}},
         {"@type": "Question", "name": "Is the sample dataset real market data?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 20 sample observations cover 6 fictional tickers and exist to verify the schema, formulas and tests for a 2026-12-16 snapshot. The output is an operations review, not investment advice."}},
         {"@type": "Question", "name": "Does the free starter include an n8n workflow?", "acceptedAnswer": {"@type": "Answer", "text": "No. The free starter is the local Python CLI. The paid Stock Sentiment Intelligence Ops Pack adds an importable 3-node n8n workflow, a 400-row synthetic dataset, a Notion blueprint, an ROI calculator and a setup playbook."}}
@@ -321,7 +321,7 @@
           <tbody>
             <tr><td>Ticker sentiment index</td><td>Mean observation score in the current window weighted by <code>mentions_24h</code>, with weight 1 when mentions are blank</td><td class="num">AURG +100.00</td></tr>
             <tr><td>Prior index and change</td><td>Same weighted mean over the prior window; change is current minus prior</td><td class="num">CDRA +50.00 (+50.00)</td></tr>
-            <tr><td>Weighted index, all tickers</td><td>Mentions-weighted mean across every current-window observation</td><td class="num">+41.64 (+1.19)</td></tr>
+            <tr><td>Weighted index, all tickers</td><td>Mentions-weighted mean across scored observations in the current window</td><td class="num">+41.64 (+1.19)</td></tr>
             <tr><td>Direction</td><td><code>new</code> with no prior rows, <code>rising</code> at +5 or more, <code>falling</code> at -5 or less, else <code>flat</code></td><td class="num">CDRA rising</td></tr>
             <tr><td>Label</td><td><code>bullish</code> at +25 or higher, <code>bearish</code> at -25 or lower, else <code>neutral</code></td><td class="num">BRVQ -100.00 bearish</td></tr>
             <tr><td>Alert queue</td><td>Weighted signals for bearish index, drop against prior window, mention change, rank gain, mixed signals and thin coverage</td><td class="num">1 high, 2 medium, 3 low</td></tr>
@@ -335,7 +335,7 @@
     <div class="wrap">
       <h2>Verified sample output</h2>
       <p class="muted">These values come from the committed 20-row synthetic CSV for the 7-day window ending 2026-12-16. The unit tests regenerate every row and fail if a number drifts. All tickers, company names and values are fictional.</p>
-      <p class="muted">Across all 6 tickers the mentions-weighted index moved from +40.45 in the prior window to +41.64 in the current window, a change of +1.19 on 1,005 mentions in the latest snapshots and 167.50 average mentions per ticker.</p>
+      <p class="muted">The index across all scored observations rose from +40.45 to +41.64 (+1.19). Separately, the latest snapshot for each of the 6 tickers gives 1,005 mentions in total and 167.50 per ticker.</p>
       <div class="table-wrap">
         <table class="wide">
           <thead>
@@ -396,7 +396,7 @@ python3 -m sentimentops scaffold ~/sentimentops-workspace</code></pre>
   <section id="schema">
     <div class="wrap">
       <h2>CSV schema and commands</h2>
-      <p class="muted">The CSV needs one ticker column, one timestamp column and either a signal or a numeric score. Mentions, source and rank columns are optional; extra columns such as <code>upvotes_24h</code> are ignored so an actor export loads without edits.</p>
+      <p class="muted">Keep the full actor CSV unchanged. Its five labels, including STRONG_BULLISH and STRONG_BEARISH, measure attention. Sort by mentions or supply independent scores for a sentiment index. For weekly article totals, provide one row per ticker per week with the mean score and match count. The CLI displays the latest count in each window.</p>
       <div class="table-wrap">
         <table class="wide">
           <thead>
@@ -405,9 +405,9 @@ python3 -m sentimentops scaffold ~/sentimentops-workspace</code></pre>
           <tbody>
             <tr><td>Ticker</td><td><code>ticker</code> / <code>entity_name</code></td><td>One of them</td><td>Uppercased key for grouping</td></tr>
             <tr><td>Timestamp</td><td><code>scraped_at</code> / <code>captured_at</code></td><td>One of them</td><td>ISO date or datetime, normalized to UTC</td></tr>
-            <tr><td>Sentiment</td><td><code>sentiment_signal</code> or <code>sentiment_score</code> / <code>metric_value</code></td><td>One of them</td><td>Signal maps to +100, 0 or -100; numeric score is -100 to 100</td></tr>
+            <tr><td>Signal or score</td><td><code>sentiment_signal</code> or <code>sentiment_score</code> / <code>metric_value</code></td><td>One of them</td><td>Actor labels show momentum. Explicit bullish, neutral and bearish labels map to +100, 0 and -100. Numeric scores range from -100 to 100.</td></tr>
             <tr><td>Mentions</td><td><code>mentions_24h</code> / <code>mentions</code></td><td>No</td><td>Weight for the sentiment index, default 1</td></tr>
-            <tr><td>Source</td><td><code>source</code></td><td>No</td><td>Listed per ticker and used for the mixed-signal rule</td></tr>
+            <tr><td>Source</td><td><code>source</code></td><td>No</td><td>Identifies the feed for actor snapshot comparisons</td></tr>
             <tr><td>Rank</td><td><code>rank</code>, <code>rank_24h_ago</code></td><td>No</td><td>Rank gain, positive when the ticker moved up</td></tr>
             <tr><td>Mention change</td><td><code>mention_change_pct</code></td><td>No</td><td>Used directly, or calculated from latest versus prior mentions</td></tr>
             <tr><td>Engagement</td><td><code>engagement_ratio</code></td><td>No</td><td>Shown in entity output and JSON</td></tr>
@@ -497,9 +497,9 @@ python3 -m sentimentops scaffold ~/sentimentops-workspace</code></pre>
         <dt>Does sentimentops send my observation data anywhere?</dt>
         <dd>No. It reads the CSV from local disk and prints to stdout. The package has no network code, telemetry, login or API key.</dd>
         <dt>Which CSV formats work with sentimentops?</dt>
-        <dd>Any CSV with one of <code>ticker</code> or <code>entity_name</code>, one of <code>scraped_at</code> or <code>captured_at</code>, and either <code>sentiment_signal</code> (BULLISH, NEUTRAL, BEARISH) or a numeric score in <code>sentiment_score</code> or <code>metric_value</code> from -100 to 100. The Stock Sentiment Intelligence actor export and the paid pack dataset load without edits.</dd>
+        <dd>The full actor export loads as attention data. Its labels track changes in mentions and rank. For sentiment, supply independent scores or explicit labels. The paid pack dataset loads directly.</dd>
         <dt>How is the ticker sentiment index weighted?</dt>
-        <dd>Each observation contributes its score times <code>mentions_24h</code> in the current window. Rows without mentions get a weight of 1. The index is the weighted sum divided by total weight, and a plain mean is used when every weight is zero.</dd>
+        <dd>Each scored observation contributes its score times <code>mentions_24h</code> in the current window. Rows without mentions get a weight of 1. The index is the weighted sum divided by total weight, and a plain mean is used when every weight is zero.</dd>
         <dt>How are alert scores calculated?</dt>
         <dd>A deterministic 0 to 100 score adds points for a bearish sentiment index, a drop against the prior window, a mention surge or drop, a rank climb, mixed bullish and bearish observations, and thin coverage. High is 60 or more, medium is 30 to 59 and low is below 30.</dd>
         <dt>Is the sample dataset real market data?</dt>

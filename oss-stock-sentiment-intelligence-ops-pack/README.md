@@ -36,7 +36,21 @@ The sample CSV in `templates/sentiment.csv` contains 20 synthetic observations f
 
 ## Data sources and accepted CSV layouts
 
-The CSV columns match the output of the [Stock Sentiment Intelligence actor on Apify](https://apify.com/benthepythondev/stock-sentiment-intelligence): download a dataset as CSV and point `sentimentops` at the file. The CLI reads any local CSV with these alias groups:
+### Actor exports measure attention
+
+Save the [public CSV](https://listingrail.com/datasets/files/stock-sentiment-intelligence.csv) as `actor.csv` or download a full dataset CSV from the [Stock Sentiment Intelligence actor](https://apify.com/benthepythondev/stock-sentiment-intelligence). Keep the original headers. Use a date that covers your export.
+
+```bash
+python3 -m sentimentops validate actor.csv --as-of 2026-12-16
+python3 -m sentimentops entities actor.csv --as-of 2026-12-16 --sort mentions
+python3 -m sentimentops alerts actor.csv --as-of 2026-12-16 --format json
+```
+
+The actor derives `sentiment_signal` from changes in 24-hour mentions and rank. Even a surge in complaints can produce `STRONG_BULLISH`. The CLI recognizes `ticker`, `scraped_at` and `sentiment_signal` together with `mentions_24h_ago` or `rank_change`. Keep at least one of those last two columns. If you remove both markers, the three ordinary labels are interpreted as explicit sentiment.
+
+All five actor labels (`STRONG_BULLISH`, `BULLISH`, `NEUTRAL`, `BEARISH`, `STRONG_BEARISH`) appear as `momentum_signal` on the latest snapshot. Mentions, rank and coverage still drive alerts. Sentiment fields stay unavailable (`null` in JSON, blank in CSV, `n/a` in tables) unless you supply independent scores. Only scored rows enter the index and its weights. The actor's 24-hour changes describe that snapshot, even with `--days 7`. Fallback mention and rank comparisons require the same actor source in both windows.
+
+### Explicit sentiment inputs
 
 | Field | Accepted column names | Required |
 | --- | --- | --- |
@@ -45,7 +59,7 @@ The CSV columns match the output of the [Stock Sentiment Intelligence actor on A
 | Observation score | `sentiment_signal` (`BULLISH`, `NEUTRAL`, `BEARISH`) or `sentiment_score` / `metric_value` (-100 to 100) | One of them |
 | Mentions weight | `mentions_24h` or `mentions` | No, defaults to 1 |
 | Display name | `name` | No, falls back to the ticker |
-| Source | `source` | No, used for source lists and mixed-signal checks |
+| Source | `source` | No, identifies the feed |
 | Rank | `rank`, `rank_24h_ago` | No |
 | Mention change | `mention_change_pct` | No, calculated from mentions when a prior value exists |
 | Engagement | `engagement_ratio` | No |
@@ -53,13 +67,25 @@ The CSV columns match the output of the [Stock Sentiment Intelligence actor on A
 
 The paid pack's 400-row dataset (`id`, `entity_name`, `metric_value`, `currency`, `captured_at`) also loads directly: `entity_name` maps to the ticker and `metric_value` is used as the observation score.
 
-Timestamps accept `YYYY-MM-DD` or ISO 8601 datetimes. Timezone-aware values are converted to UTC before the date is compared with `--as-of`. Extra columns such as `upvotes_24h` are ignored, so an actor CSV export can be used without editing.
+Timestamps accept `YYYY-MM-DD` or ISO 8601 datetimes. Timezone-aware values are converted to UTC before the date is compared with `--as-of`. Extra columns such as `upvotes_24h` are ignored.
+
+### Comparing weekly article counts
+
+The index uses every scored row in each window. Displayed mentions use **one latest snapshot per ticker**. The output key `mentions_24h` also carries the `mentions` alias in its original units. `total_mentions_current` sums those latest values across tickers. With one row per article and `mentions=1`, two windows can show 1 versus 1 even if one has many more articles.
+
+For weekly volume, deduplicate article matches per ticker first. Write one row per ticker per week with the UTC week end, mean signed score on the -100 to 100 scale and match count. Omit `mention_change_pct` so the CLI compares those counts.
+
+```bash
+python3 -m sentimentops entities tests/fixtures/weekly.csv --as-of 2026-09-14 --days 7
+```
+
+In the [fictional weekly input](tests/fixtures/weekly.csv), AURG goes from 40 to 60 matches (+50%) and from -12.50 to +17.50 (+30 points). These counts measure ticker matches. The same article may cover several tickers. The CLI subtracts rounded indices and uses Python rounding. Use the original score sums and counts for full-precision changes.
 
 ## What it calculates
 
 | Metric | Formula or rule |
 | --- | --- |
-| Observation score | `100` for bullish, `0` for neutral, `-100` for bearish. A numeric `sentiment_score` or `metric_value` replaces the mapping. |
+| Observation score | Explicit labels map to `100` for bullish, `0` for neutral, `-100` for bearish. A numeric `sentiment_score` or `metric_value` takes precedence. Actor labels never supply a score. |
 | Ticker sentiment index | Mean observation score in the current window weighted by `mentions_24h` (weight `1` when the column is blank). If every weight is zero, the plain mean is used. |
 | Prior index and delta | The same weighted mean over the prior window; delta is current minus prior, rounded to 2 decimals. |
 | Direction | `new` with no prior observations, `rising` at +5 or more, `falling` at -5 or less, otherwise `flat` (thresholds configurable). |
@@ -126,7 +152,7 @@ Each row also prints a plain next step: review negative drivers, check the beari
 - `examples/sample-entities.json`: ticker ranking for the 7-day window
 - `examples/sample-alerts.json`: full alert ranking with signals
 
-All tickers and companies in the sample are fictional and the numbers exist to verify the schema and formulas. The tool is an operations utility, not investment advice.
+All tickers and companies in the bundled sample are fictional and the numbers exist to verify the schema and formulas. The tool is an operations utility, not investment advice.
 
 ## Tests
 
@@ -157,13 +183,13 @@ Use the free CLI first. Buy the pack when you want the dataset, the importable w
 No. It reads the CSV from local disk and prints to stdout. There is no network code, telemetry, login or API key.
 
 **Which CSV formats work?**
-Exports with `ticker` or `entity_name`, a timestamp column, and either `sentiment_signal` or a numeric score (`sentiment_score` or `metric_value`). The Stock Sentiment Intelligence actor export and the paid pack's observation CSV both load without edits.
+Exports with `ticker` or `entity_name`, a timestamp column, and either `sentiment_signal` or a numeric score (`sentiment_score` or `metric_value`). The full actor export loads as attention data. The paid pack supplies numeric scores.
 
 **How is the ticker index weighted?**
-Each observation contributes its score times `mentions_24h` (weight 1 when mentions are blank). The index is that sum divided by total mentions in the window. If all mentions are zero, the plain mean is used.
+Each scored observation contributes its score times `mentions_24h` (weight 1 when mentions are blank). Divide by the sum of those weights. If all weights are zero, the plain mean is used. Without scores the index is unavailable.
 
 **How are mentions and rank changes found?**
-The latest observation in the current window supplies the display values. `mention_change_pct` and rank gain come from that row when present, otherwise they are calculated from the latest observation in the prior window.
+The latest observation per ticker in the current window supplies the display values. `mention_change_pct` and rank gain come from that row when present, otherwise they are calculated from the latest observation in the prior window.
 
 **Are the sample tickers real?**
 No. All 6 tickers, company names and values are fictional and exist to verify the schema, formulas and tests for a 2026-12-16 snapshot.
