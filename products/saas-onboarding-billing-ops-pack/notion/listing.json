@@ -1,0 +1,266 @@
+{
+  "destination": "Notion Marketplace (Templates and Community AI Agents)",
+  "creatorProfile": "https://app.notion.com/profile",
+  "creatorDashboard": "https://app.notion.com/profile/templates",
+  "updatedAt": "2026-12-24",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "saas-onboarding-billing-ops-pack",
+    "engineProductId": "prd_3ac192472717461e",
+    "name": "SaaS onboarding and billing review for n8n (manual kit)",
+    "packName": "SaaS Onboarding & Billing Ops Pack",
+    "priceUsd": 89,
+    "checkoutUrl": "https://benthepythondev.gumroad.com/l/iaftw",
+    "gumroadPermalink": "iaftw",
+    "gumroadProductId": "7ulwvZyREkiKaJZPURVBHg==",
+    "liveAsset": "https://benthepythondev.gumroad.com/l/iaftw",
+    "ossStarterUrl": "https://github.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack"
+  },
+  "submission": {
+    "status": "staged",
+    "type": "free",
+    "templateName": "SaaS Onboarding & Billing Review Board",
+    "templateSiteUrl": null,
+    "marketplaceUrl": null,
+    "category": "Work",
+    "categoryCandidate": "Operations",
+    "language": "en-US",
+    "priceUsd": 0,
+    "sellWith": null,
+    "thirdPartyPaymentSupported": true,
+    "accessLocking": "Open",
+    "emailRequirement": "None",
+    "shortDescription": "Free Notion kit for SaaS billing review: flag 10% first-invoice changes and separate open onboarding invoices by currency with 5 formulas.",
+    "fullDescription": "A free Notion workspace template for B2B SaaS RevOps and billing teams that audit first-invoice-paid shifts and reconcile open onboarding invoices. It pairs with the $89 SaaS onboarding and billing review for n8n (manual kit) on Gumroad. The template includes two importable databases: First-Invoices Change Review (18 synthetic readings across 5 series with 3 formulas: Change (%), Review Status and Direction) and Onboarding Invoice Queue (5 fictional multi-currency accounts with 2 formulas: Review Amount and Queue Flag). Consecutive changes of 10% or more in either direction flag as material_change, matching the tested Self-serve signups 1 sequence (100 to 120 +20%, flat 120, then 90 -25%). Open Invoice Check rows group by 3-letter ISO currency code (EUR 1,180 and USD 4,200) so currencies are never summed together, and Provisioning accounts stay visible in their own view. Includes a read-only Custom Agent brief (Billing Review Watch) with strict guardrails. Synthetic sample data only; no live billing API, scraper, scheduled sync or connected Google Sheets integration is included. Companion kit link: https://benthepythondev.gumroad.com/l/iaftw.",
+    "tags": [
+      "saas onboarding",
+      "billing review",
+      "invoice reconciliation",
+      "revops",
+      "saas operations",
+      "first invoices paid",
+      "Notion template"
+    ],
+    "screenshots": [],
+    "screenshotPlan": [
+      "Published template home with Start Here instructions and clean attribution block (desktop 1920x1200 and mobile 1125x2436).",
+      "First-Invoices Change Review database showing Material Changes (>=10%) view with Change (%) and Direction columns.",
+      "Onboarding Invoice Queue showing Open Invoice Checks by Currency view with EUR 1,180 and USD 4,200 separated.",
+      "Custom Agent - Billing Review Watch instruction page with guardrails and tested fixture output."
+    ],
+    "attributionUrl": "https://benthepythondev.gumroad.com/l/iaftw",
+    "attributionPlacement": "One clean link in the Start Here attribution section and visible links to the exact offer on the public preview page."
+  },
+  "template": {
+    "name": "SaaS Onboarding & Billing Review Board",
+    "pageType": "standalone page",
+    "databases": [
+      {
+        "name": "First-Invoices Change Review",
+        "sampleRows": 18,
+        "seriesCount": 5,
+        "counts": {
+          "rows": 18,
+          "series": 5,
+          "baseline": 5,
+          "material_change": 8,
+          "within_threshold": 5,
+          "increase": 4,
+          "decrease": 4,
+          "flat": 0
+        },
+        "sampleSource": "oss-saas-onboarding-billing-ops-pack/examples/sample_observations.csv + pack_schema_sample.csv",
+        "columns": [
+          "Observation Key",
+          "Series ID",
+          "Entity Name",
+          "Unit",
+          "Captured At",
+          "Previous Value",
+          "Metric Value",
+          "Threshold (%)",
+          "Change (%)",
+          "Review Status",
+          "Direction",
+          "Triage State",
+          "Owner",
+          "Notes"
+        ]
+      },
+      {
+        "name": "Onboarding Invoice Queue",
+        "sampleRows": 5,
+        "summary": {
+          "rows": 5,
+          "stages": {
+            "Invoice Check": 2,
+            "Provisioning": 1,
+            "Reconciled": 2
+          },
+          "open_by_currency": {
+            "EUR": "1180",
+            "USD": "4200"
+          },
+          "provisioning_by_currency": {
+            "USD": "2850"
+          }
+        },
+        "sampleSource": "oss-saas-onboarding-billing-ops-pack/examples/onboarding_worksheet.csv",
+        "columns": [
+          "Invoice ID",
+          "Account",
+          "Amount",
+          "Currency",
+          "Stage",
+          "Expected Review",
+          "Review Amount",
+          "Queue Flag",
+          "Owner",
+          "Notes"
+        ]
+      }
+    ],
+    "formulas": {
+      "Change (%)": "if(!empty(prop(\"Previous Value\")) and prop(\"Previous Value\") > 0 and !empty(prop(\"Metric Value\")) and prop(\"Metric Value\") > 0, round(((prop(\"Metric Value\") - prop(\"Previous Value\")) / prop(\"Previous Value\")) * 100, 2), \"\")",
+      "Review Status": "if(empty(prop(\"Previous Value\")), \"baseline\", if(prop(\"Previous Value\") <= 0 or empty(prop(\"Metric Value\")) or prop(\"Metric Value\") <= 0 or empty(prop(\"Threshold (%)\")) or prop(\"Threshold (%)\") <= 0, \"needs_data_check\", if(abs(prop(\"Change (%)\")) >= prop(\"Threshold (%)\"), \"material_change\", \"within_threshold\")))",
+      "Direction": "if(prop(\"Review Status\") == \"baseline\", \"baseline\", if(prop(\"Review Status\") == \"needs_data_check\", \"invalid_input\", if(prop(\"Change (%)\") > 0, \"increase\", if(prop(\"Change (%)\") < 0, \"decrease\", \"flat\"))))",
+      "Review Amount": "if(prop(\"Stage\") == \"Invoice Check\", prop(\"Amount\"), 0)",
+      "Queue Flag": "if(prop(\"Stage\") == \"Invoice Check\", \"invoice_check\", if(prop(\"Stage\") == \"Provisioning\", \"provisioning_open\", \"reconciled\"))"
+    },
+    "views": [
+      {
+        "name": "Material Changes (>=10%)",
+        "database": "First-Invoices Change Review",
+        "filter": "Review Status is material_change",
+        "sort": "Captured At descending",
+        "purpose": "Every consecutive move at or above the 10% threshold in either direction."
+      },
+      {
+        "name": "Drops to Inspect",
+        "database": "First-Invoices Change Review",
+        "filter": "Review Status is material_change and Direction is decrease",
+        "sort": "Change (%) ascending",
+        "purpose": "Largest drops in first invoices paid first, so payment retries are checked before changing onboarding."
+      },
+      {
+        "name": "All Cohort Readings",
+        "database": "First-Invoices Change Review",
+        "filter": "Grouped by Series ID",
+        "sort": "Captured At ascending",
+        "purpose": "Full chronological audit trail per cohort and unit, including baselines and flat readings."
+      },
+      {
+        "name": "Open Invoice Checks by Currency",
+        "database": "Onboarding Invoice Queue",
+        "filter": "Stage is Invoice Check, grouped by Currency",
+        "sort": "Amount descending",
+        "purpose": "Open invoice balances totaled per ISO currency (EUR 1,180 and USD 4,200 on the sample), never summed across currencies."
+      },
+      {
+        "name": "Provisioning Watch",
+        "database": "Onboarding Invoice Queue",
+        "filter": "Stage is Provisioning",
+        "sort": "Amount descending",
+        "purpose": "Accounts still provisioning (such as OB-1042, USD 2,850) kept visible without inflating the open invoice queue."
+      }
+    ],
+    "agent": {
+      "name": "Billing Review Watch",
+      "page": "Custom Agent - Billing Review Watch.md",
+      "readOnly": true
+    },
+    "downloadZip": "https://benthepythondev00.github.io/notion-templates/saas-onboarding-billing-ops-pack/saas-onboarding-billing-notion-template.zip"
+  },
+  "premise": {
+    "checkedOn": "2026-12-24",
+    "duplicateCheck": {
+      "method": "Live Notion template search __NEXT_DATA__ read on 2026-12-24 for templates, agents, skills and creators",
+      "queries": {
+        "benthepythondev": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0,
+          "creators": 0
+        },
+        "saas onboarding billing review": {
+          "templates": 6,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "saas onboarding billing": {
+          "templates": 13,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "saas billing reconciliation": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "saas onboarding invoice": {
+          "templates": 19,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "first invoices paid": {
+          "templates": 309,
+          "agents": 1,
+          "skills": 2,
+          "matching": 0
+        },
+        "saas onboarding": {
+          "templates": 115,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "billing reconciliation": {
+          "templates": 39,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "n8n saas": {
+          "templates": 3,
+          "agents": 0,
+          "skills": 0,
+          "matching": 0
+        },
+        "invoice reconciliation": {
+          "templates": 95,
+          "agents": 0,
+          "skills": 1,
+          "matching": 0
+        }
+      },
+      "result": "No existing Notion template, agent or creator profile under benthepythondev. Zero templates exist for 'saas billing reconciliation', and none of the 13 results for 'saas onboarding billing' implements the 10% inclusive first-invoices-paid change-review rule plus currency-separated onboarding invoice reconciliation and a read-only Custom Agent brief."
+    },
+    "newListing": true
+  },
+  "rulesChecked": [
+    "https://www.notion.com/help/selling-on-marketplace",
+    "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+    "https://www.notion.com/help/import-data-into-notion",
+    "https://www.notion.com/help/duplicate-public-pages",
+    "https://www.notion.com/help/formula-syntax"
+  ],
+  "rightsAndCompliance": {
+    "originalContent": true,
+    "rights": "Synthetic sample rows and original template instructions derived from our own $89 manual kit and MIT billingops starter; no third-party brand, logo, screenshot or copied template content.",
+    "spamFree": true,
+    "standalonePage": true,
+    "clearInstructions": true,
+    "limitationsDisclosed": true,
+    "aiAssisted": true
+  },
+  "blocker": {
+    "reason": "Notion Marketplace publish and creator-dashboard submission require a signed-in Notion account; no Notion token, cookie session or saved browser profile exists in the engine.",
+    "owner": "Ben",
+    "needsBenStep": "Log in to Notion once (cookies session web_notion_com)",
+    "nextCheck": "2026-12-25T09:00:00Z"
+  }
+}

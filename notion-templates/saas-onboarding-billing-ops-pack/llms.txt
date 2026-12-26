@@ -1,0 +1,27 @@
+# Free Notion SaaS Onboarding & Billing Review Template
+
+> Free Notion workspace template for B2B SaaS RevOps and billing teams: flags consecutive first-invoice-paid changes of 10% or more and separates open onboarding invoice checks by ISO currency. Pairs with the $89 SaaS onboarding and billing review for n8n (manual kit) on Gumroad.
+
+Canonical URL: https://benthepythondev00.github.io/notion-templates/saas-onboarding-billing-ops-pack/
+Companion pack: https://benthepythondev.gumroad.com/l/iaftw ($89 one-time)
+OSS CLI starter: https://github.com/benthepythondev00/oss-saas-onboarding-billing-ops-pack (MIT, Python 3.9+ stdlib only)
+Checked: 2026-12-24
+
+## What it does
+- Database 1: First-Invoices Change Review, seeded with 18 synthetic readings across 5 series (5 baselines, 8 material_change flags, 5 within_threshold).
+- Database 2: Onboarding Invoice Queue, seeded with 5 fictional multi-currency accounts (open Invoice Check totals: EUR 1,180 and USD 4,200; Provisioning: USD 2,850; Reconciled: USD 1,490 and GBP 940).
+- Five Notion Formula 2.0 properties: Change (%), Review Status, Direction, Review Amount and Queue Flag.
+- Five views: Material Changes (>=10%), Drops to Inspect, All Cohort Readings, Open Invoice Checks by Currency and Provisioning Watch.
+- One read-only Custom Agent brief: Custom Agent - Billing Review Watch.md.
+- Tested change-review example (`self-serve-signups-1`, unit `invoices`, 10% inclusive threshold): 100 -> 120 (+20.00%, material_change, increase), 120 -> 120 (0.00%, within_threshold, flat), 120 -> 90 (-25.00%, material_change, decrease).
+
+## Files
+- [Start Here](https://benthepythondev00.github.io/notion-templates/saas-onboarding-billing-ops-pack/start-here.md): setup steps, properties, 5 Notion formulas, 5 views, tested rows and limits.
+- [First-Invoices Change Review CSV](https://benthepythondev00.github.io/notion-templates/saas-onboarding-billing-ops-pack/first-invoices-change-review-sample.csv): 18 synthetic cohort observations with computed columns.
+- [Onboarding Invoice Queue CSV](https://benthepythondev00.github.io/notion-templates/saas-onboarding-billing-ops-pack/onboarding-invoice-queue-sample.csv): 5 fictional multi-currency onboarding invoices.
+- [Billing Review Watch](https://benthepythondev00.github.io/notion-templates/saas-onboarding-billing-ops-pack/custom-agent-billing-review-watch.md): read-only Notion Custom Agent instructions.
+- [Notion template zip](https://benthepythondev00.github.io/notion-templates/saas-onboarding-billing-ops-pack/saas-onboarding-billing-notion-template.zip): four-file import kit for Notion Settings -> Import -> Markdown & CSV.
+- [Full $89 pack on Gumroad](https://benthepythondev.gumroad.com/l/iaftw): 450 synthetic observations, inactive 3-node n8n workflow with 4 built-in test rows, expected flags CSV, review worksheet, time-budget calculator and setup guide.
+
+## Limits
+Synthetic sample data only. No live billing feed, Stripe/Paddle connector, scraper, downloader, scheduled sync or connected Google Sheets integration is included. Compare equal trial cohorts and check payment retries before changing onboarding flows. The Notion Marketplace listing is staged and is not yet live.
