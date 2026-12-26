@@ -1,0 +1,298 @@
+{
+  "audit_date": "2026-12-25",
+  "job_id": "job_dc66d55b88ca450d",
+  "scope": "research_only",
+  "product": {
+    "slug": "saas-churn-renewal-ops-pack",
+    "source": "factory_bundles",
+    "title": "SaaS renewal cohort review for n8n (manual kit)",
+    "gumroad_product_id": "Uq8qFysh7IqIzUz7xpq7AQ==",
+    "gumroad_url": "https://benthepythondev.gumroad.com/l/pclgsc",
+    "price_usd": 119.0,
+    "gumroad_sales_count": 0,
+    "primary_zip_name": "START-HERE-saas-churn-renewal-ops-pack.zip",
+    "primary_zip_bytes": 5956,
+    "primary_zip_sha256": "6c26e58569f8c83124ce893ae7202c6897445f94d69b6f7f7ce398f0c5ac68e0",
+    "primary_zip_entries": [
+      "START_HERE.md",
+      "expected.csv",
+      "observations.csv",
+      "review_queue.csv",
+      "review_workflow.json",
+      "time_budget.csv"
+    ],
+    "superseded_zip_name": "saas-churn-renewal-ops-pack.zip",
+    "superseded_zip_bytes": 6611,
+    "superseded_zip_sha256": "5969f1ee062db2ef2abcf71981d3c27fe884776b1b31d170c315b2583ae73ee6",
+    "do_not_package_superseded_zip": true,
+    "sample_rows": 500,
+    "sample_cohorts": 125,
+    "expected_flags_on_500_rows": 250,
+    "manifest_repo_path_present_on_worker": false,
+    "missing_manifest_fields": [
+      "storeIds",
+      "testCommand",
+      "deployCommand"
+    ]
+  },
+  "rights_and_quality": {
+    "live_gumroad_zips_inspected": true,
+    "workflow_code_node_executed_in_node": true,
+    "built_in_sample_matches_expected_csv": true,
+    "full_500_row_flags_verified": 250,
+    "conflicting_timestamp_guard_verified": true,
+    "time_budget_formula_verified": "=B2*B3/60*B4-B5",
+    "oss_starter_unit_tests_passed": 19,
+    "standalone_license_file_in_zip": false,
+    "synthetic_data_only": true,
+    "ai_assisted_disclosed_on_gumroad": true,
+    "notion_template_is_live_duplicable_url": false
+  },
+  "existing_placements": [
+    {
+      "surface": "Gumroad product",
+      "url": "https://benthepythondev.gumroad.com/l/pclgsc",
+      "external_id": "Uq8qFysh7IqIzUz7xpq7AQ==",
+      "http_status": 200,
+      "discovery_type": "checkout_only",
+      "live": true
+    },
+    {
+      "surface": "Whop product",
+      "url": "https://whop.com/content-rewards-45f2/saas-renewal-cohort-review-for-n8n-manual-kit/",
+      "external_id": "prod_lxNOvaZLkSXCZ",
+      "http_status": 200,
+      "discovery_type": "indexed_marketplace",
+      "live": true,
+      "defect": "Bare stub headline/description contains internal '(factory_bundles)' tag; 0 members"
+    },
+    {
+      "surface": "GitHub OSS starter (churnops)",
+      "url": "https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/",
+      "http_status": 200,
+      "discovery_type": "owned_noindex",
+      "live": true
+    },
+    {
+      "surface": "GitHub Pages buyer guide",
+      "url": "https://benthepythondev00.github.io/packs/best-saas-churn-renewal-ops-n8n-workflow-template/",
+      "http_status": 200,
+      "discovery_type": "owned_noindex",
+      "live": true
+    },
+    {
+      "surface": "Listingrail packs SSR hub",
+      "url": "https://listingrail.com/packs/best-saas-churn-renewal-ops-n8n-workflow-template/",
+      "http_status": 404,
+      "discovery_type": "owned_indexed_ssr",
+      "live": false
+    }
+  ],
+  "lifecycle": {
+    "staged": false,
+    "submitted": false,
+    "verified_public": false,
+    "new_spend_usd": 0.0,
+    "public_buyer_url": null
+  },
+  "destinations": [
+    {
+      "id": "n8n_workflows",
+      "name": "n8n.io Workflow Library",
+      "status": "eligible_first_free",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 listing fee; $0 commission on free templates",
+      "eligibility": "Free creator account at creators.n8n.io/dashboard; 1 submission at a time until 3 approved templates unlock verified creator badge and paid templates; requires top-left yellow sticky note, synthetic data, fresh n8n import test, and zero promotional links in JSON/description.",
+      "blockers": [
+        "review_workflow.json lacks required n8n sticky notes",
+        "Requires fresh n8n instance import-and-execute verification before submission",
+        "No n8n creator credentials present in ~/.secrets on this worker"
+      ],
+      "next_safe_action": "Queue a follow-up staging job to add compliant sticky notes to the synthetic-sample workflow JSON, run fresh n8n import test, and submit 1 free template via Creator Hub.",
+      "sources": [
+        "https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help",
+        "https://n8n.io/legal/self-serve-terms/"
+      ]
+    },
+    {
+      "id": "listingrail_packs",
+      "name": "Listingrail /packs/ SSR Hub",
+      "status": "eligible_owned_deploy_pending",
+      "discovery_type": "owned_indexed_ssr",
+      "fees": "$0",
+      "eligibility": "Owned SSR buyer guide already exists in git (packs/best-saas-churn-renewal-ops-n8n-workflow-template/index.html) but live URL returns HTTP 404.",
+      "blockers": [
+        "Not yet deployed to listingrail.com; hub EXTRA_GUIDES registration waits on PR #196"
+      ],
+      "next_safe_action": "Deploy via scripts/deploy_packs_to_listingrail.py --apply and register in build_packs_hub.py after PR #196 merges.",
+      "sources": [
+        "https://listingrail.com/packs/best-saas-churn-renewal-ops-n8n-workflow-template/"
+      ]
+    },
+    {
+      "id": "skills_sh",
+      "name": "Skills.sh Directory",
+      "status": "eligible_free_oss_registration",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0",
+      "eligibility": "oss-saas-churn-renewal-ops-pack/SKILL.md already exists and passes 19 unit tests under MIT license, but root skills.sh.json currently excludes it.",
+      "blockers": [
+        "Out of scope for research-only job (no config/packaging edits)"
+      ],
+      "next_safe_action": "Queue a follow-up PR adding ./oss-saas-churn-renewal-ops-pack to skills.sh.json.",
+      "sources": [
+        "https://benthepythondev00.github.io/oss-saas-churn-renewal-ops-pack/"
+      ]
+    },
+    {
+      "id": "whop",
+      "name": "Whop Marketplace",
+      "status": "already_listed_needs_enrichment",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0 listing fee; 2.7% + $0.30 domestic card (+1.5% international, +1% FX)",
+      "eligibility": "Already live on biz_9yjg9N1XyXntvc as prod_lxNOvaZLkSXCZ (plan_yY2kP6xDFyoNm, $119.00 one-time, HTTP 200, 0 members). Do not create a duplicate listing.",
+      "blockers": [
+        "Duplicate listing forbidden; existing listing prod_lxNOvaZLkSXCZ has bare stub copy '(factory_bundles)' and needs fulfillment check of START-HERE ZIP"
+      ],
+      "next_safe_action": "Queue an in-place Whop listing enrichment and file-fulfillment audit job on prod_lxNOvaZLkSXCZ.",
+      "sources": [
+        "https://whop.com/content-rewards-45f2/saas-renewal-cohort-review-for-n8n-manual-kit/",
+        "https://docs.whop.com/fees",
+        "https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md"
+      ]
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy Digital Downloads",
+      "status": "blocked_account_and_spend",
+      "discovery_type": "indexed_marketplace",
+      "fees": "$0.20 USD listing fee + 6.5% transaction + 4% + EUR 0.30 processing (Bulgaria) + variable shop setup fee",
+      "eligibility": "Instant downloads up to 5 files / 20 MB each (.zip supported); Bulgaria eligible; mandatory AI disclosure and seller-verified functional instructions.",
+      "blockers": [
+        "No Etsy OAuth credentials in ~/.secrets on this worker",
+        "$0.20 listing fee and shop setup fee are new spend",
+        "Add standalone buyer LICENSE file to ZIP before listing"
+      ],
+      "next_safe_action": "Defer until Ben connects Etsy OAuth and approves $0.20 spend.",
+      "sources": [
+        "https://help.etsy.com/hc/en-us/articles/360024112614-What-Can-I-Sell-on-Etsy",
+        "https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics"
+      ]
+    },
+    {
+      "id": "notion_marketplace",
+      "name": "Notion Marketplace",
+      "status": "blocked_asset_gap",
+      "discovery_type": "indexed_marketplace",
+      "fees": "8% + $0.40 (+1% FX non-US) for paid native checkout; $0 free",
+      "eligibility": "Requires a live duplicable Notion workspace template, creator profile, and paid-template waitlist + Stripe onboarding.",
+      "blockers": [
+        "review_queue.csv (2 rows) and legacy NOTION_TEMPLATE.md (6 lines) are not a live duplicable Notion workspace template"
+      ],
+      "next_safe_action": "Do not submit unless a future job builds and publishes a real duplicable Notion template first.",
+      "sources": [
+        "https://www.notion.com/marketplace"
+      ]
+    },
+    {
+      "id": "payhip",
+      "name": "Payhip",
+      "status": "blocked_signup_and_sales_gate",
+      "discovery_type": "checkout_only_until_50usd",
+      "fees": "$0/mo + 5% + processor fees on Free Forever plan",
+      "eligibility": "Payhip Marketplace discovery requires >= $50 USD in prior real sales and accounts team review; manual product creation required.",
+      "blockers": [
+        "No Payhip account",
+        "Manual dashboard setup required",
+        "No marketplace discovery at $0 sales"
+      ],
+      "next_safe_action": "Defer behind n8n.io, Listingrail /packs/, and Whop enrichment.",
+      "sources": [
+        "https://help.payhip.com/article/307-marketplace"
+      ]
+    },
+    {
+      "id": "lemonsqueezy",
+      "name": "Lemon Squeezy",
+      "status": "rejected",
+      "discovery_type": "checkout_only",
+      "fees": "5% + $0.50 (sunsetting)",
+      "eligibility": "Stopped accepting new signups 2026-11-16; stops processing transactions 2027-03-31.",
+      "blockers": [
+        "Platform winding down on 2027-03-31"
+      ],
+      "next_safe_action": "Reject; do not list.",
+      "sources": [
+        "https://docs.lemonsqueezy.com/migration"
+      ]
+    },
+    {
+      "id": "creative_fabrica",
+      "name": "Creative Fabrica",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "Subscription download pool only",
+      "eligibility": "Subscription-only marketplace since 2026-06-01; no one-time $119 checkout.",
+      "blockers": [
+        "Business model and audience mismatch for $119 B2B ops kit"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://help.creativefabrica.com/hc/en-us/articles/360030052131-How-do-I-pay-with-store-credit"
+      ]
+    },
+    {
+      "id": "creative_market",
+      "name": "Creative Market",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "50% default commission + buyer platform fee",
+      "eligibility": "Design-asset marketplace requiring portfolio review.",
+      "blockers": [
+        "Category mismatch for n8n/CSV ops kit and 50% commission"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://support.creativemarket.com/hc/en-us/articles/201193714-All-About-Shop-Sales-Analytics"
+      ]
+    },
+    {
+      "id": "amazon_kdp",
+      "name": "Amazon KDP",
+      "status": "rejected",
+      "discovery_type": "indexed_marketplace",
+      "fees": "N/A",
+      "eligibility": "eBooks and print books only; cannot deliver .zip, .json, or .csv files.",
+      "blockers": [
+        "Incompatible file format"
+      ],
+      "next_safe_action": "Reject.",
+      "sources": [
+        "https://kdp.amazon.com/en_US/help/topic/G200634390"
+      ]
+    }
+  ],
+  "competitors": [
+    {
+      "name": "ChartMogul",
+      "url": "https://chartmogul.com/pricing/",
+      "price": "Free up to $10k MRR / Starter $57/mo annual ($69/mo monthly) / Pro $99/mo annual ($119/mo monthly)",
+      "users": "SaaS subscription analytics leader",
+      "rating": "No aggregate rating on pricing page"
+    },
+    {
+      "name": "Baremetrics",
+      "url": "https://baremetrics.com/pricing",
+      "price": "Launch $49/mo / Growth $189/mo / Scale $749/mo; Recover +$129/mo, Cancellation Insights +$129/mo",
+      "users": "SaaS subscription analytics and recovery platform",
+      "rating": "No aggregate rating on pricing page"
+    },
+    {
+      "name": "n8n #11469 Automate B2B SaaS renewal risk management",
+      "url": "https://n8n.io/workflows/11469-automate-b2b-saas-renewal-risk-management-with-crm-support-and-usage-data/",
+      "price": "Free",
+      "users": "1,259 views",
+      "rating": "No per-template rating published"
+    }
+  ]
+}
