@@ -1,0 +1,267 @@
+{
+  "destination": "Notion Marketplace (Templates and Community AI Agents)",
+  "creatorProfile": "https://app.notion.com/profile",
+  "creatorDashboard": "https://app.notion.com/profile/templates",
+  "updatedAt": "2026-12-24",
+  "product": {
+    "source": "books",
+    "slug": "vintage-audio-flip-ledger",
+    "engineProductId": "prd_f94af6e4bf774a09",
+    "name": "Vintage Audio Flip Ledger & Parts-Bin Cost Sheet",
+    "priceUsd": 9,
+    "checkoutUrl": "https://benthepythondev.gumroad.com/l/hhxapg",
+    "gumroadPermalink": "hhxapg",
+    "liveAsset": "https://benthepythondev.gumroad.com/l/hhxapg"
+  },
+  "submission": {
+    "status": "staged",
+    "type": "free",
+    "templateName": "Vintage Audio Flip Ledger & Parts-Bin Cost Sheet",
+    "templateSiteUrl": null,
+    "marketplaceUrl": null,
+    "category": "Work",
+    "categoryCandidate": "Operations",
+    "language": "en-US",
+    "priceUsd": 0,
+    "sellWith": null,
+    "thirdPartyPaymentSupported": true,
+    "accessLocking": "Open",
+    "emailRequirement": "None",
+    "shortDescription": "Free Notion flip ledger for vintage receivers, amps and guitar amps. 25 synthetic sample rows, max-buy formulas, parts-bin cost sheet, inspection checklist and a read-only agent brief.",
+    "fullDescription": "A free Notion workspace template for buying, repairing and reselling vintage receivers, integrated amps and tube guitar amps. It pairs with the $9 Vintage Audio Flip Ledger & Parts-Bin Cost Sheet on Gumroad. The kit contains a Flip Ledger database seeded with 25 synthetic sample rows and five formulas (Expected max buy, Worst-case max buy, Net profit, Effective $/hr and Verdict), a Parts-Bin Cost database with 9 dated presets and a Stock value formula, a 12-point inspection checklist with five structural deal-breakers, five editable hidden-fault reserves, Reverb and eBay fee notes, and USPS 2026 Priority Mail and Ground Advantage retail rate tables for Zones 1-9. It also includes a read-only Custom Agent instruction page for a Bench Watch daily triage brief. All sample rows are synthetic and the fee, parts and shipping figures are dated estimating presets only. No live scraping, marketplace integration or automated listing is included. The companion spreadsheet link is https://benthepythondev.gumroad.com/l/hhxapg.",
+    "tags": [
+      "vintage audio",
+      "flip ledger",
+      "guitar amp",
+      "amplifier repair",
+      "parts inventory",
+      "resale calculator",
+      "Notion template"
+    ],
+    "screenshots": [],
+    "screenshotPlan": [
+      "Published template home with the Start Here callout and attribution block (desktop 1920x1200 and mobile 1125x2436).",
+      "Flip Ledger table view with Expected max buy, Worst-case max buy and Verdict columns visible.",
+      "Buy and Negotiate Queue view sorted by Expected max buy descending.",
+      "Parts-Bin Cost table view with Stock value formula visible.",
+      "Inspection Log and Custom Agent - Bench Watch pages."
+    ],
+    "attributionUrl": "https://benthepythondev.gumroad.com/l/hhxapg",
+    "attributionPlacement": "One clean link in the Start Here attribution section and one visible link on the public preview page."
+  },
+  "template": {
+    "name": "Vintage Audio Flip Ledger & Parts-Bin Cost Sheet",
+    "pageType": "standalone page",
+    "databases": [
+      {
+        "name": "Flip Ledger",
+        "file": "Flip Ledger.csv",
+        "sampleRows": 25,
+        "columns": [
+          "Date",
+          "Unit / model",
+          "Serial",
+          "Source",
+          "Condition",
+          "Asking price",
+          "Resale target",
+          "Shipping collected",
+          "Channel",
+          "Marketplace fees",
+          "Shipping + packing",
+          "Parts cost",
+          "Bench hours",
+          "Bench rate",
+          "Hidden-fault reserve",
+          "Target profit",
+          "Expected max buy",
+          "Worst-case max buy",
+          "Actual paid",
+          "Actual sale price",
+          "Net profit",
+          "Effective $/hr",
+          "Verdict",
+          "Deal-breaker?",
+          "Notes"
+        ]
+      },
+      {
+        "name": "Parts-Bin Cost",
+        "file": "Parts-Bin Cost.csv",
+        "sampleRows": 9,
+        "columns": [
+          "Parts preset",
+          "Retail $",
+          "Parts-bin $",
+          "Qty on hand",
+          "Stock value",
+          "Note"
+        ]
+      },
+      {
+        "name": "Inspection Log",
+        "file": "Inspection Log.csv",
+        "sampleRows": 12,
+        "columns": [
+          "60-second check",
+          "Severity",
+          "Pass / OK",
+          "Found problem",
+          "Notes / hint"
+        ]
+      },
+      {
+        "name": "Hidden-Fault Reserves",
+        "file": "Hidden-Fault Reserves.csv",
+        "sampleRows": 5,
+        "columns": [
+          "Reserve item",
+          "Default $",
+          "Use?",
+          "Your reserve $",
+          "Applied reserve $",
+          "Note"
+        ]
+      },
+      {
+        "name": "Channel Fees",
+        "file": "Channel Fees.csv",
+        "sampleRows": 4,
+        "columns": [
+          "Channel",
+          "Fee rule",
+          "Verified",
+          "Source"
+        ]
+      },
+      {
+        "name": "USPS 2026 Retail Rates",
+        "file": "USPS 2026 Retail Rates.csv",
+        "sampleRows": 140,
+        "columns": [
+          "Service",
+          "Weight lb",
+          "Zone 1",
+          "Zone 2",
+          "Zone 3",
+          "Zone 4",
+          "Zone 5",
+          "Zone 6",
+          "Zone 7",
+          "Zone 8",
+          "Zone 9"
+        ]
+      }
+    ],
+    "formulas": {
+      "Expected max buy": "round(prop(\"Resale target\") + prop(\"Shipping collected\") - prop(\"Marketplace fees\") - prop(\"Shipping + packing\") - prop(\"Parts cost\") - prop(\"Bench hours\") * prop(\"Bench rate\") - prop(\"Target profit\"), 2)",
+      "Worst-case max buy": "round(prop(\"Expected max buy\") - prop(\"Hidden-fault reserve\"), 2)",
+      "Net profit": "if(empty(prop(\"Actual sale price\")), 0, round(prop(\"Actual sale price\") + prop(\"Shipping collected\") - prop(\"Actual paid\") - prop(\"Marketplace fees\") - prop(\"Shipping + packing\") - prop(\"Parts cost\"), 2))",
+      "Effective $/hr": "if(and(!empty(prop(\"Actual sale price\")), prop(\"Bench hours\") > 0), round(prop(\"Net profit\") / prop(\"Bench hours\"), 2), 0)",
+      "Verdict": "if(prop(\"Deal-breaker?\"), \"DEAL-BREAKER\", if(prop(\"Asking price\") <= prop(\"Worst-case max buy\"), \"BUY\", if(prop(\"Asking price\") <= prop(\"Expected max buy\"), \"NEGOTIATE\", \"WALK AWAY\")))",
+      "Stock value": "round(prop(\"Parts-bin $\") * prop(\"Qty on hand\"), 2)",
+      "Applied reserve $": "if(prop(\"Use?\"), prop(\"Your reserve $\"), 0)"
+    },
+    "views": [
+      {
+        "name": "Buy and Negotiate Queue",
+        "filter": "Verdict is BUY or NEGOTIATE",
+        "sort": "Expected max buy descending",
+        "purpose": "Live calls and offers worth inspecting first."
+      },
+      {
+        "name": "Walk Aways",
+        "filter": "Verdict is WALK AWAY",
+        "sort": "Asking price descending",
+        "purpose": "Asks above your expected ceiling; revisit only if the price drops."
+      },
+      {
+        "name": "Deal-Breakers",
+        "filter": "Deal-breaker? is checked",
+        "sort": "Date descending",
+        "purpose": "Structural problems that override every price ceiling to zero."
+      },
+      {
+        "name": "Sold Flips",
+        "filter": "Actual sale price is not empty",
+        "sort": "Net profit descending",
+        "purpose": "Realized profit and effective hourly return per flip."
+      },
+      {
+        "name": "Unsold Bench",
+        "filter": "Actual sale price is empty",
+        "sort": "Date descending",
+        "purpose": "Units still on the bench or listed for sale."
+      }
+    ],
+    "sampleVerdictCounts": {
+      "WALK AWAY": 9,
+      "BUY": 6,
+      "NEGOTIATE": 6,
+      "DEAL-BREAKER": 4
+    },
+    "customAgent": {
+      "name": "Custom Agent - Bench Watch",
+      "file": "Custom Agent - Bench Watch.md",
+      "mode": "read-only",
+      "guardrails": [
+        "Read-only; never edits, creates or deletes pages or properties.",
+        "No messages, outreach, web browsing or buyer contact.",
+        "Quotes exact property values and writes missing for blank inputs.",
+        "No invented prices, fees, serial numbers or repair quotes."
+      ]
+    }
+  },
+  "evidence": {
+    "liveGumroad": {
+      "url": "https://benthepythondev.gumroad.com/l/hhxapg",
+      "priceUsd": 9,
+      "fileName": "Vintage-Audio-Flip-Ledger-Parts-Bin-Cost-Sheet.xlsx",
+      "fileBytes": 20832,
+      "fileSha256": "e2e00a04eb2a3f255f6bcec052a1448c03e74a5f1fb99fd9d6c28f7700e81bcd",
+      "checkedOn": "2026-12-24",
+      "salesCount": 0
+    },
+    "deliveredWorkbook": {
+      "sheets": [
+        "Start Here",
+        "Flip Ledger",
+        "Parts-Bin Cost",
+        "Inspection Log",
+        "Fee & Shipping Ref"
+      ],
+      "note": "Flip Ledger formulas in the delivered workbook are circular (Q references R; R references Q and S; U references U) and the worked row multiplies bench rate by hidden-fault reserve. The Notion kit implements clean non-circular formulas following the Start Here rules."
+    },
+    "freeCalculatorCheck": {
+      "url": "https://maxbuy.heldandtold.com/",
+      "status": "not linked",
+      "finding": "Checked 2026-12-24: certificate is for income.146-59-68-85.nip.io and the page served an unrelated app titled autopost. The Notion kit contains the arithmetic offline and links only the live Gumroad offer."
+    },
+    "duplicateCheck": {
+      "checkedOn": "2026-12-24",
+      "queries": {
+        "vintage audio flip ledger": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0
+        },
+        "vintage audio": {
+          "templates": 1,
+          "agents": 0,
+          "skills": 0,
+          "match": "Dark Academia Study OS, unrelated"
+        },
+        "guitar amp": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0
+        },
+        "benthepythondev": {
+          "templates": 0,
+          "agents": 0,
+          "skills": 0
+        }
+      }
+    }
+  }
+}

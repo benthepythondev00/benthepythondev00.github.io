@@ -1,0 +1,49 @@
+# Free Notion Vintage Audio Flip Ledger & Parts-Bin Template
+
+> Free Notion template kit for vintage audio flips: a 25-row Flip Ledger with max-buy formulas, a Parts-Bin Cost database, a 12-point inspection checklist, hidden-fault reserves, channel fees, USPS 2026 retail rate tables and a read-only Custom Agent brief. Companion to the $9 Vintage Audio Flip Ledger & Parts-Bin Cost Sheet on Gumroad.
+
+## Canonical page
+- [Free Notion Vintage Audio Flip Ledger Template](https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/)
+
+## What is included
+- Start Here page: https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/start-here.md
+- Flip Ledger sample CSV (25 synthetic rows, 25 columns): https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/flip-ledger-sample.csv
+- Parts-Bin Cost presets CSV (9 rows): https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/parts-bin-cost-presets.csv
+- Inspection Log checklist CSV (12 checks): https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/inspection-log-checklist.csv
+- Hidden-Fault Reserves CSV (5 rows): https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/hidden-fault-reserves.csv
+- Channel Fees CSV (4 channels): https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/channel-fees.csv
+- USPS 2026 Retail Rates CSV (140 weight rows): https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/usps-2026-retail-rates.csv
+- Fee Shipping Reference page: https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/fee-shipping-reference.md
+- Notion Custom Agent instructions (Bench Watch, read-only): https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/custom-agent-bench-watch.md
+- Importable zip: https://benthepythondev00.github.io/notion-templates/vintage-audio-flip-ledger/vintage-audio-flip-ledger-notion-template.zip
+
+## Rules
+- Expected max buy = Resale target + Shipping collected - Marketplace fees - Shipping + packing - Parts cost - (Bench hours * Bench rate) - Target profit.
+- Worst-case max buy = Expected max buy - Hidden-fault reserve.
+- Net profit = Actual sale price + Shipping collected - Actual paid - Marketplace fees - Shipping + packing - Parts cost.
+- Effective $/hr = Net profit / Bench hours.
+- Verdict: DEAL-BREAKER when Deal-breaker? is checked; BUY when Asking price <= Worst-case max buy; NEGOTIATE when Asking price <= Expected max buy; WALK AWAY above that.
+- Worked example row 1: resale 550, shipping collected 95, Reverb fees 53.32, shipping and packing 148.3, parts 162.95, 7 bench hours at 75, hidden-fault reserve 640, target profit 150. Expected max buy -394.57, worst-case max buy -1034.57, asking 250, verdict WALK AWAY.
+- 25-row sample counts: 6 BUY, 6 NEGOTIATE, 9 WALK AWAY, 4 DEAL-BREAKER.
+- Parts-bin sample stock value total: $394.98. Hidden-fault default reserve total: $640.00.
+
+## Notion formulas
+- Expected max buy: round(prop("Resale target") + prop("Shipping collected") - prop("Marketplace fees") - prop("Shipping + packing") - prop("Parts cost") - prop("Bench hours") * prop("Bench rate") - prop("Target profit"), 2)
+- Worst-case max buy: round(prop("Expected max buy") - prop("Hidden-fault reserve"), 2)
+- Net profit: if(empty(prop("Actual sale price")), 0, round(prop("Actual sale price") + prop("Shipping collected") - prop("Actual paid") - prop("Marketplace fees") - prop("Shipping + packing") - prop("Parts cost"), 2))
+- Effective $/hr: if(and(!empty(prop("Actual sale price")), prop("Bench hours") > 0), round(prop("Net profit") / prop("Bench hours"), 2), 0)
+- Verdict: if(prop("Deal-breaker?"), "DEAL-BREAKER", if(prop("Asking price") <= prop("Worst-case max buy"), "BUY", if(prop("Asking price") <= prop("Expected max buy"), "NEGOTIATE", "WALK AWAY")))
+- Stock value: round(prop("Parts-bin $") * prop("Qty on hand"), 2)
+- Applied reserve $: if(prop("Use?"), prop("Your reserve $"), 0)
+
+## Companion paid spreadsheet ($9 one-time)
+- Vintage Audio Flip Ledger & Parts-Bin Cost Sheet: https://benthepythondev.gumroad.com/l/hhxapg
+- Five-sheet XLSX: Start Here, Flip Ledger (25 rows), Parts-Bin Cost (9 presets), Inspection Log (12 checks and 5 reserves), Fee & Shipping Ref (channel fees, USPS 2026 Priority Mail and Ground Advantage tables and nonstandard fees).
+
+## Limits
+- Sample rows are synthetic and fictional. No live scraping, marketplace API, repricer or automated listing is included.
+- Fee, parts and shipping figures are dated estimating presets; confirm current Reverb, eBay, USPS and carrier terms.
+- Estimating aid only, not an appraisal, valuation, safety certification or a guarantee of sale price or profit.
+- The Notion Marketplace listing is staged until the creator account login is complete; the direct kit on this page is the tested equivalent.
+- No affiliation with or endorsement by Notion, Reverb, eBay, USPS, Hayseed Hamfest, Mojotone, StereoWorth or CPSC.
+- Checked 2026-12-24.
