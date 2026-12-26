@@ -26,8 +26,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 if __package__:
+    from .pack_cases import render_case
     from .pack_examples import GUIDES, OFFERS, PROFILES, VERIFIED, Guide
 else:
+    from pack_cases import render_case
     from pack_examples import GUIDES, OFFERS, PROFILES, VERIFIED, Guide
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1920,6 +1922,10 @@ pre.code-well {
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .worksheet .table-wrap { margin-bottom: 12px; }
 .worksheet .table-wrap th { white-space: nowrap; }
+.worksheet #history .table-wrap { margin-bottom: 28px; }
+.worksheet #history :is(th, td) { padding: 10px 7px; }
+.worksheet #history th:first-child { position: sticky; left: 0; box-shadow: 1px 0 var(--rule-soft); }
+.worksheet #history tbody th { background: var(--surface); }
 
 /* FAQ visible list (no hidden accordion traps) */
 .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
@@ -2569,7 +2575,7 @@ def render_exercise(g: Guide, *, mirror=False) -> tuple[str, str]:
                 {"@type": "ListItem", "position": 2, "name": "Ops Packs", "item": f"{SITE_ORIGIN}/packs/"},
                 {"@type": "ListItem", "position": 3, "name": g.title, "item": canonical},
             ]},
-            {"@type": "Article", "headline": g.title, "description": g.intro, "url": canonical},
+            {"@type": "Article", "headline": g.title, "description": g.description, "url": canonical},
             {"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": g.question, "acceptedAnswer": {"@type": "Answer", "text": g.answer}}
             ]},
@@ -2594,9 +2600,16 @@ def render_exercise(g: Guide, *, mirror=False) -> tuple[str, str]:
         f"We measured each local factory ZIP on {VERIFIED}. Field counts and character lengths cover the full "
         "synthetic CSV, excluding its header. They describe the file only. The workflow does not run the worksheet formula."
     )
+    history, history_md = render_case(g.slug)
+    practice = "Practice with fictional records" if history else "Check the worksheet"
+    practice_id = ' id="practice"' if history else ""
+    practice_note = ('<a href="#practice">Check the fictional worksheet</a> below the historical example.'
+                     if history else "Practice with fictional records, then inspect the sample files.")
+    download_label = "Download practice CSV" if history else "Download free CSV"
     md = [
         f"# {g.title}", g.intro, f"[Listingrail guide]({canonical}) · [All worksheets]({SITE_ORIGIN}/packs/#worksheets)",
-        f"## {g.result}", f"[Download the exercise CSV]({canonical}worksheet.csv)",
+        *([history_md, f"## {practice}", g.result] if history else [f"## {g.result}"]),
+        f"[Download the exercise CSV]({canonical}worksheet.csv)",
         f"```csv\n{g.exercise}\n```", instructions, f"`{g.formula}`", g.explanation,
         f"## {g.question}", g.answer, "## Pack contents", scope,
     ]
@@ -2648,7 +2661,7 @@ def render_exercise(g: Guide, *, mirror=False) -> tuple[str, str]:
             evidence_md, f"[Buy {offer.name} on Gumroad for ${offer.price} USD one-time]({attributed_checkout(offer.url)})",
         ])
     md.append(f"Listing prices checked {VERIFIED}.")
-    doc = f"""{guide_header(g.slug, g.title, g.title + ' | Listingrail', g.intro, schema, worksheet=True, mirror=mirror)}
+    doc = f"""{guide_header(g.slug, g.title, g.title + ' | Listingrail', g.description, schema, worksheet=True, mirror=mirror)}
   <article>
   <section class="hero">
     <div class="wrap hero-grid">
@@ -2656,20 +2669,20 @@ def render_exercise(g: Guide, *, mirror=False) -> tuple[str, str]:
         <h1>{esc(g.title)}</h1>
         <p class="lede">{esc(g.intro)}</p>
         <div class="cta-row">
-          <a class="btn-primary" href="{download}" download="{g.slug}.csv">Download free CSV</a>
+          <a class="btn-primary" href="{download}" download="{g.slug}.csv">{download_label}</a>
           <a class="btn-secondary" href="#contents">See pack contents</a>
         </div>
       </div>
       <aside class="spec-box">
         <h2>{esc(g.result)}</h2>
-        <p class="spec-note">Practice with fictional records, then inspect the sample files.</p>
+        <p class="spec-note">{practice_note}</p>
         <ul class="check-list">{jumps}</ul>
       </aside>
     </div>
   </section>
-  <section class="band">
+  {history}<section class="band"{practice_id}>
     <div class="wrap">
-      <h2>Check the worksheet</h2>
+      <h2>{practice}</h2>
       <div class="table-wrap" tabindex="0">
         <table aria-label="Free worksheet and expected results">
           <thead><tr>{columns}</tr></thead>
