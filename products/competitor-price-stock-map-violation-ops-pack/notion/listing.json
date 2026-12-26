@@ -1,0 +1,180 @@
+{
+  "destination": "Notion Marketplace (Templates and Community AI Agents)",
+  "creatorProfile": "https://app.notion.com/profile",
+  "creatorDashboard": "https://app.notion.com/profile/templates",
+  "updatedAt": "2026-12-24",
+  "product": {
+    "source": "factory_bundles",
+    "slug": "competitor-price-stock-map-violation-ops-pack",
+    "engineProductId": "prd_6d57c0231ab049d3",
+    "name": "Competitor Price, Stock & MAP Violation Ops Pack",
+    "priceUsd": 99,
+    "checkoutUrl": "https://benthepythondev.gumroad.com/l/kiqny",
+    "gumroadPermalink": "kiqny",
+    "liveAsset": "https://benthepythondev.gumroad.com/l/kiqny"
+  },
+  "submission": {
+    "status": "staged",
+    "type": "free",
+    "templateName": "Competitor MAP Violation & Stockout Tracker",
+    "templateSiteUrl": null,
+    "marketplaceUrl": null,
+    "category": "Work",
+    "categoryCandidate": "Operations",
+    "language": "en-US",
+    "priceUsd": 0,
+    "sellWith": null,
+    "thirdPartyPaymentSupported": true,
+    "accessLocking": "Open",
+    "emailRequirement": "None",
+    "shortDescription": "Free Notion tracker for competitor MAP-floor breaches and rival stockout openings. 24 synthetic sample rows, 2 formulas and 3 queue views.",
+    "fullDescription": "A free Notion workspace template for e-commerce and pricing teams that review competitor prices against MAP floors. It pairs with the $99 Competitor Price, Stock & MAP Violation Ops Pack on Gumroad. The template contains the Rival Price Watch database seeded with 24 synthetic sample rows and four fictional competitors, two formula properties (MAP Gap and Signal), setup steps for three views (MAP Violations Queue, Rival Stockout Openings, Compliant SKU Matrix), and a read-only Custom Agent instruction page for a daily triage brief. An out-of-stock rival becomes rival_out_of_stock_opportunity; an in-stock rival below the floor becomes map_violation; every other row is compliant_in_stock. Synthetic data only. No live scraping, repricer or vendor integration is included. The companion pack link is https://benthepythondev.gumroad.com/l/kiqny.",
+    "tags": [
+      "MAP violation",
+      "competitor price tracker",
+      "price monitoring",
+      "stockout tracker",
+      "ecommerce operations",
+      "pricing",
+      "Notion template"
+    ],
+    "screenshots": [],
+    "screenshotPlan": [
+      "Published template home with the Start Here callout and attribution block (desktop 1920x1200 and mobile 1125x2436).",
+      "Rival Price Watch table view with the Signal column visible.",
+      "MAP Violations Queue view sorted by MAP Gap (USD) ascending.",
+      "Rival Stockout Openings and Compliant SKU Matrix views."
+    ],
+    "attributionUrl": "https://benthepythondev.gumroad.com/l/kiqny",
+    "attributionPlacement": "One clean link in the Start Here attribution section and one visible link on the public preview page."
+  },
+  "template": {
+    "name": "Competitor MAP Violation & Stockout Tracker",
+    "pageType": "standalone page",
+    "database": {
+      "name": "Rival Price Watch",
+      "sampleRows": 24,
+      "sampleSource": "first 24 rows of the delivered 600-row synthetic sample",
+      "columns": [
+        "SKU",
+        "Competitor",
+        "MAP Floor (USD)",
+        "Rival Price (USD)",
+        "Rival In Stock",
+        "Currency",
+        "MAP Gap (USD)",
+        "Signal",
+        "Review Status",
+        "Owner",
+        "Notes"
+      ]
+    },
+    "formulas": {
+      "MAP Gap (USD)": "round(prop(\"Rival Price (USD)\") - prop(\"MAP Floor (USD)\"), 2)",
+      "Signal": "if(prop(\"Rival In Stock\"), if(prop(\"MAP Gap (USD)\") < 0, \"map_violation\", \"compliant_in_stock\"), \"rival_out_of_stock_opportunity\")"
+    },
+    "views": [
+      {
+        "name": "MAP Violations Queue",
+        "filter": "Signal is map_violation",
+        "sort": "MAP Gap (USD) ascending (most negative first)",
+        "purpose": "In-stock rival prices below the MAP floor, worst gap first."
+      },
+      {
+        "name": "Rival Stockout Openings",
+        "filter": "Signal is rival_out_of_stock_opportunity",
+        "sort": "SKU ascending",
+        "purpose": "Rivals currently out of stock, for margin recovery or outreach review."
+      },
+      {
+        "name": "Compliant SKU Matrix",
+        "filter": "Signal is compliant_in_stock",
+        "sort": "SKU ascending",
+        "purpose": "In-stock rivals at or above the MAP floor."
+      }
+    ],
+    "agent": {
+      "name": "MAP Watch",
+      "page": "Custom Agent - MAP Watch.md",
+      "readOnly": true
+    },
+    "downloadZip": "https://benthepythondev00.github.io/notion-templates/competitor-price-stock-map-violation-ops-pack/competitor-map-violation-notion-template.zip"
+  },
+  "premise": {
+    "checkedOn": "2026-12-24",
+    "duplicateCheck": {
+      "method": "Live Notion template search __NEXT_DATA__ read on 2026-12-24 for templates and agents",
+      "queries": {
+        "benthepythondev": {
+          "templates": 0,
+          "agents": 0,
+          "creators": 0
+        },
+        "competitor price stock map": {
+          "templates": 0,
+          "agents": 0
+        },
+        "map violation ops pack": {
+          "templates": 0,
+          "agents": 0
+        },
+        "map violation": {
+          "templates": 5,
+          "agents": 0,
+          "matching": 0
+        },
+        "competitor price tracker": {
+          "templates": 26,
+          "agents": 0,
+          "matching": 0
+        },
+        "price monitoring": {
+          "templates": 76,
+          "agents": 0,
+          "matching": 0
+        },
+        "stockout": {
+          "templates": 529,
+          "agents": 2,
+          "matching": 0
+        },
+        "sku pricing": {
+          "templates": 14,
+          "agents": 0,
+          "matching": 0
+        },
+        "repricing": {
+          "templates": 7,
+          "agents": 0,
+          "matching": 0
+        }
+      },
+      "result": "No existing Notion template or agent for MAP-floor breach plus rival stockout operations from this pack or creator. Generic inventory, pricing strategy and competitor research templates exist but none is this workflow."
+    },
+    "newListing": true
+  },
+  "rulesChecked": [
+    "https://www.notion.com/help/selling-on-marketplace",
+    "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+    "https://www.notion.com/help/getting-featured-in-the-template-gallery",
+    "https://www.notion.com/help/template-localization-on-marketplace",
+    "https://www.notion.com/help/import-data-into-notion",
+    "https://www.notion.com/help/duplicate-public-pages",
+    "https://www.notion.com/help/formula-syntax"
+  ],
+  "rightsAndCompliance": {
+    "originalContent": true,
+    "rights": "Synthetic sample rows and original template text from our own $99 pack; no third-party brand, logo, screenshot or copied template content.",
+    "spamFree": true,
+    "standalonePage": true,
+    "clearInstructions": true,
+    "limitationsDisclosed": true,
+    "aiAssisted": true
+  },
+  "blocker": {
+    "reason": "Notion Marketplace publish and creator-dashboard submission require a signed-in Notion account; no Notion token, cookie session or saved browser profile exists in the engine.",
+    "owner": "Ben",
+    "needsBenStep": "Log in to Notion once (cookies session web_notion_com)",
+    "nextCheck": "2026-12-25T09:00:00Z"
+  }
+}

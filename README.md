@@ -18,6 +18,7 @@ New to Apify? Sign up at [apify.com/?fpr=qolupv](https://apify.com/?fpr=qolupv) 
 - Craigslist real estate data tutorial: `how-to-get-craigslist-real-estate-listings-data.html`
 - Website tech stack and email provider tutorial: `how-to-get-website-tech-stack-data.html`
 - Tech Stack Detector Ops Pack landing page: [tech-stack-detector-ops-pack/](https://benthepythondev00.github.io/tech-stack-detector-ops-pack/) (3-node n8n change-review workflow, 600-row synthetic CSV, Notion outline, ROI calculator and playbook; paid pack at $99)
+- Free Notion MAP Violation & Stockout Tracker template (Notion Marketplace kit, 24 synthetic rows, 3 views, Custom Agent brief): [notion-templates/competitor-price-stock-map-violation-ops-pack/](https://benthepythondev00.github.io/notion-templates/competitor-price-stock-map-violation-ops-pack/) (companion to the $99 Competitor Price, Stock & MAP Violation Ops Pack: https://benthepythondev.gumroad.com/l/kiqny)
 - Website status codes and response times tutorial: `how-to-check-website-status-codes-for-a-list-of-urls.html`
 - Google Maps business data tutorial: `how-to-get-google-maps-business-data.html`
 - Google Play reviews tutorial: `how-to-get-google-play-reviews-data.html`
