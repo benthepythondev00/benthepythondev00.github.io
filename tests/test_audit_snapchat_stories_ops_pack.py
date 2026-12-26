@@ -3,6 +3,7 @@ import html
 import io
 import json
 import sys
+import tempfile
 import unittest
 import zipfile
 from pathlib import Path
@@ -125,6 +126,70 @@ class BuildTest(unittest.TestCase):
 
 
 class AuditTest(unittest.TestCase):
+    def test_http_get_marks_live_requests_with_qa_probe_header(self):
+        captured = {}
+
+        class Response:
+            status = 200
+            headers = {"Content-Type": "text/html"}
+
+            def read(self):
+                return b"ok"
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            captured["headers"] = dict(req.header_items())
+            return Response()
+
+        with mock.patch.object(A.urllib.request, "urlopen", fake_urlopen):
+            self.assertEqual(A.http_get("https://example.test/page"), (200, {"Content-Type": "text/html"}, b"ok"))
+        self.assertEqual(captured["headers"].get("X-ie-probe"), "1")
+
+    def test_public_page_audit_flags_stale_v1_and_accepts_v2_copy(self):
+        required = [
+            CFG["workflowFilename"],
+            CFG["sampleNodeName"],
+            CFG["processNodeName"],
+            f"{CFG['slug']}_expected_output.json",
+            *CFG["datasetColumns"],
+            *CFG["notionViews"],
+            "Expired story",
+            "New story",
+            CFG["checkoutUrl"],
+        ]
+        v2_markup = "<p>" + " ".join(required) + "</p>"
+        catalog_required = [
+            CFG["workflowFilename"],
+            CFG["datasetColumns"][0],
+        ]
+        v2_catalog = "<rss>" + " ".join(catalog_required) + "</rss>"
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for rel in A.PUBLIC_PAGE_FILES:
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(v2_markup, encoding="utf-8")
+            for rel in A.PUBLIC_CATALOG_FILES:
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(v2_catalog, encoding="utf-8")
+            self.assertEqual(A.audit_public_pages(CFG, root=root), [])
+
+            stale = root / A.PUBLIC_PAGE_FILES[0]
+            stale.write_text("<p>Flag material changes and Sample observations 5.88 KB 134 series</p>", encoding="utf-8")
+            stale_catalog = root / A.PUBLIC_CATALOG_FILES[0]
+            stale_catalog.write_text("<p>manual change-review kit</p>", encoding="utf-8")
+            findings = A.audit_public_pages(CFG, root=root)
+            joined = " ".join(findings)
+            self.assertIn("does not name V2 fact", joined)
+            self.assertIn("still carries legacy V1 claim 'Flag material changes'", joined)
+            self.assertIn("still carries legacy V1 claim 'manual change-review kit'", joined)
+
     def test_refreshed_bundle_passes_every_check(self):
         p = product()
         public = public_page_data(p)

@@ -69,6 +69,27 @@ STALE_COVER_PATTERNS = (
     (re.compile(r"research\s+roi\s+sheet", re.I), "cover shows the legacy V1 Research ROI Sheet label"),
 )
 COVER_DHASH_MAX_DISTANCE = 10
+PUBLIC_PAGE_FILES = (
+    Path("packs/snapchat-stories-ops-pack/index.html"),
+    Path("packs/snapchat-stories-ops-pack/guide/index.html"),
+    Path("packs/snapchat-stories-ops-pack.md"),
+)
+PUBLIC_CATALOG_FILES = (
+    Path("packs/snapchat-stories-ops-pack/pinterest-catalog.json"),
+    Path("packs/snapchat-stories-ops-pack/pinterest-catalog.csv"),
+    Path("packs/snapchat-stories-ops-pack/catalog.xml"),
+)
+LEGACY_PUBLIC_CLAIMS = (
+    "Flag material changes",
+    "Sample observations",
+    "Synthetic Dev Data Record",
+    "134 series",
+    "5.88 KB",
+    "+10%",
+    "-25.45%",
+    "Table, Pipeline, Alerts",
+    "manual change-review kit",
+)
 
 
 def load_config(path: Path | None = None) -> dict:
@@ -83,7 +104,7 @@ def token() -> str:
 
 
 def http_get(url: str, headers: dict[str, str] | None = None, timeout: int = 120, method: str = "GET"):
-    h = {"User-Agent": "Mozilla/5.0 (compatible; ie-audit/1.0)"}
+    h = {"User-Agent": "Mozilla/5.0 (compatible; ie-audit/1.0)", "X-IE-Probe": "1"}
     if headers:
         h.update(headers)
     req = urllib.request.Request(url, headers=h, method=method)
@@ -899,6 +920,50 @@ def run_audit(
     return bad
 
 
+def audit_public_pages(cfg: dict, root: Path = ROOT) -> list[str]:
+    """Check the owned-domain product page, guide, markdown twin and catalog feeds describe the V2 delivery."""
+    bad: list[str] = []
+    required = [
+        cfg["workflowFilename"],
+        cfg["sampleNodeName"],
+        cfg["processNodeName"],
+        f"{cfg['slug']}_expected_output.json",
+        *cfg["datasetColumns"],
+        *cfg["notionViews"],
+        "Expired story",
+        "New story",
+    ]
+    for rel in PUBLIC_PAGE_FILES:
+        path = root / rel
+        if not path.is_file():
+            bad.append(f"public page {rel} is missing")
+            continue
+        text = path.read_text(encoding="utf-8")
+        for needle in required:
+            if needle not in text:
+                bad.append(f"public page {rel} does not name V2 fact {needle!r}")
+        for claim in LEGACY_PUBLIC_CLAIMS:
+            if claim in text:
+                bad.append(f"public page {rel} still carries legacy V1 claim {claim!r}")
+        if cfg["checkoutUrl"] not in text:
+            bad.append(f"public page {rel} does not link the canonical checkout {cfg['checkoutUrl']}")
+
+    catalog_required = [cfg["workflowFilename"], cfg["datasetColumns"][0]]
+    for rel in PUBLIC_CATALOG_FILES:
+        path = root / rel
+        if not path.is_file():
+            bad.append(f"public catalog feed {rel} is missing")
+            continue
+        text = path.read_text(encoding="utf-8")
+        for needle in catalog_required:
+            if needle not in text:
+                bad.append(f"public catalog feed {rel} does not name V2 fact {needle!r}")
+        for claim in LEGACY_PUBLIC_CLAIMS:
+            if claim in text:
+                bad.append(f"public catalog feed {rel} still carries legacy V1 claim {claim!r}")
+    return bad
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--json", action="store_true", help="print one JSON report")
@@ -908,6 +973,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--v2-zip", type=Path, help="saved V2 refresh ZIP")
     parser.add_argument("--skip-assets", action="store_true", help="skip live cover image probes")
     parser.add_argument("--ocr-cover", action="store_true", help="also OCR cover assets for stale claims")
+    parser.add_argument(
+        "--public-pages",
+        action="store_true",
+        help="also check the committed landing page, guide, markdown twin and catalog feeds for V2 facts",
+    )
     args = parser.parse_args(argv)
     cfg = load_config()
     if args.product:
@@ -950,6 +1020,8 @@ def main(argv: list[str] | None = None) -> int:
         check_cover_claims=args.ocr_cover,
     )
     findings = [*download_errors, *findings]
+    if args.public_pages:
+        findings.extend(audit_public_pages(cfg))
     report = {
         "ok": not findings,
         "product": seller.get("name"),
